@@ -1,0 +1,384 @@
+---
+import ReviewShell from "./ReviewShell.astro";
+import LessonSample from "./LessonSample.astro";
+import Confirmation from "@project-everyone/design-system/components/Confirmation.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import ThemePicker from "@project-everyone/design-system/components/ThemePicker.astro";
+import Tooltip from "@project-everyone/design-system/components/Tooltip.astro";
+import { layouts, type Layout } from "@project-everyone/design-system/layout";
+import { layoutUrl } from "./data.ts";
+
+const title = "디자인 시스템 검토";
+const languageSamples = [
+  { lang: "ko", value: "학습 과정과 이론의 기본 개념" },
+  { lang: "ja", value: "学習コースと教育課程の基礎" },
+  { lang: "en", value: "Learning pathways and reference materials" },
+  { lang: "zh-Hans", value: "学习课程与教育资源" },
+  { lang: "zh-Hant", value: "學習課程與教育資源" },
+  {
+    lang: "de",
+    value: "Bildungseinrichtungsverwaltung und Lernfortschrittsdokumentation",
+  },
+  { lang: "ar", dir: "rtl", value: "المواد التعليمية والمقررات الدراسية ١٢٣" },
+  { lang: "he", dir: "rtl", value: "מערכת לימוד וקורסים לדוגמה 123" },
+  { lang: "hi", value: "अध्ययन पाठ्यक्रम और संदर्भ सामग्री" },
+  { lang: "th", value: "หลักสูตรและเอกสารประกอบการเรียนรู้" },
+];
+---
+
+<ReviewShell title={title} layout="subjects" ad>
+  <div class="ds-page-heading">
+    <h1>{title}</h1>
+    <p>DEV-01 공통 UI · 합성 자료</p>
+  </div>
+  <div class="ds-stack gallery">
+    <section id="review-settings" class="ds-stack">
+      <h2>표시 설정</h2>
+      <div class="ds-flex">
+        <ThemePicker />
+        <label class="ds-flex"
+          >레이아웃 방향
+          <select class="ds-control" data-review-direction>
+            <option value="ltr">왼쪽에서 오른쪽</option>
+            <option value="rtl">오른쪽에서 왼쪽</option>
+          </select>
+        </label>
+        <label class="ds-option"
+          ><input class="ds-check" type="checkbox" data-review-enlarge /> 글자 200%</label
+        >
+      </div>
+    </section>
+
+    <section>
+      <h2>공통 레이아웃</h2>
+      <p class="ds-meta" role="status" data-discipline-status>전체 학문 분야</p>
+      <ul class="ds-flex ds-list-reset layout-links">
+        {
+          Object.entries(layouts).map(([layout, label]) => (
+            <li>
+              <a href={layoutUrl(layout as Layout)}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="ds-stack">
+      <h2>버튼과 입력</h2>
+      <div class="ds-flex">
+        <button
+          class="ds-button ds-button--primary"
+          type="button"
+          data-primary-action>확인</button
+        >
+        <button class="ds-button" type="button" disabled>비활성 버튼</button>
+        <button
+          class="ds-button ds-button--icon"
+          type="button"
+          aria-label="입력 내용 초기화"
+          data-reset-input>↺</button
+        >
+        <Tooltip id="form-tooltip" label="입력 방법"
+          >확인 버튼을 이용해 입력 오류 메시지와 초점 이동을 확인합니다.</Tooltip
+        >
+      </div>
+      <p role="status" class="ds-toast" data-input-result></p>
+      <form class="ds-stack" data-review-form novalidate>
+        <div class="ds-flex">
+          <label class="ds-select-field"
+            >검색 입력 <input
+              class="ds-control"
+              type="search"
+              placeholder="과목 검색 예시"
+            /></label
+          >
+          <label class="ds-select-field"
+            >분류 선택 <select class="ds-control"
+              ><option>전체</option><option>학습</option></select
+            ></label
+          >
+          <label class="ds-select-field"
+            >문항 수 <input
+              class="ds-control"
+              type="number"
+              min="1"
+              max="10"
+              value="1"
+            /></label
+          >
+          <label class="ds-select-field"
+            >범위 <input type="range" min="0" max="10" value="5" /></label
+          >
+        </div>
+        <label class="ds-field"
+          >이메일 검증 예시
+          <input
+            class="ds-control"
+            type="email"
+            id="review-email"
+            required
+            aria-describedby="review-error"
+          />
+        </label>
+        <p class="ds-field-error" id="review-error" role="alert"></p>
+        <label class="ds-field"
+          >메모 예시 <textarea class="ds-control" rows="3"></textarea></label
+        >
+        <div class="ds-flex">
+          <label class="ds-option"
+            ><input class="ds-check" type="checkbox" /> 항목 선택</label
+          >
+          <label class="ds-option"
+            ><input class="ds-check" role="switch" type="checkbox" /> 표시 모드</label
+          >
+        </div>
+        <fieldset class="ds-form-group">
+          <legend>정렬 옵션</legend>
+          <label class="ds-option"
+            ><input class="ds-check" name="order" type="radio" checked /> 기본순</label
+          >
+          <label class="ds-option"
+            ><input class="ds-check" name="order" type="radio" /> 이름순</label
+          >
+        </fieldset>
+        <button class="ds-button" type="submit">입력 검증</button>
+      </form>
+    </section>
+
+    <section class="ds-stack">
+      <h2>정보 표시</h2>
+      <div class="ds-flex">
+        <span class="ds-badge">검토 상태</span><span class="ds-tag"
+          >합성 예시</span
+        >
+        <label class="ds-flex"
+          >진행 상태 <progress class="ds-progress" max="4" value="2"
+            >2 / 4</progress
+          ></label
+        >
+      </div>
+      <dl><dt>공개 상태</dt><dd>검토용 합성 자료</dd></dl>
+      <table class="ds-table">
+        <caption>간단한 목록</caption>
+        <thead
+          ><tr><th scope="col">유형</th><th scope="col">항목</th></tr></thead
+        >
+        <tbody
+          ><tr><td>목록</td><td>학문 분야</td></tr><tr
+            ><td>기록</td><td>공개 상태</td></tr
+          ></tbody
+        >
+      </table>
+      <div
+        class="ds-scroll"
+        role="region"
+        tabindex="0"
+        aria-label="교육과정 데이터 표 예시"
+      >
+        <table class="ds-table ds-data-table">
+          <caption>교육과정 데이터 표</caption>
+          <thead
+            ><tr
+              ><th scope="col">범위</th><th scope="col">연도</th><th scope="col"
+                >설명 언어</th
+              ><th scope="col">검토</th></tr
+            ></thead
+          >
+          <tbody
+            ><tr
+              ><th scope="row">국제 공통</th><td>예시 연도</td><td>한국어</td
+              ><td>합성 자료</td></tr
+            ></tbody
+          >
+        </table>
+      </div>
+      <details class="ds-disclosure" name="sample-disclosure">
+        <summary>첫 번째 항목 펼치기</summary><p>
+          제목과 본문의 배치 예시입니다.
+        </p>
+      </details>
+      <details class="ds-disclosure" name="sample-disclosure">
+        <summary>두 번째 항목 펼치기</summary><p>
+          같은 그룹의 다른 항목은 접힙니다.
+        </p>
+      </details>
+      <hr />
+    </section>
+
+    <section class="ds-stack">
+      <h2>상태 및 대화 요소</h2>
+      <label class="ds-select-field"
+        >상태 예시
+        <select class="ds-control" data-state-picker>
+          <option value="empty">빈 상태</option><option value="loading"
+            >로딩</option
+          ><option value="error">오류</option>
+          <option value="offline">오프라인</option><option value="permission"
+            >권한 없음</option
+          ><option value="success">완료</option>
+        </select>
+      </label>
+      <div role="status" aria-atomic="true">
+        <div data-state="empty">
+          <Notice state="empty"><p>표시할 항목이 없습니다.</p></Notice>
+        </div>
+        <div data-state="loading" hidden>
+          <Notice state="loading"
+            ><p>목록을 준비하고 있습니다.</p><progress
+              class="ds-progress"
+              aria-label="목록 로딩"></progress></Notice
+          >
+        </div>
+        <div data-state="error" hidden>
+          <Notice state="error"
+            ><p>목록을 가져오지 못했습니다.</p><button
+              class="ds-button"
+              type="button"
+              data-retry>다시 시도</button
+            ></Notice
+          >
+        </div>
+        <div data-state="offline" hidden>
+          <Notice state="offline"><p>연결 상태를 확인할 수 없습니다.</p></Notice
+          >
+        </div>
+        <div data-state="permission" hidden>
+          <Notice state="permission"
+            ><p>이 자료를 볼 수 있는 권한이 필요합니다.</p></Notice
+          >
+        </div>
+        <div data-state="success" hidden>
+          <Notice state="success"><p>검토 예시를 표시했습니다.</p></Notice>
+        </div>
+      </div>
+      <Confirmation
+        id="review-confirm"
+        trigger="확인 대화 열기"
+        title="선택을 확인할까요?"
+        confirmLabel="확인"
+      >
+        <p>검토용 대화이며 저장된 자료를 변경하지 않습니다.</p>
+      </Confirmation>
+    </section>
+
+    <section class="ds-stack">
+      <h2>다국어 조판</h2>
+      <ul class="ds-list-rows">
+        {
+          languageSamples.map(({ lang, dir, value }) => (
+            <li>
+              <bdi {lang} {dir}>
+                {value}
+              </bdi>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class="ds-stack">
+      <h2>학습 구성 예시</h2>
+      <LessonSample />
+    </section>
+    <section class="ds-stack" aria-labelledby="ad-policy-heading">
+      <h2 id="ad-policy-heading">광고 배치 정책</h2>
+      <div class="ds-flex">
+        <label class="ds-option"
+          ><input class="ds-check" type="checkbox" data-ad-child /> 어린이 모드</label
+        >
+        <label class="ds-option"
+          ><input class="ds-check" type="checkbox" data-ad-exam /> 시험 응시 중</label
+        >
+      </div>
+      <p class="ds-meta" role="status" data-ad-status>콘텐츠 최하단 표시</p>
+    </section>
+  </div>
+</ReviewShell>
+<style>
+  .gallery > section {
+    border-block-end: var(--border-width) solid var(--color-border);
+    padding-block-end: var(--space-4);
+  }
+  .layout-links li {
+    padding-block: var(--space-1);
+  }
+</style>
+<script>
+  import { canShowAd } from "@project-everyone/design-system/layout";
+  const direction = document.querySelector<HTMLSelectElement>(
+    "[data-review-direction]",
+  );
+  const enlarge = document.querySelector<HTMLInputElement>(
+    "[data-review-enlarge]",
+  );
+  direction?.addEventListener("change", () => {
+    document.documentElement.dir = direction.value === "rtl" ? "rtl" : "ltr";
+  });
+  enlarge?.addEventListener("change", () => {
+    document.documentElement.style.fontSize = enlarge.checked ? "200%" : "";
+  });
+
+  const form = document.querySelector<HTMLFormElement>("[data-review-form]");
+  const email = document.querySelector<HTMLInputElement>("#review-email");
+  const error = document.querySelector("#review-error");
+  const outcome = document.querySelector("[data-input-result]");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!email || !error) return;
+    if (!email.validity.valid) {
+      email.setAttribute("aria-invalid", "true");
+      error.textContent = email.validity.valueMissing
+        ? "이메일을 입력하세요."
+        : "이메일 형식으로 입력하세요.";
+      email.focus();
+    } else {
+      email.removeAttribute("aria-invalid");
+      error.textContent = "";
+      if (outcome) outcome.textContent = "입력 형식을 확인했습니다.";
+    }
+  });
+  document
+    .querySelector("[data-primary-action]")
+    ?.addEventListener("click", () => {
+      if (outcome) outcome.textContent = "확인 버튼을 눌렀습니다.";
+    });
+  document
+    .querySelector("[data-reset-input]")
+    ?.addEventListener("click", () => {
+      form?.reset();
+      email?.removeAttribute("aria-invalid");
+      if (error) error.textContent = "";
+      if (outcome) outcome.textContent = "검토 입력을 초기화했습니다.";
+    });
+
+  const picker = document.querySelector<HTMLSelectElement>(
+    "[data-state-picker]",
+  );
+  const states = document.querySelectorAll<HTMLElement>("[data-state]");
+  function setState(value: string) {
+    for (const state of states) state.hidden = state.dataset.state !== value;
+    if (picker) picker.value = value;
+  }
+  picker?.addEventListener("change", () => setState(picker.value));
+  document.querySelector("[data-retry]")?.addEventListener("click", () => {
+    setState("loading");
+    picker?.focus();
+  });
+
+  const child = document.querySelector<HTMLInputElement>("[data-ad-child]");
+  const exam = document.querySelector<HTMLInputElement>("[data-ad-exam]");
+  const slot = document.querySelector<HTMLElement>("[data-ad-slot]");
+  const adStatus = document.querySelector("[data-ad-status]");
+  function updateAd() {
+    const visible = canShowAd({
+      layout: "subjects",
+      eligible: true,
+      childMode: child?.checked,
+      examInProgress: exam?.checked,
+    });
+    if (slot) slot.hidden = !visible;
+    if (adStatus)
+      adStatus.textContent = visible ? "콘텐츠 최하단 표시" : "광고 미표시";
+  }
+  child?.addEventListener("change", updateAd);
+  exam?.addEventListener("change", updateAd);
+</script>

@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --color-background: #ffffff;
+  --color-text: #222b35;
+  --color-text-secondary: #596674;
+  --color-primary: #194b77;
+  --color-button: #245a8d;
+  --color-on-button: #ffffff;
+  --color-surface: #f5f7f8;
+  --color-border: #dce1e6;
+  --color-selected: #eaf2fa;
+  --color-edge: #778798;
+  --color-focus: #194b77;
+  --color-success: #17603a;
+  --color-warning: #7b460a;
+  --color-error: #a62934;
+  --font-ui: "Noto Sans CJK KR", "Malgun Gothic", Arial, system-ui, sans-serif;
+  --font-code: ui-monospace, Consolas, monospace;
+  --text-meta: 0.8125rem;
+  --text-body: 0.875rem;
+  --text-learning: 1rem;
+  --text-page: 1.75rem;
+  --text-section: 1.125rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --layout-width: 75rem;
+  --layout-gutter: 1.625rem;
+  --layout-sidebar: 13.5625rem;
+  --layout-gap: 2.125rem;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --control-height: 2.25rem;
+  --radius-control: 2px;
+}
+
+:root:lang(ja) {
+  --font-ui: "Noto Sans CJK JP", "Yu Gothic", Meiryo, system-ui, sans-serif;
+}
+
+:root:lang(zh-Hans) {
+  --font-ui: "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root:lang(zh-Hant) {
+  --font-ui: "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+:root:lang(ar),
+:root:lang(he) {
+  --font-ui: system-ui, Arial, sans-serif;
+}
+
+/* Custom properties cannot be referenced in media query conditions. The thresholds
+   are 53.125rem (850px) and 37.5rem (600px) at the default browser font size. */
+@media (max-width: 53.125rem) {
+  :root {
+    --layout-sidebar: 11.0625rem;
+    --layout-gap: 1.25rem;
+  }
+}
+
+@media (max-width: 37.5rem) {
+  :root {
+    --layout-gutter: 0.9375rem;
+  }
+}

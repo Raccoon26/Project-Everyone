@@ -1,0 +1,389 @@
+---
+import ReviewShell from "./ReviewShell.astro";
+import LessonSample from "./LessonSample.astro";
+import ThemePicker from "@project-everyone/design-system/components/ThemePicker.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import {
+  canShowAd,
+  layouts,
+  type Layout,
+} from "@project-everyone/design-system/layout";
+import { layoutUrl, reviewHome } from "./data.ts";
+
+export function getStaticPaths() {
+  return Object.keys(layouts).map((variant) => ({ params: { variant } }));
+}
+
+const layout = Astro.params.variant as Layout;
+const title = layouts[layout];
+const eligible = canShowAd({ layout, eligible: true });
+const examples = [
+  {
+    field: "수학",
+    level: "초등",
+    title: "기초 수학",
+    icon: "½ + ¼",
+    description: "수와 연산, 분수, 소수, 기본 도형",
+  },
+  {
+    field: "수학",
+    level: "중등",
+    title: "대수학의 기초",
+    icon: "2x + 3",
+    description: "문자와 식, 일차방정식, 함수",
+  },
+  {
+    field: "수학",
+    level: "대학",
+    title: "미적분학 I",
+    icon: "f(x)",
+    description: "함수의 극한, 미분, 적분",
+  },
+  {
+    field: "물리학",
+    level: "고등",
+    title: "고전역학 입문",
+    icon: "F = ma",
+    description: "운동, 힘, 에너지와 운동량",
+  },
+  {
+    field: "외국어",
+    level: "입문",
+    title: "일본어 기초",
+    icon: "あ い",
+    description: "히라가나, 가타카나, 기본 문형",
+  },
+];
+---
+
+<ReviewShell title={title} layout={layout} ad={eligible}>
+  <div class="ds-page-heading">
+    <div class="ds-flex review-heading">
+      <h1>{layout === "portal" ? "학습 과정" : title}</h1>
+      <div class="ds-no-print"><ThemePicker /></div>
+    </div>
+    <p class="ds-meta">공통 레이아웃 검토 · 합성 예시</p>
+  </div>
+  {
+    layout === "portal" ? (
+      <section class="review-section">
+        <div class="review-filters">
+          <div>
+            <>
+              <strong>학습 수준</strong>
+              <div class="ds-flex">
+                {[
+                  "전체",
+                  "입문",
+                  "유아",
+                  "초등",
+                  "중등",
+                  "고등",
+                  "대학",
+                  "대학원·전문",
+                ].map((level, index) => (
+                  <button
+                    type="button"
+                    class:list={[
+                      "ds-button",
+                      { "ds-button--primary": index === 0 },
+                    ]}
+                    aria-pressed={String(index === 0) as "true" | "false"}
+                    data-level={level}
+                  >
+                    {level}
+                  </button>
+                ))}
+              </div>
+            </>
+          </div>
+          <div>
+            <>
+              <strong>교육과정</strong>
+              <div class="ds-flex">
+                <label>
+                  <>
+                    <span class="ds-sr-only">교육과정</span>
+                    <select class="ds-control">
+                      <>
+                        <option>국제 공통</option>
+                        <option>국가별 예시</option>
+                      </>
+                    </select>
+                  </>
+                </label>
+                <a href={reviewHome + "#review-settings"}>언어·지역 설정</a>
+              </div>
+            </>
+          </div>
+        </div>
+        <div class="ds-flex review-heading review-results">
+          <>
+            <h2>전체 과정</h2>
+            <p
+              class="ds-meta"
+              role="status"
+              data-discipline-status
+              data-filter-result
+            >
+              합성 과정 {examples.length}건
+            </p>
+          </>
+        </div>
+        <ul class="ds-list-rows">
+          {examples.map(({ field, level, title, icon, description }) => (
+            <li class="review-course" data-course-level={level}>
+              <span class="review-course-mark" aria-hidden="true">
+                {icon}
+              </span>
+              <div>
+                <p class="ds-meta">
+                  {field} · {level}
+                </p>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+              <a
+                class="ds-button"
+                href={layoutUrl("lesson")}
+                aria-label={"단원 예시 보기 · " + title}
+              >
+                단원 예시 보기
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="ds-notice" data-filter-empty hidden>
+          조건에 해당하는 합성 과정이 없습니다.
+        </p>
+        <nav class="ds-pager ds-flex" aria-label="과정 페이지">
+          <a href="#main-content" aria-current="page">
+            1
+          </a>
+          <a href={layoutUrl("subjects")}>전체 분야 예시</a>
+        </nav>
+      </section>
+    ) : layout === "lesson" ? (
+      <LessonSample />
+    ) : layout === "assessment" ? (
+      <section id="assessment-details" class="ds-stack review-section">
+        <h2>문제와 답안 배치</h2>
+        <fieldset class="ds-form-group">
+          <legend>응답 예시</legend>
+          <label class="ds-option">
+            <input class="ds-check" type="radio" name="choice" /> 선택지 A
+          </label>
+          <label class="ds-option">
+            <input class="ds-check" type="radio" name="choice" /> 선택지 B
+          </label>
+        </fieldset>
+        <details class="ds-disclosure">
+          <>
+            <summary>풀이 예시</summary>
+            <p>선택에 대한 채점은 제공하지 않습니다.</p>
+          </>
+        </details>
+      </section>
+    ) : layout === "subjects" ? (
+      <section class="review-section">
+        <>
+          <h2>분야 목록</h2>
+          <p role="status" data-discipline-status>
+            전체 학문 분야
+          </p>
+          <a href={layoutUrl("portal")}>과정 목록 예시</a>
+        </>
+      </section>
+    ) : layout === "lab" ? (
+      <section class="ds-stack review-section">
+        <>
+          <h2>조작 패널과 결과 영역</h2>
+          <label class="ds-field">
+            모형 입력 <input type="range" min="0" max="10" />
+          </label>
+          <figure class="ds-figure">
+            <>
+              <p>입력 → 출력</p>
+              <figcaption>계산을 수행하지 않는 도식 예시</figcaption>
+            </>
+          </figure>
+        </>
+      </section>
+    ) : layout === "dashboard" ? (
+      <section class="ds-stack review-section">
+        <>
+          <h2>학습 기록 영역</h2>
+          <Notice state="empty">
+            <p>표시할 합성 학습 기록이 없습니다.</p>
+          </Notice>
+          <a href={layoutUrl("portal")}>학습 과정 예시</a>
+        </>
+      </section>
+    ) : layout === "login" ? (
+      <section class="ds-stack review-section">
+        <>
+          <h2>선택 로그인</h2>
+          <p>입력 배치를 확인하는 화면입니다.</p>
+          <fieldset class="ds-form-group" disabled>
+            <>
+              <legend>계정 입력 예시</legend>
+              <label class="ds-field">
+                이메일 <input class="ds-control" type="email" />
+              </label>
+            </>
+          </fieldset>
+        </>
+      </section>
+    ) : layout === "recovery" ? (
+      <section class="ds-stack review-section">
+        <>
+          <h2>일시적으로 사용할 수 없음</h2>
+          <Notice state="offline">
+            <p>오프라인 안내와 복구 동작을 확인하는 예시입니다.</p>
+          </Notice>
+          <a class="ds-button" href={reviewHome}>
+            검토 목록으로 돌아가기
+          </a>
+        </>
+      </section>
+    ) : layout === "institution" ? (
+      <section class="ds-stack review-section">
+        <>
+          <h2>수업 준비</h2>
+          <p>인쇄용 학습 자료 구성 예시</p>
+          <a class="ds-button" href={layoutUrl("print")}>
+            인쇄 레이아웃 예시
+          </a>
+        </>
+      </section>
+    ) : layout === "admin" ? (
+      <section class="ds-stack review-section">
+        <>
+          <h2>콘텐츠 검토 작업대</h2>
+          <Notice state="permission">
+            <p>
+              이 경로는 로컬 디자인 검토용이며, 실제 서비스에서는 운영 권한이
+              필요합니다.
+            </p>
+          </Notice>
+          <ul class="ds-list-rows">
+            <>
+              <li>구조 검토 예시</li>
+              <li>공개 승인 예시</li>
+            </>
+          </ul>
+        </>
+      </section>
+    ) : (
+      <section class="ds-learning review-section">
+        <>
+          <h2>교재 인쇄 예시</h2>
+          <p>합성 자료 · 인쇄할 때 탐색과 광고 영역을 숨깁니다.</p>
+          <dl>
+            <>
+              <dt>학습 목표</dt>
+              <dd>단원 요약의 인쇄 구조를 확인합니다.</dd>
+            </>
+          </dl>
+        </>
+      </section>
+    )
+  }
+</ReviewShell>
+<style>
+  .review-heading {
+    justify-content: space-between;
+  }
+  .review-section {
+    padding-block: var(--space-4);
+  }
+  .review-filters {
+    border: var(--border-width) solid var(--color-border);
+  }
+  .review-filters > div {
+    display: grid;
+    grid-template-columns: minmax(5rem, 7rem) minmax(0, 1fr);
+  }
+  .review-filters > div + div {
+    border-block-start: var(--border-width) solid var(--color-border);
+  }
+  .review-filters strong {
+    background: var(--color-surface);
+    padding: var(--space-2);
+    align-content: center;
+  }
+  .review-filters .ds-flex {
+    padding: var(--space-1) var(--space-2);
+  }
+  .review-results {
+    justify-content: flex-start;
+    margin-block-start: var(--space-4);
+  }
+  .review-results p {
+    margin: 0;
+  }
+  .review-course {
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr) auto;
+    gap: var(--space-5);
+    align-items: center;
+  }
+  .review-course p {
+    margin-block-end: var(--space-1);
+  }
+  .review-course-mark {
+    display: grid;
+    align-content: center;
+    text-align: center;
+    min-block-size: 4.7rem;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    color: var(--color-primary);
+  }
+  .ds-pager {
+    justify-content: center;
+    margin-block-start: var(--space-4);
+  }
+  @media (max-width: 37.5rem) {
+    .review-filters > div {
+      grid-template-columns: minmax(4rem, 5rem) minmax(0, 1fr);
+    }
+    .review-filters .ds-button {
+      padding-inline: var(--space-2);
+    }
+    .review-course {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+    .review-course a {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .review-course-mark {
+      min-block-size: 3.5rem;
+    }
+  }
+</style>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-level]");
+  const courses = document.querySelectorAll<HTMLElement>("[data-course-level]");
+  const empty = document.querySelector<HTMLElement>("[data-filter-empty]");
+  const result = document.querySelector("[data-filter-result]");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const level = button.dataset.level;
+      for (const item of buttons) {
+        item.classList.toggle("ds-button--primary", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
+      }
+      let visible = 0;
+      for (const course of courses) {
+        course.hidden =
+          level !== "전체" && course.dataset.courseLevel !== level;
+        if (!course.hidden) visible += 1;
+      }
+      if (empty) empty.hidden = visible > 0;
+      if (result) result.textContent = "합성 과정 " + visible + "건";
+    });
+  }
+</script>

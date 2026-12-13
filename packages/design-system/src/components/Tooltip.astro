@@ -1,0 +1,26 @@
+---
+interface Props {
+  id: string;
+  label: string;
+}
+const { id, label } = Astro.props;
+---
+
+<span class="ds-tooltip" data-tooltip>
+  <button type="button" class="ds-button" aria-describedby={id}>{label}</button>
+  <span id={id} role="tooltip"><slot /></span>
+</span>
+<script>
+  for (const tooltip of document.querySelectorAll("[data-tooltip]")) {
+    tooltip.addEventListener("keydown", (event) => {
+      if (event instanceof KeyboardEvent && event.key === "Escape")
+        tooltip.setAttribute("data-tooltip-dismissed", "");
+    });
+    tooltip.addEventListener("focusout", () =>
+      tooltip.removeAttribute("data-tooltip-dismissed"),
+    );
+    tooltip.addEventListener("pointerleave", () =>
+      tooltip.removeAttribute("data-tooltip-dismissed"),
+    );
+  }
+</script>

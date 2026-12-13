@@ -38,3 +38,17 @@
 | 광고 배치의 예시 렌더링                                                                      | 어린이·시험 중·수업·인쇄·관리 등 상황별 금지 규칙을 실제 상태에서 우선 적용한다.                                             |
 
 DEV-00 범위에서 추적이 없는 v1.2 섹션은 없다. 추적은 후속 기능의 구현이나 사용자 승인에 해당하지 않는다.
+
+## DEV-01 요구사항 추적
+
+| 지시 절                               | 결과 근거                                                                                                                  |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 0–2 시작·기준·디자인 원칙             | [시각 비교](design-system/comparison.md), `pnpm check:repository`, 기존 승인 파일 보존                                     |
+| 3–8 토큰·테마·조판·레이아웃·탐색·구성 | [공통 패키지 명세와 카탈로그](design-system/README.md), [로컬 갤러리](../apps/web/src/review/Gallery.astro)                |
+| 9 화면별 매핑                         | [34개 화면, 136개 원본 참조](design-system/screen-map.md)                                                                  |
+| 10–11 광고·반응형·접근성              | [검증 매트릭스](design-system/verification.md), [광고 및 분류 정책](../packages/design-system/src/layout.ts)               |
+| 12 SVG 공지                           | [보안 검토](design-system/security.md)                                                                                     |
+| 13–15 검토 UI·디자인 비교·성능        | [대표 렌더링](design-system/comparison.md), [성능](design-system/performance.md), 정적 검토 빌드 분리                      |
+| 16–18 테스트·문서·완료 조건           | [DEV-01 보고서](dev-01-report.md), [Foundation CI](../.github/workflows/foundation.yml)                                    |
+| 19–20 GitHub·최종 보고                | 작업 브랜치 검증, main 대상 PR, 병합 전후 Foundation CI 및 clean checkout 결과                                             |
+| 영구 계정 제한                        | [AGENTS.md](../AGENTS.md), [Cloudflare 계정 계약](cloudflare-account.md), [실패 폐쇄 가드](../tools/cloudflare-account.ts) |

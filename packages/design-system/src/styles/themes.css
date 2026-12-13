@@ -1,0 +1,56 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #151c25;
+  --color-text: #e6edf4;
+  --color-text-secondary: #acb9c7;
+  --color-primary: #96c6f4;
+  --color-button: #96c6f4;
+  --color-on-button: #151c25;
+  --color-surface: #202b38;
+  --color-border: #354454;
+  --color-edge: #8295a9;
+  --color-selected: #273b50;
+  --color-focus: #a8d1fb;
+  --color-success: #92dfa7;
+  --color-warning: #f8ca8a;
+  --color-error: #ffb2ba;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]),
+  :root[data-theme="system"] {
+    color-scheme: dark;
+    --color-background: #151c25;
+    --color-text: #e6edf4;
+    --color-text-secondary: #acb9c7;
+    --color-primary: #96c6f4;
+    --color-button: #96c6f4;
+    --color-on-button: #151c25;
+    --color-surface: #202b38;
+    --color-border: #354454;
+    --color-edge: #8295a9;
+    --color-selected: #273b50;
+    --color-focus: #a8d1fb;
+    --color-success: #92dfa7;
+    --color-warning: #f8ca8a;
+    --color-error: #ffb2ba;
+  }
+}
+
+:root[data-theme="contrast"] {
+  color-scheme: dark;
+  --color-background: #000000;
+  --color-text: #ffffff;
+  --color-text-secondary: #ffffff;
+  --color-primary: #ffff00;
+  --color-button: #ffff00;
+  --color-on-button: #000000;
+  --color-surface: #101010;
+  --color-border: #ffffff;
+  --color-edge: #ffffff;
+  --color-selected: #272700;
+  --color-focus: #ffff00;
+  --color-success: #8bffac;
+  --color-warning: #ffea81;
+  --color-error: #ffc2c9;
+}

@@ -1,0 +1,81 @@
+---
+interface Props {
+  id: string;
+  items: { id: string; label: string; body: string }[];
+  label: string;
+}
+const { id, items, label } = Astro.props;
+---
+
+<div class="ds-tabs" data-tabs>
+  <nav class="ds-flex" aria-label={label} data-tablist>
+    {
+      items.map((item) => (
+        <a href={"#" + id + "-" + item.id} id={id + "-tab-" + item.id}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  {
+    items.map((item) => (
+      <section id={id + "-" + item.id} data-tabpanel>
+        <h3>{item.label}</h3>
+        <p>{item.body}</p>
+      </section>
+    ))
+  }
+</div>
+<script>
+  for (const group of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
+    const nav = group.querySelector<HTMLElement>("[data-tablist]");
+    if (!nav) continue;
+    const tabs = [...nav.querySelectorAll<HTMLAnchorElement>("a")];
+    const panels = [...group.querySelectorAll<HTMLElement>("[data-tabpanel]")];
+    const activate = (selected: number, focus = false) => {
+      tabs.forEach((tab, index) => {
+        tab.setAttribute("aria-selected", String(index === selected));
+        tab.tabIndex = index === selected ? 0 : -1;
+      });
+      panels.forEach((panel, index) => {
+        panel.hidden = index !== selected;
+      });
+      if (focus) tabs[selected]?.focus();
+    };
+    nav.setAttribute("role", "tablist");
+    tabs.forEach((tab, index) => {
+      const panel = panels[index];
+      if (!panel) return;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener("click", (event) => {
+        event.preventDefault();
+        activate(index, true);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const rtl = getComputedStyle(nav).direction === "rtl";
+        const forward = rtl ? "ArrowLeft" : "ArrowRight";
+        const backward = rtl ? "ArrowRight" : "ArrowLeft";
+        const key = event.key;
+        if (![forward, backward, "Home", "End", " ", "Enter"].includes(key))
+          return;
+        event.preventDefault();
+        if (key === "Home") activate(0, true);
+        else if (key === "End") activate(tabs.length - 1, true);
+        else if (key === forward || key === backward)
+          activate(
+            (index + (key === forward ? 1 : -1) + tabs.length) % tabs.length,
+            true,
+          );
+        else activate(index, true);
+      });
+    });
+    const linked = panels.findIndex(
+      (panel) => "#" + panel.id === location.hash,
+    );
+    activate(Math.max(0, linked));
+  }
+</script>

@@ -1,0 +1,64 @@
+---
+import type { Layout, AdContext } from "../layout.ts";
+import { canShowAd } from "../layout.ts";
+import { themes, themeStorageKey } from "../theme.ts";
+
+interface Props {
+  title: string;
+  layout: Layout;
+  sidebar?: boolean;
+  ad?: Omit<AdContext, "layout">;
+  lang?: string;
+  dir?: "ltr" | "rtl";
+}
+
+const {
+  title,
+  layout,
+  sidebar = false,
+  ad,
+  lang = "ko",
+  dir = "ltr",
+} = Astro.props;
+const showAd = ad && canShowAd({ ...ad, layout }) && Astro.slots.has("ad");
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Project Everyone</title>
+    <script is:inline define:vars={{ themeStorageKey, themes }}>
+      try {
+        const theme = localStorage.getItem(themeStorageKey);
+        if (themes.includes(theme))
+          document.documentElement.dataset.theme = theme;
+      } catch {
+        // Storage can be unavailable in restricted browsing contexts.
+      }
+    </script>
+  </head>
+  <body>
+    <a class="ds-skip" href="#main-content">본문으로 건너뛰기</a>
+    <slot name="header" />
+    <main id="main-content" class="ds-wrap ds-main" tabindex="-1">
+      <slot name="breadcrumb" />
+      <div
+        class:list={["ds-layout", { "ds-layout--sidebar": sidebar }]}
+        data-layout={layout}
+      >
+        {sidebar && <slot name="sidebar" />}
+        <div class="ds-content"><slot /></div>
+      </div>
+      {
+        showAd && (
+          <aside class="ds-ad" aria-label="광고 영역" data-ad-slot>
+            <slot name="ad" />
+          </aside>
+        )
+      }
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

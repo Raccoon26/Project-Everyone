@@ -4,8 +4,9 @@ interface Props {
   name: string;
   href?: string | undefined;
   current?: boolean;
+  lang?: string;
 }
-const { id, name, href, current = false } = Astro.props;
+const { id, name, href, lang, current = false } = Astro.props;
 ---
 
 {
@@ -13,6 +14,7 @@ const { id, name, href, current = false } = Astro.props;
     <a
       class="ds-discipline-link"
       {href}
+      {lang}
       aria-current={current ? "page" : undefined}
     >
       {name}

@@ -6,5 +6,11 @@ export default defineConfig({
   ...product,
   outDir: "./dist-navigation-fixture",
   integrations: [],
-  vite: { define: { __NAVIGATION_FIXTURE__: JSON.stringify(fixture) } },
+  vite: {
+    define: {
+      __NAVIGATION_FIXTURE__: JSON.stringify(fixture),
+      __LOCALIZATION_PREVIEW__: "false",
+      __LOCALE_ROUTES__: '["ko","en"]',
+    },
+  },
 });

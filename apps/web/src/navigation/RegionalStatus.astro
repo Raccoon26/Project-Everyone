@@ -1,0 +1,73 @@
+---
+import type { regionalView } from "../../../../packages/localization/src/content.ts";
+import {
+  formats,
+  type Translate,
+} from "../../../../packages/localization/src/messages.ts";
+interface Props {
+  t: Translate;
+  locale: string;
+  items?: ReturnType<typeof regionalView>;
+}
+const { t, locale, items = [] } = Astro.props;
+const format = formats(locale);
+const fields = [
+  "asOf",
+  "effectiveOn",
+  "endsBefore",
+  "reviewedOn",
+  "reviewBy",
+] as const;
+---
+
+<section aria-label={t("countryRegion")}>
+  {
+    items.length === 0 ? (
+      <p class="ds-meta">{t("noRegionalContent")}</p>
+    ) : (
+      <ul>
+        {items.map((item) => (
+          <li>
+            <bdi lang={item.locale}>{item.content?.title ?? item.id}</bdi>
+            <p>
+              {t("revision")} {format.number(item.revision)} ·{" "}
+              {t(item.applicability)} ·{" "}
+              {t(item.review === "review-due" ? "reviewDue" : "reviewCurrent")}
+            </p>
+            <p>
+              {item.scope.kind !== "international"
+                ? format.region(item.scope.country)
+                : t("international")}
+              {item.scope.kind === "subdivision" &&
+                " · " + item.scope.subdivision}
+            </p>
+            <dl>
+              {fields.map((field) => {
+                const date = item.dates[field];
+                return (
+                  date && (
+                    <>
+                      <dt>{t(field)}</dt>
+                      <dd>
+                        <time datetime={date}>{format.civilDate(date)}</time>
+                      </dd>
+                    </>
+                  )
+                );
+              })}
+            </dl>
+            <p>{t("officialSources")}</p>
+            <ul>
+              {item.sources.map((source) => (
+                <li>
+                  <bdi>{source.title}</bdi> ·{" "}
+                  <bdi dir="ltr">{source.locator}</bdi>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>

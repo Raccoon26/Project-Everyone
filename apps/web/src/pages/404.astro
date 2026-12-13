@@ -2,25 +2,23 @@
 import ProductShell from "../navigation/ProductShell.astro";
 import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { paths } from "../navigation/paths.ts";
+import { localize } from "../navigation/localized.ts";
+const { t, href } = await localize(Astro.url.pathname);
 ---
 
 <ProductShell
-  title="페이지를 찾을 수 없습니다"
+  title={t("notFound")}
   layout="recovery"
-  crumbs={[{ label: "페이지 없음" }]}
+  missing
+  crumbs={[{ label: t("notFoundCrumb") }]}
 >
   <div class="ds-stack">
-    <h1>페이지를 찾을 수 없습니다</h1>
-    <Notice state="error"
-      ><p>
-        주소가 잘못되었거나 자료가 이동했을 수 있습니다. 주소를 확인하거나 아래
-        경로에서 다시 탐색하세요.
-      </p></Notice
-    >
-    <nav class="ds-flex" aria-label="복구 탐색">
-      <a class="ds-button" href={paths.home}>홈페이지</a>
-      <a class="ds-button" href={paths.subjects}>전체 학문 분야</a>
-      <a class="ds-button" href={paths.search}>통합 검색</a>
+    <h1>{t("notFound")}</h1>
+    <Notice state="error" label={t("error")}><p>{t("notFoundHelp")}</p></Notice>
+    <nav class="ds-flex" aria-label={t("recovery")}>
+      <a class="ds-button" href={href(paths.home)}>{t("home")}</a>
+      <a class="ds-button" href={href(paths.subjects)}>{t("allSubjects")}</a>
+      <a class="ds-button" href={href(paths.search)}>{t("search")}</a>
     </nav>
   </div>
 </ProductShell>

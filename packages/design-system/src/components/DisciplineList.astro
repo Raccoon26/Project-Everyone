@@ -9,20 +9,35 @@ interface Props {
   children?: Record<string, { id: string; name: string }[]>;
   hrefs?: Record<string, string>;
   active?: string;
+  labels?: {
+    subjects: string;
+    all: string;
+    mobile: string;
+    noAccount: string;
+    subtopicsOf: (name: string) => string;
+    materialLanguage?: string;
+  };
 }
-const { disciplines, groups, children = {}, hrefs = {}, active } = Astro.props;
+const {
+  disciplines,
+  groups,
+  children = {},
+  hrefs = {},
+  active,
+  labels,
+} = Astro.props;
 const navigation = groupDisciplines(disciplines, groups);
 const isActive = (item: Discipline) =>
   item.id === active || children[item.id]?.some(({ id }) => id === active);
 ---
 
-<nav class="ds-sidebar" aria-label="학문 분야">
-  <h2>학문 분야</h2>
+<nav class="ds-sidebar" aria-label={labels?.subjects ?? "학문 분야"}>
+  <h2>{labels?.subjects ?? "학문 분야"}</h2>
   <ul class="ds-list-reset">
     <li>
       <DisciplineItem
         id="all"
-        name="전체 학문 분야"
+        name={labels?.all ?? "전체 학문 분야"}
         href={hrefs.all}
         current={active === "all"}
       />
@@ -31,12 +46,13 @@ const isActive = (item: Discipline) =>
       navigation.map(({ name, items }) => (
         <li>
           <details open={items.some(isActive)}>
-            <summary>{name}</summary>
+            <summary lang={labels?.materialLanguage}>{name}</summary>
             <ul class="ds-list-reset">
               {items.map((item) => (
                 <li>
                   <DisciplineItem
                     {...item}
+                    lang={labels?.materialLanguage}
                     href={hrefs[item.id]}
                     current={item.id === active}
                   />
@@ -44,12 +60,16 @@ const isActive = (item: Discipline) =>
                     <details
                       open={children[item.id]?.some(({ id }) => id === active)}
                     >
-                      <summary>{item.name} 하위 학문</summary>
+                      <summary>
+                        {labels?.subtopicsOf(item.name) ??
+                          item.name + " 하위 학문"}
+                      </summary>
                       <ul class="ds-list-reset">
                         {children[item.id]?.map((child) => (
                           <li>
                             <DisciplineItem
                               {...child}
+                              lang={labels?.materialLanguage}
                               href={hrefs[child.id]}
                               current={child.id === active}
                             />
@@ -66,5 +86,7 @@ const isActive = (item: Discipline) =>
       ))
     }
   </ul>
-  <p class="ds-meta">학습 자료는 회원가입 없이 이용할 수 있습니다.</p>
+  <p class="ds-meta">
+    {labels?.noAccount ?? "학습 자료는 회원가입 없이 이용할 수 있습니다."}
+  </p>
 </nav>

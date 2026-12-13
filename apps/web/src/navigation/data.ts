@@ -23,10 +23,10 @@ export const { catalog, aliases: routeAliases } = projectNavigation(
   Boolean(fixture),
 );
 export const navigationGroups = upgraded.groups;
-export const sidebarLinks = Object.fromEntries([
+export const sidebarLinks: Record<string, string> = Object.fromEntries<string>([
   ["all", paths.subjects],
-  ...catalog.subjects.map((item) => [item.id, item.href]),
-  ...catalog.topics.map((item) => [item.id, item.href]),
+  ...catalog.subjects.map((item) => [item.id, item.href] as const),
+  ...catalog.topics.map((item) => [item.id, item.href] as const),
 ]);
 export const sidebarChildren = Object.fromEntries(
   catalog.subjects.flatMap(({ id }) => {
@@ -34,15 +34,6 @@ export const sidebarChildren = Object.fromEntries(
     return children.length ? [[id, children]] : [];
   }),
 );
-
-export const navigationLinks = [
-  { href: paths.courses, label: "학습 과정" },
-  { href: paths.practice, label: "문제 풀이" },
-  { href: paths.laboratory, label: "가상 실험실" },
-  { href: paths.exams, label: "시험 대비" },
-  { href: paths.dashboard, label: "나의 학습방" },
-  { href: paths.teachers, label: "교사·교육기관" },
-];
 
 export const courseEntries: Entry[] = catalog.courses.map((item) => ({
   title: item.name,

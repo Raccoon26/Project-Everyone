@@ -11,19 +11,29 @@ import type { Layout } from "@project-everyone/design-system/layout";
 import {
   catalog,
   navigationGroups,
-  navigationLinks,
   sidebarChildren,
   sidebarLinks,
 } from "./data.ts";
 import { paths } from "./paths.ts";
+import { availableUiLanguages, localize } from "./localized.ts";
+import {
+  formats,
+  type MessageKey,
+} from "../../../../packages/localization/src/messages.ts";
+import {
+  languageRegistry,
+  localePath,
+  publishedLanguages,
+} from "../../../../packages/localization/src/routes.ts";
 
 interface Props {
   title: string;
   layout: Layout;
   current?: string;
-  crumbs?: { label: string; href?: string }[];
+  crumbs?: { label: string; href?: string; lang?: string }[];
   sidebar?: boolean;
   discipline?: string;
+  missing?: boolean;
 }
 const {
   title,
@@ -32,26 +42,135 @@ const {
   crumbs,
   sidebar = false,
   discipline,
+  missing = false,
 } = Astro.props;
+const { locale, t, href, dir, path, preview } = await localize(
+  Astro.url.pathname,
+);
+const available = availableUiLanguages();
+const languageName = (tag: string) => formats(tag).language(tag);
+const links: [MessageKey, string][] = [
+  ["courses", paths.courses],
+  ["practice", paths.practice],
+  ["lab", paths.laboratory],
+  ["exams", paths.exams],
+  ["dashboard", paths.dashboard],
+  ["teachers", paths.teachers],
+];
+const target = missing ? paths.home : path;
+const choices = available.map((tag) => ({
+  tag,
+  label: languageName(tag),
+  href: localePath(target, tag),
+}));
+const themeLabels = {
+  theme: t("theme"),
+  light: t("light"),
+  dark: t("dark"),
+  system: t("system"),
+  contrast: t("contrast"),
+  unsaved: t("themeUnsaved"),
+};
 ---
 
-<Shell {title} {layout} {sidebar} ad={{ eligible: false }}>
+<Shell
+  {title}
+  {layout}
+  {sidebar}
+  lang={locale}
+  {dir}
+  skipLabel={t("skip")}
+  ad={{ eligible: false }}
+>
+  <Fragment slot="metadata">
+    {preview && <meta name="robots" content="noindex" />}
+    {
+      !preview && !missing && Astro.site && (
+        <>
+          <link
+            rel="canonical"
+            href={new URL(localePath(path, locale), Astro.site).href}
+          />
+          {publishedLanguages.map((tag) => (
+            <link
+              rel="alternate"
+              hreflang={tag}
+              href={new URL(localePath(path, tag), Astro.site).href}
+            />
+          ))}
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={new URL(path, Astro.site).href}
+          />
+        </>
+      )
+    }
+  </Fragment>
   <Header
     slot="header"
-    home={paths.home}
-    settings={paths.settings}
-    login={paths.login}
-    dashboard={paths.dashboard}
-    links={navigationLinks}
-    {current}
-    searchAction={paths.search}
-    searchLabel="학문 분야, 세부 학문, 학습 과정 검색"
-  />
+    home={href(paths.home)}
+    settings={href(paths.settings)}
+    login={href(paths.login)}
+    dashboard={href(paths.dashboard)}
+    links={links.map(([key, path]) => ({ label: t(key), href: href(path) }))}
+    current={current ? href(current) : undefined}
+    searchAction={href(paths.search)}
+    searchLabel={t("searchField")}
+    labels={{
+      free: t("free"),
+      brand: t("brand"),
+      search: t("search"),
+      searchButton: t("searchButton"),
+      dashboard: t("dashboard"),
+      login: t("login"),
+      navigation: t("mainNavigation"),
+    }}
+  >
+    <Fragment slot="utility">
+      <details class="portal-language-menu">
+        <summary
+          >{t("displayLocale")}
+          <bdi lang={locale}>{languageName(locale)}</bdi></summary
+        >
+        <ul class="ds-list-reset portal-language-options">
+          {
+            choices.map(({ tag, label, href }) => (
+              <li>
+                <a
+                  {href}
+                  lang={tag}
+                  dir={languageRegistry[tag]?.direction}
+                  data-language-choice={tag}
+                  aria-current={locale === tag ? "true" : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <a href={href(paths.settings)}
+        >{t("countryRegion")}
+        <bdi data-current-region data-international={t("international")}
+          >{t("international")}</bdi
+        ></a
+      >
+    </Fragment>
+  </Header>
   {
     crumbs && (
       <Breadcrumb
         slot="breadcrumb"
-        items={[{ label: "홈", href: paths.home }, ...crumbs]}
+        label={t("breadcrumb")}
+        items={[
+          { label: t("home"), href: href(paths.home) },
+          ...crumbs.map((item) => ({
+            ...item,
+            href: item.href ? href(item.href) : undefined,
+          })),
+        ]}
       />
     )
   }
@@ -62,27 +181,51 @@ const {
         disciplines={catalog.subjects}
         groups={navigationGroups}
         children={sidebarChildren}
-        hrefs={sidebarLinks}
+        hrefs={Object.fromEntries(
+          Object.entries(sidebarLinks).map(([id, path]) => [id, href(path)]),
+        )}
         active={discipline}
+        labels={{
+          subjects: t("subjects"),
+          all: t("allSubjects"),
+          mobile: t("mobileSubjects"),
+          noAccount: t("noAccount"),
+          subtopicsOf: (name: string) => t("subtopicsOf", { name }),
+          materialLanguage: "ko",
+        }}
       />
     )
   }
+  {
+    preview && languageRegistry[locale]?.status === "UI_REVIEW_PENDING" && (
+      <p class="ds-meta">{t("draftPreview")}</p>
+    )
+  }
+  <div
+    data-locale-config
+    data-supported={available.join(",")}
+    data-localized-recovery={missing ? "" : undefined}
+    hidden
+  >
+  </div>
   <slot />
   <Footer slot="footer">
     <div class="ds-flex portal-footer">
-      <nav aria-label="하단 메뉴" class="ds-flex">
-        <a href={paths.home}>홈</a><a href={paths.subjects}>전체 학문 분야</a>
-        <a href={paths.teachers}>교육기관 이용 안내</a><a href={paths.settings}
-          >이용 설정</a
+      <nav aria-label={t("footer")} class="ds-flex">
+        <a href={href(paths.home)}>{t("home")}</a><a href={href(paths.subjects)}
+          >{t("allSubjects")}</a
+        >
+        <a href={href(paths.teachers)}>{t("teachersGuide")}</a><a
+          href={href(paths.settings)}>{t("settings")}</a
         >
       </nav>
-      <div id="portal-theme" tabindex="-1"><ThemePicker /></div>
+      <div id="portal-theme" tabindex="-1">
+        <ThemePicker labels={themeLabels} />
+      </div>
     </div>
-    <noscript
-      ><p>
-        JavaScript가 꺼져 있습니다. 링크로 학문과 과정은 둘러볼 수 있으며,
-        검색·필터와 직접 테마 변경에는 JavaScript가 필요합니다.
-      </p></noscript
-    >
+    <noscript><p>{t("noScript")}</p></noscript>
   </Footer>
 </Shell>
+<script>
+  import "./locale-client.ts";
+</script>

@@ -60,3 +60,7 @@ DEV-00 범위에서 추적이 없는 v1.2 섹션은 없다. 추적은 후속 기
 ## DEV-03 콘텐츠 엔진과 최초 언어 추적
 
 [0–28절 및 10-A 기계 검증 매핑](content/requirements-trace.json)은 [등록](content/engine.md), [스키마](content/schema.md), [공개 및 롤백](content/release.md), [규모 실측](content/scale.md) 및 [완료 보고](dev-03-report.md)를 연결한다. 접속 국가 기반 언어 설정은 DEV-03에서 국가 매핑과 우선순위를 검증하고 DEV-04에서 최초 UI 적용과 직접 선택 영속화를 연결한다. 운영 Cloudflare 국가 정보는 승인된 환경에서 검증한다.
+
+## DEV-04 다국어 및 접속 국가 설정
+
+[33개 구현 절 추적표](localization/requirements-trace.json), [구현 명세](localization/implementation.md), [DEV-04 보고서](dev-04-report.md)에 최초 방문, 설정 독립성, 정적 URL, 번역 공개 경계와 성능 실측을 기록한다.

@@ -62,3 +62,7 @@ pnpm dev --port 4324
 ## DEV-03 콘텐츠 등록
 
 기존 등록 자료는 v2 어댑터를 거쳐 정적 탐색을 생성한다. 학습 자료는 개정·참조·출처·권리를 검증하고 별도 스냅숏으로 만든다. 등록은 `pnpm content:validate`, `pnpm content:register`, `pnpm content:migrate`를 사용한다. 공개 후보가 비어 있어 기존 9개 과정은 개설 준비 상태이며 운영 발행은 연결하지 않았다. [등록 사용법](docs/content/engine.md) · [스냅숏 및 롤백](docs/content/release.md) · [DEV-03 보고서](docs/dev-03-report.md)
+
+## DEV-04 다국어 포털
+
+`pnpm build` 후 `pnpm preview`로 한국어 원본과 영어 폴백을 확인한다. `pnpm build:locale-preview` 후 `pnpm preview:locales`는 http://127.0.0.1:4325 에서 선정된 검토 언어의 로컬 미리보기를 연다. 접속 국가 모의 설정과 언어별 상태는 [구현 명세](docs/localization/implementation.md) 및 [지원 상태](docs/localization/languages.md)에 있다.

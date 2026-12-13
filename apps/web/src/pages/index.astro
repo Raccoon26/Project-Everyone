@@ -3,24 +3,26 @@ import ProductShell from "../navigation/ProductShell.astro";
 import CatalogView from "../navigation/CatalogView.astro";
 import { courseEntries } from "../navigation/data.ts";
 import { paths } from "../navigation/paths.ts";
+import { localize } from "../navigation/localized.ts";
+const { t, href } = await localize(Astro.url.pathname);
 ---
 
 <ProductShell
-  title="학습 과정"
+  title={t("courses")}
   layout="portal"
   sidebar
   current={paths.courses}
-  crumbs={[{ label: "학습 과정" }]}
+  crumbs={[{ label: t("courses") }]}
 >
   <div class="ds-stack">
     <div class="portal-title">
       <div class="ds-flex portal-list-heading">
-        <h1>학습 과정</h1><a href={paths.teachers}>교육기관 이용 안내</a>
+        <h1>{t("courses")}</h1><a href={href(paths.teachers)}
+          >{t("teachersGuide")}</a
+        >
       </div>
-      <p class="ds-meta">
-        학문 분야와 학습 수준을 선택해 등록된 과정의 개요를 살펴보세요.
-      </p>
-      <a href={paths.settings}>교육과정·언어·지역 설정</a>
+      <p class="ds-meta">{t("homeIntro")}</p>
+      <a href={href(paths.settings)}>{t("settingsTitle")}</a>
     </div>
     <CatalogView entries={courseEntries} mode="courses" path={paths.home} />
   </div>

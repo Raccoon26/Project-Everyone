@@ -39,3 +39,5 @@
 ## 전용 계정 경계
 
 Cloudflare 작업은 Project Everyone 전용 Account ID `9632c3fc47f622a31e7f55f0a76bd788`에만 허용된다. 설정과 인증된 계정 및 리소스 소유권을 확인할 수 없으면 변경을 중단한다. [영구 계정 제한 및 배포 선행 조건](cloudflare-account.md)
+
+DEV-04는 최초 방문의 최대 한 건을 인증·동기화와 별도로 산정한다. 일 100,000명의 조회가 발생하면 조회만으로 Free 요청 한도에 도달한다. 정적 자료와 로컬 언어 폴백은 계속 이용할 수 있다. [계산과 실측](localization/measurements.md)

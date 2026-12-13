@@ -1,0 +1,332 @@
+[
+  {
+    "section": 0,
+    "summary": "프로젝트·범위",
+    "evidence": [
+      {
+        "path": "docs/dev-04-report.md",
+        "marker": "DEV-04 결과"
+      }
+    ]
+  },
+  {
+    "section": 1,
+    "summary": "기준·검증",
+    "evidence": [
+      {
+        "path": "tools/check-repository.mjs",
+        "marker": "Design baseline:"
+      }
+    ]
+  },
+  {
+    "section": 2,
+    "summary": "실제 제품 현지화",
+    "evidence": [
+      {
+        "path": "docs/localization/implementation.md",
+        "marker": "제품 적용"
+      }
+    ]
+  },
+  {
+    "section": 3,
+    "summary": "33개 언어 리소스",
+    "evidence": [
+      {
+        "path": "docs/localization/languages.md",
+        "marker": "지원 상태"
+      }
+    ]
+  },
+  {
+    "section": 4,
+    "summary": "공통 엔진",
+    "evidence": [
+      {
+        "path": "packages/localization/src/messages.ts",
+        "marker": "translator"
+      }
+    ]
+  },
+  {
+    "section": 5,
+    "summary": "첫 방문 우선순위",
+    "evidence": [
+      {
+        "path": "packages/localization/src/preferences.ts",
+        "marker": "languageChoice"
+      }
+    ]
+  },
+  {
+    "section": 6,
+    "summary": "국가 판별 API",
+    "evidence": [
+      {
+        "path": "infrastructure/locale-bootstrap/worker.ts",
+        "marker": "request.cf"
+      }
+    ]
+  },
+  {
+    "section": 7,
+    "summary": "선택 경로·무료 운영",
+    "evidence": [
+      {
+        "path": "infrastructure/locale-bootstrap/contract.json",
+        "marker": "run_worker_first"
+      }
+    ]
+  },
+  {
+    "section": 8,
+    "summary": "국가 매핑 확장",
+    "evidence": [
+      {
+        "path": "docs/localization/implementation.md",
+        "marker": "46개"
+      }
+    ]
+  },
+  {
+    "section": 9,
+    "summary": "독립 설정",
+    "evidence": [
+      {
+        "path": "apps/web/src/pages/settings.astro",
+        "marker": "userFields"
+      }
+    ]
+  },
+  {
+    "section": 10,
+    "summary": "버전 저장·복원",
+    "evidence": [
+      {
+        "path": "packages/localization/src/preferences.ts",
+        "marker": "readPreferences"
+      }
+    ]
+  },
+  {
+    "section": 11,
+    "summary": "정적 언어 경로·호환",
+    "evidence": [
+      {
+        "path": "packages/localization/src/routes.ts",
+        "marker": "localePath"
+      }
+    ]
+  },
+  {
+    "section": 12,
+    "summary": "빌드 파일 규모",
+    "evidence": [
+      {
+        "path": "docs/localization/measurements.md",
+        "marker": "정적 빌드"
+      }
+    ]
+  },
+  {
+    "section": 13,
+    "summary": "제품 모든 탐색 화면",
+    "evidence": [
+      {
+        "path": "docs/localization/implementation.md",
+        "marker": "제품 적용"
+      }
+    ]
+  },
+  {
+    "section": 14,
+    "summary": "언어 선택 UI",
+    "evidence": [
+      {
+        "path": "apps/web/src/navigation/ProductShell.astro",
+        "marker": "data-language-choice"
+      }
+    ]
+  },
+  {
+    "section": 15,
+    "summary": "개정·원문 폴백",
+    "evidence": [
+      {
+        "path": "packages/localization/src/content.ts",
+        "marker": "localizedRevision"
+      }
+    ]
+  },
+  {
+    "section": 16,
+    "summary": "이중 언어 계약",
+    "evidence": [
+      {
+        "path": "packages/localization/src/content.ts",
+        "marker": "ParallelSegment"
+      }
+    ]
+  },
+  {
+    "section": 17,
+    "summary": "국가 및 행정구역",
+    "evidence": [
+      {
+        "path": "content/localization/regions.json",
+        "marker": "subdivisions"
+      }
+    ]
+  },
+  {
+    "section": 18,
+    "summary": "국가 자료·시점",
+    "evidence": [
+      {
+        "path": "packages/localization/src/content.ts",
+        "marker": "regionalView"
+      }
+    ]
+  },
+  {
+    "section": 19,
+    "summary": "교육과정·레벨",
+    "evidence": [
+      {
+        "path": "packages/localization/src/preferences.ts",
+        "marker": "availableCurricula"
+      }
+    ]
+  },
+  {
+    "section": 20,
+    "summary": "현지 숫자·날짜·통화",
+    "evidence": [
+      {
+        "path": "packages/localization/src/messages.ts",
+        "marker": "civilDate"
+      }
+    ]
+  },
+  {
+    "section": 21,
+    "summary": "RTL·다국어 배치",
+    "evidence": [
+      {
+        "path": "tests/browser/localization.spec.ts",
+        "marker": "CJK and RTL"
+      }
+    ]
+  },
+  {
+    "section": 22,
+    "summary": "보안·개인정보",
+    "evidence": [
+      {
+        "path": "docs/localization/implementation.md",
+        "marker": "신뢰 경계"
+      }
+    ]
+  },
+  {
+    "section": 23,
+    "summary": "성능 및 무료 사용량",
+    "evidence": [
+      {
+        "path": "docs/localization/measurements.md",
+        "marker": "무료 Workers"
+      }
+    ]
+  },
+  {
+    "section": 24,
+    "summary": "등록 엔진 회귀",
+    "evidence": [
+      {
+        "path": "package.json",
+        "marker": "content:scale-test"
+      }
+    ]
+  },
+  {
+    "section": 25,
+    "summary": "Cloudflare 단일 계정",
+    "evidence": [
+      {
+        "path": "infrastructure/locale-bootstrap/contract.json",
+        "marker": "9632c3fc47f622a31e7f55f0a76bd788"
+      }
+    ]
+  },
+  {
+    "section": 26,
+    "summary": "최초 접속 등 시나리오",
+    "evidence": [
+      {
+        "path": "tests/unit/localization.test.ts",
+        "marker": "country bootstrap safety"
+      }
+    ]
+  },
+  {
+    "section": 27,
+    "summary": "반응형·접근성 및 시각 자료",
+    "evidence": [
+      {
+        "path": "docs/localization/measurements.md",
+        "marker": "대표 화면"
+      }
+    ]
+  },
+  {
+    "section": 28,
+    "summary": "회귀 검증",
+    "evidence": [
+      {
+        "path": "package.json",
+        "marker": "check:localization"
+      }
+    ]
+  },
+  {
+    "section": 29,
+    "summary": "명세 및 운영 문서",
+    "evidence": [
+      {
+        "path": "docs/localization/implementation.md",
+        "marker": "번역 등록 및 검토"
+      }
+    ]
+  },
+  {
+    "section": 30,
+    "summary": "완료 조건과 제한",
+    "evidence": [
+      {
+        "path": "docs/dev-04-report.md",
+        "marker": "READY_WITH_LIMITATIONS"
+      }
+    ]
+  },
+  {
+    "section": 31,
+    "summary": "GitHub 보호 및 검증",
+    "evidence": [
+      {
+        "path": "AGENTS.md",
+        "marker": "Foundation CI"
+      }
+    ]
+  },
+  {
+    "section": 32,
+    "summary": "최종 보고",
+    "evidence": [
+      {
+        "path": "docs/dev-04-report.md",
+        "marker": "검증 결과"
+      }
+    ]
+  }
+]

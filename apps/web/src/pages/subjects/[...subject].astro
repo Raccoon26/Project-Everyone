@@ -1,11 +1,14 @@
 ---
+import { localize } from "../../navigation/localized.ts";
+import { entryLevel } from "../../navigation/catalog-messages.ts";
+const { t, href, locale } = await localize(Astro.url.pathname);
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ProductShell from "../../navigation/ProductShell.astro";
 import CatalogRow from "../../navigation/CatalogRow.astro";
 import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { catalog, courseEntries } from "../../navigation/data.ts";
 import { paths } from "../../navigation/paths.ts";
-import { levelLabel } from "../../navigation/levels.ts";
+
 import { pageSize } from "../../navigation/query.ts";
 
 export const getStaticPaths = (() => [
@@ -39,10 +42,13 @@ const supported = [
 const filter = new URLSearchParams({ subject: subject.slug });
 if (topic) filter.set("topic", subject.slug + "/" + topic.slug);
 const crumbs = [
-  { label: "전체 학문 분야", href: paths.subjects },
+  { label: t("allSubjects"), href: paths.subjects },
   ...(topic
-    ? [{ label: subject.name, href: subject.href }, { label: topic.name }]
-    : [{ label: subject.name }]),
+    ? [
+        { label: subject.name, lang: "ko", href: subject.href },
+        { label: topic.name, lang: "ko" },
+      ]
+    : [{ label: subject.name, lang: "ko" }]),
 ];
 ---
 
@@ -55,63 +61,68 @@ const crumbs = [
 >
   <div class="ds-stack">
     <div class="portal-title">
-      <h1>{title}</h1><p>{topic?.intro ?? subject.intro}</p>
-      <a href={topic ? subject.href : paths.subjects}
-        >{topic ? "상위 학문으로 돌아가기" : "전체 학문 분야로 돌아가기"}</a
+      <h1 lang="ko" dir="ltr">{title}</h1><p lang="ko" dir="ltr">
+        {topic?.intro ?? subject.intro}
+      </p>
+      {locale !== "ko" && <p class="ds-meta">{t("sourceFallback")}</p>}
+      <a href={href(topic ? subject.href : paths.subjects)}
+        >{t(topic ? "backSubject" : "backSubjects")}</a
       >
     </div>
     {
       !topic && (
         <section>
-          <h2>세부 학문</h2>
+          <h2>{t("topics")}</h2>
           {topics.length > 0 ? (
             <ul>
               {topics.map((item) => (
                 <li>
-                  <a href={item.href}>{item.name}</a>
+                  <a href={href(item.href)} lang="ko" dir="ltr">
+                    {item.name}
+                  </a>
                 </li>
               ))}
             </ul>
           ) : (
-            <p>등록된 세부 학문이 없습니다.</p>
+            <p>{t("noTopics")}</p>
           )}
         </section>
       )
     }
     <section>
-      <h2>등록된 학습 과정</h2>
+      <h2>{t("registeredCourses")}</h2>
       {
         courses.length > 0 ? (
           <>
-            <p>
-              과정 개요를 열람할 수 있습니다. 정식 단원은 개설 준비 중입니다.
-            </p>
+            <p>{t("outlinesOnly")}</p>
             <ul class="ds-list-rows">
               {courses.slice(0, pageSize).map((item) => (
                 <CatalogRow {item} />
               ))}
             </ul>
-            <a href={paths.courses + "?" + filter}>이 분야 과정 전체 보기</a>
+            <a href={href(paths.courses + "?" + filter)}>
+              {t("coursesInSubject")}
+            </a>
           </>
         ) : (
-          <Notice state="empty">
-            <p>학습 자료 준비 중입니다. 현재 등록된 과정이 없습니다.</p>
+          <Notice state="empty" label={t("comingSoon")}>
+            <p>{t("materialsPending")}</p>
           </Notice>
         )
       }
     </section>
     <section>
-      <h2>지원 학습 수준</h2>
+      <h2>{t("supportedLevels")}</h2>
       <p>
         {
           supported.length
-            ? supported.map(levelLabel).join(" / ")
-            : "공개된 과정 수준이 없습니다."
+            ? supported.map((level) => entryLevel(level, locale, t)).join(" / ")
+            : t("noLevels")
         }
       </p>
     </section>
     <section>
-      <h2>관련 학문</h2>
+      <h2>{t("relatedSubjects")}</h2>
       {
         subject.related.some((id) => catalog.subjectsById.has(id)) ? (
           <ul>
@@ -121,14 +132,16 @@ const crumbs = [
                 item
                   ? [
                       <li>
-                        <a href={item.href}>{item.name}</a>
+                        <a href={href(item.href)} lang="ko" dir="ltr">
+                          {item.name}
+                        </a>
                       </li>,
                     ]
                   : [],
               )}
           </ul>
         ) : (
-          <p>등록된 관련 학문이 없습니다.</p>
+          <p>{t("noRelatedSubjects")}</p>
         )
       }
     </section>

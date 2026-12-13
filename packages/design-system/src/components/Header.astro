@@ -12,6 +12,16 @@ interface Props {
   current?: string;
   searchAction?: string;
   searchLabel?: string;
+  labels?: Record<
+    | "free"
+    | "brand"
+    | "search"
+    | "searchButton"
+    | "dashboard"
+    | "login"
+    | "navigation",
+    string
+  >;
 }
 const {
   home,
@@ -21,6 +31,7 @@ const {
   links,
   current,
   searchAction,
+  labels,
   searchLabel = "과목, 개념, 학습 과정 검색",
 } = Astro.props;
 const SearchContainer = searchAction ? "form" : "div";
@@ -29,11 +40,15 @@ const SearchContainer = searchAction ? "form" : "div";
 <header class="ds-header">
   <div class="ds-utility ds-meta">
     <div class="ds-wrap">
-      <span class="ds-utility-label">무료 온라인 학습 자료</span>
+      <span class="ds-utility-label"
+        >{labels?.free ?? "무료 온라인 학습 자료"}</span
+      >
       <div class="ds-flex">
-        <a href={settings}>표시 언어 <span lang="ko">한국어</span></a>
-        <a href={settings}>국가·지역 국제 공통</a>
-        <a href={settings}>설정</a>
+        <slot name="utility"
+          ><a href={settings}>표시 언어 <span lang="ko">한국어</span></a>
+          <a href={settings}>국가·지역 국제 공통</a>
+          <a href={settings}>설정</a></slot
+        >
       </div>
     </div>
   </div>
@@ -49,9 +64,9 @@ const SearchContainer = searchAction ? "form" : "div";
           stroke="currentColor"
           stroke-width="1.6"></path>
       </svg>
-      모두의 배움
+      {labels?.brand ?? "모두의 배움"}
     </a>
-    <div role="search" aria-label="통합 검색">
+    <div role="search" aria-label={labels?.search ?? "통합 검색"}>
       <SearchContainer class="ds-search" action={searchAction}>
         <label class="ds-sr-only" for="global-search">{searchLabel}</label>
         <input
@@ -64,7 +79,7 @@ const SearchContainer = searchAction ? "form" : "div";
         <button
           class="ds-button ds-button--icon"
           type="submit"
-          aria-label="검색"
+          aria-label={labels?.searchButton ?? "검색"}
           disabled={!searchAction}
         >
           <svg
@@ -89,11 +104,11 @@ const SearchContainer = searchAction ? "form" : "div";
       }
     </div>
     <div class="ds-flex ds-account">
-      <a href={dashboard}>나의 학습방</a>
-      <a class="ds-button" href={login}>로그인</a>
+      <a href={dashboard}>{labels?.dashboard ?? "나의 학습방"}</a>
+      <a class="ds-button" href={login}>{labels?.login ?? "로그인"}</a>
     </div>
   </div>
-  <nav class="ds-nav" aria-label="주요 메뉴">
+  <nav class="ds-nav" aria-label={labels?.navigation ?? "주요 메뉴"}>
     <div class="ds-wrap">
       <ul>
         {

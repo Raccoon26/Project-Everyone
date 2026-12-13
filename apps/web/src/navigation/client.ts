@@ -1,7 +1,16 @@
+import { entryLabel, entryLevel } from "./catalog-messages.ts";
+import {
+  translator,
+  resultMessage,
+  type Messages,
+} from "../../../../packages/localization/src/messages.ts";
+import {
+  localePath,
+  routeLocale,
+} from "../../../../packages/localization/src/routes.ts";
+
 import {
   entryIsSafe,
-  itemLabel,
-  itemMeta,
   readQuery,
   queryUrl,
   selectEntries,
@@ -22,13 +31,18 @@ export function mountCatalog(root: HTMLElement) {
 
   const index: unknown = parseIndex(root.dataset.index);
   const path = root.dataset.path;
+  const locale = document.documentElement.lang;
+  const prefix = routeLocale(location.pathname);
+  const t = translator(
+    locale,
+    (parseIndex(root.dataset.messages) as Messages | null) ?? {},
+  );
   if (
     !Array.isArray(index) ||
     !index.every(entryIsSafe) ||
     (path !== paths.home && path !== paths.courses && path !== paths.search)
   ) {
-    status.textContent =
-      "현재 탐색 데이터를 확인할 수 없습니다. 새로고침하거나 상단의 전체 학문 분야 링크를 이용하세요.";
+    status.textContent = t("invalidIndex");
     return;
   }
 
@@ -86,35 +100,42 @@ export function mountCatalog(root: HTMLElement) {
     if (search && globalSearch) globalSearch.value = filters.q;
 
     warning.textContent = [
-      truncated && "검색어는 처음 120자까지만 사용합니다.",
-      invalid && "알 수 없는 검색 또는 필터 값은 기본값으로 처리했습니다.",
+      truncated && t("truncated"),
+      invalid && t("invalidOptions"),
     ]
       .filter(Boolean)
       .join(" ");
     status.textContent = awaitingQuery
-      ? "검색어를 입력하세요."
-      : (search ? "검색 결과 " : "과정 ") +
-        data.total +
-        "건 · " +
-        data.page +
-        "/" +
-        data.pages +
-        " 페이지";
+      ? t("enterQuery")
+      : t(resultMessage(locale, search, data.total), {
+          count: data.total,
+          page: data.page,
+          pages: data.pages,
+        });
     empty.hidden = awaitingQuery || data.total !== 0;
-    empty.textContent = search
-      ? "검색 결과가 없습니다. 다른 검색어를 사용하거나 필터를 초기화하세요."
-      : "조건에 맞는 과정이 없습니다. 필터를 초기화하거나 다른 수준을 선택하세요.";
+    empty.textContent = search ? t("noResults") : t("noMatches");
 
     const fragment = document.createDocumentFragment();
     for (const item of visible) {
       const node = row.content.cloneNode(true) as DocumentFragment;
       const link = node.querySelector<HTMLAnchorElement>("[data-entry-link]");
       if (link) {
-        link.href = item.href;
+        link.href = localePath(item.href, prefix);
         link.textContent = item.title;
       }
-      setText(node, "[data-entry-label]", itemLabel(item));
-      setText(node, "[data-entry-meta]", itemMeta(item));
+      setText(node, "[data-entry-label]", entryLabel(item, t));
+      setText(
+        node,
+        "[data-entry-context]",
+        [item.subjectName, item.topicName].filter(Boolean).join(" · "),
+      );
+      setText(
+        node,
+        "[data-entry-meta]",
+        item.level === undefined
+          ? ""
+          : " · " + entryLevel(item.level, locale, t),
+      );
       setText(node, "[data-entry-intro]", item.intro);
       fragment.append(node);
     }
@@ -122,16 +143,15 @@ export function mountCatalog(root: HTMLElement) {
     results.hidden = visible.length === 0;
     pagination.replaceChildren();
     if (!awaitingQuery) {
-      if (data.page > 1) addPage("이전 페이지", data.page - 1, filters);
-      if (data.page < data.pages)
-        addPage("다음 페이지", data.page + 1, filters);
+      if (data.page > 1) addPage(t("previous"), data.page - 1, filters);
+      if (data.page < data.pages) addPage(t("next"), data.page + 1, filters);
     }
     pagination.hidden = pagination.children.length === 0;
   };
 
   const addPage = (label: string, page: number, filters: Query) => {
     const link = document.createElement("a");
-    link.href = queryUrl(path, { ...filters, page });
+    link.href = queryUrl(localePath(path, prefix), { ...filters, page });
     link.textContent = label;
     link.addEventListener("click", (event) => {
       if (!isPlainClick(event)) return;
@@ -161,14 +181,14 @@ export function mountCatalog(root: HTMLElement) {
     for (const [key, value] of new FormData(form))
       if (typeof value === "string" && value) values.set(key, value);
     const raw = values.toString();
-    update(path + (raw ? "?" + raw : ""));
+    update(localePath(path, prefix) + (raw ? "?" + raw : ""));
   });
   form
     .querySelector<HTMLAnchorElement>("[data-reset-catalog]")
     ?.addEventListener("click", (event) => {
       if (!isPlainClick(event)) return;
       event.preventDefault();
-      update(path);
+      update(localePath(path, prefix));
       query?.focus();
     });
 }

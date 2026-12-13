@@ -7,6 +7,6 @@ const props = Astro.props;
 
 <DisciplineList {...props} />
 <details class="ds-mobile-sidebar">
-  <summary>학문 분야 메뉴</summary>
+  <summary>{props.labels?.mobile ?? "학문 분야 메뉴"}</summary>
   <DisciplineList {...props} />
 </details>

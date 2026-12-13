@@ -58,6 +58,13 @@ test("filters and pagination retain URL state across reload, back and forward wi
   page,
 }) => {
   await page.goto("/courses/");
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => performance.getEntriesByName("portal-language-resolved").length,
+      ),
+    )
+    .toBe(1);
   const requestUrls: string[] = [];
   page.on("request", (request) => requestUrls.push(request.url()));
   const form = page.locator("[data-catalog-form]");
@@ -198,6 +205,7 @@ test("mobile navigation, theme and missing storage are usable without a service"
   browserName,
 }) => {
   const context = await browser.newContext({
+    locale: "ko-KR",
     baseURL,
     viewport: { width: 390, height: 820 },
     hasTouch: true,
@@ -244,6 +252,7 @@ test("no JS retains the browsable catalog, pagination and recovery guidance", as
   baseURL,
 }) => {
   const context = await browser.newContext({
+    locale: "ko-KR",
     baseURL,
     javaScriptEnabled: false,
   });

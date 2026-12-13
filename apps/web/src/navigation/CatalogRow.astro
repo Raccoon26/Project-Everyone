@@ -1,16 +1,37 @@
 ---
-import { itemMeta, itemLabel, type Entry } from "./query.ts";
+import type { Entry } from "./query.ts";
+import { localize } from "./localized.ts";
+import { entryLabel, entryLevel } from "./catalog-messages.ts";
 interface Props {
   item?: Entry;
 }
 const { item } = Astro.props;
+const { t, locale, href } = await localize(Astro.url.pathname);
 ---
 
 <li class="portal-row">
-  <div data-entry-label class="portal-mark">{item && itemLabel(item)}</div>
+  <div data-entry-label class="portal-mark">{item && entryLabel(item, t)}</div>
   <div class="portal-row-content">
-    <p data-entry-meta class="ds-meta">{item && itemMeta(item)}</p>
-    <h3><a data-entry-link href={item?.href}>{item?.title}</a></h3>
-    <p data-entry-intro>{item?.intro}</p>
+    <p class="ds-meta">
+      <bdi data-entry-context lang="ko"
+        >{
+          item && [item.subjectName, item.topicName].filter(Boolean).join(" · ")
+        }</bdi
+      >
+      <span data-entry-meta
+        >{
+          item?.level !== undefined && " · " + entryLevel(item.level, locale, t)
+        }</span
+      >
+    </p>
+    <h3>
+      <a
+        data-entry-link
+        href={item ? href(item.href) : undefined}
+        lang="ko"
+        dir="ltr">{item?.title}</a
+      >
+    </h3>
+    <p data-entry-intro lang="ko" dir="ltr">{item?.intro}</p>
   </div>
 </li>

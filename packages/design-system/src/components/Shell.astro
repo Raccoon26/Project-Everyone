@@ -10,6 +10,7 @@ interface Props {
   ad?: Omit<AdContext, "layout">;
   lang?: string;
   dir?: "ltr" | "rtl";
+  skipLabel?: string;
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   ad,
   lang = "ko",
   dir = "ltr",
+  skipLabel = "본문으로 건너뛰기",
 } = Astro.props;
 const showAd = ad && canShowAd({ ...ad, layout }) && Astro.slots.has("ad");
 ---
@@ -29,6 +31,7 @@ const showAd = ad && canShowAd({ ...ad, layout }) && Astro.slots.has("ad");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Project Everyone</title>
+    <slot name="metadata" />
     <script is:inline define:vars={{ themeStorageKey, themes }}>
       try {
         const theme = localStorage.getItem(themeStorageKey);
@@ -40,7 +43,7 @@ const showAd = ad && canShowAd({ ...ad, layout }) && Astro.slots.has("ad");
     </script>
   </head>
   <body>
-    <a class="ds-skip" href="#main-content">본문으로 건너뛰기</a>
+    <a class="ds-skip" href="#main-content">{skipLabel}</a>
     <slot name="header" />
     <main id="main-content" class="ds-wrap ds-main" tabindex="-1">
       <slot name="breadcrumb" />

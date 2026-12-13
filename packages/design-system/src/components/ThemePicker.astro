@@ -1,14 +1,21 @@
 ---
+interface Props {
+  labels?: Record<
+    "theme" | "light" | "dark" | "system" | "contrast" | "unsaved",
+    string
+  >;
+}
+const { labels } = Astro.props;
 const choices = [
-  { value: "light", name: "라이트" },
-  { value: "dark", name: "다크" },
-  { value: "system", name: "시스템" },
-  { value: "contrast", name: "고대비" },
+  { value: "light", name: labels?.light ?? "라이트" },
+  { value: "dark", name: labels?.dark ?? "다크" },
+  { value: "system", name: labels?.system ?? "시스템" },
+  { value: "contrast", name: labels?.contrast ?? "고대비" },
 ];
 ---
 
 <label class="ds-flex">
-  화면 테마
+  {labels?.theme ?? "화면 테마"}
   <select class="ds-control" data-theme-picker>
     {
       choices.map(({ value, name }) => (
@@ -19,7 +26,14 @@ const choices = [
     }
   </select>
 </label>
-<p class="ds-meta" role="status" data-theme-storage-status hidden></p>
+<p
+  class="ds-meta"
+  role="status"
+  data-theme-storage-status
+  data-unsaved={labels?.unsaved}
+  hidden
+>
+</p>
 <script>
   import { normalizeTheme, themeStorageKey } from "../theme.ts";
   function selectTheme(value: unknown) {
@@ -47,6 +61,7 @@ const choices = [
         if (status) {
           status.hidden = false;
           status.textContent =
+            status.dataset.unsaved ??
             "테마를 이 탭에 적용했습니다. 브라우저 저장소를 사용할 수 없어 다음 방문에는 복원되지 않습니다.";
         }
       }

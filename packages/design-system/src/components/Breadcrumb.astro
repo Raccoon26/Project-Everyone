@@ -1,15 +1,16 @@
 ---
 interface Props {
-  items: { label: string; href?: string }[];
+  items: { label: string; href?: string; lang?: string }[];
+  label?: string;
 }
-const { items } = Astro.props;
+const { items, label = "현재 위치" } = Astro.props;
 ---
 
-<nav class="ds-breadcrumb ds-meta" aria-label="현재 위치">
+<nav class="ds-breadcrumb ds-meta" aria-label={label}>
   <ol class="ds-flex">
     {
-      items.map(({ label, href }, index) => (
-        <li>
+      items.map(({ label, href, lang }, index) => (
+        <li lang={lang}>
           {index === items.length - 1 ? (
             <span aria-current="page">{label}</span>
           ) : href ? (

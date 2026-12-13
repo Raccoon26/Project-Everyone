@@ -1,44 +1,144 @@
 ---
+import RegionalStatus from "../navigation/RegionalStatus.astro";
 import ProductShell from "../navigation/ProductShell.astro";
 import { paths } from "../navigation/paths.ts";
-import { preferences } from "../navigation/preferences.ts";
+import { availableUiLanguages, localize } from "../navigation/localized.ts";
+import {
+  regions,
+  userFields,
+} from "../../../../packages/localization/src/preferences.ts";
+import { formats } from "../../../../packages/localization/src/messages.ts";
+import { languageRegistry } from "../../../../packages/localization/src/routes.ts";
+const { locale, t, href } = await localize(Astro.url.pathname);
+const { region } = formats(locale);
+const available = availableUiLanguages();
+const languages = Object.keys(languageRegistry).map((tag) => ({
+  tag,
+  name: formats(tag).language(tag),
+}));
+const countries = regions.countries
+  .map((code) => ({ code, name: region(code) }))
+  .sort((a, b) => a.name.localeCompare(b.name, locale));
 ---
 
 <ProductShell
-  title="언어·지역 및 이용 설정"
+  title={t("settingsTitle")}
   layout="dashboard"
-  crumbs={[{ label: "이용 설정" }]}
+  crumbs={[{ label: t("settings") }]}
 >
   <div class="ds-stack">
     <div class="portal-title">
-      <h1>언어·지역 및 이용 설정</h1><p>
-        언어와 국가·교육과정은 서로 독립적인 설정으로 제공할 예정입니다.
-      </p>
+      <h1>{t("settingsTitle")}</h1><p>{t("independent")}</p>
     </div>
-    <section>
-      <h2>언어·지역 설정 준비 상태</h2>
+    <form class="ds-stack" data-localization-form inert aria-disabled="true">
+      <p class="ds-meta" id="language-help">{t("languageHelp")}</p>
+      <p class="ds-meta" id="scope-help">{t("scopeHelp")}</p>
       <dl class="portal-settings">
         {
-          Object.entries(preferences).map(([key, label]) => (
+          userFields.map((field) => (
             <>
-              <>
-                <dt>{label}</dt>
-                <dd>
-                  {key === "displayLocale"
-                    ? "한국어 · 추가 언어 설정 준비 중"
-                    : "준비 중"}
-                </dd>
-              </>
+              <dt>
+                <label for={"preference-" + field}>{t(field)}</label>
+              </dt>
+              <dd>
+                <select
+                  id={"preference-" + field}
+                  class="ds-control"
+                  name={field}
+                  aria-describedby={
+                    field.endsWith("Locale") ? "language-help" : "scope-help"
+                  }
+                  disabled={[
+                    "subdivision",
+                    "curriculumId",
+                    "curriculumYear",
+                  ].includes(field)}
+                >
+                  {field !== "displayLocale" && (
+                    <option value="">
+                      {field === "country" ? t("international") : t("unset")}
+                    </option>
+                  )}
+                  {field.endsWith("Locale") &&
+                    languages.map(({ tag, name }) => (
+                      <option
+                        value={tag}
+                        lang={tag}
+                        selected={field === "displayLocale" && tag === locale}
+                        disabled={
+                          field === "displayLocale" && !available.includes(tag)
+                        }
+                      >
+                        {name}
+                      </option>
+                    ))}
+                  {field === "country" &&
+                    countries.map(({ code, name }) => (
+                      <option value={code}>{name}</option>
+                    ))}
+                </select>
+              </dd>
             </>
           ))
         }
       </dl>
-    </section>
-    <section>
-      <h2>화면 테마</h2>
-      <p>라이트, 다크, 시스템 및 고대비 화면을 선택할 수 있습니다.</p>
-      <a href="#portal-theme">화면 테마 선택으로 이동</a>
-    </section>
-    <a href={paths.home}>학습 과정으로 돌아가기</a>
+      <p
+        class="ds-meta"
+        role="status"
+        data-region-status
+        data-no-subdivisions={t("noSubdivisions")}
+        data-no-curricula={t("noCurricula")}
+      >
+        {t("noCurricula")}
+      </p>
+      <RegionalStatus {t} {locale} />
+      <label class="ds-flex"
+        ><input
+          type="checkbox"
+          name="autoEnabled"
+          checked
+          aria-describedby="auto-help"
+        />{t("auto")}</label
+      >
+      <p class="ds-meta" id="auto-help">{t("autoHelp")}</p>
+      <div>
+        <button
+          class="ds-button"
+          type="button"
+          data-reset-automatic
+          aria-describedby="reset-help">{t("resetAuto")}</button
+        >
+      </div>
+      <p class="ds-meta" id="reset-help">{t("resetHelp")}</p>
+      <p
+        role="status"
+        aria-live="polite"
+        data-preference-status
+        data-saved={t("saved")}
+        data-unsaved={t("unsaved")}
+        data-adjusted={t("scopeAdjusted")}
+        data-reset={t("resetDone")}
+      >
+      </p>
+    </form>
+    <details>
+      <summary>{t("languages")}</summary>
+      <ul>
+        {
+          languages.map(({ tag, name }) => (
+            <li>
+              <bdi lang={tag}>{name}</bdi> ·{" "}
+              {t(
+                languageRegistry[tag]?.status === "UI_AVAILABLE"
+                  ? "languageAvailable"
+                  : "languagePending",
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+    <a href="#portal-theme">{t("theme")}</a>
+    <a href={href(paths.home)}>{t("home")}</a>
   </div>
 </ProductShell>

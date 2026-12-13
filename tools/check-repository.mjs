@@ -145,11 +145,21 @@ assert.deepEqual(
   "Incomplete DEV-03 trace",
 );
 console.log("DEV-03 content trace: " + dev03.length + " instruction sections");
+const dev04 = JSON.parse(read("docs/localization/requirements-trace.json"));
+assert.deepEqual(
+  dev04.map(({ section }) => section),
+  Array.from({ length: 33 }, (_, index) => index),
+  "Incomplete DEV-04 trace",
+);
+console.log(
+  "DEV-04 localization trace: " + dev04.length + " instruction sections",
+);
 for (const row of [
   ...manifest.baseline,
   ...manifest.dev00,
   ...dev02,
   ...dev03,
+  ...dev04,
 ]) {
   assert(row.summary.trim() && row.evidence.length, "Empty requirements trace");
   for (const { path, marker } of row.evidence) {

@@ -1,8 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
 const port = Number(process.env.FOUNDATION_PORT ?? "4381");
-if (!Number.isInteger(port) || port < 1024 || port > 65533) {
-  throw new Error("FOUNDATION_PORT must be an integer from 1024 to 65533");
+if (!Number.isInteger(port) || port < 1024 || port > 65532) {
+  throw new Error("FOUNDATION_PORT must be an integer from 1024 to 65532");
 }
 
 const browsers = ["chromium", "firefox", "webkit"] as const;
@@ -19,22 +19,29 @@ export default defineConfig({
         browserName === "chromium"
           ? ["**/design-system.spec.ts", "**/foundation.spec.ts"]
           : "**/design-system.spec.ts",
-      use: { browserName, baseURL: baseURL(0) },
+      use: { browserName, locale: "ko-KR", baseURL: baseURL(0) },
     })),
     ...browsers.map((browserName) => ({
       name: `portal-${browserName}`,
       testMatch: "**/web-navigation.spec.ts",
-      use: { browserName, baseURL: baseURL(1) },
+      use: { browserName, locale: "ko-KR", baseURL: baseURL(1) },
     })),
     {
       name: "navigation-fixture",
       testMatch: "**/navigation-fixture.spec.ts",
-      use: { browserName: "chromium", baseURL: baseURL(2) },
+      use: { browserName: "chromium", locale: "ko-KR", baseURL: baseURL(2) },
     },
+    ...browsers.map((browserName) => ({
+      name: "localization-" + browserName,
+      testMatch: "**/localization.spec.ts",
+      use: { browserName, locale: "ko-KR", baseURL: baseURL(3) },
+    })),
   ],
-  webServer: ["review", "product", "fixture"].map((mode, offset) => ({
-    command: `node tools/design-review-server.mjs ${port + offset} ${mode}`,
-    url: baseURL(offset),
-    reuseExistingServer: false,
-  })),
+  webServer: ["review", "product", "fixture", "locales"].map(
+    (mode, offset) => ({
+      command: `node tools/design-review-server.mjs ${port + offset} ${mode}`,
+      url: baseURL(offset),
+      reuseExistingServer: false,
+    }),
+  ),
 });

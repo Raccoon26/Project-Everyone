@@ -92,3 +92,61 @@
   color: var(--color-text-secondary);
   background: var(--color-surface);
 }
+
+.portal-language-menu {
+  position: relative;
+}
+.portal-language-menu summary {
+  cursor: pointer;
+}
+.portal-language-menu summary bdi,
+[data-current-region] {
+  margin-inline-start: 0.35em;
+}
+.portal-language-options {
+  position: absolute;
+  inset-inline-start: 0;
+  z-index: 3;
+  min-inline-size: 8rem;
+  max-block-size: 16rem;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.portal-language-options a {
+  display: block;
+  padding: 0.4rem 0.6rem;
+}
+.portal-settings select {
+  max-inline-size: 100%;
+}
+.portal-settings dt {
+  background: var(--color-surface);
+}
+.portal-settings dd {
+  min-inline-size: 0;
+}
+
+.portal-settings {
+  display: grid;
+  grid-template-columns: clamp(6.5rem, 30%, 12rem) minmax(0, 1fr);
+  border: var(--border-width) solid var(--color-border);
+  margin: 0;
+}
+.portal-settings :is(dt, dd) {
+  display: flex;
+  align-items: center;
+  border-block-end: var(--border-width) solid var(--color-border);
+  padding: var(--space-2);
+  margin: 0;
+}
+.portal-settings dt {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.portal-settings dd {
+  min-inline-size: 0;
+}
+.portal-settings :nth-last-child(-n + 2) {
+  border-block-end: 0;
+}

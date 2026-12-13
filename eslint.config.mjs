@@ -8,6 +8,7 @@ export default [
       "**/dist/**",
       "**/dist-review/**",
       "**/dist-navigation-fixture/**",
+      "**/dist-locale-preview/**",
       "**/.astro/**",
       "test-results/**",
     ],

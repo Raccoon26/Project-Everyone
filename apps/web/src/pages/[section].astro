@@ -4,70 +4,42 @@ import type { Layout } from "@project-everyone/design-system/layout";
 import ProductShell from "../navigation/ProductShell.astro";
 import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { paths } from "../navigation/paths.ts";
-
+import { localize } from "../navigation/localized.ts";
+import type { MessageKey } from "../../../../packages/localization/src/messages.ts";
 export const getStaticPaths = (() => {
-  const pages: {
-    path: string;
-    title: string;
-    layout: Layout;
-    message: string;
-  }[] = [
-    {
-      path: paths.practice,
-      title: "문제 풀이",
-      layout: "assessment",
-      message: "문제와 해설 검토가 끝나면 연습 자료를 제공합니다.",
-    },
-    {
-      path: paths.laboratory,
-      title: "가상 실험실",
-      layout: "lab",
-      message: "시뮬레이션과 대체 학습 자료를 준비 중입니다.",
-    },
-    {
-      path: paths.exams,
-      title: "시험 대비",
-      layout: "assessment",
-      message: "모의시험과 국가별 시험 자료를 준비 중입니다.",
-    },
-    {
-      path: paths.dashboard,
-      title: "나의 학습방",
-      layout: "dashboard",
-      message: "기기 내 학습 기록, 통계 및 복습 관리는 준비 중입니다.",
-    },
-    {
-      path: paths.teachers,
-      title: "교사·교육기관",
-      layout: "institution",
-      message:
-        "교육기관에서 무료로 학습 자료를 활용할 수 있도록 준비하고 있습니다. 교재·시험지 제작과 과제 공유 기능은 준비 중입니다.",
-    },
-    {
-      path: paths.login,
-      title: "로그인",
-      layout: "login",
-      message:
-        "계정 로그인과 동기화는 준비 중입니다. 회원가입 없이 학문과 과정을 둘러볼 수 있습니다.",
-    },
+  const pages: [string, MessageKey, Layout, MessageKey][] = [
+    [paths.practice, "practice", "assessment", "practicePending"],
+    [paths.laboratory, "lab", "lab", "labPending"],
+    [paths.exams, "exams", "assessment", "examsPending"],
+    [paths.dashboard, "dashboard", "dashboard", "dashboardPending"],
+    [paths.teachers, "teachers", "institution", "teachersPending"],
+    [paths.login, "login", "login", "loginPending"],
   ];
-  return pages.map((item) => ({
-    params: { section: item.path.slice(1, -1) },
-    props: item,
+  return pages.map(([path, title, layout, message]) => ({
+    params: { section: path.slice(1, -1) },
+    props: { path, title, layout, message },
   }));
 }) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { path, title, layout, message } = Astro.props;
+const { t, href } = await localize(Astro.url.pathname);
 ---
 
-<ProductShell {title} {layout} current={path} crumbs={[{ label: title }]}>
+<ProductShell
+  title={t(title)}
+  {layout}
+  current={path}
+  crumbs={[{ label: t(title) }]}
+>
   <div class="ds-stack">
-    <h1>{title}</h1><Notice state="empty" label="준비 중"
-      ><p>{message}</p></Notice
+    <h1>{t(title)}</h1><Notice state="empty" label={t("comingSoon")}
+      ><p>{t(message)}</p></Notice
     >
-    <nav class="ds-flex" aria-label="이용 가능한 탐색">
-      <a class="ds-button" href={paths.subjects}>전체 학문 분야</a>
-      <a class="ds-button" href={paths.courses}>등록된 과정</a>
+    <nav class="ds-flex" aria-label={t("availableNavigation")}>
+      <a class="ds-button" href={href(paths.subjects)}>{t("allSubjects")}</a>
+      <a class="ds-button" href={href(paths.courses)}
+        >{t("registeredCourses")}</a
+      >
     </nav>
   </div>
 </ProductShell>

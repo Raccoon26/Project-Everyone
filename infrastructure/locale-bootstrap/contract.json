@@ -1,0 +1,9 @@
+{
+  "account_id": "9632c3fc47f622a31e7f55f0a76bd788",
+  "assets": {
+    "directory": "apps/web/dist",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/locale-bootstrap"]
+  },
+  "main": "infrastructure/locale-bootstrap/worker.ts"
+}

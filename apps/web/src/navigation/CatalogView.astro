@@ -2,13 +2,15 @@
 import CatalogRow from "./CatalogRow.astro";
 import { catalog } from "./data.ts";
 import { coursePagePath } from "./paths.ts";
-import { levelLabel, levels } from "./levels.ts";
+import { levels } from "./levels.ts";
 import {
   maxQueryLength,
   readQuery,
   selectEntries,
   type Entry,
 } from "./query.ts";
+import { entryLevel, interactiveCatalogKeys } from "./catalog-messages.ts";
+import { localize } from "./localized.ts";
 
 interface Props {
   entries: Entry[];
@@ -17,10 +19,14 @@ interface Props {
   page?: number;
 }
 const { entries, mode, path, page = 1 } = Astro.props;
+const { t, href, locale, messages } = await localize(Astro.url.pathname);
 const search = mode === "search";
 const start = selectEntries(
   entries,
   readQuery(new URLSearchParams(), entries, page).filters,
+);
+const clientMessages = Object.fromEntries(
+  interactiveCatalogKeys.map((key) => [key, messages[key]]),
 );
 ---
 
@@ -31,17 +37,18 @@ const start = selectEntries(
   data-mode={mode}
   data-path={path}
   data-page={page}
+  data-messages={JSON.stringify(clientMessages)}
 >
   <form
     class="portal-filters"
     data-catalog-form
-    action={path}
+    action={href(path)}
     method="get"
     inert
     aria-disabled="true"
   >
     <div class="portal-filter-row">
-      <label for="catalog-query">{search ? "검색어" : "과정 이름"}</label>
+      <label for="catalog-query">{t(search ? "query" : "courseName")}</label>
       <div>
         <input
           id="catalog-query"
@@ -49,35 +56,36 @@ const start = selectEntries(
           type="search"
           name="q"
           maxlength={maxQueryLength}
-          placeholder={search
-            ? "학문 분야, 세부 학문, 과정"
-            : "과정 이름이나 키워드"}
+          placeholder={t(search ? "searchField" : "courseField")}
         />
       </div>
     </div>
     <div class="portal-filter-row">
-      <span>학문과 수준</span>
+      <span>{t("levelGroup")}</span>
       <div class="ds-flex">
         <label class="ds-flex"
-          >학문 분야
+          >{t("subjects")}
           <select class="ds-control" name="subject">
-            <option value="">전체</option>
+            <option value="">{t("all")}</option>
             {
               catalog.subjects.map((item) => (
-                <option value={item.slug}>{item.name}</option>
+                <option value={item.slug} lang="ko">
+                  {item.name}
+                </option>
               ))
             }
           </select>
         </label>
         <label class="ds-flex"
-          >세부 학문
+          >{t("topics")}
           <select class="ds-control" name="topic">
-            <option value="">전체</option>
+            <option value="">{t("all")}</option>
             {
               catalog.topics.map((item) => (
                 <option
                   value={item.subjectSlug + "/" + item.slug}
                   data-subject={item.subjectSlug}
+                  lang="ko"
                 >
                   {item.name}
                 </option>
@@ -86,12 +94,14 @@ const start = selectEntries(
           </select>
         </label>
         <label class="ds-flex"
-          >학습 수준
+          >{t("level")}
           <select class="ds-control" name="level">
-            <option value="">전체</option>
+            <option value="">{t("all")}</option>
             {
               levels.map((_, level) => (
-                <option value={String(level)}>{levelLabel(level)}</option>
+                <option value={String(level)}>
+                  {entryLevel(level, locale, t)}
+                </option>
               ))
             }
           </select>
@@ -99,32 +109,40 @@ const start = selectEntries(
       </div>
     </div>
     <div class="portal-filter-row">
-      <span>정렬 및 적용</span>
+      <span>{t("sortApply")}</span>
       <div class="ds-flex">
         <label class="ds-flex"
-          >정렬
-          <select class="ds-control" name="sort"
-            ><option value="">기본순</option><option value="name">이름순</option
-            ><option value="level">수준순</option></select
-          >
+          >{t("sort")}
+          <select class="ds-control" name="sort">
+            <option value="">{t("defaultOrder")}</option><option value="name"
+              >{t("sortName")}</option
+            ><option value="level">{t("sortLevel")}</option>
+          </select>
         </label>
         <button class="ds-button ds-button--primary" type="submit"
-          >{search ? "결과 검색" : "필터 적용"}</button
+          >{t(search ? "runSearch" : "apply")}</button
         >
-        <a class="ds-button" href={path} data-reset-catalog>필터 초기화</a>
+        <a class="ds-button" href={href(path)} data-reset-catalog
+          >{t("resetFilters")}</a
+        >
       </div>
     </div>
   </form>
   <div class="ds-flex portal-list-heading">
-    <h2>{search ? "검색 결과" : "등록된 학습 과정"}</h2>
+    <h2>{t(search ? "searchResults" : "registeredCourses")}</h2>
     <p class="ds-meta" role="status" aria-atomic="true" data-catalog-status>
       {
         search
-          ? "검색을 사용할 수 없으면 페이지를 새로고침하거나 학문 분야를 탐색하세요."
-          : `과정 ${start.total}건 · ${start.page}/${start.pages} 페이지 · 필터가 작동하지 않으면 새로고침하세요.`
+          ? t("initialSearch")
+          : t("initialCourses", {
+              count: start.total,
+              page: start.page,
+              pages: start.pages,
+            })
       }
     </p>
   </div>
+  {locale !== "ko" && <p class="ds-meta">{t("sourceFallback")}</p>}
   <p class="ds-field-error" role="status" data-catalog-warning></p>
   <ul
     class="ds-list-rows"
@@ -139,31 +157,31 @@ const start = selectEntries(
     data-catalog-empty
     hidden={search || start.items.length > 0}
   >
-    등록된 과정이 없습니다.
+    {t("noCourses")}
   </p>
   <nav
     class="ds-pager ds-flex portal-pagination"
-    aria-label="목록 페이지 탐색"
+    aria-label={t("pagination")}
     data-catalog-pages
     hidden={search || start.pages <= 1}
   >
     {
       start.page > 1 && (
         <a
-          href={coursePagePath(start.page - 1)}
+          href={href(coursePagePath(start.page - 1))}
           data-page-number={start.page - 1}
         >
-          이전 페이지
+          {t("previous")}
         </a>
       )
     }
     {
       start.page < start.pages && (
         <a
-          href={coursePagePath(start.page + 1)}
+          href={href(coursePagePath(start.page + 1))}
           data-page-number={start.page + 1}
         >
-          다음 페이지
+          {t("next")}
         </a>
       )
     }

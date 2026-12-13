@@ -1,3 +1,4 @@
+import localeWorker from "../infrastructure/locale-bootstrap/worker.ts";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -11,6 +12,9 @@ export const productRoot = fileURLToPath(
 );
 const fixtureRoot = fileURLToPath(
   new URL("../apps/web/dist-navigation-fixture", import.meta.url),
+);
+export const localePreviewRoot = fileURLToPath(
+  new URL("../apps/web/dist-locale-preview", import.meta.url),
 );
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -46,6 +50,26 @@ function resolveAsset(root, input) {
 
 export function createReviewServer(root = reviewRoot) {
   return createServer(async (request, response) => {
+    const requestPath = new URL(request.url ?? "/", "http://127.0.0.1")
+      .pathname;
+    if (
+      requestPath === "/api/locale-bootstrap" &&
+      (root === productRoot || root === localePreviewRoot)
+    ) {
+      const local = new globalThis.Request(
+        "http://127.0.0.1/api/locale-bootstrap",
+        { method: request.method },
+      );
+      const output = localeWorker.fetch(
+        Object.assign(local, {
+          cf: { country: process.env.LOCALE_MOCK_COUNTRY },
+        }),
+      );
+      response
+        .writeHead(output.status, Object.fromEntries(output.headers))
+        .end(await output.text());
+      return;
+    }
     try {
       const path = resolveAsset(root, request.url ?? "/");
       if (!path) throw new Error("Static path unavailable");
@@ -57,7 +81,15 @@ export function createReviewServer(root = reviewRoot) {
         })
         .end(body);
     } catch {
-      const body = await readFile(resolve(root, "404.html")).catch(() => "404");
+      const segment = requestPath.split("/")[1] ?? "";
+      const localError = /^[a-z]{2,3}(?:-[a-z]{4})?$/.test(segment)
+        ? await readFile(resolve(root, segment, "404.html")).catch(
+            () => undefined,
+          )
+        : undefined;
+      const body =
+        localError ??
+        (await readFile(resolve(root, "404.html")).catch(() => "404"));
       response
         .writeHead(404, {
           "Content-Type": mime[".html"],
@@ -80,6 +112,7 @@ if (
     review: reviewRoot,
     product: productRoot,
     fixture: fixtureRoot,
+    locales: localePreviewRoot,
   }[mode];
   if (typeof root !== "string") throw new Error("Unknown static server mode");
   createReviewServer(root).listen(port, "127.0.0.1");

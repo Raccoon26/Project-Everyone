@@ -3,11 +3,13 @@ import ProductShell from "./ProductShell.astro";
 import CatalogView from "./CatalogView.astro";
 import { courseEntries } from "./data.ts";
 import { paths } from "./paths.ts";
+import { localize } from "./localized.ts";
 interface Props {
   page?: number;
 }
 const { page = 1 } = Astro.props;
-const title = page > 1 ? "전체 과정 · " + page + "페이지" : "전체 과정";
+const { t, href } = await localize(Astro.url.pathname);
+const title = page > 1 ? t("coursesPage", { page }) : t("allCourses");
 ---
 
 <ProductShell
@@ -15,14 +17,12 @@ const title = page > 1 ? "전체 과정 · " + page + "페이지" : "전체 과�
   layout="portal"
   sidebar
   current={paths.courses}
-  crumbs={[{ label: "학습 과정", href: paths.home }, { label: title }]}
+  crumbs={[{ label: t("courses"), href: paths.home }, { label: title }]}
 >
   <div class="ds-stack">
     <div class="portal-title">
-      <h1>{title}</h1><p>
-        등록된 과정의 대상 수준과 개설 준비 상태를 확인하세요.
-      </p>
-      <a href={paths.settings}>교육과정 설정 안내</a>
+      <h1>{title}</h1><p>{t("courseIntro")}</p>
+      <a href={href(paths.settings)}>{t("settingsTitle")}</a>
     </div>
     <CatalogView
       entries={courseEntries}

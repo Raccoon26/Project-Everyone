@@ -43,7 +43,7 @@ for (const locale of tags) {
 }
 const usages = new URL("../apps/web/src/", import.meta.url);
 const source =
-  ["pages/", "navigation/"]
+  ["pages/", "navigation/", "learning/"]
     .flatMap((folder) => {
       const root = new URL(folder, usages);
       return readdirSync(root, { recursive: true, withFileTypes: true })

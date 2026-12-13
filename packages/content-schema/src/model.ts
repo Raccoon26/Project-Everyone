@@ -130,8 +130,16 @@ const explanatory = ref([
   "summary",
   "reference",
   "learningResource",
+  "glossary",
+  "regionalContent",
 ]);
-const prose = { body: text, format: z.enum(["text", "markdown"]).optional() };
+export const explanationLevels = ["easy", "standard", "expert"] as const;
+const segment = z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/);
+const prose = {
+  body: text,
+  format: z.enum(["text", "markdown"]).optional(),
+  segment: segment.optional(),
+};
 const illustration = {
   alt: short,
   locator: httpsUrl.optional(),
@@ -165,17 +173,21 @@ export const models = {
     prerequisites: ref(["concept", "course"]),
   }),
   unit: contract(
-    { summary: short },
+    { summary: short, level: level.optional() },
     {
       parent: ref(["unit"], 0, 1),
       concept,
       objective: ref(["learningObjective"]),
       material: explanatory,
       question: ref(["question"]),
+      prerequisite: ref(["concept", "prerequisite"]),
+      related: concept,
+      experiment: ref(["experiment"]),
+      media,
     },
   ),
   concept: contract(
-    { summary: short },
+    { summary: short, level: level.optional() },
     {
       prerequisite: concept,
       related: concept,
@@ -225,14 +237,29 @@ export const models = {
       sequence: ref(["unit", "concept"], 1),
     },
   ),
-  explanation: contract(prose, { concept, media }),
+  explanation: contract(
+    {
+      ...prose,
+      level: z.enum(explanationLevels).optional(),
+      role: z.enum(["theory", "application", "note", "caution"]).optional(),
+    },
+    { concept, media },
+  ),
   definition: contract(prose, { concept: ref(["concept"], 1, 1) }),
   proof: contract(prose, {
     concept: ref(["concept"], 1, 1),
     prerequisite: concept,
   }),
   derivation: contract(prose, { concept }),
-  example: contract(prose, { concept, media }),
+  example: contract(
+    { ...prose, role: z.literal("application").optional() },
+    {
+      concept,
+      media,
+      solution: ref(["answerExplanation"], 0, 1),
+      alternativeSolution: ref(["answerExplanation"]),
+    },
+  ),
   summary: contract(prose, { concept }),
   glossary: contract({ term: short, definition: text }, { concept }),
   reference: contract({ note: short, locator: httpsUrl }, { concept }),
@@ -344,7 +371,7 @@ export const models = {
     direction: z.enum(["ltr", "rtl"]),
   }),
   translation: contract(
-    { translatedTitle: short, body: text, terminology: z.array(short).min(1) },
+    { translatedTitle: short, ...prose, terminology: z.array(short).min(1) },
     {
       original: ref(
         [

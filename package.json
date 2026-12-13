@@ -15,7 +15,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:unit": "vitest run tests/unit",
-    "test:browser": "pnpm build:design-review && pnpm build:navigation-fixture && pnpm build:locale-preview && playwright test",
+    "test:browser": "pnpm build:design-review && pnpm build:navigation-fixture && pnpm build:locale-preview && pnpm build:learning-review && playwright test",
     "check:content": "node tools/check-content.ts",
     "check:repository": "node tools/check-repository.mjs",
     "check:secrets": "node tools/check-secrets.mjs",
@@ -38,7 +38,9 @@
     "check:localization": "node tools/check-localization.ts",
     "build:locale-preview": "pnpm --filter @project-everyone/web exec astro build --config astro.locale-preview.config.mjs",
     "preview:locales": "node tools/design-review-server.mjs 4325 locales",
-    "measure:localization": "node tools/measure-localization.mjs"
+    "measure:localization": "node tools/measure-localization.mjs",
+    "build:learning-review": "node tools/build-learning-review.ts",
+    "preview:learning": "node tools/design-review-server.mjs 4326 learning"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

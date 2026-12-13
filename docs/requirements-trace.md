@@ -64,3 +64,11 @@ DEV-00 범위에서 추적이 없는 v1.2 섹션은 없다. 추적은 후속 기
 ## DEV-04 다국어 및 접속 국가 설정
 
 [33개 구현 절 추적표](localization/requirements-trace.json), [구현 명세](localization/implementation.md), [DEV-04 보고서](dev-04-report.md)에 최초 방문, 설정 독립성, 정적 URL, 번역 공개 경계와 성능 실측을 기록한다.
+
+## DEV-05 공통 교과서와 영구 요구사항
+
+[DEV-05의 0–37절과 영구 요구사항 1–14절](learning/requirements-trace.json)을 [렌더러·경로·공개 경계](learning/architecture.md), [개정 및 풀이 작성](learning/writing.md), [화면·접근성·보안](learning/verification.md), [성능 실측](learning/performance.md), [완료 보고](dev-05-report.md)로 추적한다.
+
+전 학문 지속 확장, 단계별 풀이 예제 50만 건, 독립 생성 규칙 1만 건 및 독립 문제 200만 건은 장기 설계 목표다. 독립 원본·번역·변형·검토·공개는 별도 집계한다. DEV-05의 단계별 예제와 렌더링을 바탕으로 DEV-07~08 문제·생성·채점, DEV-09~12 맞춤형 문제, DEV-16~23 검색·실습·시험·제작·등록·번역·규모를 단계별로 검증한다. [전 학문 영구 요구사항](content/all-disciplines.md) · [상세 로드맵](roadmap.md)
+
+일본어를 포함한 검토 대기 31개 UI 언어는 DEV-22 및 공개 출시 게이트에서 사람의 언어 검토, 화면 검증 및 활성화 승인 여부를 확인한다. UI 활성화와 교재 번역 공개 승인은 독립이다. [출시 게이트](roadmap.md)

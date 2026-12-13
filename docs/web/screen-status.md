@@ -38,3 +38,7 @@ IMPLEMENTED는 DEV-02의 공개 탐색 범위를 충족한 화면, PARTIAL은 �
 | 32  | 콘텐츠 검증 및 공개  | [PC](../../design/baseline-01c/screens/desktop/32.png) · [태블릿](../../design/baseline-01c/screens/tablet/32.png) · [모바일](../../design/baseline-01c/screens/mobile/32.png) · [다크](../../design/baseline-01c/screens/dark/32.png) | `향후 권한이 있는 검토 영역`                    | admin       | INTERNAL_ONLY | 금지               | 20          | 공개 발행·검토 경로 없음.                                       |
 | 33  | 운영 관리            | [PC](../../design/baseline-01c/screens/desktop/33.png) · [태블릿](../../design/baseline-01c/screens/tablet/33.png) · [모바일](../../design/baseline-01c/screens/mobile/33.png) · [다크](../../design/baseline-01c/screens/dark/33.png) | `향후 권한이 있는 운영 영역`                    | admin       | INTERNAL_ONLY | 금지               | 20·23       | 공개 운영 경로 없음.                                            |
 | 34  | 시스템 상태 및 복구  | [PC](../../design/baseline-01c/screens/desktop/34.png) · [태블릿](../../design/baseline-01c/screens/tablet/34.png) · [모바일](../../design/baseline-01c/screens/mobile/34.png) · [다크](../../design/baseline-01c/screens/dark/34.png) | `/404.html · 향후 복구 전용 경로`               | recovery    | PARTIAL       | 금지               | 14·15       | HTTP 404 복구 링크. 서비스 워커·인증·동기화 복구는 후속.        |
+
+## DEV-05 적용 현황
+
+위 34개 화면 경로와 원본 참조를 유지한다. DEV-05에서 화면 04·05의 교과서 목록 및 과정 내 목차, 06의 전문 본문, 08의 교재 안 풀이 예제, 11의 이중 언어, 12의 단원 내부 용어, 13의 관할·유효성 상태, 34의 학습 자료 복구 범위를 검토 빌드로 실증했다. 제품의 `/learn/`은 교과서 미제공 상태와 과정 개요 링크를 표시한다. 그 밖의 화면은 위 표의 개발 범위로 추적한다. [8개 화면 비교와 검증](../learning/verification.md)

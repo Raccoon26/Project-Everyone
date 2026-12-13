@@ -20,6 +20,9 @@ const reviewTags = [
 export const productConfig = ({
   localizationPreview = false,
   localeFilter = reviewTags,
+  learningReviewStore = null,
+  learningSignals = [],
+  learningReplacements = [],
 } = {}) => {
   const active = Object.keys(languages).filter((tag) =>
     localizationPreview
@@ -33,9 +36,17 @@ export const productConfig = ({
         __NAVIGATION_FIXTURE__: "null",
         __LOCALIZATION_PREVIEW__: JSON.stringify(localizationPreview),
         __LOCALE_ROUTES__: JSON.stringify(active),
+        __LEARNING_REVIEW__: JSON.stringify(Boolean(learningReviewStore)),
+        __LEARNING_REVIEW_STORE__: JSON.stringify(learningReviewStore),
+        __LEARNING_REVIEW_SIGNALS__: JSON.stringify(learningSignals),
+        __LEARNING_REVIEW_REPLACEMENTS__: JSON.stringify(learningReplacements),
       },
     },
-    ...(localizationPreview ? { outDir: "./dist-locale-preview" } : {}),
+    ...(learningReviewStore
+      ? { outDir: "./dist-learning-review" }
+      : localizationPreview
+        ? { outDir: "./dist-locale-preview" }
+        : {}),
     devToolbar: { enabled: false },
     integrations: [
       {
@@ -55,6 +66,26 @@ export const productConfig = ({
               "/[section]": "[section]",
               "/[...previous]": "[...previous]",
             };
+            const learningRoutes = {
+              "/learn": "IndexPage",
+              "/courses/[course]/textbook": "TextbookPage",
+              "/courses/[course]/units/[unit]/[...revision]": "UnitPage",
+              "/concepts/[concept]/[...revision]": "ConceptPage",
+              ...(learningReviewStore
+                ? { "/learn/recovery/[id]": "RecoveryPage" }
+                : {}),
+            };
+            for (const prefix of [
+              "",
+              ...active.map((tag) => "/" + tag.toLowerCase()),
+            ]) {
+              for (const [pattern, view] of Object.entries(learningRoutes)) {
+                injectRoute({
+                  pattern: prefix + pattern,
+                  entrypoint: "./src/learning/" + view + ".astro",
+                });
+              }
+            }
             for (const locale of active) {
               for (const [pattern, view] of Object.entries(routes)) {
                 injectRoute({

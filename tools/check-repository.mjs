@@ -154,12 +154,25 @@ assert.deepEqual(
 console.log(
   "DEV-04 localization trace: " + dev04.length + " instruction sections",
 );
+const dev05 = JSON.parse(read("docs/learning/requirements-trace.json"));
+assert.deepEqual(
+  dev05.map(({ section }) => section),
+  [
+    ...Array.from({ length: 38 }, (_, index) => index),
+    ...Array.from({ length: 14 }, (_, index) => "PERMANENT-" + (index + 1)),
+  ],
+  "Incomplete DEV-05 and permanent learning requirements trace",
+);
+console.log(
+  "DEV-05 learning trace: 38 instruction sections and 14 permanent sections",
+);
 for (const row of [
   ...manifest.baseline,
   ...manifest.dev00,
   ...dev02,
   ...dev03,
   ...dev04,
+  ...dev05,
 ]) {
   assert(row.summary.trim() && row.evidence.length, "Empty requirements trace");
   for (const { path, marker } of row.evidence) {

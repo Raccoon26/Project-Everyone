@@ -1,0 +1,40 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import { localize } from "../navigation/localized.ts";
+import { getLearningCatalog, learningReview } from "./data.ts";
+import { textbookUrl } from "../../../../packages/learning-engine/src/catalog.ts";
+import "./reader.css";
+const { t, href } = await localize(Astro.url.pathname);
+const catalog = await getLearningCatalog();
+---
+
+<ProductShell
+  title={t("lrTextbooks")}
+  layout="lesson"
+  crumbs={[{ label: t("lrTextbooks") }]}
+>
+  {learningReview && <p class="lr-preview-label">{t("lrReviewSample")}</p>}
+  <div class="ds-stack">
+    <h1>{t("lrTextbooks")}</h1>
+    {
+      catalog?.courses.length ? (
+        <ul class="ds-list-rows">
+          {catalog.courses.map((course) => (
+            <li>
+              <a href={href(textbookUrl(course))}>
+                <bdi lang={course.locale}>{course.title}</bdi>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <Notice state="empty" label={t("lrNoPublicTextbooks")}>
+          <p>
+            <a href={href("/courses/")}>{t("lrCourseOutlines")}</a>
+          </p>
+        </Notice>
+      )
+    }
+  </div>
+</ProductShell>

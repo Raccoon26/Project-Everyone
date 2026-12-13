@@ -76,7 +76,7 @@ const themeLabels = {
 <Shell
   {title}
   {layout}
-  {sidebar}
+  sidebar={sidebar || Astro.slots.has("sidebar")}
   lang={locale}
   {dir}
   skipLabel={t("skip")}
@@ -174,28 +174,30 @@ const themeLabels = {
       />
     )
   }
-  {
-    sidebar && (
-      <Sidebar
-        slot="sidebar"
-        disciplines={catalog.subjects}
-        groups={navigationGroups}
-        children={sidebarChildren}
-        hrefs={Object.fromEntries(
-          Object.entries(sidebarLinks).map(([id, path]) => [id, href(path)]),
-        )}
-        active={discipline}
-        labels={{
-          subjects: t("subjects"),
-          all: t("allSubjects"),
-          mobile: t("mobileSubjects"),
-          noAccount: t("noAccount"),
-          subtopicsOf: (name: string) => t("subtopicsOf", { name }),
-          materialLanguage: "ko",
-        }}
-      />
-    )
-  }
+  <Fragment slot="sidebar">
+    <slot name="sidebar" />
+    {
+      sidebar && !Astro.slots.has("sidebar") && (
+        <Sidebar
+          disciplines={catalog.subjects}
+          groups={navigationGroups}
+          children={sidebarChildren}
+          hrefs={Object.fromEntries(
+            Object.entries(sidebarLinks).map(([id, path]) => [id, href(path)]),
+          )}
+          active={discipline}
+          labels={{
+            subjects: t("subjects"),
+            all: t("allSubjects"),
+            mobile: t("mobileSubjects"),
+            noAccount: t("noAccount"),
+            subtopicsOf: (name: string) => t("subtopicsOf", { name }),
+            materialLanguage: "ko",
+          }}
+        />
+      )
+    }
+  </Fragment>
   {
     preview && languageRegistry[locale]?.status === "UI_REVIEW_PENDING" && (
       <p class="ds-meta">{t("draftPreview")}</p>

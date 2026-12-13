@@ -1,0 +1,492 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import { localize } from "../navigation/localized.ts";
+import { paths } from "../navigation/paths.ts";
+import { formats } from "../../../../packages/localization/src/messages.ts";
+import Outline from "./Outline.astro";
+import Material from "./Material.astro";
+import SourceList from "./SourceList.astro";
+import { changes, levelLabel } from "./learning-labels.ts";
+import { learningReview } from "./data.ts";
+import {
+  resolveLesson,
+  courseOutline,
+  type ReadingRoute,
+} from "../../../../packages/learning-engine/src/lesson.ts";
+import {
+  textbookUrl,
+  lessonUrl,
+  conceptUrl,
+  type LearningCatalog,
+} from "../../../../packages/learning-engine/src/catalog.ts";
+import "./reader.css";
+interface Props {
+  catalog: LearningCatalog;
+  route: ReadingRoute;
+}
+const { catalog, route } = Astro.props;
+const { locale, t, href } = await localize(Astro.url.pathname);
+const intl = formats(locale);
+const reading = await resolveLesson(
+  catalog,
+  route,
+  new Date().toISOString().slice(0, 10),
+);
+const model = reading.state === "ready" ? reading : undefined;
+const parent = model?.course;
+const outline = parent ? courseOutline(catalog, parent) : undefined;
+const title = model?.base.title ?? t("lrUnavailable");
+const languages = model
+  ? [
+      ...new Set(
+        model.displayItems.flatMap((item) =>
+          item.views.map((view) => view.tag),
+        ),
+      ),
+    ].sort()
+  : [];
+const sources = model
+  ? [
+      ...new Map(
+        [
+          model.base.sources,
+          ...model.displayItems.map((item) =>
+            item.views.flatMap((view) =>
+              view.available && view.tag === item.locale ? view.sources : [],
+            ),
+          ),
+        ]
+          .flat()
+          .map((source) => [JSON.stringify(source), source]),
+      ).values(),
+    ]
+  : [];
+const revisions =
+  model?.revisions.filter((row) => row.revision !== model.base.revision) ?? [];
+const contentsId = "reading-contents";
+const contents =
+  model?.displayItems.map((item) => ({
+    id: item.id,
+    title: item.title,
+    locale: item.locale,
+    level: item.level,
+    headings: item.views.flatMap((view) =>
+      view.available && view.body?.toc.length
+        ? [{ tag: view.tag, headings: view.body.toc }]
+        : [],
+    ),
+    initial: item.views.some((view) => view.available && view.tag === locale)
+      ? locale
+      : item.locale,
+  })) ?? [];
+const change = model ? changes[model.base.change] : undefined;
+const statusMissing =
+  reading.state === "withdrawn" ? t("lrWithdrawn") : t("lrUnavailableHelp");
+const replacement =
+  reading.state === "withdrawn" &&
+  reading.replacement?.id.startsWith("concept:")
+    ? href(conceptUrl(reading.replacement, true))
+    : undefined;
+---
+
+<ProductShell
+  {title}
+  layout="lesson"
+  current={paths.courses}
+  crumbs={[
+    { label: t("lrTextbooks"), href: "/learn/" },
+    ...(parent
+      ? [
+          {
+            label: parent.title,
+            lang: parent.locale,
+            href: textbookUrl(parent),
+          },
+        ]
+      : []),
+    { label: title, lang: model?.base.locale },
+  ]}
+>
+  {
+    outline && parent && model && (
+      <aside slot="sidebar" class="lr-outline ds-no-print">
+        <details open data-reader-outline>
+          <summary>{t("lrCourseContents")}</summary>
+          <nav aria-label={t("lrCourseContents")}>
+            <a href={href(textbookUrl(parent))}>{t("lrBackToBook")}</a>
+            <Outline
+              units={outline.roots}
+              children={outline.children}
+              {parent}
+              current={model.base}
+              {href}
+              toggleLabel={t("lrSubsections")}
+            />
+          </nav>
+        </details>
+      </aside>
+    )
+  }
+  {learningReview && <p class="lr-preview-label">{t("lrReviewSample")}</p>}
+  {
+    model ? (
+      <article
+        class="lr-article"
+        data-reading
+        data-reader-content={JSON.stringify({
+          id: model.base.id,
+          revision: model.base.revision,
+        })}
+        data-reader-course={
+          parent
+            ? JSON.stringify({ id: parent.id, revision: parent.revision })
+            : undefined
+        }
+        data-reader-original={model.base.locale}
+        data-reader-no-level={t("lrNoLevel")}
+        data-reader-no-translation={t("lrNoTranslation")}
+        data-reader-original-label={t("lrOriginal")}
+        data-reader-parallel-unavailable={t("lrNoParallel")}
+        data-reader-shards={model.stats.shards}
+      >
+        <header class="portal-title">
+          <h1 lang={model.base.locale} dir="auto">
+            {model.base.title}
+          </h1>
+          <p class="ds-meta">
+            {model.subjects.map((subject) => (
+              <>
+                <bdi lang={subject.locale}>{subject.title}</bdi>
+                {" · "}
+              </>
+            ))}
+            {model.level !== undefined &&
+              "LEVEL " + intl.number(model.level) + " · "}
+            {model.base.scope.kind === "international"
+              ? t("international")
+              : intl.region(model.base.scope.country)}
+            {model.base.scope.kind === "subdivision" &&
+              " · " + model.base.scope.subdivision}
+          </p>
+          {model.base.targetLocale && (
+            <p class="ds-meta">
+              {t("targetLocale")} ·{" "}
+              <bdi lang={model.base.targetLocale}>
+                {formats(model.base.targetLocale).language(
+                  model.base.targetLocale,
+                )}
+              </bdi>
+            </p>
+          )}
+          {typeof model.base.data.summary === "string" && (
+            <p lang={model.base.locale} dir="auto">
+              {model.base.data.summary}
+            </p>
+          )}
+        </header>
+        <div class="lr-tools ds-no-print" data-reader-tools hidden>
+          {model.displayItems.some((item) => item.level) && (
+            <label class="ds-flex">
+              {t("lrExplanationLevel")}
+              <select class="ds-control" data-reader-level>
+                {Object.entries(levelLabel).map(([value, label]) => (
+                  <option {value} selected={value === "standard"}>
+                    {t(label)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <details>
+            <summary>{t("lrReadingSettings")}</summary>
+            <div class="lr-controls ds-flex">
+              <label class="ds-flex">
+                <input type="checkbox" data-reader-focus />
+                {t("lrFocus")}
+              </label>
+              <label class="ds-flex">
+                {t("lrTextSize")}
+                <select class="ds-control" data-reader-scale>
+                  <>
+                    <option value="normal">{t("lrNormal")}</option>
+                    <option value="large">{t("lrLarger")}</option>
+                  </>
+                </select>
+              </label>
+              <label class="ds-flex">
+                {t("lrWidth")}
+                <select class="ds-control" data-reader-width>
+                  <>
+                    <option value="normal">{t("lrNormal")}</option>
+                    <option value="narrow">{t("lrNarrow")}</option>
+                  </>
+                </select>
+              </label>
+              <label class="ds-flex">
+                {t("lrLineSpacing")}
+                <select class="ds-control" data-reader-spacing>
+                  <>
+                    <option value="normal">{t("lrNormal")}</option>
+                    <option value="relaxed">{t("lrRelaxed")}</option>
+                  </>
+                </select>
+              </label>
+            </div>
+          </details>
+          {languages.length > 1 && (
+            <div class="ds-flex">
+              <label class="ds-flex">
+                {t("explanationLocale")}
+                <select class="ds-control" data-reader-explanation>
+                  <option value="">{t("settings")}</option>
+                  {languages.map((tag) => (
+                    <option value={tag} lang={tag}>
+                      {formats(tag).language(tag)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label class="ds-flex">
+                {t("supportLocale")}
+                <select class="ds-control" data-reader-support>
+                  <option value="">{t("settings")}</option>
+                  {languages.map((tag) => (
+                    <option value={tag} lang={tag}>
+                      {formats(tag).language(tag)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label class="ds-flex">
+                <input type="checkbox" data-reader-parallel-toggle />
+                {t("lrParallel")}
+              </label>
+            </div>
+          )}
+          <p role="status" data-reader-messages />
+          <p role="status" data-reader-offline hidden>
+            {t("lrOffline")}
+          </p>
+        </div>
+        <p data-reader-print-level class="lr-print-level" />
+        {model.base.revision < model.latest && (
+          <Notice state="offline" label={t("lrHistorical")}>
+            <p>{t("lrHistoricalHelp")}</p>
+          </Notice>
+        )}
+        {model.objectives.length > 0 && (
+          <section id="learning-objectives" class="lr-objectives">
+            <h2>{t("objectives")}</h2>
+            <ul>
+              {model.objectives.map((item) => (
+                <li lang={item.locale} dir="auto">
+                  {item.text}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {contents.length > 0 && (
+          <details id={contentsId} class="lr-contents ds-no-print">
+            <summary>{t("lrReadingContents")}</summary>
+            <nav aria-label={t("lrReadingContents")}>
+              <ul>
+                {contents.map((item) => (
+                  <li
+                    data-reader-toc-level={item.level}
+                    data-reader-toc-item={item.id}
+                  >
+                    <a href={"#" + item.id}>
+                      <bdi lang={item.locale}>{item.title}</bdi>
+                    </a>
+                    {item.headings.map((variant) => (
+                      <ul
+                        data-reader-toc-locale={variant.tag}
+                        hidden={variant.tag !== item.initial}
+                      >
+                        {variant.headings.map((heading) => (
+                          <li>
+                            <a href={"#" + heading.id}>
+                              <bdi lang={variant.tag}>{heading.title}</bdi>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        )}
+        {model.prerequisites.length > 0 && (
+          <section id="prerequisites">
+            <h2>{t("prerequisites")}</h2>
+            <ul>
+              {model.prerequisites.map((item) => (
+                <li>
+                  {item.href ? (
+                    <a href={href(item.href)}>
+                      <bdi lang={item.locale}>{item.title}</bdi>
+                    </a>
+                  ) : (
+                    <bdi lang={item.locale}>{item.title}</bdi>
+                  )}
+                  {item.subjects.map(
+                    (subject) =>
+                      subject && (
+                        <span class="ds-meta">
+                          {" · "}
+                          <bdi lang={subject.locale}>{subject.title}</bdi>
+                        </span>
+                      ),
+                  )}
+                  {item.level !== undefined && (
+                    <span class="ds-meta">
+                      {" "}
+                      · LEVEL {intl.number(item.level)}
+                    </span>
+                  )}
+                  {item.reasons && (
+                    <p lang={model.base.locale} dir="auto">
+                      {item.reasons}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {model.displayItems.map((item) => (
+          <Material {item} {t} {locale} />
+        ))}
+        {model.assets.map((asset) => (
+          <figure class="lr-media">
+            <figcaption>
+              <bdi lang={asset.locale}>
+                {String(asset.data.alt ?? asset.data.transcript ?? asset.title)}
+              </bdi>{" "}
+              · {t("lrMediaPending")}
+            </figcaption>
+          </figure>
+        ))}
+        {model.related.length > 0 && (
+          <section>
+            <h2>{t("lrRelatedConcepts")}</h2>
+            <ul>
+              {model.related.map((item) => (
+                <li>
+                  {item.href ? (
+                    <a href={href(item.href)}>
+                      <bdi lang={item.locale}>{item.title}</bdi>
+                    </a>
+                  ) : (
+                    <bdi lang={item.locale}>{item.title}</bdi>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {(model.references.question.length > 0 ||
+          model.references.experiment.length > 0) && (
+          <section class="lr-references">
+            <h2>{t("lrLearningResource")}</h2>
+            {model.references.question.length > 0 && (
+              <p>{t("lrQuestionsPending")}</p>
+            )}
+            {model.references.experiment.length > 0 && (
+              <p>{t("lrExperimentsPending")}</p>
+            )}
+            <ul>
+              {[
+                ...model.references.experiment,
+                ...model.references.question,
+              ].map((item) => (
+                <li>
+                  <bdi lang={item.locale}>{item.title}</bdi>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {sources.length > 0 && (
+          <section id="sources">
+            <h2>{t("lrSources")}</h2>
+            <SourceList {sources} />
+          </section>
+        )}
+        <section class="lr-revision">
+          <h2>{t("lrRevision")}</h2>
+          <p>
+            {t("revision")} {intl.number(model.base.revision)} · {t("lrLatest")}{" "}
+            {intl.number(model.latest)} ·
+            <time datetime={model.base.changedOn}>
+              {intl.civilDate(model.base.changedOn)}
+            </time>
+            {change && " · " + t(change)}
+          </p>
+          {model.base.relearn && <p>{t("lrRelearn")}</p>}
+          {revisions.length > 0 && (
+            <ul class="ds-no-print">
+              {revisions.map((item) => (
+                <li>
+                  <a
+                    href={href(
+                      parent
+                        ? lessonUrl(parent, item, true)
+                        : conceptUrl(item, true),
+                    )}
+                  >
+                    {t("revision")} {intl.number(item.revision)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+        {parent && (
+          <nav
+            class="lr-pager ds-flex ds-no-print"
+            aria-label={t("pagination")}
+          >
+            {model.previous && (
+              <a
+                class="ds-button"
+                href={href(model.previous.href)}
+                data-reader-navigate
+              >
+                {t("lrPrevious")} ·{" "}
+                <bdi lang={model.previous.locale}>{model.previous.title}</bdi>
+              </a>
+            )}
+            <a href={href(textbookUrl(parent))}>{t("lrBackToBook")}</a>
+            {model.next && (
+              <a
+                class="ds-button"
+                href={href(model.next.href)}
+                data-reader-navigate
+              >
+                {t("lrNext")} ·{" "}
+                <bdi lang={model.next.locale}>{model.next.title}</bdi>
+              </a>
+            )}
+          </nav>
+        )}
+      </article>
+    ) : (
+      <div class="ds-stack">
+        <h1>{title}</h1>
+        <Notice state="error" label={t("lrUnavailable")}>
+          <p>{statusMissing}</p>
+        </Notice>
+        {replacement && <a href={replacement}>{t("lrReplacement")}</a>}
+        <a href={href("/learn/")}>{t("lrTextbooks")}</a>
+      </div>
+    )
+  }
+</ProductShell>
+<script>
+  import "./reader-client.ts";
+</script>

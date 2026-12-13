@@ -1,0 +1,35 @@
+---
+import type { PublicRecord } from "../../../../packages/content-schema/src/publication.ts";
+import { safeReference } from "../../../../packages/learning-engine/src/blocks.ts";
+interface Props {
+  sources: PublicRecord["sources"];
+}
+const { sources } = Astro.props;
+---
+
+{
+  sources.length > 0 && (
+    <ul class="lr-sources">
+      {sources.map((source) => {
+        const href = safeReference(source.locator);
+        return (
+          <li>
+            {href ? (
+              <a {href} referrerpolicy="no-referrer" rel="noreferrer">
+                {source.title}
+              </a>
+            ) : (
+              <span>
+                {source.title} · <bdi>{source.locator}</bdi>
+              </span>
+            )}
+            <div>
+              {source.author} · {source.publisher} · {source.license}
+            </div>
+            <p>{source.attribution}</p>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

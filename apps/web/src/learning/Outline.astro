@@ -1,0 +1,66 @@
+---
+import { identity } from "../../../../packages/content-schema/src/model.ts";
+import {
+  lessonUrl,
+  type RouteEntry,
+} from "../../../../packages/learning-engine/src/catalog.ts";
+import type { ContentKey } from "../../../../packages/content-schema/src/model.ts";
+interface Props {
+  units: RouteEntry[];
+  parent: RouteEntry;
+  children: Map<string, RouteEntry[]>;
+  current?: ContentKey;
+  href: (path: string) => string;
+  toggleLabel: string;
+}
+const { units, parent, children, current, href, toggleLabel } = Astro.props;
+function contains(node: RouteEntry): boolean {
+  const next = [node];
+  const seen = new Set<string>();
+  while (next.length) {
+    const candidate = next.pop()!;
+    const id = identity(candidate);
+    if (seen.has(id)) continue;
+    if (candidate.id === current?.id) return true;
+    seen.add(id);
+    next.push(...(children.get(id) ?? []));
+  }
+  return false;
+}
+---
+
+<ol class="lr-outline-list">
+  {
+    units.map((unit) => {
+      const nested = children.get(identity(unit)) ?? [];
+      const link = (
+        <a
+          href={href(lessonUrl(parent, unit))}
+          aria-current={unit.id === current?.id ? "page" : undefined}
+        >
+          <bdi lang={unit.locale}>{unit.title}</bdi>
+        </a>
+      );
+      return (
+        <li>
+          {link}
+          {nested.length > 0 && (
+            <details open={contains(unit) || !current}>
+              <summary aria-label={toggleLabel + " · " + unit.title}>
+                {toggleLabel}
+              </summary>
+              <Astro.self
+                units={nested}
+                {parent}
+                {children}
+                {current}
+                {href}
+                {toggleLabel}
+              />
+            </details>
+          )}
+        </li>
+      );
+    })
+  }
+</ol>

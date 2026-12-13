@@ -164,7 +164,37 @@ function hasCode(error: unknown, code: string) {
   return error instanceof Error && "code" in error && error.code === code;
 }
 
-export async function verifySnapshot(path: string) {
+export type SnapshotShard = z.infer<typeof entry>;
+export type SnapshotManifest = z.infer<typeof manifestSchema>;
+type VisitShard = (file: SnapshotShard, records: PublicRecord[]) => void;
+
+export async function readSnapshotShard(root: string, shard: SnapshotShard) {
+  const file = entry.parse(shard);
+  const raw = await checkedFile(join(root, file.path));
+  if (raw.byteLength !== file.bytes || sha256(raw) !== file.sha256)
+    throw new Error("Integrity mismatch: " + file.path);
+  const items = z.array(publicRecord).parse(parseCanonical(raw));
+  if (items.length !== file.items)
+    throw new Error("Item count mismatch: " + file.path);
+  for (const item of items) {
+    models[item.kind].schema.parse(item.data);
+    if (
+      canonical(splitKey(item)) !==
+        canonical({
+          kind: file.kind,
+          locale: file.locale,
+          scope: file.scope,
+          discipline: file.discipline,
+        }) ||
+      !file.path.startsWith("shards/" + partitionKey(item) + "-")
+    ) {
+      throw new Error("Mispartitioned record: " + identity(item));
+    }
+  }
+  return items;
+}
+
+export async function verifySnapshot(path: string, visit?: VisitShard) {
   const root = await checkedDirectory(path);
   const rootEntries = (await readdir(root)).sort(order);
   if (rootEntries.join(",") !== "manifest.json,shards")
@@ -192,29 +222,11 @@ export async function verifySnapshot(path: string) {
   const links: string[] = [];
   const disciplines = new Set<string>();
   for (const file of manifest.files) {
-    const raw = await checkedFile(join(root, file.path));
-    if (raw.byteLength !== file.bytes || sha256(raw) !== file.sha256)
-      throw new Error("Integrity mismatch: " + file.path);
-    const items = z.array(publicRecord).parse(parseCanonical(raw));
-    if (items.length !== file.items)
-      throw new Error("Item count mismatch: " + file.path);
+    const items = await readSnapshotShard(root, file);
+    visit?.(file, items);
     for (const item of items) {
-      models[item.kind].schema.parse(item.data);
-      if (
-        contents.has(identity(item)) ||
-        canonical(splitKey(item)) !==
-          canonical({
-            kind: file.kind,
-            locale: file.locale,
-            scope: file.scope,
-            discipline: file.discipline,
-          }) ||
-        !file.path.startsWith("shards/" + partitionKey(item) + "-")
-      ) {
-        throw new Error(
-          "Duplicate or mispartitioned record: " + identity(item),
-        );
-      }
+      if (contents.has(identity(item)))
+        throw new Error("Duplicate record: " + identity(item));
       contents.set(identity(item), {
         id: item.id,
         revision: item.revision,
@@ -357,8 +369,13 @@ function withdrawalKey(item: z.infer<typeof tombstoneSchema>) {
     ? item.id
     : identity({ id: item.id, revision: item.revision });
 }
-async function verifyStaged(root: string, releases: string, id: string) {
-  const candidate = await verifySnapshot(join(releases, id));
+async function verifyStaged(
+  root: string,
+  releases: string,
+  id: string,
+  visit?: VisitShard,
+) {
+  const candidate = await verifySnapshot(join(releases, id), visit);
   const receipt = await checkedFile(join(root, ".release-" + id));
   if (receipt.toString("utf8") !== sha256(encoded(candidate.manifest)))
     throw new Error("Release receipt mismatch");
@@ -483,20 +500,32 @@ export async function activateRelease(
   });
 }
 
-export async function activeSnapshot(
+export async function inspectActiveSnapshot(
   location: string,
   mode: "public" | "test" = "public",
+  visit?: VisitShard,
 ) {
   const root = await checkedDirectory(location);
   const pointer = await readPointer(root, mode);
   if (!pointer.active) return null;
   const releases = await checkedDirectory(join(root, "releases"));
-  const snapshot = await verifyStaged(root, releases, pointer.active);
+  const snapshot = await verifyStaged(root, releases, pointer.active, visit);
   if (
     snapshot.manifest.releaseId !== pointer.active ||
     snapshot.manifest.channel !== mode ||
     blocked(snapshot, pointer.withdrawals)
   )
     throw new Error("Invalid active snapshot");
-  return snapshot.manifest;
+  return {
+    manifest: snapshot.manifest,
+    directory: join(releases, pointer.active),
+    withdrawals: pointer.withdrawals,
+  };
+}
+
+export async function activeSnapshot(
+  location: string,
+  mode: "public" | "test" = "public",
+) {
+  return (await inspectActiveSnapshot(location, mode))?.manifest ?? null;
 }

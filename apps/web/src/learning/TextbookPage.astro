@@ -1,0 +1,76 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import Outline from "./Outline.astro";
+import { localize } from "../navigation/localized.ts";
+import { getLearningCatalog, learningReview } from "./data.ts";
+import {
+  suffix,
+  lessonUrl,
+} from "../../../../packages/learning-engine/src/catalog.ts";
+import { courseOutline } from "../../../../packages/learning-engine/src/lesson.ts";
+import "./reader.css";
+export const getStaticPaths = (async () => {
+  const data = await getLearningCatalog();
+  return (
+    data?.courses.map((course) => ({
+      params: { course: suffix(course) },
+      props: { content: { id: course.id, revision: course.revision } },
+    })) ?? []
+  );
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { content } = Astro.props;
+const catalog = (await getLearningCatalog())!;
+const course = catalog.info(content)!;
+const record = (await catalog.reading().record(course))!;
+const outline = courseOutline(catalog, course);
+const { t, href } = await localize(Astro.url.pathname);
+---
+
+<ProductShell
+  title={course.title}
+  layout="lesson"
+  crumbs={[
+    { label: t("lrTextbooks"), href: "/learn/" },
+    { label: course.title, lang: course.locale },
+  ]}
+>
+  {learningReview && <p class="lr-preview-label">{t("lrReviewSample")}</p>}
+  <div class="ds-stack">
+    <header class="portal-title">
+      <h1 lang={course.locale} dir="auto">{course.title}</h1>
+      <p lang={course.locale} dir="auto">{String(record.data.intro)}</p>
+    </header>
+    <section>
+      <h2>{t("lrCourseContents")}</h2>
+      {
+        outline.roots.length ? (
+          <>
+            {course.units[0] && (
+              <p>
+                <a
+                  class="ds-button ds-button--primary"
+                  href={href(lessonUrl(course, course.units[0]))}
+                >
+                  {t("lrStartReading")}
+                </a>
+              </p>
+            )}
+            <nav aria-label={t("lrCourseContents")}>
+              <Outline
+                units={outline.roots}
+                children={outline.children}
+                parent={course}
+                {href}
+                toggleLabel={t("lrSubsections")}
+              />
+            </nav>
+          </>
+        ) : (
+          <p>{t("lrNoUnits")}</p>
+        )
+      }
+    </section>
+  </div>
+</ProductShell>

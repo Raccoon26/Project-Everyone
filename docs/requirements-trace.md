@@ -52,3 +52,7 @@ DEV-00 범위에서 추적이 없는 v1.2 섹션은 없다. 추적은 후속 기
 | 16–18 테스트·문서·완료 조건           | [DEV-01 보고서](dev-01-report.md), [Foundation CI](../.github/workflows/foundation.yml)                                    |
 | 19–20 GitHub·최종 보고                | 작업 브랜치 검증, main 대상 PR, 병합 전후 Foundation CI 및 clean checkout 결과                                             |
 | 영구 계정 제한                        | [AGENTS.md](../AGENTS.md), [Cloudflare 계정 계약](cloudflare-account.md), [실패 폐쇄 가드](../tools/cloudflare-account.ts) |
+
+## DEV-02 제품 탐색 추적
+
+[지시서 0–25절의 검증 가능한 추적표](web/requirements-trace.json)는 [정적 제품 경로와 데이터 계약](web/navigation.md), [34개 화면 상태](web/screen-status.md), [비공개 자료 제외와 테스트](web/verification.md), [디자인 비교](web/comparison.md) 및 [실측·최종 보고](dev-02-report.md)로 연결한다. v1.2 원본과 DEV-00/01의 추적 항목은 유지한다. 과정 상세는 개설 준비용 공개 개요이며 정식 학습 콘텐츠와 개정 엔진의 구현은 DEV-03 이후 단계에 남긴다.

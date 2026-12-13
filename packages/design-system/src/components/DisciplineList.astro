@@ -1,4 +1,5 @@
 ---
+import DisciplineItem from "./DisciplineItem.astro";
 import { groupDisciplines } from "../layout.ts";
 import type { Discipline, DisciplineGroup } from "../layout.ts";
 
@@ -6,47 +7,52 @@ interface Props {
   disciplines: Discipline[];
   groups: DisciplineGroup[];
   children?: Record<string, { id: string; name: string }[]>;
+  hrefs?: Record<string, string>;
+  active?: string;
 }
-const { disciplines, groups, children = {} } = Astro.props;
+const { disciplines, groups, children = {}, hrefs = {}, active } = Astro.props;
 const navigation = groupDisciplines(disciplines, groups);
+const isActive = (item: Discipline) =>
+  item.id === active || children[item.id]?.some(({ id }) => id === active);
 ---
 
 <nav class="ds-sidebar" aria-label="학문 분야">
   <h2>학문 분야</h2>
   <ul class="ds-list-reset">
     <li>
-      <button type="button" data-discipline="all" aria-pressed="true"
-        >전체 학문 분야</button
-      >
+      <DisciplineItem
+        id="all"
+        name="전체 학문 분야"
+        href={hrefs.all}
+        current={active === "all"}
+      />
     </li>
     {
       navigation.map(({ name, items }) => (
         <li>
-          <details>
+          <details open={items.some(isActive)}>
             <summary>{name}</summary>
             <ul class="ds-list-reset">
               {items.map((item) => (
                 <li>
-                  <button
-                    type="button"
-                    data-discipline={item.id}
-                    aria-pressed="false"
-                  >
-                    {item.name}
-                  </button>
+                  <DisciplineItem
+                    {...item}
+                    href={hrefs[item.id]}
+                    current={item.id === active}
+                  />
                   {children[item.id] && (
-                    <details>
+                    <details
+                      open={children[item.id]?.some(({ id }) => id === active)}
+                    >
                       <summary>{item.name} 하위 학문</summary>
                       <ul class="ds-list-reset">
                         {children[item.id]?.map((child) => (
                           <li>
-                            <button
-                              type="button"
-                              data-discipline={child.id}
-                              aria-pressed="false"
-                            >
-                              {child.name}
-                            </button>
+                            <DisciplineItem
+                              {...child}
+                              href={hrefs[child.id]}
+                              current={child.id === active}
+                            />
                           </li>
                         ))}
                       </ul>

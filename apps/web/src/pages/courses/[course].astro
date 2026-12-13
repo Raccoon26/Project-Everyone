@@ -1,0 +1,92 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProductShell from "../../navigation/ProductShell.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import { catalog } from "../../navigation/data.ts";
+import { levelLabel } from "../../navigation/levels.ts";
+import { paths } from "../../navigation/paths.ts";
+
+export const getStaticPaths = (() =>
+  catalog.courses.map((item) => ({
+    params: { course: item.slug },
+    props: { id: item.id },
+  }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const item = catalog.courses.find(({ id }) => id === Astro.props.id);
+if (!item) throw new Error("Invalid statically generated course ID");
+const subject = catalog.subjectsById.get(item.subjectId);
+if (!subject) throw new Error("Missing statically generated course subject");
+const recent = catalog.courses
+  .filter(({ id, subjectId }) => id !== item.id && subjectId === item.subjectId)
+  .slice(0, 4);
+const crumbs = [
+  { label: "전체 과정", href: paths.courses },
+  { label: subject.name, href: subject.href },
+  { label: item.name },
+];
+---
+
+<ProductShell
+  title={item.name}
+  layout="lesson"
+  sidebar
+  current={paths.courses}
+  discipline={item.topicId ?? item.subjectId}
+  {crumbs}
+>
+  <div class="ds-stack">
+    <div class="portal-title">
+      <h1>{item.name}</h1><p>{item.intro}</p>
+      <span class="ds-badge">{levelLabel(item.level)}</span>
+    </div>
+    <Notice state="empty"
+      ><p>
+        개설 준비 · 과정 개요만 공개했습니다. 정식 교재와 학습 활동은 검토 후
+        제공할 예정입니다.
+      </p></Notice
+    >
+    <section>
+      <h2>학습 목표</h2><ul>
+        {item.objectives.map((objective) => <li>{objective}</li>)}
+      </ul>
+    </section>
+    <section>
+      <h2>선수 지식</h2>{
+        item.prerequisites.length > 0 ? (
+          <ul>
+            {item.prerequisites.map((entry) => (
+              <li>{entry}</li>
+            ))}
+          </ul>
+        ) : (
+          <p>등록된 선수 지식이 없습니다.</p>
+        )
+      }
+    </section>
+    <section>
+      <h2>단원 목차</h2><p class="ds-meta">예정 목차 · 학습 본문 준비 중</p><ol>
+        {item.outline.map((entry) => <li>{entry}</li>)}
+      </ol>
+    </section>
+    <section>
+      <h2>관련 과정</h2>{
+        recent.length > 0 ? (
+          <ul>
+            {recent.map((entry) => (
+              <li>
+                <a href={entry.href}>{entry.name}</a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>같은 학문에 등록된 다른 과정이 없습니다.</p>
+        )
+      }
+    </section>
+    <nav class="ds-flex" aria-label="과정 상위 탐색">
+      <a href={subject.href}>{subject.name} 분야로 돌아가기</a><a
+        href={paths.courses}>전체 과정으로 돌아가기</a
+      >
+    </nav>
+  </div>
+</ProductShell>

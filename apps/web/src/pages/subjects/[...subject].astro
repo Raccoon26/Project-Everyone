@@ -1,0 +1,136 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProductShell from "../../navigation/ProductShell.astro";
+import CatalogRow from "../../navigation/CatalogRow.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import { catalog, courseEntries } from "../../navigation/data.ts";
+import { paths } from "../../navigation/paths.ts";
+import { levelLabel } from "../../navigation/levels.ts";
+import { pageSize } from "../../navigation/query.ts";
+
+export const getStaticPaths = (() => [
+  ...catalog.subjects.map((subject) => ({
+    params: { subject: subject.slug },
+    props: { id: subject.id, topicId: undefined as string | undefined },
+  })),
+  ...catalog.topics.map((topic) => ({
+    params: { subject: topic.subjectSlug + "/" + topic.slug },
+    props: { id: topic.subjectId, topicId: topic.id },
+  })),
+]) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { id, topicId } = Astro.props;
+const subject = catalog.subjectsById.get(id);
+if (!subject) throw new Error("Invalid statically generated subject ID");
+const topics = catalog.topics.filter((item) => item.subjectId === id);
+const topic = topics.find((item) => item.id === topicId);
+const title = topic?.name ?? subject.name;
+const courses = courseEntries.filter(
+  (entry) =>
+    entry.subject === subject.slug &&
+    (!topic || entry.topic === subject.slug + "/" + topic.slug),
+);
+const supported = [
+  ...new Set(
+    courses.flatMap(({ level }) => (level === undefined ? [] : [level])),
+  ),
+].sort((a, b) => a - b);
+const filter = new URLSearchParams({ subject: subject.slug });
+if (topic) filter.set("topic", subject.slug + "/" + topic.slug);
+const crumbs = [
+  { label: "전체 학문 분야", href: paths.subjects },
+  ...(topic
+    ? [{ label: subject.name, href: subject.href }, { label: topic.name }]
+    : [{ label: subject.name }]),
+];
+---
+
+<ProductShell
+  {title}
+  layout="subjects"
+  sidebar
+  discipline={topic?.id ?? id}
+  {crumbs}
+>
+  <div class="ds-stack">
+    <div class="portal-title">
+      <h1>{title}</h1><p>{topic?.intro ?? subject.intro}</p>
+      <a href={topic ? subject.href : paths.subjects}
+        >{topic ? "상위 학문으로 돌아가기" : "전체 학문 분야로 돌아가기"}</a
+      >
+    </div>
+    {
+      !topic && (
+        <section>
+          <h2>세부 학문</h2>
+          {topics.length > 0 ? (
+            <ul>
+              {topics.map((item) => (
+                <li>
+                  <a href={item.href}>{item.name}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>등록된 세부 학문이 없습니다.</p>
+          )}
+        </section>
+      )
+    }
+    <section>
+      <h2>등록된 학습 과정</h2>
+      {
+        courses.length > 0 ? (
+          <>
+            <p>
+              과정 개요를 열람할 수 있습니다. 정식 단원은 개설 준비 중입니다.
+            </p>
+            <ul class="ds-list-rows">
+              {courses.slice(0, pageSize).map((item) => (
+                <CatalogRow {item} />
+              ))}
+            </ul>
+            <a href={paths.courses + "?" + filter}>이 분야 과정 전체 보기</a>
+          </>
+        ) : (
+          <Notice state="empty">
+            <p>학습 자료 준비 중입니다. 현재 등록된 과정이 없습니다.</p>
+          </Notice>
+        )
+      }
+    </section>
+    <section>
+      <h2>지원 학습 수준</h2>
+      <p>
+        {
+          supported.length
+            ? supported.map(levelLabel).join(" / ")
+            : "공개된 과정 수준이 없습니다."
+        }
+      </p>
+    </section>
+    <section>
+      <h2>관련 학문</h2>
+      {
+        subject.related.some((id) => catalog.subjectsById.has(id)) ? (
+          <ul>
+            {subject.related
+              .map((relatedId) => catalog.subjectsById.get(relatedId))
+              .flatMap((item) =>
+                item
+                  ? [
+                      <li>
+                        <a href={item.href}>{item.name}</a>
+                      </li>,
+                    ]
+                  : [],
+              )}
+          </ul>
+        ) : (
+          <p>등록된 관련 학문이 없습니다.</p>
+        )
+      }
+    </section>
+  </div>
+</ProductShell>

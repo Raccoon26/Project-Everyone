@@ -11,9 +11,18 @@ interface Props {
   links: NavLink[];
   current?: string;
   searchAction?: string;
+  searchLabel?: string;
 }
-const { home, settings, login, dashboard, links, current, searchAction } =
-  Astro.props;
+const {
+  home,
+  settings,
+  login,
+  dashboard,
+  links,
+  current,
+  searchAction,
+  searchLabel = "과목, 개념, 학습 과정 검색",
+} = Astro.props;
 const SearchContainer = searchAction ? "form" : "div";
 ---
 
@@ -44,15 +53,13 @@ const SearchContainer = searchAction ? "form" : "div";
     </a>
     <div role="search" aria-label="통합 검색">
       <SearchContainer class="ds-search" action={searchAction}>
-        <label class="ds-sr-only" for="global-search"
-          >과목, 개념, 학습 과정 검색</label
-        >
+        <label class="ds-sr-only" for="global-search">{searchLabel}</label>
         <input
           class="ds-control"
           id="global-search"
           name="q"
           type="search"
-          placeholder="과목, 개념, 학습 과정 검색"
+          placeholder={searchLabel}
         />
         <button
           class="ds-button ds-button--icon"

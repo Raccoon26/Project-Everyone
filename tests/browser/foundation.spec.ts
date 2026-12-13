@@ -7,7 +7,9 @@ test("static HTML supports keyboard navigation with JavaScript disabled", async 
   const context = await browser.newContext({ javaScriptEnabled: false });
   try {
     const page = await context.newPage();
-    const response = await page.goto(test.info().project.use.baseURL!);
+    const response = await page.goto(
+      new URL("/foundation-check/", test.info().project.use.baseURL!).href,
+    );
     expect(response?.ok()).toBe(true);
     await expect(
       page.getByRole("heading", { name: "Project Everyone" }),
@@ -24,7 +26,7 @@ test("static HTML supports keyboard navigation with JavaScript disabled", async 
 for (const width of [390, 820, 1440]) {
   test(`foundation layout and axe checks at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await page.goto("/foundation-check/");
     const overflow = await page.evaluate(() => {
       const root = document.documentElement;
       return root.scrollWidth > root.clientWidth;

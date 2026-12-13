@@ -1,0 +1,25 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  href?: string | undefined;
+  current?: boolean;
+}
+const { id, name, href, current = false } = Astro.props;
+---
+
+{
+  href ? (
+    <a
+      class="ds-discipline-link"
+      {href}
+      aria-current={current ? "page" : undefined}
+    >
+      {name}
+    </a>
+  ) : (
+    <button type="button" data-discipline={id} aria-pressed={id === "all"}>
+      {name}
+    </button>
+  )
+}

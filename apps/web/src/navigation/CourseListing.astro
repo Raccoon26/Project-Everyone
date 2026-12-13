@@ -1,0 +1,34 @@
+---
+import ProductShell from "./ProductShell.astro";
+import CatalogView from "./CatalogView.astro";
+import { courseEntries } from "./data.ts";
+import { paths } from "./paths.ts";
+interface Props {
+  page?: number;
+}
+const { page = 1 } = Astro.props;
+const title = page > 1 ? "전체 과정 · " + page + "페이지" : "전체 과정";
+---
+
+<ProductShell
+  {title}
+  layout="portal"
+  sidebar
+  current={paths.courses}
+  crumbs={[{ label: "학습 과정", href: paths.home }, { label: title }]}
+>
+  <div class="ds-stack">
+    <div class="portal-title">
+      <h1>{title}</h1><p>
+        등록된 과정의 대상 수준과 개설 준비 상태를 확인하세요.
+      </p>
+      <a href={paths.settings}>교육과정 설정 안내</a>
+    </div>
+    <CatalogView
+      entries={courseEntries}
+      mode="courses"
+      path={paths.courses}
+      {page}
+    />
+  </div>
+</ProductShell>

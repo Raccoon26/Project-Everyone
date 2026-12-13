@@ -251,6 +251,20 @@ export function textbookFixture() {
     },
     { title: "Total" },
   );
+  const glossaryKo = record(
+    "translation:glossary-total-ko",
+    "translation",
+    {
+      translatedTitle: "총개수",
+      body: "모든 묶음에서 센 물체의 수입니다.",
+      terminology: ["총개수"],
+    },
+    {
+      title: "Korean glossary sample",
+      locale: "ko",
+      links: [ref("original", glossary)],
+    },
+  );
   const reference = record(
     "reference:count-note",
     "reference",
@@ -694,6 +708,7 @@ export function textbookFixture() {
     alternative,
     summary,
     glossary,
+    glossaryKo,
     reference,
     image,
     practice,

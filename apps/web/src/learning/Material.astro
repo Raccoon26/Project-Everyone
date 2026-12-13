@@ -107,39 +107,39 @@ const dates = [
         >
           {t(translationLabel[show?.state ?? "original"])}
         </p>
-        {item.glossary && (
-          <dl>
-            <dt>
-              <bdi lang={item.locale}>{item.glossary}</bdi>
-            </dt>
-            <dd lang={item.locale}>
-              {visible?.body && (
-                <Blocks nodes={visible.body.blocks} {t} label={item.title} />
-              )}
-            </dd>
-          </dl>
-        )}
         <div class="lr-variants">
-          {!item.glossary &&
-            available.map((view) => (
-              <div
-                data-reader-variant={view.tag}
-                data-reader-title={view.title}
-                lang={view.tag}
-                dir={view.dir}
-                hidden={view.tag !== show?.tag}
-              >
-                {available.length > 1 && (
-                  <p class="ds-meta">{formats(view.tag).language(view.tag)}</p>
-                )}
-                {view.body && (
+          {available.map((view) => (
+            <div
+              data-reader-variant={view.tag}
+              data-reader-title={view.title}
+              lang={view.tag}
+              dir={view.dir}
+              hidden={view.tag !== show?.tag}
+            >
+              {available.length > 1 && (
+                <p class="ds-meta">{formats(view.tag).language(view.tag)}</p>
+              )}
+              {item.glossary ? (
+                <dl>
+                  <dt>
+                    {view.tag === item.locale ? item.glossary : view.title}
+                  </dt>
+                  <dd>
+                    {view.body && (
+                      <Blocks nodes={view.body.blocks} {t} label={view.title} />
+                    )}
+                  </dd>
+                </dl>
+              ) : (
+                view.body && (
                   <Blocks nodes={view.body.blocks} {t} label={view.title} />
-                )}
-                {view.tag !== item.locale && view.sources.length > 0 && (
-                  <SourceList sources={view.sources} />
-                )}
-              </div>
-            ))}
+                )
+              )}
+              {view.tag !== item.locale && view.sources.length > 0 && (
+                <SourceList sources={view.sources} />
+              )}
+            </div>
+          ))}
         </div>
         {item.reference && (
           <a

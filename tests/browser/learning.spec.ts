@@ -146,18 +146,38 @@ test("switches registered levels and uses original, approved, stale, pending and
   await expect(
     page.getByText("영어 예문에서 주어가 동사 앞에 옵니다."),
   ).toBeVisible();
+  const glossary = page.locator("#glossary-total-1");
+  await expect(glossary.locator("[lang=ko] dt")).toHaveText("총개수");
+  await expect(glossary.locator("[lang=ko] dd")).toHaveText(
+    "모든 묶음에서 센 물체의 수입니다.",
+  );
+  await expect(glossary.locator("[lang=en][data-reader-variant]")).toBeHidden();
 });
 
 test("prints lesson and attribution, preserves reading preferences and exposes offline status", async ({
   page,
   context,
 }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(math);
   const toolbar = page.locator("[data-reader-tools]");
   await expect(toolbar).toBeVisible();
+  const article = page.locator("[data-reading]");
+  const dimensions = () =>
+    article.evaluate((element) => {
+      const style = getComputedStyle(element);
+      const fontSize = parseFloat(style.fontSize);
+      return {
+        fontSize,
+        lineRatio: parseFloat(style.lineHeight) / fontSize,
+        width: element.getBoundingClientRect().width,
+      };
+    });
+  const defaults = await dimensions();
   await toolbar.getByText("Reading settings", { exact: true }).click();
   await toolbar.getByRole("checkbox", { name: "Focus reading" }).check();
   await expect(page.locator(".lr-outline")).toBeHidden();
+  expect((await dimensions()).width).toBeGreaterThan(defaults.width);
   await toolbar.locator("select[data-reader-scale]").selectOption("large");
   await toolbar.locator("select[data-reader-width]").selectOption("narrow");
   await toolbar.locator("select[data-reader-spacing]").selectOption("relaxed");
@@ -176,6 +196,10 @@ test("prints lesson and attribution, preserves reading preferences and exposes o
     "data-reader-spacing",
     "relaxed",
   );
+  const personalized = await dimensions();
+  expect(personalized.fontSize).toBeGreaterThan(defaults.fontSize);
+  expect(personalized.lineRatio).toBeGreaterThan(defaults.lineRatio);
+  expect(personalized.width).toBeLessThan(defaults.width);
   await page.emulateMedia({ media: "print" });
   await expect(toolbar).toBeHidden();
   await expect(page.locator("[data-reader-print-level]")).toHaveText(

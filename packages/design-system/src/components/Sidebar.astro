@@ -1,0 +1,12 @@
+---
+import DisciplineList from "./DisciplineList.astro";
+import type { ComponentProps } from "astro/types";
+type Props = ComponentProps<typeof DisciplineList>;
+const props = Astro.props;
+---
+
+<DisciplineList {...props} />
+<details class="ds-mobile-sidebar">
+  <summary>학문 분야 메뉴</summary>
+  <DisciplineList {...props} />
+</details>

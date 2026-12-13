@@ -1,0 +1,18 @@
+---
+import { states, type State } from "../state.ts";
+interface Props {
+  state: State;
+  live?: boolean;
+}
+const { state, live = false } = Astro.props;
+const { title, tone } = states[state];
+---
+
+<div
+  class="ds-notice"
+  data-tone={tone}
+  role={live ? (state === "error" ? "alert" : "status") : undefined}
+>
+  <p class="ds-status-label">{title}</p>
+  <slot />
+</div>

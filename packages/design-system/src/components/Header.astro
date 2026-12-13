@@ -1,0 +1,107 @@
+---
+export interface NavLink {
+  label: string;
+  href: string;
+}
+interface Props {
+  home: string;
+  settings: string;
+  login: string;
+  dashboard: string;
+  links: NavLink[];
+  current?: string;
+  searchAction?: string;
+}
+const { home, settings, login, dashboard, links, current, searchAction } =
+  Astro.props;
+const SearchContainer = searchAction ? "form" : "div";
+---
+
+<header class="ds-header">
+  <div class="ds-utility ds-meta">
+    <div class="ds-wrap">
+      <span class="ds-utility-label">무료 온라인 학습 자료</span>
+      <div class="ds-flex">
+        <a href={settings}>표시 언어 <span lang="ko">한국어</span></a>
+        <a href={settings}>국가·지역 국제 공통</a>
+        <a href={settings}>설정</a>
+      </div>
+    </div>
+  </div>
+  <div class="ds-wrap ds-brand-row">
+    <a class="ds-brand" href={home}>
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+        <path
+          d="M3 8h12l5 4 5-4h12v23H25l-5 4-5-4H3z"
+          stroke="currentColor"
+          stroke-width="2.4"></path>
+        <path
+          d="M20 12v23M8 14h7m-7 5h7m-7 5h7m10-10h7m-7 5h7m-7 5h7"
+          stroke="currentColor"
+          stroke-width="1.6"></path>
+      </svg>
+      모두의 배움
+    </a>
+    <div role="search" aria-label="통합 검색">
+      <SearchContainer class="ds-search" action={searchAction}>
+        <label class="ds-sr-only" for="global-search"
+          >과목, 개념, 학습 과정 검색</label
+        >
+        <input
+          class="ds-control"
+          id="global-search"
+          name="q"
+          type="search"
+          placeholder="과목, 개념, 학습 과정 검색"
+        />
+        <button
+          class="ds-button ds-button--icon"
+          type="submit"
+          aria-label="검색"
+          disabled={!searchAction}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="10" cy="10" r="6.5"></circle><path d="m15 15 5 5"
+            ></path>
+          </svg>
+        </button>
+      </SearchContainer>
+      {
+        !searchAction && (
+          <span class="ds-sr-only">디자인 검토용 검색 입력 예시입니다.</span>
+        )
+      }
+    </div>
+    <div class="ds-flex ds-account">
+      <a href={dashboard}>나의 학습방</a>
+      <a class="ds-button" href={login}>로그인</a>
+    </div>
+  </div>
+  <nav class="ds-nav" aria-label="주요 메뉴">
+    <div class="ds-wrap">
+      <ul>
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={href === current ? "page" : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+</header>

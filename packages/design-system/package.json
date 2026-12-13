@@ -1,0 +1,10 @@
+{
+  "name": "@project-everyone/design-system",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles.css": "./src/styles/index.css",
+    "./components/*": "./src/components/*",
+    "./layout": "./src/layout.ts"
+  }
+}

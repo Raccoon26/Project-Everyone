@@ -54,6 +54,39 @@ assert.deepEqual(
   "Design baseline file set changed",
 );
 
+const designMap = read("docs/design-system/screen-map.md").toString("utf8");
+const screens = JSON.parse(read(`${baseline}/screens.json`));
+const mapped = [
+  ...designMap.matchAll(/^\|[ \t]+(\d{2})[ \t]+\|[ \t]+([^|]+)\|.+$/gm),
+];
+assert.deepEqual(
+  mapped.map((match) => match[1]),
+  screens.map((screen) => screen.id),
+  "DEV-01 screen map does not cover all reference IDs",
+);
+for (const [index, match] of mapped.entries()) {
+  const screen = screens[index];
+  assert.equal(
+    match[2].trim(),
+    screen.name,
+    `Unexpected mapped title for screen ${screen.id}`,
+  );
+  for (const mode of ["desktop", "tablet", "mobile", "dark"]) {
+    const path = `screens/${mode}/${screen.id}.png`;
+    assert(
+      verified.has(path) && match[0].includes(path),
+      `Missing mapped reference: ${path}`,
+    );
+  }
+  assert(
+    match[0].includes(screen.ad ? "최하단 최대 1" : "금지"),
+    `Missing ad mapping for screen ${screen.id}`,
+  );
+}
+console.log(
+  `DEV-01 screen map: ${mapped.length} screen IDs, ${mapped.length * 4} verified reference paths`,
+);
+
 const requirements = read(`${baseline}/docs/PROJECT-REQUIREMENTS.md`).toString(
   "utf8",
 );

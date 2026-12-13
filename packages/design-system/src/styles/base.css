@@ -1,0 +1,192 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: var(--text-body)/1.6 var(--font-ui);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-block: 0 var(--space-2);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: var(--text-page);
+}
+h2 {
+  font-size: var(--text-section);
+}
+h3,
+h4 {
+  font-size: var(--text-learning);
+}
+p {
+  margin-block: 0 var(--space-3);
+}
+a {
+  color: var(--color-primary);
+  text-underline-offset: 0.16em;
+}
+a:hover {
+  text-decoration-thickness: 0.125em;
+}
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+:where(p, dd, li, td, th, label, figcaption) {
+  overflow-wrap: anywhere;
+}
+:where(img, svg, video, canvas) {
+  max-inline-size: 100%;
+}
+figure,
+dl {
+  margin: 0;
+}
+dd {
+  margin-inline-start: var(--space-4);
+}
+dt {
+  font-weight: 700;
+}
+hr {
+  border: 0;
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+pre {
+  margin: 0;
+}
+pre,
+code {
+  font-family: var(--font-code);
+}
+::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.ds-wrap {
+  inline-size: 100%;
+  max-inline-size: var(--layout-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+.ds-main {
+  padding-block: var(--space-4) var(--space-6);
+}
+.ds-layout {
+  display: grid;
+  gap: var(--layout-gap);
+}
+.ds-layout--sidebar {
+  grid-template-columns: var(--layout-sidebar) minmax(0, 1fr);
+}
+.ds-layout > * {
+  min-inline-size: 0;
+}
+.ds-layout[data-layout="lesson"] .ds-content {
+  max-inline-size: 76ch;
+}
+.ds-layout:is(
+  [data-layout="login"],
+  [data-layout="recovery"],
+  [data-layout="print"]
+) {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+.ds-stack > * + * {
+  margin-block-start: var(--space-4);
+}
+.ds-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.ds-meta {
+  color: var(--color-text-secondary);
+  font-size: var(--text-meta);
+}
+.ds-learning {
+  font-size: var(--text-learning);
+  line-height: 1.75;
+}
+.ds-scroll {
+  max-inline-size: 100%;
+  overflow: auto;
+  padding: var(--space-1);
+}
+.ds-scroll:focus-visible {
+  outline-offset: -2px;
+}
+.ds-sr-only,
+.ds-skip:not(:focus) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ds-skip:focus {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--layout-gutter);
+  padding: var(--space-2);
+  background: var(--color-background);
+}
+
+@media (max-width: 37.5rem) {
+  .ds-layout--sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --control-height: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --color-focus: Highlight;
+  }
+  :where([aria-current], [aria-selected="true"], [aria-pressed="true"]) {
+    outline: 1px solid Highlight;
+  }
+}

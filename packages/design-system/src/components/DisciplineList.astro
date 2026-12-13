@@ -1,0 +1,64 @@
+---
+import { groupDisciplines } from "../layout.ts";
+import type { Discipline, DisciplineGroup } from "../layout.ts";
+
+interface Props {
+  disciplines: Discipline[];
+  groups: DisciplineGroup[];
+  children?: Record<string, { id: string; name: string }[]>;
+}
+const { disciplines, groups, children = {} } = Astro.props;
+const navigation = groupDisciplines(disciplines, groups);
+---
+
+<nav class="ds-sidebar" aria-label="학문 분야">
+  <h2>학문 분야</h2>
+  <ul class="ds-list-reset">
+    <li>
+      <button type="button" data-discipline="all" aria-pressed="true"
+        >전체 학문 분야</button
+      >
+    </li>
+    {
+      navigation.map(({ name, items }) => (
+        <li>
+          <details>
+            <summary>{name}</summary>
+            <ul class="ds-list-reset">
+              {items.map((item) => (
+                <li>
+                  <button
+                    type="button"
+                    data-discipline={item.id}
+                    aria-pressed="false"
+                  >
+                    {item.name}
+                  </button>
+                  {children[item.id] && (
+                    <details>
+                      <summary>{item.name} 하위 학문</summary>
+                      <ul class="ds-list-reset">
+                        {children[item.id]?.map((child) => (
+                          <li>
+                            <button
+                              type="button"
+                              data-discipline={child.id}
+                              aria-pressed="false"
+                            >
+                              {child.name}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="ds-meta">학습 자료는 회원가입 없이 이용할 수 있습니다.</p>
+</nav>

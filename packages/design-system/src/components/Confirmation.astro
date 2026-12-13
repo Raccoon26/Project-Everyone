@@ -1,0 +1,55 @@
+---
+interface Props {
+  id: string;
+  trigger: string;
+  title: string;
+  confirmLabel: string;
+}
+const { id, trigger, title, confirmLabel } = Astro.props;
+---
+
+<div data-dialog-group>
+  <button
+    type="button"
+    class="ds-button"
+    aria-haspopup="dialog"
+    data-dialog-trigger>{trigger}</button
+  >
+  <dialog
+    class="ds-dialog"
+    aria-labelledby={id + "-title"}
+    aria-describedby={id + "-description"}
+    data-dialog
+  >
+    <form method="dialog" class="ds-stack">
+      <h2 id={id + "-title"}>{title}</h2>
+      <div id={id + "-description"}><slot /></div>
+      <div class="ds-flex">
+        <button class="ds-button" value="cancel" autofocus>취소</button>
+        <button class="ds-button ds-button--primary" value="confirm"
+          >{confirmLabel}</button
+        >
+      </div>
+    </form>
+  </dialog>
+  <div class="ds-toast" role="status" data-dialog-result></div>
+</div>
+<script>
+  for (const group of document.querySelectorAll("[data-dialog-group]")) {
+    const dialog = group.querySelector<HTMLDialogElement>("dialog");
+    const trigger = group.querySelector<HTMLButtonElement>(
+      "[data-dialog-trigger]",
+    );
+    const result = group.querySelector("[data-dialog-result]");
+    if (!dialog || !trigger || !result) continue;
+    trigger.addEventListener("click", () => {
+      dialog.returnValue = "";
+      dialog.showModal();
+    });
+    dialog.addEventListener("close", () => {
+      result.textContent =
+        dialog.returnValue === "confirm" ? "확인했습니다." : "취소했습니다.";
+      trigger.focus();
+    });
+  }
+</script>

@@ -1,0 +1,49 @@
+@media print {
+  :root {
+    color-scheme: light;
+    --color-background: #ffffff;
+    --color-text: #222b35;
+    --color-text-secondary: #3d4550;
+    --color-primary: #194b77;
+    --color-border: #757575;
+    --color-surface: #ffffff;
+  }
+  .ds-header,
+  .ds-sidebar,
+  .ds-mobile-sidebar,
+  .ds-footer,
+  .ds-ad,
+  .ds-breadcrumb,
+  .ds-skip,
+  .ds-no-print,
+  .ds-dialog,
+  .ds-toast {
+    display: none !important;
+  }
+  .ds-layout {
+    display: block;
+    max-inline-size: none !important;
+  }
+  .ds-wrap {
+    padding: 0;
+  }
+  .ds-scroll {
+    overflow: visible;
+  }
+  figure,
+  .ds-notice,
+  tr {
+    break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  pre,
+  code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: inherit;
+  }
+}

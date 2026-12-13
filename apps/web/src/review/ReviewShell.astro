@@ -1,0 +1,83 @@
+---
+import "@project-everyone/design-system/styles.css";
+import Shell from "@project-everyone/design-system/components/Shell.astro";
+import Header from "@project-everyone/design-system/components/Header.astro";
+import Sidebar from "@project-everyone/design-system/components/Sidebar.astro";
+import Breadcrumb from "@project-everyone/design-system/components/Breadcrumb.astro";
+import Footer from "@project-everyone/design-system/components/Footer.astro";
+import type { Layout } from "@project-everyone/design-system/layout";
+import {
+  children,
+  disciplines,
+  groups,
+  layoutUrl,
+  publicNavigation,
+  reviewHome,
+} from "./data.ts";
+
+interface Props {
+  title: string;
+  layout: Layout;
+  ad?: boolean;
+}
+const { title, layout, ad = false } = Astro.props;
+const sidebar = [
+  "portal",
+  "subjects",
+  "lesson",
+  "assessment",
+  "dashboard",
+  "lab",
+  "institution",
+  "admin",
+].includes(layout);
+const minimalHeader = ["login", "recovery", "print", "admin"].includes(layout);
+---
+
+<Shell title={title} layout={layout} sidebar={sidebar} ad={{ eligible: ad }}>
+  {
+    minimalHeader ? (
+      <header slot="header" class="ds-header ds-no-print">
+        <div class="ds-wrap ds-main">
+          <a href={reviewHome}>모두의 배움 · 디자인 시스템</a>
+        </div>
+      </header>
+    ) : (
+      <Header
+        slot="header"
+        home={reviewHome}
+        settings={reviewHome + "#review-settings"}
+        login={layoutUrl("login")}
+        dashboard={layoutUrl("dashboard")}
+        links={publicNavigation}
+        current={layoutUrl(layout)}
+      />
+    )
+  }
+  <Breadcrumb
+    slot="breadcrumb"
+    items={[{ label: "디자인 시스템", href: reviewHome }, { label: title }]}
+  />
+  {sidebar && <Sidebar slot="sidebar" {disciplines} {groups} {children} />}
+  <slot />
+  <span slot="ad">광고 영역 (배치 검토용)</span>
+  <Footer slot="footer">Project Everyone · DEV-01 디자인 검토</Footer>
+</Shell>
+<script>
+  const disciplineStatus = document.querySelector("[data-discipline-status]");
+  const disciplineButtons =
+    document.querySelectorAll<HTMLButtonElement>("[data-discipline]");
+  for (const button of disciplineButtons) {
+    button.addEventListener("click", () => {
+      for (const item of disciplineButtons) {
+        item.setAttribute(
+          "aria-pressed",
+          String(item.dataset.discipline === button.dataset.discipline),
+        );
+      }
+      if (disciplineStatus)
+        disciplineStatus.textContent =
+          "선택: " + (button.textContent?.trim() ?? "");
+    });
+  }
+</script>

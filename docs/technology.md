@@ -27,3 +27,5 @@ Node 24.19.0 LTS, pnpm 12.29.0 workspace 및 frozen lockfile, ESLint 10.17.0과 
 ### SVG 빌드 의존성 보안 상태
 
 레지스트리 감사에는 Astro의 SVGO에서 사용하는 전이 의존성 `css-what`의 중간 등급 공지 3건이 있다. 수정 버전 8.1.0은 현재 SVGO가 선언한 7.x 범위를 벗어난다. DEV-00 정적 페이지는 SVG를 처리하거나 신뢰하지 않는 콘텐츠를 수신하는 경로가 없다. DEV-06 또는 SVG 수용을 추가하는 변경 중 이른 시점에 지원되는 SVGO 수정 버전으로 갱신하고 전체 SVG 파이프라인을 검증한다. [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff)
+
+DEV-01에서 인라인 도형과 Astro SVG 최적화 호출 경로가 분리되어 있음을 확인했다. 지원 범위와 적용 전 검증 조건은 [DEV-01 SVG 재검토](design-system/security.md)에 기록했다.

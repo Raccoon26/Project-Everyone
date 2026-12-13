@@ -1,6 +1,6 @@
 # 테스트 및 완료 기준
 
-새 복제본에서 [README](../README.md)의 Node 및 pnpm 버전을 사용한다. `pnpm install --frozen-lockfile`, `pnpm exec playwright install chromium` 및 `pnpm verify`가 DEV-00 검증 경로다. Linux의 신규 테스트 시스템에서는 Playwright 브라우저 OS 패키지도 설치한다. 개발 화면과 브라우저 수신 주소는 로컬 loopback이다. 루트에서 `pnpm model:usage`로 무료 사용량 계산을 재현한다.
+새 복제본에서 [README](../README.md)의 Node 및 pnpm 버전을 사용한다. `pnpm install --frozen-lockfile`, `pnpm exec playwright install chromium firefox webkit` 및 `pnpm verify`가 DEV-00 검증 경로다. Linux의 신규 테스트 시스템에서는 Playwright 브라우저 OS 패키지도 설치한다. 개발 화면과 브라우저 수신 주소는 로컬 loopback이다. 루트에서 `pnpm model:usage`로 무료 사용량 계산을 재현한다.
 
 | 게이트                     | 증거                                                                                                                                                                                                                 |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,3 +13,7 @@
 | 제품 승인·운영 경계        | 승인 원본 보존, 배포 인프라/과금 및 개인정보 수집 제외, 미구현 항목과 사용자 승인 대기 목록 공개                                                                                                                     |
 
 DEV-01 이후는 로드맵 단계별 기준으로 검증한다. 출시 전 [보안 위협 모델](security.md), [접근성 매트릭스](accessibility.md), [콘텐츠 공개 기준](content-quality.md), [무료 운영 정책](free-operations.md) 전체를 확인한다.
+
+## DEV-01 회귀 범위
+
+DEV-00 명령을 유지하며 브라우저 설치 범위에 Firefox와 WebKit을 추가했다. 제품 출력과 검토 출력의 분리, 공통 구성·테마·모바일·RTL·광고 예외의 근거와 결과는 [DEV-01 검증](design-system/verification.md)에 있다.

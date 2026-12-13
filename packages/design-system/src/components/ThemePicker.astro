@@ -1,0 +1,51 @@
+---
+const choices = [
+  { value: "light", name: "라이트" },
+  { value: "dark", name: "다크" },
+  { value: "system", name: "시스템" },
+  { value: "contrast", name: "고대비" },
+];
+---
+
+<label class="ds-flex">
+  화면 테마
+  <select class="ds-control" data-theme-picker>
+    {
+      choices.map(({ value, name }) => (
+        <option value={value} selected={value === "system"}>
+          {name}
+        </option>
+      ))
+    }
+  </select>
+</label>
+<script>
+  import { normalizeTheme, themeStorageKey } from "../theme.ts";
+  function selectTheme(value: unknown) {
+    const theme = normalizeTheme(value);
+    document.documentElement.dataset.theme = theme;
+    for (const picker of document.querySelectorAll<HTMLSelectElement>(
+      "[data-theme-picker]",
+    ))
+      picker.value = theme;
+  }
+
+  selectTheme(document.documentElement.dataset.theme);
+  for (const picker of document.querySelectorAll<HTMLSelectElement>(
+    "[data-theme-picker]",
+  )) {
+    picker.addEventListener("change", () => {
+      const theme = normalizeTheme(picker.value);
+      selectTheme(theme);
+      try {
+        localStorage.setItem(themeStorageKey, theme);
+      } catch {
+        /* Current tab still works. */
+      }
+    });
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === themeStorageKey || event.key === null)
+      selectTheme(event.newValue);
+  });
+</script>

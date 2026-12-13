@@ -32,7 +32,7 @@ jobs:
         run: npm install --global "$(node -p 'require("./package.json").packageManager')"
       - name: Frozen workspace install
         run: pnpm install --frozen-lockfile
-      - name: Install Chromium
-        run: pnpm exec playwright install --with-deps chromium
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Verify
         run: pnpm verify

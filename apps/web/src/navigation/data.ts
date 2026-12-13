@@ -1,7 +1,11 @@
 import registry from "../../../../content/foundation/registry.json";
 import listing from "../../../../content/navigation/catalog.json";
 import groups from "../../../../content/navigation/groups.json";
-import { buildCatalog } from "./catalog.ts";
+import {
+  upgradeNavigation,
+  projectNavigation,
+} from "@project-everyone/content-schema/navigation";
+import native from "../../../../content/engine/registry.json";
 import { paths } from "./paths.ts";
 import type { Entry } from "./query.ts";
 
@@ -10,18 +14,15 @@ declare const __NAVIGATION_FIXTURE__: null | {
   subjects: unknown[];
   topics: unknown[];
   courses: unknown[];
+  aliases?: unknown[];
 };
 const fixture = __NAVIGATION_FIXTURE__;
-export const catalog = buildCatalog(
-  [...registry.disciplines, ...(fixture?.disciplines ?? [])],
-  {
-    subjects: [...listing.subjects, ...(fixture?.subjects ?? [])],
-    topics: [...listing.topics, ...(fixture?.topics ?? [])],
-    courses: [...listing.courses, ...(fixture?.courses ?? [])],
-  },
+const upgraded = upgradeNavigation(registry, listing, groups, native, fixture);
+export const { catalog, aliases: routeAliases } = projectNavigation(
+  upgraded.registry,
+  Boolean(fixture),
 );
-
-export const navigationGroups = groups;
+export const navigationGroups = upgraded.groups;
 export const sidebarLinks = Object.fromEntries([
   ["all", paths.subjects],
   ...catalog.subjects.map((item) => [item.id, item.href]),

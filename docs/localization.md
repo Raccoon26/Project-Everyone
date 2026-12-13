@@ -13,3 +13,11 @@
 ## 표시 검증
 
 해당 콘텐츠에 `lang`과 방향을 적용하고, CSS 논리 속성으로 RTL·LR 혼합 형태를 지원한다. CJK 줄바꿈, 긴 독일어·의사 현지화, 아랍어·히브리어 RTL, 혼합 수식·숫자와 표의 양방향성을 확인한다. `Intl`로 날짜·통화·숫자·단위의 출력 지역을 선택할 수 있게 하고 원본 의미·단위를 보존한다. 레이아웃·줄바꿈·스크린 리더 발음은 DEV-04와 DEV-22에서 확인한다.
+
+## DEV-03 국가 매핑 및 DEV-04 최초 접속
+
+[국가별 매핑 데이터](../content/foundation/country-languages.json)와 [언어 기본값 함수](../packages/content-schema/src/access.ts)는 저장된 직접 선택, 계정 언어, 국가 기준 지원 언어, 브라우저 지원 언어, 영어 순서로 판단한다. 캐나다처럼 다언어 국가에서는 그 국가의 지원 후보 안에서 브라우저 선호를 비교하고 후보가 없으면 브라우저와 기본값으로 이어진다. 중국어 간체와 번체는 서로 다른 후보이며 국가는 모르는 상태일 수 있다.
+
+DEV-04에서 자동 초기값을 실제 UI에 연결하고 수동 선택을 로컬에 저장한다. 네트워크나 IP가 바뀌어도 직접 선택과 계정 우선순위를 유지한다. 추론은 표시 언어와 최초 설명 언어만 채운다. 학습 대상·보조 언어, 관심 국가, 법률 관할, 교육과정은 독립적으로 선택한다.
+
+Cloudflare의 국가 정보는 승인된 운영 검증에서 접속 국가 코드만 입력으로 전달한다. 원본 IP는 수집하거나 저장하지 않는다. 유료 GeoIP API와 매 페이지 요청을 처리하는 Worker를 사용하지 않는다. 최초 접속의 최소 처리 후 로컬 설정을 재사용하는 흐름을 DEV-04에서 설계한다. [Cloudflare Request](https://developers.cloudflare.com/workers/runtime-apis/request/) · [정적 자산 라우팅](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)

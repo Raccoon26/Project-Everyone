@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import { routeAliases } from "../navigation/data.ts";
+
+export const getStaticPaths = (() =>
+  routeAliases.map(({ from, href, name }) => ({
+    params: { previous: from.slice(1, -1) },
+    props: { href, name },
+  }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { href, name } = Astro.props;
+---
+
+<ProductShell title="주소 변경" layout="recovery">
+  <div class="portal-title">
+    <h1>주소가 변경되었습니다</h1>
+    <p>현재 주소에서 자료를 열 수 있습니다.</p>
+    <a href={href}>{name}</a>
+  </div>
+</ProductShell>

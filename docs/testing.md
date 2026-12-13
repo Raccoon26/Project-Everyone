@@ -21,3 +21,5 @@ DEV-00 명령을 유지하며 브라우저 설치 범위에 Firefox와 WebKit을
 ## DEV-02 제품 빌드 검증
 
 `pnpm build` 뒤 `pnpm check:product`는 HTML 링크·리소스·폼 대상 및 내부 검토 경로 누출을 검사한다. `pnpm test:browser`는 그 제품 결과와 별도 검토·합성 빌드를 서로 다른 loopback 포트에서 제공한다. 기존 DEV-00 검증은 검토 빌드의 `/foundation-check/`에서 동일한 단언을 실행한다. [제품 검증 범위](web/verification.md)
+
+`pnpm verify`는 DEV-03에서 등록·권리·정적 후보·철회·롤백 회귀에 `pnpm content:scale-test`를 추가한다. 브라우저는 기존 제품 탐색과 격리된 새 학문·이전 URL 경로를 확인한다. [합성 규모 실측](content/scale.md)

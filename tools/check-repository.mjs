@@ -138,7 +138,19 @@ assert.deepEqual(
   Array.from({ length: 19 }, (_, index) => index),
   "A DEV-00 instruction section is missing",
 );
-for (const row of [...manifest.baseline, ...manifest.dev00, ...dev02]) {
+const dev03 = JSON.parse(read("docs/content/requirements-trace.json"));
+assert.deepEqual(
+  dev03.map(({ section }) => section),
+  [...Array.from({ length: 29 }, (_, index) => index), "10-A"],
+  "Incomplete DEV-03 trace",
+);
+console.log("DEV-03 content trace: " + dev03.length + " instruction sections");
+for (const row of [
+  ...manifest.baseline,
+  ...manifest.dev00,
+  ...dev02,
+  ...dev03,
+]) {
   assert(row.summary.trim() && row.evidence.length, "Empty requirements trace");
   for (const { path, marker } of row.evidence) {
     assert(

@@ -58,3 +58,7 @@ pnpm dev --port 4324
 - [제품 라우팅·탐색·데이터 계약](docs/web/navigation.md) · [34개 화면 상태](docs/web/screen-status.md)
 - [디자인 비교와 제품 캡처](docs/web/comparison.md) · [접근성 및 보안 검증](docs/web/verification.md) · [성능 실측](docs/web/performance.md)
 - [DEV-02 보고서](docs/dev-02-report.md)
+
+## DEV-03 콘텐츠 등록
+
+기존 등록 자료는 v2 어댑터를 거쳐 정적 탐색을 생성한다. 학습 자료는 개정·참조·출처·권리를 검증하고 별도 스냅숏으로 만든다. 등록은 `pnpm content:validate`, `pnpm content:register`, `pnpm content:migrate`를 사용한다. 공개 후보가 비어 있어 기존 9개 과정은 개설 준비 상태이며 운영 발행은 연결하지 않았다. [등록 사용법](docs/content/engine.md) · [스냅숏 및 롤백](docs/content/release.md) · [DEV-03 보고서](docs/dev-03-report.md)

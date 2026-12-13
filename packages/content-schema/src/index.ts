@@ -78,7 +78,12 @@ export function validateFoundationRegistry(input: unknown): FoundationRegistry {
   );
   const locales = unique(data.locales, (locale) => locale, "locale");
   const regions = unique(data.regions, (region) => region.code, "region");
-  const records = unique(data.records, (item) => item.id, "content ID");
+  const records = unique(
+    data.records,
+    (item) => item.id + "@" + item.revision,
+    "content ID and revision",
+  );
+  const recordIds = new Set(data.records.map(({ id }) => id));
 
   for (const locale of locales.keys()) {
     if (Intl.getCanonicalLocales(locale)[0] !== locale)
@@ -141,11 +146,11 @@ export function validateFoundationRegistry(input: unknown): FoundationRegistry {
     }
 
     for (const ref of item.references) {
-      const target = records.get(ref.id);
-      if (!target) throw new Error(`Missing reference: ${ref.id}`);
+      const target = records.get(ref.id + "@" + ref.revision);
+      if (!recordIds.has(ref.id))
+        throw new Error(`Missing reference: ${ref.id}`);
       if (ref.id === item.id) throw new Error(`Self reference: ${ref.id}`);
-      if (target.revision !== ref.revision)
-        throw new Error(`Reference revision mismatch: ${ref.id}`);
+      if (!target) throw new Error(`Reference revision mismatch: ${ref.id}`);
       if (item.state === "public" && target.state !== "public") {
         throw new Error(
           `Public content references unpublished content: ${ref.id}`,

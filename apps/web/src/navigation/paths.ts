@@ -12,18 +12,10 @@ export const paths = {
   login: "/login/",
 } as const;
 
-export function subjectPath(subject: string, topic?: string) {
-  return (
-    paths.subjects +
-    encodeURIComponent(subject) +
-    "/" +
-    (topic ? encodeURIComponent(topic) + "/" : "")
-  );
-}
-
-export function coursePath(slug: string) {
-  return paths.courses + encodeURIComponent(slug) + "/";
-}
+export {
+  subjectPath,
+  coursePath,
+} from "@project-everyone/content-schema/routes";
 
 export function coursePagePath(page: number) {
   return page === 1 ? paths.courses : paths.courses + "page/" + page + "/";

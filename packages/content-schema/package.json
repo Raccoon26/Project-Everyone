@@ -2,7 +2,13 @@
   "name": "@project-everyone/content-schema",
   "private": true,
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./levels": "./src/levels.ts",
+    "./navigation": "./src/navigation.ts",
+    "./navigation-legacy": "./src/navigation-legacy.ts",
+    "./routes": "./src/routes.ts"
+  },
   "dependencies": {
     "zod": "4.6.7"
   }

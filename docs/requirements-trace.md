@@ -56,3 +56,7 @@ DEV-00 범위에서 추적이 없는 v1.2 섹션은 없다. 추적은 후속 기
 ## DEV-02 제품 탐색 추적
 
 [지시서 0–25절의 검증 가능한 추적표](web/requirements-trace.json)는 [정적 제품 경로와 데이터 계약](web/navigation.md), [34개 화면 상태](web/screen-status.md), [비공개 자료 제외와 테스트](web/verification.md), [디자인 비교](web/comparison.md) 및 [실측·최종 보고](dev-02-report.md)로 연결한다. v1.2 원본과 DEV-00/01의 추적 항목은 유지한다. 과정 상세는 개설 준비용 공개 개요이며 정식 학습 콘텐츠와 개정 엔진의 구현은 DEV-03 이후 단계에 남긴다.
+
+## DEV-03 콘텐츠 엔진과 최초 언어 추적
+
+[0–28절 및 10-A 기계 검증 매핑](content/requirements-trace.json)은 [등록](content/engine.md), [스키마](content/schema.md), [공개 및 롤백](content/release.md), [규모 실측](content/scale.md) 및 [완료 보고](dev-03-report.md)를 연결한다. 접속 국가 기반 언어 설정은 DEV-03에서 국가 매핑과 우선순위를 검증하고 DEV-04에서 최초 UI 적용과 직접 선택 영속화를 연결한다. 운영 Cloudflare 국가 정보는 승인된 환경에서 검증한다.

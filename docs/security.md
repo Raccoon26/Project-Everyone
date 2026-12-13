@@ -15,3 +15,7 @@
 | 개인정보와 아동                   | 최소 수집, 로그 경계, 관리자 범위 제한, 비추적 광고, 로컬 학습 및 차단 정책 기본값. 운영 국가별 검토 전 실제 인증과 사용자 데이터 수집 보류.                                                                                                             |
 
 [비밀 패턴 검사](../tools/check-secrets.mjs)는 추적 및 추가 가능한 작업 파일을 검사한다. 정해진 패턴에 대한 검사이며 모든 비밀 형식을 가려내지는 못한다. 사고 시 토큰을 폐기·회전하고 로그 및 노출 범위를 확인한다. 이 문서의 런타임 통제는 구현 단계에서 검증한다. [GitHub push protection](https://docs.github.com/en/code-security/concepts/secret-security/push-protection)
+
+## DEV-03 콘텐츠 입력 및 정적 후보
+
+[로컬 배포 계약](content/release.md)에 파일 허용 목록, 링크·해시 검사, 리뷰 데이터 제외, 비검증 자료 차단, 활성화와 철회 복구 검증을 기록한다. 고정 브랜드 SVG 도형을 유지하고 사용자·외부 SVG 입력, SVG 최적화, 콘텐츠 코드 및 MDX 실행은 활성화하지 않는다. [SVG 세 건과 잠금 버전](design-system/security.md)

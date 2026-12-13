@@ -21,10 +21,20 @@
     "check:secrets": "node tools/check-secrets.mjs",
     "check:dependencies": "pnpm audit --audit-level high",
     "model:usage": "node tools/usage-model.ts",
-    "verify": "pnpm check:repository && pnpm check:secrets && pnpm check:dependencies && pnpm check:content && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm build && pnpm check:product && pnpm test:browser",
+    "verify": "pnpm check:repository && pnpm check:secrets && pnpm check:dependencies && pnpm check:content && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm content:scale-test && pnpm build && pnpm check:product && pnpm test:browser",
     "build:design-review": "node tools/build-design-review.mjs",
     "build:navigation-fixture": "pnpm --filter @project-everyone/web exec astro build --config astro.fixture.config.mjs",
-    "check:product": "node tools/check-product-build.mjs"
+    "check:product": "node tools/check-product-build.mjs",
+    "content:validate": "node tools/content-cli.ts validate",
+    "content:register": "node tools/content-cli.ts register",
+    "content:build": "node tools/content-cli.ts build",
+    "content:inspect": "node tools/content-cli.ts inspect",
+    "content:diff": "node tools/content-cli.ts diff",
+    "content:migrate": "node tools/content-cli.ts migrate",
+    "content:rollback": "node tools/content-cli.ts rollback",
+    "content:active": "node tools/content-cli.ts active",
+    "content:verify-snapshot": "node tools/content-cli.ts verify-snapshot",
+    "content:scale-test": "node tools/content-scale.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

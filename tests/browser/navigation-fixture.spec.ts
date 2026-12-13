@@ -47,3 +47,23 @@ test("the isolated fixture build adds a 23rd field, nested routes and paginated 
   expect((await page.goto("/courses/fixture-12/"))?.status()).toBe(404);
   expect((await page.goto("/courses/fixture-13/"))?.status()).toBe(404);
 });
+
+test("previous URLs render static recovery links to registered subject and course", async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto("/subjects/former-interdisciplinary/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "주소가 변경되었습니다",
+  );
+  await page.getByRole("link", { name: /NAVIGATION_FIXTURE 융합학/ }).click();
+  await expect(page).toHaveURL(/\/subjects\/fixture-%EC%9C%B5%ED%95%A9\/$/i);
+  await page.goto("/courses/former-fixture-course/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "주소가 변경되었습니다",
+  );
+  await page.getByRole("link", { name: /NAVIGATION_FIXTURE 국제융합/ }).click();
+  await expect(page).toHaveURL(/\/courses\/fixture-1\/$/);
+  await page.close();
+});

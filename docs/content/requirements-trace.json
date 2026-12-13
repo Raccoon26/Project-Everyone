@@ -1,0 +1,302 @@
+[
+  {
+    "section": 0,
+    "summary": "기준 브랜치 및 작업 범위",
+    "evidence": [
+      {
+        "path": "docs/dev-03-report.md",
+        "marker": "DEV-03 결과"
+      }
+    ]
+  },
+  {
+    "section": 1,
+    "summary": "기존 검사와 디자인 원본",
+    "evidence": [
+      {
+        "path": "tools/check-repository.mjs",
+        "marker": "Design baseline:"
+      }
+    ]
+  },
+  {
+    "section": 2,
+    "summary": "콘텐츠와 UI 분리",
+    "evidence": [
+      {
+        "path": "docs/content/engine.md",
+        "marker": "공개 가능한 목록"
+      }
+    ]
+  },
+  {
+    "section": 3,
+    "summary": "복수 개정과 LEVEL 정합성",
+    "evidence": [
+      {
+        "path": "docs/content-model.md",
+        "marker": "공통 모듈"
+      }
+    ]
+  },
+  {
+    "section": 4,
+    "summary": "데이터 엔진 구성",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/validation.ts",
+        "marker": "validateRegistry"
+      }
+    ]
+  },
+  {
+    "section": 5,
+    "summary": "유형 45종과 운영 11종",
+    "evidence": [
+      {
+        "path": "docs/content/schema.md",
+        "marker": "편집 유형"
+      }
+    ]
+  },
+  {
+    "section": 6,
+    "summary": "초기 분야 및 장기 확장",
+    "evidence": [
+      {
+        "path": "tests/unit/content-engine.test.ts",
+        "marker": "projects native v2 listing"
+      }
+    ]
+  },
+  {
+    "section": 7,
+    "summary": "안정 ID와 이전 URL",
+    "evidence": [
+      {
+        "path": "docs/content/engine.md",
+        "marker": "URL의 slug"
+      }
+    ]
+  },
+  {
+    "section": 8,
+    "summary": "개정 이력과 영향",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/change.ts",
+        "marker": "verifyRegistration"
+      }
+    ]
+  },
+  {
+    "section": 9,
+    "summary": "학습 기록 보호",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/access.ts",
+        "marker": "resolveLearningEvent"
+      }
+    ]
+  },
+  {
+    "section": 10,
+    "summary": "번역 및 언어 계약",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/access.ts",
+        "marker": "localizedRevision"
+      }
+    ]
+  },
+  {
+    "section": 11,
+    "summary": "국가·지역의 기간과 위험도",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/access.ts",
+        "marker": "regionalStatus"
+      }
+    ]
+  },
+  {
+    "section": 12,
+    "summary": "교육과정과 시험",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/model.ts",
+        "marker": "curriculumMapping:"
+      }
+    ]
+  },
+  {
+    "section": 13,
+    "summary": "검토 역할 및 승인",
+    "evidence": [
+      {
+        "path": "docs/content/release.md",
+        "marker": "편집과 승인"
+      }
+    ]
+  },
+  {
+    "section": 14,
+    "summary": "출처, 라이선스 및 권리",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/model.ts",
+        "marker": "rightsSchema"
+      }
+    ]
+  },
+  {
+    "section": 15,
+    "summary": "구조 및 참조 검증",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/validation.ts",
+        "marker": "DUPLICATE_REVISION"
+      }
+    ]
+  },
+  {
+    "section": 16,
+    "summary": "배치 등록과 CLI",
+    "evidence": [
+      {
+        "path": "tools/content-input.ts",
+        "marker": "addBatch"
+      }
+    ]
+  },
+  {
+    "section": 17,
+    "summary": "정적 분할 및 manifest",
+    "evidence": [
+      {
+        "path": "packages/content-schema/src/snapshot.ts",
+        "marker": "manifestSchema"
+      }
+    ]
+  },
+  {
+    "section": 18,
+    "summary": "원자적 로컬 롤백 및 철회",
+    "evidence": [
+      {
+        "path": "tests/unit/content-snapshot.test.ts",
+        "marker": "persists withdrawals"
+      }
+    ]
+  },
+  {
+    "section": 19,
+    "summary": "v1 마이그레이션과 원본 보존",
+    "evidence": [
+      {
+        "path": "docs/content/engine.md",
+        "marker": "legacyArchive"
+      }
+    ]
+  },
+  {
+    "section": 20,
+    "summary": "DEV-02 탐색 유지",
+    "evidence": [
+      {
+        "path": "docs/web/navigation.md",
+        "marker": "공개 탐색 투영"
+      }
+    ]
+  },
+  {
+    "section": 21,
+    "summary": "합성 장기 확장 규모",
+    "evidence": [
+      {
+        "path": "docs/content/scale.md",
+        "marker": "271828"
+      }
+    ]
+  },
+  {
+    "section": 22,
+    "summary": "콘텐츠 보안 및 무료 운영",
+    "evidence": [
+      {
+        "path": "docs/security.md",
+        "marker": "DEV-03 콘텐츠 입력"
+      }
+    ]
+  },
+  {
+    "section": 23,
+    "summary": "Cloudflare 단일 계정 정책",
+    "evidence": [
+      {
+        "path": "docs/cloudflare-account.md",
+        "marker": "9632c3fc47f622a31e7f55f0a76bd788"
+      }
+    ]
+  },
+  {
+    "section": 24,
+    "summary": "단위·브라우저·Foundation CI",
+    "evidence": [
+      {
+        "path": "package.json",
+        "marker": "pnpm content:scale-test"
+      }
+    ]
+  },
+  {
+    "section": 25,
+    "summary": "문서와 추적",
+    "evidence": [
+      {
+        "path": "docs/requirements-trace.md",
+        "marker": "DEV-03 콘텐츠 엔진"
+      }
+    ]
+  },
+  {
+    "section": 26,
+    "summary": "완료 조건과 제한",
+    "evidence": [
+      {
+        "path": "docs/dev-03-report.md",
+        "marker": "READY_WITH_LIMITATIONS"
+      }
+    ]
+  },
+  {
+    "section": 27,
+    "summary": "GitHub 검증 게이트",
+    "evidence": [
+      {
+        "path": "AGENTS.md",
+        "marker": "Foundation CI"
+      }
+    ]
+  },
+  {
+    "section": 28,
+    "summary": "최종 보고",
+    "evidence": [
+      {
+        "path": "docs/dev-03-report.md",
+        "marker": "명령 및 근거"
+      }
+    ]
+  },
+  {
+    "section": "10-A",
+    "summary": "접속 국가 기반 초기 언어",
+    "evidence": [
+      {
+        "path": "docs/localization.md",
+        "marker": "DEV-03 국가 매핑 및 DEV-04 최초 접속"
+      }
+    ]
+  }
+]

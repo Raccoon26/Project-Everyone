@@ -1,0 +1,97 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const read = (path) => readFileSync(join(root, path));
+const hash = (data) => createHash("sha256").update(data).digest("hex");
+const baseline = "design/baseline-01c";
+const baselineRoot = join(root, baseline);
+const sums = read(`${baseline}/SHA256SUMS.txt`);
+assert.equal(
+  hash(sums),
+  "3db194be46742d9db397cd52db1c8451e4a564b8c7b9efbe83fcd5a758fd7791",
+  "The checksum manifest must match the registered DESIGN-01C baseline",
+);
+
+const verified = new Set(["SHA256SUMS.txt"]);
+for (const line of sums.toString("utf8").trimEnd().split(/\r?\n/)) {
+  const match = /^([a-f0-9]{64}) {2}([\w./-]+)$/.exec(line);
+  assert(match, "Invalid baseline checksum entry");
+  const [, digest, path] = match;
+  assert(
+    !path.split("/").some((part) => !part || part === "." || part === ".."),
+    path,
+  );
+  assert(!verified.has(path), `Duplicate checksum entry: ${path}`);
+  assert.equal(
+    hash(read(`${baseline}/${path}`)),
+    digest,
+    `Baseline changed: ${path}`,
+  );
+  verified.add(path);
+}
+const files = readdirSync(baselineRoot, {
+  recursive: true,
+  withFileTypes: true,
+});
+assert(
+  !files.some((file) => !file.isDirectory() && !file.isFile()),
+  "Unexpected special file in baseline",
+);
+const paths = files
+  .filter((file) => file.isFile())
+  .map((file) =>
+    relative(baselineRoot, join(file.parentPath, file.name))
+      .split(sep)
+      .join("/"),
+  );
+assert.deepEqual(
+  paths.sort(),
+  [...verified].sort(),
+  "Design baseline file set changed",
+);
+
+const requirements = read(`${baseline}/docs/PROJECT-REQUIREMENTS.md`).toString(
+  "utf8",
+);
+const sections = [...requirements.matchAll(/^## (.+)$/gm)].map((match) =>
+  match[1].trim(),
+);
+const manifest = JSON.parse(read("docs/requirements-trace.json"));
+assert.deepEqual(
+  manifest.baseline.map((row) => row.source),
+  sections,
+  "A v1.2 requirements section is missing",
+);
+assert.deepEqual(
+  manifest.dev00.map((row) => row.section),
+  Array.from({ length: 19 }, (_, index) => index),
+  "A DEV-00 instruction section is missing",
+);
+for (const row of [...manifest.baseline, ...manifest.dev00]) {
+  assert(row.summary.trim() && row.evidence.length, "Empty requirements trace");
+  for (const { path, marker } of row.evidence) {
+    assert(
+      marker.trim() && read(path).toString("utf8").includes(marker),
+      `Missing traced evidence: ${path} · ${marker}`,
+    );
+  }
+}
+const roadmap = read("docs/roadmap.md").toString("utf8");
+const stages = [...roadmap.matchAll(/^\| DEV-(\d{2}) \|/gm)].map(
+  (match) => match[1],
+);
+assert.deepEqual(
+  stages,
+  Array.from({ length: 26 }, (_, index) => String(index).padStart(2, "0")),
+  "The detailed roadmap must cover each DEV stage exactly once",
+);
+console.log(
+  `Design baseline: ${verified.size} files, ${verified.size - 1} SHA-256 entries`,
+);
+console.log(
+  `Requirements trace: ${sections.length} v1.2 sections, ${manifest.dev00.length} DEV-00 sections, ${stages.length} roadmap stages`,
+);

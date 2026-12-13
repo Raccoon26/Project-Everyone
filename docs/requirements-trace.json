@@ -1,0 +1,328 @@
+{
+  "baseline": [
+    {
+      "source": "목표",
+      "summary": "무료 통합 플랫폼, 선택 계정, 교육기관, 권리 및 광고",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "marker": "무료 종합 교육 플랫폼 하나"
+        },
+        {
+          "path": "docs/content-quality.md",
+          "marker": "## 광고 및 교육기관 사용 정책"
+        }
+      ]
+    },
+    {
+      "source": "초기 설계 범위 (22개, 고정 상한 아님)",
+      "summary": "22개 학문, LEVEL 0–9 및 독립 수준",
+      "evidence": [
+        {
+          "path": "docs/content-model.md",
+          "marker": "## 초기 22개 학문과 LEVEL 0–9"
+        },
+        {
+          "path": "tests/unit/content.test.ts",
+          "marker": "covers the initial classification"
+        }
+      ]
+    },
+    {
+      "source": "언어 및 지역",
+      "summary": "33개 후보, 독립 설정, 공식 출처 및 사람의 번역 검토",
+      "evidence": [
+        {
+          "path": "docs/localization.md",
+          "marker": "## 국가·지역·시점"
+        },
+        {
+          "path": "content/foundation/registry.json",
+          "marker": "zh-Hant"
+        }
+      ]
+    },
+    {
+      "source": "학습 및 기능",
+      "summary": "학습·문제·실험·개인 기록·수업·외부 도구",
+      "evidence": [
+        {
+          "path": "docs/roadmap.md",
+          "marker": "| DEV-17 |"
+        },
+        {
+          "path": "docs/requirements-trace.md",
+          "marker": "## 제품 기능 추적"
+        }
+      ]
+    },
+    {
+      "source": "데이터 및 무료 운영",
+      "summary": "로컬 선저장, 무료 한도, 선택 인증, 계정 복구",
+      "evidence": [
+        {
+          "path": "docs/free-operations.md",
+          "marker": "## 사용량 대응"
+        },
+        {
+          "path": "docs/privacy.md",
+          "marker": "## 데이터 경계 및 수명주기"
+        }
+      ]
+    },
+    {
+      "source": "확장과 검증",
+      "summary": "ID·개정·롤백·확장과 검토 품질",
+      "evidence": [
+        {
+          "path": "docs/content-model.md",
+          "marker": "## 안정적 ID 및 버전"
+        },
+        {
+          "path": "docs/scale.md",
+          "marker": "## 합성 재현 검증 계획"
+        }
+      ]
+    },
+    {
+      "source": "개발 및 완료 규칙",
+      "summary": "디자인 기준, 검증 및 병합 규칙",
+      "evidence": [
+        {
+          "path": "docs/testing.md",
+          "marker": "# 테스트 및 완료 기준"
+        },
+        {
+          "path": "AGENTS.md",
+          "marker": "Foundation CI"
+        }
+      ]
+    },
+    {
+      "source": "로드맵 v1.2",
+      "summary": "원본 DEV-00~25 단계 보존",
+      "evidence": [
+        {
+          "path": "docs/roadmap.md",
+          "marker": "| DEV-25 |"
+        }
+      ]
+    }
+  ],
+  "dev00": [
+    {
+      "section": 0,
+      "summary": "프로젝트 정보",
+      "evidence": [
+        {
+          "path": "README.md",
+          "marker": "DESIGN-01C"
+        }
+      ]
+    },
+    {
+      "section": 1,
+      "summary": "작업 시작 전 필수 확인",
+      "evidence": [
+        {
+          "path": "docs/dev-00-report.md",
+          "marker": "사전 및 로컬 검증"
+        },
+        {
+          "path": "tools/check-repository.mjs",
+          "marker": "registered DESIGN-01C baseline"
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "summary": "프로젝트 최상위 원칙",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "marker": "# Project Everyone 개발 규칙"
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "summary": "기술 스택 검증 및 확정",
+      "evidence": [
+        {
+          "path": "docs/technology.md",
+          "marker": "ADR-01"
+        }
+      ]
+    },
+    {
+      "section": 4,
+      "summary": "저장소 및 개발 환경 구축",
+      "evidence": [
+        {
+          "path": "README.md",
+          "marker": "개발 환경"
+        },
+        {
+          "path": "pnpm-workspace.yaml",
+          "marker": "packages:"
+        }
+      ]
+    },
+    {
+      "section": 5,
+      "summary": "전체 학문 분야 아키텍처",
+      "evidence": [
+        {
+          "path": "docs/content-model.md",
+          "marker": "## 초기 22개 학문과 LEVEL 0–9"
+        }
+      ]
+    },
+    {
+      "section": 6,
+      "summary": "콘텐츠 데이터 아키텍처",
+      "evidence": [
+        {
+          "path": "docs/content-model.md",
+          "marker": "## 읽기와 배포 계약"
+        }
+      ]
+    },
+    {
+      "section": 7,
+      "summary": "다국어 및 국가별 콘텐츠",
+      "evidence": [
+        {
+          "path": "docs/localization.md",
+          "marker": "## 독립 환경 설정"
+        }
+      ]
+    },
+    {
+      "section": 8,
+      "summary": "대규모 콘텐츠 확장성",
+      "evidence": [
+        {
+          "path": "docs/scale.md",
+          "marker": "## 합성 재현 검증 계획"
+        }
+      ]
+    },
+    {
+      "section": 9,
+      "summary": "Cloudflare 무료 운영 검증",
+      "evidence": [
+        {
+          "path": "docs/free-operations.md",
+          "marker": "## 일일 활성 로그인 사용자 추정"
+        },
+        {
+          "path": "tools/usage-model.ts",
+          "marker": "export function estimateUsage"
+        }
+      ]
+    },
+    {
+      "section": 10,
+      "summary": "로그인 및 개인정보 보호 설계",
+      "evidence": [
+        {
+          "path": "docs/privacy.md",
+          "marker": "## 제공업체 비교"
+        }
+      ]
+    },
+    {
+      "section": 11,
+      "summary": "광고 및 교육기관 이용 정책",
+      "evidence": [
+        {
+          "path": "docs/content-quality.md",
+          "marker": "## 광고 및 교육기관 사용 정책"
+        }
+      ]
+    },
+    {
+      "section": 12,
+      "summary": "보안 및 접근성 기반 설계",
+      "evidence": [
+        {
+          "path": "docs/security.md",
+          "marker": "# 보안 위협 모델"
+        },
+        {
+          "path": "docs/accessibility.md",
+          "marker": "# 접근성과 브라우저 품질 기준"
+        }
+      ]
+    },
+    {
+      "section": 13,
+      "summary": "콘텐츠 품질 관리",
+      "evidence": [
+        {
+          "path": "docs/content-quality.md",
+          "marker": "## 공개 승인 절차"
+        }
+      ]
+    },
+    {
+      "section": 14,
+      "summary": "프로젝트 문서 및 개발 로드맵",
+      "evidence": [
+        {
+          "path": "docs/roadmap.md",
+          "marker": "| DEV-25 |"
+        },
+        {
+          "path": "docs/dev-00-report.md",
+          "marker": "# DEV-00 완료 보고서"
+        }
+      ]
+    },
+    {
+      "section": 15,
+      "summary": "GitHub Actions 및 검증 체계",
+      "evidence": [
+        {
+          "path": ".github/workflows/foundation.yml",
+          "marker": "Verify foundation"
+        }
+      ]
+    },
+    {
+      "section": 16,
+      "summary": "DEV-00 완료 조건",
+      "evidence": [
+        {
+          "path": "docs/testing.md",
+          "marker": "# 테스트 및 완료 기준"
+        }
+      ]
+    },
+    {
+      "section": 17,
+      "summary": "GitHub 커밋 및 병합",
+      "evidence": [
+        {
+          "path": "docs/testing.md",
+          "marker": "CI·병합"
+        },
+        {
+          "path": "AGENTS.md",
+          "marker": "강제 push"
+        }
+      ]
+    },
+    {
+      "section": 18,
+      "summary": "최종 보고",
+      "evidence": [
+        {
+          "path": "docs/dev-00-report.md",
+          "marker": "후속 착수 및 승인"
+        }
+      ]
+    }
+  ]
+}

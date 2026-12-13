@@ -1,0 +1,39 @@
+{
+  "name": "project-everyone",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=24.19.0 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @project-everyone/web dev",
+    "build": "pnpm --filter @project-everyone/web build",
+    "preview": "pnpm --filter @project-everyone/web preview",
+    "typecheck": "tsc --noEmit && pnpm --filter @project-everyone/web check",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:unit": "vitest run tests/unit",
+    "test:browser": "playwright test",
+    "check:content": "node tools/check-content.ts",
+    "check:repository": "node tools/check-repository.mjs",
+    "check:secrets": "node tools/check-secrets.mjs",
+    "check:dependencies": "pnpm audit --audit-level high",
+    "model:usage": "node tools/usage-model.ts",
+    "verify": "pnpm check:repository && pnpm check:secrets && pnpm check:dependencies && pnpm check:content && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm build && pnpm test:browser"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.13.2",
+    "eslint": "10.17.0",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "0.14.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  }
+}

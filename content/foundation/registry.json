@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "disciplines": [
+    {
+      "id": "discipline:01",
+      "name": "수학"
+    },
+    {
+      "id": "discipline:02",
+      "name": "통계학"
+    },
+    {
+      "id": "discipline:03",
+      "name": "물리학"
+    },
+    {
+      "id": "discipline:04",
+      "name": "화학"
+    },
+    {
+      "id": "discipline:05",
+      "name": "생명과학"
+    },
+    {
+      "id": "discipline:06",
+      "name": "지구과학"
+    },
+    {
+      "id": "discipline:07",
+      "name": "우주과학"
+    },
+    {
+      "id": "discipline:08",
+      "name": "공학"
+    },
+    {
+      "id": "discipline:09",
+      "name": "컴퓨터과학"
+    },
+    {
+      "id": "discipline:10",
+      "name": "외국어"
+    },
+    {
+      "id": "discipline:11",
+      "name": "언어학"
+    },
+    {
+      "id": "discipline:12",
+      "name": "인문학"
+    },
+    {
+      "id": "discipline:13",
+      "name": "사회과학"
+    },
+    {
+      "id": "discipline:14",
+      "name": "경제학"
+    },
+    {
+      "id": "discipline:15",
+      "name": "경영학"
+    },
+    {
+      "id": "discipline:16",
+      "name": "법학"
+    },
+    {
+      "id": "discipline:17",
+      "name": "의학·보건"
+    },
+    {
+      "id": "discipline:18",
+      "name": "예술"
+    },
+    {
+      "id": "discipline:19",
+      "name": "생활교육"
+    },
+    {
+      "id": "discipline:20",
+      "name": "직업교육"
+    },
+    {
+      "id": "discipline:21",
+      "name": "교육학"
+    },
+    {
+      "id": "discipline:22",
+      "name": "시험·자격증"
+    }
+  ],
+  "locales": [
+    "ko",
+    "ja",
+    "zh-Hans",
+    "zh-Hant",
+    "vi",
+    "th",
+    "id",
+    "ms",
+    "fil",
+    "hi",
+    "bn",
+    "ur",
+    "ta",
+    "en",
+    "fr",
+    "de",
+    "nl",
+    "it",
+    "es",
+    "pt",
+    "el",
+    "sv",
+    "no",
+    "da",
+    "fi",
+    "pl",
+    "cs",
+    "ru",
+    "uk",
+    "ar",
+    "he",
+    "fa",
+    "tr"
+  ],
+  "regions": [
+    {
+      "code": "JP"
+    },
+    {
+      "code": "JP-13",
+      "parent": "JP"
+    },
+    {
+      "code": "KR"
+    },
+    {
+      "code": "KR-11",
+      "parent": "KR"
+    }
+  ],
+  "settings": {
+    "displayLocale": "ko",
+    "explanationLocale": "ko",
+    "targetLocale": "ja",
+    "supportLocale": "en",
+    "country": "JP",
+    "subdivision": "JP-13"
+  },
+  "records": [
+    {
+      "id": "concept:foundation-fixture",
+      "revision": 1,
+      "kind": "concept",
+      "title": "합성 개념",
+      "locale": "ko",
+      "scope": "international",
+      "disciplines": ["discipline:01", "discipline:02"],
+      "level": 3,
+      "state": "draft",
+      "risk": "standard",
+      "references": []
+    },
+    {
+      "id": "unit:foundation-fixture",
+      "revision": 1,
+      "kind": "unit",
+      "title": "합성 단원",
+      "locale": "en",
+      "scope": "region",
+      "region": "JP-13",
+      "disciplines": ["discipline:01"],
+      "level": 4,
+      "state": "draft",
+      "risk": "standard",
+      "references": [
+        {
+          "id": "concept:foundation-fixture",
+          "revision": 1,
+          "relation": "prerequisite"
+        }
+      ]
+    }
+  ]
+}

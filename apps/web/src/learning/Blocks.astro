@@ -1,0 +1,92 @@
+---
+import type { Block } from "../../../../packages/learning-engine/src/blocks.ts";
+import type { Translate } from "../../../../packages/localization/src/messages.ts";
+interface Props {
+  nodes: Block[];
+  t: Translate;
+  label: string;
+}
+const { nodes, t, label } = Astro.props;
+---
+
+{
+  nodes.map((node) => {
+    switch (node.type) {
+      case "text":
+        return node.value;
+      case "element": {
+        const Tag = node.tag;
+        return (
+          <Tag
+            id={node.id}
+            start={node.start}
+            scope={node.tag === "th" ? "col" : undefined}
+          >
+            <Astro.self nodes={node.nodes} {t} {label} />
+          </Tag>
+        );
+      }
+      case "link":
+        return node.url ? (
+          <a href={node.url} referrerpolicy="no-referrer" rel="noreferrer">
+            <Astro.self nodes={node.nodes} {t} {label} />
+          </a>
+        ) : (
+          <span>
+            <Astro.self nodes={node.nodes} {t} {label} />{" "}
+            <span class="ds-meta">({t("lrLinkUnavailable")})</span>
+          </span>
+        );
+      case "code":
+        return <pre tabindex="0" dir="ltr" set:text={node.value} />;
+      case "formula":
+        return (
+          <figure class="lr-formula">
+            <figcaption>{t("lrFormulaSource")}</figcaption>
+            <pre dir="ltr" tabindex="0" set:text={node.value} />
+          </figure>
+        );
+      case "media":
+        return (
+          <span class="lr-inline-media">
+            <bdi>{node.alt}</bdi> · {t("lrMediaPending")}
+          </span>
+        );
+      case "rule":
+        return <hr />;
+      case "break":
+        return <br />;
+      case "table":
+        return (
+          <div
+            class="ds-scroll lr-scroll"
+            tabindex="0"
+            role="region"
+            aria-label={label}
+          >
+            <table class="lr-table" aria-label={label}>
+              <thead>
+                <tr>
+                  <Astro.self nodes={node.rows[0] ?? []} {t} {label} />
+                </tr>
+              </thead>
+              <tbody>
+                {node.rows.slice(1).map((row) => (
+                  <tr>
+                    <Astro.self nodes={row} {t} {label} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      case "unsupported":
+        return (
+          <span class="lr-unsupported">
+            <strong>{t("lrUnsupported")}</strong>
+            {node.literal && <code>{node.literal}</code>}
+          </span>
+        );
+    }
+  })
+}

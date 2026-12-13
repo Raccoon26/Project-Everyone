@@ -1,0 +1,163 @@
+---
+import Blocks from "./Blocks.astro";
+import SourceList from "./SourceList.astro";
+import type { LessonView } from "../../../../packages/learning-engine/src/lesson.ts";
+import {
+  formats,
+  type Translate,
+} from "../../../../packages/localization/src/messages.ts";
+import { kindLabels, roleLabels, translationLabel } from "./learning-labels.ts";
+interface Props {
+  item: LessonView["displayItems"][number];
+  t: Translate;
+  locale: string;
+}
+const { item, t, locale } = Astro.props;
+const intl = formats(locale);
+const status = Object.fromEntries(
+  item.views.map((view) => [view.tag, t(translationLabel[view.state])]),
+);
+const typeLabel = t(
+  roleLabels[item.role ?? ""] ?? kindLabels[item.kind] ?? "lrLearningResource",
+);
+const visible = item.views.find(
+  (view) => view.available && view.tag === item.locale,
+);
+const available = item.views.filter((view) => view.available);
+const show = available.find((view) => view.tag === locale) ?? visible;
+const dates = [
+  "asOf",
+  "effectiveOn",
+  "endsBefore",
+  "reviewedOn",
+  "reviewBy",
+] as const;
+---
+
+<section
+  id={item.id}
+  class="lr-material"
+  data-reader-material
+  data-explanation-level={item.level}
+  data-reader-original={item.locale}
+  data-reader-statuses={JSON.stringify(status)}
+  data-reader-parallel={item.parallel.equivalents
+    .map((entry) => entry.locale)
+    .join(",")}
+>
+  <h2>
+    <span class="ds-meta">{typeLabel}</span>
+    <bdi lang={show?.tag ?? item.locale} data-reader-heading
+      >{show?.title ?? item.title}</bdi
+    >
+  </h2>
+  {
+    item.region && (
+      <div class="ds-notice lr-region">
+        <p>
+          <strong>
+            {t(item.region.applicability)} ·{" "}
+            {t(
+              item.region.review === "review-due"
+                ? "reviewDue"
+                : "reviewCurrent",
+            )}
+          </strong>
+        </p>
+        <p>
+          {item.region.scope.kind !== "international"
+            ? intl.region(item.region.scope.country)
+            : t("international")}
+          {item.region.scope.kind === "subdivision" &&
+            " · " + item.region.scope.subdivision}
+        </p>
+        <dl>
+          {dates.map((field) => {
+            const date = item.region?.dates[field];
+            return (
+              date && (
+                <>
+                  <dt>{t(field)}</dt>
+                  <dd>
+                    <time datetime={date}>{intl.civilDate(date)}</time>
+                  </dd>
+                </>
+              )
+            );
+          })}
+        </dl>
+        <p>
+          <strong>{t("revision")}</strong> {intl.number(item.region.revision)}
+        </p>
+        <p>{t("officialSources")}</p>
+        <SourceList sources={item.region.sources} />
+      </div>
+    )
+  }
+  {
+    item.hidden ? (
+      <p role="status">{t("lrRegionalUnavailable")}</p>
+    ) : (
+      <>
+        <p
+          data-reader-variant-status
+          class="ds-meta"
+          dir="auto"
+          hidden={show?.tag === item.locale}
+        >
+          {t(translationLabel[show?.state ?? "original"])}
+        </p>
+        {item.glossary && (
+          <dl>
+            <dt>
+              <bdi lang={item.locale}>{item.glossary}</bdi>
+            </dt>
+            <dd lang={item.locale}>
+              {visible?.body && (
+                <Blocks nodes={visible.body.blocks} {t} label={item.title} />
+              )}
+            </dd>
+          </dl>
+        )}
+        <div class="lr-variants">
+          {!item.glossary &&
+            available.map((view) => (
+              <div
+                data-reader-variant={view.tag}
+                data-reader-title={view.title}
+                lang={view.tag}
+                dir={view.dir}
+                hidden={view.tag !== show?.tag}
+              >
+                {available.length > 1 && (
+                  <p class="ds-meta">{formats(view.tag).language(view.tag)}</p>
+                )}
+                {view.body && (
+                  <Blocks nodes={view.body.blocks} {t} label={view.title} />
+                )}
+                {view.tag !== item.locale && view.sources.length > 0 && (
+                  <SourceList sources={view.sources} />
+                )}
+              </div>
+            ))}
+        </div>
+        {item.reference && (
+          <a
+            href={item.reference}
+            rel="noreferrer"
+            referrerpolicy="no-referrer"
+          >
+            {t("lrOpenReference")}
+          </a>
+        )}
+        {item.media.map((asset) => (
+          <figure class="lr-media">
+            <figcaption>
+              <bdi lang={asset.locale}>{asset.alt}</bdi> · {t("lrMediaPending")}
+            </figcaption>
+          </figure>
+        ))}
+      </>
+    )
+  }
+</section>

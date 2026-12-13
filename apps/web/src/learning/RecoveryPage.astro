@@ -1,0 +1,56 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import { getLearningCatalog, learningReviewReplacements } from "./data.ts";
+import {
+  conceptUrl,
+  lessonUrl,
+  suffix,
+} from "../../../../packages/learning-engine/src/catalog.ts";
+import "./reader.css";
+export const getStaticPaths = (async () => {
+  const catalog = await getLearningCatalog();
+  return learningReviewReplacements.flatMap(({ from }) => {
+    if (!catalog?.isWithdrawn(from)) return [];
+    const replacement = catalog.replacement(from);
+    const entry = replacement && catalog.info(replacement);
+    if (!entry) return [];
+    const course = catalog.courses.find((item) =>
+      item.units.some((unit) => unit.id === entry.id),
+    );
+    const destination =
+      entry.kind === "unit" && course
+        ? lessonUrl(course, entry, true)
+        : entry.kind === "concept"
+          ? conceptUrl(entry, true)
+          : undefined;
+    return [
+      {
+        params: { id: suffix(from) + "-" + from.revision },
+        props: { destination },
+      },
+    ];
+  });
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { destination } = Astro.props;
+const { t, href } = await localize(Astro.url.pathname);
+---
+
+<ProductShell title={t("lrUnavailable")} layout="recovery">
+  <p class="lr-preview-label">{t("lrReviewSample")}</p>
+  <h1>{t("lrUnavailable")}</h1>
+  <Notice state="error" label={t("lrUnavailable")}
+    ><p>{t("lrWithdrawn")}</p></Notice
+  >
+  {
+    destination && (
+      <p>
+        <a href={href(destination)}>{t("lrReplacement")}</a>
+      </p>
+    )
+  }
+  <p><a href={href("/learn/")}>{t("lrTextbooks")}</a></p>
+</ProductShell>

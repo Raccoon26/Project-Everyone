@@ -16,6 +16,9 @@ const fixtureRoot = fileURLToPath(
 export const localePreviewRoot = fileURLToPath(
   new URL("../apps/web/dist-locale-preview", import.meta.url),
 );
+export const learningReviewRoot = fileURLToPath(
+  new URL("../apps/web/dist-learning-review", import.meta.url),
+);
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
@@ -113,6 +116,7 @@ if (
     product: productRoot,
     fixture: fixtureRoot,
     locales: localePreviewRoot,
+    learning: learningReviewRoot,
   }[mode];
   if (typeof root !== "string") throw new Error("Unknown static server mode");
   createReviewServer(root).listen(port, "127.0.0.1");

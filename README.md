@@ -66,3 +66,14 @@ pnpm dev --port 4324
 ## DEV-04 다국어 포털
 
 `pnpm build` 후 `pnpm preview`로 한국어 원본과 영어 폴백을 확인한다. `pnpm build:locale-preview` 후 `pnpm preview:locales`는 http://127.0.0.1:4325 에서 선정된 검토 언어의 로컬 미리보기를 연다. 접속 국가 모의 설정과 언어별 상태는 [구현 명세](docs/localization/implementation.md) 및 [지원 상태](docs/localization/languages.md)에 있다.
+
+## DEV-05 교과서와 학습 렌더러
+
+```sh
+pnpm build:learning-review
+pnpm preview:learning
+```
+
+[로컬 교과서 검토](http://127.0.0.1:4326/en/learn/)에서 장·절·단원, 설명 수준, 단계별 풀이·대체 풀이, 이전/다음, 이중 언어와 인쇄를 확인한다. 제품의 `/learn/`은 정식 교과서 공개 0건 상태를 안내한다. 검토 출력은 별도 로컬 경로에 생성한다.
+
+[아키텍처](docs/learning/architecture.md) · [콘텐츠 등록](docs/learning/writing.md) · [대표 화면과 접근성](docs/learning/verification.md) · [성능 실측](docs/learning/performance.md) · [DEV-05 보고서](docs/dev-05-report.md) · [전 학문 영구 요구사항](docs/content/all-disciplines.md)

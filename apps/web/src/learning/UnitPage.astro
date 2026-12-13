@@ -1,0 +1,52 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import Reader from "./Reader.astro";
+import { getLearningCatalog } from "./data.ts";
+import { suffix } from "../../../../packages/learning-engine/src/catalog.ts";
+export const getStaticPaths = (async () => {
+  const catalog = await getLearningCatalog();
+  return (
+    catalog?.courses.flatMap((course) =>
+      course.units.flatMap((unit) => {
+        const context = { id: course.id, revision: course.revision };
+        return [
+          {
+            params: {
+              course: suffix(course),
+              unit: suffix(unit),
+              revision: undefined as string | undefined,
+            },
+            props: {
+              route: {
+                type: "unit" as const,
+                course: context,
+                target: unit,
+                historical: false,
+              },
+            },
+          },
+          ...catalog.revisions(unit.id).map((entry) => ({
+            params: {
+              course: suffix(course),
+              unit: suffix(unit),
+              revision: "revisions/" + entry.revision,
+            },
+            props: {
+              route: {
+                type: "unit" as const,
+                course: context,
+                target: { id: entry.id, revision: entry.revision },
+                historical: true,
+              },
+            },
+          })),
+        ];
+      }),
+    ) ?? []
+  );
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const catalog = (await getLearningCatalog())!;
+---
+
+<Reader {catalog} route={Astro.props.route} />

@@ -23,6 +23,7 @@ const title = page > 1 ? t("coursesPage", { page }) : t("allCourses");
     <div class="portal-title">
       <h1>{title}</h1><p>{t("courseIntro")}</p>
       <a href={href(paths.settings)}>{t("settingsTitle")}</a>
+      <a href={href("/learn/")}>{t("lrTextbooks")}</a>
     </div>
     <CatalogView
       entries={courseEntries}

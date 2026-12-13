@@ -14,13 +14,23 @@ const emitted = readdirSync(productRoot, {
       .join("/"),
   );
 const forbidden =
-  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests)(?:[/.]|$)/i;
+  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learn\/recovery)(?:[/.]|$)/i;
 assert(
   !emitted.some((file) => forbidden.test(file)),
   "Internal routes or fixtures in the public build",
 );
 const pages = emitted.filter((file) => file.endsWith(".html"));
 assert(pages.includes("404.html"), "Missing static 404");
+assert(
+  pages.includes("learn/index.html"),
+  "Missing public textbook status page",
+);
+assert(
+  !emitted.some((name) =>
+    /(?:^|\/)courses\/reader-[^/]+\/(?:textbook|units)\//.test(name),
+  ),
+  "Synthetic textbook routes in the public build",
+);
 const documents = new Map(
   pages.map((path) => [path, readFileSync(join(productRoot, path), "utf8")]),
 );
@@ -29,7 +39,15 @@ let links = 0;
 
 for (const [path, html] of documents) {
   assert(
-    !html.includes("NAVIGATION_FIXTURE") && !html.includes("DEV-00 기술 검증"),
+    ![
+      "NAVIGATION_FIXTURE",
+      "DEV-00 기술 검증",
+      "WITHDRAWN_BODY_SHALL_NOT_RENDER",
+      "UNAPPROVED_BODY_SHALL_NOT_RENDER",
+      "HIGH_RISK_SYNTHETIC_BODY_SHALL_NOT_RENDER",
+      "DEV05_SYNTHETIC",
+      "Classifying and organizing",
+    ].some((marker) => html.includes(marker)),
     "Test fixture in public HTML",
   );
   const route = path.replace(/index\.html$/, "");

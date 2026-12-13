@@ -1,0 +1,38 @@
+---
+import ProductShell from "../../navigation/ProductShell.astro";
+import { catalog, navigationGroups } from "../../navigation/data.ts";
+import { groupDisciplines } from "@project-everyone/design-system/layout";
+const groups = groupDisciplines(catalog.subjects, navigationGroups);
+---
+
+<ProductShell
+  title="전체 학문 분야"
+  layout="subjects"
+  sidebar
+  discipline="all"
+  crumbs={[{ label: "전체 학문 분야" }]}
+>
+  <div class="ds-stack">
+    <div class="portal-title">
+      <h1>전체 학문 분야</h1><p>
+        분야를 선택하면 세부 학문과 등록된 과정의 상태를 확인할 수 있습니다.
+      </p>
+    </div>
+    {
+      groups.map(({ name, items }) => (
+        <section>
+          <h2>{name}</h2>
+          <ul class="ds-list-rows">
+            {items.map((item) => (
+              <li>
+                <a href={catalog.subjectsById.get(item.id)?.href}>
+                  {item.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</ProductShell>

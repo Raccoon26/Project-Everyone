@@ -1,0 +1,94 @@
+.portal-title {
+  padding-block-end: var(--space-2);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+.portal-filters {
+  border: var(--border-width) solid var(--color-border);
+}
+.portal-filter-row {
+  display: grid;
+  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
+}
+.portal-filter-row + .portal-filter-row {
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+.portal-filter-row > :first-child {
+  padding: var(--space-2);
+  font-weight: 700;
+  background: var(--color-surface);
+}
+.portal-filter-row > :last-child {
+  min-inline-size: 0;
+  padding: var(--space-2);
+}
+.portal-filter-row input[type="search"] {
+  inline-size: min(30rem, 100%);
+}
+.portal-filter-row label {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.portal-filter-row select {
+  max-inline-size: min(16rem, 100%);
+}
+.portal-list-heading {
+  justify-content: space-between;
+}
+.portal-list-heading :is(h2, p) {
+  margin: 0;
+}
+.portal-row {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-5);
+}
+.portal-mark {
+  display: grid;
+  place-items: center;
+  min-block-size: 4.5rem;
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--color-border);
+  color: var(--color-primary);
+  background: var(--color-surface);
+  text-align: center;
+  font-size: var(--text-meta);
+  overflow-wrap: anywhere;
+}
+.portal-row-content :is(h3, p) {
+  margin-block-end: var(--space-1);
+}
+.portal-row-content h3 a {
+  text-decoration: none;
+}
+.portal-row-content h3 a:hover,
+.portal-row-content h3 a:focus-visible {
+  text-decoration: underline;
+}
+.portal-pagination {
+  justify-content: center;
+}
+.portal-footer {
+  justify-content: space-between;
+}
+.portal-settings dd {
+  margin-block-end: var(--space-2);
+}
+
+@media (max-width: 37.5rem) {
+  .portal-filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal-row {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .portal-mark {
+    min-block-size: 3.5rem;
+  }
+}
+
+.portal-filters[inert] :is(input, select, button, a) {
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+}

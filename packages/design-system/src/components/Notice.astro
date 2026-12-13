@@ -3,8 +3,9 @@ import { states, type State } from "../state.ts";
 interface Props {
   state: State;
   live?: boolean;
+  label?: string;
 }
-const { state, live = false } = Astro.props;
+const { state, live = false, label } = Astro.props;
 const { title, tone } = states[state];
 ---
 
@@ -13,6 +14,6 @@ const { title, tone } = states[state];
   data-tone={tone}
   role={live ? (state === "error" ? "alert" : "status") : undefined}
 >
-  <p class="ds-status-label">{title}</p>
+  <p class="ds-status-label">{label ?? title}</p>
   <slot />
 </div>

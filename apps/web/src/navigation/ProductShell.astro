@@ -1,0 +1,88 @@
+---
+import "@project-everyone/design-system/styles.css";
+import "./product.css";
+import Shell from "@project-everyone/design-system/components/Shell.astro";
+import Header from "@project-everyone/design-system/components/Header.astro";
+import Sidebar from "@project-everyone/design-system/components/Sidebar.astro";
+import Breadcrumb from "@project-everyone/design-system/components/Breadcrumb.astro";
+import Footer from "@project-everyone/design-system/components/Footer.astro";
+import ThemePicker from "@project-everyone/design-system/components/ThemePicker.astro";
+import type { Layout } from "@project-everyone/design-system/layout";
+import {
+  catalog,
+  navigationGroups,
+  navigationLinks,
+  sidebarChildren,
+  sidebarLinks,
+} from "./data.ts";
+import { paths } from "./paths.ts";
+
+interface Props {
+  title: string;
+  layout: Layout;
+  current?: string;
+  crumbs?: { label: string; href?: string }[];
+  sidebar?: boolean;
+  discipline?: string;
+}
+const {
+  title,
+  layout,
+  current,
+  crumbs,
+  sidebar = false,
+  discipline,
+} = Astro.props;
+---
+
+<Shell {title} {layout} {sidebar} ad={{ eligible: false }}>
+  <Header
+    slot="header"
+    home={paths.home}
+    settings={paths.settings}
+    login={paths.login}
+    dashboard={paths.dashboard}
+    links={navigationLinks}
+    {current}
+    searchAction={paths.search}
+    searchLabel="학문 분야, 세부 학문, 학습 과정 검색"
+  />
+  {
+    crumbs && (
+      <Breadcrumb
+        slot="breadcrumb"
+        items={[{ label: "홈", href: paths.home }, ...crumbs]}
+      />
+    )
+  }
+  {
+    sidebar && (
+      <Sidebar
+        slot="sidebar"
+        disciplines={catalog.subjects}
+        groups={navigationGroups}
+        children={sidebarChildren}
+        hrefs={sidebarLinks}
+        active={discipline}
+      />
+    )
+  }
+  <slot />
+  <Footer slot="footer">
+    <div class="ds-flex portal-footer">
+      <nav aria-label="하단 메뉴" class="ds-flex">
+        <a href={paths.home}>홈</a><a href={paths.subjects}>전체 학문 분야</a>
+        <a href={paths.teachers}>교육기관 이용 안내</a><a href={paths.settings}
+          >이용 설정</a
+        >
+      </nav>
+      <div id="portal-theme" tabindex="-1"><ThemePicker /></div>
+    </div>
+    <noscript
+      ><p>
+        JavaScript가 꺼져 있습니다. 링크로 학문과 과정은 둘러볼 수 있으며,
+        검색·필터와 직접 테마 변경에는 JavaScript가 필요합니다.
+      </p></noscript
+    >
+  </Footer>
+</Shell>

@@ -87,6 +87,40 @@ console.log(
   `DEV-01 screen map: ${mapped.length} screen IDs, ${mapped.length * 4} verified reference paths`,
 );
 
+const productMap = read("docs/web/screen-status.md").toString("utf8");
+const productRows = [
+  ...productMap.matchAll(/^\|[ \t]+(\d{2})[ \t]+\|[ \t]+([^|]+)\|.+$/gm),
+];
+assert.deepEqual(
+  productRows.map((row) => row[1]),
+  screens.map(({ id }) => id),
+  "DEV-02 status map is incomplete",
+);
+for (const [index, row] of productRows.entries()) {
+  const screen = screens[index];
+  assert.equal(row[2].trim(), screen.name);
+  const cells = row[0].split("|").map((cell) => cell.trim());
+  assert(
+    ["IMPLEMENTED", "PARTIAL", "PLANNED", "INTERNAL_ONLY"].includes(cells[6]),
+    "Missing implementation state: " + screen.id,
+  );
+  for (const mode of ["desktop", "tablet", "mobile", "dark"]) {
+    assert(
+      cells[3].includes(`screens/${mode}/${screen.id}.png`),
+      "Missing product reference: " + screen.id,
+    );
+  }
+}
+const dev02 = JSON.parse(read("docs/web/requirements-trace.json"));
+assert.deepEqual(
+  dev02.map(({ section }) => section),
+  Array.from({ length: 26 }, (_, index) => index),
+  "Incomplete DEV-02 trace",
+);
+console.log(
+  `DEV-02 status map: ${productRows.length} screens; ${dev02.length} instruction sections traced`,
+);
+
 const requirements = read(`${baseline}/docs/PROJECT-REQUIREMENTS.md`).toString(
   "utf8",
 );
@@ -104,7 +138,7 @@ assert.deepEqual(
   Array.from({ length: 19 }, (_, index) => index),
   "A DEV-00 instruction section is missing",
 );
-for (const row of [...manifest.baseline, ...manifest.dev00]) {
+for (const row of [...manifest.baseline, ...manifest.dev00, ...dev02]) {
   assert(row.summary.trim() && row.evidence.length, "Empty requirements trace");
   for (const { path, marker } of row.evidence) {
     assert(

@@ -22,7 +22,7 @@ pnpm exec playwright install chromium firefox webkit
 pnpm verify
 ```
 
-새 Linux 테스트 환경은 `pnpm exec playwright install --with-deps chromium firefox webkit`으로 브라우저 및 OS 패키지를 준비할 수 있습니다. `pnpm dev`는 로컬 기술 검증 페이지를 실행하고, `pnpm build`는 `apps/web/dist/`에 정적 HTML을 생성합니다. 브라우저 검사 포트는 `FOUNDATION_PORT`로 바꿀 수 있습니다. DEV-00에는 계정 자격 증명이 필요하지 않습니다. 플랫폼별 환경 설정 예제는 [환경 파일](.env.example)을 참고하세요.
+새 Linux 테스트 환경은 `pnpm exec playwright install --with-deps chromium firefox webkit`으로 브라우저 및 OS 패키지를 준비할 수 있습니다. `pnpm dev`는 로컬 제품 홈페이지를 실행하고, `pnpm build`는 `apps/web/dist/`에 정적 HTML을 생성합니다. 브라우저 검사 포트는 `FOUNDATION_PORT`로 바꿀 수 있습니다. DEV-00에는 계정 자격 증명이 필요하지 않습니다. 플랫폼별 환경 설정 예제는 [환경 파일](.env.example)을 참고하세요.
 
 - [개발 규칙](AGENTS.md), [요구사항 추적표](docs/requirements-trace.md), [상세 로드맵](docs/roadmap.md)
 - [시스템 아키텍처](docs/architecture.md), [기술 스택과 ADR](docs/technology.md), [무료 운영과 추정](docs/free-operations.md)
@@ -30,7 +30,7 @@ pnpm verify
 - [보안](docs/security.md), [인증과 개인정보](docs/privacy.md), [접근성](docs/accessibility.md), [콘텐츠 품질](docs/content-quality.md)
 - [테스트 및 완료 기준](docs/testing.md), [DEV-00 완료 보고서](docs/dev-00-report.md)
 
-검증 페이지는 DEV-00 개발 기반 확인용입니다. DEV-01은 다음 개발 지시 후 진행합니다.
+DEV-00 기술 검증 페이지는 로컬 검토용 `/foundation-check/`에 있습니다.
 
 ## DEV-01 DESIGN-01C 디자인 시스템
 
@@ -42,3 +42,19 @@ pnpm dev
 [구현 명세와 컴포넌트 목록](docs/design-system/README.md), [34개 화면 매핑](docs/design-system/screen-map.md), [대표 렌더링 비교](docs/design-system/comparison.md), [DEV-01 보고서](docs/dev-01-report.md)를 참고하세요. 검토용 정적 파일은 `pnpm build:design-review`로 생성합니다. `pnpm build`는 정식 정적 출력 경로에 검토 페이지를 추가하지 않습니다.
 
 Foundation CI와 같은 브라우저 검증을 로컬에서 실행하려면 `pnpm exec playwright install chromium firefox webkit` 후 `pnpm verify`를 실행합니다. 전용 Cloudflare 작업은 [영구 계정 제한](docs/cloudflare-account.md)을 따릅니다.
+
+## DEV-02 정적 교육 포털
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev --port 4324
+# http://127.0.0.1:4324/
+```
+
+홈과 `/subjects/`, `/courses/`, `/search/`에서 22개 학문 및 과정 개요를 둘러볼 수 있습니다. 검색·필터·정렬·페이지 상태는 URL로 공유할 수 있습니다. 과정 개요는 개설 준비 자료이며, 회원가입 없이 이용할 수 있습니다. 화면 테마는 하단에서 바꿀 수 있습니다.
+
+`pnpm build`는 제품 전용 `apps/web/dist/`에 정적 출력을 생성합니다. 제품 빌드에는 디자인 갤러리·기술 검증 페이지·합성 콘텐츠가 포함되지 않습니다. `pnpm check:product`는 출력 후 링크와 내부 빌드 분리를 확인합니다. `pnpm verify`는 별도 검토·합성 빌드를 만들고 세 브라우저에서 기존 테스트와 제품 동작을 검증합니다.
+
+- [제품 라우팅·탐색·데이터 계약](docs/web/navigation.md) · [34개 화면 상태](docs/web/screen-status.md)
+- [디자인 비교와 제품 캡처](docs/web/comparison.md) · [접근성 및 보안 검증](docs/web/verification.md) · [성능 실측](docs/web/performance.md)
+- [DEV-02 보고서](docs/dev-02-report.md)

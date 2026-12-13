@@ -6,31 +6,64 @@ import { extname, resolve, sep } from "node:path";
 export const reviewRoot = fileURLToPath(
   new URL("../apps/web/dist-review", import.meta.url),
 );
+export const productRoot = fileURLToPath(
+  new URL("../apps/web/dist", import.meta.url),
+);
+const fixtureRoot = fileURLToPath(
+  new URL("../apps/web/dist-navigation-fixture", import.meta.url),
+);
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
   ".js": "text/javascript",
 };
 
-export function createReviewServer() {
+function resolveAsset(root, input) {
+  const pathname = new URL(input, "http://127.0.0.1").pathname;
+  const parts = pathname
+    .split("/")
+    .slice(1)
+    .filter(Boolean)
+    .map(decodeURIComponent);
+  if (
+    parts.some(
+      (part) =>
+        part === "." ||
+        part === ".." ||
+        /[/\\?#]/u.test(part) ||
+        Array.from(part).some((character) => character.charCodeAt(0) < 32),
+    )
+  )
+    return null;
+  const filename = extname(parts.at(-1) ?? "")
+    ? parts
+    : [...parts, "index.html"];
+  const path = resolve(root, ...filename);
+  return path.startsWith(root + sep) && Object.hasOwn(mime, extname(path))
+    ? path
+    : null;
+}
+
+export function createReviewServer(root = reviewRoot) {
   return createServer(async (request, response) => {
     try {
-      const url = new URL(request.url ?? "/", "http://127.0.0.1");
-      const path = resolve(
-        reviewRoot,
-        "." + url.pathname + (url.pathname.endsWith("/") ? "index.html" : ""),
-      );
-      const type = mime[extname(path)];
-      if (!path.startsWith(reviewRoot + sep) || !type) {
-        response.writeHead(404).end();
-        return;
-      }
+      const path = resolveAsset(root, request.url ?? "/");
+      if (!path) throw new Error("Static path unavailable");
       const body = await readFile(path);
       response
-        .writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" })
+        .writeHead(200, {
+          "Content-Type": mime[extname(path)],
+          "Cache-Control": "no-store",
+        })
         .end(body);
     } catch {
-      response.writeHead(404).end();
+      const body = await readFile(resolve(root, "404.html")).catch(() => "404");
+      response
+        .writeHead(404, {
+          "Content-Type": mime[".html"],
+          "Cache-Control": "no-store",
+        })
+        .end(body);
     }
   });
 }
@@ -40,8 +73,14 @@ if (
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   const port = Number(process.argv[2]);
-  if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+  if (!Number.isInteger(port) || port < 1024 || port > 65535)
     throw new Error("A loopback port from 1024 to 65535 is required");
-  }
-  createReviewServer().listen(port, "127.0.0.1");
+  const mode = process.argv[3] ?? "review";
+  const root = {
+    review: reviewRoot,
+    product: productRoot,
+    fixture: fixtureRoot,
+  }[mode];
+  if (typeof root !== "string") throw new Error("Unknown static server mode");
+  createReviewServer(root).listen(port, "127.0.0.1");
 }

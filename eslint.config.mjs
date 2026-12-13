@@ -7,6 +7,7 @@ export default [
       "design/baseline-01c/**",
       "**/dist/**",
       "**/dist-review/**",
+      "**/dist-navigation-fixture/**",
       "**/.astro/**",
       "test-results/**",
     ],

@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import CourseListing from "../../../navigation/CourseListing.astro";
+import { courseEntries } from "../../../navigation/data.ts";
+import { pageSize } from "../../../navigation/query.ts";
+
+export const getStaticPaths = (() =>
+  Array.from(
+    { length: Math.max(0, Math.ceil(courseEntries.length / pageSize) - 1) },
+    (_, index) => ({
+      params: { page: String(index + 2) },
+      props: { page: index + 2 },
+    }),
+  )) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page } = Astro.props;
+---
+
+<CourseListing {page} />

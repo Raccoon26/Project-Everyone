@@ -1,0 +1,16 @@
+---
+import { itemMeta, itemLabel, type Entry } from "./query.ts";
+interface Props {
+  item?: Entry;
+}
+const { item } = Astro.props;
+---
+
+<li class="portal-row">
+  <div data-entry-label class="portal-mark">{item && itemLabel(item)}</div>
+  <div class="portal-row-content">
+    <p data-entry-meta class="ds-meta">{item && itemMeta(item)}</p>
+    <h3><a data-entry-link href={item?.href}>{item?.title}</a></h3>
+    <p data-entry-intro>{item?.intro}</p>
+  </div>
+</li>

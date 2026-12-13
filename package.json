@@ -15,14 +15,16 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test:unit": "vitest run tests/unit",
-    "test:browser": "pnpm build:design-review && playwright test",
+    "test:browser": "pnpm build:design-review && pnpm build:navigation-fixture && playwright test",
     "check:content": "node tools/check-content.ts",
     "check:repository": "node tools/check-repository.mjs",
     "check:secrets": "node tools/check-secrets.mjs",
     "check:dependencies": "pnpm audit --audit-level high",
     "model:usage": "node tools/usage-model.ts",
-    "verify": "pnpm check:repository && pnpm check:secrets && pnpm check:dependencies && pnpm check:content && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm build && pnpm test:browser",
-    "build:design-review": "node tools/build-design-review.mjs"
+    "verify": "pnpm check:repository && pnpm check:secrets && pnpm check:dependencies && pnpm check:content && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm build && pnpm check:product && pnpm test:browser",
+    "build:design-review": "node tools/build-design-review.mjs",
+    "build:navigation-fixture": "pnpm --filter @project-everyone/web exec astro build --config astro.fixture.config.mjs",
+    "check:product": "node tools/check-product-build.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

@@ -17,3 +17,7 @@ DEV-01 이후는 로드맵 단계별 기준으로 검증한다. 출시 전 [보�
 ## DEV-01 회귀 범위
 
 DEV-00 명령을 유지하며 브라우저 설치 범위에 Firefox와 WebKit을 추가했다. 제품 출력과 검토 출력의 분리, 공통 구성·테마·모바일·RTL·광고 예외의 근거와 결과는 [DEV-01 검증](design-system/verification.md)에 있다.
+
+## DEV-02 제품 빌드 검증
+
+`pnpm build` 뒤 `pnpm check:product`는 HTML 링크·리소스·폼 대상 및 내부 검토 경로 누출을 검사한다. `pnpm test:browser`는 그 제품 결과와 별도 검토·합성 빌드를 서로 다른 loopback 포트에서 제공한다. 기존 DEV-00 검증은 검토 빌드의 `/foundation-check/`에서 동일한 단언을 실행한다. [제품 검증 범위](web/verification.md)

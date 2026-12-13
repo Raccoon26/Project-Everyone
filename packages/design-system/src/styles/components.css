@@ -211,6 +211,7 @@
 .ds-sidebar li {
   border-block-start: var(--border-width) solid var(--color-border);
 }
+.ds-sidebar .ds-discipline-link,
 .ds-sidebar button,
 .ds-sidebar details > summary {
   display: list-item;
@@ -223,15 +224,18 @@
   border: 0;
   cursor: pointer;
 }
+.ds-sidebar .ds-discipline-link[aria-current="page"],
 .ds-sidebar button[aria-pressed="true"] {
   border-inline-start: 3px solid var(--color-primary);
   background: var(--color-selected);
   font-weight: 700;
 }
+.ds-sidebar .ds-discipline-link:hover,
 .ds-sidebar button:hover,
 .ds-sidebar summary:hover {
   background: var(--color-selected);
 }
+.ds-sidebar .ds-discipline-link:focus-visible,
 .ds-sidebar button:focus-visible,
 .ds-sidebar summary:focus-visible {
   outline-offset: -3px;
@@ -462,4 +466,9 @@ summary {
   .ds-mobile-sidebar {
     display: block;
   }
+}
+
+.ds-sidebar .ds-discipline-link {
+  display: block;
+  overflow-wrap: anywhere;
 }

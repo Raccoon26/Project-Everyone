@@ -1,0 +1,446 @@
+{
+  "subjects": [
+    {
+      "id": "discipline:01",
+      "slug": "mathematics",
+      "intro": "수와 구조, 변화 및 공간을 다루는 학문입니다.",
+      "related": ["discipline:02", "discipline:03", "discipline:09"]
+    },
+    {
+      "id": "discipline:02",
+      "slug": "statistics",
+      "intro": "자료를 요약하고 불확실성 속에서 추론하는 방법을 탐구합니다.",
+      "related": ["discipline:01", "discipline:13"]
+    },
+    {
+      "id": "discipline:03",
+      "slug": "physics",
+      "intro": "물질의 운동과 에너지, 물리적 상호작용을 탐구합니다.",
+      "related": ["discipline:01", "discipline:07", "discipline:08"]
+    },
+    {
+      "id": "discipline:04",
+      "slug": "chemistry",
+      "intro": "물질의 구성과 성질, 화학적 변화를 다룹니다.",
+      "related": ["discipline:03", "discipline:05"]
+    },
+    {
+      "id": "discipline:05",
+      "slug": "biology",
+      "intro": "생명체의 구조와 기능, 다양성과 진화를 탐구합니다.",
+      "related": ["discipline:04", "discipline:17"]
+    },
+    {
+      "id": "discipline:06",
+      "slug": "earth-science",
+      "intro": "지구의 구조와 표면, 대기와 해양의 변화를 다룹니다.",
+      "related": ["discipline:03", "discipline:07"]
+    },
+    {
+      "id": "discipline:07",
+      "slug": "astronomy",
+      "intro": "천체와 우주의 구조 및 변화를 연구합니다.",
+      "related": ["discipline:03", "discipline:06"]
+    },
+    {
+      "id": "discipline:08",
+      "slug": "engineering",
+      "intro": "과학 원리를 활용해 설계와 제작 문제를 해결합니다.",
+      "related": ["discipline:03", "discipline:09"]
+    },
+    {
+      "id": "discipline:09",
+      "slug": "computer-science",
+      "intro": "계산, 알고리즘 및 컴퓨팅 시스템의 원리를 다룹니다.",
+      "related": ["discipline:01", "discipline:08"]
+    },
+    {
+      "id": "discipline:10",
+      "slug": "foreign-languages",
+      "intro": "다른 언어의 표현, 읽기, 듣기 및 의사소통을 학습하는 분야입니다.",
+      "related": ["discipline:11", "discipline:12"]
+    },
+    {
+      "id": "discipline:11",
+      "slug": "linguistics",
+      "intro": "언어의 소리, 구조, 의미 및 사용을 연구합니다.",
+      "related": ["discipline:10", "discipline:12"]
+    },
+    {
+      "id": "discipline:12",
+      "slug": "humanities",
+      "intro": "인간의 사상, 기록, 언어와 문화를 탐구합니다.",
+      "related": ["discipline:11", "discipline:13"]
+    },
+    {
+      "id": "discipline:13",
+      "slug": "social-sciences",
+      "intro": "사회와 제도의 구조, 사람들의 관계를 탐구합니다.",
+      "related": ["discipline:12", "discipline:14", "discipline:21"]
+    },
+    {
+      "id": "discipline:14",
+      "slug": "economics",
+      "intro": "자원 배분과 경제 주체의 행동, 시장을 다룹니다.",
+      "related": ["discipline:02", "discipline:13", "discipline:15"]
+    },
+    {
+      "id": "discipline:15",
+      "slug": "business",
+      "intro": "조직 운영과 경영 의사결정의 원리를 다룹니다.",
+      "related": ["discipline:14", "discipline:20"]
+    },
+    {
+      "id": "discipline:16",
+      "slug": "law",
+      "intro": "법제도와 권리, 규범의 관계를 연구합니다.",
+      "related": ["discipline:13", "discipline:14"]
+    },
+    {
+      "id": "discipline:17",
+      "slug": "health",
+      "intro": "건강과 보건 제도, 질병 예방을 연구하는 분야입니다.",
+      "related": ["discipline:05", "discipline:13"]
+    },
+    {
+      "id": "discipline:18",
+      "slug": "arts",
+      "intro": "다양한 매체를 통한 표현, 감상 및 창작을 다룹니다.",
+      "related": ["discipline:12", "discipline:19"]
+    },
+    {
+      "id": "discipline:19",
+      "slug": "life-education",
+      "intro": "일상생활과 공동체에 필요한 지식과 역량을 다룹니다.",
+      "related": ["discipline:18", "discipline:20"]
+    },
+    {
+      "id": "discipline:20",
+      "slug": "career-education",
+      "intro": "진로 탐색과 직무 수행에 필요한 역량을 다룹니다.",
+      "related": ["discipline:15", "discipline:21", "discipline:22"]
+    },
+    {
+      "id": "discipline:21",
+      "slug": "education",
+      "intro": "학습과 교수, 교육과정 및 학교 제도를 연구합니다.",
+      "related": ["discipline:13", "discipline:20"]
+    },
+    {
+      "id": "discipline:22",
+      "slug": "exams-certifications",
+      "intro": "시험과 자격의 구조 및 평가 기준을 탐색하는 분야입니다.",
+      "related": ["discipline:20", "discipline:21"]
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic:algebra",
+      "subjectId": "discipline:01",
+      "slug": "대수학",
+      "name": "대수학",
+      "intro": "대수학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:probability",
+      "subjectId": "discipline:02",
+      "slug": "probability",
+      "name": "확률과 추론",
+      "intro": "확률과 추론 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:mechanics",
+      "subjectId": "discipline:03",
+      "slug": "mechanics",
+      "name": "역학",
+      "intro": "역학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:general-chemistry",
+      "subjectId": "discipline:04",
+      "slug": "general-chemistry",
+      "name": "일반화학",
+      "intro": "일반화학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:cell-biology",
+      "subjectId": "discipline:05",
+      "slug": "cell-biology",
+      "name": "세포생물학",
+      "intro": "세포생물학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:geology",
+      "subjectId": "discipline:06",
+      "slug": "geology",
+      "name": "지질학",
+      "intro": "지질학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:observational-astronomy",
+      "subjectId": "discipline:07",
+      "slug": "observational-astronomy",
+      "name": "관측 천문학",
+      "intro": "관측 천문학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:mechanical-engineering",
+      "subjectId": "discipline:08",
+      "slug": "mechanical-engineering",
+      "name": "기계공학",
+      "intro": "기계공학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:programming",
+      "subjectId": "discipline:09",
+      "slug": "programming",
+      "name": "프로그래밍",
+      "intro": "프로그래밍 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:japanese",
+      "subjectId": "discipline:10",
+      "slug": "日本語",
+      "name": "일본어",
+      "intro": "일본어 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:phonetics",
+      "subjectId": "discipline:11",
+      "slug": "phonetics",
+      "name": "음성학",
+      "intro": "음성학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:history",
+      "subjectId": "discipline:12",
+      "slug": "history",
+      "name": "역사학",
+      "intro": "역사학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:sociology",
+      "subjectId": "discipline:13",
+      "slug": "sociology",
+      "name": "사회학",
+      "intro": "사회학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:microeconomics",
+      "subjectId": "discipline:14",
+      "slug": "microeconomics",
+      "name": "미시경제학",
+      "intro": "미시경제학 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:organization-management",
+      "subjectId": "discipline:15",
+      "slug": "organization-management",
+      "name": "조직 관리",
+      "intro": "조직 관리 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:legal-studies",
+      "subjectId": "discipline:16",
+      "slug": "legal-studies",
+      "name": "법학의 기초",
+      "intro": "법학의 기초 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:public-health",
+      "subjectId": "discipline:17",
+      "slug": "public-health",
+      "name": "공중보건",
+      "intro": "공중보건 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:visual-arts",
+      "subjectId": "discipline:18",
+      "slug": "visual-arts",
+      "name": "시각예술",
+      "intro": "시각예술 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:life-skills",
+      "subjectId": "discipline:19",
+      "slug": "life-skills",
+      "name": "생활 기술",
+      "intro": "생활 기술 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:career-exploration",
+      "subjectId": "discipline:20",
+      "slug": "career-exploration",
+      "name": "진로 탐색",
+      "intro": "진로 탐색 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:curriculum-studies",
+      "subjectId": "discipline:21",
+      "slug": "curriculum-studies",
+      "name": "교육과정",
+      "intro": "교육과정 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    },
+    {
+      "id": "topic:qualification-systems",
+      "subjectId": "discipline:22",
+      "slug": "qualification-systems",
+      "name": "자격 체계",
+      "intro": "자격 체계 분야의 탐색 항목입니다.",
+      "visibility": "listed"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course:basic-math",
+      "slug": "basic-math",
+      "subjectId": "discipline:01",
+      "topicId": "topic:algebra",
+      "name": "기초 수학",
+      "level": 2,
+      "intro": "수와 연산, 분수, 소수와 기본 도형을 다룰 예정입니다.",
+      "objectives": ["분수와 소수의 표기를 비교하는 학습 경로를 안내합니다."],
+      "prerequisites": ["수와 자릿수의 기초"],
+      "outline": ["수와 연산", "분수와 소수"],
+      "aliases": ["Basic Mathematics"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:intro-algebra",
+      "slug": "intro-algebra",
+      "subjectId": "discipline:01",
+      "topicId": "topic:algebra",
+      "name": "대수학의 기초",
+      "level": 3,
+      "intro": "문자와 식, 일차방정식의 입문 과정입니다.",
+      "objectives": ["문자식과 방정식을 구별하는 것을 목표로 합니다."],
+      "prerequisites": ["기본 수 연산"],
+      "outline": ["문자와 식", "일차방정식"],
+      "aliases": ["Algebra"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:calculus-1",
+      "slug": "calculus-1",
+      "subjectId": "discipline:01",
+      "topicId": "topic:algebra",
+      "name": "미적분학 I",
+      "level": 5,
+      "intro": "함수의 극한, 미분, 적분의 입문 과정을 안내합니다.",
+      "objectives": ["변화율과 누적량을 해석하는 것을 목표로 합니다."],
+      "prerequisites": ["함수와 그래프"],
+      "outline": ["극한", "미분"],
+      "aliases": ["Calculus 1"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:classical-mechanics",
+      "slug": "classical-mechanics",
+      "subjectId": "discipline:03",
+      "topicId": "topic:mechanics",
+      "name": "고전역학 입문",
+      "level": 4,
+      "intro": "힘과 운동, 에너지를 다루는 입문 과정입니다.",
+      "objectives": [
+        "운동의 기술과 힘 사이의 관계를 설명하는 것을 목표로 합니다."
+      ],
+      "prerequisites": ["기본 대수와 단위"],
+      "outline": ["운동의 기술", "힘과 에너지"],
+      "aliases": ["Classical Mechanics"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:basic-japanese",
+      "slug": "basic-japanese",
+      "subjectId": "discipline:10",
+      "topicId": "topic:japanese",
+      "name": "일본어 기초",
+      "level": 3,
+      "intro": "히라가나, 가타카나와 기본 인사를 다룰 예정입니다.",
+      "objectives": ["문자와 간단한 인사 표현을 읽는 것을 목표로 합니다."],
+      "prerequisites": ["선수 과정 없음"],
+      "outline": ["가나 읽기", "일상 인사"],
+      "aliases": ["日本語 入門 Japanese"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:intro-astronomy",
+      "slug": "intro-astronomy",
+      "subjectId": "discipline:07",
+      "topicId": "topic:observational-astronomy",
+      "name": "천문학 입문",
+      "level": 4,
+      "intro": "태양계, 별과 은하의 관측 개요를 안내합니다.",
+      "objectives": ["대표 천체와 관측 자료를 구별하는 것을 목표로 합니다."],
+      "prerequisites": ["기본 물리량"],
+      "outline": ["태양계", "별과 은하"],
+      "aliases": ["Astronomy"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:intro-statistics",
+      "slug": "intro-statistics",
+      "subjectId": "discipline:02",
+      "topicId": "topic:probability",
+      "name": "통계학 입문",
+      "level": 5,
+      "intro": "자료 요약과 기초 확률의 학습 경로입니다.",
+      "objectives": ["자료를 요약하는 지표를 구별하는 것을 목표로 합니다."],
+      "prerequisites": ["기본 수 연산"],
+      "outline": ["자료 요약", "확률 기초"],
+      "aliases": ["Statistics"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:intro-programming",
+      "slug": "intro-programming",
+      "subjectId": "discipline:09",
+      "topicId": "topic:programming",
+      "name": "프로그래밍 입문",
+      "level": 5,
+      "intro": "알고리즘, 조건 및 반복의 개요를 안내합니다.",
+      "objectives": [
+        "작은 절차를 조건과 반복으로 설명하는 것을 목표로 합니다."
+      ],
+      "prerequisites": ["선수 과정 없음"],
+      "outline": ["알고리즘", "조건과 반복"],
+      "aliases": ["Programming C++"],
+      "visibility": "listed"
+    },
+    {
+      "id": "course:intro-cell-biology",
+      "slug": "intro-cell-biology",
+      "subjectId": "discipline:05",
+      "topicId": "topic:cell-biology",
+      "name": "세포생물학 입문",
+      "level": 6,
+      "intro": "세포의 구조와 기능을 다루는 과정입니다.",
+      "objectives": ["대표 세포 구조의 기능을 비교하는 것을 목표로 합니다."],
+      "prerequisites": ["생명과학 기초"],
+      "outline": ["세포 구조", "세포 기능"],
+      "aliases": ["Cell Biology"],
+      "visibility": "listed"
+    }
+  ]
+}

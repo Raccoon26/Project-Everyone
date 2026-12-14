@@ -34,6 +34,7 @@ const reading = await resolveLesson(
   route,
   new Date().toISOString().slice(0, 10),
 );
+declare const __QUESTION_REVIEW__: boolean;
 const model = reading.state === "ready" ? reading : undefined;
 const parent = model?.course;
 const outline = parent ? courseOutline(catalog, parent) : undefined;
@@ -375,6 +376,20 @@ const replacement =
               ))}
             </ul>
           </section>
+        )}
+        {__QUESTION_REVIEW__ && (
+          <p>
+            <a
+              class="ds-button"
+              href={
+                href("/practice/") +
+                "?unit=" +
+                encodeURIComponent(model.base.id)
+              }
+            >
+              {t("qbTitle")}
+            </a>
+          </p>
         )}
         {model.displayItems.map((item) => (
           <Material {item} {t} {locale} />

@@ -1,0 +1,214 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import {
+  difficulty,
+  questionTypes,
+} from "../../../../packages/content-schema/src/questions.ts";
+import "../learning/reader.css";
+import "./practice.css";
+
+const { t, locale } = await localize(Astro.url.pathname);
+const types = {
+  choice: t("qbChoice"),
+  multiple: t("qbMultiple"),
+  boolean: t("qbBoolean"),
+  text: t("qbText"),
+  numeric: t("qbNumeric"),
+  symbolic: t("qbSymbolic"),
+  blank: t("qbBlank"),
+  order: t("qbOrder"),
+  match: t("qbMatch"),
+  classify: t("qbClassify"),
+  table: t("qbTable"),
+  matrix: t("qbMatrix"),
+  proof: t("qbProof"),
+  practical: t("qbPractical"),
+} satisfies Record<(typeof questionTypes)[number], string>;
+const difficultyLabels = [t("qbIntro"), t("qbStandard"), t("qbAdvanced")];
+const labels = {
+  available: t("qbAll"),
+  answer: t("qbAnswer"),
+  answered: t("qbAnswered"),
+  unanswered: t("qbUnanswered"),
+  partial: t("qbPartial"),
+  choose: t("qbChoose"),
+  unavailable: t("qbUnavailable"),
+  noMatch: t("qbNoMatch"),
+  shortage: t("qbShortage", {
+    available: "{available}",
+    requested: "{requested}",
+  }),
+  progress: t("qbProgress", { current: "{current}", total: "{total}" }),
+  reviewCount: t("qbReviewCount", { answered: "{answered}", total: "{total}" }),
+  status: t("qbFilterStatus", { fixed: "{fixed}", rules: "{rules}" }),
+  original: t("lrNoTranslation"),
+  speed: t("lrPlaybackSpeed"),
+  mediaPending: t("lrMediaPending"),
+  submitted: t("qbSubmitted"),
+};
+const filters: [string, string][] = [
+  ["discipline", t("allSubjects")],
+  ["topic", t("qbTopic")],
+  ["course", t("registeredCourses")],
+  ["unit", t("qbUnit")],
+  ["country", t("country")],
+  ["subdivision", t("subdivision")],
+  ["curriculum", t("curriculumId")],
+  ["exam", t("qbExamFilter")],
+  ["locale", t("explanationLocale")],
+];
+---
+
+<ProductShell
+  title={t("qbTitle")}
+  layout="assessment"
+  current="/practice/"
+  crumbs={[{ label: t("qbTitle") }]}
+>
+  <div
+    class="ds-stack qb-page"
+    data-question-practice
+    data-labels={JSON.stringify(labels)}
+    data-locale={locale}
+  >
+    <h1>{t("qbTitle")}</h1>
+    <p class="lr-preview-label">{t("lrReviewSample")}</p>
+    <p>{t("qbDraftNotice")}</p>
+    <noscript><p>{t("qbRequiresJs")}</p></noscript>
+
+    <form class="ds-stack" data-bank-form hidden>
+      <div class="qb-filters">
+        {
+          filters.map(([key, label]) => (
+            <label>
+              {label}
+              <select name={key} class="ds-control">
+                <option value="">{t("qbAll")}</option>
+              </select>
+            </label>
+          ))
+        }
+        <label
+          >LEVEL<select name="level" class="ds-control"
+            ><option value="">{t("qbAll")}</option>
+            {
+              Array.from({ length: 10 }, (_, level) => (
+                <option value={level}>{level}</option>
+              ))
+            }</select
+          ></label
+        >
+        <label
+          >{t("qbDifficulty")}<select name="difficulty" class="ds-control"
+            ><option value="">{t("qbAll")}</option>
+            {
+              difficulty.map((value, index) => (
+                <option {value}>{difficultyLabels[index]}</option>
+              ))
+            }</select
+          ></label
+        >
+        <label
+          >{t("qbType")}<select name="type" class="ds-control"
+            ><option value="">{t("qbAll")}</option>
+            {
+              questionTypes.map((value) => (
+                <option {value}>{types[value]}</option>
+              ))
+            }</select
+          ></label
+        >
+        <label
+          >{t("qbIndexPage")}<select name="page" class="ds-control"
+            ><option value="1">1</option></select
+          ></label
+        >
+        <label
+          >{t("qbMode")}<select name="mode" class="ds-control">
+            <option value="fixed">{t("qbFixed")}</option><option
+              value="generated">{t("qbGenerated")}</option
+            >
+            <option value="mixed">{t("qbMixed")}</option></select
+          ></label
+        >
+        <label
+          >{t("qbCount")}<input
+            class="ds-control"
+            name="count"
+            type="number"
+            min="1"
+            max="20"
+            value="5"
+            required
+          /></label
+        >
+        <label
+          >{t("qbSeed")}<input
+            class="ds-control"
+            name="seed"
+            type="number"
+            min="0"
+            max="4294967295"
+          /></label
+        >
+      </div>
+      <label class="ds-flex"
+        ><input name="shuffle" type="checkbox" />{t("qbShuffle")}</label
+      >
+      <p role="status" data-bank-availability></p>
+      <button type="submit" class="ds-button ds-button--primary"
+        >{t("qbStart")}</button
+      >
+    </form>
+
+    <p role="status" data-bank-status></p>
+    <section class="ds-stack" data-bank-session hidden>
+      <div class="ds-flex">
+        <button class="ds-button" data-bank-reset type="button"
+          >{t("qbNewSession")}</button
+        >
+      </div>
+      <p class="ds-meta" data-bank-progress></p>
+      <nav class="ds-flex" data-bank-steps aria-label={t("qbTitle")}></nav>
+      <h2 tabindex="-1" data-bank-heading></h2>
+      <p class="ds-meta" data-bank-language hidden></p>
+      <div data-bank-prompt class="lr-material"></div>
+      <fieldset data-bank-answer>
+        <legend>{t("qbAnswer")}</legend>
+        <div class="ds-stack" data-bank-fields></div>
+        <p class="ds-meta" data-bank-response role="status"></p>
+      </fieldset>
+      <div class="ds-flex data-bank-controls">
+        <button type="button" class="ds-button" data-bank-previous
+          >{t("previous")}</button
+        >
+        <button type="button" class="ds-button" data-bank-next
+          >{t("next")}</button
+        >
+        <button
+          type="button"
+          class="ds-button ds-button--primary"
+          data-bank-review>{t("qbReview")}</button
+        >
+      </div>
+      <section data-bank-confirm hidden>
+        <h3 tabindex="-1" data-bank-summary></h3>
+        <div class="ds-flex">
+          <button type="button" class="ds-button" data-bank-resume
+            >{t("qbResume")}</button
+          >
+          <button
+            type="button"
+            class="ds-button ds-button--primary"
+            data-bank-submit>{t("qbSubmit")}</button
+          >
+        </div>
+      </section>
+    </section>
+  </div>
+</ProductShell>
+
+<script>
+  import "./practice-client.ts";
+</script>

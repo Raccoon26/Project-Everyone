@@ -81,3 +81,7 @@ pnpm preview:learning
 ## DEV-06 학습 미디어
 
 `pnpm build:learning-review`와 `pnpm preview:learning`으로 합성 미디어 검토를 실행한다. 검토 교재의 `/en/courses/reader-media/textbook/`에서 수식·그림·차트·지도·연대표·음성과 읽기 보조 표시를 확인할 수 있다. [미디어 등록 및 안전성](docs/media/engine.md) · [DEV-06 검증 보고서](docs/dev-06-report.md)
+
+## DEV-07 문제은행 및 출제
+
+`pnpm build:question-review`를 실행한 뒤 `pnpm preview:questions`에서 합성 문제를 선택하고 답안을 입력할 수 있습니다. 검토 경로는 `/en/practice/` 또는 `/ko/practice/`입니다. [등록·개정·출제 계약](docs/questions/engine.md) · [실증 및 검증 보고서](docs/dev-07-report.md)

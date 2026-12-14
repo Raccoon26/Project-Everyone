@@ -36,3 +36,5 @@
 향후 Cloudflare 구성과 배포는 Project Everyone 전용 Account ID `9632c3fc47f622a31e7f55f0a76bd788`을 강제한다. [계정 제한 및 검증 규칙](cloudflare-account.md)
 
 DEV-06은 검증된 미디어를 DEV-03 릴리스의 해시 manifest에 저장하고 DEV-05 읽기 화면에서 정확한 미디어 개정을 해결한다. 제품 권한 연결 이전에는 합성 검토 릴리스만 표시한다. [미디어 아키텍처](media/engine.md)
+
+DEV-07은 승인 개정의 문제 선택 색인과 학습자용 본문·미디어를 별도로 생성한다. 정적 검토 클라이언트에서 결정적 규칙 실행과 현재 페이지의 출제 세션을 처리한다. [문제은행 설계](questions/engine.md)

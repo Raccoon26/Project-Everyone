@@ -6,6 +6,7 @@ import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { paths } from "../navigation/paths.ts";
 import { localize } from "../navigation/localized.ts";
 import type { MessageKey } from "../../../../packages/localization/src/messages.ts";
+declare const __QUESTION_REVIEW__: boolean;
 export const getStaticPaths = (() => {
   const pages: [string, MessageKey, Layout, MessageKey][] = [
     [paths.practice, "practice", "assessment", "practicePending"],
@@ -15,10 +16,12 @@ export const getStaticPaths = (() => {
     [paths.teachers, "teachers", "institution", "teachersPending"],
     [paths.login, "login", "login", "loginPending"],
   ];
-  return pages.map(([path, title, layout, message]) => ({
-    params: { section: path.slice(1, -1) },
-    props: { path, title, layout, message },
-  }));
+  return pages
+    .filter(([path]) => !__QUESTION_REVIEW__ || path !== paths.practice)
+    .map(([path, title, layout, message]) => ({
+      params: { section: path.slice(1, -1) },
+      props: { path, title, layout, message },
+    }));
 }) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { path, title, layout, message } = Astro.props;

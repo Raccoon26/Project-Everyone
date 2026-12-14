@@ -1,4 +1,10 @@
 import { z } from "zod";
+import {
+  choiceAnswer,
+  generatorDetails,
+  questionDetails,
+  questionTypes,
+} from "./questions.ts";
 import { audioFile, chart, drawing, rasterFile, timeline } from "./media.ts";
 
 export const contentId = z
@@ -271,17 +277,24 @@ export const models = {
   question: contract(
     {
       prompt: text,
-      type: z.enum([
-        "choice",
-        "text",
-        "numeric",
-        "symbolic",
-        "proof",
-        "practical",
-      ]),
+      type: z.enum(questionTypes),
+      format: z.enum(["text", "markdown"]).optional(),
+      practice: questionDetails.optional(),
       options: z.array(short).optional(),
     },
     {
+      topic: ref(["topic"]),
+      course: ref(["course"]),
+      unit: ref(["unit"]),
+      objective: ref(["learningObjective"]),
+      prerequisite: ref(["concept", "prerequisite"]),
+      curriculum: ref(["curriculum"]),
+      exam: ref(["exam", "examFramework"]),
+      stimulus: ref(["questionStimulus"], 0, 1),
+      generator: ref(["questionGenerator"], 0, 1),
+      solution: ref(["answerExplanation"], 0, 1),
+      alternativeSolution: ref(["answerExplanation"]),
+      misconception: ref(["answerExplanation"]),
       concept,
       answer: ref(["answer"]),
       hint: ref(["hint"]),
@@ -289,8 +302,21 @@ export const models = {
       media,
     },
   ),
+  questionStimulus: contract(prose, { media }),
+  questionGenerator: contract(generatorDetails.shape, {
+    topic: ref(["topic"]),
+    course: ref(["course"]),
+    unit: ref(["unit"]),
+    concept,
+    curriculum: ref(["curriculum"]),
+    exam: ref(["exam", "examFramework"]),
+  }),
   answer: contract(
-    { response: text },
+    {
+      response: text,
+      choices: choiceAnswer.optional(),
+      accepted: z.array(short).max(16).optional(),
+    },
     { explanation: ref(["answerExplanation"], 0, 1), media },
   ),
   answerExplanation: contract(prose, { media }),
@@ -397,7 +423,14 @@ export const models = {
     direction: z.enum(["ltr", "rtl"]),
   }),
   translation: contract(
-    { translatedTitle: short, ...prose, terminology: z.array(short).min(1) },
+    {
+      translatedTitle: short,
+      ...prose,
+      terminology: z.array(short).min(1),
+      questionChoices: questionDetails.shape.choices,
+      questionFields: questionDetails.shape.fields,
+      questionCategories: questionDetails.shape.categories,
+    },
     {
       original: ref(
         [
@@ -415,6 +448,7 @@ export const models = {
           "glossary",
           "learningResource",
           "question",
+          "questionStimulus",
           "answer",
           "answerExplanation",
           "hint",

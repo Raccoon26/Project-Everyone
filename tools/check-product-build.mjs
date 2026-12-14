@@ -14,7 +14,7 @@ const emitted = readdirSync(productRoot, {
       .join("/"),
   );
 const forbidden =
-  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|learn\/recovery)(?:[/.]|$)/i;
+  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|learn\/recovery)(?:[/.]|$)/i;
 assert(
   !emitted.some((file) => forbidden.test(file)),
   "Internal routes or fixtures in the public build",
@@ -47,6 +47,9 @@ for (const [path, html] of documents) {
       "HIGH_RISK_SYNTHETIC_BODY_SHALL_NOT_RENDER",
       "DEV05_SYNTHETIC",
       "DEV06_SYNTHETIC",
+      "DEV07_PRIVATE",
+      "DEV07_RESTRICTED",
+      "data-question-practice",
       "Classifying and organizing",
     ].some((marker) => html.includes(marker)),
     "Test fixture in public HTML",

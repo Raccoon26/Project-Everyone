@@ -8,6 +8,7 @@ export default defineConfig({
   integrations: [],
   vite: {
     define: {
+      ...product.vite.define,
       __NAVIGATION_FIXTURE__: JSON.stringify(fixture),
       __LOCALIZATION_PREVIEW__: "false",
       __LOCALE_ROUTES__: '["ko","en"]',

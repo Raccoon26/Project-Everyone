@@ -43,3 +43,29 @@
     min-inline-size: 2.5rem;
   }
 }
+
+@layer learning {
+  .qb-result {
+    border-block-start: 1px solid var(--color-border);
+    min-inline-size: 0;
+    padding-block: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .qb-result ol > li + li {
+    margin-block-start: 0.5rem;
+  }
+  @media (forced-colors: active) {
+    .qb-result {
+      color: CanvasText;
+      background: Canvas;
+      border-color: CanvasText;
+    }
+  }
+  @media print {
+    .qb-page button,
+    .qb-page [data-gr-controls],
+    .qb-page [data-bank-answer] {
+      display: none !important;
+    }
+  }
+}

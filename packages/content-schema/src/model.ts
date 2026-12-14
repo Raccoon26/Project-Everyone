@@ -1,3 +1,4 @@
+import { gradingCells, gradingExplanation, gradingPolicy } from "./grading.ts";
 import { z } from "zod";
 import {
   choiceAnswer,
@@ -299,6 +300,7 @@ export const models = {
       answer: ref(["answer"]),
       hint: ref(["hint"]),
       grading: ref(["gradingContract"], 0, 1),
+      gradingAlternative: ref(["gradingContract"]),
       media,
     },
   ),
@@ -316,12 +318,20 @@ export const models = {
       response: text,
       choices: choiceAnswer.optional(),
       accepted: z.array(short).max(16).optional(),
+      cells: gradingCells.optional(),
     },
     { explanation: ref(["answerExplanation"], 0, 1), media },
   ),
-  answerExplanation: contract(prose, { media }),
+  answerExplanation: contract(
+    { ...prose, feedback: gradingExplanation.optional() },
+    { media },
+  ),
   hint: contract(
-    { clue: text, order: z.number().int().nonnegative() },
+    {
+      clue: text,
+      order: z.number().int().nonnegative(),
+      beforeSubmit: z.boolean().optional(),
+    },
     { media },
   ),
   assessment: contract(
@@ -330,15 +340,26 @@ export const models = {
   ),
   rubric: contract({
     criteria: z
-      .array(z.strictObject({ label: short, weight: z.number().positive() }))
+      .array(
+        z.strictObject({
+          label: short,
+          weight: z.number().positive(),
+          description: short.optional(),
+        }),
+      )
       .min(1),
   }),
   gradingContract: contract(
     {
       engine: z.enum(["exact", "numeric-tolerance", "symbolic", "manual"]),
       tolerance: z.number().nonnegative().optional(),
+      policy: gradingPolicy.optional(),
     },
-    { rubric: ref(["rubric"], 0, 1) },
+    {
+      rubric: ref(["rubric"], 0, 1),
+      curriculum: ref(["curriculum"], 0, 1),
+      exam: ref(["exam", "examFramework"], 0, 1),
+    },
   ),
   exam: contract(
     { durationMinutes: z.number().int().positive(), period: short },

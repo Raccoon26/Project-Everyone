@@ -17,3 +17,7 @@
 ## DEV-07 재검토
 
 2026-12-14 JST 기준 Astro 7.5.1은 SVGO `^4.1.0`을 요구한다. SVGO 최신 4.1.0의 `css-what ^7.0.0` 및 `css-select ^6.0.0`은 수정된 css-what 8.1.0을 지원하지 않는다. 감사의 기존 중간 등급 세 건은 남아 있으며, 문제 화면도 사용자 SVG 입력과 최적화 경로를 활성화하지 않는다. [DEV-07 입력 경계](../questions/engine.md#분할-출력과-공개-경계)
+
+## DEV-08 재검토
+
+2026-12-14 JST에 npm 레지스트리를 다시 조회했다. Astro 7.5.1의 `svgo ^4.1.0`, SVGO 4.1.0의 `css-what ^7.0.0`과 `css-select ^6.0.0`, css-select 7.0.0의 `css-what ^8.0.0`을 확인했다. 수정판 css-what 8.1.0의 호환 경로는 확인되지 않았다. 기존 중간 등급 공지 3건이 남아 있어 강제 교체 없이 사용자 SVG와 SVG 최적화 비활성 상태를 유지한다. DEV-08 해설의 도형은 검증된 좌표 자료로 생성한다. [SVG 계약](../media/engine.md) · [채점 파일 검증](../grading/engine.md)

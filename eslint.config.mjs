@@ -11,6 +11,7 @@ export default [
       "**/dist-locale-preview/**",
       "**/dist-learning-review/**",
       "**/dist-question-review/**",
+      "**/dist-grading-review/**",
       "**/.astro/**",
       "test-results/**",
     ],

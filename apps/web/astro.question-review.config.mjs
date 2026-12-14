@@ -12,5 +12,6 @@ export default defineConfig(
     learningReviewStore: store,
     learningMediaFiles: JSON.parse(process.env.LEARNING_MEDIA_FILES ?? "[]"),
     questionReview: true,
+    gradingReview: Boolean(process.env.GRADING_REVIEW_VIEWS),
   }),
 );

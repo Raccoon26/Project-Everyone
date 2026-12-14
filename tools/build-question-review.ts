@@ -24,6 +24,8 @@ import type {
 import { prepareRule } from "../packages/assessment-engine/src/generate.ts";
 import type { PublicRecord } from "../packages/content-schema/src/publication.ts";
 import { textbookFixture } from "../tests/fixtures/learning.ts";
+import { gradingProjection } from "../packages/assessment-engine/src/grading/projection.ts";
+import { gradingRecords } from "../tests/fixtures/grading.ts";
 import { questionRecords } from "../tests/fixtures/questions.ts";
 import { testRaster, testTone } from "../tests/fixtures/media-bytes.ts";
 import { checkMediaFile } from "./media-files.ts";
@@ -31,10 +33,11 @@ import { checkMediaFile } from "./media-files.ts";
 const started = performance.now();
 const root = await mkdtemp(join(tmpdir(), "project-everyone-questions-"));
 const web = fileURLToPath(new URL("../apps/web/", import.meta.url));
-const out = join(web, "dist-question-review");
+const grading = process.argv.includes("--grading");
+const out = join(web, grading ? "dist-grading-review" : "dist-question-review");
 const request = {
   channel: "test",
-  id: "question-review",
+  id: grading ? "grading-review" : "question-review",
   asOf: "2026-06-01",
 } as const;
 const pageSize = 64;
@@ -52,7 +55,11 @@ try {
   for (const asset of [raster, tone])
     await writeFile(join(source, mediaFilename(asset.file)), asset.bytes);
   const { registry: raw } = textbookFixture((disciplines) =>
-    questionRecords(disciplines, raster.file, tone.file),
+    (grading ? gradingRecords : questionRecords)(
+      disciplines,
+      raster.file,
+      tone.file,
+    ),
   );
   const registry = validateRegistry(raw);
   const snapshot = await stageRelease(root, registry, request, {
@@ -73,17 +80,23 @@ try {
   await Promise.all(bank.rules.map(prepareRule));
   const views = join(root, "views.json");
   await writeFile(views, JSON.stringify(bank.fixed));
+  const gradingViews = grading
+    ? gradingProjection(projected, bank.fixed, request.asOf)
+    : [];
+  const feedbackViews = join(root, "feedback.json");
+  if (grading) await writeFile(feedbackViews, JSON.stringify(gradingViews));
   const names = new Set(
-    bank.fixed.flatMap(({ media }) =>
-      media.flatMap((entry) => {
-        const file =
-          entry.kind === "audio"
-            ? audioFile.safeParse(entry.data.file).data
-            : entry.kind === "image"
-              ? rasterFile.safeParse(entry.data.file).data
-              : undefined;
-        return file ? [mediaFilename(file)] : [];
-      }),
+    [...bank.fixed, ...gradingViews.flatMap((item) => item ?? [])].flatMap(
+      ({ media }) =>
+        media.flatMap((entry) => {
+          const file =
+            entry.kind === "audio"
+              ? audioFile.safeParse(entry.data.file).data
+              : entry.kind === "image"
+                ? rasterFile.safeParse(entry.data.file).data
+                : undefined;
+          return file ? [mediaFilename(file)] : [];
+        }),
     ),
   );
   const media = (snapshot.manifest.media ?? []).filter((file) =>
@@ -103,6 +116,7 @@ try {
         ...process.env,
         LEARNING_REVIEW_STORE: root,
         QUESTION_REVIEW_VIEWS: views,
+        GRADING_REVIEW_VIEWS: grading ? feedbackViews : "",
         LEARNING_MEDIA_FILES: JSON.stringify(media.map(mediaFilename)),
       },
       stdio: "inherit",
@@ -122,6 +136,7 @@ try {
   const catalog: BankCatalog = {
     version: 1,
     release: request.id,
+    ...(grading ? { asOf: request.asOf } : {}),
     indices: {},
     disciplines: Object.entries(bank.labels)
       .filter(([key]) => key.startsWith("discipline:"))
@@ -134,6 +149,42 @@ try {
     if (/DEV07_(?:PRIVATE|RESTRICTED|ANSWER_ONLY)/u.test(file.toString("utf8")))
       throw new Error("Restricted question projection");
     item.row.fragment = describe(path, file);
+  }
+  if (grading) {
+    await mkdir(join(out, "grading-bank", "models"), { recursive: true });
+    await mkdir(join(out, "grading-bank", "hints"), { recursive: true });
+    const checked = (bytes: Buffer) => {
+      if (
+        /DEV07_(?:PRIVATE|RESTRICTED|ANSWER_ONLY)/u.test(bytes.toString("utf8"))
+      )
+        throw new Error("Restricted grading projection");
+      return bytes;
+    };
+    async function emit(path: string, content: unknown) {
+      const bytes = checked(Buffer.from(JSON.stringify(content)));
+      await writeFile(join(out, path), bytes);
+      return describe(path, bytes);
+    }
+    for (const [index, item] of gradingViews.entries()) {
+      if (!item) continue;
+      const id = index + 1;
+      const feedbackPath = "/grading-bank/feedback/" + id + "/";
+      const feedback = describe(
+        feedbackPath,
+        checked(await readFile(join(out, feedbackPath, "index.html"))),
+      );
+      bank.fixed[index]!.row.gradingAssets = {
+        bundle: await emit("/grading-bank/models/" + id + ".json", item.bundle),
+        feedback,
+        study: item.bundle.policies[0]?.policy.reveal === "study",
+        alternatives: item.bundle.policies
+          .slice(1)
+          .map(({ title, key }) => ({ label: title, key })),
+        hints: item.hints.length
+          ? await emit("/grading-bank/hints/" + id + ".json", item.hints)
+          : undefined,
+      };
+    }
   }
   const all = { fixed: bank.fixed.map(({ row }) => row), rules: bank.rules };
   for (const group of ["all", ...catalog.disciplines.map(({ id }) => id)]) {

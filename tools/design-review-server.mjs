@@ -22,6 +22,9 @@ export const learningReviewRoot = fileURLToPath(
 export const questionReviewRoot = fileURLToPath(
   new URL("../apps/web/dist-question-review", import.meta.url),
 );
+export const gradingReviewRoot = fileURLToPath(
+  new URL("../apps/web/dist-grading-review", import.meta.url),
+);
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
@@ -61,6 +64,8 @@ function resolveAsset(root, input) {
 }
 
 export function createReviewServer(root = reviewRoot) {
+  const bankReview = root === questionReviewRoot || root === gradingReviewRoot;
+  const noindex = root === learningReviewRoot || bankReview;
   return createServer(async (request, response) => {
     const requestPath = new URL(request.url ?? "/", "http://127.0.0.1")
       .pathname;
@@ -87,13 +92,16 @@ export function createReviewServer(root = reviewRoot) {
       if (
         !path ||
         (extname(path) === ".json" &&
+          !(noindex && requestPath === "/learning-media/manifest.json") &&
           !(
-            (root === learningReviewRoot || root === questionReviewRoot) &&
-            requestPath === "/learning-media/manifest.json"
+            bankReview &&
+            /^\/question-bank\/(?:catalog|pages\/[0-9]+)\.json$/u.test(
+              requestPath,
+            )
           ) &&
           !(
-            root === questionReviewRoot &&
-            /^\/question-bank\/(?:catalog|pages\/[0-9]+)\.json$/u.test(
+            root === gradingReviewRoot &&
+            /^\/grading-bank\/(?:hints|models)\/[1-9]\d*\.json$/u.test(
               requestPath,
             )
           ))
@@ -104,9 +112,7 @@ export function createReviewServer(root = reviewRoot) {
         "Content-Type": mime[extname(path)],
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
-        ...(root === learningReviewRoot || root === questionReviewRoot
-          ? { "X-Robots-Tag": "noindex" }
-          : {}),
+        ...(noindex ? { "X-Robots-Tag": "noindex" } : {}),
       };
       if (extname(path) === ".wav") {
         headers["Accept-Ranges"] = "bytes";
@@ -179,6 +185,7 @@ if (
     locales: localePreviewRoot,
     learning: learningReviewRoot,
     questions: questionReviewRoot,
+    grading: gradingReviewRoot,
   }[mode];
   if (typeof root !== "string") throw new Error("Unknown static server mode");
   createReviewServer(root).listen(port, "127.0.0.1");

@@ -38,6 +38,13 @@ const { t, href } = await localize(Astro.url.pathname);
       ><p>{t(message)}</p></Notice
     >
     <nav class="ds-flex" aria-label={t("availableNavigation")}>
+      {
+        path === paths.exams && (
+          <a class="ds-button" href={href("/my-learning/planning/exams/")}>
+            {t("plExams")}
+          </a>
+        )
+      }
       <a class="ds-button" href={href(paths.subjects)}>{t("allSubjects")}</a>
       <a class="ds-button" href={href(paths.courses)}
         >{t("registeredCourses")}</a

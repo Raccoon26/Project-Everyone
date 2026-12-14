@@ -148,12 +148,29 @@ try {
       .map(([id, title]) => ({ id, title })),
   };
   let pageId = 0;
+  const shared = new Map<string, Locator>();
   for (const [index, item] of bank.fixed.entries()) {
     const path = "/question-bank/items/" + (index + 1) + "/";
     const file = await readFile(join(out, path, "index.html"));
     if (/DEV07_(?:PRIVATE|RESTRICTED|ANSWER_ONLY)/u.test(file.toString("utf8")))
       throw new Error("Restricted question projection");
     item.row.fragment = describe(path, file);
+    if (item.row.stimulus) {
+      const key = item.row.stimulus.id + "@" + item.row.stimulus.revision;
+      const alternative = "/question-bank/items/exam-" + (index + 1) + "/";
+      item.row.assessmentFragment = describe(
+        alternative,
+        await readFile(join(out, alternative, "index.html")),
+      );
+      if (!shared.has(key)) {
+        const address = "/question-bank/items/shared-" + (index + 1) + "/";
+        shared.set(
+          key,
+          describe(address, await readFile(join(out, address, "index.html"))),
+        );
+      }
+      item.row.stimulusFragment = shared.get(key);
+    }
   }
   if (grading) {
     await mkdir(join(out, "grading-bank", "models"), { recursive: true });
@@ -177,6 +194,9 @@ try {
       const feedback = describe(
         feedbackPath,
         checked(await readFile(join(out, feedbackPath, "index.html"))),
+      );
+      bank.fixed[index]!.row.assessmentPolicies = item.bundle.policies.map(
+        ({ key, context }) => ({ key, ...context }),
       );
       bank.fixed[index]!.row.gradingAssets = {
         bundle: await emit("/grading-bank/models/" + id + ".json", item.bundle),

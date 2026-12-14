@@ -171,6 +171,8 @@ function indexRow(row: Row): Entry {
       .join(" "),
   );
   const scope = scopes(row);
+  if (row.kind === "study-task" || row.kind === "plan-event")
+    scope.push("plan=" + row.plan);
   const links =
     row.kind === "review-item"
       ? [row.sourceAttempt]

@@ -109,3 +109,7 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 ## DEV-10 오답 노트와 복습
 
 [0–45절 검증 추적표](review/requirements-trace.json)를 [오답·일정·저장 및 보안 계약](review/architecture.md), [성능과 백업 경계](review/performance.md), [DESIGN-01C 비교](review/verification.md), [완료 보고서](dev-10-report.md)에 연결한다. DEV-15의 분할 백업, 스트리밍 또는 청크 복원, 메모리 제한, 진행률, 안전한 중단·재개, 저사양 모바일, 전체 기록 완전 복원을 검증 항목으로 등록한다.
+
+## DEV-11 학습 계획·진단·모의시험
+
+[0–51절 추적표](planning/requirements-trace.json)는 [계획·적응형 진단·데이터 보호](planning/architecture.md), [평가·타이머·보호 경계](planning/exams.md), [DESIGN-01C 비교와 검증](planning/verification.md), [DEV-11 상태](dev-11-report.md)를 연결한다. DEV-12의 지식 관계, DEV-13/14의 인증 및 계정 동기화, DEV-15의 오프라인과 분할 백업, DEV-18의 공식 국가별 시험을 후속으로 유지한다.

@@ -6,7 +6,7 @@ import type {
 } from "../../../../packages/assessment-engine/src/contracts.ts";
 function checkedPath(path: string) {
   if (
-    !/^\/question-bank\/(?:items\/[1-9]\d*\/|pages\/[1-9]\d*\.json)$/u.test(
+    !/^\/question-bank\/(?:items\/(?:exam-|shared-)?[1-9]\d*\/|pages\/[1-9]\d*\.json)$/u.test(
       path,
     ) &&
     !/^\/grading-bank\/(?:feedback\/[1-9]\d*\/|(?:models|hints)\/[1-9]\d*\.json)$/u.test(

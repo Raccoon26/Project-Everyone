@@ -1,0 +1,730 @@
+[
+  {
+    "section": 0,
+    "summary": "프로젝트 정보",
+    "evidence": [
+      {
+        "path": "README.md",
+        "marker": "DEV-11"
+      },
+      {
+        "path": "docs/cloudflare-account.md",
+        "marker": "9632c3fc47f622a31e7f55f0a76bd788"
+      }
+    ]
+  },
+  {
+    "section": 1,
+    "summary": "작업 파일 및 저장장치 정책",
+    "evidence": [
+      {
+        "path": "docs/dev-11-report.md",
+        "marker": "# DEV-11"
+      }
+    ]
+  },
+  {
+    "section": 2,
+    "summary": "작업 시작 전 필수 확인",
+    "evidence": [
+      {
+        "path": "docs/dev-11-report.md",
+        "marker": "# DEV-11"
+      },
+      {
+        "path": ".github/workflows/foundation.yml",
+        "marker": "pnpm verify"
+      }
+    ]
+  },
+  {
+    "section": 3,
+    "summary": "DEV-11 핵심 목적",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 평가 설계표와 문항"
+      }
+    ]
+  },
+  {
+    "section": 4,
+    "summary": "통합 학습 계획 아키텍처",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "packages/progress-engine/src/planning.ts",
+        "marker": "export function planningRecords"
+      },
+      {
+        "path": "apps/web/src/progress/Planning.astro",
+        "marker": "data-planning"
+      }
+    ]
+  },
+  {
+    "section": 5,
+    "summary": "개인별 학습 수준 진단",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 적응형 진단과 증거"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export function nextDiagnostic"
+      }
+    ]
+  },
+  {
+    "section": 6,
+    "summary": "진단평가 문제 구성",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 평가 설계표와 문항"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export async function compose"
+      }
+    ]
+  },
+  {
+    "section": 7,
+    "summary": "적응형 진단평가",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 적응형 진단과 증거"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export function nextDiagnostic"
+      }
+    ]
+  },
+  {
+    "section": 8,
+    "summary": "진단 결과 및 학습 증거",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 적응형 진단과 증거"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export function assessEvidence"
+      }
+    ]
+  },
+  {
+    "section": 9,
+    "summary": "DEV-10 취약 영역 분석 연결",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 적응형 진단과 증거"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export function assessEvidence"
+      }
+    ]
+  },
+  {
+    "section": 10,
+    "summary": "개인별 학습 목표",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "apps/web/src/progress/Planning.astro",
+        "marker": "data-planning"
+      }
+    ]
+  },
+  {
+    "section": 11,
+    "summary": "학습 가능 시간 설정",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "packages/planning-engine/src/calendar.ts",
+        "marker": "export function schedule"
+      }
+    ]
+  },
+  {
+    "section": 12,
+    "summary": "맞춤형 학습 계획 생성",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "packages/planning-engine/src/calendar.ts",
+        "marker": "export function schedule"
+      }
+    ]
+  },
+  {
+    "section": 13,
+    "summary": "장기 학습 계획",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "packages/planning-engine/src/calendar.ts",
+        "marker": "export function schedule"
+      }
+    ]
+  },
+  {
+    "section": 14,
+    "summary": "학습 일정 및 캘린더",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "apps/web/src/progress/Planning.astro",
+        "marker": "data-planning"
+      }
+    ]
+  },
+  {
+    "section": 15,
+    "summary": "학습 일정 자동 재조정",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "packages/planning-engine/src/calendar.ts",
+        "marker": "export function schedule"
+      }
+    ]
+  },
+  {
+    "section": 16,
+    "summary": "학습 계획 데이터 모델",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 기기 저장, 보존 및 삭제"
+      },
+      {
+        "path": "packages/progress-engine/src/planning.ts",
+        "marker": "export function planningRecords"
+      }
+    ]
+  },
+  {
+    "section": 17,
+    "summary": "전 학문 평가 시스템",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 평가 설계표와 문항"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export async function compose"
+      }
+    ]
+  },
+  {
+    "section": 18,
+    "summary": "평가 설계표",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 평가 설계표와 문항"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export async function compose"
+      }
+    ]
+  },
+  {
+    "section": 19,
+    "summary": "복합 문제 및 공통 지문",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 평가 설계표와 문항"
+      },
+      {
+        "path": "apps/web/src/progress/exam-bank.ts",
+        "marker": "function examBank"
+      }
+    ]
+  },
+  {
+    "section": 20,
+    "summary": "사용자 지정 모의시험",
+    "evidence": [
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export async function compose"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 21,
+    "summary": "국가별 시험 정책",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 평가 설계표와 문항"
+      },
+      {
+        "path": "apps/web/src/progress/scope-plan.ts",
+        "marker": "compareScope"
+      }
+    ]
+  },
+  {
+    "section": 22,
+    "summary": "시험 응시 화면",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/Planning.astro",
+        "marker": "data-planning"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 23,
+    "summary": "시험 타이머",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 선택, 타이머, 성적"
+      },
+      {
+        "path": "packages/progress-engine/src/planning.ts",
+        "marker": "export function planningRecords"
+      }
+    ]
+  },
+  {
+    "section": 24,
+    "summary": "시험 응시 기록 및 복원",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 선택, 타이머, 성적"
+      },
+      {
+        "path": "packages/progress-engine/src/planning.ts",
+        "marker": "export function planningRecords"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 25,
+    "summary": "시험 정답 공개 정책",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 자가 평가와 보호 경계"
+      },
+      {
+        "path": "tests/browser/planning-public.spec.ts",
+        "marker": "synthetic assessment bank"
+      }
+    ]
+  },
+  {
+    "section": 26,
+    "summary": "시험 채점",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 선택, 타이머, 성적"
+      },
+      {
+        "path": "apps/web/src/progress/exam-bank.ts",
+        "marker": "function examBank"
+      }
+    ]
+  },
+  {
+    "section": 27,
+    "summary": "시험 결과 및 성적표",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 선택, 타이머, 성적"
+      },
+      {
+        "path": "apps/web/src/progress/Planning.astro",
+        "marker": "data-planning"
+      }
+    ]
+  },
+  {
+    "section": 28,
+    "summary": "시험 결과 분석",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 선택, 타이머, 성적"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export function assessEvidence"
+      }
+    ]
+  },
+  {
+    "section": 29,
+    "summary": "시험 후 맞춤 학습 추천",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 적응형 진단과 증거"
+      },
+      {
+        "path": "packages/planning-engine/src/assessment.ts",
+        "marker": "export function assessEvidence"
+      }
+    ]
+  },
+  {
+    "section": 30,
+    "summary": "기존 오답 노트 및 복습 연결",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 선택, 타이머, 성적"
+      },
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 기기 저장, 보존 및 삭제"
+      }
+    ]
+  },
+  {
+    "section": 31,
+    "summary": "전 학문 및 국가별 실증",
+    "evidence": [
+      {
+        "path": "tests/unit/planning.test.ts",
+        "marker": "DEV-11 planning"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 32,
+    "summary": "학습 계획 및 시험 관리 UI",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/Planning.astro",
+        "marker": "data-planning"
+      },
+      {
+        "path": "docs/planning/verification.md",
+        "marker": "DESIGN-01C"
+      }
+    ]
+  },
+  {
+    "section": 33,
+    "summary": "IndexedDB 통합",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 기기 저장, 보존 및 삭제"
+      },
+      {
+        "path": "packages/progress-engine/src/planning.ts",
+        "marker": "export function planningRecords"
+      }
+    ]
+  },
+  {
+    "section": 34,
+    "summary": "다중 탭 및 시험 중복 처리",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 기기 저장, 보존 및 삭제"
+      },
+      {
+        "path": "packages/progress-engine/src/planning.ts",
+        "marker": "export function planningRecords"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 35,
+    "summary": "백업 및 복원",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 기기 저장, 보존 및 삭제"
+      },
+      {
+        "path": "packages/progress-engine/src/backup.ts",
+        "marker": "export async function exportBackup"
+      }
+    ]
+  },
+  {
+    "section": 36,
+    "summary": "오프라인 및 장애 대응",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 기기 저장, 보존 및 삭제"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 37,
+    "summary": "성능 및 대규모 계획",
+    "evidence": [
+      {
+        "path": "tools/measure-planning.mjs",
+        "marker": "runPlanningBenchmark"
+      },
+      {
+        "path": "docs/planning/verification.md",
+        "marker": "DESIGN-01C"
+      }
+    ]
+  },
+  {
+    "section": 38,
+    "summary": "대규모 학습 기록 회귀",
+    "evidence": [
+      {
+        "path": "tools/measure-planning.mjs",
+        "marker": "runPlanningBenchmark"
+      },
+      {
+        "path": "docs/planning/verification.md",
+        "marker": "DESIGN-01C"
+      }
+    ]
+  },
+  {
+    "section": 39,
+    "summary": "무료 운영 원칙",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 자가 평가와 보호 경계"
+      },
+      {
+        "path": "docs/cloudflare-account.md",
+        "marker": "9632c3fc47f622a31e7f55f0a76bd788"
+      }
+    ]
+  },
+  {
+    "section": 40,
+    "summary": "개인정보 및 보안",
+    "evidence": [
+      {
+        "path": "docs/privacy.md",
+        "marker": "DEV-11"
+      },
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 자가 평가와 보호 경계"
+      }
+    ]
+  },
+  {
+    "section": 41,
+    "summary": "디자인 및 광고 정책",
+    "evidence": [
+      {
+        "path": "docs/planning/verification.md",
+        "marker": "DESIGN-01C"
+      },
+      {
+        "path": "apps/web/src/progress/Planning.astro",
+        "marker": "data-planning"
+      }
+    ]
+  },
+  {
+    "section": 42,
+    "summary": "다국어 및 접근성",
+    "evidence": [
+      {
+        "path": "docs/planning/verification.md",
+        "marker": "DESIGN-01C"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 43,
+    "summary": "정식 공개 및 검토 환경",
+    "evidence": [
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 자가 평가와 보호 경계"
+      },
+      {
+        "path": "tests/browser/planning-public.spec.ts",
+        "marker": "synthetic assessment bank"
+      }
+    ]
+  },
+  {
+    "section": 44,
+    "summary": "Cloudflare 영구 계정 제한",
+    "evidence": [
+      {
+        "path": "docs/cloudflare-account.md",
+        "marker": "9632c3fc47f622a31e7f55f0a76bd788"
+      }
+    ]
+  },
+  {
+    "section": 45,
+    "summary": "필수 검증 시나리오",
+    "evidence": [
+      {
+        "path": "tests/unit/planning.test.ts",
+        "marker": "DEV-11 planning"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 46,
+    "summary": "기존 회귀 및 품질 검증",
+    "evidence": [
+      {
+        "path": ".github/workflows/foundation.yml",
+        "marker": "pnpm verify"
+      },
+      {
+        "path": "tests/unit/planning.test.ts",
+        "marker": "DEV-11 planning"
+      },
+      {
+        "path": "tests/browser/planning.spec.ts",
+        "marker": "starts and scores a real"
+      }
+    ]
+  },
+  {
+    "section": 47,
+    "summary": "대표 화면 및 디자인 검증",
+    "evidence": [
+      {
+        "path": "docs/planning/verification.md",
+        "marker": "DESIGN-01C"
+      }
+    ]
+  },
+  {
+    "section": 48,
+    "summary": "문서 작성 및 갱신",
+    "evidence": [
+      {
+        "path": "docs/planning/architecture.md",
+        "marker": "## 개인 계획"
+      },
+      {
+        "path": "docs/planning/exams.md",
+        "marker": "## 평가 설계표와 문항"
+      }
+    ]
+  },
+  {
+    "section": 49,
+    "summary": "DEV-11 완료 조건",
+    "evidence": [
+      {
+        "path": "docs/dev-11-report.md",
+        "marker": "# DEV-11"
+      },
+      {
+        "path": "docs/planning/verification.md",
+        "marker": "DESIGN-01C"
+      }
+    ]
+  },
+  {
+    "section": 50,
+    "summary": "GitHub 커밋 및 병합",
+    "evidence": [
+      {
+        "path": "docs/dev-11-report.md",
+        "marker": "# DEV-11"
+      },
+      {
+        "path": ".github/workflows/foundation.yml",
+        "marker": "pnpm verify"
+      }
+    ]
+  },
+  {
+    "section": 51,
+    "summary": "최종 보고 형식",
+    "evidence": [
+      {
+        "path": "docs/dev-11-report.md",
+        "marker": "# DEV-11"
+      }
+    ]
+  }
+]

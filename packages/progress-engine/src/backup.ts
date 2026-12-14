@@ -29,18 +29,42 @@ export async function exportBackup(
   kinds?: ReadonlySet<Kind>,
 ) {
   const expanded = kinds && new Set(kinds);
+  const requestedAttempts = kinds?.has("attempt") || kinds?.has("evaluation");
+  if (expanded?.has("exam-result")) {
+    expanded.add("exam-session");
+    expanded.add("attempt");
+  }
   if (expanded?.has("attempt") || expanded?.has("evaluation")) {
     expanded.add("attempt");
     expanded.add("evaluation");
   }
   if (expanded) expanded.add("tombstone");
-  const records = await progress.snapshot(
+  const snapshot = await progress.snapshot(
     expanded,
     (row) =>
       !expanded ||
       row.kind !== "review-event" ||
       expanded.has(row.outcome.kind === "self" ? "review-card" : "review-item"),
   );
+  let records = snapshot;
+  if (expanded?.has("attempt") || expanded?.has("evaluation")) {
+    const includesExams = expanded.has("exam-session");
+    if (!includesExams || !requestedAttempts) {
+      const examSessions = new Set(
+        snapshot.flatMap((row) =>
+          row.kind === "exam-session" ||
+          (row.kind === "attempt" && row.assessment)
+            ? [row.sessionId]
+            : [],
+        ),
+      );
+      records = snapshot.filter(
+        (row) =>
+          (row.kind !== "attempt" && row.kind !== "evaluation") ||
+          examSessions.has(row.sessionId) === includesExams,
+      );
+    }
+  }
   if (records.length > backupRowLimit)
     throw new Error("Choose a narrower export scope");
   const body = records.map((record) => JSON.stringify(record)).join("\n");

@@ -1,0 +1,657 @@
+---
+import type { GetStaticPaths } from "astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import { planningLabels, planningPages } from "./planning-labels.ts";
+import { progressLabels } from "./labels.ts";
+import {
+  goalTypes,
+  activityTypes,
+} from "../../../../packages/progress-engine/src/planning-model.ts";
+import {
+  difficulty,
+  questionTypes,
+} from "../../../../packages/content-schema/src/questions.ts";
+import foundation from "../../../../content/foundation/registry.json";
+import { getLearningCatalog } from "../learning/data.ts";
+import {
+  lessonUrl,
+  linked,
+} from "../../../../packages/learning-engine/src/catalog.ts";
+import "./progress.css";
+import "./planning.css";
+
+declare const __GRADING_REVIEW__: boolean;
+export const getStaticPaths = (() =>
+  Object.keys(planningPages).map((name) => ({
+    params: { planning: name === "home" ? undefined : name },
+  }))) satisfies GetStaticPaths;
+const { locale, t, href } = await localize(Astro.url.pathname);
+const page = (Astro.params.planning ?? "home") as keyof typeof planningPages;
+const title = t(planningPages[page]);
+const catalogue = await getLearningCatalog();
+const reading = catalogue?.reading();
+const materials = (
+  await Promise.all(
+    catalogue?.courses.slice(0, 40).map(async (course) => {
+      const available = await Promise.all(
+        course.units.slice(0, 6).map(async (unit) => {
+          const row = await reading?.record(unit);
+          return row && !catalogue.isWithdrawn(unit)
+            ? {
+                id: unit.id,
+                revision: unit.revision,
+                title: row.title,
+                href: href(lessonUrl(course, unit, true)),
+                course: { id: course.id, revision: course.revision },
+                disciplines: row.disciplines,
+                prerequisites: linked(row, "prerequisite"),
+                scope: row.scope,
+              }
+            : undefined;
+        }),
+      );
+      return available.flatMap((row) => (row ? [row] : []));
+    }) ?? [],
+  )
+).flat();
+const purposeLabels = [
+  "plDiagnostics",
+  "plConcept",
+  "plUnit",
+  "plCourse",
+  "plComprehensive",
+  "plReviewAssessment",
+  "plMock",
+] as const;
+const purposeKeys = [
+  "diagnostic",
+  "concept",
+  "unit",
+  "course",
+  "comprehensive",
+  "review",
+  "mock",
+];
+const goalLabels = [
+  "pgDiscipline",
+  "pgCourse",
+  "plRestart",
+  "pgLevel",
+  "pgConcept",
+  "pgCurriculum",
+  "pgExam",
+  "plLanguageGoal",
+  "plQualification",
+  "plDegree",
+  "plWork",
+  "plResearch",
+] as const;
+const activityLabels = [
+  "pgLearning",
+  "pgConcept",
+  "plExample",
+  "practice",
+  "plApplication",
+  "plAdvanced",
+  "rvMistakes",
+  "rvCards",
+  "plUnit",
+  "plCourse",
+  "plMock",
+  "plPersonal",
+] as const;
+const labels = [
+  "qbChoice",
+  "qbMultiple",
+  "qbBoolean",
+  "qbText",
+  "qbNumeric",
+  "qbSymbolic",
+  "qbBlank",
+  "qbOrder",
+  "qbMatch",
+  "qbClassify",
+  "qbTable",
+  "qbMatrix",
+  "qbProof",
+  "qbPractical",
+] as const;
+const weekdayNames = Array.from({ length: 7 }, (_, index) =>
+  new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: "UTC" }).format(
+    new Date(Date.UTC(2026, 0, 4 + index)),
+  ),
+);
+const opts = (base: string) =>
+  Array.from({ length: 10 }, (_, i) => ({ value: i, title: base + " " + i }));
+---
+
+<ProductShell
+  {title}
+  layout={page === "session" ? "assessment" : "dashboard"}
+  current="/my-learning/"
+  crumbs={[{ label: t("dashboard"), href: "/my-learning/" }, { label: title }]}
+>
+  <aside slot="sidebar" class="pg-sidebar">
+    <nav aria-label={t("plHome")}>
+      <ul role="list">
+        <li><a href={href("/my-learning/")}>{t("dashboard")}</a></li>
+        {
+          Object.entries(planningPages)
+            .filter(([key]) => key !== "session" && key !== "results")
+            .map(([name, message]) => (
+              <li>
+                <a
+                  aria-current={name === page ? "page" : undefined}
+                  href={href(
+                    "/my-learning/planning/" +
+                      (name === "home" ? "" : name + "/"),
+                  )}
+                >
+                  {t(message)}
+                </a>
+              </li>
+            ))
+        }
+        <li><a href={href("/my-learning/review/")}>{t("rvCenter")}</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div
+    class="pg-content pl-content"
+    data-planning={page}
+    data-locale={locale}
+    data-planning-labels={JSON.stringify(planningLabels(t))}
+    data-progress-labels={JSON.stringify(progressLabels(t))}
+    data-materials={JSON.stringify(materials)}
+    data-release={catalogue?.manifest.releaseId}
+    data-bank={__GRADING_REVIEW__ ? "available" : undefined}
+  >
+    <header class="portal-title">
+      <h1>{title}</h1><p class="ds-meta">{t("pgPrivacy")}</p>
+    </header>
+    <noscript><p>{t("pgNoScript")}</p></noscript>
+    <p data-pl-status role="status" aria-live="polite">{t("pgLoading")}</p>
+    <p data-pl-offline hidden>{t("plOffline")}</p>
+    <div data-pl-app hidden>
+      {
+        page === "home" && (
+          <>
+            <form data-pl-plan class="pg-controls">
+              <label>
+                {t("plName")}
+                <input
+                  class="ds-control"
+                  name="title"
+                  maxlength="160"
+                  required
+                />
+              </label>
+              <label>
+                {t("plGoal")}
+                <select class="ds-control" name="goal">
+                  {goalTypes.map((value, index) => (
+                    <option {value}>{t(goalLabels[index]!)}</option>
+                  ))}
+                </select>
+              </label>
+              <label class="pl-wide">
+                {t("plGoalDescription")}
+                <input
+                  class="ds-control"
+                  name="goalDescription"
+                  maxlength="360"
+                />
+              </label>
+              <label>
+                {t("pgDiscipline")}
+                <select class="ds-control" name="discipline" required>
+                  <option value="">{t("pgAny")}</option>
+                  {foundation.disciplines.map(({ id, name }) => (
+                    <option value={id}>{name}</option>
+                  ))}
+                  {__GRADING_REVIEW__ && (
+                    <option value="discipline:23">
+                      Synthetic interdisciplinary sample
+                    </option>
+                  )}
+                </select>
+              </label>
+              {(
+                ["course", "unit", "curriculum", "exam", "country"] as const
+              ).map((name, index) => (
+                <label>
+                  {t(
+                    (
+                      [
+                        "pgCourse",
+                        "pgUnit",
+                        "pgCurriculum",
+                        "pgExam",
+                        "pgCountry",
+                      ] as const
+                    )[index]!,
+                  )}
+                  <input class="ds-control" {name} maxlength="128" />
+                </label>
+              ))}
+              <label>
+                {t("plCurrent")}
+                <select class="ds-control" name="current">
+                  {opts("LEVEL").map(({ value, title }) => (
+                    <option {value}>{title}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("plDesired")}
+                <select class="ds-control" name="targetLevel">
+                  {opts("LEVEL").map(({ value, title }) => (
+                    <option {value}>{title}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("plStart")}
+                <input class="ds-control" name="start" type="date" required />
+              </label>
+              <label>
+                {t("plTarget")}
+                <input class="ds-control" name="target" type="date" required />
+              </label>
+              <label>
+                {t("plImportance")}
+                <input
+                  class="ds-control"
+                  name="importance"
+                  type="number"
+                  min="0"
+                  max="3"
+                  value="1"
+                  required
+                />
+              </label>
+              <label>
+                {t("plDay")}
+                <input
+                  class="ds-control"
+                  name="daily"
+                  type="number"
+                  min="0"
+                  max="720"
+                  value="90"
+                  required
+                />
+              </label>
+              <label>
+                {t("plWeek")}
+                <input
+                  class="ds-control"
+                  name="weekly"
+                  type="number"
+                  min="0"
+                  max="5040"
+                  value="300"
+                  required
+                />
+              </label>
+              <label>
+                {t("plRest")}
+                <input
+                  class="ds-control"
+                  name="rest"
+                  type="number"
+                  min="0"
+                  max="720"
+                  value="0"
+                  required
+                />
+              </label>
+              <label>
+                {t("plWindow")}
+                <select class="ds-control" name="window">
+                  <option value="any">{t("pgAny")}</option>
+                  <>
+                    <option value="morning">{t("plMorning")}</option>
+                    <option value="afternoon">{t("plAfternoon")}</option>
+                  </>
+                </select>
+              </label>
+              <fieldset class="pl-weekdays">
+                <legend>{t("plMinutes")}</legend>
+                {weekdayNames.map((label, index) => (
+                  <label>
+                    {label}
+                    <input
+                      class="ds-control"
+                      name={"day" + index}
+                      type="number"
+                      min="0"
+                      max="720"
+                      value={index === 0 ? "0" : "45"}
+                      required
+                    />
+                  </label>
+                ))}
+              </fieldset>
+              <label class="pl-wide">
+                {t("plExceptions")}
+                <textarea
+                  class="ds-control"
+                  name="exceptions"
+                  maxlength="8000"
+                />
+              </label>
+              <div class="ds-flex pl-wide">
+                <button class="ds-button ds-button--primary">
+                  {t("pgSave")}
+                </button>
+                <button type="reset" class="ds-button">
+                  {t("plNew")}
+                </button>
+              </div>
+            </form>
+            <form data-pl-task class="pg-controls" hidden>
+              <label>
+                {t("plAdd")}
+                <input
+                  class="ds-control"
+                  name="title"
+                  maxlength="160"
+                  required
+                />
+              </label>
+              <label>
+                {t("pgType")}
+                <select class="ds-control" name="activity">
+                  {activityTypes.map((value, index) => (
+                    <option {value} selected={value === "custom"}>
+                      {t(activityLabels[index]!)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("pgDay")}
+                <input class="ds-control" name="day" type="date" required />
+              </label>
+              <label>
+                {t("plMinutes")}
+                <input
+                  class="ds-control"
+                  name="minutes"
+                  type="number"
+                  min="1"
+                  max="720"
+                  value="25"
+                  required
+                />
+              </label>
+              <label>
+                <input name="locked" type="checkbox" /> {t("plLock")}
+              </label>
+              <button class="ds-button">{t("plAdd")}</button>
+            </form>
+            <>
+              <div class="ds-flex" data-pl-commands />
+              <div data-pl-preview hidden />
+            </>
+          </>
+        )
+      }
+      {
+        page === "calendar" && (
+          <div class="ds-flex">
+            <label>
+              {t("pgDay")}
+              <input class="ds-control" data-pl-date type="date" />
+            </label>
+            <label>
+              {t("pgPeriod")}
+              <select class="ds-control" data-pl-period>
+                <>
+                  <option value="7">{t("plWeekView")}</option>
+                  <option value="31">{t("plMonthView")}</option>
+                </>
+              </select>
+            </label>
+          </div>
+        )
+      }
+      {
+        (page === "diagnostic" || page === "exams") && (
+          <>
+            {page === "diagnostic" && (
+              <form data-pl-level class="pg-controls">
+                <label>
+                  {t("pgDiscipline")}
+                  <select class="ds-control" name="discipline" required>
+                    {foundation.disciplines.map(({ id, name }) => (
+                      <option value={id}>{name}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t("plCurrent")}
+                  <select class="ds-control" name="level">
+                    {opts("LEVEL").map(({ value, title }) => (
+                      <option {value}>{title}</option>
+                    ))}
+                  </select>
+                </label>
+                <button class="ds-button">{t("plSelf")}</button>
+                <button class="ds-button" type="button" data-pl-evidence>
+                  {t("plEvidence")}
+                </button>
+              </form>
+            )}
+            <p class="ds-notice">
+              {t("plPolicies")} {page === "diagnostic" && t("plDiagnosticNote")}
+            </p>
+            <form data-pl-blueprint class="pg-controls">
+              <label>
+                {t("plName")}
+                <input
+                  class="ds-control"
+                  name="title"
+                  maxlength="160"
+                  required
+                />
+              </label>
+              {page === "exams" && (
+                <label>
+                  {t("pgType")}
+                  <select name="purpose" class="ds-control">
+                    {purposeKeys.map((value, index) => (
+                      <option {value} selected={value === "mock"}>
+                        {t(purposeLabels[index]!)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <label>
+                {t("pgDiscipline")}
+                <select class="ds-control" name="discipline">
+                  <option value="">{t("pgAll")}</option>
+                  {foundation.disciplines.map(({ id, name }) => (
+                    <option value={id}>{name}</option>
+                  ))}
+                  {__GRADING_REVIEW__ && (
+                    <option value="discipline:23">
+                      Synthetic interdisciplinary sample
+                    </option>
+                  )}
+                </select>
+              </label>
+              {(
+                [
+                  "course",
+                  "unit",
+                  "concept",
+                  "objective",
+                  "prerequisite",
+                  "country",
+                  "subdivision",
+                  "curriculum",
+                  "exam",
+                ] as const
+              ).map((name, index) => (
+                <label>
+                  {t(
+                    (
+                      [
+                        "pgCourse",
+                        "pgUnit",
+                        "pgConcept",
+                        "pgMetric",
+                        "pgConcept",
+                        "pgCountry",
+                        "pgSubdivision",
+                        "pgCurriculum",
+                        "pgExam",
+                      ] as const
+                    )[index]!,
+                  )}
+                  <input class="ds-control" {name} maxlength="128" />
+                </label>
+              ))}
+              <label>
+                LEVEL
+                <select class="ds-control" name="level">
+                  <option value="">{t("pgAll")}</option>
+                  {opts("LEVEL").map(({ value, title }) => (
+                    <option {value}>{title}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("pgDifficulty")}
+                <select class="ds-control" name="difficulty">
+                  <option value="">{t("pgAll")}</option>
+                  {difficulty.map((value, index) => (
+                    <option {value}>
+                      {t(
+                        (["qbIntro", "qbStandard", "qbAdvanced"] as const)[
+                          index
+                        ]!,
+                      )}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("pgType")}
+                <select class="ds-control" name="type">
+                  <option value="">{t("pgAll")}</option>
+                  {questionTypes.map((value, index) => (
+                    <option {value}>{t(labels[index]!)}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("qbMode")}
+                <select class="ds-control" name="mode">
+                  <>
+                    <option value="mixed">{t("qbMixed")}</option>
+                    <option value="fixed">{t("qbFixed")}</option>
+                    <option value="generated">{t("qbGenerated")}</option>
+                  </>
+                </select>
+              </label>
+              <label>
+                {t("plCount")}
+                <input
+                  class="ds-control"
+                  name="count"
+                  type="number"
+                  min="1"
+                  max="200"
+                  value={page === "diagnostic" ? "6" : "20"}
+                  required
+                />
+              </label>
+              <label>
+                {t("plTime")}
+                <input
+                  class="ds-control"
+                  name="minutes"
+                  type="number"
+                  min="0"
+                  max="720"
+                  value="0"
+                  required
+                />
+              </label>
+              <label>
+                {t("plExtra")}
+                <input
+                  class="ds-control"
+                  name="extra"
+                  type="number"
+                  min="0"
+                  max="720"
+                  value="0"
+                  required
+                />
+              </label>
+              <label>
+                {t("plSeed")}
+                <input
+                  class="ds-control"
+                  name="seed"
+                  type="number"
+                  min="0"
+                  max="4294967295"
+                  value="17"
+                  required
+                />
+              </label>
+              <label class="pl-wide">
+                {t("plSection")}
+                <textarea class="ds-control" name="sections" maxlength="4000" />
+              </label>
+              {(
+                [
+                  "order",
+                  "choices",
+                  "pause",
+                  "back",
+                  "unseen",
+                  "exclude",
+                  "end",
+                ] as const
+              ).map((name, index) => (
+                <label>
+                  <input
+                    type="checkbox"
+                    {name}
+                    checked={name === "back" || name === "unseen"}
+                  />{" "}
+                  {t(
+                    (
+                      [
+                        "plShuffle",
+                        "plChoices",
+                        "plPause",
+                        "plBack",
+                        "plUnseen",
+                        "plExclude",
+                        "plStopAtEnd",
+                      ] as const
+                    )[index]!,
+                  )}
+                </label>
+              ))}
+              <button class="ds-button ds-button--primary">{t("plGo")}</button>
+            </form>
+          </>
+        )
+      }
+      <div data-pl-output></div>
+    </div>
+  </div>
+</ProductShell>
+<script>
+  import "./planning-client.ts";
+</script>

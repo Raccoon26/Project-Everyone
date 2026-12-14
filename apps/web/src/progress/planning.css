@@ -1,0 +1,121 @@
+.pl-content [hidden] {
+  display: none !important;
+}
+.pl-wide,
+.pl-weekdays {
+  grid-column: 1/-1;
+}
+.pl-weekdays,
+.pl-tools,
+.pl-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pl-weekdays label {
+  display: grid;
+  gap: 0.15rem;
+  max-inline-size: 9rem;
+}
+.pl-tools a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+}
+.pl-panel {
+  border-block-start: 2px solid var(--color-primary);
+  padding-block: 0.65rem;
+}
+.pl-row {
+  border-block-end: 1px solid var(--color-border);
+  padding-block: 0.55rem;
+}
+.pl-steps button {
+  min-inline-size: 2.5rem;
+}
+.pl-steps [aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+  background: var(--color-selected);
+}
+.pl-clock {
+  align-items: center;
+  justify-content: space-between;
+}
+.pl-clock progress {
+  max-inline-size: 100%;
+  accent-color: var(--color-primary);
+}
+.pl-form {
+  margin-block: 1rem;
+}
+.pl-form label {
+  display: block;
+  margin-block: 0.5rem;
+}
+.pl-form label:has(input[type="radio"], input[type="checkbox"]) {
+  border: 1px solid var(--color-border);
+  padding: 0.65rem;
+}
+.pl-calendar,
+.pl-metrics {
+  border: 1px solid var(--color-border);
+  display: grid;
+  gap: 1px;
+  margin-block: 1rem;
+  background: var(--color-border);
+  padding: 0;
+}
+.pl-calendar {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none;
+}
+.pl-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.pl-calendar li,
+.pl-metrics div {
+  background: var(--color-background);
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.pl-calendar p {
+  margin-block: 0.25rem 0;
+}
+.pl-calendar time[aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.pl-metrics dd {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .pl-calendar {
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  }
+  .pl-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+.pl-content textarea {
+  max-inline-size: 100%;
+}
+.pl-table {
+  overflow: auto;
+}
+.pl-table table {
+  min-inline-size: 26rem;
+  inline-size: 100%;
+}
+.pl-content h2,
+.pl-content h3,
+.pl-row,
+.pl-content dl {
+  overflow-wrap: anywhere;
+}
+.pl-content output {
+  font-variant-numeric: tabular-nums;
+}

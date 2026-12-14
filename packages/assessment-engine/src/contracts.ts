@@ -43,11 +43,22 @@ export type Rule = {
   facets: Facets;
 };
 export type Locator = { path: string; sha256: string; bytes: number };
+export type AssessmentPolicyScope = {
+  key: ContentKey;
+  scope: Scope;
+  curriculum?: ContentKey;
+  exam?: ContentKey;
+  year?: number;
+};
 export type QuestionRow = {
   key: ContentKey;
   title: string;
   facets: Facets;
   signature: string;
+  stimulus?: ContentKey;
+  assessmentFragment?: Locator;
+  stimulusFragment?: Locator;
+  assessmentPolicies?: AssessmentPolicyScope[];
   misconceptions?: string[];
   translations?: string[];
   fragment?: Locator;

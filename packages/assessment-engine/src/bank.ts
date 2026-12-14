@@ -208,6 +208,7 @@ export function buildBank(records: PublicRecord[], asOf: string) {
         title: record.title,
         facets,
         signature,
+        stimulus: stimulusKey,
         misconceptions: link(record, "misconception")
           .map(({ id }) => id)
           .filter((id) => id.length <= 40),

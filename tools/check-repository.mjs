@@ -180,6 +180,13 @@ assert.deepEqual(
   "Incomplete DEV-10 review requirements trace",
 );
 console.log("DEV-10 review trace: 46 instruction sections");
+const dev11 = JSON.parse(read("docs/planning/requirements-trace.json"));
+assert.deepEqual(
+  dev11.map(({ section }) => section),
+  Array.from({ length: 52 }, (_, index) => index),
+  "Incomplete DEV-11 planning requirements trace",
+);
+console.log("DEV-11 planning trace: 52 instruction sections");
 for (const row of [
   ...manifest.baseline,
   ...manifest.dev00,
@@ -189,6 +196,7 @@ for (const row of [
   ...dev05,
   ...dev09,
   ...dev10,
+  ...dev11,
 ]) {
   assert(row.summary.trim() && row.evidence.length, "Empty requirements trace");
   for (const { path, marker } of row.evidence) {

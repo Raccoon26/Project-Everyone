@@ -14,7 +14,7 @@ const emitted = readdirSync(productRoot, {
       .join("/"),
   );
 const forbidden =
-  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|progress-check|review-check|learn\/recovery)(?:[/.]|$)/i;
+  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|progress-check|review-check|planning-check|learn\/recovery)(?:[/.]|$)/i;
 assert(
   !emitted.some((file) => forbidden.test(file)),
   "Internal routes or fixtures in the public build",
@@ -30,6 +30,11 @@ for (const route of [
   "my-learning/review/",
   "my-learning/review/cards/",
   "my-learning/review/calendar/",
+  "my-learning/planning/",
+  "my-learning/planning/diagnostic/",
+  "my-learning/planning/exams/",
+  "my-learning/planning/session/",
+  "my-learning/planning/results/",
 ])
   assert(
     pages.includes(route + "index.html"),
@@ -63,6 +68,7 @@ for (const [path, html] of documents) {
       "DEV07_RESTRICTED",
       "data-question-practice",
       "Classifying and organizing",
+      "Synthetic interdisciplinary sample",
     ].some((marker) => html.includes(marker)),
     "Test fixture in public HTML",
   );

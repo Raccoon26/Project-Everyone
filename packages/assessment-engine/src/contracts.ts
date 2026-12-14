@@ -13,6 +13,9 @@ export type Scope =
 export type Facets = {
   disciplines: string[];
   topics: ContentKey[];
+  concepts?: ContentKey[];
+  objectives?: ContentKey[];
+  prerequisites?: ContentKey[];
   courses: ContentKey[];
   units: ContentKey[];
   curricula: ContentKey[];
@@ -31,6 +34,7 @@ export type ReplayKey = {
   seed: number;
   parameterFingerprint: string;
   instanceId: string;
+  questionSignature?: string;
 };
 export type Rule = {
   key: ContentKey;
@@ -44,6 +48,7 @@ export type QuestionRow = {
   title: string;
   facets: Facets;
   signature: string;
+  misconceptions?: string[];
   translations?: string[];
   fragment?: Locator;
   gradingAssets?: {
@@ -106,6 +111,7 @@ export type Session = {
   selection: Selection;
   entries: Entry[];
   state: "active" | "submitted";
+  review?: { item: string; mode: "same" | "related" | "variant" }[];
 };
 export type EvaluationRequest = {
   sessionId: string;
@@ -149,6 +155,7 @@ export type BankCatalog = {
   asOf?: string;
   disciplines: { id: string; title: string }[];
   indices: Record<string, { pages: number; directories: Locator[] }>;
+  reviewLookup?: { through: string; file: Locator }[];
 };
 
 export const gradingEvaluator = { id: "dev08-grading", version: 1 } as const;

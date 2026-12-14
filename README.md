@@ -93,3 +93,7 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 제품의 `/my-learning/`에서 비회원 기록, 통계, 달력, 북마크, 노트, 목표와 기기 내 백업을 관리한다. 합성 교재와 문제를 직접 풀어 저장을 검토하려면 `pnpm build:grading-review` 및 `pnpm preview:grading`을 실행한다. 읽기와 문제 풀이 뒤 같은 주소의 [개인 학습방](http://127.0.0.1:4328/en/my-learning/)을 연다.
 
 [저장·평가 정책](docs/progress/architecture.md) · [사용 및 백업](docs/progress/data.md) · [DEV-09 검증](docs/dev-09-report.md)
+
+## DEV-10 오답 노트와 복습
+
+비회원도 같은 기기의 IndexedDB에서 오답·부분 정답·도움받은 시도를 확인하고, 공개 범위에 있는 문제를 다시 풀거나 유사 문제를 연습할 수 있습니다. 개인 카드와 덱, 간격 반복, 복습 달력·통계를 `/ko/my-learning/review/`에서 사용합니다. `pnpm build`와 `pnpm preview`로 제품을 확인하고, 합성 문제는 `pnpm build:grading-review`와 `pnpm preview:grading`으로 검토합니다. [DEV-10 보고서](docs/dev-10-report.md)

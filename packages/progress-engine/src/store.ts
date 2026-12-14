@@ -1,7 +1,9 @@
 import { rows, type Kind, type Row } from "./model.ts";
 
 export type OrderKey = [string, string, number, string];
-type Index = "byKind" | "byScope" | "byTerm" | "bySession" | "byContent";
+export class Conflict extends Error {}
+type Index =
+  "byKind" | "byScope" | "byTerm" | "bySession" | "byContent" | "byDue";
 export type Search = {
   kind?: Kind;
   scope?: string;
@@ -14,6 +16,7 @@ export type Search = {
   limit?: number;
   ascending?: boolean;
   filter?: (row: Row) => boolean;
+  due?: { after?: number; through: number };
 };
 type Entry = { id: string; row: Row } & Record<Index, OrderKey[]>;
 export const metrics = [
@@ -37,8 +40,19 @@ export type Daily = { id: string; day: string; scope: string; counts: Counts };
 export interface Transaction {
   get(id: string): Promise<Row | undefined>;
   query(search: Search): Promise<{ records: Row[]; next?: OrderKey }>;
+  countDue(
+    through: number,
+    scope?: string,
+    kind?: Kind,
+    after?: number,
+  ): Promise<number>;
   put(row: Row): Promise<void>;
   remove(id: string): Promise<void>;
+  countReviewEvents(
+    from?: string,
+    to?: string,
+    outcome?: "self" | "objective",
+  ): Promise<number>;
   meta<T>(key: string): Promise<T | undefined>;
   setMeta(key: string, value: unknown): Promise<void>;
   daily(id: string): Promise<Daily | undefined>;
@@ -54,7 +68,7 @@ export interface Store {
   ): Promise<T>;
   close(): void;
 }
-export const databaseVersion = 2;
+export const databaseVersion = 3;
 export const databaseName = "project-everyone-progress";
 const tables = ["records", "daily", "metadata"] as const;
 const indexes: Index[] = [
@@ -63,11 +77,26 @@ const indexes: Index[] = [
   "byTerm",
   "bySession",
   "byContent",
+  "byDue",
 ];
 const firstDay = "0000-01-01",
   lastDay = "9999-12-31";
 export const normalizeWord = (value: string) =>
   value.normalize("NFKC").toLowerCase().trim();
+const duePrefix = (scope?: string, kind?: Kind) =>
+  (kind ?? "") + "|" + (scope ?? "");
+const dueBounds = (
+  end: number,
+  scope?: string,
+  kind?: Kind,
+  start = 0,
+): [OrderKey, OrderKey] => {
+  const prefix = duePrefix(scope, kind);
+  return [
+    [prefix, firstDay, start, ""],
+    [prefix, firstDay, end, "~"],
+  ];
+};
 export function scopes(row: Row) {
   const context = row.context;
   return Object.entries({
@@ -95,6 +124,23 @@ export function scopes(row: Row) {
             ? "complete"
             : "reading"
         : undefined,
+    reviewReason: row.kind === "review-item" ? row.reason : undefined,
+    reviewControl:
+      row.kind === "review-item" || row.kind === "review-card"
+        ? row.control
+        : undefined,
+    reviewPhase:
+      row.kind === "review-card"
+        ? row.schedule.reviewCount
+          ? "returning"
+          : "new"
+        : undefined,
+    reviewMode:
+      row.kind === "attempt"
+        ? row.review?.mode
+        : row.kind === "review-event" && row.outcome.kind === "objective"
+          ? row.outcome.mode
+          : undefined,
   }).flatMap(([key, value]) =>
     value === undefined ? [] : [key + "=" + value],
   );
@@ -125,6 +171,26 @@ function indexRow(row: Row): Entry {
       .join(" "),
   );
   const scope = scopes(row);
+  const links =
+    row.kind === "review-item"
+      ? [row.sourceAttempt]
+      : row.kind === "review-card"
+        ? [...row.decks, row.linked]
+        : row.kind === "review-event"
+          ? [
+              row.item,
+              row.outcome.kind === "objective"
+                ? row.outcome.attempt
+                : undefined,
+            ]
+          : [];
+  scope.push(
+    ...links
+      .filter((key): key is string => Boolean(key))
+      .map((key) => "review-link=" + key),
+  );
+  if (row.kind === "review-event")
+    scope.push("review-outcome=" + row.outcome.kind);
   if (row.kind === "note" || row.kind === "bookmark") {
     for (const tag of row.tags) scope.push("tag=" + normalizeWord(tag));
   }
@@ -138,29 +204,45 @@ function indexRow(row: Row): Entry {
     byTerm: terms.map(order),
     bySession: row.sessionId ? [order(row.sessionId)] : [],
     byContent: row.content ? [order(row.content.id)] : [],
+    byDue:
+      ((row.kind === "review-item" &&
+        (row.reason !== "resolved" || row.manual)) ||
+        row.kind === "review-card") &&
+      row.control === "active"
+        ? [undefined, ...new Set(scope)].flatMap((facet) =>
+            [undefined, kind].map((type): OrderKey => [
+              duePrefix(facet, type),
+              firstDay,
+              row.schedule.dueAt,
+              id,
+            ]),
+          )
+        : [],
   };
 }
 function scan(search: Search) {
-  const [index, prefix]: [Index, string] = search.session
-    ? ["bySession", search.session]
-    : search.content
-      ? ["byContent", search.content]
-      : search.term
-        ? ["byTerm", normalizeWord(search.term)]
-        : search.scope
-          ? ["byScope", search.scope]
-          : ["byKind", search.kind ?? ""];
-  const low: OrderKey = [prefix, search.from ?? firstDay, 0, ""];
-  const high: OrderKey = [
-    prefix,
-    search.to ?? lastDay,
-    Number.MAX_SAFE_INTEGER,
-    "~",
-  ];
+  const [index, prefix]: [Index, string] = search.due
+    ? ["byDue", duePrefix(search.scope, search.kind)]
+    : search.session
+      ? ["bySession", search.session]
+      : search.content
+        ? ["byContent", search.content]
+        : search.term
+          ? ["byTerm", normalizeWord(search.term)]
+          : search.scope
+            ? ["byScope", search.scope]
+            : ["byKind", search.kind ?? ""];
+  const [low, high]: [OrderKey, OrderKey] = search.due
+    ? dueBounds(search.due.through, search.scope, search.kind, search.due.after)
+    : [
+        [prefix, search.from ?? firstDay, 0, ""],
+        [prefix, search.to ?? lastDay, Number.MAX_SAFE_INTEGER, "~"],
+      ];
   const matches = (row: Row) =>
     (!search.kind || row.kind === search.kind) &&
     (!search.scope ||
       index === "byScope" ||
+      index === "byDue" ||
       scopes(row).includes(search.scope) ||
       (row.kind === "bookmark" &&
         row.folder &&
@@ -320,6 +402,24 @@ export async function indexedStore(
             };
           });
         },
+        countDue: async (through, scope, kind, after) => {
+          const [lower, upper] = dueBounds(through, scope, kind, after);
+          if (compare(lower, upper) > 0) return 0;
+          return request(
+            records.index("byDue").count(IDBKeyRange.bound(lower, upper)),
+          );
+        },
+        countReviewEvents: async (from, to, outcome) => {
+          const { index, low, high } = scan({
+            kind: "review-event",
+            from,
+            to,
+            scope: outcome ? "review-outcome=" + outcome : undefined,
+          });
+          return compare(low, high) > 0
+            ? 0
+            : request(records.index(index).count(IDBKeyRange.bound(low, high)));
+        },
         put: async (row) => {
           await request(records.put(indexRow(row)));
         },
@@ -386,7 +486,7 @@ export function memoryStore(): Store {
             const { index, low, high, matches, limit } = scan(search);
             const ordered = Array.from(pending.values())
               .flatMap((entry) =>
-                entry[index]
+                (entry[index] ?? [])
                   .filter(
                     (value) =>
                       compare(value, low) >= 0 &&
@@ -405,6 +505,23 @@ export function memoryStore(): Store {
               );
             return structuredClone(result(ordered, limit));
           },
+          countDue: async (through, scope, kind, after) => {
+            const [lower, upper] = dueBounds(through, scope, kind, after);
+            return [...pending.values()].filter(({ byDue }) =>
+              byDue.some(
+                (value) =>
+                  compare(value, lower) >= 0 && compare(value, upper) <= 0,
+              ),
+            ).length;
+          },
+          countReviewEvents: async (from, to, outcome) =>
+            [...pending.values()].filter(
+              ({ row }) =>
+                row.kind === "review-event" &&
+                (!from || row.day >= from) &&
+                (!to || row.day <= to) &&
+                (!outcome || row.outcome.kind === outcome),
+            ).length,
           put: async (row) => {
             pending.set(row.id, indexRow(structuredClone(row)));
           },

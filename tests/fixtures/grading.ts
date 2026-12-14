@@ -268,6 +268,7 @@ export function gradingRecords(
   disciplines: ContentRecord[],
   png: Record<string, unknown>,
   wav: Record<string, unknown>,
+  includeReviewSample = false,
 ) {
   const originals = questionRecords(disciplines, png, wav);
   const excluded = new Set([
@@ -288,6 +289,34 @@ export function gradingRecords(
         ),
     }));
   const exact = new Map(items.map((item) => [item.id, item]));
+  if (includeReviewSample) {
+    const originalFraction = exact.get("question:dev08-1")!;
+    const relatedAnswer = record("answer:dev08-review-fractions", "answer", {
+      response: "3",
+    });
+    const relatedQuestion = record(
+      "question:dev08-review-fractions",
+      "question",
+      {
+        type: "numeric",
+        prompt:
+          "What numerator do you write for three eighths when comparing it with one fourth using eighths?",
+        practice: { level: 2, difficulty: "standard" },
+      },
+      {
+        title: "Compare eighths and quarters",
+        disciplines: originalFraction.disciplines,
+        links: [
+          ...originalFraction.links.filter(({ role }) =>
+            ["topic", "unit", "course", "concept", "objective"].includes(role),
+          ),
+          ref("answer", relatedAnswer),
+        ],
+      },
+    );
+    items.push(relatedQuestion, relatedAnswer);
+    exact.set(relatedAnswer.id, relatedAnswer);
+  }
   const additions: ContentRecord[] = [];
   const fractionFigure = record(
     "diagram:dev08-fraction-bars",
@@ -355,20 +384,30 @@ export function gradingRecords(
     )!;
     const sample: Sample =
       examples[Number(suffix) - 1] ??
-      (suffix === "preschool"
+      (suffix === "review-fractions"
         ? {
-            rule: choice,
-            idea: "Count the object once.",
-            steps: ["Name the number one."],
-          }
-        : {
-            rule: textRule,
-            idea: "Find the review event in the passage.",
+            rule: numberRule,
+            idea: "Compare equal-size parts before comparing the numerators.",
             steps: [
-              "Identify the event in the second sentence.",
-              "Copy the year 1950.",
+              "One fourth equals two eighths.",
+              "Three eighths has numerator three.",
+              "Three eighths is larger than two eighths.",
             ],
-          });
+          }
+        : suffix === "preschool"
+          ? {
+              rule: choice,
+              idea: "Count the object once.",
+              steps: ["Name the number one."],
+            }
+          : {
+              rule: textRule,
+              idea: "Find the review event in the passage.",
+              steps: [
+                "Identify the event in the second sentence.",
+                "Copy the year 1950.",
+              ],
+            });
     if (sample.cells) answer.data = { ...answer.data, cells: sample.cells };
     if (sample.variants)
       answer.data = { ...answer.data, accepted: sample.variants };
@@ -451,6 +490,7 @@ export function gradingRecords(
       },
     );
     question.links.push(ref("grading", policy));
+    if (suffix === "1") question.links.push(ref("misconception", explanation));
     additions.push(explanation, policy, ...(rubric ? [rubric] : []));
     if (suffix === "2") {
       const variant = record(

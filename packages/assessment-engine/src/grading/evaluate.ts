@@ -109,7 +109,8 @@ function equivalentReplay(a: ReplayKey, b: ReplayKey) {
     a.locale === b.locale &&
     a.seed === b.seed &&
     a.parameterFingerprint === b.parameterFingerprint &&
-    a.instanceId === b.instanceId
+    a.instanceId === b.instanceId &&
+    (!b.questionSignature || a.questionSignature === b.questionSignature)
   );
 }
 

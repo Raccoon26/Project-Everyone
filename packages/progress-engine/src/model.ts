@@ -14,6 +14,13 @@ import {
   token,
 } from "../../content-schema/src/questions.ts";
 import type { Session } from "../../assessment-engine/src/contracts.ts";
+import {
+  intervals,
+  parametersVersion,
+  ratings,
+  schedulerId,
+  schedulerVersion,
+} from "../../review-engine/src/scheduler.ts";
 
 export const uuid = z.uuid();
 const rowId = z
@@ -24,6 +31,12 @@ const text = z.string().max(24000);
 const name = z.string().trim().min(1).max(160);
 const tag = z.string().trim().min(1).max(40);
 const time = z.number().int().min(0).max(8_640_000_000_000_000);
+const reviewTime = time.max(253_402_300_799_999);
+export const reviewModes = ["same", "related", "variant"] as const;
+const reviewTarget = z.strictObject({
+  item: rowId,
+  mode: z.enum(reviewModes),
+});
 const level = z.number().int().min(0).max(9);
 const explanation = z.enum(["easy", "standard", "expert"]);
 const position = z
@@ -122,6 +135,7 @@ export const replaySchema = z.strictObject({
   seed: z.number().int().min(0).max(0xffffffff),
   parameterFingerprint: digest,
   instanceId: digest,
+  questionSignature: digest.optional(),
 });
 const mode = z.enum(["fixed", "generated", "mixed"]);
 export const draftSelection = z.strictObject({
@@ -165,6 +179,7 @@ export const sessionSchema: z.ZodType<Session> = z.strictObject({
   state: z.enum(["active", "submitted"]),
   selection: draftSelection,
   entries: z.array(draftEntry).min(1).max(20),
+  review: z.array(reviewTarget).min(1).max(20).optional(),
 });
 export const evaluationStates = [
   "CORRECT",
@@ -237,6 +252,56 @@ export const goalKinds = [
   "exam",
   "custom",
 ] as const;
+export const reviewReasons = [
+  "wrong",
+  "partial",
+  "assisted",
+  "revealed",
+  "misconception",
+  "manual",
+  "resolved",
+] as const;
+export const reviewControls = ["active", "paused", "excluded"] as const;
+const schedule = z
+  .strictObject({
+    schedulerId: z.literal(schedulerId),
+    schedulerVersion: z.literal(schedulerVersion),
+    parametersVersion: z.literal(parametersVersion),
+    state: z.enum(["new", "learning", "relearning", "scheduled"]),
+    dueAt: reviewTime,
+    lastReviewedAt: reviewTime.optional(),
+    interval: z
+      .number()
+      .int()
+      .min(0)
+      .max(intervals.at(-1)! * 60_000),
+    step: z
+      .number()
+      .int()
+      .min(0)
+      .max(intervals.length - 1),
+    reviewCount: z.number().int().min(0).max(10_000_000),
+    lapseCount: z.number().int().min(0).max(10_000_000),
+  })
+  .refine(
+    (value) =>
+      value.lapseCount <= value.reviewCount &&
+      (value.reviewCount === 0
+        ? value.state === "new" &&
+          value.lastReviewedAt === undefined &&
+          value.interval === 0 &&
+          value.step === 0
+        : value.state !== "new" &&
+          value.lastReviewedAt !== undefined &&
+          value.interval === intervals[value.step]! * 60_000),
+  );
+const reviewFields = {
+  schedule,
+  control: z.enum(reviewControls),
+  important: z.boolean(),
+  created: reviewTime,
+  resetAt: reviewTime.optional(),
+};
 export const rows = z
   .discriminatedUnion("kind", [
     z.strictObject({
@@ -287,6 +352,7 @@ export const rows = z
       resultId: uuid,
       hint: z.boolean(),
       explanationViewed: z.boolean(),
+      review: reviewTarget.optional(),
       milliseconds: z.number().int().min(0).max(86_400_000).optional(),
     }),
     z.strictObject({
@@ -371,6 +437,91 @@ export const rows = z
         defaultPeriod: z.enum(["today", "week", "month", "all"]).optional(),
       }),
     }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("review-item"),
+      ...reviewFields,
+      content: key,
+      sourceAttempt: rowId,
+      sourceEvaluation: uuid,
+      reason: z.enum(reviewReasons),
+      manual: z.boolean(),
+      personalReason: z.string().max(1200).optional(),
+      memo: z.string().max(2400).optional(),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("review-card"),
+      ...reviewFields,
+      front: z.string().trim().min(1).max(4000),
+      back: z.string().trim().min(1).max(4000),
+      form: z.enum(["recall", "cloze"]),
+      tags: z.array(tag).max(20),
+      decks: z
+        .array(rowId)
+        .max(20)
+        .refine((ids) => ids.length === new Set(ids).size),
+      locale: localeCode.optional(),
+      linked: rowId.optional(),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("review-deck"),
+      title: name,
+      category: z.enum([
+        "custom",
+        "discipline",
+        "course",
+        "unit",
+        "exam",
+        "country",
+        "mistakes",
+        "glossary",
+      ]),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("review-event"),
+      item: rowId,
+      sessionId: uuid,
+      previous: schedule,
+      resulting: schedule,
+      outcome: z.discriminatedUnion("kind", [
+        z.strictObject({ kind: z.literal("self"), rating: z.enum(ratings) }),
+        z.strictObject({
+          kind: z.literal("objective"),
+          attempt: rowId,
+          evaluation: uuid,
+          mode: z.enum(reviewModes),
+          status: z.enum(evaluationStates),
+          assisted: z.boolean(),
+        }),
+      ]),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("review-settings"),
+      problems: z.number().int().min(0).max(100),
+      newCards: z.number().int().min(0).max(100),
+      minutes: z.number().int().min(1).max(180),
+      include: z.array(z.enum(reviewReasons)).max(reviewReasons.length),
+      worldwide: z.boolean(),
+      random: z.boolean(),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("review-run"),
+      sessionId: uuid,
+      cards: z
+        .array(rowId)
+        .min(1)
+        .max(100)
+        .refine((ids) => ids.length === new Set(ids).size),
+      position: z.number().int().min(0).max(100),
+      active: z.boolean(),
+      selection: z.string().max(360),
+      minutes: z.number().int().min(1).max(180),
+    }),
   ])
   .superRefine((row, ctx) => {
     const invalid = (message: string) =>
@@ -390,6 +541,8 @@ export const rows = z
       (row.id !== "d:" + row.session.id ||
         row.sessionId !== row.session.id ||
         row.index >= row.session.entries.length ||
+        (row.session.review &&
+          row.session.review.length !== row.session.entries.length) ||
         row.active !== (row.session.state === "active"))
     )
       invalid("Invalid session draft key");
@@ -418,11 +571,41 @@ export const rows = z
       invalid("Invalid event ID");
     if (row.kind === "goal" && row.from > row.to)
       invalid("Invalid goal period");
+    if (row.kind === "review-item" && row.id !== "rv:" + row.sourceAttempt)
+      invalid("Invalid review item key");
+    if (
+      (row.kind === "review-item" || row.kind === "review-card") &&
+      (row.created > row.at ||
+        (row.resetAt !== undefined && row.resetAt > row.at))
+    )
+      invalid("Invalid review timestamps");
+    if (
+      row.kind === "review-card" &&
+      (row.id === row.linked || row.decks.includes(row.id))
+    )
+      invalid("Invalid card linkage");
+    if (
+      row.kind === "review-event" &&
+      (!uuid.safeParse(row.id).success ||
+        row.resulting.lastReviewedAt !== row.at ||
+        row.resulting.reviewCount !== row.previous.reviewCount + 1)
+    )
+      invalid("Invalid review event identity or count");
+    if (row.kind === "review-settings" && row.id !== "review-settings")
+      invalid("Invalid review settings key");
+    if (
+      row.kind === "review-run" &&
+      (row.id !== "review-run" ||
+        row.position > row.cards.length ||
+        (row.active && row.position === row.cards.length))
+    )
+      invalid("Invalid review session");
   });
 
 export type Row = z.output<typeof rows>;
 export type Kind = Row["kind"];
 export type RecordOf<K extends Kind> = Extract<Row, { kind: K }>;
+export type ReviewItem = RecordOf<"review-item"> | RecordOf<"review-card">;
 export const sameRevision = (
   a: z.output<typeof key>,
   b: z.output<typeof key>,

@@ -183,6 +183,7 @@ export function practiceProgress(
     result: GradingResult,
     context: Context,
     study: StudyState,
+    metadata?: { concepts?: ContentKey[]; misconceptionTags?: string[] },
   ) {
     const ticket = started();
     const captured = structuredClone(session);
@@ -207,6 +208,9 @@ export function practiceProgress(
             ),
             explanationViewed: study.revealed.includes(ordinal),
             milliseconds: elapsed[ordinal],
+            review: captured.review?.[ordinal],
+            concepts: metadata?.concepts,
+            misconceptionTags: metadata?.misconceptionTags,
           }),
         );
       })

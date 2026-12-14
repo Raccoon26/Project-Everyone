@@ -15,14 +15,24 @@ import {
 import {
   metrics,
   scopes,
+  Conflict,
   type Counts,
   type Daily,
   type Search,
   type Store,
   type Transaction,
 } from "./store.ts";
+import {
+  isReviewItem,
+  projectMistake,
+  rebuildObjectiveSchedule,
+  recordObjective,
+  reviewRecords,
+  reviewRef,
+  validReviewEvent,
+} from "./review.ts";
 
-export class Conflict extends Error {}
+export { Conflict } from "./store.ts";
 export const emptyCounts = (): Counts =>
   Object.fromEntries(metrics.map((key) => [key, 0])) as Counts;
 export function addCounts(dst: Counts, src: Counts, factor = 1) {
@@ -70,7 +80,7 @@ function contribution(row: Row) {
     if (row.action === "active-time") counts.milliseconds = row.milliseconds!;
   } else if (row.kind === "reading" && row.completed !== undefined) {
     counts.completed = 1;
-  } else if (row.kind === "attempt") {
+  } else if (row.kind === "attempt" && !row.review) {
     const { status, assisted, score } = row.result;
     counts.attempts = 1;
     counts.generated = Number(Boolean(row.result.replay));
@@ -166,14 +176,19 @@ type EvaluationInput = {
   explanationViewed: boolean;
   milliseconds?: number;
   zone?: string;
+  review?: RecordOf<"attempt">["review"];
+  concepts?: RecordOf<"attempt">["result"]["concepts"];
+  misconceptionTags?: string[];
 };
 
 export class Progress {
   readonly store: Store;
+  readonly review: ReturnType<typeof reviewRecords>;
   private generation: string;
   private constructor(store: Store, generation: string) {
     this.store = store;
     this.generation = generation;
+    this.review = reviewRecords(store, (work) => this.write(work));
   }
   static async open(store: Store) {
     const generation = await store.transaction(true, async (tx) => {
@@ -463,6 +478,9 @@ export class Progress {
       hint,
       explanationViewed,
       milliseconds,
+      review,
+      concepts,
+      misconceptionTags,
     } = input;
     if (event.version !== 1) throw new Error("Unsupported evaluation event");
     const id = attemptId(event.sessionId, ordinal);
@@ -490,6 +508,8 @@ export class Progress {
       rubric,
       replay,
       assisted,
+      concepts,
+      misconceptionTags,
     };
     const base = stamp(context, Date.parse(event.at), input.zone);
     return this.write(async (tx, update) => {
@@ -558,9 +578,12 @@ export class Progress {
         hint,
         explanationViewed,
         milliseconds,
+        review: current?.review ?? review,
         revision: (current?.revision ?? 0) + 1,
       }) as RecordOf<"attempt">;
       await update.put(attempt, current);
+      await projectMistake(tx, attempt, evaluated.at);
+      await recordObjective(tx, attempt, evaluated.at);
       return attempt;
     });
   }
@@ -614,7 +637,17 @@ export class Progress {
         if (!current) return;
         row = current;
         if (row.kind === "profile" || row.kind === "tombstone") return;
+        if (row.kind === "review-event" && row.outcome.kind === "objective") {
+          const item = await tx.get(row.item);
+          await this.removeRow(tx, update, row);
+          if (item?.kind === "review-item")
+            await rebuildObjectiveSchedule(tx, item, Date.now());
+          deleted++;
+          return;
+        }
         if (row.kind === "attempt") {
+          for await (const extra of scanRows(tx, { scope: reviewRef(row.id) }))
+            await remove(extra);
           for await (const extra of scanRows(tx, {
             kind: "evaluation",
             session: row.sessionId,
@@ -624,6 +657,30 @@ export class Progress {
             await this.removeRow(tx, update, extra);
           const draft = await tx.get("d:" + row.sessionId);
           if (draft?.kind === "draft") await this.removeRow(tx, update, draft);
+        }
+        if (isReviewItem(row)) {
+          for await (const extra of scanRows(tx, {
+            kind: "review-event",
+            scope: reviewRef(row.id),
+          }))
+            await this.removeRow(tx, update, extra);
+        }
+        if (
+          row.kind === "review-deck" ||
+          row.kind === "note" ||
+          row.kind === "bookmark"
+        ) {
+          for await (const card of scanRows(tx, {
+            kind: "review-card",
+            scope: reviewRef(row.id),
+          }))
+            if (card.kind === "review-card")
+              await tx.put({
+                ...card,
+                revision: card.revision + 1,
+                decks: card.decks.filter((id) => id !== row.id),
+                linked: card.linked === row.id ? undefined : card.linked,
+              });
         }
         if (row.kind === "reading") {
           for await (const linked of scanRows(tx, {
@@ -729,11 +786,14 @@ export class Progress {
     );
   }
 
-  async snapshot(kinds?: ReadonlySet<Kind>) {
+  async snapshot(
+    kinds?: ReadonlySet<Kind>,
+    include: (row: Row) => boolean = () => true,
+  ) {
     return this.store.transaction(false, async (tx) => {
       const records: Row[] = [];
       for await (const row of scanRows(tx, {
-        filter: (entry) => !kinds || kinds.has(entry.kind),
+        filter: (entry) => (!kinds || kinds.has(entry.kind)) && include(entry),
       }))
         records.push(row);
       return records;
@@ -755,6 +815,8 @@ export class Progress {
       );
       let inserted = 0,
         skipped = 0;
+      const review = [];
+      let importsAttempts = false;
       for (const row of records) {
         signal?.throwIfAborted();
         const old = await tx.get(row.id);
@@ -786,10 +848,55 @@ export class Progress {
         )
           throw new Error("Missing latest evaluation");
         await update.put(row);
+        if (row.kind === "attempt") importsAttempts = true;
+        if (
+          row.kind === "review-item" ||
+          row.kind === "review-card" ||
+          row.kind === "review-event"
+        )
+          review.push(row);
         if (row.kind === "profile" && !(await tx.meta("profile")))
           await tx.setMeta("profile", row.id);
         inserted++;
       }
+      for (const row of review) {
+        signal?.throwIfAborted();
+        if (row.kind === "review-item") {
+          const source = await tx.get(row.sourceAttempt);
+          if (
+            source?.kind !== "attempt" ||
+            !sameRevision(source.content, row.content) ||
+            source.resultId !== row.sourceEvaluation
+          )
+            throw new Error("Invalid review source attempt");
+        } else if (row.kind === "review-card") {
+          for (const id of row.decks)
+            if ((await tx.get(id))?.kind !== "review-deck")
+              throw new Error("Missing card deck");
+        } else {
+          const item = await tx.get(row.item);
+          if (
+            !isReviewItem(item) ||
+            !validReviewEvent(row) ||
+            (row.outcome.kind === "self") !== (item.kind === "review-card")
+          )
+            throw new Error("Invalid review event");
+          if (row.outcome.kind === "objective") {
+            const source = await tx.get(row.outcome.attempt);
+            const evaluation = await tx.get(row.outcome.evaluation);
+            if (
+              source?.kind !== "attempt" ||
+              evaluation?.kind !== "evaluation" ||
+              evaluation.attempt !== source.id ||
+              source.review?.item !== row.item ||
+              source.review.mode !== row.outcome.mode ||
+              evaluation.result.status !== row.outcome.status
+            )
+              throw new Error("Invalid review evaluation reference");
+          }
+        }
+      }
+      if (importsAttempts) await tx.setMeta("review-backfill", null);
       return { inserted, skipped };
     });
     this.generation = id;

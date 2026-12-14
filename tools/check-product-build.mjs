@@ -14,7 +14,7 @@ const emitted = readdirSync(productRoot, {
       .join("/"),
   );
 const forbidden =
-  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|progress-check|learn\/recovery)(?:[/.]|$)/i;
+  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|progress-check|review-check|learn\/recovery)(?:[/.]|$)/i;
 assert(
   !emitted.some((file) => forbidden.test(file)),
   "Internal routes or fixtures in the public build",
@@ -25,6 +25,16 @@ assert(
   pages.includes("learn/index.html"),
   "Missing public textbook status page",
 );
+for (const route of [
+  "my-learning/mistakes/",
+  "my-learning/review/",
+  "my-learning/review/cards/",
+  "my-learning/review/calendar/",
+])
+  assert(
+    pages.includes(route + "index.html"),
+    "Missing public review route: " + route,
+  );
 assert(
   !emitted.some((name) =>
     /(?:^|\/)courses\/reader-[^/]+\/(?:textbook|units)\//.test(name),

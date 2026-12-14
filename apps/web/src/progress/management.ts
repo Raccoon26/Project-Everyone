@@ -48,6 +48,7 @@ import {
   type ProgressMessages,
   type ProgressPage,
 } from "./labels.ts";
+import type { ReviewKey } from "./review-labels.ts";
 
 const stateLabels: Record<string, ProgressKey> = {
   CORRECT: "pgCorrect",
@@ -74,6 +75,17 @@ const names = new Map(foundation.disciplines.map(({ id, name }) => [id, name]));
 const exportTypes: Record<string, Kind[]> = {
   bookmarks: ["bookmark"],
   personal: ["note", "goal"],
+  learning: [
+    "event",
+    "session",
+    "reading",
+    "attempt",
+    "evaluation",
+    "draft",
+    "profile",
+  ],
+  review: ["review-card", "review-deck", "review-settings", "review-event"],
+  "review-items": ["review-item", "review-event"],
 };
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   const node = document.createElement(tag);
@@ -132,6 +144,10 @@ async function init(root: HTMLElement) {
   >;
   const locale = root.dataset.progressLocale ?? "en";
   const t = (key: ProgressKey) => labels[key];
+  const review = JSON.parse(root.dataset.progressReviewLabels!) as Record<
+    ReviewKey,
+    string
+  >;
   const href = (path: string) => localePath(path, root.dataset.progressPrefix);
   const zone = clockZone();
   const today = todayIn(zone);
@@ -407,6 +423,14 @@ async function init(root: HTMLElement) {
           );
         if (result.assisted || row.hint || row.explanationViewed)
           item.append(element("p", t("pgAssisted")));
+        if (row.review) item.append(element("p", review.rvObjective));
+        controls.append(
+          button(review.rvManual, () => {
+            void save(status, labels, (db) => db.review.manual(row.id)).catch(
+              () => undefined,
+            );
+          }),
+        );
         const details = element("details");
         details.append(
           element("summary", t("pgUpdates")),
@@ -467,6 +491,14 @@ async function init(root: HTMLElement) {
             .catch(() => notice(status, labels, "pgFailure"));
         });
         item.append(details);
+      }
+      if (row.kind === "note" || row.kind === "bookmark") {
+        const target = element("a", review.rvNewCard);
+        target.href =
+          href("/my-learning/review/cards/") +
+          "?source=" +
+          encodeURIComponent(row.id);
+        controls.append(target);
       }
       if (
         personal &&
@@ -961,7 +993,9 @@ async function init(root: HTMLElement) {
                     t(captions[kind as Kind]!) +
                     " " +
                     number.format(count)
-                  : "",
+                  : kind.startsWith("review-")
+                    ? " · " + review.rvCenter + " " + number.format(count)
+                    : "",
               )
               .join("");
           options.hidden = false;

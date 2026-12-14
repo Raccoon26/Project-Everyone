@@ -102,6 +102,7 @@ export async function generate(
     seed,
     parameterFingerprint,
     instanceId,
+    questionSignature: signature,
   };
   return {
     prompt: {

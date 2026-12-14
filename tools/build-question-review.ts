@@ -55,11 +55,9 @@ try {
   for (const asset of [raster, tone])
     await writeFile(join(source, mediaFilename(asset.file)), asset.bytes);
   const { registry: raw } = textbookFixture((disciplines) =>
-    (grading ? gradingRecords : questionRecords)(
-      disciplines,
-      raster.file,
-      tone.file,
-    ),
+    grading
+      ? gradingRecords(disciplines, raster.file, tone.file, true)
+      : questionRecords(disciplines, raster.file, tone.file),
   );
   const registry = validateRegistry(raw);
   const snapshot = await stageRelease(root, registry, request, {
@@ -235,6 +233,25 @@ try {
       directories.push(describe(path, bytes));
     }
     catalog.indices[group] = { pages: index.length, directories };
+  }
+  const lookup = [
+    ...all.fixed.map(
+      ({ key }, index) => [key.id, Math.floor(index / pageSize) + 1] as const,
+    ),
+    ...all.rules.map(
+      ({ key }, index) => [key.id, Math.floor(index / pageSize) + 1] as const,
+    ),
+  ].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  catalog.reviewLookup = [];
+  for (let offset = 0; offset < lookup.length; offset += 1024) {
+    const batch = lookup.slice(offset, offset + 1024);
+    const path = "/question-bank/pages/" + ++pageId + ".json";
+    const bytes = Buffer.from(JSON.stringify(Object.fromEntries(batch)));
+    await writeFile(join(out, path), bytes);
+    catalog.reviewLookup.push({
+      through: batch.at(-1)![0],
+      file: describe(path, bytes),
+    });
   }
   await writeFile(
     join(out, "question-bank", "catalog.json"),

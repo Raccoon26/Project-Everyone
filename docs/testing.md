@@ -27,3 +27,5 @@ DEV-00 명령을 유지하며 브라우저 설치 범위에 Firefox와 WebKit을
 DEV-08은 `pnpm verify`에 채점 검토 빌드와 3개 브라우저 프로젝트, `pnpm grading:scale-test`를 연결한다. 승인 경계, 파일 손상, 고정·생성 평가, 가중 부분 답안, 키보드·너비·RTL을 테스트한다. [채점 검증 범위와 장치 제한](dev-08-report.md)
 
 DEV-09 브라우저 검사는 기존 채점 검토 origin에서 IndexedDB, 정확한 연습 복원, 백업, 오류 및 다중 탭을 테스트한다. Windows에서 심볼릭 링크 생성 권한이 없는 경우 기존 미디어 케이스의 EPERM을 별도 기록한다. Foundation CI의 Linux 검증에서 원래 단언을 실행한다. [DEV-09 검증](progress/verification.md)
+
+DEV-10 복습 단위 시험과 IndexedDB 브라우저 통합을 동일한 `pnpm verify`에 연결한다. 브라우저는 제품의 빈 복습 경로와 별도 채점 origin에서 오답·유사 문제·변형·카드·다중 탭·오프라인·마이그레이션을 검증한다. 규모 실측은 검토 전용 로컬 명령으로 재현한다. [검증](review/verification.md) · [실측](review/performance.md)

@@ -25,6 +25,7 @@ export const productConfig = ({
   learningReplacements = [],
   learningMediaFiles = [],
   questionReview = false,
+  gradingReview = false,
 } = {}) => {
   const active = Object.keys(languages).filter((tag) =>
     localizationPreview
@@ -39,6 +40,7 @@ export const productConfig = ({
         __LOCALIZATION_PREVIEW__: JSON.stringify(localizationPreview),
         __LOCALE_ROUTES__: JSON.stringify(active),
         __LEARNING_REVIEW__: JSON.stringify(Boolean(learningReviewStore)),
+        __GRADING_REVIEW__: JSON.stringify(gradingReview),
         __QUESTION_REVIEW__: JSON.stringify(questionReview),
         __LEARNING_MEDIA_FILES__: JSON.stringify(learningMediaFiles),
         __LEARNING_REVIEW_STORE__: JSON.stringify(learningReviewStore),
@@ -47,7 +49,11 @@ export const productConfig = ({
       },
     },
     ...(questionReview
-      ? { outDir: "./dist-question-review" }
+      ? {
+          outDir: gradingReview
+            ? "./dist-grading-review"
+            : "./dist-question-review",
+        }
       : learningReviewStore
         ? { outDir: "./dist-learning-review" }
         : localizationPreview
@@ -81,6 +87,12 @@ export const productConfig = ({
                 ? { "/learn/recovery/[id]": "RecoveryPage" }
                 : {}),
             };
+            if (gradingReview) {
+              injectRoute({
+                pattern: "/grading-bank/feedback/[id]",
+                entrypoint: "./src/assessment/Feedback.astro",
+              });
+            }
             if (questionReview) {
               injectRoute({
                 pattern: "/question-bank/items/[id]",

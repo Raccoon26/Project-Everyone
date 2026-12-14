@@ -1,0 +1,127 @@
+---
+import { readFileSync } from "node:fs";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import type { GradingViews } from "../../../../packages/assessment-engine/src/grading/projection.ts";
+import { keyText } from "../../../../packages/assessment-engine/src/contracts.ts";
+import { renderBlocks } from "../../../../packages/learning-engine/src/blocks.ts";
+import { direction } from "../../../../packages/localization/src/messages.ts";
+import { localize } from "../navigation/localized.ts";
+import Blocks from "../learning/Blocks.astro";
+import Media from "../learning/Media.astro";
+
+export const getStaticPaths = (() => {
+  const file = process.env.GRADING_REVIEW_VIEWS;
+  if (!file) throw new Error("Verified grading views required");
+  const items = JSON.parse(
+    readFileSync(file, "utf8"),
+  ) as (GradingViews | null)[];
+  return items.flatMap((item, index) =>
+    item ? [{ params: { id: String(index + 1) }, props: { item } }] : [],
+  );
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { item } = Astro.props;
+const { t } = await localize(Astro.url.pathname);
+const { feedback, media } = item;
+const { content, locale, rubric } = feedback;
+const blocks = (value: string, id: string) =>
+  renderBlocks(value, "markdown", id).blocks;
+---
+
+<!doctype html>
+<html lang={locale} dir={direction(locale)}>
+  <head
+    ><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>
+      {t("grExplanation")}
+    </title></head
+  >
+  <body>
+    <section
+      data-gr-feedback={keyText(feedback.question)}
+      data-gr-answer={keyText(feedback.answer)}
+      data-gr-explanation={keyText(feedback.explanation)}
+      data-gr-rubric={rubric && keyText(rubric.key)}
+      lang={locale}
+      dir={direction(locale)}
+      class="lr-material"
+    >
+      <div data-gr-content="answer">
+        <Blocks
+          nodes={blocks(content.answer, "grade-answer")}
+          {t}
+          label={t("grModel")}
+        />
+      </div>
+      <div data-gr-content="idea">
+        <Blocks
+          nodes={blocks(content.keyIdea, "grade-idea")}
+          {t}
+          label={t("grExplanation")}
+        />
+      </div>
+      <ol data-gr-content="steps">
+        {
+          content.steps.map((step, i) => (
+            <li>
+              <Blocks
+                nodes={blocks(step, "grade-step-" + i)}
+                {t}
+                label={t("grExplanation")}
+              />
+            </li>
+          ))
+        }
+      </ol>
+      {
+        content.alternatives?.length && (
+          <ul data-gr-content="alternatives">
+            {content.alternatives.map((value, i) => (
+              <li>
+                <Blocks
+                  nodes={blocks(value, "grade-alternative-" + i)}
+                  {t}
+                  label={t("grExplanation")}
+                />
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        content.misconceptions?.map(({ code, text }, i) => (
+          <div data-gr-misconception={code}>
+            <Blocks
+              nodes={blocks(text, "grade-misconception-" + i)}
+              {t}
+              label={t("grExplanation")}
+            />
+          </div>
+        ))
+      }
+      {
+        rubric && (
+          <ul data-gr-content="rubric">
+            {rubric.criteria.map(({ label, weight, description }) => (
+              <li>
+                <strong>
+                  {label} ({weight})
+                </strong>
+                {description && <p>{description}</p>}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {content.review && <p data-gr-content="review">{content.review}</p>}
+      {
+        media.length > 0 && (
+          <div data-gr-content="media">
+            {media.map((asset) => (
+              <Media {asset} {t} />
+            ))}
+          </div>
+        )
+      }
+    </section>
+  </body>
+</html>

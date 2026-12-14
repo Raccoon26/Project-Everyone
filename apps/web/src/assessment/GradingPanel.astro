@@ -1,0 +1,78 @@
+---
+import type { Translate } from "../../../../packages/localization/src/messages.ts";
+const { t } = Astro.props as { t: Translate };
+const labels = {
+  CORRECT: t("grCorrect"),
+  INCORRECT: t("grIncorrect"),
+  PARTIALLY_CORRECT: t("grPartial"),
+  UNANSWERED: t("grMissing"),
+  INVALID_RESPONSE: t("grInvalid"),
+  DEFERRED: t("grDeferred"),
+  MANUAL_REVIEW_REQUIRED: t("grManual"),
+  UNAVAILABLE: t("grUnavailable"),
+  EVALUATION_ERROR: t("grError"),
+  correct: t("grCorrect"),
+  incorrect: t("grIncorrect"),
+  missing: t("grMissed"),
+  extra: t("grExtra"),
+  model: t("grModel"),
+  explanation: t("grExplanation"),
+  alternatives: t("grAlternatives"),
+  rubric: t("grRubric"),
+  yours: t("grYourAnswer"),
+  points: t("grAutomatic"),
+  provisional: t("grProvisional"),
+  assisted: t("grStudyResult"),
+  loading: t("grLoading"),
+  unavailable: t("grUnavailable"),
+  fraction: t("grFraction"),
+  unit: t("grUnit"),
+  precision: t("grPrecision"),
+  duplicate: t("grDuplicate"),
+  number: t("grNumber"),
+  show: t("grShowFeedback"),
+  back: t("grReturn"),
+  next: t("next"),
+  retry: t("grRetry"),
+  standard: t("grDefault"),
+  items: t("grAllItems"),
+  responses: t("grResponses"),
+  scored: t("grScored"),
+  related: t("grRelated"),
+};
+---
+
+<section
+  class="ds-stack"
+  data-grading-panel
+  data-messages={JSON.stringify(labels)}
+>
+  <div class="ds-flex" data-gr-controls>
+    <button class="ds-button" type="button" data-gr-hint hidden
+      >{t("grHint")}</button
+    >
+    <button class="ds-button" type="button" data-gr-check>{t("grCheck")}</button
+    >
+    <button class="ds-button" type="button" data-gr-study>{t("grStudy")}</button
+    >
+    <label class="qb-field" data-gr-policy-label hidden>
+      {t("grPolicy")}
+      <select class="ds-control" data-gr-policy>
+        <option value="">{t("grDefault")}</option>
+      </select>
+    </label>
+  </div>
+  <ol data-gr-hints hidden></ol>
+  <p role="status" data-gr-status></p>
+  <section class="ds-stack qb-result" data-gr-overview hidden>
+    <h3 tabindex="-1" data-gr-results>{t("grResults")}</h3>
+    <div class="ds-stack" data-gr-summary></div>
+  </section>
+  <section
+    class="ds-stack qb-result"
+    data-gr-detail
+    hidden
+    aria-label={t("grExplanation")}
+  >
+  </section>
+</section>

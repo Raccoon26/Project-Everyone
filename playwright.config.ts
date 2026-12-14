@@ -1,8 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
 const port = Number(process.env.FOUNDATION_PORT ?? "4381");
-if (!Number.isInteger(port) || port < 1024 || port > 65530) {
-  throw new Error("FOUNDATION_PORT must be an integer from 1024 to 65530");
+if (!Number.isInteger(port) || port < 1024 || port > 65529) {
+  throw new Error("FOUNDATION_PORT must be an integer from 1024 to 65529");
 }
 
 const browsers = ["chromium", "firefox", "webkit"] as const;
@@ -42,6 +42,11 @@ export default defineConfig({
       use: { browserName, locale: "en-US", baseURL: baseURL(5) },
     })),
     ...browsers.map((browserName) => ({
+      name: "grading-" + browserName,
+      testMatch: "**/grading.spec.ts",
+      use: { browserName, locale: "en-US", baseURL: baseURL(6) },
+    })),
+    ...browsers.map((browserName) => ({
       name: "learning-" + browserName,
       testMatch: ["**/learning.spec.ts", "**/media.spec.ts"],
       use: { browserName, locale: "en-US", baseURL: baseURL(4) },
@@ -54,6 +59,7 @@ export default defineConfig({
     "locales",
     "learning",
     "questions",
+    "grading",
   ].map((mode, offset) => ({
     command: `node tools/design-review-server.mjs ${port + offset} ${mode}`,
     url: baseURL(offset),

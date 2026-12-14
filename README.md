@@ -85,3 +85,5 @@ pnpm preview:learning
 ## DEV-07 문제은행 및 출제
 
 `pnpm build:question-review`를 실행한 뒤 `pnpm preview:questions`에서 합성 문제를 선택하고 답안을 입력할 수 있습니다. 검토 경로는 `/en/practice/` 또는 `/ko/practice/`입니다. [등록·개정·출제 계약](docs/questions/engine.md) · [실증 및 검증 보고서](docs/dev-07-report.md)
+
+DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-review` 뒤 `pnpm preview:grading`으로 루프백 서버를 시작하고 `/ko/practice/`를 연다. 정책·정답 등록과 지원 범위는 [채점 엔진 계약](docs/grading/engine.md), 정확성·성능·접근성 결과는 [DEV-08 보고서](docs/dev-08-report.md)에 기록한다.

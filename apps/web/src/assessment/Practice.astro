@@ -7,6 +7,9 @@ import {
 } from "../../../../packages/content-schema/src/questions.ts";
 import "../learning/reader.css";
 import "./practice.css";
+import GradingPanel from "./GradingPanel.astro";
+
+declare const __GRADING_REVIEW__: boolean;
 
 const { t, locale } = await localize(Astro.url.pathname);
 const types = {
@@ -75,6 +78,13 @@ const filters: [string, string][] = [
     <h1><bdi>{t("qbTitle")}</bdi></h1>
     <p class="lr-preview-label"><bdi>{t("lrReviewSample")}</bdi></p>
     <p><bdi>{t("qbDraftNotice")}</bdi></p>
+    {
+      __GRADING_REVIEW__ && (
+        <p>
+          <bdi>{t("grNotice")}</bdi>
+        </p>
+      )
+    }
     <noscript><p>{t("qbRequiresJs")}</p></noscript>
 
     <form class="ds-stack" data-bank-form hidden>
@@ -205,6 +215,7 @@ const filters: [string, string][] = [
           >
         </div>
       </section>
+      {__GRADING_REVIEW__ && <GradingPanel {t} />}
     </section>
   </div>
 </ProductShell>

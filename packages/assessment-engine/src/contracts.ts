@@ -46,6 +46,13 @@ export type QuestionRow = {
   signature: string;
   translations?: string[];
   fragment?: Locator;
+  gradingAssets?: {
+    bundle: Locator;
+    feedback: Locator;
+    hints?: Locator;
+    study: boolean;
+    alternatives?: { label: string; key: ContentKey }[];
+  };
 };
 export type Selection = {
   discipline?: string;
@@ -139,6 +146,9 @@ export type IndexPage = {
 export type BankCatalog = {
   version: 1;
   release: string;
+  asOf?: string;
   disciplines: { id: string; title: string }[];
   indices: Record<string, { pages: number; directories: Locator[] }>;
 };
+
+export const gradingEvaluator = { id: "dev08-grading", version: 1 } as const;

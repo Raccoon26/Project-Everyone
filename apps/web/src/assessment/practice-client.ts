@@ -4,11 +4,15 @@ import type {
   IndexPage,
   Locator,
   Prompt,
+  Rule,
   Response,
   Selection,
   Session,
 } from "../../../../packages/assessment-engine/src/contracts.ts";
-import { keyText } from "../../../../packages/assessment-engine/src/contracts.ts";
+import {
+  keyText,
+  sameKey,
+} from "../../../../packages/assessment-engine/src/contracts.ts";
 import {
   sha256Hex,
   shuffle,
@@ -37,6 +41,9 @@ function create<K extends keyof HTMLElementTagNameMap>(tag: K, label?: string) {
 function checkedPath(path: string) {
   if (
     !/^\/question-bank\/(?:items\/[1-9]\d*\/|pages\/[1-9]\d*\.json)$/u.test(
+      path,
+    ) &&
+    !/^\/grading-bank\/(?:feedback\/[1-9]\d*\/|(?:models|hints)\/[1-9]\d*\.json)$/u.test(
       path,
     )
   )
@@ -126,6 +133,24 @@ async function init(root: HTMLElement) {
     element<HTMLSelectElement>(form, `[name="${name}"]`);
   const start = element<HTMLButtonElement>(form, 'button[type="submit"]');
   const catalog = await data<BankCatalog>();
+  const gradingPanel = root.querySelector<HTMLElement>("[data-grading-panel]");
+  const grading =
+    gradingPanel && catalog.asOf
+      ? (await import("./grading-client.ts")).initGrading(gradingPanel, {
+          bytes: bankBytes,
+          asOf: catalog.asOf,
+          locale,
+          speed: labels.speed!,
+          unavailable: labels.mediaPending!,
+        })
+      : undefined;
+  const viewed = new Map<number, Prompt>();
+  const resolveRule = (
+    item: { kind: "fixed" } | { kind: "generated"; prompt: Prompt },
+  ): Rule | undefined =>
+    item.kind === "generated"
+      ? catalogPage.rules.find(({ key }) => sameKey(key, item.prompt.key))
+      : undefined;
   if (catalog.version !== 1 || !Array.isArray(catalog.disciplines))
     throw new Error("Unknown bank catalog version");
   const url = new URL(location.href);
@@ -410,6 +435,7 @@ async function init(root: HTMLElement) {
     if (!activeSession || !items[position] || activeSession.state !== "active")
       return;
     if (prompt) capture();
+    grading?.loading();
     current = position;
     prompt = undefined;
     promptPane.replaceChildren();
@@ -456,6 +482,7 @@ async function init(root: HTMLElement) {
     }
     if (requestId !== generation) return;
     prompt = loaded;
+    viewed.set(position, loaded);
     exact.grading = loaded.grading;
     if (!choicesHaveBeenSet.has(position)) {
       const ids = loaded.choices?.map(({ id }) => id) ?? [];
@@ -478,6 +505,7 @@ async function init(root: HTMLElement) {
     next.disabled = position === items.length - 1;
     responseForm();
     updateSteps();
+    grading?.open(activeSession, position, item, loaded, resolveRule(item));
     heading.focus();
     fieldset.disabled = false;
     submit.disabled = false;
@@ -524,12 +552,21 @@ async function init(root: HTMLElement) {
     ]) {
       (node as HTMLButtonElement).disabled = true;
     }
+    if (grading) {
+      status.textContent = "";
+      void grading
+        .submit(activeSession, items, viewed, resolveRule)
+        .catch(failed);
+      return;
+    }
     setText(status, "submitted");
     status.tabIndex = -1;
     status.focus();
   });
   reset.addEventListener("click", () => {
     generation++;
+    grading?.reset();
+    viewed.clear();
     activeSession = undefined;
     prompt = undefined;
     items = [];

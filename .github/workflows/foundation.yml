@@ -34,5 +34,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Install Playwright browsers
         run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Install local audio backend for browser tests
+        run: sudo apt-get install -y pulseaudio
       - name: Verify
-        run: pnpm verify
+        run: bash tools/with-test-audio.sh pnpm verify

@@ -10,6 +10,7 @@ export default defineConfig(
     localizationPreview: true,
     localeFilter: ["ko", "en", "ja", "ar"],
     learningReviewStore: store,
+    learningMediaFiles: JSON.parse(process.env.LEARNING_MEDIA_FILES ?? "[]"),
     learningSignals: JSON.parse(process.env.LEARNING_REVIEW_SIGNALS ?? "[]"),
     learningReplacements: JSON.parse(
       process.env.LEARNING_REVIEW_REPLACEMENTS ?? "[]",

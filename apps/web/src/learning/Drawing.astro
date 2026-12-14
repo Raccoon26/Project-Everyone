@@ -1,0 +1,42 @@
+---
+import type { z } from "zod";
+import type { drawing } from "../../../../packages/content-schema/src/media.ts";
+interface Props {
+  data: z.infer<typeof drawing>;
+  title: string;
+  description: string;
+}
+const { data, title, description } = Astro.props;
+---
+
+<svg
+  class="lr-visual"
+  viewBox={`0 0 ${data.width} ${data.height}`}
+  role="img"
+  aria-label={description}
+>
+  <title>{title}</title>
+  {
+    data.shapes.map((shape) => (
+      <g stroke="currentColor" stroke-width="2" fill="none">
+        <title>{shape.label}</title>
+        {shape.type === "line" ? (
+          <line
+            x1={shape.from[0]}
+            y1={shape.from[1]}
+            x2={shape.to[0]}
+            y2={shape.to[1]}
+          />
+        ) : shape.type === "circle" ? (
+          <circle cx={shape.center[0]} cy={shape.center[1]} r={shape.radius} />
+        ) : (
+          <polygon
+            points={shape.points.map(([x, y]) => `${x},${y}`).join(" ")}
+          />
+        )}
+      </g>
+    ))
+  }
+</svg>
+<p>{data.scaleNote}</p>
+<ul>{data.shapes.map(({ label }) => <li>{label}</li>)}</ul>

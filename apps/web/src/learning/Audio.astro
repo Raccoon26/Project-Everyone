@@ -1,0 +1,45 @@
+---
+import type { Translate } from "../../../../packages/localization/src/messages.ts";
+interface Props {
+  src: string;
+  title: string;
+  t: Translate;
+}
+const { src, title, t } = Astro.props;
+---
+
+<div data-media-audio>
+  <audio {src} controls preload="none" aria-label={title}></audio>
+  <label class="ds-no-print" hidden>
+    {t("lrPlaybackSpeed")}
+    <select class="ds-control">
+      <option value="0.5">0.5×</option>
+      <option value="0.75">0.75×</option>
+      <option value="1" selected>1×</option>
+      <option value="1.25">1.25×</option>
+      <option value="1.5">1.5×</option>
+      <option value="2">2×</option>
+    </select>
+  </label>
+  <p role="status" hidden>{t("lrMediaPending")}</p>
+</div>
+
+<script>
+  for (const group of document.querySelectorAll("[data-media-audio]")) {
+    const audio = group.querySelector("audio");
+    const speed = group.querySelector("select");
+    const label = group.querySelector("label");
+    const status = group.querySelector<HTMLElement>("[role=status]");
+    if (!audio || !speed || !label || !status) continue;
+    label.hidden = false;
+    speed.addEventListener("change", () => {
+      audio.playbackRate = Number(speed.value);
+    });
+    audio.addEventListener("error", () => {
+      status.hidden = false;
+    });
+    audio.addEventListener("canplay", () => {
+      status.hidden = true;
+    });
+  }
+</script>

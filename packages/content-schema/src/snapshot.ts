@@ -1,8 +1,16 @@
+import {
+  audioFile,
+  mediaFilename,
+  rasterFile,
+  type MediaFile,
+} from "./media.ts";
 import { randomUUID } from "node:crypto";
+import { constants } from "node:fs";
 import {
   lstat,
   mkdir,
   mkdtemp,
+  open,
   readFile,
   readdir,
   realpath,
@@ -63,6 +71,7 @@ export const manifestSchema = z.strictObject({
     z.literal("scope"),
   ]),
   files: z.array(entry),
+  media: z.array(z.union([rasterFile, audioFile])).optional(),
 });
 const publicRecord = recordSchema
   .pick({
@@ -197,11 +206,33 @@ export async function readSnapshotShard(root: string, shard: SnapshotShard) {
 export async function verifySnapshot(path: string, visit?: VisitShard) {
   const root = await checkedDirectory(path);
   const rootEntries = (await readdir(root)).sort(order);
-  if (rootEntries.join(",") !== "manifest.json,shards")
-    throw new Error("Unexpected snapshot files");
   const manifest = manifestSchema.parse(
     parseCanonical(await checkedFile(join(root, "manifest.json"))),
   );
+  if (
+    rootEntries.join(",") !==
+    (manifest.media?.length
+      ? "manifest.json,media,shards"
+      : "manifest.json,shards")
+  )
+    throw new Error("Unexpected snapshot files");
+  const media = new Map<string, MediaFile>();
+  if (manifest.media?.length) {
+    const folder = await checkedDirectory(join(root, "media"));
+    const names = (await readdir(folder)).sort(order);
+    const expected = manifest.media.map(mediaFilename);
+    if (
+      expected.length !== names.length ||
+      expected.some((name, index) => name !== names[index])
+    )
+      throw new Error("Unexpected media manifest entry");
+    for (const file of manifest.media) {
+      const name = mediaFilename(file);
+      await readMediaBytes(folder, file);
+      media.set(name, file);
+    }
+  }
+  const usedMedia = new Set<string>();
   const shards = await checkedDirectory(join(root, "shards"));
   const expected = manifest.files.map((file) => file.path);
   if (
@@ -233,10 +264,19 @@ export async function verifySnapshot(path: string, visit?: VisitShard) {
         fingerprint: item.fingerprint,
         projection: sha256(canonical(item)),
       });
+      const asset = projectedMedia(item);
+      if (asset) {
+        const name = mediaFilename(asset);
+        if (canonical(media.get(name) ?? null) !== canonical(asset))
+          throw new Error("Missing media manifest entry: " + identity(item));
+        usedMedia.add(name);
+      }
       for (const link of item.links) links.push(identity(link.target));
       for (const id of item.disciplines) disciplines.add(id);
     }
   }
+  if (usedMedia.size !== media.size)
+    throw new Error("Unreferenced snapshot media");
   if (links.some((target) => !contents.has(target)))
     throw new Error("Snapshot references an absent revision");
   return { manifest, contents, disciplines };
@@ -256,6 +296,43 @@ async function withStore<T>(
   }
 }
 
+function projectedMedia(record: PublicRecord) {
+  if (record.kind === "image" && record.data.file !== undefined)
+    return rasterFile.parse(record.data.file);
+  if (record.kind === "audio" && record.data.file !== undefined)
+    return audioFile.parse(record.data.file);
+  return undefined;
+}
+
+export async function readMediaBytes(root: string, file: MediaFile) {
+  const handle = await open(
+    join(root, mediaFilename(file)),
+    constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
+  );
+  try {
+    const info = await handle.stat();
+    if (!info.isFile() || info.nlink !== 1 || info.size !== file.bytes)
+      throw new Error("Invalid media file size or type");
+    const bytes = Buffer.alloc(file.bytes + 1);
+    let offset = 0;
+    while (offset < bytes.length) {
+      const { bytesRead } = await handle.read(
+        bytes,
+        offset,
+        bytes.length - offset,
+      );
+      if (!bytesRead) break;
+      offset += bytesRead;
+    }
+    const actual = bytes.subarray(0, offset);
+    if (offset !== file.bytes || sha256(actual) !== file.sha256)
+      throw new Error("Media integrity check failed");
+    return actual;
+  } finally {
+    await handle.close();
+  }
+}
+
 export async function stageRelease(
   location: string,
   registry: Registry,
@@ -263,6 +340,7 @@ export async function stageRelease(
   options: {
     timings?: { extractionMs?: number; buildMs?: number };
     authorized?: PublicationAuthority;
+    readMedia?: (record: PublicRecord) => Promise<Buffer>;
   } = {},
 ) {
   const start = performance.now();
@@ -284,6 +362,26 @@ export async function stageRelease(
         indexBy: ["discipline", "kind", "locale", "scope"],
         files: [],
       };
+      const files = new Map<string, MediaFile>();
+      for (const record of records) {
+        const file = projectedMedia(record);
+        if (!file) continue;
+        const name = mediaFilename(file);
+        if (!options.readMedia)
+          throw new Error("Missing verified media for " + identity(record));
+        const data = await options.readMedia(record);
+        if (data.length !== file.bytes || sha256(data) !== file.sha256)
+          throw new Error("Media integrity check failed: " + identity(record));
+        if (!files.has(name)) {
+          if (!files.size) await mkdir(join(temporary, "media"));
+          await writeFile(join(temporary, "media", name), data, { flag: "wx" });
+          files.set(name, file);
+        }
+      }
+      if (files.size)
+        manifest.media = [...files]
+          .sort(([a], [b]) => order(a, b))
+          .map(([, file]) => file);
       const groups = new Map<string, PublicRecord[]>();
       for (const record of records) {
         const prefix = partitionKey(record);

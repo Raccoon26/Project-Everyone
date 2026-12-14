@@ -1,0 +1,106 @@
+---
+import {
+  audioFile,
+  rasterFile,
+  mediaFilename,
+  chart,
+  drawing,
+  timeline,
+} from "../../../../packages/content-schema/src/media.ts";
+import type { PublicRecord } from "../../../../packages/content-schema/src/publication.ts";
+import type { Translate } from "../../../../packages/localization/src/messages.ts";
+import Audio from "./Audio.astro";
+import SourceList from "./SourceList.astro";
+import Chart from "./Chart.astro";
+import Drawing from "./Drawing.astro";
+
+declare const __LEARNING_MEDIA_FILES__: string[];
+interface Props {
+  asset: PublicRecord;
+  t: Translate;
+}
+const { asset, t } = Astro.props;
+const { data, kind, title, locale, revision } = asset;
+const alt = String(data.alt ?? title);
+const description =
+  typeof data.description === "string" ? data.description : undefined;
+const image =
+  kind === "image" ? rasterFile.safeParse(data.file).data : undefined;
+const sound =
+  kind === "audio" ? audioFile.safeParse(data.file).data : undefined;
+const file = image ?? sound;
+const name = file && mediaFilename(file);
+const src =
+  name && __LEARNING_MEDIA_FILES__.includes(name)
+    ? "/learning-media/" + name
+    : undefined;
+const graph = kind === "chart" ? chart.safeParse(data.plot).data : undefined;
+const shapes = ["diagram", "map"].includes(kind)
+  ? drawing.safeParse(data.drawing).data
+  : undefined;
+const dates =
+  kind === "diagram" ? timeline.safeParse(data.timeline).data : undefined;
+---
+
+<figure class="lr-media" data-media-kind={kind} lang={locale} dir="auto">
+  <figcaption>
+    <strong>{String(data.caption ?? title)}</strong> · {t("revision")}{" "}{
+      revision
+    }
+  </figcaption>
+  {
+    image && src && (
+      <a href={src} class="lr-media-image">
+        <img
+          {src}
+          {alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+    )
+  }
+  {sound && src && <Audio {src} {title} {t} />}
+  {
+    kind === "audio" && (
+      <p class="lr-transcript">{String(data.transcript ?? "")}</p>
+    )
+  }
+  {graph && <Chart data={graph} description={alt} {title} {t} />}
+  {shapes && <Drawing data={shapes} {title} description={description ?? alt} />}
+  {
+    kind === "map" && (
+      <p>
+        {String(data.regionLabel)} {String(data.coordinates ?? "")}{" "}
+        {data.asOf ? (
+          <time datetime={String(data.asOf)}>{String(data.asOf)}</time>
+        ) : undefined}
+      </p>
+    )
+  }
+  {
+    dates && (
+      <ol>
+        {dates.map((event) => (
+          <li>
+            <time datetime={event.date}>{event.date}</time>{" "}
+            <strong>{event.label}</strong>
+            <p>{event.description}</p>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  {description && <p>{description}</p>}
+  {kind === "chart" && <p>{alt}</p>}
+  {
+    !src && !graph && !shapes && !dates && (
+      <p>
+        <bdi>{alt}</bdi> · {t("lrMediaPending")}
+      </p>
+    )
+  }
+  <SourceList sources={asset.sources} />
+</figure>

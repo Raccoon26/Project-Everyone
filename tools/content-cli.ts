@@ -16,6 +16,7 @@ import {
   stageRelease,
   verifySnapshot,
 } from "../packages/content-schema/src/snapshot.ts";
+import { checkMediaFile } from "./media-files.ts";
 import { ContentError } from "../packages/content-schema/src/validation.ts";
 import {
   addBatch,
@@ -35,6 +36,7 @@ const { values } = parseArgs({
     input: { type: "string" },
     write: { type: "string" },
     store: { type: "string" },
+    media: { type: "string" },
     release: { type: "string" },
     "as-of": { type: "string" },
     snapshot: { type: "string" },
@@ -101,6 +103,12 @@ async function run() {
   if (command === "validate" || command === "register") {
     const diff = verifyRegistration(prior, registry);
     const navigation = projectNavigation(registry, values.test);
+    if (values.media) {
+      for (const item of registry.records.filter(
+        (entry) => entry.data.file !== undefined,
+      ))
+        await checkMediaFile(values.media, item);
+    }
     if (command === "register" && values.write)
       await newFile(values.write, registry);
     print({
@@ -142,7 +150,11 @@ async function run() {
       });
       return;
     }
-    const snapshot = await stageRelease(store, registry, request);
+    const snapshot = await stageRelease(store, registry, request, {
+      readMedia: values.media
+        ? async (record) => (await checkMediaFile(values.media!, record)).bytes
+        : undefined,
+    });
     if (values.activate) await activateRelease(store, id, registry, mode);
     print({
       path: snapshot.path,

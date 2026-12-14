@@ -233,11 +233,11 @@ function initialize(root: HTMLElement) {
   notify("open");
 }
 
-if (matchMedia("(max-width: 600px)").matches) {
+if (!matchMedia("(max-width: 600px)").matches) {
   const outline = document.querySelector<HTMLDetailsElement>(
     "[data-reader-outline]",
   );
-  if (outline) outline.open = false;
+  if (outline) outline.open = true;
 }
 for (const root of document.querySelectorAll<HTMLElement>("[data-reading]"))
   initialize(root);

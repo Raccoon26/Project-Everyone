@@ -120,6 +120,9 @@ export function buildBank(records: PublicRecord[], asOf: string) {
     const facets = {
       disciplines: record.disciplines,
       topics,
+      concepts: link(record, "concept"),
+      objectives: link(record, "objective"),
+      prerequisites: link(record, "prerequisite"),
       courses,
       units,
       curricula: facet("curriculum"),
@@ -205,6 +208,9 @@ export function buildBank(records: PublicRecord[], asOf: string) {
         title: record.title,
         facets,
         signature,
+        misconceptions: link(record, "misconception")
+          .map(({ id }) => id)
+          .filter((id) => id.length <= 40),
         translations: prompts.slice(1).map(({ locale }) => locale),
       },
       prompts,

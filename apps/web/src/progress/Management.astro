@@ -15,6 +15,7 @@ import {
   type ProgressPage,
 } from "./labels.ts";
 import "./progress.css";
+import { reviewMessages } from "./review-labels.ts";
 export const getStaticPaths = (() =>
   (Object.keys(progressPages) as ProgressPage[]).map((page) => ({
     params: { view: page === "overview" ? undefined : page },
@@ -78,12 +79,17 @@ const crumbs = [
           ))
         }
       </ul>
+      <ul role="list">
+        <li><a href={href("/my-learning/mistakes/")}>{t("rvMistakes")}</a></li>
+        <li><a href={href("/my-learning/review/")}>{t("rvCenter")}</a></li>
+      </ul>
     </nav>
   </aside>
   <div
     class="pg-content"
     data-progress-dashboard={page}
     data-progress-labels={JSON.stringify(progressLabels(t))}
+    data-progress-review-labels={JSON.stringify(reviewMessages(t))}
     data-progress-locale={locale}
     data-progress-recovery={JSON.stringify(recovery)}
     data-progress-prefix={prefix}
@@ -218,6 +224,9 @@ const crumbs = [
               {t("pgMonth")}
               <input type="month" class="ds-control" data-pg-month />
             </label>
+            <a href={href("/my-learning/review/calendar/")}>
+              {t("rvCalendar")}
+            </a>
           </div>
         )
       }
@@ -400,6 +409,9 @@ const crumbs = [
                           {t("pgBookmarksOnly")}
                         </option>
                         <option value="personal">{t("pgPrivateOnly")}</option>
+                        <option value="learning">{t("pgHistory")}</option>
+                        <option value="review">{t("rvReviewOnly")}</option>
+                        <option value="review-items">{t("rvQuestion")}</option>
                       </>
                     </select>
                   </label>

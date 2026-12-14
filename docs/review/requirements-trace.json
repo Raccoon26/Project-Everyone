@@ -1,0 +1,462 @@
+[
+  {
+    "section": 0,
+    "summary": "프로젝트 정보",
+    "evidence": [
+      {
+        "path": "docs/dev-10-report.md",
+        "marker": "58ceda94"
+      }
+    ]
+  },
+  {
+    "section": 1,
+    "summary": "작업 시작 전 확인",
+    "evidence": [
+      {
+        "path": "docs/dev-10-report.md",
+        "marker": "단위 테스트 189개"
+      }
+    ]
+  },
+  {
+    "section": 2,
+    "summary": "DEV-10 핵심 목적",
+    "evidence": [
+      {
+        "path": "docs/review/architecture.md",
+        "marker": "## 오답 및 공개 경계"
+      }
+    ]
+  },
+  {
+    "section": 3,
+    "summary": "복습 엔진 아키텍처",
+    "evidence": [
+      {
+        "path": "packages/review-engine/src/scheduler.ts",
+        "marker": "nextSchedule"
+      }
+    ]
+  },
+  {
+    "section": 4,
+    "summary": "DEV-09 IndexedDB 통합",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/store.ts",
+        "marker": "databaseVersion = 3"
+      }
+    ]
+  },
+  {
+    "section": 5,
+    "summary": "복습 데이터 모델",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/model.ts",
+        "marker": "z.literal(\"review-item\")"
+      }
+    ]
+  },
+  {
+    "section": 6,
+    "summary": "자동 오답 노트",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/review.ts",
+        "marker": "mistakeReason"
+      }
+    ]
+  },
+  {
+    "section": 7,
+    "summary": "오답 노트 화면",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/review-client.ts",
+        "marker": "showMistake"
+      }
+    ]
+  },
+  {
+    "section": 8,
+    "summary": "오답 재풀이",
+    "evidence": [
+      {
+        "path": "apps/web/src/assessment/practice-client.ts",
+        "marker": "startReview"
+      }
+    ]
+  },
+  {
+    "section": 9,
+    "summary": "유사 문제 추천",
+    "evidence": [
+      {
+        "path": "packages/review-engine/src/recommend.ts",
+        "marker": "export function recommend"
+      }
+    ]
+  },
+  {
+    "section": 10,
+    "summary": "생성 문제를 활용한 반복 연습",
+    "evidence": [
+      {
+        "path": "apps/web/src/assessment/practice-client.ts",
+        "marker": "Uint32Array(24)"
+      }
+    ]
+  },
+  {
+    "section": 11,
+    "summary": "간격 반복 알고리즘",
+    "evidence": [
+      {
+        "path": "docs/review/architecture.md",
+        "marker": "interval-ladder"
+      }
+    ]
+  },
+  {
+    "section": 12,
+    "summary": "복습 평가 방식",
+    "evidence": [
+      {
+        "path": "packages/review-engine/src/scheduler.ts",
+        "marker": "objectiveRating"
+      }
+    ]
+  },
+  {
+    "section": 13,
+    "summary": "복습 일정 관리",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/review.ts",
+        "marker": "persistOutcome"
+      }
+    ]
+  },
+  {
+    "section": 14,
+    "summary": "암기 카드 시스템",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/review-client.ts",
+        "marker": "async function face"
+      }
+    ]
+  },
+  {
+    "section": 15,
+    "summary": "사용자 지정 암기 카드",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/review.ts",
+        "marker": "if (reverse && !old)"
+      }
+    ]
+  },
+  {
+    "section": 16,
+    "summary": "복습 카드 및 덱 관리",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/model.ts",
+        "marker": "z.literal(\"review-deck\")"
+      }
+    ]
+  },
+  {
+    "section": 17,
+    "summary": "취약점 분석",
+    "evidence": [
+      {
+        "path": "packages/review-engine/src/recommend.ts",
+        "marker": "export function evidence"
+      }
+    ]
+  },
+  {
+    "section": 18,
+    "summary": "오답 원인 분류",
+    "evidence": [
+      {
+        "path": "docs/review/architecture.md",
+        "marker": "저장된 채점 이유"
+      }
+    ]
+  },
+  {
+    "section": 19,
+    "summary": "전 학문 복습 지원",
+    "evidence": [
+      {
+        "path": "tests/unit/review.test.ts",
+        "marker": "discipline:23"
+      }
+    ]
+  },
+  {
+    "section": 20,
+    "summary": "국가별 교육과정 및 복습",
+    "evidence": [
+      {
+        "path": "packages/review-engine/src/recommend.ts",
+        "marker": "export function compatible"
+      }
+    ]
+  },
+  {
+    "section": 21,
+    "summary": "콘텐츠 개정 및 재채점 대응",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/review.ts",
+        "marker": "sourceEvaluation"
+      }
+    ]
+  },
+  {
+    "section": 22,
+    "summary": "개인별 복습 큐",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/store.ts",
+        "marker": "countDue"
+      }
+    ]
+  },
+  {
+    "section": 23,
+    "summary": "개인별 난이도 조정",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/review-client.ts",
+        "marker": "rvRecommendation"
+      }
+    ]
+  },
+  {
+    "section": 24,
+    "summary": "복습 대시보드",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/Review.astro",
+        "marker": "rvCenter"
+      }
+    ]
+  },
+  {
+    "section": 25,
+    "summary": "복습 달력 및 일정",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/review-client.ts",
+        "marker": "async function calendar"
+      }
+    ]
+  },
+  {
+    "section": 26,
+    "summary": "복습 통계",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/review-client.ts",
+        "marker": "async function statistics"
+      }
+    ]
+  },
+  {
+    "section": 27,
+    "summary": "복습 상태 및 사용자 제어",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/review.ts",
+        "marker": "resetDeck"
+      }
+    ]
+  },
+  {
+    "section": 28,
+    "summary": "오프라인 및 저장 실패",
+    "evidence": [
+      {
+        "path": "tests/browser/review.spec.ts",
+        "marker": "context.setOffline"
+      }
+    ]
+  },
+  {
+    "section": 29,
+    "summary": "백업·복원·삭제 통합",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/backup.ts",
+        "marker": "validReviewEvent"
+      }
+    ]
+  },
+  {
+    "section": 30,
+    "summary": "다중 탭 및 향후 동기화",
+    "evidence": [
+      {
+        "path": "packages/progress-engine/src/review.ts",
+        "marker": "Another tab advanced the review session"
+      }
+    ]
+  },
+  {
+    "section": 31,
+    "summary": "학습 기록 저장소 성능 개선",
+    "evidence": [
+      {
+        "path": "docs/review/architecture.md",
+        "marker": "192 MiB"
+      }
+    ]
+  },
+  {
+    "section": 32,
+    "summary": "대규모 복습 성능 검증",
+    "evidence": [
+      {
+        "path": "tools/measure-review.mjs",
+        "marker": "runReviewBenchmark"
+      }
+    ]
+  },
+  {
+    "section": 33,
+    "summary": "무료 운영 원칙",
+    "evidence": [
+      {
+        "path": "docs/review/verification.md",
+        "marker": "외부 서비스로 전송하지 않는다"
+      }
+    ]
+  },
+  {
+    "section": 34,
+    "summary": "개인정보 및 보안",
+    "evidence": [
+      {
+        "path": "apps/web/src/progress/review-client.ts",
+        "marker": "document.createTextNode"
+      }
+    ]
+  },
+  {
+    "section": 35,
+    "summary": "디자인 및 광고 정책",
+    "evidence": [
+      {
+        "path": "docs/review/verification.md",
+        "marker": "화면 18"
+      }
+    ]
+  },
+  {
+    "section": 36,
+    "summary": "다국어 및 접근성",
+    "evidence": [
+      {
+        "path": "tests/browser/review.spec.ts",
+        "marker": "AxeBuilder"
+      }
+    ]
+  },
+  {
+    "section": 37,
+    "summary": "공개 및 검토 환경 분리",
+    "evidence": [
+      {
+        "path": "tools/check-product-build.mjs",
+        "marker": "review-check"
+      }
+    ]
+  },
+  {
+    "section": 38,
+    "summary": "Cloudflare 영구 계정 제한",
+    "evidence": [
+      {
+        "path": "docs/dev-10-report.md",
+        "marker": "Cloudflare 접근·변경 없음"
+      }
+    ]
+  },
+  {
+    "section": 39,
+    "summary": "필수 복습 검증 시나리오",
+    "evidence": [
+      {
+        "path": "tests/browser/review.spec.ts",
+        "marker": "projects real mistakes"
+      }
+    ]
+  },
+  {
+    "section": 40,
+    "summary": "기존 회귀 및 품질 검증",
+    "evidence": [
+      {
+        "path": "playwright.config.ts",
+        "marker": "**/review.spec.ts"
+      }
+    ]
+  },
+  {
+    "section": 41,
+    "summary": "대표 화면 및 사용성 검증",
+    "evidence": [
+      {
+        "path": "docs/review/verification.md",
+        "marker": "320–1920 CSS px"
+      }
+    ]
+  },
+  {
+    "section": 42,
+    "summary": "문서 작성 및 갱신",
+    "evidence": [
+      {
+        "path": "docs/dev-10-report.md",
+        "marker": "사용 및 데이터 계약"
+      }
+    ]
+  },
+  {
+    "section": 43,
+    "summary": "DEV-10 완료 조건",
+    "evidence": [
+      {
+        "path": "docs/dev-10-report.md",
+        "marker": "정식 공개 교재와 문제는 0건"
+      }
+    ]
+  },
+  {
+    "section": 44,
+    "summary": "GitHub 커밋 및 병합",
+    "evidence": [
+      {
+        "path": "docs/dev-10-report.md",
+        "marker": "dev/dev-10-review-engine"
+      }
+    ]
+  },
+  {
+    "section": 45,
+    "summary": "최종 보고 형식",
+    "evidence": [
+      {
+        "path": "docs/dev-10-report.md",
+        "marker": "DEV-10 복습 시스템 보고서"
+      }
+    ]
+  }
+]

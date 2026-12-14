@@ -1,0 +1,425 @@
+---
+import type { GetStaticPaths } from "astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import { progressLabels } from "./labels.ts";
+import { reviewMessages, reviewSections as sections } from "./review-labels.ts";
+import "./progress.css";
+import "./review.css";
+import {
+  difficulty,
+  questionTypes,
+} from "../../../../packages/content-schema/src/questions.ts";
+import { reviewReasons } from "../../../../packages/progress-engine/src/model.ts";
+
+declare const __GRADING_REVIEW__: boolean;
+export const getStaticPaths = (() =>
+  Object.keys(sections).map((view) => ({
+    params: { review: view === "overview" ? undefined : view },
+  }))) satisfies GetStaticPaths;
+const { t, locale, href } = await localize(Astro.url.pathname);
+const page = Astro.url.pathname.includes("/mistakes")
+  ? "mistakes"
+  : ((Astro.params.review ?? "overview") as keyof typeof sections);
+const title = t(page === "mistakes" ? "rvMistakes" : sections[page]);
+const fields = [
+  ["discipline", t("pgDiscipline")],
+  ["course", t("pgCourse")],
+  ["unit", t("pgUnit")],
+  ["country", t("pgCountry")],
+  ["curriculum", t("pgCurriculum")],
+  ["exam", t("pgExam")],
+  ["concept", t("pgConcept")],
+] as const;
+const reasons = [
+  "rvWrong",
+  "rvPartial",
+  "rvAssisted",
+  "rvRevealed",
+  "rvMisconception",
+  "rvPinned",
+  "rvResolved",
+] as const;
+const types = [
+  "qbChoice",
+  "qbMultiple",
+  "qbBoolean",
+  "qbText",
+  "qbNumeric",
+  "qbSymbolic",
+  "qbBlank",
+  "qbOrder",
+  "qbMatch",
+  "qbClassify",
+  "qbTable",
+  "qbMatrix",
+  "qbProof",
+  "qbPractical",
+] as const;
+const difficultyLabels = ["qbIntro", "qbStandard", "qbAdvanced"] as const;
+const categoryLabels = [
+  t("pgCustom"),
+  t("pgDiscipline"),
+  t("pgCourse"),
+  t("pgUnit"),
+  t("pgExam"),
+  t("pgCountry"),
+  t("rvMistakes"),
+  t("pgConcept"),
+];
+---
+
+<ProductShell
+  {title}
+  layout="dashboard"
+  current="/my-learning/"
+  crumbs={[{ label: t("dashboard"), href: "/my-learning/" }, { label: title }]}
+>
+  <aside slot="sidebar" class="pg-sidebar">
+    <nav aria-label={t("rvCenter")}>
+      <ul role="list">
+        <li><a href={href("/my-learning/")}>{t("dashboard")}</a></li>
+        <li>
+          <a
+            href={href("/my-learning/mistakes/")}
+            aria-current={page === "mistakes" ? "page" : undefined}
+            >{t("rvMistakes")}</a
+          >
+        </li>
+        {
+          Object.entries(sections).map(([name, label]) => (
+            <li>
+              <a
+                href={href(
+                  "/my-learning/review/" +
+                    (name === "overview" ? "" : name + "/"),
+                )}
+                aria-current={page === name ? "page" : undefined}
+              >
+                {t(label)}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href={href("/my-learning/data/")}>{t("pgData")}</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div
+    class="pg-content rv-content"
+    data-review={page}
+    data-locale={locale}
+    data-messages={JSON.stringify(reviewMessages(t))}
+    data-progress={JSON.stringify(progressLabels(t))}
+    data-difficulties={JSON.stringify(difficultyLabels.map((key) => t(key)))}
+    data-types={JSON.stringify(types.map((key) => t(key)))}
+    data-practice={__GRADING_REVIEW__ ? href("/practice/") : ""}
+  >
+    <header class="portal-title">
+      <h1>{title}</h1><p class="ds-meta">{t("pgPrivacy")}</p>
+    </header>
+    <noscript><p>{t("pgNoScript")}</p></noscript>
+    <p data-review-status role="status" aria-live="polite">{t("pgLoading")}</p>
+    <div data-review-app hidden>
+      {
+        page === "overview" && (
+          <details class="pg-editor">
+            <summary>{t("settingsTitle")}</summary>
+            <form data-review-settings class="pg-controls">
+              <label>
+                {t("rvQuestionLimit")}
+                <input
+                  class="ds-control"
+                  name="problems"
+                  type="number"
+                  min="0"
+                  max="100"
+                  value="10"
+                  required
+                />
+              </label>
+              <label>
+                {t("rvNewCards")}
+                <input
+                  class="ds-control"
+                  name="newCards"
+                  type="number"
+                  min="0"
+                  max="100"
+                  value="10"
+                  required
+                />
+              </label>
+              <label>
+                {t("rvMinutes")}
+                <input
+                  class="ds-control"
+                  name="minutes"
+                  type="number"
+                  min="1"
+                  max="180"
+                  value="15"
+                  required
+                />
+              </label>
+              <label>
+                <input name="worldwide" type="checkbox" /> {t("rvWorldwide")}
+              </label>
+              <label>
+                <input name="random" type="checkbox" /> {t("rvRandom")}
+              </label>
+              <fieldset class="rv-wide">
+                <legend>{t("pgState")}</legend>
+                {reviewReasons.slice(0, -1).map((reason, index) => (
+                  <label class="rv-choice">
+                    <input
+                      type="checkbox"
+                      name="include"
+                      value={reason}
+                      checked
+                    />{" "}
+                    {t(reasons[index]!)}
+                  </label>
+                ))}
+              </fieldset>
+              <button class="ds-button ds-button--primary">
+                {t("pgSave")}
+              </button>
+            </form>
+          </details>
+        )
+      }
+      {
+        ["mistakes", "evidence", "overview", "statistics", "cards"].includes(
+          page,
+        ) && (
+          <details class="pg-editor" open={page === "mistakes"}>
+            <summary>{t("rvFiltering")}</summary>
+            <form data-review-filter class="pg-controls">
+              {fields.map(([name, label]) => (
+                <label>
+                  {label}
+                  <input class="ds-control" {name} maxlength="128" />
+                </label>
+              ))}
+              <label>
+                LEVEL{" "}
+                <select name="level" class="ds-control">
+                  <option value="">{t("pgAll")}</option>
+                  {Array.from({ length: 10 }, (_, lvl) => (
+                    <option value={lvl}>{lvl}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("pgDifficulty")}
+                <select name="difficulty" class="ds-control">
+                  <option value="">{t("pgAll")}</option>
+                  {difficulty.map((value, i) => (
+                    <option {value}>{t(difficultyLabels[i]!)}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("pgType")}
+                <select name="type" class="ds-control">
+                  <option value="">{t("pgAll")}</option>
+                  {questionTypes.map((value, i) => (
+                    <option {value}>{t(types[i]!)}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("pgState")}
+                <select name="reason" class="ds-control">
+                  <option value="">{t("pgAll")}</option>
+                  {reviewReasons.map((value, i) => (
+                    <option {value}>{t(reasons[i]!)}</option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("pgFrom")}
+                <input class="ds-control" type="date" name="from" />
+              </label>
+              <label>
+                {t("pgTo")}
+                <input class="ds-control" type="date" name="to" />
+              </label>
+              {page === "cards" && (
+                <label>
+                  {t("rvDecks")}
+                  <select class="ds-control" name="deck" data-optional-decks>
+                    <option value="">{t("pgAll")}</option>
+                  </select>
+                </label>
+              )}
+              {page === "mistakes" && (
+                <label>
+                  {t("rvSort")}
+                  <select name="sort" class="ds-control">
+                    <option value="latest">{t("rvLatest")}</option>
+                    <option value="oldest">{t("rvOldest")}</option>
+                    <option value="due">{t("rvNext")}</option>
+                    <option value="mistakes">{t("rvMistakeCount")}</option>
+                    <option value="accuracy">{t("rvAccuracy")}</option>
+                    <option value="difficulty">{t("pgDifficulty")}</option>
+                  </select>
+                </label>
+              )}
+              <label class="rv-choice">
+                <input type="checkbox" name="due" /> {t("rvToday")}
+              </label>
+              <button class="ds-button">{t("rvFiltering")}</button>
+            </form>
+          </details>
+        )
+      }
+      {
+        page === "cards" && (
+          <details class="pg-editor" data-card-editor>
+            <summary>{t("rvNewCard")}</summary>
+            <form class="pg-controls" data-card-form>
+              <p class="rv-wide ds-meta">{t("rvPrivate")}</p>
+              <p class="rv-wide ds-meta" data-source-message hidden>
+                {t("rvFromSource")}
+              </p>
+              <label class="rv-wide">
+                {t("rvFront")}
+                <textarea
+                  name="front"
+                  class="ds-control"
+                  maxlength="4000"
+                  required
+                />
+              </label>
+              <label class="rv-wide">
+                {t("rvBack")}
+                <textarea
+                  name="back"
+                  class="ds-control"
+                  maxlength="4000"
+                  required
+                />
+              </label>
+              <label>
+                {t("pgTags")}
+                <input name="tags" class="ds-control" maxlength="400" />
+              </label>
+              <label>
+                {t("rvLanguage")}
+                <input name="locale" class="ds-control" maxlength="35" />
+              </label>
+              {[...fields.slice(0, 5)].map(([name, label]) => (
+                <label>
+                  {label}
+                  <input {name} class="ds-control" maxlength="128" />
+                </label>
+              ))}
+              <label>
+                {t("pgConcept")}
+                <input name="concept" class="ds-control" maxlength="128" />
+              </label>
+              <label>
+                {t("lrRevision")}
+                <input
+                  name="contentRevision"
+                  type="number"
+                  class="ds-control"
+                  min="1"
+                  value="1"
+                />
+              </label>
+              <label>
+                {t("rvDecks")}
+                <select
+                  name="decks"
+                  multiple
+                  class="ds-control"
+                  data-card-decks
+                />
+              </label>
+              <label class="rv-choice">
+                <input name="cloze" type="checkbox" /> {t("rvCloze")}
+              </label>
+              <label class="rv-choice">
+                <input name="reverse" type="checkbox" /> {t("rvReverse")}
+              </label>
+              <button class="ds-button ds-button--primary">
+                {t("pgSave")}
+              </button>
+              <button type="reset" class="ds-button">
+                {t("pgClear")}
+              </button>
+            </form>
+          </details>
+        )
+      }
+      {
+        page === "decks" && (
+          <details class="pg-editor" data-deck-editor>
+            <summary>{t("rvNewDeck")}</summary>
+            <form class="pg-controls" data-deck-form>
+              <label>
+                {t("pgTitle")}
+                <input
+                  name="title"
+                  class="ds-control"
+                  maxlength="160"
+                  required
+                />
+              </label>
+              <label>
+                {t("rvScope")}
+                <select name="category" class="ds-control">
+                  {[
+                    "custom",
+                    "discipline",
+                    "course",
+                    "unit",
+                    "exam",
+                    "country",
+                    "mistakes",
+                    "glossary",
+                  ].map((value, i) => (
+                    <option {value}>{categoryLabels[i]}</option>
+                  ))}
+                </select>
+              </label>
+              {fields.slice(0, 6).map(([name, label]) => (
+                <label>
+                  {label}
+                  <input name={name} class="ds-control" maxlength="128" />
+                </label>
+              ))}
+              <button class="ds-button ds-button--primary">
+                {t("pgSave")}
+              </button>
+              <button type="reset" class="ds-button">
+                {t("pgClear")}
+              </button>
+            </form>
+          </details>
+        )
+      }
+      {
+        page === "calendar" && (
+          <label>
+            {t("rvDate")}{" "}
+            <input data-review-day type="date" class="ds-control" />
+          </label>
+        )
+      }
+      <p class="ds-meta" data-review-offline hidden>{t("rvOffline")}</p>
+      <div class="rv-actions" data-review-actions></div>
+      <section data-review-session hidden aria-label={t("rvSession")}></section>
+      <div data-review-output></div>
+      <button type="button" class="ds-button" data-review-more hidden
+        >{t("rvMore")}</button
+      >
+    </div>
+  </div>
+</ProductShell>
+<script>
+  import "./review-client.ts";
+</script>

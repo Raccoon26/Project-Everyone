@@ -27,6 +27,7 @@ export default defineConfig({
         "**/web-navigation.spec.ts",
         "**/learning-public.spec.ts",
         "**/progress-public.spec.ts",
+        "**/review-public.spec.ts",
       ],
       use: { browserName, locale: "ko-KR", baseURL: baseURL(1) },
     })),
@@ -47,7 +48,11 @@ export default defineConfig({
     })),
     ...browsers.map((browserName) => ({
       name: "grading-" + browserName,
-      testMatch: ["**/grading.spec.ts", "**/progress.spec.ts"],
+      testMatch: [
+        "**/grading.spec.ts",
+        "**/progress.spec.ts",
+        "**/review.spec.ts",
+      ],
       use: { browserName, locale: "en-US", baseURL: baseURL(6) },
     })),
     ...browsers.map((browserName) => ({

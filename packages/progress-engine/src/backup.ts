@@ -1,6 +1,7 @@
 import { rows, type Kind, type Row } from "./model.ts";
 import type { Progress } from "./progress.ts";
 import type { Daily } from "./store.ts";
+import { validReviewEvent } from "./review.ts";
 
 export const backupBytesLimit = 192 * 1024 * 1024;
 export const backupRowLimit = 500_000;
@@ -33,7 +34,13 @@ export async function exportBackup(
     expanded.add("evaluation");
   }
   if (expanded) expanded.add("tombstone");
-  const records = await progress.snapshot(expanded);
+  const records = await progress.snapshot(
+    expanded,
+    (row) =>
+      !expanded ||
+      row.kind !== "review-event" ||
+      expanded.has(row.outcome.kind === "self" ? "review-card" : "review-item"),
+  );
   if (records.length > backupRowLimit)
     throw new Error("Choose a narrower export scope");
   const body = records.map((record) => JSON.stringify(record)).join("\n");
@@ -96,6 +103,8 @@ export async function inspectBackup(file: Blob, signal?: AbortSignal) {
       JSON.parse(decoder.decode(bytes.subarray(start, end))),
     );
     if (ids.has(row.id)) throw new Error("Duplicate backup record ID");
+    if (row.kind === "review-event" && !validReviewEvent(row))
+      throw new Error("Invalid review event");
     ids.set(row.id, row);
     records.push(row);
     start = end + 1;

@@ -104,4 +104,8 @@ DEV-00 범위에서 추적이 없는 v1.2 섹션은 없다. 추적은 후속 기
 
 ## DEV-09 비회원 학습 기록
 
-DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [IndexedDB 및 데이터 계약](progress/architecture.md), [백업·사용](progress/data.md), [성능](progress/performance.md), [접근성 및 보안](progress/verification.md), [보고서](dev-09-report.md)에 연결한다. 오답 노트 및 간격 반복, 보호 평가, 인증 및 서버 동기화는 DEV-10 이후에 연결한다.
+DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [IndexedDB 및 데이터 계약](progress/architecture.md), [백업·사용](progress/data.md), [성능](progress/performance.md), [접근성 및 보안](progress/verification.md), [보고서](dev-09-report.md)에 연결한다.
+
+## DEV-10 오답 노트와 복습
+
+[0–45절 검증 추적표](review/requirements-trace.json)를 [오답·일정·저장 및 보안 계약](review/architecture.md), [성능과 백업 경계](review/performance.md), [DESIGN-01C 비교](review/verification.md), [완료 보고서](dev-10-report.md)에 연결한다. DEV-15의 분할 백업, 스트리밍 또는 청크 복원, 메모리 제한, 진행률, 안전한 중단·재개, 저사양 모바일, 전체 기록 완전 복원을 검증 항목으로 등록한다.

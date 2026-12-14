@@ -1,0 +1,93 @@
+import { sha256Hex } from "../../../../packages/assessment-engine/src/random.ts";
+import type {
+  BankCatalog,
+  IndexPage,
+  Locator,
+} from "../../../../packages/assessment-engine/src/contracts.ts";
+function checkedPath(path: string) {
+  if (
+    !/^\/question-bank\/(?:items\/[1-9]\d*\/|pages\/[1-9]\d*\.json)$/u.test(
+      path,
+    ) &&
+    !/^\/grading-bank\/(?:feedback\/[1-9]\d*\/|(?:models|hints)\/[1-9]\d*\.json)$/u.test(
+      path,
+    )
+  )
+    throw new Error("Unrecognized bank asset");
+  return path;
+}
+export async function bankBytes(file?: Locator) {
+  const path = file ? checkedPath(file.path) : "/question-bank/catalog.json";
+  const limit = 512 * 1024;
+  if (
+    file &&
+    (file.bytes < 1 ||
+      file.bytes > limit ||
+      !/^[a-f0-9]{64}$/u.test(file.sha256))
+  )
+    throw new Error("Invalid asset manifest");
+  const response = await fetch(path, { redirect: "error" });
+  const expected = Number(response.headers.get("Content-Length"));
+  if (!response.ok || expected > limit || !response.body)
+    throw new Error("Question asset unavailable");
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      length += value.length;
+      if (length > (file?.bytes ?? limit)) {
+        await reader.cancel();
+        throw new Error("Question asset exceeds allowed size");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const bytes = new Uint8Array(length);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.length;
+  }
+  if (
+    file &&
+    (length !== file.bytes || (await sha256Hex(bytes)) !== file.sha256)
+  )
+    throw new Error("Question asset integrity check failed");
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+export async function bankData<T>(file?: Locator) {
+  return JSON.parse(await bankBytes(file)) as T;
+}
+
+export async function bankPage(
+  catalog: BankCatalog,
+  page: number,
+  group = "all",
+) {
+  const entry = catalog.indices[group];
+  if (!entry || !Number.isInteger(page) || page < 1 || page > entry.pages)
+    return undefined;
+  const directory = entry.directories[Math.floor((page - 1) / 64)];
+  if (!directory) return undefined;
+  const files = await bankData<Locator[]>(directory);
+  const file = files[(page - 1) % 64];
+  if (!file) throw new Error("Question page missing");
+  return bankData<IndexPage>(file);
+}
+
+export async function locateReview(catalog: BankCatalog, id: string) {
+  const bucket = catalog.reviewLookup?.find(({ through }) => id <= through);
+  if (!bucket) return undefined;
+  const index = await bankData<Record<string, number>>(bucket.file);
+  const page = Object.hasOwn(index, id) ? index[id]! : 0;
+  const contents = await bankPage(catalog, page);
+  if (!contents) return undefined;
+  const fixed = contents.fixed.find(({ key }) => key.id === id);
+  const rule = contents.rules.find(({ key }) => key.id === id);
+  return { page, contents, fixed, rule };
+}

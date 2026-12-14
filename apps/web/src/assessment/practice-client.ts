@@ -1,10 +1,11 @@
+import { bankBytes, bankData as data, locateReview } from "./bank-client.ts";
 import { setupAudio } from "../learning/audio-client.ts";
 import {
   practiceContext,
   practiceProgress,
   type StudyState,
 } from "../progress/practice.ts";
-import { notice } from "../progress/local.ts";
+import { localProgress, notice } from "../progress/local.ts";
 import type { ProgressMessages } from "../progress/labels.ts";
 import type { RecordOf } from "../../../../packages/progress-engine/src/model.ts";
 import { sameData } from "../../../../packages/progress-engine/src/progress.ts";
@@ -22,10 +23,7 @@ import {
   keyText,
   sameKey,
 } from "../../../../packages/assessment-engine/src/contracts.ts";
-import {
-  sha256Hex,
-  shuffle,
-} from "../../../../packages/assessment-engine/src/random.ts";
+import { shuffle } from "../../../../packages/assessment-engine/src/random.ts";
 import {
   matches,
   maxAnswerLength,
@@ -33,6 +31,8 @@ import {
   startSession,
   storeResponse,
 } from "../../../../packages/assessment-engine/src/session.ts";
+import { recommend } from "../../../../packages/review-engine/src/recommend.ts";
+import { sameRegion } from "../../../../packages/progress-engine/src/review.ts";
 
 function element<T extends HTMLElement>(
   container: ParentNode,
@@ -47,66 +47,6 @@ function create<K extends keyof HTMLElementTagNameMap>(tag: K, label?: string) {
   if (label) node.textContent = label;
   return node;
 }
-function checkedPath(path: string) {
-  if (
-    !/^\/question-bank\/(?:items\/[1-9]\d*\/|pages\/[1-9]\d*\.json)$/u.test(
-      path,
-    ) &&
-    !/^\/grading-bank\/(?:feedback\/[1-9]\d*\/|(?:models|hints)\/[1-9]\d*\.json)$/u.test(
-      path,
-    )
-  )
-    throw new Error("Unrecognized bank asset");
-  return path;
-}
-async function bankBytes(file?: Locator) {
-  const path = file ? checkedPath(file.path) : "/question-bank/catalog.json";
-  const limit = 512 * 1024;
-  if (
-    file &&
-    (file.bytes < 1 ||
-      file.bytes > limit ||
-      !/^[a-f0-9]{64}$/u.test(file.sha256))
-  )
-    throw new Error("Invalid asset manifest");
-  const response = await fetch(path, { redirect: "error" });
-  const expected = Number(response.headers.get("Content-Length"));
-  if (!response.ok || expected > limit || !response.body)
-    throw new Error("Question asset unavailable");
-  const reader = response.body.getReader();
-  const chunks: Uint8Array[] = [];
-  let length = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      length += value.length;
-      if (length > (file?.bytes ?? limit)) {
-        await reader.cancel();
-        throw new Error("Question asset exceeds allowed size");
-      }
-      chunks.push(value);
-    }
-  } finally {
-    reader.releaseLock();
-  }
-  const bytes = new Uint8Array(length);
-  let offset = 0;
-  for (const chunk of chunks) {
-    bytes.set(chunk, offset);
-    offset += chunk.length;
-  }
-  if (
-    file &&
-    (length !== file.bytes || (await sha256Hex(bytes)) !== file.sha256)
-  )
-    throw new Error("Question asset integrity check failed");
-  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-}
-async function data<T>(file?: Locator) {
-  return JSON.parse(await bankBytes(file)) as T;
-}
-
 async function init(root: HTMLElement) {
   const form = element<HTMLFormElement>(root, "[data-bank-form]");
   const availability = element(root, "[data-bank-availability]");
@@ -195,16 +135,25 @@ async function init(root: HTMLElement) {
               result,
               context,
               studyState(),
+              {
+                concepts: facets?.concepts,
+                misconceptionTags:
+                  item.kind === "fixed" && result.status === "INCORRECT"
+                    ? item.row.misconceptions
+                    : undefined,
+              },
             );
           },
         })
       : undefined;
   const viewed = new Map<number, Prompt>();
+  const reviewRules = new Map<string, Rule>();
   const resolveRule = (
     item: { kind: "fixed" } | { kind: "generated"; prompt: Prompt },
   ): Rule | undefined =>
     item.kind === "generated"
-      ? catalogPage.rules.find(({ key }) => sameKey(key, item.prompt.key))
+      ? (reviewRules.get(keyText(item.prompt.key)) ??
+        catalogPage.rules.find(({ key }) => sameKey(key, item.prompt.key)))
       : undefined;
   if (catalog.version !== 1 || !Array.isArray(catalog.disciplines))
     throw new Error("Unknown bank catalog version");
@@ -661,6 +610,7 @@ async function init(root: HTMLElement) {
     generation++;
     grading?.reset();
     viewed.clear();
+    reviewRules.clear();
     activeSession = undefined;
     prompt = undefined;
     items = [];
@@ -736,6 +686,306 @@ async function init(root: HTMLElement) {
     restoreButton.hidden = true;
     persisted.tracking(session, activeContext, () => current, restored);
   }
+  function replayMatches(
+    actual: NonNullable<Session["entries"][number]["replay"]>,
+    saved: typeof actual,
+  ) {
+    return sameData(
+      {
+        ...actual,
+        questionSignature: saved.questionSignature
+          ? actual.questionSignature
+          : undefined,
+      },
+      saved,
+    );
+  }
+  async function startReview(id: string) {
+    reviewRules.clear();
+    const engine = await localProgress();
+    const item = await engine.get(id);
+    if (
+      item?.kind !== "review-item" ||
+      item.control !== "active" ||
+      (item.reason === "resolved" && !item.manual)
+    )
+      return failed();
+    const source = await engine.get(item.sourceAttempt);
+    if (source?.kind !== "attempt") return failed();
+    const replay = source.result.replay;
+    const lookup = await locateReview(
+      catalog,
+      replay?.rule.id ?? source.content.id,
+    );
+    const original = replay ? lookup?.rule : lookup?.fixed;
+    if (
+      !lookup ||
+      !original ||
+      !sameKey(original.key, replay?.rule ?? source.content)
+    )
+      return failed();
+    const requestedMode = url.searchParams.get("mode");
+    const mode =
+      requestedMode === "related" || requestedMode === "variant"
+        ? requestedMode
+        : "same";
+    let selected: typeof items;
+    if (mode === "related") {
+      const previous = await engine.query({ kind: "attempt", limit: 1000 });
+      const settings = await engine.get("review-settings");
+      const difficulty = url.searchParams.get("difficulty");
+      const proposed = recommend(
+        original,
+        lookup.contents.fixed,
+        source.context,
+        new Set(
+          previous.records.flatMap((row) =>
+            row.kind === "attempt" ? [row.content.id] : [],
+          ),
+        ),
+        difficulty === "introductory" ||
+          difficulty === "standard" ||
+          difficulty === "advanced"
+          ? difficulty
+          : undefined,
+        settings?.kind === "review-settings" && settings.worldwide,
+      );
+      const count = Math.max(
+        1,
+        Math.min(20, Number(url.searchParams.get("count")) || 1),
+      );
+      selected = proposed
+        .slice(0, count)
+        .map(({ row }) => ({ kind: "fixed", row }));
+      if (!selected.length) return setText(status, "noMatch");
+    } else if (replay && lookup.rule) {
+      const { generate, prepareRule } =
+        await import("../../../../packages/assessment-engine/src/generate.ts");
+      const prepared = await prepareRule(lookup.rule);
+      const actual = await generate(lookup.rule, replay.seed, prepared);
+      if (!replayMatches(actual.replay, replay)) return failed();
+      if (mode === "same") selected = [{ kind: "generated", ...actual }];
+      else {
+        const previous = await engine.query({
+          kind: "attempt",
+          content: replay.rule.id,
+          limit: 2000,
+        });
+        const known = new Set(
+          previous.records.flatMap((row) =>
+            row.kind === "attempt" && row.result.replay
+              ? [
+                  row.result.replay.questionSignature ??
+                    row.result.replay.instanceId,
+                ]
+              : [],
+          ),
+        );
+        known.add(actual.signature);
+        selected = [];
+        for (const seed of crypto.getRandomValues(new Uint32Array(24))) {
+          const candidate = await generate(lookup.rule, seed, prepared);
+          if (
+            known.has(candidate.signature) ||
+            known.has(candidate.replay.instanceId)
+          )
+            continue;
+          selected.push({ kind: "generated", ...candidate });
+          break;
+        }
+        if (!selected.length) return setText(status, "noMatch");
+      }
+    } else if (mode === "same" && lookup.fixed) {
+      selected = [{ kind: "fixed", row: lookup.fixed }];
+    } else return setText(status, "noMatch");
+    select("discipline").value = "";
+    await load(true);
+    select("page").value = String(lookup.page);
+    await load(false);
+    const {
+      course,
+      unit,
+      curriculum,
+      exam,
+      country,
+      subdivision,
+      level,
+      explanation,
+    } = source.context;
+    const filters: Selection = {
+      mode: replay && mode !== "related" ? "generated" : "fixed",
+      count: selected.length,
+      seed: crypto.getRandomValues(new Uint32Array(1))[0]!,
+      shuffle: false,
+      course: course?.id,
+      unit: unit?.id,
+      curriculum: curriculum?.id,
+      exam: exam?.id,
+      country,
+      subdivision,
+      level,
+      locale: explanation,
+    };
+    if (explanation) select("locale").value = explanation;
+    items = selected;
+    const session = startSession(
+      filters,
+      selected.map((entry) =>
+        entry.kind === "generated"
+          ? entry
+          : {
+              prompt: {
+                key: entry.row.key,
+                title: entry.row.title,
+                type: entry.row.facets.type,
+                locale: entry.row.facets.locale,
+                prompt: "",
+              },
+            },
+      ),
+    );
+    session.review = selected.map(() => ({ item: id, mode }));
+    activeSession = session;
+    sessionPage = lookup.page;
+    if (source.result.policy)
+      grading?.restoreState({
+        hints: [],
+        revealed: [],
+        policies: selected.flatMap((entry, i) =>
+          entry.kind === "fixed" &&
+          entry.row.gradingAssets?.alternatives?.some(({ key }) =>
+            sameKey(key, source.result.policy!),
+          )
+            ? [
+                [i, source.result.policy!] as [
+                  number,
+                  NonNullable<typeof source.result.policy>,
+                ],
+              ]
+            : [],
+        ),
+      });
+    showSession(session);
+    await open(0);
+  }
+  async function startMixedReview(ids: string[]) {
+    const engine = await localProgress();
+    const { generate } =
+      await import("../../../../packages/assessment-engine/src/generate.ts");
+    const group: {
+      source: RecordOf<"attempt">;
+      id: string;
+      page: number;
+      selected: (typeof items)[number];
+    }[] = [];
+    const seen = new Set<string>();
+    reviewRules.clear();
+    for (const id of ids) {
+      const item = await engine.get(id);
+      if (
+        item?.kind !== "review-item" ||
+        item.control !== "active" ||
+        (item.reason === "resolved" && !item.manual)
+      )
+        continue;
+      const source = await engine.get(item.sourceAttempt);
+      if (
+        source?.kind !== "attempt" ||
+        seen.has(source.content.id) ||
+        (group[0] && !sameRegion(source.context, group[0].source.context))
+      )
+        continue;
+      const replay = source.result.replay;
+      const lookup = await locateReview(
+        catalog,
+        replay?.rule.id ?? source.content.id,
+      );
+      if (!lookup) continue;
+      if (replay && lookup.rule && sameKey(lookup.rule.key, replay.rule)) {
+        const rendered = await generate(lookup.rule, replay.seed);
+        if (!replayMatches(rendered.replay, replay)) continue;
+        reviewRules.set(keyText(lookup.rule.key), lookup.rule);
+        group.push({
+          source,
+          id,
+          page: lookup.page,
+          selected: { kind: "generated", ...rendered },
+        });
+      } else if (
+        !replay &&
+        lookup.fixed &&
+        sameKey(lookup.fixed.key, source.content)
+      )
+        group.push({
+          source,
+          id,
+          page: lookup.page,
+          selected: { kind: "fixed", row: lookup.fixed },
+        });
+      else continue;
+      seen.add(source.content.id);
+    }
+    const first = group[0];
+    if (!first) return setText(status, "noMatch");
+    const { country, subdivision, curriculum, exam, explanation } =
+      first.source.context;
+    const filters: Selection = {
+      mode: "mixed",
+      count: group.length,
+      seed: 0,
+      shuffle: false,
+      country,
+      subdivision,
+      curriculum: curriculum?.id,
+      exam: exam?.id,
+      locale: explanation,
+    };
+    await load(true);
+    sessionPage = first.page;
+    select("page").value = String(sessionPage);
+    await load(false);
+    if (explanation) select("locale").value = explanation;
+    items = group.map(({ selected }) => selected);
+    const session = startSession(
+      filters,
+      items.map((entry) =>
+        entry.kind === "generated"
+          ? entry
+          : {
+              prompt: {
+                key: entry.row.key,
+                type: entry.row.facets.type,
+                title: entry.row.title,
+                locale: entry.row.facets.locale,
+                prompt: "",
+              },
+            },
+      ),
+    );
+    session.review = group.map(({ id }) => ({ item: id, mode: "same" }));
+    activeSession = session;
+    grading?.restoreState({
+      hints: [],
+      revealed: [],
+      policies: group.flatMap(({ selected, source }, index) => {
+        const key = source.result.policy;
+        return key &&
+          selected.kind === "fixed" &&
+          selected.row.gradingAssets?.alternatives?.some((policy) =>
+            sameKey(policy.key, key),
+          )
+          ? [[index, key] as [number, NonNullable<typeof key>]]
+          : [];
+      }),
+    });
+    showSession(session);
+    await open(0);
+    if (group.length < ids.length)
+      status.textContent = message("shortage", {
+        available: group.length,
+        requested: ids.length,
+      });
+  }
   async function restoreDraft(id?: string) {
     const saved = await persisted.find(id);
     if (!saved) {
@@ -760,22 +1010,32 @@ async function init(root: HTMLElement) {
     await load(false);
     const { generate } =
       await import("../../../../packages/assessment-engine/src/generate.ts");
+    reviewRules.clear();
     const restored = await Promise.all(
       snapshot.entries.map(async (entry) => {
         if (!entry.replay) {
-          const row = catalogPage.fixed.find((item) =>
-            sameKey(item.key, entry.key),
-          );
-          if (!row) throw new Error("Archived fixed question");
+          const row =
+            catalogPage.fixed.find((item) => sameKey(item.key, entry.key)) ??
+            (snapshot.review
+              ? (await locateReview(catalog, entry.key.id))?.fixed
+              : undefined);
+          if (!row || !sameKey(row.key, entry.key))
+            throw new Error("Archived fixed question");
           return { kind: "fixed" as const, row };
         }
-        const rule = catalogPage.rules.find(({ key }) =>
-          sameKey(key, entry.replay!.rule),
-        );
-        if (!rule) throw new Error("Archived generator");
+        const rule =
+          catalogPage.rules.find(({ key }) =>
+            sameKey(key, entry.replay!.rule),
+          ) ??
+          (snapshot.review
+            ? (await locateReview(catalog, entry.replay!.rule.id))?.rule
+            : undefined);
+        if (!rule || !sameKey(rule.key, entry.replay.rule))
+          throw new Error("Archived generator");
+        if (snapshot.review) reviewRules.set(keyText(rule.key), rule);
         const instance = await generate(rule, entry.replay.seed);
         if (
-          !sameData(instance.replay, entry.replay) ||
+          !replayMatches(instance.replay, entry.replay) ||
           !sameKey(instance.prompt.key, entry.key)
         )
           throw new Error("Changed generator");
@@ -807,10 +1067,19 @@ async function init(root: HTMLElement) {
   await load(true);
   form.hidden = false;
   const requested = url.searchParams.get("resume");
+  const reviewing = url.searchParams.get("review");
+  const queue = (url.searchParams.get("reviewQueue") ?? "")
+    .split(",")
+    .slice(0, 20)
+    .filter((value) => /^rv:a:[0-9a-f-]{36}:[0-9]{1,2}$/u.test(value));
   if (requested && /^[0-9a-f-]{36}$/iu.test(requested)) {
     void restoreDraft(requested).catch(() =>
       notice(pStatus, pLabels, "pgDraftChanged"),
     );
+  } else if (reviewing && /^rv:a:[0-9a-f-]{36}:[0-9]{1,2}$/u.test(reviewing)) {
+    await startReview(reviewing).catch(failed);
+  } else if (queue.length) {
+    await startMixedReview([...new Set(queue)]).catch(failed);
   } else {
     void persisted
       .find()

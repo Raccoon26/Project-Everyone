@@ -16,7 +16,7 @@ const choices = [
 
 <label class="ds-flex">
   {labels?.theme ?? "화면 테마"}
-  <select class="ds-control" data-theme-picker>
+  <select class="ds-control" data-theme-picker disabled>
     {
       choices.map(({ value, name }) => (
         <option value={value} selected={value === "system"}>
@@ -66,6 +66,7 @@ const choices = [
         }
       }
     });
+    picker.disabled = false;
   }
   window.addEventListener("storage", (event) => {
     if (event.key === themeStorageKey || event.key === null)

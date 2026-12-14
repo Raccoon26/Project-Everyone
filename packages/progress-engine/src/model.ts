@@ -15,6 +15,15 @@ import {
 } from "../../content-schema/src/questions.ts";
 import type { Session } from "../../assessment-engine/src/contracts.ts";
 import {
+  activityTypes,
+  assessmentBlueprint,
+  examClock,
+  keyFields,
+  levelNumber,
+  planFields,
+  safetyTime,
+} from "./planning-model.ts";
+import {
   intervals,
   parametersVersion,
   ratings,
@@ -198,6 +207,27 @@ const score = z
     maximum: z.number().gt(0).max(1e9),
   })
   .refine(({ earned, maximum }) => earned <= maximum);
+const examItem = z.strictObject({
+  key,
+  identity: contentId,
+  signature: digest,
+  section: token,
+  replay: replaySchema.optional(),
+  stimulus: key.optional(),
+  policy: key.optional(),
+  difficulty: z.enum(difficulty),
+  points: z.number().min(0.01).max(1e5),
+  penalty: z.number().min(0).max(1e5),
+  choiceOrder: z
+    .array(cellKey)
+    .max(128)
+    .refine((ids) => ids.length === new Set(ids).size),
+  response: responseSchema.optional(),
+  marked: z.boolean(),
+  excluded: z.boolean().optional(),
+  opened: z.boolean(),
+  observed: z.enum(evaluationStates).optional(),
+});
 const evaluation = z
   .strictObject({
     status: z.enum(evaluationStates),
@@ -345,7 +375,8 @@ export const rows = z
       kind: z.literal("attempt"),
       content: key,
       sessionId: uuid,
-      ordinal: z.number().int().min(0).max(19),
+      ordinal: z.number().int().min(0).max(199),
+      assessment: z.enum(["diagnostic", "exam"]).optional(),
       assessmentVersion: revision,
       response: responseSchema.optional(),
       result: evaluation,
@@ -522,6 +553,82 @@ export const rows = z
       selection: z.string().max(360),
       minutes: z.number().int().min(1).max(180),
     }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("study-plan"),
+      ...planFields,
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("study-task"),
+      plan: rowId,
+      source: rowId,
+      title: name,
+      activity: z.enum(activityTypes),
+      scheduled: date,
+      minutes: z.number().int().min(1).max(720),
+      priority: z.number().int().min(0).max(10),
+      prerequisites: keyFields,
+      locked: z.boolean(),
+      completion: uuid.optional(),
+      pending: z.boolean().optional(),
+      sequence: z.number().int().min(0).max(1000).optional(),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("plan-event"),
+      plan: rowId,
+      previous: z.number().int().min(0),
+      resulting: revision,
+      reason: z.enum([
+        "create",
+        "settings",
+        "reschedule",
+        "task",
+        "completion",
+      ]),
+      task: rowId.optional(),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("exam-session"),
+      sessionId: uuid,
+      title: name,
+      blueprint: assessmentBlueprint,
+      release: token,
+      entries: z.array(examItem).min(1).max(200),
+      position: z.number().int().min(0).max(199),
+      started: safetyTime,
+      clock: examClock,
+      sectionStart: safetyTime,
+      submitted: safetyTime.optional(),
+      phase: z.enum(["active", "sealed", "finished"]),
+      reason: z.enum(["manual", "expired", "unavailable"]).optional(),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("exam-result"),
+      sessionId: uuid,
+      title: name,
+      duration: safetyTime,
+      submitted: safetyTime,
+      attempts: z
+        .array(rowId)
+        .max(200)
+        .refine((items) => new Set(items).size === items.length),
+      evidence: z.enum([
+        "unavailable",
+        "insufficient",
+        "limited",
+        "sufficient",
+      ]),
+      recommended: z.enum(difficulty).optional(),
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("diagnostic-level"),
+      level: levelNumber,
+    }),
   ])
   .superRefine((row, ctx) => {
     const invalid = (message: string) =>
@@ -555,7 +662,8 @@ export const rows = z
       invalid("Invalid session timing");
     if (
       row.kind === "attempt" &&
-      row.id !== attemptId(row.sessionId, row.ordinal)
+      (row.id !== attemptId(row.sessionId, row.ordinal) ||
+        (row.ordinal >= 20 && !row.assessment))
     )
       invalid("Invalid attempt identifier");
     if (
@@ -593,6 +701,38 @@ export const rows = z
       invalid("Invalid review event identity or count");
     if (row.kind === "review-settings" && row.id !== "review-settings")
       invalid("Invalid review settings key");
+    if (row.kind === "study-plan" && !uuid.safeParse(row.id).success)
+      invalid("Invalid study plan key");
+    if (
+      row.kind === "plan-event" &&
+      (row.resulting !== row.previous + 1 || !uuid.safeParse(row.id).success)
+    )
+      invalid("Invalid plan revision");
+    if (
+      row.kind === "exam-session" &&
+      (row.id !== "exam:" + row.sessionId ||
+        row.position >= row.entries.length ||
+        row.clock.at < row.started ||
+        row.sectionStart > row.clock.elapsed ||
+        (row.phase === "active") !== (row.submitted === undefined) ||
+        (row.phase === "active") !== !row.reason ||
+        row.blueprint.disclosure === "protected" ||
+        row.entries.length > row.blueprint.count ||
+        row.entries.some(
+          (item) =>
+            !row.blueprint.sections.some(({ id }) => id === item.section),
+        ) ||
+        new Set(row.entries.map(({ signature }) => signature)).size !==
+          row.entries.length)
+    )
+      invalid("Invalid examination session");
+    if (row.kind === "exam-result" && row.id !== "er:" + row.sessionId)
+      invalid("Invalid examination result");
+    if (
+      row.kind === "diagnostic-level" &&
+      (!row.context.discipline || row.id !== "level:" + row.context.discipline)
+    )
+      invalid("Invalid diagnostic level key");
     if (
       row.kind === "review-run" &&
       (row.id !== "review-run" ||

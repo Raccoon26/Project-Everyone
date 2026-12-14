@@ -1,4 +1,5 @@
 import { identity, type ContentKey } from "../../content-schema/src/model.ts";
+import { examId, examResultId, planningRecords, planLink } from "./planning.ts";
 import type { EvaluationEvent } from "../../assessment-engine/src/grading/evaluate.ts";
 import type { LearningEvent } from "../../learning-engine/src/events.ts";
 import {
@@ -172,6 +173,7 @@ type EvaluationInput = {
   ordinal: number;
   context: Context;
   assessmentVersion: number;
+  assessment?: RecordOf<"attempt">["assessment"];
   hint: boolean;
   explanationViewed: boolean;
   milliseconds?: number;
@@ -184,11 +186,13 @@ type EvaluationInput = {
 export class Progress {
   readonly store: Store;
   readonly review: ReturnType<typeof reviewRecords>;
+  readonly planning: ReturnType<typeof planningRecords>;
   private generation: string;
   private constructor(store: Store, generation: string) {
     this.store = store;
     this.generation = generation;
     this.review = reviewRecords(store, (work) => this.write(work));
+    this.planning = planningRecords(store, (work) => this.write(work));
   }
   static async open(store: Store) {
     const generation = await store.transaction(true, async (tx) => {
@@ -475,6 +479,7 @@ export class Progress {
       ordinal,
       context,
       assessmentVersion,
+      assessment,
       hint,
       explanationViewed,
       milliseconds,
@@ -513,6 +518,33 @@ export class Progress {
     };
     const base = stamp(context, Date.parse(event.at), input.zone);
     return this.write(async (tx, update) => {
+      const assessmentSession = await tx.get(examId(event.sessionId));
+      if (assessment || assessmentSession) {
+        const session = assessmentSession;
+        const picked =
+          session?.kind === "exam-session" && session.entries[ordinal];
+        if (
+          !assessment ||
+          session?.kind !== "exam-session" ||
+          session.phase === "active" ||
+          session.reason === "unavailable" ||
+          (session.reason === "expired" &&
+            session.blueprint.time.expiration === "end") ||
+          (session.blueprint.purpose === "diagnostic") !==
+            (assessment === "diagnostic") ||
+          !picked ||
+          picked.excluded ||
+          !sameRevision(picked.key, result.question) ||
+          (picked.policy &&
+            result.policy &&
+            !sameRevision(picked.policy, result.policy)) ||
+          !sameData(picked.replay, result.replay) ||
+          !sameData(picked.response, event.response)
+        )
+          throw new Conflict(
+            "Assessment grading requires an exact sealed submission",
+          );
+      }
       const prior = await tx.get(id);
       const current = prior?.kind === "attempt" ? prior : undefined;
       const evaluated = rows.parse({
@@ -572,6 +604,7 @@ export class Progress {
         sessionId: event.sessionId,
         ordinal,
         assessmentVersion,
+        assessment,
         response: event.response,
         result,
         resultId: evaluated.id,
@@ -632,11 +665,26 @@ export class Progress {
       throw new Error("Choose a deletion scope");
     return this.write(async (tx, update) => {
       let deleted = 0;
+      const removingExams = new Set<string>();
       const remove = async (row: Row) => {
         const current = await tx.get(row.id);
         if (!current) return;
         row = current;
         if (row.kind === "profile" || row.kind === "tombstone") return;
+        if (row.kind === "study-plan") {
+          for await (const item of scanRows(tx, { scope: planLink(row.id) }))
+            await this.removeRow(tx, update, item);
+        }
+        if (row.kind === "exam-session") {
+          removingExams.add(row.sessionId);
+          const result = await tx.get(examResultId(row.sessionId));
+          if (result) await this.removeRow(tx, update, result);
+          for await (const attempt of scanRows(tx, {
+            kind: "attempt",
+            session: row.sessionId,
+          }))
+            await remove(attempt);
+        }
         if (row.kind === "review-event" && row.outcome.kind === "objective") {
           const item = await tx.get(row.item);
           await this.removeRow(tx, update, row);
@@ -646,6 +694,26 @@ export class Progress {
           return;
         }
         if (row.kind === "attempt") {
+          if (row.assessment && !removingExams.has(row.sessionId)) {
+            const result = await tx.get(examResultId(row.sessionId));
+            if (result?.kind === "exam-result")
+              await this.removeRow(tx, update, result);
+            const exam = await tx.get(examId(row.sessionId));
+            if (exam?.kind === "exam-session") {
+              const entries = exam.entries.map((item, index) =>
+                index === row.ordinal
+                  ? { ...item, response: undefined, excluded: true }
+                  : item,
+              );
+              await tx.put({
+                ...exam,
+                entries,
+                revision: exam.revision + 1,
+                phase: "sealed",
+                reason: "unavailable",
+              });
+            }
+          }
           for await (const extra of scanRows(tx, { scope: reviewRef(row.id) }))
             await remove(extra);
           for await (const extra of scanRows(tx, {
@@ -816,6 +884,7 @@ export class Progress {
       let inserted = 0,
         skipped = 0;
       const review = [];
+      const planning = [];
       let importsAttempts = false;
       for (const row of records) {
         signal?.throwIfAborted();
@@ -849,6 +918,13 @@ export class Progress {
           throw new Error("Missing latest evaluation");
         await update.put(row);
         if (row.kind === "attempt") importsAttempts = true;
+        if (
+          row.kind === "study-task" ||
+          row.kind === "plan-event" ||
+          row.kind === "exam-result" ||
+          (row.kind === "attempt" && row.assessment)
+        )
+          planning.push(row);
         if (
           row.kind === "review-item" ||
           row.kind === "review-card" ||
@@ -897,6 +973,41 @@ export class Progress {
         }
       }
       if (importsAttempts) await tx.setMeta("review-backfill", null);
+      for (const row of planning) {
+        signal?.throwIfAborted();
+        if (row.kind === "study-task" || row.kind === "plan-event") {
+          const plan = await tx.get(row.plan);
+          if (plan?.kind !== "study-plan")
+            throw new Error("Missing study plan");
+        } else {
+          const exam = await tx.get(examId(row.sessionId));
+          if (exam?.kind !== "exam-session" || exam.phase === "active")
+            throw new Error("Missing assessment submission");
+          if (row.kind === "attempt") {
+            const item = exam.entries[row.ordinal];
+            if (
+              !item ||
+              item.excluded ||
+              !sameRevision(item.key, row.content) ||
+              (item.policy &&
+                row.result.policy &&
+                !sameRevision(item.policy, row.result.policy)) ||
+              !sameData(item.response, row.response) ||
+              !sameData(item.replay, row.result.replay)
+            )
+              throw new Error("Invalid assessment attempt linkage");
+          } else
+            for (const id of row.attempts) {
+              const attempt = await tx.get(id);
+              if (
+                attempt?.kind !== "attempt" ||
+                attempt.sessionId !== exam.sessionId ||
+                !attempt.assessment
+              )
+                throw new Error("Invalid report linkage");
+            }
+        }
+      }
       return { inserted, skipped };
     });
     this.generation = id;

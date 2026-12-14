@@ -86,6 +86,14 @@ const exportTypes: Record<string, Kind[]> = {
   ],
   review: ["review-card", "review-deck", "review-settings", "review-event"],
   "review-items": ["review-item", "review-event"],
+  planning: [
+    "study-plan",
+    "study-task",
+    "plan-event",
+    "diagnostic-level",
+    "exam-session",
+    "exam-result",
+  ],
 };
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   const node = document.createElement(tag);

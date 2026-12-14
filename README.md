@@ -97,3 +97,7 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 ## DEV-10 오답 노트와 복습
 
 비회원도 같은 기기의 IndexedDB에서 오답·부분 정답·도움받은 시도를 확인하고, 공개 범위에 있는 문제를 다시 풀거나 유사 문제를 연습할 수 있습니다. 개인 카드와 덱, 간격 반복, 복습 달력·통계를 `/ko/my-learning/review/`에서 사용합니다. `pnpm build`와 `pnpm preview`로 제품을 확인하고, 합성 문제는 `pnpm build:grading-review`와 `pnpm preview:grading`으로 검토합니다. [DEV-10 보고서](docs/dev-10-report.md)
+
+## DEV-11 학습 계획과 자가 평가
+
+개인 계획, 주·월 일정, 오늘의 학습, 자기 신고 LEVEL은 `/ko/my-learning/planning/`에 있습니다. 로컬 검토에서 `pnpm build:grading-review`와 `pnpm preview:grading`을 실행하고 `http://127.0.0.1:4328/en/my-learning/planning/`에서 합성 진단과 모의시험을 확인합니다. 제품 빌드는 승인 자료가 없는 시험에 미제공 상태를 표시합니다. [학습 계획 계약](docs/planning/architecture.md) · [평가 계약](docs/planning/exams.md) · [DEV-11 보고서](docs/dev-11-report.md)

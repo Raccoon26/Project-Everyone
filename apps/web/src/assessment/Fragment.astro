@@ -15,13 +15,30 @@ export const getStaticPaths = (() => {
   if (!source)
     throw new Error("Question review requires verified question views");
   const fixed = JSON.parse(readFileSync(source, "utf8")) as Fixed[];
-  return fixed.map((item, index) => ({
+  const normal = fixed.map((item, index) => ({
     params: { id: String(index + 1) },
-    props: { item },
+    props: { item, mode: "practice" as "practice" | "assessment" | "stimulus" },
   }));
+  const shared = new Set<string>();
+  for (const [index, item] of fixed.entries())
+    if (item.stimulus && item.row.stimulus) {
+      normal.push({
+        params: { id: "exam-" + (index + 1) },
+        props: { item, mode: "assessment" },
+      });
+      const key = keyText(item.row.stimulus);
+      if (!shared.has(key)) {
+        shared.add(key);
+        normal.push({
+          params: { id: "shared-" + (index + 1) },
+          props: { item, mode: "stimulus" },
+        });
+      }
+    }
+  return normal;
 }) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { item } = Astro.props;
+const { item, mode } = Astro.props;
 const { t } = await localize(Astro.url.pathname);
 const stimulus = item.stimulus;
 ---
@@ -34,9 +51,13 @@ const stimulus = item.stimulus;
     </title></head
   >
   <body>
-    <main data-bank-fragment={keyText(item.row.key)}>
+    <main
+      data-bank-fragment={keyText(
+        mode === "stimulus" ? item.row.stimulus! : item.row.key,
+      )}
+    >
       {
-        stimulus && (
+        stimulus && mode !== "assessment" && (
           <section lang={stimulus.locale} dir={direction(stimulus.locale)}>
             <h2>{stimulus.title}</h2>
             <Blocks
@@ -54,25 +75,26 @@ const stimulus = item.stimulus;
         )
       }
       {
-        item.prompts.map(({ prompt, ...data }) => (
-          <section
-            data-bank-variant={JSON.stringify(data)}
-            lang={data.locale}
-            dir={direction(data.locale)}
-          >
-            <Blocks
-              nodes={
-                renderBlocks(prompt, data.format, "question-" + data.locale)
-                  .blocks
-              }
-              {t}
-              label={data.title}
-            />
-          </section>
-        ))
+        mode !== "stimulus" &&
+          item.prompts.map(({ prompt, ...data }) => (
+            <section
+              data-bank-variant={JSON.stringify(data)}
+              lang={data.locale}
+              dir={direction(data.locale)}
+            >
+              <Blocks
+                nodes={
+                  renderBlocks(prompt, data.format, "question-" + data.locale)
+                    .blocks
+                }
+                {t}
+                label={data.title}
+              />
+            </section>
+          ))
       }
-      <SourceList sources={item.sources} />
-      {item.media.map((asset) => <Media {asset} {t} />)}
+      {mode !== "stimulus" && <SourceList sources={item.sources} />}
+      {mode !== "stimulus" && item.media.map((asset) => <Media {asset} {t} />)}
     </main>
   </body>
 </html>

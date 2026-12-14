@@ -21,3 +21,7 @@
 ## DEV-08 재검토
 
 2026-12-14 JST에 npm 레지스트리를 다시 조회했다. Astro 7.5.1의 `svgo ^4.1.0`, SVGO 4.1.0의 `css-what ^7.0.0`과 `css-select ^6.0.0`, css-select 7.0.0의 `css-what ^8.0.0`을 확인했다. 수정판 css-what 8.1.0의 호환 경로는 확인되지 않았다. 기존 중간 등급 공지 3건이 남아 있어 강제 교체 없이 사용자 SVG와 SVG 최적화 비활성 상태를 유지한다. DEV-08 해설의 도형은 검증된 좌표 자료로 생성한다. [SVG 계약](../media/engine.md) · [채점 파일 검증](../grading/engine.md)
+
+## DEV-11 재검토
+
+2026-12-14 JST에 npm 메타데이터에서 SVGO 최신 버전 4.1.0, `css-what ^7.0.0` 및 `css-select ^6.0.0`을 확인했다. 세 공지의 수정판은 모두 8.1.0이다. SVG 사용자 입력과 최적화 경로는 비활성 상태다. 시험은 해시로 검증한 기존 정적 문항·해설과 이전에 승인된 좌표 자료만 사용한다. [SVGO 메타데이터](https://registry.npmjs.org/svgo/latest) · [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff)

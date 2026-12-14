@@ -97,6 +97,10 @@ export const productConfig = ({
                 entrypoint: "./src/progress/ReviewBenchmark.astro",
               });
               injectRoute({
+                pattern: "/planning-check/",
+                entrypoint: "./src/progress/PlanningBenchmark.astro",
+              });
+              injectRoute({
                 pattern: "/grading-bank/feedback/[id]",
                 entrypoint: "./src/assessment/Feedback.astro",
               });
@@ -114,6 +118,10 @@ export const productConfig = ({
               injectRoute({
                 pattern: prefix + "/my-learning/[...view]",
                 entrypoint: "./src/progress/Management.astro",
+              });
+              injectRoute({
+                pattern: prefix + "/my-learning/planning/[...planning]",
+                entrypoint: "./src/progress/Planning.astro",
               });
               injectRoute({
                 pattern: prefix + "/my-learning/mistakes/",

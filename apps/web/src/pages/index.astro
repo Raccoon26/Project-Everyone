@@ -24,6 +24,16 @@ const { t, href } = await localize(Astro.url.pathname);
       <p class="ds-meta">{t("homeIntro")}</p>
       <a href={href(paths.settings)}>{t("settingsTitle")}</a>
     </div>
+    <div data-progress-home data-progress-base={href("/my-learning/")} hidden>
+      <a
+        class="ds-button"
+        data-progress-recent
+        href={href("/my-learning/resume/")}>{t("pgResume")}</a
+      >
+    </div>
     <CatalogView entries={courseEntries} mode="courses" path={paths.home} />
   </div>
 </ProductShell>
+<script>
+  import "../progress/home.ts";
+</script>

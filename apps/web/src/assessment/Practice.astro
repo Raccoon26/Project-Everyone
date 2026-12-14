@@ -8,10 +8,11 @@ import {
 import "../learning/reader.css";
 import "./practice.css";
 import GradingPanel from "./GradingPanel.astro";
+import { progressLabels } from "../progress/labels.ts";
 
 declare const __GRADING_REVIEW__: boolean;
 
-const { t, locale } = await localize(Astro.url.pathname);
+const { t, locale, href } = await localize(Astro.url.pathname);
 const types = {
   choice: t("qbChoice"),
   multiple: t("qbMultiple"),
@@ -74,10 +75,18 @@ const filters: [string, string][] = [
     data-question-practice
     data-labels={JSON.stringify(labels)}
     data-locale={locale}
+    data-progress-labels={JSON.stringify(progressLabels(t))}
   >
     <h1><bdi>{t("qbTitle")}</bdi></h1>
     <p class="lr-preview-label"><bdi>{t("lrReviewSample")}</bdi></p>
-    <p><bdi>{t("qbDraftNotice")}</bdi></p>
+    <p><bdi>{t("pgPrivacy")}</bdi></p>
+    <div class="ds-flex">
+      <a href={href("/my-learning/")}>{t("dashboard")}</a>
+      <button data-pg-practice-resume class="ds-button" type="button" hidden
+        >{t("pgDraft")}</button
+      >
+    </div>
+    <p role="status" class="ds-meta" data-pg-practice-status></p>
     {
       __GRADING_REVIEW__ && (
         <p>

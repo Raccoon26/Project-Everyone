@@ -1,0 +1,480 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import {
+  getLearningCatalog,
+  learningReviewReplacements,
+} from "../learning/data.ts";
+import { suffix } from "../../../../packages/learning-engine/src/catalog.ts";
+import { identity } from "../../../../packages/content-schema/src/model.ts";
+import {
+  managedPath,
+  progressPages,
+  progressLabels,
+  type ProgressPage,
+} from "./labels.ts";
+import "./progress.css";
+export const getStaticPaths = (() =>
+  (Object.keys(progressPages) as ProgressPage[]).map((page) => ({
+    params: { view: page === "overview" ? undefined : page },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { page } = Astro.props;
+const { t, href, locale, prefix } = await localize(Astro.url.pathname);
+const learning = await getLearningCatalog();
+const recovery = Object.fromEntries(
+  learningReviewReplacements.flatMap(({ from }) =>
+    learning?.isWithdrawn(from) && learning.replacement(from)
+      ? [
+          [
+            identity(from),
+            "/learn/recovery/" + suffix(from) + "-" + from.revision + "/",
+          ],
+        ]
+      : [],
+  ),
+);
+const edit = ["notes", "bookmarks", "goals"].includes(page);
+const filtering = [
+  "history",
+  "statistics",
+  "grades",
+  "bookmarks",
+  "notes",
+  "goals",
+  "data",
+].includes(page);
+const title = page === "overview" ? t("dashboard") : t(progressPages[page]);
+const crumbs = [
+  {
+    label: t("dashboard"),
+    href: page === "overview" ? undefined : managedPath("overview"),
+  },
+  ...(page === "overview" ? [] : [{ label: title }]),
+];
+---
+
+<ProductShell {title} layout="dashboard" current="/my-learning/" {crumbs}>
+  <aside slot="sidebar" class="pg-sidebar">
+    <nav aria-label={t("dashboard")}>
+      <ul role="list">
+        {
+          (
+            Object.entries(progressPages) as [
+              ProgressPage,
+              (typeof progressPages)[ProgressPage],
+            ][]
+          ).map(([section, key]) => (
+            <li>
+              <a
+                href={href(managedPath(section))}
+                aria-current={page === section ? "page" : undefined}
+              >
+                {t(key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </aside>
+  <div
+    class="pg-content"
+    data-progress-dashboard={page}
+    data-progress-labels={JSON.stringify(progressLabels(t))}
+    data-progress-locale={locale}
+    data-progress-recovery={JSON.stringify(recovery)}
+    data-progress-prefix={prefix}
+  >
+    <header class="portal-title">
+      <h1>{title}</h1><p class="ds-meta">{t("pgPrivacy")}</p>
+    </header>
+    <noscript><p>{t("pgNoScript")}</p></noscript>
+    <p role="status" aria-live="polite" data-pg-status hidden></p>
+    <section data-pg-interactive hidden>
+      {
+        filtering && (
+          <form class="pg-controls" data-pg-filter>
+            {(page === "statistics" ||
+              page === "history" ||
+              page === "grades" ||
+              page === "data") && (
+              <>
+                <label>
+                  {t("pgPeriod")}
+                  <select name="period" class="ds-control">
+                    {[
+                      "today",
+                      "recentWeek",
+                      "week",
+                      "recentMonth",
+                      "month",
+                      "year",
+                      "all",
+                      "range",
+                    ].map((period, i) => (
+                      <option
+                        value={period}
+                        selected={
+                          period ===
+                          (page === "statistics" ? "recentWeek" : "all")
+                        }
+                      >
+                        {t(
+                          (
+                            [
+                              "pgToday",
+                              "pg7",
+                              "pgWeek",
+                              "pg30",
+                              "pgMonth",
+                              "pgYear",
+                              "pgAll",
+                              "pgCustom",
+                            ] as const
+                          )[i]!,
+                        )}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t("pgFrom")}
+                  <input type="date" name="from" class="ds-control" />
+                </label>
+                <label>
+                  {t("pgTo")}
+                  <input type="date" name="to" class="ds-control" />
+                </label>
+              </>
+            )}
+            <label>
+              {t("pgFacet")}
+              <select name="field" class="ds-control">
+                {Object.entries({
+                  "": "pgAny",
+                  discipline: "pgDiscipline",
+                  topic: "pgTopic",
+                  course: "pgCourse",
+                  unit: "pgUnit",
+                  level: "pgLevel",
+                  difficulty: "pgDifficulty",
+                  type: "pgType",
+                  curriculum: "pgCurriculum",
+                  exam: "pgExam",
+                  country: "pgCountry",
+                  subdivision: "pgSubdivision",
+                  state: "pgState",
+                  status: "pgResult",
+                  tag: "pgTag",
+                  folder: "pgFolder",
+                } as const).map(([field, key]) => (
+                  <option value={field}>{t(key)}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t("pgLookup")}
+              <input
+                name="value"
+                maxlength="100"
+                class="ds-control"
+                list="pg-facets"
+              />
+            </label>
+            <datalist id="pg-facets" data-pg-facets />
+            {(page === "notes" || page === "bookmarks") && (
+              <label>
+                {t("sort")}
+                <select name="sort" class="ds-control">
+                  <option value="recent">{t("pgRecent")}</option>
+                  <option value="oldest">{t("pgStart")}</option>
+                </select>
+              </label>
+            )}
+            {page !== "statistics" && page !== "data" && (
+              <label>
+                {t("pgSearch")}
+                <input
+                  name="term"
+                  type="search"
+                  maxlength="64"
+                  class="ds-control"
+                />
+              </label>
+            )}
+            <button type="submit" class="ds-button">
+              {t("search")}
+            </button>
+          </form>
+        )
+      }
+      {
+        page === "calendar" && (
+          <div class="pg-controls">
+            <label>
+              {t("pgMonth")}
+              <input type="month" class="ds-control" data-pg-month />
+            </label>
+          </div>
+        )
+      }
+      {
+        edit && (
+          <details class="pg-editor" data-pg-editor>
+            <summary>
+              {t("pgEdit")} · {title}
+            </summary>
+            <form data-pg-personal class="pg-controls">
+              <label>
+                {t("pgTitle")}
+                <input
+                  name="title"
+                  class="ds-control"
+                  required
+                  maxlength="160"
+                />
+              </label>
+              {page === "notes" && (
+                <label class="pg-wide">
+                  {t("pgBody")}
+                  <textarea
+                    name="body"
+                    rows="6"
+                    maxlength="24000"
+                    class="ds-control"
+                  />
+                </label>
+              )}
+              {page !== "goals" && (
+                <>
+                  <label>
+                    {t("pgReference")}
+                    <input name="content" class="ds-control" maxlength="100" />
+                  </label>
+                  <label>
+                    {t("pgRevision")}
+                    <input
+                      name="revision"
+                      type="number"
+                      min="1"
+                      value="1"
+                      class="ds-control"
+                    />
+                  </label>
+                  <label>
+                    {t("pgTags")}
+                    <input name="tags" class="ds-control" maxlength="400" />
+                  </label>
+                  {page === "bookmarks" && (
+                    <label>
+                      {t("pgFolder")}
+                      <input name="folder" class="ds-control" maxlength="40" />
+                    </label>
+                  )}
+                </>
+              )}
+              {page === "goals" && (
+                <>
+                  <label>
+                    {t("pgMetric")}
+                    <select name="metric" class="ds-control">
+                      {Object.entries({
+                        time: "pgActiveMinutes",
+                        attempts: "pgAttempts",
+                        units: "pgCompleted",
+                        course: "pgCourse",
+                        discipline: "pgDiscipline",
+                        level: "pgLevel",
+                        exam: "pgExam",
+                        custom: "pgCustom",
+                      } as const).map(([value, key]) => (
+                        <option {value}>{t(key)}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    {t("pgPeriod")}
+                    <select name="period" class="ds-control">
+                      <option value="day">{t("pgToday")}</option>
+                      <option value="week">{t("pgWeek")}</option>
+                      <option value="month">{t("pgMonth")}</option>
+                      <option value="range">{t("pgCustom")}</option>
+                    </select>
+                  </label>
+                  <label>
+                    {t("pgFrom")}
+                    <input type="date" name="from" class="ds-control" />
+                  </label>
+                  <label>
+                    {t("pgTo")}
+                    <input type="date" name="to" class="ds-control" />
+                  </label>
+                  <label>
+                    {t("pgTarget")}
+                    <input
+                      type="number"
+                      name="target"
+                      min="1"
+                      max="10000000"
+                      value="1"
+                      required
+                      class="ds-control"
+                    />
+                  </label>
+                  <label>
+                    {t("pgActive")}
+                    <input type="checkbox" name="active" checked />
+                  </label>
+                  <label>
+                    {t("pgDone")}
+                    <input type="checkbox" name="checked" />
+                  </label>
+                </>
+              )}
+              <label>
+                {t("pgDiscipline")}
+                <input
+                  name="discipline"
+                  list="pg-disciplines"
+                  class="ds-control"
+                />
+              </label>
+              <label>
+                {t("pgCourse")}
+                <input name="course" class="ds-control" maxlength="100" />
+              </label>
+              <label>
+                {t("pgUnit")}
+                <input name="unit" class="ds-control" maxlength="100" />
+              </label>
+              {page === "goals" && (
+                <>
+                  <label>
+                    {t("pgExam")}
+                    <input name="exam" class="ds-control" maxlength="100" />
+                  </label>
+                  <label>
+                    {t("pgLevel")}
+                    <input
+                      type="number"
+                      min="0"
+                      max="9"
+                      name="level"
+                      class="ds-control"
+                    />
+                  </label>
+                </>
+              )}
+              <datalist id="pg-disciplines" data-pg-disciplines />
+              <div class="ds-flex pg-wide">
+                <button type="submit" class="ds-button ds-button--primary">
+                  {t("pgSave")}
+                </button>
+                <button type="reset" class="ds-button">
+                  {t("pgClear")}
+                </button>
+              </div>
+            </form>
+          </details>
+        )
+      }
+      {
+        page === "data" && (
+          <div class="pg-stack">
+            <section>
+              <h2>{t("pgBackup")}</h2>
+              <p>
+                {t("pgBackupHelp")} {t("pgBackupPlain")}
+              </p>
+              <div class="ds-flex">
+                <>
+                  <label>
+                    {t("pgLookup")}
+                    <select class="ds-control" data-pg-export-scope>
+                      <>
+                        <option value="all">{t("pgAll")}</option>
+                        <option value="bookmarks">
+                          {t("pgBookmarksOnly")}
+                        </option>
+                        <option value="personal">{t("pgPrivateOnly")}</option>
+                      </>
+                    </select>
+                  </label>
+                  <button type="button" class="ds-button" data-pg-export>
+                    {t("pgBackup")}
+                  </button>
+                </>
+                <button type="button" class="ds-button" data-pg-csv>
+                  {t("pgCsv")}
+                </button>
+              </div>
+            </section>
+            <section>
+              <h2>{t("pgBackupFile")}</h2>
+              <div class="pg-controls">
+                <label>
+                  {t("pgBackupFile")}
+                  <input
+                    type="file"
+                    data-pg-file
+                    accept=".jsonl,.ndjson,application/x-ndjson"
+                  />
+                </label>
+                <button type="button" class="ds-button" data-pg-preview>
+                  {t("pgPreview")}
+                </button>
+                <button type="button" class="ds-button" data-pg-cancel hidden>
+                  {t("pgCancel")}
+                </button>
+              </div>
+              <p data-pg-preview-info />
+              <div class="ds-flex" data-pg-import-options hidden>
+                <button type="button" class="ds-button" data-pg-merge>
+                  {t("pgMerge")}
+                </button>
+                <button type="button" class="ds-button" data-pg-replace>
+                  {t("pgReplace")}
+                </button>
+              </div>
+            </section>
+            <section>
+              <h2>{t("pgErase")}</h2>
+              <label>
+                <input type="checkbox" data-pg-reset-settings />{" "}
+                {t("pgSettingsReset")}
+              </label>
+              <div class="ds-flex">
+                <button class="ds-button" data-pg-delete-scope type="button">
+                  {t("pgEraseScope")}
+                </button>
+                <button class="ds-button" data-pg-reset type="button">
+                  {t("pgErase")}
+                </button>
+              </div>
+            </section>
+          </div>
+        )
+      }
+      <div data-pg-view></div>
+      <nav
+        data-pg-pager
+        aria-label={t("availableNavigation")}
+        class="ds-flex"
+        hidden
+      >
+        <button type="button" class="ds-button" data-pg-first
+          >{t("pgStart")}</button
+        >
+        <button type="button" class="ds-button" data-pg-next
+          >{t("pgMore")}</button
+        >
+      </nav>
+    </section>
+  </div>
+</ProductShell>
+<script>
+  import "./management.ts";
+</script>

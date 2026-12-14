@@ -1,4 +1,13 @@
 import { setupAudio } from "../learning/audio-client.ts";
+import {
+  practiceContext,
+  practiceProgress,
+  type StudyState,
+} from "../progress/practice.ts";
+import { notice } from "../progress/local.ts";
+import type { ProgressMessages } from "../progress/labels.ts";
+import type { RecordOf } from "../../../../packages/progress-engine/src/model.ts";
+import { sameData } from "../../../../packages/progress-engine/src/progress.ts";
 import type {
   BankCatalog,
   IndexPage,
@@ -133,6 +142,13 @@ async function init(root: HTMLElement) {
     element<HTMLSelectElement>(form, `[name="${name}"]`);
   const start = element<HTMLButtonElement>(form, 'button[type="submit"]');
   const catalog = await data<BankCatalog>();
+  const pLabels = JSON.parse(root.dataset.progressLabels!) as ProgressMessages;
+  const pStatus = element(root, "[data-pg-practice-status]");
+  const restoreButton = element<HTMLButtonElement>(
+    root,
+    "[data-pg-practice-resume]",
+  );
+  const persisted = practiceProgress(pStatus, pLabels, catalog.release);
   const gradingPanel = root.querySelector<HTMLElement>("[data-grading-panel]");
   const grading =
     gradingPanel && catalog.asOf
@@ -142,6 +158,45 @@ async function init(root: HTMLElement) {
           locale,
           speed: labels.speed!,
           unavailable: labels.mediaPending!,
+          regradeLabel: pLabels.pgUpdates,
+          onEvaluationStart: () => {
+            persisted.started();
+          },
+          onChange: () => remember(),
+          onEvaluation: (session, position, result) => {
+            const item = items[position];
+            if (!item) return;
+            const facets =
+              item.kind === "fixed"
+                ? item.row.facets
+                : resolveRule(item)?.facets;
+            const context = practiceContext(
+              facets,
+              session,
+              viewed.get(position),
+            );
+            const applied = result.applied;
+            if (applied) {
+              context.curriculum = applied.curriculum ?? context.curriculum;
+              context.exam = applied.exam ?? context.exam;
+              context.year = applied.year;
+              context.country =
+                applied.scope.kind === "international"
+                  ? undefined
+                  : applied.scope.country;
+              context.subdivision =
+                applied.scope.kind === "subdivision"
+                  ? applied.scope.subdivision
+                  : undefined;
+            }
+            return persisted.evaluation(
+              session,
+              position,
+              result,
+              context,
+              studyState(),
+            );
+          },
         })
       : undefined;
   const viewed = new Map<number, Prompt>();
@@ -163,8 +218,35 @@ async function init(root: HTMLElement) {
   let generation = 0;
   let request = 0;
   let prompt: Prompt | undefined;
+  let sessionPage = 1;
   const choicesHaveBeenSet = new Set<number>();
   const desired = () => select("locale").value || locale;
+  const studyState = (): StudyState =>
+    grading?.persistedState() ?? { hints: [], revealed: [], policies: [] };
+  function activeContext() {
+    const item = items[current];
+    return activeSession
+      ? practiceContext(
+          item?.kind === "fixed"
+            ? item.row.facets
+            : item && resolveRule(item)?.facets,
+          activeSession,
+          prompt,
+        )
+      : {};
+  }
+  function remember(immediate = false) {
+    if (activeSession && items[current])
+      persisted.draft(
+        activeSession,
+        activeContext(),
+        sessionPage,
+        current,
+        choicesHaveBeenSet,
+        studyState(),
+        immediate,
+      );
+  }
   function fill(name: string, values: Map<string, string>, blank = true) {
     const control = select(name);
     const previousValue = control.value;
@@ -430,6 +512,7 @@ async function init(root: HTMLElement) {
       storeResponse(activeSession, current, prompt, response),
     );
     updateSteps();
+    remember();
   }
   async function open(position: number) {
     if (!activeSession || !items[position] || activeSession.state !== "active")
@@ -490,6 +573,12 @@ async function init(root: HTMLElement) {
         ? shuffle(ids, (activeSession.selection.seed + position) >>> 0)
         : ids;
       choicesHaveBeenSet.add(position);
+    } else {
+      const available = (loaded.choices ?? []).map(({ id }) => id).sort();
+      if (!sameData(available, [...exact.choiceOrder].sort()))
+        throw new Error("Saved choices changed");
+      if (exact.response)
+        storeResponse(activeSession, position, loaded, exact.response);
     }
     promptPane.replaceChildren(pane);
     setupAudio(pane, { speed: labels.speed, unavailable: labels.mediaPending });
@@ -510,6 +599,7 @@ async function init(root: HTMLElement) {
     fieldset.disabled = false;
     submit.disabled = false;
     review.disabled = false;
+    remember(true);
   }
   function failed() {
     setText(status, "unavailable");
@@ -542,6 +632,8 @@ async function init(root: HTMLElement) {
     if (!activeSession || !prompt) return;
     capture();
     activeSession.state = "submitted";
+    remember(true);
+    persisted.stop();
     confirm.hidden = true;
     fieldset.disabled = true;
     for (const node of [
@@ -564,6 +656,8 @@ async function init(root: HTMLElement) {
     status.focus();
   });
   reset.addEventListener("click", () => {
+    if (activeSession?.state === "active") remember(true);
+    persisted.stop();
     generation++;
     grading?.reset();
     viewed.clear();
@@ -612,18 +706,8 @@ async function init(root: HTMLElement) {
               },
         ),
       );
-      steps.replaceChildren();
-      for (const [index] of items.entries()) {
-        const button = create("button", format.format(index + 1));
-        button.type = "button";
-        button.className = "ds-button";
-        button.addEventListener("click", () => {
-          void open(index).catch(failed);
-        });
-        steps.append(button);
-      }
-      form.hidden = true;
-      sessionPane.hidden = false;
+      sessionPage = Math.max(1, Number(select("page").value) || 1);
+      showSession(activeSession);
       status.textContent =
         items.length < filters.count
           ? message("shortage", {
@@ -638,8 +722,110 @@ async function init(root: HTMLElement) {
         start.disabled = false;
       });
   });
+  function showSession(session: Session, restored?: RecordOf<"draft">) {
+    steps.replaceChildren();
+    for (const [index] of items.entries()) {
+      const button = create("button", format.format(index + 1));
+      button.type = "button";
+      button.className = "ds-button";
+      button.addEventListener("click", () => void open(index).catch(failed));
+      steps.append(button);
+    }
+    form.hidden = true;
+    sessionPane.hidden = false;
+    restoreButton.hidden = true;
+    persisted.tracking(session, activeContext, () => current, restored);
+  }
+  async function restoreDraft(id?: string) {
+    const saved = await persisted.find(id);
+    if (!saved) {
+      notice(pStatus, pLabels, "pgDraftChanged");
+      return;
+    }
+    const snapshot = saved.session;
+    if (
+      snapshot.selection.discipline &&
+      !catalog.indices[snapshot.selection.discipline]
+    )
+      throw new Error("Archived group");
+    select("discipline").value = snapshot.selection.discipline ?? "";
+    await load(true);
+    if (
+      !Array.from(select("page").options).some(
+        ({ value }) => value === String(saved.page),
+      )
+    )
+      throw new Error("Archived question bank page");
+    select("page").value = String(saved.page);
+    await load(false);
+    const { generate } =
+      await import("../../../../packages/assessment-engine/src/generate.ts");
+    const restored = await Promise.all(
+      snapshot.entries.map(async (entry) => {
+        if (!entry.replay) {
+          const row = catalogPage.fixed.find((item) =>
+            sameKey(item.key, entry.key),
+          );
+          if (!row) throw new Error("Archived fixed question");
+          return { kind: "fixed" as const, row };
+        }
+        const rule = catalogPage.rules.find(({ key }) =>
+          sameKey(key, entry.replay!.rule),
+        );
+        if (!rule) throw new Error("Archived generator");
+        const instance = await generate(rule, entry.replay.seed);
+        if (
+          !sameData(instance.replay, entry.replay) ||
+          !sameKey(instance.prompt.key, entry.key)
+        )
+          throw new Error("Changed generator");
+        return {
+          kind: "generated" as const,
+          prompt: instance.prompt,
+          replay: instance.replay,
+        };
+      }),
+    );
+    grading?.reset();
+    viewed.clear();
+    grading?.restoreState({
+      hints: saved.hints,
+      revealed: saved.revealed ?? [],
+      policies: saved.policies ?? [],
+    });
+    choicesHaveBeenSet.clear();
+    for (const entry of saved.visited) choicesHaveBeenSet.add(entry);
+    items = restored;
+    sessionPage = saved.page;
+    activeSession = snapshot;
+    current = saved.index;
+    prompt = undefined;
+    select("locale").value = snapshot.selection.locale ?? "";
+    showSession(snapshot, saved);
+    await open(saved.index);
+  }
   await load(true);
   form.hidden = false;
+  const requested = url.searchParams.get("resume");
+  if (requested && /^[0-9a-f-]{36}$/iu.test(requested)) {
+    void restoreDraft(requested).catch(() =>
+      notice(pStatus, pLabels, "pgDraftChanged"),
+    );
+  } else {
+    void persisted
+      .find()
+      .then((draft) => {
+        restoreButton.hidden = !draft;
+      })
+      .catch(() => notice(pStatus, pLabels, "pgFailure"));
+  }
+  restoreButton.addEventListener(
+    "click",
+    () =>
+      void restoreDraft().catch(() =>
+        notice(pStatus, pLabels, "pgDraftChanged"),
+      ),
+  );
 }
 
 for (const root of document.querySelectorAll<HTMLElement>(

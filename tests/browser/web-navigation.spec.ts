@@ -187,7 +187,14 @@ test("404, excluded routes, malformed filters and pending links report real stat
       .getByRole("link", { name: title })
       .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-    await expect(page.locator(".ds-notice")).toContainText("준비 중");
+    if (title === "나의 학습방") {
+      await expect(page.locator("[data-pg-interactive]")).toBeVisible();
+      await expect(page.locator(".pg-list").first()).toContainText(
+        "학습 기록이 아직 없습니다.",
+      );
+    } else {
+      await expect(page.locator(".ds-notice")).toContainText("준비 중");
+    }
     await expect(page.locator("[data-ad-slot]")).toHaveCount(0);
   }
   await page.getByRole("link", { name: "로그인", exact: true }).click();

@@ -14,7 +14,7 @@ const emitted = readdirSync(productRoot, {
       .join("/"),
   );
 const forbidden =
-  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|learn\/recovery)(?:[/.]|$)/i;
+  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|progress-check|learn\/recovery)(?:[/.]|$)/i;
 assert(
   !emitted.some((file) => forbidden.test(file)),
   "Internal routes or fixtures in the public build",

@@ -87,3 +87,9 @@ pnpm preview:learning
 `pnpm build:question-review`를 실행한 뒤 `pnpm preview:questions`에서 합성 문제를 선택하고 답안을 입력할 수 있습니다. 검토 경로는 `/en/practice/` 또는 `/ko/practice/`입니다. [등록·개정·출제 계약](docs/questions/engine.md) · [실증 및 검증 보고서](docs/dev-07-report.md)
 
 DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-review` 뒤 `pnpm preview:grading`으로 루프백 서버를 시작하고 `/ko/practice/`를 연다. 정책·정답 등록과 지원 범위는 [채점 엔진 계약](docs/grading/engine.md), 정확성·성능·접근성 결과는 [DEV-08 보고서](docs/dev-08-report.md)에 기록한다.
+
+## DEV-09 개인 학습 기록
+
+제품의 `/my-learning/`에서 비회원 기록, 통계, 달력, 북마크, 노트, 목표와 기기 내 백업을 관리한다. 합성 교재와 문제를 직접 풀어 저장을 검토하려면 `pnpm build:grading-review` 및 `pnpm preview:grading`을 실행한다. 읽기와 문제 풀이 뒤 같은 주소의 [개인 학습방](http://127.0.0.1:4328/en/my-learning/)을 연다.
+
+[저장·평가 정책](docs/progress/architecture.md) · [사용 및 백업](docs/progress/data.md) · [DEV-09 검증](docs/dev-09-report.md)

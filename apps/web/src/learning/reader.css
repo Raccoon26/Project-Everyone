@@ -214,3 +214,75 @@
     }
   }
 }
+
+@layer learning {
+  .lr-math-scroll {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    padding: 0.5rem;
+  }
+
+  .lr-math-inline {
+    display: inline-block;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+  }
+
+  .lr-code {
+    margin-inline: 0;
+    min-inline-size: 0;
+  }
+
+  @media print {
+    .lr-math-scroll,
+    .lr-code pre {
+      overflow: visible;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@layer learning {
+  .lr-visual,
+  .lr-media img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  .lr-visual {
+    inline-size: min(100%, 42rem);
+  }
+
+  .lr-media audio {
+    inline-size: min(100%, 32rem);
+  }
+
+  .lr-transcript {
+    white-space: pre-wrap;
+  }
+
+  .lr-media-image {
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  @media print {
+    .lr-media audio {
+      display: none;
+    }
+    .lr-media img,
+    .lr-visual,
+    .lr-media figcaption {
+      break-inside: avoid;
+    }
+  }
+}
+
+.lr-article:has([data-reader-pronunciation]:not(:checked))
+  .lr-pronunciation
+  rt {
+  display: none;
+}

@@ -38,7 +38,7 @@ export default defineConfig({
     })),
     ...browsers.map((browserName) => ({
       name: "learning-" + browserName,
-      testMatch: "**/learning.spec.ts",
+      testMatch: ["**/learning.spec.ts", "**/media.spec.ts"],
       use: { browserName, locale: "en-US", baseURL: baseURL(4) },
     })),
   ],

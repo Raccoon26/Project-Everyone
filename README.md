@@ -77,3 +77,7 @@ pnpm preview:learning
 [로컬 교과서 검토](http://127.0.0.1:4326/en/learn/)에서 장·절·단원, 설명 수준, 단계별 풀이·대체 풀이, 이전/다음, 이중 언어와 인쇄를 확인한다. 제품의 `/learn/`은 정식 교과서 공개 0건 상태를 안내한다. 검토 출력은 별도 로컬 경로에 생성한다.
 
 [아키텍처](docs/learning/architecture.md) · [콘텐츠 등록](docs/learning/writing.md) · [대표 화면과 접근성](docs/learning/verification.md) · [성능 실측](docs/learning/performance.md) · [DEV-05 보고서](docs/dev-05-report.md) · [전 학문 영구 요구사항](docs/content/all-disciplines.md)
+
+## DEV-06 학습 미디어
+
+`pnpm build:learning-review`와 `pnpm preview:learning`으로 합성 미디어 검토를 실행한다. 검토 교재의 `/en/courses/reader-media/textbook/`에서 수식·그림·차트·지도·연대표·음성과 읽기 보조 표시를 확인할 수 있다. [미디어 등록 및 안전성](docs/media/engine.md) · [DEV-06 검증 보고서](docs/dev-06-report.md)

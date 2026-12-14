@@ -1,4 +1,5 @@
 ---
+import Formula from "./Formula.astro";
 import type { Block } from "../../../../packages/learning-engine/src/blocks.ts";
 import type { Translate } from "../../../../packages/localization/src/messages.ts";
 interface Props {
@@ -38,13 +39,26 @@ const { nodes, t, label } = Astro.props;
           </span>
         );
       case "code":
-        return <pre tabindex="0" dir="ltr" set:text={node.value} />;
-      case "formula":
         return (
-          <figure class="lr-formula">
-            <figcaption>{t("lrFormulaSource")}</figcaption>
-            <pre dir="ltr" tabindex="0" set:text={node.value} />
+          <figure class="lr-code">
+            {node.language && (
+              <figcaption dir="ltr">{node.language}</figcaption>
+            )}
+            <pre tabindex="0" dir="ltr" set:text={node.value} />
           </figure>
+        );
+      case "formula":
+        return <Formula value={node.value} inline={node.inline} {t} />;
+      case "ruby":
+        return (
+          <ruby class="lr-pronunciation">
+            {node.base}
+            <rp> (</rp>
+            <>
+              <rt>{node.reading}</rt>
+              <rp>)</rp>
+            </>
+          </ruby>
         );
       case "media":
         return (

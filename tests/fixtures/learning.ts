@@ -16,7 +16,9 @@ export const reviewRelease = {
   channel: "test",
 } as const;
 
-export function textbookFixture() {
+export function textbookFixture(
+  extraRecords?: (disciplines: Registry["records"]) => Registry["records"],
+) {
   const disciplines = [
     ...foundation.disciplines,
     { id: "discipline:23", name: "Systems of classification" },
@@ -742,7 +744,10 @@ export function textbookFixture() {
     longUnit,
     added,
   ];
-  const fixture: Registry = reviewed(accepted, true);
+  const fixture: Registry = reviewed(
+    [...accepted, ...(extraRecords?.(disciplines) ?? [])],
+    true,
+  );
   fixture.locales.push("ar");
   fixture.records.push(
     { ...withdrawn, state: "WITHDRAWN" },

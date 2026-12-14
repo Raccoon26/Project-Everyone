@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { audioFile, chart, drawing, rasterFile, timeline } from "./media.ts";
 
 export const contentId = z
   .string()
@@ -285,14 +286,18 @@ export const models = {
       answer: ref(["answer"]),
       hint: ref(["hint"]),
       grading: ref(["gradingContract"], 0, 1),
+      media,
     },
   ),
   answer: contract(
     { response: text },
-    { explanation: ref(["answerExplanation"], 0, 1) },
+    { explanation: ref(["answerExplanation"], 0, 1), media },
   ),
-  answerExplanation: contract(prose),
-  hint: contract({ clue: text, order: z.number().int().nonnegative() }),
+  answerExplanation: contract(prose, { media }),
+  hint: contract(
+    { clue: text, order: z.number().int().nonnegative() },
+    { media },
+  ),
   assessment: contract(
     { version: revision, instructions: text },
     { question: ref(["question"], 1), rubric: ref(["rubric"], 0, 1) },
@@ -346,23 +351,44 @@ export const models = {
   image: contract({
     ...illustration,
     format: z.enum(["png", "jpeg", "webp", "avif"]),
+    file: rasterFile.optional(),
+    description: text.optional(),
   }),
   audio: contract({
     title: short,
     transcript: text,
     seconds: z.number().positive(),
+    file: audioFile.optional(),
+    dialect: short.optional(),
     locator: httpsUrl.optional(),
   }),
-  diagram: contract({ ...illustration, description: text }),
+  diagram: contract({
+    ...illustration,
+    description: text,
+    drawing: drawing.optional(),
+    timeline: timeline.optional(),
+  }),
   chart: contract({
     alt: short,
+    caption: short.optional(),
+    plot: chart.optional(),
     series: z
       .array(z.strictObject({ label: short, values: z.array(z.number()) }))
       .min(1),
   }),
-  map: contract({ ...illustration, regionLabel: short }),
+  map: contract({
+    ...illustration,
+    regionLabel: short,
+    description: text.optional(),
+    drawing: drawing.optional(),
+    asOf: date.optional(),
+    coordinates: short.optional(),
+  }),
   mediaReference: contract(
-    { usage: short },
+    {
+      usage: short,
+      placement: z.enum(["prompt", "choice", "hint", "solution"]).optional(),
+    },
     { media: ref(["image", "audio", "diagram", "chart", "map"], 1, 1) },
   ),
   locale: contract({

@@ -1,3 +1,4 @@
+import { hasInvalidFormula } from "../../learning-engine/src/blocks.ts";
 import {
   identity,
   releaseSchema,
@@ -166,6 +167,19 @@ export function publication(
         target,
       );
       continue;
+    }
+    if (
+      release.channel === "public" &&
+      record.data.format === "markdown" &&
+      typeof record.data.body === "string" &&
+      hasInvalidFormula(record.data.body)
+    ) {
+      block(
+        "INVALID_FORMULA",
+        "data.body",
+        "Fix invalid or unsupported formula before publication",
+        target,
+      );
     }
     if (record.changedOn > release.asOf)
       block(

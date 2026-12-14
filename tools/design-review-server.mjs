@@ -23,6 +23,12 @@ const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
   ".js": "text/javascript",
+  ".png": "image/png",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".wav": "audio/wav",
+  ".json": "application/json; charset=utf-8",
 };
 
 function resolveAsset(root, input) {
@@ -75,13 +81,55 @@ export function createReviewServer(root = reviewRoot) {
     }
     try {
       const path = resolveAsset(root, request.url ?? "/");
-      if (!path) throw new Error("Static path unavailable");
+      if (
+        !path ||
+        (extname(path) === ".json" &&
+          (root !== learningReviewRoot ||
+            requestPath !== "/learning-media/manifest.json"))
+      )
+        throw new Error("Static path unavailable");
       const body = await readFile(path);
+      const headers = {
+        "Content-Type": mime[extname(path)],
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        ...(root === learningReviewRoot ? { "X-Robots-Tag": "noindex" } : {}),
+      };
+      if (extname(path) === ".wav") {
+        headers["Accept-Ranges"] = "bytes";
+        const range = request.headers.range;
+        if (range) {
+          const match = /^bytes=(\d+)-(\d*)$/.exec(range);
+          const start = match ? Number(match[1]) : NaN;
+          const end =
+            match && match[2]
+              ? Math.min(Number(match[2]), body.length - 1)
+              : body.length - 1;
+          if (
+            !Number.isSafeInteger(start) ||
+            !Number.isSafeInteger(end) ||
+            start > end
+          ) {
+            response
+              .writeHead(416, {
+                ...headers,
+                "Content-Range": `bytes */${body.length}`,
+              })
+              .end();
+            return;
+          }
+          response
+            .writeHead(206, {
+              ...headers,
+              "Content-Range": `bytes ${start}-${end}/${body.length}`,
+              "Content-Length": end - start + 1,
+            })
+            .end(body.subarray(start, end + 1));
+          return;
+        }
+      }
       response
-        .writeHead(200, {
-          "Content-Type": mime[extname(path)],
-          "Cache-Control": "no-store",
-        })
+        .writeHead(200, { ...headers, "Content-Length": body.length })
         .end(body);
     } catch {
       const segment = requestPath.split("/")[1] ?? "";

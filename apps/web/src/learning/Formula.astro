@@ -1,0 +1,35 @@
+---
+import { typesetFormula } from "../../../../packages/learning-engine/src/math.ts";
+import type { Translate } from "../../../../packages/localization/src/messages.ts";
+
+interface Props {
+  value: string;
+  inline?: boolean;
+  t: Translate;
+}
+const { value, inline, t } = Astro.props;
+const math = typesetFormula(value, !inline);
+---
+
+{
+  inline ? (
+    math ? (
+      <span class="lr-math-inline" dir="ltr" set:html={math} />
+    ) : (
+      <span class="lr-unsupported">
+        <code set:text={value} /> · {t("lrUnsupported")}
+      </span>
+    )
+  ) : (
+    <figure class="lr-formula">
+      {math && (
+        <div class="lr-math-scroll" tabindex="0" dir="ltr" set:html={math} />
+      )}
+      {!math && <p>{t("lrUnsupported")}</p>}
+      <details open={!math}>
+        <summary>{t("lrFormulaSource")}</summary>
+        <pre dir="ltr" tabindex="0" set:text={value} />
+      </details>
+    </figure>
+  )
+}

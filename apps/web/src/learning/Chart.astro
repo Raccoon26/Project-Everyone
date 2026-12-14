@@ -1,0 +1,188 @@
+---
+import type { z } from "zod";
+import type { chart } from "../../../../packages/content-schema/src/media.ts";
+import type { Translate } from "../../../../packages/localization/src/messages.ts";
+import { plot } from "../../../../packages/learning-engine/src/plot.ts";
+interface Props {
+  data: z.infer<typeof chart>;
+  description: string;
+  title: string;
+  t: Translate;
+}
+const { data, description, title, t } = Astro.props;
+const model = plot(data);
+const slices = data.style === "pie" ? (data.series[0]?.points ?? []) : [];
+const sum = slices.reduce((total, point) => total + (point.y ?? 0), 0);
+let offset = 0;
+const bars = data.style === "bar" || data.style === "histogram";
+const exact = new Intl.NumberFormat(Astro.currentLocale ?? "en", {
+  maximumSignificantDigits: 17,
+});
+const number = new Intl.NumberFormat(Astro.currentLocale ?? "en", {
+  maximumSignificantDigits: 5,
+});
+---
+
+<svg
+  class="lr-visual"
+  viewBox="0 0 352 214"
+  role="img"
+  aria-label={description}
+>
+  <title>{title}</title>
+  {
+    data.style === "pie" ? (
+      slices.map((point, index) => {
+        const fraction = (point.y ?? 0) / sum;
+        const angle = offset;
+        offset += fraction;
+        const radians = (angle + fraction / 2) * Math.PI * 2;
+        return (
+          <g>
+            <circle
+              cx="176"
+              cy="106"
+              r="68"
+              pathLength="1"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="46"
+              opacity={1 - (index % 4) * 0.14}
+              stroke-dasharray={`${Math.max(0, fraction - 0.002)} 1`}
+              stroke-dashoffset={-angle}
+              transform="rotate(-90 176 106)"
+            />
+            {fraction > 0.03 && (
+              <text
+                x={176 + 98 * Math.sin(radians)}
+                y={106 - 98 * Math.cos(radians)}
+                text-anchor="middle"
+              >
+                {index + 1}
+              </text>
+            )}
+          </g>
+        );
+      })
+    ) : (
+      <>
+        <path d="M28 20V186H329" fill="none" stroke="currentColor" />
+        <text x="32" y="203">
+          {number.format(model.minX)}
+        </text>
+        <text x="320" y="203" text-anchor="end">
+          {number.format(model.maxX)}
+        </text>
+        <text x="34" y="15">
+          {number.format(model.maxY)}
+        </text>
+        <text x="34" y="180">
+          {number.format(model.minY)}
+        </text>
+        {model.sets.map(({ dots, path, index }) => (
+          <g>
+            {data.style === "line" && (
+              <path
+                d={path}
+                stroke="currentColor"
+                stroke-width="2"
+                fill="none"
+                stroke-dasharray={
+                  index ? `${index + 2} ${index + 1}` : undefined
+                }
+              />
+            )}
+            {dots.map(
+              (dot) =>
+                dot && (
+                  <g>
+                    {dot.from !== undefined && (
+                      <line
+                        x1={dot.x}
+                        x2={dot.x}
+                        y1={dot.from}
+                        y2={dot.to}
+                        stroke="currentColor"
+                      />
+                    )}
+                    {bars ? (
+                      <rect
+                        x={
+                          dot.x +
+                          (index - data.series.length / 2) * model.barWidth
+                        }
+                        y={Math.min(dot.y, model.baseline)}
+                        width={model.barWidth}
+                        height={Math.abs(model.baseline - dot.y)}
+                        fill={index % 2 ? "none" : "currentColor"}
+                        stroke="currentColor"
+                        stroke-dasharray={
+                          index > 1 ? `${index + 1} ${index}` : undefined
+                        }
+                      />
+                    ) : index % 2 === 0 ? (
+                      <circle
+                        cx={dot.x}
+                        cy={dot.y}
+                        r={2 + index * 0.3}
+                        fill="currentColor"
+                      />
+                    ) : (
+                      <rect
+                        x={dot.x - 2}
+                        y={dot.y - 2}
+                        width={4 + index * 0.3}
+                        height={4 + index * 0.3}
+                        fill="none"
+                        stroke="currentColor"
+                      />
+                    )}
+                  </g>
+                ),
+            )}
+          </g>
+        ))}
+      </>
+    )
+  }
+</svg>
+<details class="lr-plot-data" open>
+  <summary>{data.x.label} · {data.y.label}</summary>
+  <div
+    class="ds-scroll lr-scroll"
+    role="region"
+    aria-label={title}
+    tabindex="0"
+  >
+    <table class="lr-table">
+      <caption>{title}</caption>
+      <thead
+        ><tr>
+          <th scope="col">{t("lrLearningResource")}</th>
+          <th scope="col">{data.x.label} ({data.x.unit})</th>
+          <th scope="col">{data.y.label} ({data.y.unit})</th>
+        </tr></thead
+      >
+      <tbody
+        >{
+          data.series.flatMap((set) =>
+            set.points.map((point, index) => (
+              <tr>
+                <th scope="row">
+                  {data.style === "pie" ? `${index + 1}. ` : ""}
+                  {point.label ?? set.label}
+                </th>
+                <td>{exact.format(point.x)}</td>
+                <td>
+                  {point.y === null ? "—" : exact.format(point.y)}
+                  {point.error !== undefined &&
+                    ` ± ${exact.format(point.error)}`}
+                </td>
+              </tr>
+            )),
+          )
+        }</tbody
+      >
+    </table>
+  </div>
+</details>

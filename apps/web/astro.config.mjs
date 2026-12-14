@@ -23,6 +23,7 @@ export const productConfig = ({
   learningReviewStore = null,
   learningSignals = [],
   learningReplacements = [],
+  learningMediaFiles = [],
 } = {}) => {
   const active = Object.keys(languages).filter((tag) =>
     localizationPreview
@@ -37,6 +38,7 @@ export const productConfig = ({
         __LOCALIZATION_PREVIEW__: JSON.stringify(localizationPreview),
         __LOCALE_ROUTES__: JSON.stringify(active),
         __LEARNING_REVIEW__: JSON.stringify(Boolean(learningReviewStore)),
+        __LEARNING_MEDIA_FILES__: JSON.stringify(learningMediaFiles),
         __LEARNING_REVIEW_STORE__: JSON.stringify(learningReviewStore),
         __LEARNING_REVIEW_SIGNALS__: JSON.stringify(learningSignals),
         __LEARNING_REVIEW_REPLACEMENTS__: JSON.stringify(learningReplacements),

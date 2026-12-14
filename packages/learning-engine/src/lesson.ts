@@ -129,6 +129,30 @@ export async function resolveLesson(
     (entry): entry is PublicRecord => entry !== undefined,
   );
 
+  async function mediaFor(item: PublicRecord) {
+    const records = await Promise.all(
+      unique(linked(item, "media")).map(reader.record),
+    );
+    const targets = await Promise.all(
+      records.flatMap((asset) =>
+        asset?.kind === "mediaReference"
+          ? linked(asset, "media").map(reader.record)
+          : asset
+            ? [Promise.resolve(asset)]
+            : [],
+      ),
+    );
+    return [
+      ...new Map(
+        targets.flatMap((asset) =>
+          asset && !catalog.isWithdrawn(asset)
+            ? [[identity(asset), asset] as const]
+            : [],
+        ),
+      ).values(),
+    ];
+  }
+
   async function material(original: PublicRecord, materialRole?: string) {
     const id = anchor(original);
     const region = regionAt(original, date);
@@ -188,18 +212,7 @@ export async function resolveLesson(
         })),
       };
     });
-    const mediaRecords = hidden
-      ? []
-      : await Promise.all(linked(original, "media").map(reader.record));
-    const assets = await Promise.all(
-      mediaRecords.flatMap((item) =>
-        item?.kind === "mediaReference"
-          ? linked(item, "media").map(reader.record)
-          : item
-            ? [Promise.resolve(item)]
-            : [],
-      ),
-    );
+    const assets = hidden ? [] : await mediaFor(original);
     const variantKeys = views.flatMap((item) =>
       original.data.segment && item.available && item.state === "translated"
         ? [
@@ -240,21 +253,7 @@ export async function resolveLesson(
         original.kind === "reference" || original.kind === "learningResource"
           ? safeReference(String(original.data.locator ?? ""))
           : undefined,
-      media: assets.flatMap((asset) =>
-        asset
-          ? [
-              {
-                id: asset.id,
-                title: asset.title,
-                kind: asset.kind,
-                alt: String(
-                  asset.data.alt ?? asset.data.transcript ?? asset.title,
-                ),
-                locale: asset.locale,
-              },
-            ]
-          : [],
-      ),
+      media: assets,
     };
   }
   const groupedMaterials = await Promise.all(
@@ -364,7 +363,7 @@ export async function resolveLesson(
       .filter((entry) => entry !== undefined),
   };
   const courseDetails = course ? await reader.record(course) : undefined;
-  const assets = await Promise.all(linked(base, "media").map(reader.record));
+  const assets = await mediaFor(base);
   return {
     state: "ready" as const,
     base,
@@ -374,7 +373,7 @@ export async function resolveLesson(
     prerequisites,
     related,
     references,
-    assets: assets.filter((entry) => entry !== undefined),
+    assets,
     level:
       typeof base.data.level === "number"
         ? base.data.level

@@ -1,6 +1,7 @@
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkGfm from "remark-gfm";
+import { typesetFormula } from "./math.ts";
 import { httpsUrl } from "../../content-schema/src/model.ts";
 
 type Ast = {
@@ -47,7 +48,13 @@ export type Block =
       start?: number;
     }
   | { type: "link"; url?: string; nodes: Block[] }
-  | { type: "code" | "formula"; value: string; language?: string }
+  | {
+      type: "code" | "formula";
+      value: string;
+      language?: string;
+      inline?: boolean;
+    }
+  | { type: "ruby"; base: string; reading: string }
   | { type: "media"; alt: string }
   | { type: "table"; rows: Block[][] }
   | { type: "rule" | "break" }
@@ -175,7 +182,16 @@ export function renderBlocks(source: string, format: unknown, prefix: string) {
             language: node.lang ?? undefined,
           },
         ];
-      case "inlineCode":
+      case "inlineCode": {
+        if (node.value?.startsWith("math:")) {
+          return [
+            { type: "formula", value: node.value.slice(5), inline: true },
+          ];
+        }
+        const ruby = /^ruby:([^|<>]{1,80})\|([^|<>]{1,120})$/u.exec(
+          node.value ?? "",
+        );
+        if (ruby) return [{ type: "ruby", base: ruby[1]!, reading: ruby[2]! }];
         return [
           {
             type: "element",
@@ -183,6 +199,7 @@ export function renderBlocks(source: string, format: unknown, prefix: string) {
             nodes: [{ type: "text", value: node.value ?? "" }],
           },
         ];
+      }
       case "link":
         return [{ type: "link", url: linkTo(node.url), nodes: children() }];
       case "linkReference":
@@ -224,4 +241,16 @@ export function renderBlocks(source: string, format: unknown, prefix: string) {
     }
   }
   return { blocks: (ast.children ?? []).flatMap((node) => decode(node)), toc };
+}
+
+export function hasInvalidFormula(source: string) {
+  const blocks = renderBlocks(source, "markdown", "validation").blocks;
+  const invalid = (block: Block): boolean => {
+    if (block.type === "formula")
+      return typesetFormula(block.value, !block.inline) === undefined;
+    if (block.type === "table")
+      return block.rows.some((row) => row.some(invalid));
+    return "nodes" in block && block.nodes.some(invalid);
+  };
+  return blocks.some(invalid);
 }

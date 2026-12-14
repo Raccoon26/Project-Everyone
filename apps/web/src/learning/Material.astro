@@ -1,4 +1,5 @@
 ---
+import Media from "./Media.astro";
 import Blocks from "./Blocks.astro";
 import SourceList from "./SourceList.astro";
 import type { LessonView } from "../../../../packages/learning-engine/src/lesson.ts";
@@ -151,11 +152,7 @@ const dates = [
           </a>
         )}
         {item.media.map((asset) => (
-          <figure class="lr-media">
-            <figcaption>
-              <bdi lang={asset.locale}>{asset.alt}</bdi> · {t("lrMediaPending")}
-            </figcaption>
-          </figure>
+          <Media {asset} {t} />
         ))}
       </>
     )

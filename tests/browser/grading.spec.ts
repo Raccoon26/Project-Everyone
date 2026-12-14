@@ -231,6 +231,10 @@ test("preserves RTL, text enlargement, responsive layout, keyboard focus, and re
     "dir",
     "ltr",
   );
+  await expect(page.locator('[data-gr-content="steps"] p').first()).toHaveCSS(
+    "color",
+    "rgb(230, 237, 244)",
+  );
   const results = await new AxeBuilder({ page })
     .include("[data-question-practice]")
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])

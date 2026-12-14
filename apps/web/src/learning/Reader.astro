@@ -22,6 +22,7 @@ import {
   type LearningCatalog,
 } from "../../../../packages/learning-engine/src/catalog.ts";
 import "./reader.css";
+import { progressLabels } from "../progress/labels.ts";
 interface Props {
   catalog: LearningCatalog;
   route: ReadingRoute;
@@ -151,6 +152,30 @@ const replacement =
         data-reader-original-label={t("lrOriginal")}
         data-reader-parallel-unavailable={t("lrNoParallel")}
         data-reader-shards={model.stats.shards}
+        data-progress-context={JSON.stringify({
+          discipline: model.subjects.find(({ kind }) => kind === "discipline")
+            ?.id,
+          topic:
+            model.subjects.find(({ kind }) => kind === "topic") &&
+            parent?.topic,
+          unit:
+            model.base.kind === "unit"
+              ? { id: model.base.id, revision: model.base.revision }
+              : undefined,
+          level: model.level,
+          target: model.base.targetLocale,
+          country:
+            model.base.scope.kind !== "international"
+              ? model.base.scope.country
+              : undefined,
+          subdivision:
+            model.base.scope.kind === "subdivision"
+              ? model.base.scope.subdivision
+              : undefined,
+          courseUnits: parent?.units.length,
+        })}
+        data-progress-messages={JSON.stringify(progressLabels(t))}
+        data-progress-relearn={model.base.relearn ? "" : undefined}
       >
         <header class="portal-title">
           <h1 lang={model.base.locale} dir="auto">
@@ -187,6 +212,46 @@ const replacement =
             </p>
           )}
         </header>
+        <div class="ds-no-print" data-progress-reader hidden>
+          <div class="ds-flex">
+            <a href={href("/my-learning/")}>{t("dashboard")}</a>
+            {model.base.kind === "unit" && (
+              <button
+                class="ds-button"
+                type="button"
+                data-progress-action="complete-request"
+              >
+                {t("pgMarkComplete")}
+              </button>
+            )}
+            <button
+              class="ds-button"
+              type="button"
+              data-progress-action="bookmark-request"
+            >
+              {t("pgBookmark")}
+            </button>
+            <button
+              class="ds-button"
+              type="button"
+              data-progress-action="restore-position-request"
+            >
+              {t("pgSavedPlace")}
+            </button>
+            <button
+              class="ds-button"
+              type="button"
+              data-progress-timer
+              aria-pressed="true"
+            >
+              {t("pgTimer")}
+            </button>
+          </div>
+          <p role="status" data-progress-status />
+          <p data-progress-review hidden>
+            {t("pgDueReview")}
+          </p>
+        </div>
         {model.displayItems.some((item) =>
           item.views.some(
             (view) =>
@@ -514,5 +579,6 @@ const replacement =
   }
 </ProductShell>
 <script>
+  import "../progress/reader.ts";
   import "./reader-client.ts";
 </script>

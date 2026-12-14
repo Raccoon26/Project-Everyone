@@ -1,0 +1,156 @@
+.pg-sidebar {
+  border: 1px solid var(--color-border);
+  align-self: start;
+}
+.pg-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pg-sidebar a {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+.pg-sidebar a[aria-current="page"] {
+  border-inline-start: 3px solid var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-selected);
+  font-weight: 700;
+}
+.pg-content {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.pg-content section + section {
+  margin-block-start: 1.4rem;
+}
+.pg-content h2 {
+  font-size: 1.15rem;
+  border-block-end: 1px solid var(--color-border);
+  padding-block-end: 0.3rem;
+}
+.pg-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: end;
+  margin-block: 1rem;
+}
+.pg-controls label {
+  display: grid;
+  gap: 0.2rem;
+  max-inline-size: 100%;
+}
+.pg-controls :is(input, textarea, select) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.pg-controls .pg-wide {
+  flex-basis: 100%;
+}
+.pg-controls button {
+  align-self: end;
+}
+.pg-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--color-border);
+}
+.pg-metrics > div {
+  padding: 0.65rem 0.8rem;
+  border-inline-end: 1px solid var(--color-border);
+  border-block-end: 1px solid var(--color-border);
+}
+.pg-metrics dt {
+  color: var(--color-text-secondary);
+}
+.pg-metrics dd {
+  font-size: 1.3rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.pg-list {
+  list-style: none;
+  padding: 0;
+  border-block-start: 2px solid var(--color-primary);
+}
+.pg-list > li {
+  padding: 0.65rem 0.35rem;
+  border-block-end: 1px solid var(--color-border);
+}
+.pg-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.pg-table th,
+.pg-table td {
+  text-align: start;
+  padding: 0.45rem 0.55rem;
+  border-block-end: 1px solid var(--color-border);
+}
+.pg-table th {
+  background: var(--color-surface);
+}
+.pg-calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+}
+.pg-calendar li {
+  min-inline-size: 0;
+  border: 1px solid var(--color-border);
+}
+.pg-calendar button {
+  inline-size: 100%;
+  min-block-size: 2.65rem;
+  padding: 0.2rem;
+}
+.pg-calendar button[data-study-day] {
+  background: var(--color-selected);
+  font-weight: bold;
+}
+.pg-calendar button[aria-pressed="true"] {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -3px;
+}
+.pg-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pg-editor {
+  border: 1px solid var(--color-border);
+  padding: 0.65rem;
+  margin-block: 1rem;
+}
+.pg-stack > section {
+  padding-block: 0.1rem;
+}
+.pg-status {
+  min-block-size: 1.4em;
+}
+.pg-week-bar {
+  display: grid;
+  grid-template-columns: minmax(4rem, 8rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+.pg-week-bar meter {
+  inline-size: 100%;
+}
+@media (max-width: 600px) {
+  .pg-sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .pg-sidebar li {
+    flex: 1 1 8rem;
+  }
+  .pg-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

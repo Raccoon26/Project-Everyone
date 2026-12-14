@@ -248,6 +248,12 @@ importers:
 
   packages/design-system: {}
 
+  packages/progress-engine:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+
   packages/learning-engine:
     dependencies:
       katex:

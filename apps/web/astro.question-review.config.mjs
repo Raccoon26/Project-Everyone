@@ -10,6 +10,9 @@ export default defineConfig(
     localizationPreview: true,
     localeFilter: ["ko", "en", "ja", "ar"],
     learningReviewStore: store,
+    learningReplacements: JSON.parse(
+      process.env.LEARNING_REVIEW_REPLACEMENTS ?? "[]",
+    ),
     learningMediaFiles: JSON.parse(process.env.LEARNING_MEDIA_FILES ?? "[]"),
     questionReview: true,
     gradingReview: Boolean(process.env.GRADING_REVIEW_VIEWS),

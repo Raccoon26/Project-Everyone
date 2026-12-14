@@ -115,6 +115,13 @@ try {
       env: {
         ...process.env,
         LEARNING_REVIEW_STORE: root,
+        ...(grading
+          ? {
+              LEARNING_REVIEW_REPLACEMENTS: JSON.stringify(
+                registry.replacements.map(({ from, to }) => ({ from, to })),
+              ),
+            }
+          : {}),
         QUESTION_REVIEW_VIEWS: views,
         GRADING_REVIEW_VIEWS: grading ? feedbackViews : "",
         LEARNING_MEDIA_FILES: JSON.stringify(media.map(mediaFilename)),

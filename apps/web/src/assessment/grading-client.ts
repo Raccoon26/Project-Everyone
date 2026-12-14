@@ -14,10 +14,12 @@ import {
 } from "../../../../packages/assessment-engine/src/contracts.ts";
 import type {
   GradingBundle,
+  GradingContext,
   GradingResult,
 } from "../../../../packages/assessment-engine/src/grading/evaluate.ts";
 import { summarize } from "../../../../packages/assessment-engine/src/grading/summary.ts";
 import { setupAudio } from "../learning/audio-client.ts";
+import type { StudyState } from "../progress/practice.ts";
 
 type Item =
   { kind: "fixed"; row: QuestionRow } | { kind: "generated"; prompt: Prompt };
@@ -27,7 +29,16 @@ type Options = {
   locale: string;
   speed: string;
   unavailable: string;
+  regradeLabel?: string;
+  onChange?: () => void;
+  onEvaluationStart?: () => void;
+  onEvaluation?: (
+    session: Session,
+    position: number,
+    result: TrackedResult,
+  ) => Promise<unknown> | undefined;
 };
+type TrackedResult = GradingResult & { applied?: GradingContext };
 
 export function initGrading(root: HTMLElement, options: Options) {
   const at = <T extends HTMLElement = HTMLElement>(name: string) =>
@@ -51,6 +62,8 @@ export function initGrading(root: HTMLElement, options: Options) {
   const assisted = new Set<number>();
   const locks = new Set<number>();
   const hintsShown = new Map<number, { locale: string; clue: string }[]>();
+  const hintCounts = new Map<number, number>();
+  const revealed = new Set<number>();
   const files = new Map<string, Promise<string>>();
   let sequence = 0;
   let current:
@@ -135,6 +148,24 @@ export function initGrading(root: HTMLElement, options: Options) {
     check.hidden = study.hidden =
       Boolean(policy.value) || (item.kind === "fixed" && !asset?.study);
     renderHints();
+    const initial = hintCounts.get(position) ?? 0;
+    if (initial && asset?.hints) {
+      const ticket = sequence;
+      void file(asset.hints)
+        .then((result) => {
+          if (ticket !== sequence) return;
+          const contents = JSON.parse(result) as {
+            locale: string;
+            clue: string;
+          }[];
+          hintsCount = contents.length;
+          hintsShown.set(position, contents.slice(0, initial));
+          renderHints();
+        })
+        .catch(() => {
+          if (ticket === sequence) status.textContent = text("unavailable");
+        });
+    }
   }
   const busy = (value: boolean) => {
     showHint.disabled = value;
@@ -151,6 +182,7 @@ export function initGrading(root: HTMLElement, options: Options) {
     check.hidden = study.hidden =
       Boolean(next) ||
       (current.item.kind === "fixed" && !payload(current.item)?.study);
+    options.onChange?.();
   });
   showHint.addEventListener("click", () => {
     const state = current;
@@ -168,7 +200,9 @@ export function initGrading(root: HTMLElement, options: Options) {
       const count = hintsShown.get(state.position)?.length ?? 0;
       if (content[count]) {
         hintsShown.set(state.position, content.slice(0, count + 1));
+        hintCounts.set(state.position, count + 1);
         assisted.add(state.position);
+        options.onChange?.();
         renderHints();
         status.textContent = content[count].clue;
         if (showHint.hidden) {
@@ -192,7 +226,7 @@ export function initGrading(root: HTMLElement, options: Options) {
     mode: "study" | "submitted",
     displayed?: Prompt,
     rule?: Rule,
-  ): Promise<GradingResult> {
+  ): Promise<TrackedResult> {
     const entry = session.entries[position]!;
     const fallback: GradingResult = {
       question: entry.key,
@@ -237,16 +271,18 @@ export function initGrading(root: HTMLElement, options: Options) {
       }
       if (prompt.choices && !entry.choiceOrder.length && !entry.response)
         entry.choiceOrder = prompt.choices.map(({ id }) => id);
-      return await evaluate({
+      const context = { ...approved.context, asOf: options.asOf };
+      const scored = await evaluate({
         kind: "fixed",
         session,
         position,
         mode,
         prompt,
         bundle,
-        context: { ...approved.context, asOf: options.asOf },
+        context,
         assisted: assisted.has(position),
       });
+      return { ...scored, applied: context };
     } catch {
       return fallback;
     }
@@ -414,6 +450,7 @@ export function initGrading(root: HTMLElement, options: Options) {
     result: GradingResult,
     item: Item,
     immediate: boolean,
+    onReveal?: () => void,
   ) {
     if (!result.answer && !result.generatedFeedback) return;
     const destination = create("div");
@@ -431,6 +468,7 @@ export function initGrading(root: HTMLElement, options: Options) {
         status.textContent = "";
         trigger.setAttribute("aria-expanded", "true");
         trigger.hidden = true;
+        onReveal?.();
         if (!immediate) {
           destination.tabIndex = -1;
           destination.focus();
@@ -456,6 +494,7 @@ export function initGrading(root: HTMLElement, options: Options) {
       return;
     }
     const ticket = ++sequence;
+    if (!showOnly) options.onEvaluationStart?.();
     busy(true);
     status.textContent = text("loading");
     const submitted = structuredClone(state.session);
@@ -482,7 +521,14 @@ export function initGrading(root: HTMLElement, options: Options) {
           state.prompt,
           !showOnly || result.status === "UNAVAILABLE",
         );
-        feedbackControl(result, state.item, true);
+        if (!showOnly)
+          void options.onEvaluation?.(submitted, state.position, result);
+        feedbackControl(result, state.item, true, () => {
+          revealed.add(state.position);
+          options.onChange?.();
+          if (!showOnly)
+            void options.onEvaluation?.(submitted, state.position, result);
+        });
       })
       .finally(() => {
         if (ticket === sequence) busy(false);
@@ -502,7 +548,7 @@ export function initGrading(root: HTMLElement, options: Options) {
     hints.hidden = true;
     detail.hidden = true;
     status.textContent = text("loading");
-    const results: GradingResult[] = [];
+    const results: TrackedResult[] = [];
     for (const [position, item] of items.entries()) {
       const result = await grade(
         session,
@@ -514,6 +560,7 @@ export function initGrading(root: HTMLElement, options: Options) {
       );
       if (ticket !== sequence) return;
       results.push(result);
+      void options.onEvaluation?.(session, position, result);
     }
     const totals = summarize(results);
     summary.replaceChildren();
@@ -568,7 +615,52 @@ export function initGrading(root: HTMLElement, options: Options) {
       );
       if (position + 1 < results.length)
         detail.prepend(button(text("next"), () => show(position + 1)));
-      feedbackControl(result, item, false);
+      if (
+        options.regradeLabel &&
+        payload(item)?.alternatives?.length &&
+        !assisted.has(position)
+      ) {
+        const selection = create("select");
+        selection.className = "ds-control";
+        selection.setAttribute("aria-label", options.regradeLabel);
+        selection.append(new Option(text("standard"), ""));
+        for (const option of payload(item)?.alternatives ?? [])
+          selection.append(new Option(option.label, keyText(option.key)));
+        const active = selected.get(position);
+        if (active) selection.value = keyText(active);
+        const control = button(options.regradeLabel, () => {
+          options.onEvaluationStart?.();
+          const next = payload(item)?.alternatives?.find(
+            ({ key }) => keyText(key) === selection.value,
+          )?.key;
+          if (next) selected.set(position, next);
+          else selected.delete(position);
+          control.disabled = true;
+          const operation = sequence;
+          void grade(
+            session,
+            position,
+            item,
+            "submitted",
+            prompts.get(position),
+            resolveRule(item),
+          ).then(async (scored) => {
+            if (operation !== sequence) return;
+            results[position] = scored;
+            await options.onEvaluation?.(session, position, scored);
+            if (operation === sequence) show(position);
+          });
+        });
+        const controls = create("div");
+        controls.className = "ds-flex";
+        controls.append(selection, control);
+        detail.append(controls);
+      }
+      feedbackControl(result, item, false, () => {
+        if (revealed.has(position)) return;
+        revealed.add(position);
+        void options.onEvaluation?.(session, position, result);
+      });
     };
     for (const [position, result] of results.entries()) {
       const item = items[position]!;
@@ -598,6 +690,8 @@ export function initGrading(root: HTMLElement, options: Options) {
     assisted.clear();
     locks.clear();
     hintsShown.clear();
+    hintCounts.clear();
+    revealed.clear();
     files.clear();
     detail.replaceChildren();
     summary.replaceChildren();
@@ -606,5 +700,24 @@ export function initGrading(root: HTMLElement, options: Options) {
     status.textContent = "";
     busy(false);
   }
-  return { open, submit, reset, loading };
+  function persistedState(): StudyState {
+    return {
+      hints: [...hintCounts],
+      revealed: [...revealed],
+      policies: [...selected],
+    };
+  }
+  function restoreState(state: StudyState) {
+    for (const [index, count] of state.hints) {
+      hintCounts.set(index, count);
+      if (count > 0) assisted.add(index);
+    }
+    for (const index of state.revealed) {
+      revealed.add(index);
+      assisted.add(index);
+      locks.add(index);
+    }
+    for (const [index, key] of state.policies) selected.set(index, key);
+  }
+  return { open, submit, reset, loading, persistedState, restoreState };
 }

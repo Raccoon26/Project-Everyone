@@ -25,3 +25,5 @@ DEV-00 명령을 유지하며 브라우저 설치 범위에 Firefox와 WebKit을
 `pnpm verify`는 DEV-03에서 등록·권리·정적 후보·철회·롤백 회귀에 `pnpm content:scale-test`를 추가한다. 브라우저는 기존 제품 탐색과 격리된 새 학문·이전 URL 경로를 확인한다. [합성 규모 실측](content/scale.md)
 
 DEV-08은 `pnpm verify`에 채점 검토 빌드와 3개 브라우저 프로젝트, `pnpm grading:scale-test`를 연결한다. 승인 경계, 파일 손상, 고정·생성 평가, 가중 부분 답안, 키보드·너비·RTL을 테스트한다. [채점 검증 범위와 장치 제한](dev-08-report.md)
+
+DEV-09 브라우저 검사는 기존 채점 검토 origin에서 IndexedDB, 정확한 연습 복원, 백업, 오류 및 다중 탭을 테스트한다. Windows에서 심볼릭 링크 생성 권한이 없는 경우 기존 미디어 케이스의 EPERM을 별도 기록한다. Foundation CI의 Linux 검증에서 원래 단언을 실행한다. [DEV-09 검증](progress/verification.md)

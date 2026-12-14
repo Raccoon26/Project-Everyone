@@ -101,3 +101,7 @@ DEV-00 범위에서 추적이 없는 v1.2 섹션은 없다. 추적은 후속 기
 | 18–27      | 국가·지역·시험·연도 독립, 유효기간, 단계별·대체 풀이, 제출, 세션 합계와 재채점. [평가 계약](grading/engine.md)                                  |
 | 28–33      | 학습 수준·언어, 합성 정확성·규모·자원 실측, Local-first 및 승인 경계. [검증 보고서](dev-08-report.md)                                           |
 | 38–41      | 사용·등록 및 후속 연계 문서, 산출물 검증과 GitHub 결과. [채점기 확장](grading/engine.md#채점기-확장과-소비자) · [완료 보고서](dev-08-report.md) |
+
+## DEV-09 비회원 학습 기록
+
+DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [IndexedDB 및 데이터 계약](progress/architecture.md), [백업·사용](progress/data.md), [성능](progress/performance.md), [접근성 및 보안](progress/verification.md), [보고서](dev-09-report.md)에 연결한다. 오답 노트 및 간격 반복, 보호 평가, 인증 및 서버 동기화는 DEV-10 이후에 연결한다.

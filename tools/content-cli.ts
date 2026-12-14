@@ -16,6 +16,7 @@ import {
   stageRelease,
   verifySnapshot,
 } from "../packages/content-schema/src/snapshot.ts";
+import { validateQuestionRegistration } from "./question-registration.ts";
 import { checkMediaFile } from "./media-files.ts";
 import { ContentError } from "../packages/content-schema/src/validation.ts";
 import {
@@ -103,6 +104,7 @@ async function run() {
   if (command === "validate" || command === "register") {
     const diff = verifyRegistration(prior, registry);
     const navigation = projectNavigation(registry, values.test);
+    const questions = await validateQuestionRegistration(registry);
     if (values.media) {
       for (const item of registry.records.filter(
         (entry) => entry.data.file !== undefined,
@@ -117,6 +119,7 @@ async function run() {
       disciplines: navigation.catalog.subjects.length,
       courses: navigation.catalog.courses.length,
       changes: diff,
+      questions,
       output: command === "register" ? (values.write ?? "dry-run") : undefined,
     });
     return;

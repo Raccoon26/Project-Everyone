@@ -10,6 +10,7 @@ export default [
       "**/dist-navigation-fixture/**",
       "**/dist-locale-preview/**",
       "**/dist-learning-review/**",
+      "**/dist-question-review/**",
       "**/.astro/**",
       "test-results/**",
     ],

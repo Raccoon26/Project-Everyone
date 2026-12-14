@@ -1,0 +1,178 @@
+{
+  "scale1Percent": {
+    "count": 20000,
+    "seedCount": 512,
+    "indexShards": 320,
+    "indexBytes": 8425100,
+    "registrationMs": 471.16,
+    "indexMs": 602.308,
+    "lookupMs": 0.841,
+    "selectionMs": 0.495,
+    "duplicateSelectionMs": 0.125,
+    "maxRssKiB": 233212,
+    "files": 1299,
+    "outputBytes": 16399944,
+    "engines": [
+      {
+        "module": "contextual-vocabulary",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 36,
+        "singleMs": 0.568,
+        "hundredMs": 8.367
+      },
+      {
+        "module": "linear-equation",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 472,
+        "singleMs": 0.216,
+        "hundredMs": 6.017
+      },
+      {
+        "module": "linear-equilibrium",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 214,
+        "singleMs": 0.179,
+        "hundredMs": 5.637
+      },
+      {
+        "module": "fraction-sum",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 409,
+        "singleMs": 0.211,
+        "hundredMs": 6.34
+      },
+      {
+        "module": "constant-speed",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 234,
+        "singleMs": 0.173,
+        "hundredMs": 5.862
+      },
+      {
+        "module": "molecular-ratio",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 8,
+        "singleMs": 0.174,
+        "hundredMs": 5.949
+      },
+      {
+        "module": "filter-count",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 512,
+        "singleMs": 0.243,
+        "hundredMs": 7.251
+      },
+      {
+        "module": "sample-median",
+        "validated": 512,
+        "failures": 0,
+        "distinct": 512,
+        "singleMs": 0.188,
+        "hundredMs": 8.48
+      }
+    ]
+  },
+  "scale10Percent": {
+    "count": 200000,
+    "seedCount": 1024,
+    "indexShards": 3200,
+    "indexBytes": 84867980,
+    "registrationMs": 3206.771,
+    "indexMs": 2500.322,
+    "lookupMs": 0.822,
+    "selectionMs": 0.466,
+    "duplicateSelectionMs": 0.129,
+    "maxRssKiB": 286504,
+    "files": 1299,
+    "outputBytes": 16399944,
+    "engines": [
+      {
+        "module": "contextual-vocabulary",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 36,
+        "singleMs": 0.751,
+        "hundredMs": 11.505
+      },
+      {
+        "module": "linear-equation",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 870,
+        "singleMs": 0.411,
+        "hundredMs": 6.946
+      },
+      {
+        "module": "linear-equilibrium",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 239,
+        "singleMs": 0.395,
+        "hundredMs": 6.508
+      },
+      {
+        "module": "fraction-sum",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 701,
+        "singleMs": 0.391,
+        "hundredMs": 8.77
+      },
+      {
+        "module": "constant-speed",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 264,
+        "singleMs": 1.833,
+        "hundredMs": 32.883
+      },
+      {
+        "module": "molecular-ratio",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 8,
+        "singleMs": 0.435,
+        "hundredMs": 5.601
+      },
+      {
+        "module": "filter-count",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 1024,
+        "singleMs": 0.222,
+        "hundredMs": 5.424
+      },
+      {
+        "module": "sample-median",
+        "validated": 1024,
+        "failures": 0,
+        "distinct": 1024,
+        "singleMs": 0.191,
+        "hundredMs": 5.519
+      }
+    ]
+  },
+  "browser": {
+    "browser": "160.0.8195.19",
+    "viewport": "390×820 CSS px",
+    "initialHtmlBytes": 12286,
+    "initialAssetBytes": 95103,
+    "initialAssetRequests": 11,
+    "initialQuestionIndexBytes": 29987,
+    "readyMs": 93,
+    "firstQuestionAdditionalBytes": 1203,
+    "firstQuestionAdditionalRequests": 1,
+    "firstQuestionMs": 74.1,
+    "nextQuestionAdditionalBytes": 892,
+    "nextQuestionAdditionalRequests": 1,
+    "nextQuestionMs": 57,
+    "externalRequests": 0
+  }
+}

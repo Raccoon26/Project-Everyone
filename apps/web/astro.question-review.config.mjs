@@ -1,0 +1,16 @@
+import { defineConfig } from "astro/config";
+import { productConfig } from "./astro.config.mjs";
+const store = process.env.LEARNING_REVIEW_STORE;
+if (!store || !process.env.QUESTION_REVIEW_VIEWS)
+  throw new Error(
+    "Use pnpm build:question-review to prepare a question release",
+  );
+export default defineConfig(
+  productConfig({
+    localizationPreview: true,
+    localeFilter: ["ko", "en", "ja", "ar"],
+    learningReviewStore: store,
+    learningMediaFiles: JSON.parse(process.env.LEARNING_MEDIA_FILES ?? "[]"),
+    questionReview: true,
+  }),
+);

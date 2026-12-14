@@ -1,5 +1,10 @@
 import type { ZodIssue } from "zod";
 import {
+  questionDetails,
+  questionInputProblem,
+  type QuestionType,
+} from "./questions.ts";
+import {
   identity,
   kinds,
   lifecycle,
@@ -509,6 +514,114 @@ export function validateRegistry(
             "Register the required number of exact links",
             record,
           );
+      }
+      if (record.kind === "question" && record.data.practice) {
+        const details = questionDetails.parse(record.data.practice);
+        const type = record.data.type as QuestionType;
+        const issue = questionInputProblem(type, details);
+        if (issue || record.data.options !== undefined) {
+          report(
+            "QUESTION_INPUT",
+            "data.practice",
+            issue ?? "Use stable practice option IDs",
+            record,
+          );
+        }
+        const answers = record.links.filter(({ role }) => role === "answer");
+        const needsChoiceKey = [
+          "choice",
+          "multiple",
+          "boolean",
+          "order",
+        ].includes(type);
+        if (!answers.length)
+          report(
+            "QUESTION_ANSWER",
+            "links.answer",
+            "Register an exact model answer revision",
+            record,
+          );
+        for (const { target } of answers) {
+          const answer = exact.get(identity(target));
+          const ids = answer?.data.choices as string[] | undefined;
+          if (
+            needsChoiceKey &&
+            (!ids ||
+              !ids.length ||
+              (["choice", "boolean"].includes(type) && ids.length !== 1) ||
+              (type === "order" && ids.length !== details.choices?.length) ||
+              ids.some(
+                (id) => !details.choices?.some((choice) => choice.id === id),
+              ))
+          ) {
+            report(
+              "QUESTION_ANSWER_OPTIONS",
+              "links.answer",
+              "Use the stable choice identifiers for this revision",
+              record,
+            );
+          }
+        }
+        if (record.scope.kind !== "international") {
+          const applicable = record.scope;
+          for (const { role, target } of record.links) {
+            if (role !== "curriculum" && role !== "exam") continue;
+            const scope = exact.get(identity(target))?.scope;
+            if (
+              scope &&
+              scope.kind !== "international" &&
+              (scope.country !== applicable.country ||
+                (scope.kind === "subdivision" &&
+                  applicable.kind === "subdivision" &&
+                  scope.subdivision !== applicable.subdivision))
+            ) {
+              report(
+                "QUESTION_JURISDICTION",
+                "links." + role,
+                "Use a curriculum or exam revision for the applicable region",
+                record,
+              );
+            }
+          }
+        }
+        if (
+          Boolean(details.part) !==
+          record.links.some(({ role }) => role === "stimulus")
+        )
+          report(
+            "QUESTION_PART",
+            "data.practice.part",
+            "Use a part ID with the exact shared stimulus revision",
+            record,
+          );
+      }
+      if (record.kind === "translation") {
+        const target = record.links.find(
+          ({ role }) => role === "original",
+        )?.target;
+        const original = target && exact.get(identity(target));
+        if (original?.kind === "question" && original.data.practice) {
+          const details = questionDetails.parse(original.data.practice);
+          for (const [field, reference] of [
+            ["questionChoices", details.choices],
+            ["questionFields", details.fields],
+            ["questionCategories", details.categories],
+          ] as const) {
+            const variant = record.data[field] as { id: string }[] | undefined;
+            if (
+              (reference?.length ?? 0) !== (variant?.length ?? 0) ||
+              variant?.some(
+                ({ id }) => !reference?.some((option) => option.id === id),
+              )
+            )
+              report(
+                "QUESTION_TRANSLATION_IDS",
+                "data." + field,
+                "Translate every original label using its exact option or field ID",
+                record,
+              );
+          }
+        }
       }
       if (record.kind === "prerequisite") {
         const from = record.links.find((link) => link.role === "from")?.target;

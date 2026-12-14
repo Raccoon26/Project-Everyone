@@ -11,7 +11,7 @@ const { src, title, t } = Astro.props;
 <div data-media-audio>
   <audio {src} controls preload="none" aria-label={title}></audio>
   <label class="ds-no-print" hidden>
-    {t("lrPlaybackSpeed")}
+    <span data-media-speed-label>{t("lrPlaybackSpeed")}</span>
     <select class="ds-control">
       <option value="0.5">0.5×</option>
       <option value="0.75">0.75×</option>
@@ -25,21 +25,6 @@ const { src, title, t } = Astro.props;
 </div>
 
 <script>
-  for (const group of document.querySelectorAll("[data-media-audio]")) {
-    const audio = group.querySelector("audio");
-    const speed = group.querySelector("select");
-    const label = group.querySelector("label");
-    const status = group.querySelector<HTMLElement>("[role=status]");
-    if (!audio || !speed || !label || !status) continue;
-    label.hidden = false;
-    speed.addEventListener("change", () => {
-      audio.playbackRate = Number(speed.value);
-    });
-    audio.addEventListener("error", () => {
-      status.hidden = false;
-    });
-    audio.addEventListener("canplay", () => {
-      status.hidden = true;
-    });
-  }
+  import { setupAudio } from "./audio-client.ts";
+  setupAudio(document);
 </script>

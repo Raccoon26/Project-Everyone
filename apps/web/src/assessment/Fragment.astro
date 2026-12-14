@@ -1,0 +1,78 @@
+---
+import { readFileSync } from "node:fs";
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import type { Fixed } from "../../../../packages/assessment-engine/src/bank.ts";
+import { keyText } from "../../../../packages/assessment-engine/src/contracts.ts";
+import { renderBlocks } from "../../../../packages/learning-engine/src/blocks.ts";
+import { direction } from "../../../../packages/localization/src/messages.ts";
+import { localize } from "../navigation/localized.ts";
+import Blocks from "../learning/Blocks.astro";
+import SourceList from "../learning/SourceList.astro";
+import Media from "../learning/Media.astro";
+
+export const getStaticPaths = (() => {
+  const source = process.env.QUESTION_REVIEW_VIEWS;
+  if (!source)
+    throw new Error("Question review requires verified question views");
+  const fixed = JSON.parse(readFileSync(source, "utf8")) as Fixed[];
+  return fixed.map((item, index) => ({
+    params: { id: String(index + 1) },
+    props: { item },
+  }));
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { item } = Astro.props;
+const { t } = await localize(Astro.url.pathname);
+const stimulus = item.stimulus;
+---
+
+<!doctype html>
+<html lang="en">
+  <head
+    ><meta charset="utf-8" /><meta name="robots" content="noindex" /><title>
+      {item.row.title}
+    </title></head
+  >
+  <body>
+    <main data-bank-fragment={keyText(item.row.key)}>
+      {
+        stimulus && (
+          <section lang={stimulus.locale} dir={direction(stimulus.locale)}>
+            <h2>{stimulus.title}</h2>
+            <Blocks
+              nodes={
+                renderBlocks(
+                  String(stimulus.data.body),
+                  stimulus.data.format,
+                  "stimulus",
+                ).blocks
+              }
+              {t}
+              label={stimulus.title}
+            />
+          </section>
+        )
+      }
+      {
+        item.prompts.map(({ prompt, ...data }) => (
+          <section
+            data-bank-variant={JSON.stringify(data)}
+            lang={data.locale}
+            dir={direction(data.locale)}
+          >
+            <Blocks
+              nodes={
+                renderBlocks(prompt, data.format, "question-" + data.locale)
+                  .blocks
+              }
+              {t}
+              label={data.title}
+            />
+          </section>
+        ))
+      }
+      <SourceList sources={item.sources} />
+      {item.media.map((asset) => <Media {asset} {t} />)}
+    </main>
+  </body>
+</html>

@@ -24,6 +24,7 @@ export const productConfig = ({
   learningSignals = [],
   learningReplacements = [],
   learningMediaFiles = [],
+  questionReview = false,
 } = {}) => {
   const active = Object.keys(languages).filter((tag) =>
     localizationPreview
@@ -38,17 +39,20 @@ export const productConfig = ({
         __LOCALIZATION_PREVIEW__: JSON.stringify(localizationPreview),
         __LOCALE_ROUTES__: JSON.stringify(active),
         __LEARNING_REVIEW__: JSON.stringify(Boolean(learningReviewStore)),
+        __QUESTION_REVIEW__: JSON.stringify(questionReview),
         __LEARNING_MEDIA_FILES__: JSON.stringify(learningMediaFiles),
         __LEARNING_REVIEW_STORE__: JSON.stringify(learningReviewStore),
         __LEARNING_REVIEW_SIGNALS__: JSON.stringify(learningSignals),
         __LEARNING_REVIEW_REPLACEMENTS__: JSON.stringify(learningReplacements),
       },
     },
-    ...(learningReviewStore
-      ? { outDir: "./dist-learning-review" }
-      : localizationPreview
-        ? { outDir: "./dist-locale-preview" }
-        : {}),
+    ...(questionReview
+      ? { outDir: "./dist-question-review" }
+      : learningReviewStore
+        ? { outDir: "./dist-learning-review" }
+        : localizationPreview
+          ? { outDir: "./dist-locale-preview" }
+          : {}),
     devToolbar: { enabled: false },
     integrations: [
       {
@@ -77,10 +81,21 @@ export const productConfig = ({
                 ? { "/learn/recovery/[id]": "RecoveryPage" }
                 : {}),
             };
+            if (questionReview) {
+              injectRoute({
+                pattern: "/question-bank/items/[id]",
+                entrypoint: "./src/assessment/Fragment.astro",
+              });
+            }
             for (const prefix of [
               "",
               ...active.map((tag) => "/" + tag.toLowerCase()),
             ]) {
+              if (questionReview)
+                injectRoute({
+                  pattern: prefix + "/practice",
+                  entrypoint: "./src/assessment/Practice.astro",
+                });
               for (const [pattern, view] of Object.entries(learningRoutes)) {
                 injectRoute({
                   pattern: prefix + pattern,

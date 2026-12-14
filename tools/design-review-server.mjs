@@ -19,6 +19,9 @@ export const localePreviewRoot = fileURLToPath(
 export const learningReviewRoot = fileURLToPath(
   new URL("../apps/web/dist-learning-review", import.meta.url),
 );
+export const questionReviewRoot = fileURLToPath(
+  new URL("../apps/web/dist-question-review", import.meta.url),
+);
 const mime = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css",
@@ -84,8 +87,16 @@ export function createReviewServer(root = reviewRoot) {
       if (
         !path ||
         (extname(path) === ".json" &&
-          (root !== learningReviewRoot ||
-            requestPath !== "/learning-media/manifest.json"))
+          !(
+            (root === learningReviewRoot || root === questionReviewRoot) &&
+            requestPath === "/learning-media/manifest.json"
+          ) &&
+          !(
+            root === questionReviewRoot &&
+            /^\/question-bank\/(?:catalog|pages\/[0-9]+)\.json$/u.test(
+              requestPath,
+            )
+          ))
       )
         throw new Error("Static path unavailable");
       const body = await readFile(path);
@@ -93,7 +104,9 @@ export function createReviewServer(root = reviewRoot) {
         "Content-Type": mime[extname(path)],
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
-        ...(root === learningReviewRoot ? { "X-Robots-Tag": "noindex" } : {}),
+        ...(root === learningReviewRoot || root === questionReviewRoot
+          ? { "X-Robots-Tag": "noindex" }
+          : {}),
       };
       if (extname(path) === ".wav") {
         headers["Accept-Ranges"] = "bytes";
@@ -165,6 +178,7 @@ if (
     fixture: fixtureRoot,
     locales: localePreviewRoot,
     learning: learningReviewRoot,
+    questions: questionReviewRoot,
   }[mode];
   if (typeof root !== "string") throw new Error("Unknown static server mode");
   createReviewServer(root).listen(port, "127.0.0.1");

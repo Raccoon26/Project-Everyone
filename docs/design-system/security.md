@@ -13,3 +13,7 @@
 ## DEV-06 재검토
 
 2026-12-14 JST 기준 공식 npm 메타데이터에서 Astro 7.5.1은 SVGO `^4.1.0`, SVGO 최신 4.1.0은 css-what `^7.0.0` 및 css-select `^6.0.0`을 요구한다. css-what 수정판 8.1.0에 해당하는 공식 호환 조합은 확인되지 않았고 moderate 공지 3건은 남아 있다. DEV-06의 사용자 파일 입력은 바이트 시그니처가 일치하는 래스터와 PCM WAV로 제한한다. 좌표 도형은 임의 SVG나 XML 입력 없이 고정된 서식으로 생성한다. [SVGO 레지스트리](https://registry.npmjs.org/svgo/latest) · [미디어 입력 계약](../media/engine.md)
+
+## DEV-07 재검토
+
+2026-12-14 JST 기준 Astro 7.5.1은 SVGO `^4.1.0`을 요구한다. SVGO 최신 4.1.0의 `css-what ^7.0.0` 및 `css-select ^6.0.0`은 수정된 css-what 8.1.0을 지원하지 않는다. 감사의 기존 중간 등급 세 건은 남아 있으며, 문제 화면도 사용자 SVG 입력과 최적화 경로를 활성화하지 않는다. [DEV-07 입력 경계](../questions/engine.md#분할-출력과-공개-경계)

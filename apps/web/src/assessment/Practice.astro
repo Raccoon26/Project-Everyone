@@ -72,9 +72,9 @@ const filters: [string, string][] = [
     data-labels={JSON.stringify(labels)}
     data-locale={locale}
   >
-    <h1>{t("qbTitle")}</h1>
-    <p class="lr-preview-label">{t("lrReviewSample")}</p>
-    <p>{t("qbDraftNotice")}</p>
+    <h1><bdi>{t("qbTitle")}</bdi></h1>
+    <p class="lr-preview-label"><bdi>{t("lrReviewSample")}</bdi></p>
+    <p><bdi>{t("qbDraftNotice")}</bdi></p>
     <noscript><p>{t("qbRequiresJs")}</p></noscript>
 
     <form class="ds-stack" data-bank-form hidden>
@@ -156,28 +156,28 @@ const filters: [string, string][] = [
       <label class="ds-flex"
         ><input name="shuffle" type="checkbox" />{t("qbShuffle")}</label
       >
-      <p role="status" data-bank-availability></p>
+      <p role="status" data-bank-availability dir="auto"></p>
       <button type="submit" class="ds-button ds-button--primary"
         >{t("qbStart")}</button
       >
     </form>
 
-    <p role="status" data-bank-status></p>
+    <p role="status" data-bank-status dir="auto"></p>
     <section class="ds-stack" data-bank-session hidden>
       <div class="ds-flex">
         <button class="ds-button" data-bank-reset type="button"
           >{t("qbNewSession")}</button
         >
       </div>
-      <p class="ds-meta" data-bank-progress></p>
+      <p class="ds-meta" data-bank-progress dir="auto"></p>
       <nav class="ds-flex" data-bank-steps aria-label={t("qbTitle")}></nav>
-      <h2 tabindex="-1" data-bank-heading></h2>
-      <p class="ds-meta" data-bank-language hidden></p>
+      <h2 tabindex="-1" data-bank-heading dir="auto"></h2>
+      <p class="ds-meta" data-bank-language dir="auto" hidden></p>
       <div data-bank-prompt class="lr-material"></div>
       <fieldset data-bank-answer>
         <legend>{t("qbAnswer")}</legend>
         <div class="ds-stack" data-bank-fields></div>
-        <p class="ds-meta" data-bank-response role="status"></p>
+        <p class="ds-meta" data-bank-response role="status" dir="auto"></p>
       </fieldset>
       <div class="ds-flex data-bank-controls">
         <button type="button" class="ds-button" data-bank-previous
@@ -193,7 +193,7 @@ const filters: [string, string][] = [
         >
       </div>
       <section data-bank-confirm hidden>
-        <h3 tabindex="-1" data-bank-summary></h3>
+        <h3 tabindex="-1" data-bank-summary dir="auto"></h3>
         <div class="ds-flex">
           <button type="button" class="ds-button" data-bank-resume
             >{t("qbResume")}</button

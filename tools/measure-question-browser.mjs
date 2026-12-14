@@ -154,6 +154,12 @@ try {
               .click();
           }
         }
+        if (name === "rtl-map")
+          await page
+            .locator('[data-media-kind="map"]')
+            .scrollIntoViewIfNeeded();
+        if (name === "listening-mobile")
+          await page.locator("audio").scrollIntoViewIfNeeded();
         await page.screenshot({
           path: new URL(name + ".png", destination).pathname,
           animations: "disabled",

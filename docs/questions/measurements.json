@@ -4,78 +4,78 @@
     "seedCount": 512,
     "indexShards": 320,
     "indexBytes": 8425100,
-    "registrationMs": 604.983,
-    "indexMs": 434.256,
-    "lookupMs": 0.574,
-    "selectionMs": 0.438,
-    "duplicateSelectionMs": 0.411,
-    "maxRssKiB": 239196,
+    "registrationMs": 471.16,
+    "indexMs": 602.308,
+    "lookupMs": 0.841,
+    "selectionMs": 0.495,
+    "duplicateSelectionMs": 0.125,
+    "maxRssKiB": 233212,
     "files": 1299,
-    "outputBytes": 16399394,
+    "outputBytes": 16399944,
     "engines": [
       {
         "module": "contextual-vocabulary",
         "validated": 512,
         "failures": 0,
         "distinct": 36,
-        "singleMs": 0.635,
-        "hundredMs": 8.322
+        "singleMs": 0.568,
+        "hundredMs": 8.367
       },
       {
         "module": "linear-equation",
         "validated": 512,
         "failures": 0,
         "distinct": 472,
-        "singleMs": 0.232,
-        "hundredMs": 5.788
+        "singleMs": 0.216,
+        "hundredMs": 6.017
       },
       {
         "module": "linear-equilibrium",
         "validated": 512,
         "failures": 0,
         "distinct": 214,
-        "singleMs": 0.215,
-        "hundredMs": 5.227
+        "singleMs": 0.179,
+        "hundredMs": 5.637
       },
       {
         "module": "fraction-sum",
         "validated": 512,
         "failures": 0,
         "distinct": 409,
-        "singleMs": 0.295,
-        "hundredMs": 6.255
+        "singleMs": 0.211,
+        "hundredMs": 6.34
       },
       {
         "module": "constant-speed",
         "validated": 512,
         "failures": 0,
         "distinct": 234,
-        "singleMs": 0.138,
-        "hundredMs": 5.155
+        "singleMs": 0.173,
+        "hundredMs": 5.862
       },
       {
         "module": "molecular-ratio",
         "validated": 512,
         "failures": 0,
         "distinct": 8,
-        "singleMs": 0.159,
-        "hundredMs": 5.288
+        "singleMs": 0.174,
+        "hundredMs": 5.949
       },
       {
         "module": "filter-count",
         "validated": 512,
         "failures": 0,
         "distinct": 512,
-        "singleMs": 0.28,
-        "hundredMs": 6.182
+        "singleMs": 0.243,
+        "hundredMs": 7.251
       },
       {
         "module": "sample-median",
         "validated": 512,
         "failures": 0,
         "distinct": 512,
-        "singleMs": 0.201,
-        "hundredMs": 5.716
+        "singleMs": 0.188,
+        "hundredMs": 8.48
       }
     ]
   },
@@ -84,95 +84,95 @@
     "seedCount": 1024,
     "indexShards": 3200,
     "indexBytes": 84867980,
-    "registrationMs": 3547.743,
-    "indexMs": 2831.095,
-    "lookupMs": 1.147,
-    "selectionMs": 0.446,
-    "duplicateSelectionMs": 0.137,
-    "maxRssKiB": 288316,
+    "registrationMs": 3206.771,
+    "indexMs": 2500.322,
+    "lookupMs": 0.822,
+    "selectionMs": 0.466,
+    "duplicateSelectionMs": 0.129,
+    "maxRssKiB": 286504,
     "files": 1299,
-    "outputBytes": 16399394,
+    "outputBytes": 16399944,
     "engines": [
       {
         "module": "contextual-vocabulary",
         "validated": 1024,
         "failures": 0,
         "distinct": 36,
-        "singleMs": 0.659,
-        "hundredMs": 12.378
+        "singleMs": 0.751,
+        "hundredMs": 11.505
       },
       {
         "module": "linear-equation",
         "validated": 1024,
         "failures": 0,
         "distinct": 870,
-        "singleMs": 0.323,
-        "hundredMs": 7.244
+        "singleMs": 0.411,
+        "hundredMs": 6.946
       },
       {
         "module": "linear-equilibrium",
         "validated": 1024,
         "failures": 0,
         "distinct": 239,
-        "singleMs": 0.324,
-        "hundredMs": 6.134
+        "singleMs": 0.395,
+        "hundredMs": 6.508
       },
       {
         "module": "fraction-sum",
         "validated": 1024,
         "failures": 0,
         "distinct": 701,
-        "singleMs": 0.246,
-        "hundredMs": 5.632
+        "singleMs": 0.391,
+        "hundredMs": 8.77
       },
       {
         "module": "constant-speed",
         "validated": 1024,
         "failures": 0,
         "distinct": 264,
-        "singleMs": 0.172,
-        "hundredMs": 5.247
+        "singleMs": 1.833,
+        "hundredMs": 32.883
       },
       {
         "module": "molecular-ratio",
         "validated": 1024,
         "failures": 0,
         "distinct": 8,
-        "singleMs": 0.198,
-        "hundredMs": 5.781
+        "singleMs": 0.435,
+        "hundredMs": 5.601
       },
       {
         "module": "filter-count",
         "validated": 1024,
         "failures": 0,
         "distinct": 1024,
-        "singleMs": 0.227,
-        "hundredMs": 7.563
+        "singleMs": 0.222,
+        "hundredMs": 5.424
       },
       {
         "module": "sample-median",
         "validated": 1024,
         "failures": 0,
         "distinct": 1024,
-        "singleMs": 0.396,
-        "hundredMs": 6.595
+        "singleMs": 0.191,
+        "hundredMs": 5.519
       }
     ]
   },
   "browser": {
     "browser": "160.0.8195.19",
     "viewport": "390×820 CSS px",
-    "initialHtmlBytes": 12176,
+    "initialHtmlBytes": 12286,
     "initialAssetBytes": 95103,
     "initialAssetRequests": 11,
     "initialQuestionIndexBytes": 29987,
-    "readyMs": 103.5,
+    "readyMs": 93,
     "firstQuestionAdditionalBytes": 1203,
     "firstQuestionAdditionalRequests": 1,
-    "firstQuestionMs": 65.2,
+    "firstQuestionMs": 74.1,
     "nextQuestionAdditionalBytes": 892,
     "nextQuestionAdditionalRequests": 1,
-    "nextQuestionMs": 58,
+    "nextQuestionMs": 57,
     "externalRequests": 0
   }
 }

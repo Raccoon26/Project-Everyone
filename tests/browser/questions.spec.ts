@@ -165,6 +165,10 @@ test("renders a translated question and audio alternative and survives narrow RT
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await choose(page, "unit", "unit:dev07-question-10");
   await start(page);
+  await expect(page.locator("[data-bank-progress]")).toHaveCSS(
+    "direction",
+    "ltr",
+  );
   await expect(page.locator("audio")).toHaveAttribute("preload", "none");
   const audio = page.locator("audio");
   await expect(audio).toHaveAttribute("preload", "none");

@@ -48,6 +48,12 @@ export const productConfig = ({
         __LOCALE_ROUTES__: JSON.stringify(active),
         __LEARNING_REVIEW__: JSON.stringify(Boolean(learningReviewStore)),
         __GRADING_REVIEW__: JSON.stringify(gradingReview),
+        __ACCOUNT_REVIEW__: JSON.stringify(gradingReview),
+        __ACCOUNT_ENABLED__: JSON.stringify(
+          process.env.PE_ACCOUNT_ENABLED === "1" &&
+            !gradingReview &&
+            !localizationPreview,
+        ),
         __QUESTION_REVIEW__: JSON.stringify(questionReview),
         __LEARNING_MEDIA_FILES__: JSON.stringify(learningMediaFiles),
         __LEARNING_REVIEW_STORE__: JSON.stringify(learningReviewStore),
@@ -98,6 +104,7 @@ export const productConfig = ({
               "/courses/page/[page]": "courses/page/[page]",
               "/search": "search",
               "/settings": "settings",
+              "/login": "login",
               "/404": "404",
               "/[section]": "[section]",
               "/[...previous]": "[...previous]",

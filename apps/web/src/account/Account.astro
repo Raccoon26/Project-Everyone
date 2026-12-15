@@ -1,0 +1,174 @@
+---
+import { accountLabels } from "./labels.ts";
+import "./account.css";
+
+declare const __ACCOUNT_REVIEW__: boolean;
+declare const __ACCOUNT_ENABLED__: boolean;
+const { locale, guest, data, pending } = Astro.props as {
+  locale: string;
+  guest: string;
+  data: string;
+  pending: string;
+};
+const labels = accountLabels(locale);
+const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
+---
+
+<div
+  class="account-page"
+  lang={locale === "ko" ? "ko" : "en"}
+  data-account={enabled ? "enabled" : "offline"}
+  data-labels={enabled ? JSON.stringify(labels) : undefined}
+>
+  <h1>{labels.title}</h1>
+  <p>{labels.optional}</p>
+  {
+    enabled && (
+      <p role="status" data-account-status>
+        {labels.loading}
+      </p>
+    )
+  }
+  <section
+    class="account-card ds-stack"
+    aria-labelledby="account-guest-title"
+    data-account-guest
+  >
+    <h2 id="account-guest-title">{labels.heading}</h2>
+    {__ACCOUNT_REVIEW__ && <p>{labels.review}</p>}
+    {
+      enabled ? (
+        <>
+          <p id="account-consent">{labels.consent}</p>
+          <button
+            type="button"
+            class="ds-button ds-button--primary"
+            data-account-action="start"
+            aria-describedby="account-consent"
+          >
+            {__ACCOUNT_REVIEW__ ? labels.reviewProvider : labels.google}
+          </button>
+        </>
+      ) : (
+        <p>{pending}</p>
+      )
+    }
+    <a class="ds-button" href={guest}>{labels.guest}</a>
+    <details>
+      <summary>{labels.recoveryTitle}</summary>
+      <p>{labels.recovery}</p>
+      <p>{labels.guardian}</p>
+      {
+        __ACCOUNT_ENABLED__ && (
+          <a
+            href="https://accounts.google.com/signin/recovery"
+            rel="noreferrer"
+          >
+            {labels.googleRecovery}
+          </a>
+        )
+      }
+      <a href={data}>{labels.data}</a>
+    </details>
+  </section>
+  {
+    enabled && (
+      <div class="ds-stack" data-account-member hidden>
+        <section
+          class="account-card ds-stack"
+          aria-labelledby="account-member-title"
+        >
+          <h2 id="account-member-title" tabindex="-1">
+            {labels.account}
+          </h2>
+          <p>
+            {labels.accountRef} <bdi data-account-id />
+          </p>
+          <p>{labels.signOutLocal}</p>
+          <button type="button" class="ds-button" data-account-action="logout">
+            {labels.signOut}
+          </button>
+          <a href={data}>{labels.data}</a>
+        </section>
+        <section
+          class="account-card ds-stack"
+          aria-labelledby="account-transfer-title"
+        >
+          <h2 id="account-transfer-title">{labels.transfer}</h2>
+          <p>{labels.transferHint}</p>
+          <button type="button" class="ds-button" data-account-action="device">
+            {labels.previewDevice}
+          </button>
+          <label for="account-file">{labels.selectFile}</label>
+          <input
+            id="account-file"
+            type="file"
+            accept=".jsonl,application/x-ndjson"
+          />
+          <button type="button" class="ds-button" data-account-action="file">
+            {labels.previewFile}
+          </button>
+          <div class="ds-stack" data-account-preview hidden>
+            <h3 tabindex="-1">{labels.preview}</h3>
+            <p data-account-summary />
+            <ul data-account-counts />
+            <div class="ds-flex">
+              <button
+                type="button"
+                class="ds-button ds-button--primary"
+                data-account-action="transfer"
+              >
+                {labels.confirmTransfer}
+              </button>
+              <button
+                type="button"
+                class="ds-button"
+                data-account-action="cancel"
+              >
+                {labels.cancel}
+              </button>
+            </div>
+          </div>
+          <div data-account-transfers hidden>
+            <h3>{labels.stored}</h3>
+            <ul data-account-receipts />
+          </div>
+        </section>
+        <section
+          class="account-card ds-stack"
+          aria-labelledby="account-security-title"
+        >
+          <h2 id="account-security-title">{labels.privateActions}</h2>
+          <p>{labels.sensitive}</p>
+          <button type="button" class="ds-button" data-account-action="start">
+            {labels.verify}
+          </button>
+          <div class="ds-stack" data-account-fresh hidden>
+            <label>
+              <input type="checkbox" data-account-confirm />{" "}
+              {labels.confirmAccount}
+            </label>
+            <button
+              type="button"
+              class="ds-button"
+              data-account-action="revoke"
+            >
+              {labels.revoke}
+            </button>
+            <button
+              type="button"
+              class="ds-button"
+              data-account-action="delete"
+            >
+              {labels.remove}
+            </button>
+          </div>
+        </section>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  import "./client.ts";
+</script>

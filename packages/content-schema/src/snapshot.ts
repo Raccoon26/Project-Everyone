@@ -305,13 +305,34 @@ function projectedMedia(record: PublicRecord) {
 }
 
 export async function readMediaBytes(root: string, file: MediaFile) {
+  const path = join(root, mediaFilename(file));
+  // O_NOFOLLOW is unavailable on some hosts. Check the entry before opening
+  // and verify that the open handle still identifies the same regular file.
+  const before = await lstat(path, { bigint: true });
+  if (
+    !before.isFile() ||
+    before.nlink !== 1n ||
+    before.size !== BigInt(file.bytes)
+  )
+    throw new Error("Invalid media file size or type");
   const handle = await open(
-    join(root, mediaFilename(file)),
+    path,
     constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
   );
   try {
-    const info = await handle.stat();
-    if (!info.isFile() || info.nlink !== 1 || info.size !== file.bytes)
+    const info = await handle.stat({ bigint: true });
+    const current = await lstat(path, { bigint: true });
+    if (
+      !info.isFile() ||
+      !current.isFile() ||
+      info.nlink !== 1n ||
+      current.nlink !== 1n ||
+      info.size !== before.size ||
+      info.dev !== before.dev ||
+      info.ino !== before.ino ||
+      current.dev !== info.dev ||
+      current.ino !== info.ino
+    )
       throw new Error("Invalid media file size or type");
     const bytes = Buffer.alloc(file.bytes + 1);
     let offset = 0;

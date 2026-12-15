@@ -13,7 +13,6 @@ export const getStaticPaths = (() => {
     [paths.laboratory, "lab", "lab", "labPending"],
     [paths.exams, "exams", "assessment", "examsPending"],
     [paths.teachers, "teachers", "institution", "teachersPending"],
-    [paths.login, "login", "login", "loginPending"],
   ];
   return pages
     .filter(([path]) => !__QUESTION_REVIEW__ || path !== paths.practice)

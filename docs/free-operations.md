@@ -43,3 +43,5 @@ DEV-14의 [로컬 D1 계측](dev-14-report.md#로컬-workers-런타임과-d1)은
 Cloudflare 작업은 Project Everyone 전용 Account ID `9632c3fc47f622a31e7f55f0a76bd788`에만 허용된다. 설정과 인증된 계정 및 리소스 소유권을 확인할 수 없으면 변경을 중단한다. [영구 계정 제한 및 배포 선행 조건](cloudflare-account.md)
 
 DEV-04는 최초 방문의 최대 한 건을 인증·동기화와 별도로 산정한다. 일 100,000명의 조회가 발생하면 조회만으로 Free 요청 한도에 도달한다. 정적 자료와 로컬 언어 폴백은 계속 이용할 수 있다. [계산과 실측](localization/measurements.md)
+
+DEV-15는 내려받기마다 공개 정적 파일을 사용하고 백업·복원을 기기 안에서 처리한다. 조각의 해시가 같으면 저장본을 재사용한다. Pages Free의 사이트당 정적 파일 20,000개와 파일당 25 MiB 한도를 배포 전 계산에 포함한다. 한도에 근접하면 승인 시 정적 분할 단위를 재검토한다. 운영 계정과 리소스는 로컬 검증에 사용하지 않는다. [Cloudflare Pages 한도](https://developers.cloudflare.com/pages/platform/limits/)

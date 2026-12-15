@@ -7,6 +7,7 @@ import Sidebar from "@project-everyone/design-system/components/Sidebar.astro";
 import Breadcrumb from "@project-everyone/design-system/components/Breadcrumb.astro";
 import Footer from "@project-everyone/design-system/components/Footer.astro";
 import ThemePicker from "@project-everyone/design-system/components/ThemePicker.astro";
+import { offlineMessages } from "../offline/messages.ts";
 import type { Layout } from "@project-everyone/design-system/layout";
 import {
   catalog,
@@ -72,6 +73,8 @@ const themeLabels = {
   contrast: t("contrast"),
   unsaved: t("themeUnsaved"),
 };
+declare const __OFFLINE_ENABLED__: boolean;
+const offline = offlineMessages(locale);
 ---
 
 <Shell
@@ -84,6 +87,16 @@ const themeLabels = {
   ad={{ eligible: false }}
 >
   <Fragment slot="metadata">
+    {
+      __OFFLINE_ENABLED__ && (
+        <>
+          <link rel="manifest" href="/app.webmanifest" />
+          <link rel="icon" type="image/png" href="/app-icon-192.png" />
+          <meta name="theme-color" content="#194b77" />
+          <meta name="pe-offline" content="enabled" />
+        </>
+      )
+    }
     {preview && <meta name="robots" content="noindex" />}
     {
       !preview && !missing && Astro.site && (
@@ -220,7 +233,7 @@ const themeLabels = {
         >
         <a href={href(paths.teachers)}>{t("teachersGuide")}</a><a
           href={href(paths.settings)}>{t("settings")}</a
-        >
+        ><a href={href("/offline/")}>{offline.title}</a>
       </nav>
       <div id="portal-theme" tabindex="-1">
         <ThemePicker labels={themeLabels} />
@@ -231,4 +244,5 @@ const themeLabels = {
 </Shell>
 <script>
   import "./locale-client.ts";
+  import "../offline/register.ts";
 </script>

@@ -25,6 +25,11 @@ import {
   exportBackup,
   inspectBackup,
 } from "../../packages/progress-engine/src/backup.ts";
+import {
+  archiveParts,
+  prepareArchive,
+  stageArchive,
+} from "../../packages/progress-engine/src/backup-archive.ts";
 import type { EvaluationEvent } from "../../packages/assessment-engine/src/grading/evaluate.ts";
 
 const testDay = Date.parse("2026-12-14T11:00:00Z");
@@ -191,6 +196,18 @@ describe("local learning progress", () => {
       unscored: 1,
       earned: 4,
     });
+    const manifest = await prepareArchive(db, "all");
+    const parts: Blob[] = [];
+    for await (const part of archiveParts(db, manifest)) parts.push(part);
+    const restored = await stored();
+    await stageArchive(restored, new Blob(parts));
+    const preview = await restored.previewArchive(manifest.sha256, true);
+    expect(await restored.restoreArchive(preview)).toEqual({
+      inserted: manifest.rows,
+      skipped: 0,
+    });
+    expect(await restored.snapshot()).toEqual(await db.snapshot());
+    expect(totals(await restored.daily())).toEqual(totals(await db.daily()));
     const forged = evaluation("CORRECT", 3);
     await expect(db.evaluation({ ...params, event: forged })).rejects.toThrow();
     const attempt = (await db.query({ kind: "attempt" })).records.find(

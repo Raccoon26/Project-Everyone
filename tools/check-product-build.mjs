@@ -21,6 +21,24 @@ assert(
 );
 const pages = emitted.filter((file) => file.endsWith(".html"));
 assert(pages.includes("404.html"), "Missing static 404");
+const webApp = JSON.parse(
+  readFileSync(join(productRoot, "app.webmanifest"), "utf8"),
+);
+assert.equal(webApp.scope, "/");
+assert.equal(webApp.start_url, "/offline/");
+assert.equal(webApp.display, "standalone");
+assert(pages.includes("offline/index.html"), "Missing offline start page");
+assert(emitted.includes("service-worker.js"), "Missing worker");
+for (const icon of webApp.icons)
+  assert(emitted.includes(icon.src.slice(1)), "Missing install icon");
+assert.deepEqual(
+  JSON.parse(readFileSync(join(productRoot, "offline-catalog.json"), "utf8")),
+  { version: 1, channel: "public", packs: [] },
+);
+assert(
+  !emitted.some((name) => name.startsWith("offline-packs/")),
+  "Review packs projected to the public origin",
+);
 assert(
   pages.includes("learn/index.html"),
   "Missing public textbook status page",

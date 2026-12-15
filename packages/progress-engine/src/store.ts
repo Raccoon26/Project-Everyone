@@ -52,6 +52,20 @@ export interface DeviceJournal {
 }
 export interface Transaction {
   get(id: string): Promise<Row | undefined>;
+  pageRows(
+    after: string | undefined,
+    limit: number,
+    bytes: number,
+  ): Promise<Row[]>;
+  backup: {
+    get<T>(key: string): Promise<T | undefined>;
+    put(key: string, value: unknown): Promise<void>;
+    clear(prefix: string): Promise<void>;
+    page<T>(
+      prefix: string,
+      after?: string,
+    ): Promise<{ key: string; value: T }[]>;
+  };
   query(search: Search): Promise<{ records: Row[]; next?: OrderKey }>;
   countDue(
     through: number,
@@ -82,9 +96,22 @@ export interface Store {
   ): Promise<T>;
   close(): void;
 }
-export const databaseVersion = 4;
+export const databaseVersion = 5;
 export const databaseName = "project-everyone-progress";
-const tables = ["records", "daily", "metadata", "sync-dirty"] as const;
+const tables = [
+  "records",
+  "daily",
+  "metadata",
+  "sync-dirty",
+  "backup-work",
+] as const;
+const backupRange = (prefix: string, after?: string) =>
+  IDBKeyRange.bound(
+    after ?? prefix,
+    prefix + "\uffff",
+    after !== undefined,
+    true,
+  );
 const trackSyncKey = "sync-device-journal-v1";
 const indexes: Index[] = [
   "byKind",
@@ -325,6 +352,8 @@ function schema(db: IDBDatabase, tx: IDBTransaction, oldVersion: number) {
   }
   if (!db.objectStoreNames.contains("metadata"))
     db.createObjectStore("metadata");
+  if (!db.objectStoreNames.contains("backup-work"))
+    db.createObjectStore("backup-work", { keyPath: "key" });
   if (!db.objectStoreNames.contains("sync-dirty"))
     db.createObjectStore("sync-dirty", {
       keyPath: "sequence",
@@ -345,6 +374,41 @@ function schema(db: IDBDatabase, tx: IDBTransaction, oldVersion: number) {
       cursor.continue();
     };
   }
+}
+
+function boundedPage<T>(
+  store: IDBObjectStore,
+  range: IDBKeyRange | undefined,
+  limit: number,
+  bytes: number,
+  payload: (entry: T) => unknown,
+) {
+  return new Promise<T[]>((resolve, reject) => {
+    const pending = store.openCursor(range);
+    const result: T[] = [];
+    let size = 0;
+    pending.onerror = () => reject(pending.error);
+    pending.onsuccess = () => {
+      const cursor = pending.result;
+      if (!cursor) {
+        resolve(result);
+        return;
+      }
+      const entry = cursor.value as T;
+      // Three bytes per UTF-16 code unit is a conservative bound on encoded JSON.
+      size += JSON.stringify(payload(entry)).length * 3 + 1;
+      if (result.length && size > bytes) {
+        resolve(result);
+        return;
+      }
+      result.push(entry);
+      if (result.length === limit) {
+        resolve(result);
+        return;
+      }
+      cursor.continue();
+    };
+  });
 }
 export async function indexedStore(
   name = databaseName,
@@ -442,6 +506,7 @@ export async function indexedStore(
       const records = transaction.objectStore("records");
       const metadata = transaction.objectStore("metadata");
       const daily = transaction.objectStore("daily");
+      const backup = transaction.objectStore("backup-work");
       const dirty = transaction.objectStore("sync-dirty");
       let tracking: Promise<boolean> | undefined;
       const tracked = () =>
@@ -452,6 +517,40 @@ export async function indexedStore(
         await request(dirty.add({ id }));
       }
       const service: Transaction = {
+        pageRows: async (after, limit, bytes) =>
+          (
+            await boundedPage<Entry>(
+              records,
+              after === undefined
+                ? undefined
+                : IDBKeyRange.lowerBound(after, true),
+              limit,
+              bytes,
+              (entry) => entry.row,
+            )
+          ).map((entry) => entry.row),
+        backup: {
+          get: async <T>(key: string) =>
+            (
+              await request<{ key: string; value: T } | undefined>(
+                backup.get(key),
+              )
+            )?.value,
+          put: async (key, value) => {
+            await request(backup.put({ key, value }));
+          },
+          clear: async (prefix) => {
+            await request(backup.delete(backupRange(prefix)));
+          },
+          page: async <T>(prefix: string, after?: string) =>
+            boundedPage<{ key: string; value: T }>(
+              backup,
+              backupRange(prefix, after),
+              256,
+              2 * 1024 * 1024,
+              (entry) => entry.value,
+            ),
+        },
         get: async (id) => {
           const entry = await request<Entry | undefined>(records.get(id));
           return entry && rows.parse(entry.row);
@@ -575,6 +674,7 @@ export function memoryStore(): Store {
   let records = new Map<string, Entry>();
   let data = new Map<string, Daily>();
   let metadata = new Map<string, unknown>();
+  let backupWork = new Map<string, unknown>();
   let queue: Promise<unknown> = Promise.resolve();
   return {
     persistent: false,
@@ -584,7 +684,38 @@ export function memoryStore(): Store {
         const pending = write ? new Map(records) : records;
         const totals = write ? new Map(data) : data;
         const settings = write ? new Map(metadata) : metadata;
+        const backups = write ? new Map(backupWork) : backupWork;
         const value = await fn({
+          pageRows: async (after, limit) =>
+            [...pending.keys()]
+              .sort()
+              .filter((id) => after === undefined || id > after)
+              .slice(0, limit)
+              .map((id) => structuredClone(pending.get(id)!.row)),
+          backup: {
+            get: async <V>(key: string) =>
+              structuredClone(backups.get(key)) as V | undefined,
+            put: async (key, value) => {
+              backups.set(key, structuredClone(value));
+            },
+            clear: async (prefix) => {
+              for (const key of backups.keys())
+                if (key.startsWith(prefix)) backups.delete(key);
+            },
+            page: async <V>(prefix: string, after?: string) =>
+              [...backups.keys()]
+                .sort()
+                .filter(
+                  (key) =>
+                    key.startsWith(prefix) &&
+                    (after === undefined || key > after),
+                )
+                .slice(0, 256)
+                .map((key) => ({
+                  key,
+                  value: structuredClone(backups.get(key)) as V,
+                })),
+          },
           get: async (id) => structuredClone(pending.get(id)?.row),
           query: async (search) => {
             const { index, low, high, matches, limit } = scan(search);
@@ -660,6 +791,7 @@ export function memoryStore(): Store {
           records = pending;
           data = totals;
           metadata = settings;
+          backupWork = backups;
         }
         return value;
       });

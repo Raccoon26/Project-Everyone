@@ -12,3 +12,5 @@
 | 호환성과 회귀    | Chromium·Firefox·WebKit 자동화 및 실제 iOS Safari·Android Chrome, Windows와 macOS 대표 브라우저. 보조기기·전체 HTML·전 기기 검증은 DEV-23 및 변경 관련 단계의 품질 게이트                |
 
 DEV-00에서는 Chromium으로 390·820·1440 CSS px에서 검증 페이지의 가로 넘침과 axe 자동 검사, JavaScript 없는 정적 HTML과 링크의 키보드 동작을 확인한다.
+
+DEV-15는 오프라인 안내와 백업 상태를 텍스트와 상태 영역으로 전달한다. 다운로드와 파일 처리는 이름이 있는 진행률과 키보드로 사용 가능한 버튼을 제공한다. 저장공간·무결성·충돌의 오류 구분, 200% 글자 확대 및 좁은 화면, RTL 및 다크·고대비 범위는 [DEV-15 검증 보고서](dev-15-report.md)에 기록한다.

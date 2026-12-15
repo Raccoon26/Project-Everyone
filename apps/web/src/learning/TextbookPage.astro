@@ -7,6 +7,7 @@ import { getLearningCatalog, learningReview } from "./data.ts";
 import {
   suffix,
   lessonUrl,
+  linked,
 } from "../../../../packages/learning-engine/src/catalog.ts";
 import { courseOutline } from "../../../../packages/learning-engine/src/lesson.ts";
 import "./reader.css";
@@ -39,7 +40,17 @@ const { t, href } = await localize(Astro.url.pathname);
   {learningReview && <p class="lr-preview-label">{t("lrReviewSample")}</p>}
   <div class="ds-stack">
     <header class="portal-title">
-      <h1 lang={course.locale} dir="auto">{course.title}</h1>
+      <h1
+        lang={course.locale}
+        dir="auto"
+        data-offline-material
+        data-offline-course-revision={course.revision}
+        data-offline-curriculum={linked(record, "curriculum")
+          .map(({ id, revision }) => `${id}@${revision}`)
+          .join(", ") || undefined}
+      >
+        {course.title}
+      </h1>
       <p lang={course.locale} dir="auto">{String(record.data.intro)}</p>
     </header>
     <section>

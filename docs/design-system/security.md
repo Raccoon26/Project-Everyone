@@ -25,3 +25,7 @@
 ## DEV-11 재검토
 
 2026-12-14 JST에 npm 메타데이터에서 SVGO 최신 버전 4.1.0, `css-what ^7.0.0` 및 `css-select ^6.0.0`을 확인했다. 세 공지의 수정판은 모두 8.1.0이다. SVG 사용자 입력과 최적화 경로는 비활성 상태다. 시험은 해시로 검증한 기존 정적 문항·해설과 이전에 승인된 좌표 자료만 사용한다. [SVGO 메타데이터](https://registry.npmjs.org/svgo/latest) · [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff)
+
+## DEV-15 재검토
+
+2026-12-15 JST에 잠금 파일과 npm 레지스트리의 Astro 7.5.1, SVGO 4.1.0 및 css-select 7.0.0 메타데이터를 확인했다. SVGO가 요구하는 `css-what ^7.0.0`과 `css-select ^6.0.0`에는 수정판 css-what 8.1.0의 호환 조합이 없다. 잠금 파일을 유지해 기존 중간 등급 공지 세 건이 남는다. 설치 아이콘은 프로젝트 내부의 고정된 책 윤곽을 래스터화한다. 웹이나 백업 파일의 외부 SVG 입력 및 최적화 경로는 계속 비활성화한다. [SVGO 메타데이터](https://registry.npmjs.org/svgo/latest) · [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff)

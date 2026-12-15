@@ -46,3 +46,5 @@ DEV-07은 승인 개정의 문제 선택 색인과 학습자용 본문·미디�
 DEV-08의 채점 계약은 기존 콘텐츠 레코드와 브라우저 세션을 연결한다. 승인된 문제·정책·정답의 정확한 개정을 채점하며, 결과 사유·항목과 재채점 이벤트를 후속 기록 단계에 제공한다. 별도 검토 빌드에 분할 정적 자료를 생성한다. [로컬 채점 아키텍처](grading/engine.md)
 
 DEV-12의 `packages/knowledge-engine`은 검증된 콘텐츠 개정에서 해시 분할 지식 그래프를 투영한다. 경로와 추천은 기기에서 계산하고 IndexedDB v3의 기존 보호 계약으로 DEV-11 학습 계획과 연결한다. [지식 그래프와 등록 계약](knowledge/architecture.md) · [검증 상태](dev-12-report.md)
+
+DEV-15는 `tools/build-offline.mjs`에서 정적 자산과 승인된 릴리스 조각의 manifest를 만들고 브라우저에서 관리한다. 브라우저는 앱 셸과 해시가 일치하는 다운로드에 CacheStorage를, 기기 기록 및 체크포인트에 IndexedDB를 사용한다. DEV-14 v4 동기화 테이블을 유지하면서 백업용 v5 테이블을 추가한다. [PWA와 백업 계약](offline.md)

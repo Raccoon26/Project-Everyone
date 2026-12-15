@@ -122,3 +122,12 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 | 11–25, 33–35       | [텍스트·시각 지도·개인 경로·학습 계획](knowledge/architecture.md) · [브라우저 검사](../tests/browser/knowledge.spec.ts) |
 | 39–45              | [그래프와 DEV-11 성능](knowledge/performance.md) · [검증 보고](dev-12-report.md)                                        |
 | 46–54              | [공개 경계 검사](../tests/browser/knowledge-public.spec.ts) · [결과 및 미검증 조건](dev-12-report.md)                   |
+
+## DEV-15 PWA·오프라인·백업
+
+| 절         | 구현 및 검증                                                                                                                                               |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1–2, 15–19 | [작업 환경, 성능, 검증, 저장공간 및 한계](dev-15-report.md)                                                                                                |
+| 3–7, 11–14 | [PWA와 다운로드 계약](offline.md) · [공개 브라우저 검사](../tests/browser/offline-public.spec.ts) · [검토 브라우저 검사](../tests/browser/offline.spec.ts) |
+| 8–9        | [분할 백업 형식 및 원자적 복원](offline.md#대규모-백업과-복원) · [계약 검사](../tests/unit/offline-archive.test.ts)                                        |
+| 10         | [기존 계정 동의와 동기화](sync.md) · [오프라인 재접속 검사](../tests/browser/sync.spec.ts)                                                                 |

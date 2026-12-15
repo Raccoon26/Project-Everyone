@@ -324,5 +324,5 @@ test("upgrades the DEV-09 stores without replacing records and keeps review rout
         }),
       database,
     ),
-  ).toEqual({ version: 4, pending: 0 });
+  ).toEqual({ version: 5, pending: 0 });
 });

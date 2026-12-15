@@ -17,8 +17,11 @@ import type {
   Task,
   TaskInput,
 } from "../../../../packages/progress-engine/src/planning.ts";
-import type { ContentKey } from "../../../../packages/content-schema/src/model.ts";
-import { compareScope } from "./scope-plan.ts";
+import {
+  identity,
+  type ContentKey,
+} from "../../../../packages/content-schema/src/model.ts";
+import { planMaterials } from "./plan-materials.ts";
 import {
   box,
   contextFrom,
@@ -31,14 +34,6 @@ import {
   type StudyUI,
 } from "./planning-ui.ts";
 
-type Material = ContentKey & {
-  title: string;
-  href: string;
-  course: ContentKey;
-  disciplines: string[];
-  scope: { kind: string; country?: string; subdivision?: string };
-  prerequisites: ContentKey[];
-};
 const row = (value: Task): TaskInput => ({
   title: value.title,
   source: value.source,
@@ -62,12 +57,13 @@ export async function plans(ui: StudyUI, page: string) {
   const commands = pick<HTMLElement>("[data-pl-commands]");
   const period = pick<HTMLSelectElement>("[data-pl-period]");
   const dayField = pick<HTMLInputElement>("[data-pl-date]");
-  const materials = JSON.parse(root.dataset.materials ?? "[]") as Material[];
   let current: Plan | undefined;
   let selected = ui.url.searchParams.get("plan");
   let taskEdit: Task | undefined;
   let pending = false;
   const local = ui.today();
+  const materials = planMaterials(root, local);
+  let materialPages = 1;
   if (dayField) dayField.value = local;
   function taskFormValues(old?: Task) {
     if (!taskForm) return;
@@ -181,36 +177,41 @@ export async function plans(ui: StudyUI, page: string) {
         );
     const from = new Map<string, TaskInput>();
     const candidates: Candidate[] = [];
+    const existingSource = new Map(
+      items.flatMap((task) =>
+        task.content ? [[identity(task.content), task.source] as const] : [],
+      ),
+    );
+    const taskSource = (key: ContentKey) =>
+      existingSource.get(identity(key)) ?? key.id;
     for (const old of items) {
       from.set(old.source, row(old));
       candidates.push({
         key: old.source,
         minutes: old.minutes,
         priority: old.priority,
-        dependencies: old.prerequisites.map(({ id }) => id),
+        dependencies: old.prerequisites.map(taskSource),
         available:
           !old.content ||
-          materials.some(
-            (item) =>
-              item.id === old.content?.id &&
-              item.revision === old.content.revision,
-          ),
+          Boolean(await materials.node(old.content, active.context)),
       });
     }
-    for (const item of materials.filter(
-      (item) =>
-        compareScope(active.context, item.scope) &&
-        (!active.context.discipline ||
-          item.disciplines.includes(active.context.discipline)) &&
-        (!active.context.course ||
-          item.course.id === active.context.course.id) &&
-        (!active.context.unit || item.id === active.context.unit.id),
-    )) {
-      if (from.has(item.id)) continue;
-      if (completed.has(item.id) && !gaps.has(item.id)) continue;
-      const dependencies = item.prerequisites.filter(
-        (key) => key.id.startsWith("unit:") && !completed.has(key.id),
+    const { found, partial } = await materials.units(
+      active.context,
+      materialPages,
+    );
+    if (partial)
+      placeholder.append(
+        el("p", root.dataset.partialLabel),
+        control(root.dataset.moreLabel!, () => {
+          materialPages++;
+          return preview().catch(fail);
+        }),
       );
+    for (const { item, prerequisites } of found) {
+      if (from.has(taskSource(item))) continue;
+      if (completed.has(item.id) && !gaps.has(item.id)) continue;
+      const dependencies = prerequisites.filter(({ id }) => !completed.has(id));
       const priority = active.importance + 2 + (gaps.get(item.id) ?? 0);
       const minutes =
         result?.kind === "exam-result" && result.recommended === "introductory"
@@ -220,7 +221,7 @@ export async function plans(ui: StudyUI, page: string) {
         key: item.id,
         minutes,
         priority,
-        dependencies: dependencies.map(({ id }) => id),
+        dependencies: dependencies.map(taskSource),
         available: true,
       });
       from.set(item.id, {
@@ -496,12 +497,9 @@ export async function plans(ui: StudyUI, page: string) {
         ),
       );
       if (task.content) {
-        const material = materials.find(
-          (item) =>
-            item.id === task.content?.id &&
-            item.revision === task.content.revision,
-        );
-        if (material) section.append(link(labels.pgLearning, material.href));
+        const material = await materials.node(task.content, active.context);
+        if (material?.href)
+          section.append(link(labels.pgLearning, ui.prefix + material.href));
         else section.append(el("p", msg("plNoContent")));
       } else if (task.activity === "card" || task.activity === "mistake")
         section.append(

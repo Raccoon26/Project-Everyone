@@ -1,6 +1,9 @@
-import { copyFile } from "node:fs/promises";
+import { copyFile, cp } from "node:fs/promises";
+import { join } from "node:path";
 import { defineConfig } from "astro/config";
 import languages from "../../content/localization/locales.json" with { type: "json" };
+import { buildKnowledge } from "../../packages/knowledge-engine/src/build.ts";
+import { fileURLToPath } from "node:url";
 
 const reviewTags = [
   "ko",
@@ -27,6 +30,10 @@ export const productConfig = ({
   questionReview = false,
   gradingReview = false,
 } = {}) => {
+  const knowledgeDirectory =
+    gradingReview && learningReviewStore
+      ? join(learningReviewStore, "knowledge-data")
+      : undefined;
   const active = Object.keys(languages).filter((tag) =>
     localizationPreview
       ? localeFilter.includes(tag) || tag === "en" || tag === "ko"
@@ -64,7 +71,24 @@ export const productConfig = ({
       {
         name: "project-everyone-localized-routes",
         hooks: {
-          "astro:config:setup": ({ injectRoute }) => {
+          "astro:config:setup": async ({ injectRoute, updateConfig }) => {
+            const assets = knowledgeDirectory
+              ? await buildKnowledge(
+                  learningReviewStore,
+                  knowledgeDirectory,
+                  { channel: "test" },
+                  learningReplacements,
+                )
+              : undefined;
+            updateConfig({
+              vite: {
+                define: {
+                  __KNOWLEDGE_HASH__: JSON.stringify(
+                    assets?.manifestHash ?? null,
+                  ),
+                },
+              },
+            });
             const routes = {
               "": "index",
               "/subjects": "subjects/index",
@@ -116,6 +140,14 @@ export const productConfig = ({
               ...active.map((tag) => "/" + tag.toLowerCase()),
             ]) {
               injectRoute({
+                pattern: prefix + "/knowledge/",
+                entrypoint: "./src/knowledge/Knowledge.astro",
+              });
+              injectRoute({
+                pattern: prefix + "/my-learning/pathways/",
+                entrypoint: "./src/knowledge/Knowledge.astro",
+              });
+              injectRoute({
                 pattern: prefix + "/my-learning/[...view]",
                 entrypoint: "./src/progress/Management.astro",
               });
@@ -153,6 +185,12 @@ export const productConfig = ({
             }
           },
           "astro:build:done": async ({ dir }) => {
+            if (knowledgeDirectory)
+              await cp(
+                knowledgeDirectory,
+                fileURLToPath(new URL("knowledge-data/", dir)),
+                { recursive: true },
+              );
             if (process.env.MEASURE_LOCALE_BUILD === "1")
               console.log(
                 "Astro build max RSS KiB: " + process.resourceUsage().maxRSS,

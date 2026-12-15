@@ -113,3 +113,12 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 ## DEV-11 학습 계획·진단·모의시험
 
 [0–51절 추적표](planning/requirements-trace.json)는 [계획·적응형 진단·데이터 보호](planning/architecture.md), [평가·타이머·보호 경계](planning/exams.md), [DESIGN-01C 비교와 검증](planning/verification.md), [DEV-11 상태](dev-11-report.md)를 연결한다. DEV-12의 지식 관계, DEV-13/14의 인증 및 계정 동기화, DEV-15의 오프라인과 분할 백업, DEV-18의 공식 국가별 시험을 후속으로 유지한다.
+
+## DEV-12 지식 지도와 개인 학습 경로
+
+| 명세 범위          | 검증 위치                                                                                                               |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| 0–10, 26–32, 36–38 | [등록·공개 투영·지역 정책·정적 색인](knowledge/architecture.md) · [단위 검사](../tests/unit/knowledge.test.ts)          |
+| 11–25, 33–35       | [텍스트·시각 지도·개인 경로·학습 계획](knowledge/architecture.md) · [브라우저 검사](../tests/browser/knowledge.spec.ts) |
+| 39–45              | [그래프와 DEV-11 성능](knowledge/performance.md) · [검증 보고](dev-12-report.md)                                        |
+| 46–54              | [공개 경계 검사](../tests/browser/knowledge-public.spec.ts) · [결과 및 미검증 조건](dev-12-report.md)                   |

@@ -141,6 +141,41 @@ const explanatory = ref([
   "glossary",
   "regionalContent",
 ]);
+const knowledgeTargets = [
+  "discipline",
+  "topic",
+  "course",
+  "unit",
+  "concept",
+  "learningObjective",
+  "curriculum",
+  "curriculumMapping",
+  "levelFramework",
+  "exam",
+  "examFramework",
+  "definition",
+  "explanation",
+  "proof",
+  "derivation",
+  "example",
+  "summary",
+  "glossary",
+  "question",
+  "assessment",
+  "experiment",
+  "learningResource",
+  "regionalContent",
+  "reference",
+];
+const relationConditions = {
+  reason: short,
+  pathway: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9-]{0,63}$/u)
+    .optional(),
+  effectiveFrom: date.optional(),
+  effectiveUntil: date.optional(),
+};
 export const explanationLevels = ["easy", "standard", "expert"] as const;
 const segment = z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/);
 const prose = {
@@ -205,10 +240,34 @@ export const models = {
   ),
   learningObjective: contract({ outcome: short }, { concept }),
   prerequisite: contract(
-    { reason: short },
+    {
+      ...relationConditions,
+      requirement: z.enum(["required", "recommended"]).optional(),
+      anyOf: relationConditions.pathway,
+    },
     {
       from: ref(["concept", "unit", "course"], 1, 1),
       requires: ref(["concept", "unit", "course"], 1, 1),
+      curriculum: ref(["curriculum"], 0, 1),
+    },
+  ),
+  knowledgeRelation: contract(
+    {
+      ...relationConditions,
+      relation: z.enum([
+        "shared",
+        "related",
+        "application",
+        "alternative",
+        "example",
+        "proof",
+        "resource",
+      ]),
+    },
+    {
+      from: ref(knowledgeTargets, 1, 1),
+      to: ref(knowledgeTargets, 1, 1),
+      curriculum: ref(["curriculum"], 0, 1),
     },
   ),
   relatedConcept: contract(

@@ -16,7 +16,8 @@ function checkedPath(path: string) {
     throw new Error("Unrecognized bank asset");
   return path;
 }
-export async function bankBytes(file?: Locator) {
+export type BankTrace = (stage: string, elapsed: number) => void;
+export async function bankBytes(file?: Locator, trace?: BankTrace) {
   const path = file ? checkedPath(file.path) : "/question-bank/catalog.json";
   const limit = 512 * 1024;
   if (
@@ -26,7 +27,16 @@ export async function bankBytes(file?: Locator) {
       !/^[a-f0-9]{64}$/u.test(file.sha256))
   )
     throw new Error("Invalid asset manifest");
+  const headersStart = trace && performance.now();
   const response = await fetch(path, { redirect: "error" });
+  if (trace && headersStart !== undefined) {
+    trace("headers", performance.now() - headersStart);
+    const match = /^read;dur=(\d+(?:\.\d+)?)$/.exec(
+      response.headers.get("Server-Timing") ?? "",
+    );
+    if (match) trace("fileRead", Number(match[1]));
+  }
+  const bodyStart = trace && performance.now();
   const expected = Number(response.headers.get("Content-Length"));
   if (!response.ok || expected > limit || !response.body)
     throw new Error("Question asset unavailable");
@@ -53,31 +63,45 @@ export async function bankBytes(file?: Locator) {
     bytes.set(chunk, offset);
     offset += chunk.length;
   }
+  if (trace && bodyStart !== undefined)
+    trace("body", performance.now() - bodyStart);
+  const hashStart = trace && performance.now();
   if (
     file &&
     (length !== file.bytes || (await sha256Hex(bytes)) !== file.sha256)
   )
     throw new Error("Question asset integrity check failed");
-  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  if (file && trace && hashStart !== undefined)
+    trace("hash", performance.now() - hashStart);
+  const decodeStart = trace && performance.now();
+  const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  if (trace && decodeStart !== undefined)
+    trace("decode", performance.now() - decodeStart);
+  return text;
 }
-export async function bankData<T>(file?: Locator) {
-  return JSON.parse(await bankBytes(file)) as T;
+export async function bankData<T>(file?: Locator, trace?: BankTrace) {
+  const raw = await bankBytes(file, trace);
+  const start = trace && performance.now();
+  const data = JSON.parse(raw) as T;
+  if (trace && start !== undefined) trace("parse", performance.now() - start);
+  return data;
 }
 
 export async function bankPage(
   catalog: BankCatalog,
   page: number,
   group = "all",
+  trace?: BankTrace,
 ) {
   const entry = catalog.indices[group];
   if (!entry || !Number.isInteger(page) || page < 1 || page > entry.pages)
     return undefined;
   const directory = entry.directories[Math.floor((page - 1) / 64)];
   if (!directory) return undefined;
-  const files = await bankData<Locator[]>(directory);
+  const files = await bankData<Locator[]>(directory, trace);
   const file = files[(page - 1) % 64];
   if (!file) throw new Error("Question page missing");
-  return bankData<IndexPage>(file);
+  return bankData<IndexPage>(file, trace);
 }
 
 export async function locateReview(catalog: BankCatalog, id: string) {

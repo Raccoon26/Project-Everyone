@@ -623,12 +623,48 @@ export function validateRegistry(
           }
         }
       }
-      if (record.kind === "prerequisite") {
+      if (
+        record.kind === "prerequisite" ||
+        record.kind === "knowledgeRelation"
+      ) {
         const from = record.links.find((link) => link.role === "from")?.target;
         const to = record.links.find(
-          (link) => link.role === "requires",
+          (link) =>
+            link.role === (record.kind === "prerequisite" ? "requires" : "to"),
         )?.target;
-        if (from && to)
+        const starts = record.data.effectiveFrom;
+        const ends = record.data.effectiveUntil;
+        if (
+          typeof starts === "string" &&
+          typeof ends === "string" &&
+          starts >= ends
+        )
+          report(
+            "KNOWLEDGE_RELATION_PERIOD",
+            "data.effectiveUntil",
+            "End the relation after it starts",
+            record,
+          );
+        if (from?.id && from.id === to?.id)
+          report(
+            "KNOWLEDGE_SELF_REFERENCE",
+            "links",
+            "Relate distinct knowledge identities",
+            record,
+          );
+        if (record.data.anyOf && record.data.requirement === "recommended")
+          report(
+            "KNOWLEDGE_CONDITION",
+            "data.anyOf",
+            "Use an OR group only for required prerequisites",
+            record,
+          );
+        if (
+          from &&
+          to &&
+          record.kind === "prerequisite" &&
+          record.data.requirement !== "recommended"
+        )
           prerequisites.push({ from: identity(from), to: identity(to) });
       }
       if (record.kind === "curriculumMapping") {

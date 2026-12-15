@@ -108,6 +108,7 @@ export function scopes(row: Row) {
     exam: context.exam?.id,
     country: context.country,
     subdivision: context.subdivision,
+    pathway: row.kind === "learning-path-revision" ? row.path : undefined,
     year: context.year,
     level: context.level,
     difficulty: context.difficulty,

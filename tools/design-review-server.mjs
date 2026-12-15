@@ -104,14 +104,25 @@ export function createReviewServer(root = reviewRoot) {
             /^\/grading-bank\/(?:hints|models)\/[1-9]\d*\.json$/u.test(
               requestPath,
             )
+          ) &&
+          !(
+            root === gradingReviewRoot &&
+            /^\/knowledge-data\/(?:manifest|(?:part|directory)-(?:0|[1-9]\d*))\.json$/u.test(
+              requestPath,
+            )
           ))
       )
         throw new Error("Static path unavailable");
+      const readStart = performance.now();
       const body = await readFile(path);
+      const readMs = performance.now() - readStart;
       const headers = {
         "Content-Type": mime[extname(path)],
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff",
+        ...(bankReview
+          ? { "Server-Timing": "read;dur=" + readMs.toFixed(3) }
+          : {}),
         ...(noindex ? { "X-Robots-Tag": "noindex" } : {}),
       };
       if (extname(path) === ".wav") {

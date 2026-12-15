@@ -93,6 +93,8 @@ const exportTypes: Record<string, Kind[]> = {
     "diagnostic-level",
     "exam-session",
     "exam-result",
+    "learning-path",
+    "learning-path-revision",
   ],
 };
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {

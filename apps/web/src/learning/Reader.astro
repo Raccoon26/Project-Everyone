@@ -178,6 +178,17 @@ const replacement =
         data-progress-relearn={model.base.relearn ? "" : undefined}
       >
         <header class="portal-title">
+          <a
+            class="ds-no-print"
+            href={href(
+              "/knowledge/?id=" +
+                encodeURIComponent(model.base.id) +
+                "&rev=" +
+                model.base.revision,
+            )}
+          >
+            {t("knMap")}
+          </a>
           <h1 lang={model.base.locale} dir="auto">
             {model.base.title}
           </h1>

@@ -675,6 +675,10 @@ export class Progress {
           for await (const item of scanRows(tx, { scope: planLink(row.id) }))
             await this.removeRow(tx, update, item);
         }
+        if (row.kind === "learning-path") {
+          for await (const item of scanRows(tx, { scope: "pathway=" + row.id }))
+            await this.removeRow(tx, update, item);
+        }
         if (row.kind === "exam-session") {
           removingExams.add(row.sessionId);
           const result = await tx.get(examResultId(row.sessionId));

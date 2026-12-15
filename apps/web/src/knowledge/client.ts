@@ -194,7 +194,7 @@ for (const host of document.querySelectorAll<HTMLElement>("[data-knowledge]")) {
       })
     : undefined;
 
-  async function setScope(scope: Partial<GraphContext>) {
+  function setRegion(scope: Partial<GraphContext>) {
     country.value = scope.country ?? "";
     subdivision.value = scope.subdivision ?? "";
     if (
@@ -202,8 +202,13 @@ for (const host of document.querySelectorAll<HTMLElement>("[data-knowledge]")) {
       !subdivision.value.startsWith(country.value + "-")
     )
       subdivision.value = "";
-    await curricula(scope.curriculum ? identity(scope.curriculum) : "");
+    curriculum.value = "";
     group.value = "discipline";
+  }
+
+  async function setScope(scope: Partial<GraphContext>) {
+    setRegion(scope);
+    await curricula(scope.curriculum ? identity(scope.curriculum) : "");
     await list(true);
   }
 
@@ -431,17 +436,16 @@ for (const host of document.querySelectorAll<HTMLElement>("[data-knowledge]")) {
     await fetchNeighbors();
   }
 
-  async function fromLocation() {
+  async function selectedFromLocation() {
     const incoming = new URLSearchParams(location.search);
     const id = contentId.safeParse(incoming.get("id")).data;
     const revision = incoming.get("rev");
     const ref = id && revision ? parseKey(id + "@" + revision) : undefined;
-    const selection = ref
-      ? await graph.node(ref)
-      : id
-        ? await graph.latest(id)
-        : undefined;
-    await show(selection);
+    return ref ? graph.node(ref) : id ? graph.latest(id) : undefined;
+  }
+
+  async function fromLocation() {
+    await show(await selectedFromLocation());
   }
 
   async function start() {
@@ -455,14 +459,22 @@ for (const host of document.querySelectorAll<HTMLElement>("[data-knowledge]")) {
       );
       const address = new URLSearchParams(location.search);
       const manual = currentContext();
-      await setScope({
+      const selectedCurriculum = parseKey(address.get("curriculum"));
+      setRegion({
         country: address.get("country") ?? manual.country,
         subdivision: address.get("subdivision") ?? manual.subdivision,
-        curriculum: parseKey(address.get("curriculum")),
       });
+      if (selectedCurriculum) await curricula(identity(selectedCurriculum));
+      const selection = await selectedFromLocation();
       ready.hidden = false;
-      await paths?.saved(true);
-      await fromLocation();
+      // Render the requested revision before applying the directory's network budget.
+      const render = show(selection);
+      await Promise.all([
+        render,
+        list(true),
+        paths?.saved(true),
+        selectedCurriculum ? undefined : curricula(),
+      ]);
     } catch (error) {
       fail(error);
     }

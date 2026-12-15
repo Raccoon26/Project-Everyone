@@ -165,7 +165,10 @@ export type BankCatalog = {
   release: string;
   asOf?: string;
   disciplines: { id: string; title: string }[];
-  indices: Record<string, { pages: number; directories: Locator[] }>;
+  indices: Record<
+    string,
+    { pages: number; directories: Locator[]; first?: Locator }
+  >;
   reviewLookup?: { through: string; file: Locator }[];
 };
 

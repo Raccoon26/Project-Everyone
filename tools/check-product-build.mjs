@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { productRoot } from "./design-review-server.mjs";
@@ -21,6 +22,27 @@ assert(
 );
 const pages = emitted.filter((file) => file.endsWith(".html"));
 assert(pages.includes("404.html"), "Missing static 404");
+const search = JSON.parse(
+  readFileSync(join(productRoot, "search-data/catalog.json"), "utf8"),
+);
+assert.equal(
+  search.channel,
+  "public",
+  "Search channel leaked a review release",
+);
+assert.match(search.manifest.sha256, /^[a-f0-9]{64}$/u);
+const searchBytes = readFileSync(
+  join(productRoot, "search-data", search.manifest.sha256 + ".json"),
+);
+assert.equal(
+  createHash("sha256").update(searchBytes).digest("hex"),
+  search.manifest.sha256,
+);
+assert.deepEqual(
+  JSON.parse(searchBytes).segments,
+  [],
+  "Only an approved catalogue may publish learning content",
+);
 const webApp = JSON.parse(
   readFileSync(join(productRoot, "app.webmanifest"), "utf8"),
 );

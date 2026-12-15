@@ -5,6 +5,7 @@ import languages from "../../content/localization/locales.json" with { type: "js
 import { buildKnowledge } from "../../packages/knowledge-engine/src/build.ts";
 import { fileURLToPath } from "node:url";
 import { buildOffline } from "../../tools/build-offline.mjs";
+import { writeSearchRelease } from "../../tools/build-search.ts";
 
 const reviewTags = [
   "ko",
@@ -124,7 +125,10 @@ export const productConfig = ({
               "/courses/[course]/units/[unit]/[...revision]": "UnitPage",
               "/concepts/[concept]/[...revision]": "ConceptPage",
               ...(learningReviewStore
-                ? { "/learn/recovery/[id]": "RecoveryPage" }
+                ? {
+                    "/learn/recovery/[id]": "RecoveryPage",
+                    "/learn/catalog/[...classification]": "ClassificationPage",
+                  }
                 : {}),
             };
             if (gradingReview) {
@@ -224,6 +228,14 @@ export const productConfig = ({
                 );
               }),
             );
+            if (!learningReviewStore)
+              await writeSearchRelease(
+                fileURLToPath(dir),
+                "public-unpublished",
+                "public",
+                [],
+                {},
+              );
             if (publicOffline) await buildOffline(fileURLToPath(dir));
           },
         },

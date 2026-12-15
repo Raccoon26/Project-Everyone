@@ -14,6 +14,7 @@ import { mediaRecords } from "../tests/fixtures/media.ts";
 import { testRaster, testTone } from "../tests/fixtures/media-bytes.ts";
 import { textbookFixture, testSignals } from "../tests/fixtures/learning.ts";
 import { buildOffline } from "./build-offline.mjs";
+import { buildReviewSearch } from "./build-search.ts";
 
 const root = await mkdtemp(join(tmpdir(), "project-everyone-learning-"));
 const web = fileURLToPath(new URL("../apps/web/", import.meta.url));
@@ -69,11 +70,18 @@ try {
     errorOnExist: true,
   });
   await writeFile(join(destination, "manifest.json"), JSON.stringify(media));
+  const search = await buildReviewSearch({
+    root: join(web, "dist-learning-review"),
+    store: root,
+    policy: { channel: "test" },
+    replacements: registry.replacements,
+  });
   console.log(
     "Offline review:",
     await buildOffline(join(web, "dist-learning-review"), {
       review: true,
       release: fixture.release.id,
+      search,
     }),
   );
 } finally {

@@ -20,6 +20,9 @@ const shellPaths = new Set(build.shell.map(({ path }) => path));
 const fingerprint = /^[a-f0-9]{64}$/u;
 const packID = /^[a-f0-9]{24}$/u;
 const localPath = /^\/(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?offline\/$/u;
+const searchPage = /^\/(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?search\/$/u;
+const searchAsset =
+  /^\/search-data\/(?:[a-f0-9]{64}|pack-[a-f0-9]{24}-[a-f0-9]{24})\.json$/u;
 const privatePath = /(?:^|\/)(?:api|login|account|admin|__pe15)(?:\/|$)/iu;
 const assetPath =
   /^\/(?:_astro\/[a-z0-9_.-]+\.(?:js|css|png|webp)|learning-media\/[a-z0-9_.-]+|question-bank\/(?:catalog\.json|pages\/\d+\.json|items\/(?:\d+|shared-\d+|exam-\d+)\/)|grading-bank\/(?:feedback\/\d+\/|(?:models|hints)\/\d+\.json)|knowledge-data\/[a-z0-9-]+\.json|(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?(?:practice\/|knowledge\/|my-learning\/pathways\/|(?:courses|concepts)\/(?:[^/]+\/)+))$/iu;
@@ -174,7 +177,7 @@ async function openManifest(pack, signal) {
   for (const entry of data.files) {
     const url = new URL(entry.path, origin);
     if (
-      !assetPath.test(entry.path) ||
+      !(assetPath.test(entry.path) || searchAsset.test(entry.path)) ||
       url.origin !== origin ||
       url.pathname !== entry.path ||
       url.search ||
@@ -275,7 +278,12 @@ async function runDownload(id, signal, port) {
       id,
       meta: pack,
       state: "complete",
-      ready: { revision: pack.revision, files, updated: Date.now() },
+      ready: {
+        revision: pack.revision,
+        files,
+        updated: Date.now(),
+        search: pack.search,
+      },
     });
     routes = undefined;
     // Old completed data remains usable until the replacement metadata is committed.
@@ -325,11 +333,41 @@ globalThis.addEventListener("message", (event) => {
     !port ||
     !client ||
     client.origin !== origin ||
-    !localPath.test(client.pathname)
+    (!localPath.test(client.pathname) && !searchPage.test(client.pathname))
   )
     return;
   const { action, id, ids } = event.data ?? {};
   const work = (async () => {
+    if (searchPage.test(client.pathname)) {
+      if (action !== "search-downloads") throw new Error("unavailable");
+      const pinned = await published();
+      const current = await catalog().catch(() => ({ packs: [] }));
+      const versions = new Map(
+        current.packs.map((pack) => [pack.id, pack.revision]),
+      );
+      const picked = new Map();
+      let unavailable = 0;
+      for (const job of await documents()) {
+        if (!job.ready) continue;
+        const search = job.ready.search;
+        if (!search || !pinned.has(search) || !searchAsset.test(search)) {
+          unavailable++;
+          continue;
+        }
+        const key = job.meta.kind + ":" + (job.meta.course ?? "");
+        const selected = picked.get(key);
+        const preferred =
+          job.meta.path.split("/")[1] === client.pathname.split("/")[1];
+        if (!selected || preferred)
+          picked.set(key, {
+            path: search,
+            outdated:
+              versions.has(job.id) &&
+              versions.get(job.id) !== job.ready.revision,
+          });
+      }
+      return { downloads: [...picked.values()], unavailable };
+    }
     if (action === "list") return list();
     if (action === "pause" && packID.test(id)) {
       active.get(id)?.abort();
@@ -558,13 +596,18 @@ globalThis.addEventListener("fetch", (event) => {
     !(
       request.mode === "navigate" ||
       shellPaths.has(url.pathname) ||
-      assetPath.test(url.pathname)
+      assetPath.test(url.pathname) ||
+      searchAsset.test(url.pathname)
     )
   )
     return;
   event.respondWith(
     (async () => {
-      if (globalThis.navigator.onLine === false)
+      if (
+        globalThis.navigator.onLine === false ||
+        (searchAsset.test(url.pathname) &&
+          url.searchParams.get("saved") === "1")
+      )
         return offline(request, url.pathname);
       try {
         const response = await fetch(request);

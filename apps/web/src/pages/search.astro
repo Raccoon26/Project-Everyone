@@ -4,6 +4,7 @@ import CatalogView from "../navigation/CatalogView.astro";
 import { searchEntries } from "../navigation/data.ts";
 import { paths } from "../navigation/paths.ts";
 import { localize } from "../navigation/localized.ts";
+import Library from "../search/Library.astro";
 const { t, href } = await localize(Astro.url.pathname);
 ---
 
@@ -19,6 +20,7 @@ const { t, href } = await localize(Astro.url.pathname);
         href={href(paths.subjects)}>{t("browseWithoutSearch")}</a
       >
     </div>
+    <Library />
     <CatalogView entries={searchEntries} mode="search" path={paths.search} />
   </div>
 </ProductShell>

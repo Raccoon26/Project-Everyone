@@ -72,7 +72,8 @@ function explanationLevel(item: PublicRecord): Level | undefined {
   if (item.kind !== "explanation") return undefined;
   return levels.find((level) => level === item.data.level) ?? "standard";
 }
-const anchor = (key: ContentKey) => identity(key).replace(/[:@]/g, "-");
+export const materialAnchor = (key: ContentKey) =>
+  identity(key).replace(/[:@]/g, "-");
 const unique = (keys: ContentKey[]) => [
   ...new Map(keys.map((key) => [identity(key), key])).values(),
 ];
@@ -154,7 +155,7 @@ export async function resolveLesson(
   }
 
   async function material(original: PublicRecord, materialRole?: string) {
-    const id = anchor(original);
+    const id = materialAnchor(original);
     const region = regionAt(original, date);
     const hidden =
       original.kind === "regionalContent" &&

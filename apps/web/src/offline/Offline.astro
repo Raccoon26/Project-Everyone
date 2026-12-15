@@ -14,6 +14,15 @@ const t = offlineMessages(locale);
 >
   <section class="ds-stack" data-offline-view data-messages={JSON.stringify(t)}>
     <h1>{t.title}</h1>
+    <p>
+      <a href={href("/search/") + "?library=1&scope=saved"}
+        >{
+          locale === "ko"
+            ? "다운로드한 학습 자료 검색"
+            : "Search downloaded learning materials"
+        }</a
+      >
+    </p>
     <p>{t.intro}</p>
     <p role="status" data-offline-network>{t.online}</p>
     <p data-offline-missing hidden>
@@ -63,7 +72,7 @@ const t = offlineMessages(locale);
       <div class="ds-flex">
         <label
           >{t.scope}
-          <select class="ds-control" data-archive-scope>
+          <select class="ds-control" data-archive-scope disabled>
             <option value="all">{t.all}</option>
             <option value="learning">{t.learning}</option>
             <option value="review">{t.reviewScope}</option>
@@ -71,13 +80,13 @@ const t = offlineMessages(locale);
             <option value="personal">{t.personal}</option>
           </select>
         </label>
-        <button type="button" class="ds-button" data-archive-prepare
+        <button type="button" class="ds-button" data-archive-prepare disabled
           >{t.prepare}</button
         >
         <button type="button" class="ds-button" data-archive-save disabled
           >{t.saveFile}</button
         >
-        <button type="button" class="ds-button" data-archive-discard
+        <button type="button" class="ds-button" data-archive-discard disabled
           >{t.discard}</button
         >
       </div>
@@ -88,17 +97,23 @@ const t = offlineMessages(locale);
             type="file"
             accept=".pebackup,application/octet-stream"
             data-archive-file
+            disabled
           /></label
         >
-        <button type="button" class="ds-button" data-archive-stage
+        <button type="button" class="ds-button" data-archive-stage disabled
           >{t.stage}</button
         >
-        <button type="button" class="ds-button" data-archive-discard-restore
-          >{t.discardRestore}</button
+        <button
+          type="button"
+          class="ds-button"
+          data-archive-discard-restore
+          disabled>{t.discardRestore}</button
         >
       </div>
       <div class="ds-flex">
-        <label><input type="checkbox" data-archive-replace /> {t.replace}</label
+        <label
+          ><input type="checkbox" data-archive-replace disabled />
+          {t.replace}</label
         >
         <button type="button" class="ds-button" data-archive-preview disabled
           >{t.analyze}</button

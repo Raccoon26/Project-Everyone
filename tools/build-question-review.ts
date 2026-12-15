@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildOffline } from "./build-offline.mjs";
+import { buildReviewSearch } from "./build-search.ts";
 import { sha256 } from "../packages/content-schema/src/canonical.ts";
 import {
   activateRelease,
@@ -257,7 +258,11 @@ try {
       await writeFile(join(out, path), bytes);
       directories.push(describe(path, bytes));
     }
-    catalog.indices[group] = { pages: index.length, directories };
+    catalog.indices[group] = {
+      pages: index.length,
+      directories,
+      first: index[0],
+    };
   }
   const lookup = [
     ...all.fixed.map(
@@ -282,6 +287,14 @@ try {
     join(out, "question-bank", "catalog.json"),
     JSON.stringify(catalog),
   );
+  const search = await buildReviewSearch({
+    root: out,
+    store: root,
+    policy: { channel: "test" },
+    replacements: registry.replacements,
+    fixed: bank.fixed,
+    rules: bank.rules,
+  });
   console.log(
     "Offline review:",
     await buildOffline(out, {
@@ -289,6 +302,7 @@ try {
       release: request.id,
       question: true,
       grading,
+      search,
     }),
   );
   console.log(

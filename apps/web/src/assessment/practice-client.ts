@@ -1,4 +1,9 @@
-import { bankBytes, bankData as data, locateReview } from "./bank-client.ts";
+import {
+  bankBytes,
+  bankData as data,
+  bankPage,
+  locateReview,
+} from "./bank-client.ts";
 import { setupAudio } from "../learning/audio-client.ts";
 import {
   practiceContext,
@@ -12,7 +17,6 @@ import { sameData } from "../../../../packages/progress-engine/src/progress.ts";
 import type {
   BankCatalog,
   IndexPage,
-  Locator,
   Prompt,
   Rule,
   Response,
@@ -266,14 +270,11 @@ async function init(root: HTMLElement) {
       select("page").value = "1";
     }
     const index = Math.max(0, Number(select("page").value) - 1);
-    const directory = group?.directories[Math.floor(index / 64)];
-    let loaded: IndexPage = { fixed: [], rules: [], labels: {} };
-    if (directory) {
-      const files = await data<Locator[]>(directory);
-      const file = files[index % 64];
-      if (!file) throw new Error("Question page missing");
-      loaded = await data<IndexPage>(file);
-    }
+    const loaded = (await bankPage(
+      catalog,
+      index + 1,
+      select("discipline").value || "all",
+    )) ?? { fixed: [], rules: [], labels: {} };
     if (revision !== request) return;
     catalogPage = loaded;
     const facets = [...loaded.fixed, ...loaded.rules].map(
@@ -1066,13 +1067,98 @@ async function init(root: HTMLElement) {
   }
   await load(true);
   form.hidden = false;
+  const picked = url.searchParams.get("item");
+  const pickedRule = url.searchParams.get("rule");
+  const pickedRevision = Number(url.searchParams.get("revision"));
   const requested = url.searchParams.get("resume");
   const reviewing = url.searchParams.get("review");
   const queue = (url.searchParams.get("reviewQueue") ?? "")
     .split(",")
     .slice(0, 20)
     .filter((value) => /^rv:a:[0-9a-f-]{36}:[0-9]{1,2}$/u.test(value));
-  if (requested && /^[0-9a-f-]{36}$/iu.test(requested)) {
+  if (
+    picked &&
+    /^question:[a-z0-9][a-z0-9-]{0,95}$/u.test(picked) &&
+    Number.isSafeInteger(pickedRevision) &&
+    pickedRevision > 0
+  ) {
+    const exact = await locateReview(catalog, picked);
+    const row = exact?.fixed;
+    if (!row || row.key.revision !== pickedRevision) {
+      setText(status, "unavailable");
+    } else {
+      const requestedLanguage = url.searchParams.get("language") ?? "";
+      const chosen = [row.facets.locale, ...(row.translations ?? [])].includes(
+        requestedLanguage,
+      )
+        ? requestedLanguage
+        : row.facets.locale;
+      select("discipline").value = "";
+      if (exact) {
+        select("page").value = String(exact.page);
+        sessionPage = exact.page;
+        catalogPage = exact.contents;
+      }
+      const languageSelect = select("locale");
+      if (
+        !Array.from(languageSelect.options).some(
+          ({ value }) => value === chosen,
+        )
+      )
+        languageSelect.add(new Option(chosen, chosen));
+      languageSelect.value = chosen;
+      const choice: Selection = {
+        ...selection(),
+        locale: chosen,
+        mode: "fixed",
+        count: 1,
+        shuffle: false,
+      };
+      items = [{ kind: "fixed", row }];
+      activeSession = startSession(choice, [
+        {
+          prompt: {
+            key: row.key,
+            type: row.facets.type,
+            title: row.title,
+            locale: chosen,
+            prompt: "",
+          },
+        },
+      ]);
+      showSession(activeSession);
+      await open(0);
+    }
+  } else if (
+    pickedRule &&
+    /^question-generator:[a-z0-9][a-z0-9-]{0,95}$/u.test(pickedRule) &&
+    Number.isSafeInteger(pickedRevision) &&
+    pickedRevision > 0
+  ) {
+    const exact = await locateReview(catalog, pickedRule);
+    const rule = exact?.rule;
+    if (!exact || !rule || rule.key.revision !== pickedRevision) {
+      setText(status, "unavailable");
+    } else {
+      select("discipline").value = "";
+      select("page").value = String(exact.page);
+      sessionPage = exact.page;
+      catalogPage = exact.contents;
+      const choice: Selection = {
+        ...selection(),
+        mode: "generated",
+        count: 1,
+        shuffle: false,
+      };
+      items = (await selectQuestions([], [rule], choice)).results;
+      const selected = items[0];
+      if (selected?.kind === "generated") {
+        activeSession = startSession(choice, [selected]);
+        showSession(activeSession);
+        await open(0);
+      } else setText(status, "unavailable");
+    }
+  } else if (requested && /^[0-9a-f-]{36}$/iu.test(requested)) {
     void restoreDraft(requested).catch(() =>
       notice(pStatus, pLabels, "pgDraftChanged"),
     );

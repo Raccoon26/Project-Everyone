@@ -305,14 +305,24 @@ test("upgrades the DEV-09 stores without replacing records and keeps review rout
   expect(
     await page.evaluate(
       async (name) =>
-        new Promise<number>((resolve) => {
+        new Promise<{ version: number; pending: number }>((resolve, reject) => {
           const result = indexedDB.open(name);
+          result.onerror = () => reject(result.error);
           result.onsuccess = () => {
-            resolve(result.result.version);
-            result.result.close();
+            const db = result.result;
+            const tx = db.transaction("sync-dirty");
+            const count = tx.objectStore("sync-dirty").count();
+            tx.oncomplete = () => {
+              resolve({ version: db.version, pending: count.result });
+              db.close();
+            };
+            tx.onabort = () => {
+              db.close();
+              reject(tx.error);
+            };
           };
         }),
       database,
     ),
-  ).toBe(3);
+  ).toEqual({ version: 4, pending: 0 });
 });

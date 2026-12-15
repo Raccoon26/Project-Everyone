@@ -43,6 +43,10 @@ test("opens the data-driven map, retains the node on locale change, and works wi
   await expect(
     page.getByRole("heading", { name: "Text map", exact: true }),
   ).toHaveCSS("color", "rgb(230, 237, 244)");
+  await expect(page.locator(".kn-column strong").first()).toHaveCSS(
+    "color",
+    "rgb(230, 237, 244)",
+  );
   expect(
     (
       await new AxeBuilder({ page })

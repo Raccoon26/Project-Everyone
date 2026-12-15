@@ -119,3 +119,7 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 ## DEV-16 교재·문제은행 검색
 
 `/ko/search/?library=1`에서 학습 자료를 검색합니다. 검색어, 자료 언어, 교육과정과 개정을 URL로 공유할 수 있으며 오프라인에서는 내려받은 교재·문제만 검색합니다. 로컬 `grading` 검토 서버에서 합성 릴리스를 시험할 수 있습니다. [검색 및 분할 색인 계약](docs/search.md) · [DEV-16 실측](docs/dev-16-report.md)
+
+## DEV-17 가상 실험실과 실습
+
+`pnpm build:grading-review`와 `pnpm preview:grading`으로 `/en/laboratory/` 또는 `/ko/laboratory/`에서 합성 실습을 검토합니다. 학습 조건을 바꾸고 결과를 비교하거나 기기 노트, 북마크, 학습 계획에 기록할 수 있습니다. 선택 다운로드를 완료한 실습은 오프라인에서 실행됩니다. 제품 실험실에는 정식 공개 상태가 표시됩니다. [실습 모델 및 등록 계약](docs/laboratory.md) · [DEV-17 실측과 검증](docs/dev-17-report.md)

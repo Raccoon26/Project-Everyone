@@ -1,0 +1,61 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import { localize } from "../navigation/localized.ts";
+import { labPath } from "../../../../packages/learning-engine/src/lab.ts";
+import { labs } from "./data.ts";
+import { labLabels } from "./labels.ts";
+const { t, href, locale } = await localize(Astro.url.pathname);
+const labels = labLabels(locale);
+const latest = new Map<string, Awaited<ReturnType<typeof labs>>[number]>();
+for (const lab of await labs())
+  if ((latest.get(lab.row.id)?.row.revision ?? 0) < lab.row.revision)
+    latest.set(lab.row.id, lab);
+const list = [...latest.values()].slice(0, 24);
+---
+
+<ProductShell
+  title={t("lab")}
+  layout="lab"
+  current="/laboratory/"
+  crumbs={[{ label: t("lab") }]}
+>
+  <section class="ds-stack" data-lab-index>
+    <h1>{t("lab")}</h1>
+    {
+      list.length ? (
+        <>
+          <p class="ds-meta" lang={locale === "ko" ? "ko" : "en"}>
+            {labels.samples}
+          </p>
+          <p>
+            <a href={href("/search/?library=1&s-kind=experiment")}>
+              {labels.find}
+            </a>
+          </p>
+          <ul class="ds-list-rows">
+            {list.map(({ row, lesson }) => (
+              <li>
+                <a href={href(labPath(row))}>
+                  <bdi lang={row.locale}>{row.title}</bdi>
+                </a>
+                <p class="ds-meta">
+                  LEVEL {lesson.profiles.map(({ level }) => level).join(", ")} ·{" "}
+                  {row.locale} · {t("revision")} {row.revision}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <Notice state="empty" label={t("comingSoon")}>
+          <p data-lab-empty>{t("labPending")}</p>
+        </Notice>
+      )
+    }
+    <nav class="ds-flex" aria-label={t("availableNavigation")}>
+      <a class="ds-button" href={href("/subjects/")}>{t("allSubjects")}</a>
+      <a class="ds-button" href={href("/courses/")}>{t("registeredCourses")}</a>
+    </nav>
+  </section>
+</ProductShell>

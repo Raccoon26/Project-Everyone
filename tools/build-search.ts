@@ -4,6 +4,8 @@ import { createHash } from "node:crypto";
 import type { Fixed } from "../packages/assessment-engine/src/bank.ts";
 import type { Rule } from "../packages/assessment-engine/src/contracts.ts";
 import { materialAnchor } from "../packages/learning-engine/src/lesson.ts";
+import { projectLabs } from "../packages/learning-engine/src/lab-catalog.ts";
+import { labPath } from "../packages/learning-engine/src/lab.ts";
 import {
   conceptUrl,
   lessonUrl,
@@ -308,6 +310,36 @@ export async function buildReviewSearch(options: {
       entry.body = bodies.join(" ").slice(0, 4096);
     }
   }
+  for (const { row, config, lesson } of projectLabs(records)) {
+    const href = labPath(row);
+    if (!(await isPage(href))) continue;
+    all.push({
+      id: row.id,
+      revision: row.revision,
+      locale: row.locale,
+      title: short(row.title, 240),
+      kind: "experiment",
+      status: "published",
+      href,
+      description: short(row.data.objective, 160),
+      body: short(
+        `${row.data.description} ${lesson.assumptions} ${lesson.alternative}`,
+        2400,
+      ),
+      filters: {
+        discipline: row.disciplines,
+        unit: keys(linked(row, "unit")),
+        course: keys(linked(row, "course")),
+        curriculum: keys(linked(row, "curriculum")),
+        type: [config.model],
+        visualization:
+          config.model === "orbit" ? ["2D", "3D", "text"] : ["2D", "text"],
+        offline: ["available"],
+        level: lesson.profiles.map(({ level }) => String(level)),
+        ...region(row.scope),
+      },
+    });
+  }
   for (const record of records.filter((row) => row.kind === "example")) {
     const host = lessonHosts.get(identity(record));
     if (!host) continue;
@@ -464,7 +496,16 @@ export async function buildReviewSearch(options: {
   );
   for (const withdrawn of verified.withdrawals) {
     const [kind] = withdrawn.id.split(":");
-    if (!["question", "unit", "concept", "example", "course"].includes(kind!))
+    if (
+      ![
+        "question",
+        "unit",
+        "concept",
+        "example",
+        "course",
+        "experiment",
+      ].includes(kind!)
+    )
       continue;
     if (withdrawn.revision === undefined) continue;
     const replacement = replacements.find(
@@ -507,12 +548,14 @@ export async function buildReviewSearch(options: {
         row.status === "published" &&
         (meta.kind === "practice"
           ? ["question", "rule"].includes(row.kind)
-          : meta.kind === "textbook" &&
-            Boolean(meta.course) &&
-            (row.href === paths ||
-              row.href.startsWith(
-                "/courses/" + encodeURIComponent(meta.course!) + "/units/",
-              ))),
+          : meta.kind === "experiment"
+            ? row.kind === "experiment" && row.href === paths
+            : meta.kind === "textbook" &&
+              Boolean(meta.course) &&
+              (row.href === paths ||
+                row.href.startsWith(
+                  "/courses/" + encodeURIComponent(meta.course!) + "/units/",
+                ))),
     );
     if (!entries.length) return undefined;
     const release = await writeSearchRelease(

@@ -23,6 +23,7 @@ const localPath = /^\/(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?offline\/$/u;
 const searchPage = /^\/(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?search\/$/u;
 const searchAsset =
   /^\/search-data\/(?:[a-f0-9]{64}|pack-[a-f0-9]{24}-[a-f0-9]{24})\.json$/u;
+const labPage = /^\/(?:en|ko)\/laboratory\/[a-z0-9][a-z0-9-]*\/[1-9]\d*\/$/u;
 const privatePath = /(?:^|\/)(?:api|login|account|admin|__pe15)(?:\/|$)/iu;
 const assetPath =
   /^\/(?:_astro\/[a-z0-9_.-]+\.(?:js|css|png|webp)|learning-media\/[a-z0-9_.-]+|question-bank\/(?:catalog\.json|pages\/\d+\.json|items\/(?:\d+|shared-\d+|exam-\d+)\/)|grading-bank\/(?:feedback\/\d+\/|(?:models|hints)\/\d+\.json)|knowledge-data\/[a-z0-9-]+\.json|(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?(?:practice\/|knowledge\/|my-learning\/pathways\/|(?:courses|concepts)\/(?:[^/]+\/)+))$/iu;
@@ -177,7 +178,11 @@ async function openManifest(pack, signal) {
   for (const entry of data.files) {
     const url = new URL(entry.path, origin);
     if (
-      !(assetPath.test(entry.path) || searchAsset.test(entry.path)) ||
+      !(
+        assetPath.test(entry.path) ||
+        searchAsset.test(entry.path) ||
+        labPage.test(entry.path)
+      ) ||
       url.origin !== origin ||
       url.pathname !== entry.path ||
       url.search ||
@@ -354,7 +359,12 @@ globalThis.addEventListener("message", (event) => {
           unavailable++;
           continue;
         }
-        const key = job.meta.kind + ":" + (job.meta.course ?? "");
+        const key =
+          job.meta.kind +
+          ":" +
+          (job.meta.kind === "experiment"
+            ? job.meta.path
+            : (job.meta.course ?? ""));
         const selected = picked.get(key);
         const preferred =
           job.meta.path.split("/")[1] === client.pathname.split("/")[1];
@@ -605,6 +615,7 @@ globalThis.addEventListener("fetch", (event) => {
       request.mode === "navigate" ||
       shellPaths.has(url.pathname) ||
       assetPath.test(url.pathname) ||
+      labPage.test(url.pathname) ||
       searchAsset.test(url.pathname)
     )
   )

@@ -21,7 +21,7 @@
     "check:secrets": "node tools/check-secrets.mjs",
     "check:dependencies": "pnpm audit --audit-level high",
     "model:usage": "node tools/usage-model.ts",
-    "verify": "pnpm check:repository && pnpm check:secrets && pnpm check:dependencies && pnpm check:content && pnpm check:localization && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm content:scale-test && pnpm build && pnpm check:product && pnpm test:browser && pnpm question:scale-test && pnpm grading:scale-test",
+    "verify": "pnpm check:repository && pnpm check:secrets && pnpm check:dependencies && pnpm check:content && pnpm check:localization && pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:unit && pnpm content:scale-test && pnpm build && pnpm check:product && pnpm test:browser && pnpm question:scale-test && pnpm grading:scale-test && pnpm laboratory:measure",
     "build:design-review": "node tools/build-design-review.mjs",
     "build:navigation-fixture": "pnpm --filter @project-everyone/web exec astro build --config astro.fixture.config.mjs",
     "check:product": "node tools/check-product-build.mjs",
@@ -50,7 +50,8 @@
     "planning:measure": "node tools/measure-planning.mjs",
     "knowledge:measure": "node tools/measure-knowledge.ts",
     "offline:measure": "node tools/measure-offline.mjs",
-    "search:measure": "node tools/measure-search.ts"
+    "search:measure": "node tools/measure-search.ts",
+    "laboratory:measure": "node tools/measure-laboratory.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

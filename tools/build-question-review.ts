@@ -30,6 +30,7 @@ import { gradingProjection } from "../packages/assessment-engine/src/grading/pro
 import { gradingRecords } from "../tests/fixtures/grading.ts";
 import { questionRecords } from "../tests/fixtures/questions.ts";
 import { knowledgeRecords } from "../tests/fixtures/knowledge.ts";
+import { labRecords } from "../tests/fixtures/laboratory.ts";
 import { testRaster, testTone } from "../tests/fixtures/media-bytes.ts";
 import { checkMediaFile } from "./media-files.ts";
 
@@ -57,14 +58,15 @@ try {
   await mkdir(source);
   for (const asset of [raster, tone])
     await writeFile(join(source, mediaFilename(asset.file)), asset.bytes);
-  const { registry: raw } = textbookFixture((disciplines) =>
-    grading
-      ? [
-          ...gradingRecords(disciplines, raster.file, tone.file, true),
-          ...knowledgeRecords(disciplines),
-        ]
-      : questionRecords(disciplines, raster.file, tone.file),
-  );
+  const { registry: raw } = textbookFixture((disciplines, existing) => {
+    if (!grading) return questionRecords(disciplines, raster.file, tone.file);
+    const bank = gradingRecords(disciplines, raster.file, tone.file, true);
+    return [
+      ...bank,
+      ...knowledgeRecords(disciplines),
+      ...labRecords(disciplines, [...existing, ...bank]),
+    ];
+  });
   const registry = validateRegistry(raw);
   const snapshot = await stageRelease(root, registry, request, {
     readMedia: async (entry) => (await checkMediaFile(source, entry)).bytes,

@@ -17,7 +17,10 @@ export const reviewRelease = {
 } as const;
 
 export function textbookFixture(
-  extraRecords?: (disciplines: Registry["records"]) => Registry["records"],
+  extraRecords?: (
+    disciplines: Registry["records"],
+    existing: Registry["records"],
+  ) => Registry["records"],
 ) {
   const disciplines = [
     ...foundation.disciplines,
@@ -745,7 +748,7 @@ export function textbookFixture(
     added,
   ];
   const fixture: Registry = reviewed(
-    [...accepted, ...(extraRecords?.(disciplines) ?? [])],
+    [...accepted, ...(extraRecords?.(disciplines, accepted) ?? [])],
     true,
   );
   fixture.locales.push("ar");

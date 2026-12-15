@@ -137,3 +137,10 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 1–2, 11–14, 16–18 · [환경·규모·성능·회귀·운영 검증](dev-16-report.md)
 - 3–5, 8–10, 15 · [검색·언어·오프라인 계약](search.md) · [브라우저 검사](../tests/browser/material-search.spec.ts)
 - 6–7, 13 · [색인 검증·갱신·롤백](search.md#색인과-승인-경계) · [단위 검사](../tests/unit/material-search.test.ts)
+
+## DEV-17 가상 실험·실습
+
+- 1–2, 16–21 · [환경·저장공간·실측·검증](dev-17-report.md)
+- 3–11, 19 · [등록·실행·모델 및 LEVEL 계약](laboratory.md) · [수치·참조·오류 단위 검사](../tests/unit/laboratory.test.ts)
+- 12–13, 16, 18 · [학습 기록·검색·다운로드](laboratory.md) · [브라우저 및 오프라인 검사](../tests/browser/laboratory.spec.ts) · [제품 공개 경계 검사](../tests/browser/laboratory-public.spec.ts)
+- 14–15 · [외부 도구 검토](laboratory.md#외부-도구-검토) · [운영과 보안](dev-17-report.md#검증과-운영-경계)

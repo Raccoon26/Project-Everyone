@@ -50,6 +50,7 @@ const source =
     "assessment/",
     "progress/",
     "knowledge/",
+    "laboratory/",
   ]
     .flatMap((folder) => {
       const root = new URL(folder, usages);

@@ -1239,6 +1239,8 @@ export function showPosition(
 }
 export function progressPath(content: ContentKey, course?: ContentKey) {
   const path = (value: ContentKey) => identity(value).split(/[:@]/u)[1];
+  if (content.id.startsWith("experiment:"))
+    return "/laboratory/" + path(content) + "/" + content.revision + "/";
   if (content.id.startsWith("unit:") && course?.id.startsWith("course:"))
     return "/courses/" + path(course) + "/units/" + path(content) + "/";
   if (content.id.startsWith("concept:"))

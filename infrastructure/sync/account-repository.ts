@@ -1,0 +1,287 @@
+import type { Receipt } from "../account/contracts.ts";
+import type { AccountStore, Flow, Session } from "../account/store.ts";
+import { first, type Database } from "./db.ts";
+
+const sessionFields =
+  "account,csrf,expires,idle_until AS idleUntil,fresh_until AS freshUntil";
+const freshSession = `SELECT 1 FROM pe_sessions
+ WHERE account=? AND key=? AND expires>? AND idle_until>? AND fresh_until>?`;
+
+export function d1Accounts(db: Database): AccountStore {
+  return {
+    consumeFlow: (key, oldest) =>
+      first<Flow>(
+        db
+          .prepare(
+            `DELETE FROM pe_flows WHERE key=? AND started>? RETURNING
+       started,nonce,verifier,return_to AS returnTo,session_key AS sessionKey`,
+          )
+          .bind(key, oldest),
+      ),
+    async addFlow(key, flow, oldest) {
+      const result = await db.batch<{ key: string }>([
+        db
+          .prepare(
+            `DELETE FROM pe_flows WHERE key IN (
+          SELECT key FROM pe_flows WHERE started<=? ORDER BY started LIMIT 32)`,
+          )
+          .bind(oldest),
+        db
+          .prepare(
+            `INSERT INTO pe_flows(key,started,nonce,verifier,return_to,session_key)
+         SELECT ?,?,?,?,?,? WHERE (SELECT count(*) FROM pe_flows)<128 RETURNING key`,
+          )
+          .bind(
+            key,
+            flow.started,
+            flow.nonce,
+            flow.verifier,
+            flow.returnTo,
+            flow.sessionKey ?? null,
+          ),
+      ]);
+      return Boolean(result[1]?.results[0]);
+    },
+    async identity(identity, create) {
+      const lookup = db
+        .prepare("SELECT id FROM pe_accounts WHERE identity=?")
+        .bind(identity);
+      if (!create) return (await first<{ id: string }>(lookup))?.id;
+      const result = await db.batch<{ id: string }>([
+        db
+          .prepare(
+            "INSERT INTO pe_accounts(id,identity) VALUES(?,?) ON CONFLICT(identity) DO NOTHING",
+          )
+          .bind(crypto.randomUUID(), identity),
+        lookup,
+      ]);
+      return result[1]?.results[0]?.id;
+    },
+    active(key, now) {
+      if (!key) return Promise.resolve(undefined);
+      return first<Session>(
+        db
+          .prepare(
+            `SELECT ${sessionFields}
+        FROM pe_sessions WHERE key=? AND expires>? AND idle_until>? AND account IN
+        (SELECT id FROM pe_accounts WHERE deleted_at IS NULL AND id=pe_sessions.account)`,
+          )
+          .bind(key, now, now),
+      );
+    },
+    async startSession(key, session, previous, now) {
+      const result = await db.batch<{ key: string }>([
+        db
+          .prepare(
+            `INSERT INTO pe_sessions(key,account,csrf,expires,idle_until,fresh_until)
+          SELECT ?,id,?,?,?,? FROM pe_accounts WHERE id=? AND deleted_at IS NULL AND
+          (? IS NULL OR EXISTS (SELECT 1 FROM pe_sessions WHERE key=? AND account=pe_accounts.id
+            AND expires>? AND idle_until>?)) RETURNING key`,
+          )
+          .bind(
+            key,
+            session.csrf,
+            session.expires,
+            session.idleUntil,
+            session.freshUntil,
+            session.account,
+            previous ?? null,
+            previous ?? null,
+            now,
+            now,
+          ),
+        db
+          .prepare(
+            "DELETE FROM pe_sessions WHERE key=? AND EXISTS (SELECT 1 FROM pe_sessions WHERE key=?)",
+          )
+          .bind(previous ?? null, key),
+      ]);
+      return Boolean(result[0]?.results[0]);
+    },
+    async touch(key, until) {
+      await db
+        .prepare(
+          "UPDATE pe_sessions SET idle_until=min(expires,?) WHERE key=? AND idle_until<?",
+        )
+        .bind(until, key, until)
+        .all();
+    },
+    async end(key) {
+      await db.prepare("DELETE FROM pe_sessions WHERE key=?").bind(key).all();
+    },
+    async closeAccount(account, key, remove, now) {
+      const proof = [account, key, now, now, now] as const;
+      if (!remove) {
+        const result = await db
+          .prepare(
+            `WITH authorized AS MATERIALIZED (${freshSession})
+          DELETE FROM pe_sessions WHERE account=? AND EXISTS (SELECT 1 FROM authorized) RETURNING key`,
+          )
+          .bind(...proof, account)
+          .all();
+        return result.results.length > 0;
+      }
+      const closed = await first(
+        db
+          .prepare(
+            `UPDATE pe_accounts SET identity=NULL,deleted_at=?
+        WHERE id=? AND deleted_at IS NULL AND EXISTS (${freshSession}) RETURNING id`,
+          )
+          .bind(now, account, ...proof),
+      );
+      if (!closed) return false;
+      return true;
+    },
+    async receipts(account) {
+      return (
+        await db
+          .prepare(
+            `SELECT id,sha256,records,bytes FROM pe_transfers
+        WHERE account=? ORDER BY id LIMIT 16`,
+          )
+          .bind(account)
+          .all<Receipt>()
+      ).results;
+    },
+    async transfer(account, id) {
+      const receipt = await first<Receipt>(
+        db
+          .prepare(
+            `SELECT id,bytes FROM pe_transfers
+        WHERE account=? AND id=? AND EXISTS (SELECT 1 FROM pe_accounts WHERE id=? AND deleted_at IS NULL)`,
+          )
+          .bind(account, id, account),
+      );
+      if (!receipt) return;
+      let part = 0;
+      return new ReadableStream<Uint8Array>({
+        async pull(controller) {
+          const item = await first<{ body: string }>(
+            db
+              .prepare(
+                `SELECT body FROM pe_transfer_parts
+          WHERE account=? AND transfer=? AND part=?`,
+              )
+              .bind(account, id, part++),
+          );
+          if (item) controller.enqueue(new TextEncoder().encode(item.body));
+          else controller.close();
+        },
+      });
+    },
+    async saveTransfer(account, key, body, receipt, now) {
+      const statements = [
+        db
+          .prepare(
+            `INSERT INTO pe_transfers(account,id,sha256,records,bytes)
+        SELECT ?,?,?,?,? WHERE EXISTS (SELECT 1 FROM pe_accounts a JOIN pe_sessions s
+          ON a.id=s.account WHERE a.id=? AND a.deleted_at IS NULL AND s.key=? AND s.expires>? AND s.idle_until>?)
+        AND (SELECT count(*) FROM pe_transfers WHERE account=?)<16
+        AND (SELECT coalesce(sum(bytes),0) FROM pe_transfers WHERE account=?)+?<=33554432
+        ON CONFLICT(account,sha256) DO NOTHING`,
+          )
+          .bind(
+            account,
+            receipt.id,
+            receipt.sha256,
+            receipt.records,
+            receipt.bytes,
+            account,
+            key,
+            now,
+            now,
+            account,
+            account,
+            receipt.bytes,
+          ),
+      ];
+      let part = 0;
+      for (let offset = 0; offset < body.length;) {
+        let next = Math.min(offset + 256 * 1024, body.length);
+        const tail = body.charCodeAt(next - 1);
+        if (next < body.length && tail >= 0xd800 && tail <= 0xdbff) next--;
+        statements.push(
+          db
+            .prepare(
+              `INSERT INTO pe_transfer_parts(account,transfer,part,body)
+          SELECT ?,?,?,? WHERE EXISTS(SELECT 1 FROM pe_transfers WHERE account=? AND id=?)`,
+            )
+            .bind(
+              account,
+              receipt.id,
+              part++,
+              body.slice(offset, next),
+              account,
+              receipt.id,
+            ),
+        );
+        offset = next;
+      }
+      statements.push(
+        db
+          .prepare(
+            `SELECT id,sha256,records,bytes FROM pe_transfers WHERE account=? AND sha256=?
+        AND EXISTS (SELECT 1 FROM pe_accounts a JOIN pe_sessions s ON a.id=s.account WHERE
+          a.id=? AND a.deleted_at IS NULL AND s.key=? AND s.expires>? AND s.idle_until>?)`,
+          )
+          .bind(account, receipt.sha256, account, key, now, now),
+      );
+      const saved = (await db.batch<Receipt>(statements)).at(-1)?.results[0];
+      return saved && { receipt: saved, created: saved.id === receipt.id };
+    },
+  };
+}
+
+/** Closed accounts stop authorizing requests before bounded physical removal. */
+export async function purgeClosedAccount(db: Database, now: number) {
+  const target = await first<{ id: string }>(
+    db.prepare(
+      "SELECT id FROM pe_accounts WHERE deleted_at IS NOT NULL ORDER BY deleted_at LIMIT 1",
+    ),
+  );
+  const lifecycle = [
+    db
+      .prepare(
+        "DELETE FROM pe_sessions WHERE key IN (SELECT key FROM pe_sessions WHERE expires<=? ORDER BY expires LIMIT 100)",
+      )
+      .bind(now),
+    db
+      .prepare(
+        `DELETE FROM pe_operations WHERE (account,event) IN (
+      SELECT account,event FROM pe_operations WHERE created<=? ORDER BY created LIMIT 250)`,
+      )
+      .bind(now - 30 * 86_400_000),
+  ];
+  if (!target) {
+    await db.batch(lifecycle);
+    return false;
+  }
+  const a = target.id;
+  await db.batch([
+    ...lifecycle,
+    db
+      .prepare(
+        "DELETE FROM pe_records WHERE account=? AND id IN (SELECT id FROM pe_records WHERE account=? LIMIT 250)",
+      )
+      .bind(a, a),
+    db
+      .prepare(
+        "DELETE FROM pe_operations WHERE account=? AND event IN (SELECT event FROM pe_operations WHERE account=? LIMIT 250)",
+      )
+      .bind(a, a),
+    db
+      .prepare(
+        "DELETE FROM pe_transfers WHERE account=? AND id IN (SELECT id FROM pe_transfers WHERE account=? LIMIT 1)",
+      )
+      .bind(a, a),
+    db
+      .prepare(
+        `DELETE FROM pe_accounts WHERE id=? AND deleted_at IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM pe_records WHERE account=?)
+      AND NOT EXISTS (SELECT 1 FROM pe_operations WHERE account=?)
+      AND NOT EXISTS (SELECT 1 FROM pe_transfers WHERE account=?)`,
+      )
+      .bind(a, a, a, a),
+  ]);
+  return true;
+}

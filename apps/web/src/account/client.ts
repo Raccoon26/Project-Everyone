@@ -9,6 +9,7 @@ import {
 } from "../../../../packages/progress-engine/src/backup.ts";
 import { localProgress } from "../progress/local.ts";
 import type { AccountLabels } from "./labels.ts";
+import { syncView } from "./sync-view.ts";
 
 type Member = Extract<AccountStatus, { account: string }>;
 type Selection = { body: Blob; account: string };
@@ -39,6 +40,7 @@ function setup(page: HTMLElement) {
   let session: Member | undefined;
   let selection: Selection | undefined;
   let busy = false;
+  const sync = syncView(page);
 
   const say = (label: keyof AccountLabels) => {
     status.textContent = labels[label];
@@ -56,6 +58,7 @@ function setup(page: HTMLElement) {
       file.value = "";
     }
     session = next;
+    sync.set(next?.sync ? next : undefined);
     guest.hidden = Boolean(next);
     member.hidden = !next;
     select("[data-account-id]").textContent = next?.account ?? "";
@@ -228,7 +231,9 @@ function setup(page: HTMLElement) {
           confirm: name,
         });
         if (!result.ok) throw new Error("account action");
+        const account = session.account;
         render();
+        if (name === "delete") sync.forget(account);
         guest.querySelector("button")?.focus();
         channel?.postMessage("refresh");
         say(name === "delete" ? "deleted" : "signedOut");

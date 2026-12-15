@@ -14,5 +14,6 @@ export type AccountStatus =
       csrf: string;
       fresh: boolean;
       transfers: Receipt[];
+      sync?: true;
     }
   | { account: null };

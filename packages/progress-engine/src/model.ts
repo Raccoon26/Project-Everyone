@@ -32,7 +32,7 @@ import {
 } from "../../review-engine/src/scheduler.ts";
 
 export const uuid = z.uuid();
-const rowId = z
+export const rowId = z
   .string()
   .max(360)
   .regex(/^[a-zA-Z0-9][a-zA-Z0-9:@.~-]*$/u);

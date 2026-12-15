@@ -107,3 +107,7 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 `pnpm build:grading-review`와 `pnpm preview:grading`을 실행한 후 [로컬 학문 지도](http://127.0.0.1:4328/ko/knowledge/)에서 학문 또는 개념을 고릅니다. 검토 예제의 [LEVEL 9 개념](http://127.0.0.1:4328/ko/knowledge/?id=concept%3Aknowledge-level-9&rev=1)에서 선수 지식을 탐색하고 목표로 선택할 수 있습니다. 개인 학습 경로를 생성한 뒤 저장하거나 DEV-11 학습 계획에서 31일 일정을 확인할 수 있습니다. `pnpm build`의 제품 경로에는 공개 승인 현황이 표시됩니다.
 
 [등록·선수 관계·Local-first 저장 계약](docs/knowledge/architecture.md) · [합성 규모 실측](docs/knowledge/performance.md) · [DEV-12 보고서](docs/dev-12-report.md)
+
+## DEV-13~14 선택 계정과 동기화
+
+[계정과 이전 계약](docs/account.md)과 [Worker·D1 동기화 계약](docs/sync.md)을 참고하세요. 합성 계정 검토는 로컬 채점 검토 서버의 `/ko/login/`에서 실행할 수 있습니다. [DEV-14 보고서](docs/dev-14-report.md)

@@ -1,0 +1,91 @@
+import { createAccountService, response } from "../account/service.ts";
+import { googleProvider } from "../account/oidc.ts";
+import { projectCloudflareAccountId } from "../../tools/cloudflare-account.ts";
+import { d1Accounts, purgeClosedAccount } from "./account-repository.ts";
+import { syncApi } from "./api.ts";
+import { metered, type Database, type Usage } from "./db.ts";
+
+type Environment = {
+  DB: Database;
+  PUBLIC_ORIGIN?: string;
+  SYNC_ENABLED?: string;
+  SYNC_READ_ONLY?: string;
+  CLOUDFLARE_ACCOUNT_ID?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
+  SYNC_RATE?: { limit(input: { key: string }): Promise<{ success: boolean }> };
+  SYNC_METRICS?: { writeDataPoint(data: { doubles: number[] }): void };
+};
+
+function configured(env: Environment) {
+  return (
+    env.SYNC_ENABLED === "1" &&
+    env.CLOUDFLARE_ACCOUNT_ID === projectCloudflareAccountId &&
+    Boolean(
+      env.PUBLIC_ORIGIN &&
+      env.GOOGLE_CLIENT_ID &&
+      env.GOOGLE_CLIENT_SECRET &&
+      env.DB,
+    )
+  );
+}
+
+export default {
+  async fetch(request: Request, env: Environment) {
+    if (!configured(env)) return response(404, { error: "unavailable" });
+    const usage: Usage = {
+      requests: 1,
+      rowsRead: 0,
+      rowsWritten: 0,
+      databaseMs: 0,
+      incomingBytes: 0,
+      outgoingBytes: 0,
+      duplicates: 0,
+      retries: 0,
+      conflicts: 0,
+    };
+    const db = metered(env.DB, env.SYNC_METRICS ? usage : undefined);
+    try {
+      const endpoint = createAccountService(
+        env.PUBLIC_ORIGIN!,
+        googleProvider(env.GOOGLE_CLIENT_ID!, env.GOOGLE_CLIENT_SECRET!),
+        {
+          store: d1Accounts(db),
+          sync: syncApi(db, usage, {
+            ...(env.SYNC_RATE && {
+              rate: async (key) =>
+                (await env.SYNC_RATE!.limit({ key })).success,
+            }),
+            readOnly: env.SYNC_READ_ONLY === "1",
+          }),
+        },
+      );
+      return await endpoint(request);
+    } catch {
+      return response(503, { error: "unavailable" });
+    } finally {
+      if (env.SYNC_METRICS) {
+        try {
+          env.SYNC_METRICS.writeDataPoint({
+            doubles: [
+              usage.requests,
+              usage.rowsRead,
+              usage.rowsWritten,
+              usage.databaseMs,
+              usage.incomingBytes,
+              usage.outgoingBytes,
+              usage.duplicates,
+              usage.retries,
+              usage.conflicts,
+            ],
+          });
+        } catch {
+          // Telemetry is optional and must never interrupt account requests.
+        }
+      }
+    }
+  },
+  async scheduled(_controller: unknown, env: Environment) {
+    if (configured(env)) await purgeClosedAccount(env.DB, Date.now());
+  },
+};

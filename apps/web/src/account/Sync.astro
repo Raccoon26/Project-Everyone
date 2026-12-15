@@ -1,0 +1,42 @@
+---
+import { syncLabels } from "./sync-labels.ts";
+const labels = syncLabels(Astro.props.locale);
+---
+
+<section
+  class="account-card ds-stack"
+  data-sync-panel
+  data-copy={JSON.stringify(labels)}
+  aria-labelledby="account-sync-title"
+  hidden
+>
+  <h2 id="account-sync-title">{labels.title}</h2>
+  <p id="account-sync-scope">{labels.scope}</p>
+  <p role="status" data-sync-status>{labels.ready}</p>
+  <label><input type="checkbox" data-sync-consent /> {labels.consent}</label>
+  <button
+    type="button"
+    class="ds-button ds-button--primary"
+    data-sync-action="sync"
+    aria-describedby="account-sync-scope">{labels.copy}</button
+  >
+  <section
+    class="ds-stack"
+    data-sync-conflicts
+    hidden
+    aria-labelledby="account-sync-conflicts"
+  >
+    <h3 id="account-sync-conflicts">{labels.conflicts}</h3>
+    <ul data-sync-list></ul>
+  </section>
+  <button type="button" class="ds-button" data-sync-action="export"
+    >{labels.export}</button
+  >
+  <label
+    ><input type="checkbox" data-sync-restore-consent />
+    {labels.restoreConsent}</label
+  >
+  <button type="button" class="ds-button" data-sync-action="restore"
+    >{labels.restore}</button
+  >
+</section>

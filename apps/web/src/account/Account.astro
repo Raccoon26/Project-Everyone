@@ -1,5 +1,6 @@
 ---
 import { accountLabels } from "./labels.ts";
+import Sync from "./Sync.astro";
 import "./account.css";
 
 declare const __ACCOUNT_REVIEW__: boolean;
@@ -134,6 +135,7 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
             <ul data-account-receipts />
           </div>
         </section>
+        <Sync {locale} />
         <section
           class="account-card ds-stack"
           aria-labelledby="account-security-title"

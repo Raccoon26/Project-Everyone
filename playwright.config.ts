@@ -74,6 +74,7 @@ export default defineConfig({
         "**/planning.spec.ts",
         "**/knowledge.spec.ts",
         "**/account.spec.ts",
+        "**/sync.spec.ts",
       ],
       use: { ...browser(browserName), locale: "en-US", baseURL: baseURL(6) },
     })),

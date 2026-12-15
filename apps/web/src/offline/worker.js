@@ -418,14 +418,22 @@ globalThis.addEventListener("message", (event) => {
       return;
     }
     if (action === "prune") {
-      const windows = await globalThis.clients.matchAll({
-        type: "window",
-        includeUncontrolled: true,
-      });
-      if (windows.some(({ id }) => id !== event.source.id))
+      const sourceId = event.source.id;
+      return enqueue(async () => {
+        // A closed window can remain visible to the worker during browser teardown.
+        for (const wait of [0, 100, 250, 500]) {
+          if (wait)
+            await new Promise((resolve) =>
+              globalThis.setTimeout(resolve, wait),
+            );
+          const windows = await globalThis.clients.matchAll({
+            type: "window",
+            includeUncontrolled: true,
+          });
+          if (windows.every(({ id }) => id === sourceId)) return pruneShells();
+        }
         throw new Error("tabs");
-      await enqueue(pruneShells);
-      return;
+      });
     }
     throw new Error("unavailable");
   })();

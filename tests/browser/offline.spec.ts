@@ -89,6 +89,21 @@ test("keeps the old shell when an update fails and waits for explicit adoption i
   const initial = /"version":"([a-f0-9]{24})"/u.exec(worker)?.[1];
   expect(initial).toBeTruthy();
   const updated = initial === "a".repeat(24) ? "b".repeat(24) : "a".repeat(24);
+  const delayedTabRemoval = `
+    const matchWindows = clients.matchAll.bind(clients);
+    let previousWindows = [];
+    let staleReads = 2;
+    clients.matchAll = async (options) => {
+      const windows = await matchWindows(options);
+      if (options?.type !== "window") return windows;
+      if (windows.length > 1) previousWindows = windows;
+      if (windows.length === 1 && previousWindows.length > 1 && staleReads > 0) {
+        staleReads--;
+        return previousWindows;
+      }
+      return windows;
+    };
+  `;
   let generation = 0;
   let breakAssets = false;
   const proxy = await reviewProxy(baseURL!, (req, res) => {
@@ -97,7 +112,11 @@ test("keeps the old shell when an update fails and waits for explicit adoption i
         "Content-Type": "text/javascript",
         "Cache-Control": "no-store",
       });
-      res.end(generation ? worker.replace(initial!, updated) : worker);
+      res.end(
+        generation
+          ? worker.replace(initial!, updated) + delayedTabRemoval
+          : worker,
+      );
       return true;
     }
     const isStatic = req.headers["x-pe-offline-static"] === "1";

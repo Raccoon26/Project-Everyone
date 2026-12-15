@@ -144,7 +144,7 @@ test("search handles CJK, case, whitespace, symbols, long input and hostile text
   expect(external).toEqual([]);
 });
 
-test("404, excluded routes, malformed filters and pending links report real states", async ({
+test("404, excluded routes and malformed filters retain recovery routes", async ({
   page,
 }) => {
   for (const path of [
@@ -174,6 +174,11 @@ test("404, excluded routes, malformed filters and pending links report real stat
   await expect(page.locator("[data-catalog-status]")).toContainText(
     "9건 · 1/2",
   );
+});
+
+test("pending product routes and optional accounts preserve navigation", async ({
+  page,
+}) => {
   await page.goto("/");
   for (const title of [
     "문제 풀이",
@@ -198,11 +203,19 @@ test("404, excluded routes, malformed filters and pending links report real stat
     await expect(page.locator("[data-ad-slot]")).toHaveCount(0);
   }
   await page.getByRole("link", { name: "로그인", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("로그인");
-  await expect(page.getByText(/회원가입 없이 학문과 과정을/)).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "로그인 및 회원가입",
+  );
+  await expect(page.getByText(/Google 로그인은 연결 준비 중/)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "로그인 없이 학습하기" }),
+  ).toHaveAttribute("href", "/subjects/");
   await expect(page.getByRole("textbox")).toHaveCount(0);
   await expect(page.locator("[data-ad-slot]")).toHaveCount(0);
-  await page.getByRole("link", { name: "이용 설정" }).click();
+  await page
+    .getByRole("navigation", { name: "로그인" })
+    .getByRole("link", { name: "이용 설정" })
+    .click();
   await expect(page.locator(".portal-settings dt")).toHaveCount(8);
 });
 

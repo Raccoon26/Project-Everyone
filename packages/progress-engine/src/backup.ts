@@ -27,6 +27,7 @@ const bodyHeader = (rowCount: number, sha256: string): Header => ({
 export async function exportBackup(
   progress: Progress,
   kinds?: ReadonlySet<Kind>,
+  byteLimit = backupBytesLimit,
 ) {
   const expanded = kinds && new Set(kinds);
   const requestedAttempts = kinds?.has("attempt") || kinds?.has("evaluation");
@@ -39,12 +40,20 @@ export async function exportBackup(
     expanded.add("evaluation");
   }
   if (expanded) expanded.add("tombstone");
+  let bytesRead = 0;
   const snapshot = await progress.snapshot(
     expanded,
     (row) =>
       !expanded ||
       row.kind !== "review-event" ||
       expanded.has(row.outcome.kind === "self" ? "review-card" : "review-item"),
+    byteLimit < backupBytesLimit
+      ? (row) => {
+          bytesRead += encoder.encode(JSON.stringify(row)).length + 1;
+          if (bytesRead > byteLimit - 2048)
+            throw new Error("Choose a narrower export scope");
+        }
+      : undefined,
   );
   let records = snapshot;
   if (expanded?.has("attempt") || expanded?.has("evaluation")) {
@@ -69,7 +78,7 @@ export async function exportBackup(
     throw new Error("Choose a narrower export scope");
   const body = records.map((record) => JSON.stringify(record)).join("\n");
   const bytes = encoder.encode(body);
-  if (bytes.length > backupBytesLimit - 2048)
+  if (bytes.length > byteLimit - 2048)
     throw new Error("Choose a narrower export scope");
   return (
     JSON.stringify(bodyHeader(records.length, await checksum(bytes))) +

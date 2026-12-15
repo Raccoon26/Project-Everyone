@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
+import { link, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import {
@@ -125,7 +125,7 @@ describe("media security and display contracts", () => {
     ).toBe(false);
   });
 
-  it("checks raster digest, actual bytes and dimensions and refuses symlinks", async () => {
+  it("checks raster digest, actual bytes, dimensions and source paths", async () => {
     const root = await directory();
     const { file, bytes } = await testRaster();
     const input = { kind: "image", data: { format: "png", file } } as const;
@@ -151,15 +151,62 @@ describe("media security and display contracts", () => {
         data: { ...input.data, file: corrupted },
       }),
     ).rejects.toThrow();
-    await rm(path);
-    await symlink(join(root, mediaFilename(corrupted)), path);
-    await expect(checkMediaFile(root, input)).rejects.toThrow();
     await expect(
       checkMediaFile(root, {
         ...input,
         data: { ...input.data, file: { ...file, sha256: "../../broken" } },
       }),
     ).rejects.toThrow();
+  });
+
+  it("refuses linked media and linked source directories without elevation", async () => {
+    const root = await directory();
+    const outside = await directory();
+    const { file, bytes } = await testRaster();
+    const input = { kind: "image", data: { format: "png", file } } as const;
+    const name = mediaFilename(file);
+    await writeFile(join(outside, name), bytes);
+    await link(join(outside, name), join(root, name));
+    await expect(checkMediaFile(root, input)).rejects.toThrow(
+      "Invalid media file size or type",
+    );
+    await rm(join(root, name));
+    const redirected = join(root, "redirected-source");
+    await symlink(
+      outside,
+      redirected,
+      process.platform === "win32" ? "junction" : "dir",
+    );
+    await expect(checkMediaFile(redirected, input)).rejects.toThrow(
+      "real directory",
+    );
+  });
+
+  it("refuses a file symlink even when its destination has the correct bytes", async (context) => {
+    const root = await directory();
+    const outside = await directory();
+    const { file, bytes } = await testRaster();
+    const name = mediaFilename(file);
+    await writeFile(join(outside, name), bytes);
+    try {
+      await symlink(join(outside, name), join(root, name), "file");
+    } catch (error) {
+      if (
+        process.platform === "win32" &&
+        error instanceof Error &&
+        "code" in error &&
+        (error.code === "EPERM" || error.code === "EACCES")
+      ) {
+        context.skip(
+          "This Windows process cannot create file symlinks; real links are required on Linux.",
+        );
+        return;
+      }
+      throw error;
+    }
+    await expect(
+      checkMediaFile(root, { kind: "image", data: { format: "png", file } }),
+    ).rejects.toThrow("Invalid media file size or type");
   });
 
   it("validates PCM and transcript and verifies immutable, deduplicated snapshot assets", async () => {

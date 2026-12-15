@@ -1,8 +1,10 @@
 import localeWorker from "../infrastructure/locale-bootstrap/worker.ts";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { Readable } from "node:stream";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { extname, resolve, sep } from "node:path";
+import { createAccountReview } from "./account-review.ts";
 
 export const reviewRoot = fileURLToPath(
   new URL("../apps/web/dist-review", import.meta.url),
@@ -66,9 +68,41 @@ function resolveAsset(root, input) {
 export function createReviewServer(root = reviewRoot) {
   const bankReview = root === questionReviewRoot || root === gradingReviewRoot;
   const noindex = root === learningReviewRoot || bankReview;
-  return createServer(async (request, response) => {
+  const accountReview = root === gradingReviewRoot;
+  let account;
+  const server = createServer(async (request, response) => {
     const requestPath = new URL(request.url ?? "/", "http://127.0.0.1")
       .pathname;
+    if (accountReview && requestPath.startsWith("/api/account/")) {
+      const authority = "127.0.0.1:" + server.address().port;
+      try {
+        if (request.headers.host !== authority) {
+          response.writeHead(421).end();
+          return;
+        }
+        const origin = "http://" + authority;
+        account ??= createAccountReview(origin);
+        const output = await account(
+          new globalThis.Request(origin + request.url, {
+            method: request.method,
+            headers: request.headers,
+            ...(request.method === "POST"
+              ? { body: Readable.toWeb(request), duplex: "half" }
+              : {}),
+          }),
+        );
+        const headers = Object.fromEntries(output.headers);
+        delete headers["set-cookie"];
+        const cookies = output.headers.getSetCookie();
+        if (cookies.length) headers["set-cookie"] = cookies;
+        response
+          .writeHead(output.status, headers)
+          .end(new Uint8Array(await output.arrayBuffer()));
+      } catch {
+        response.writeHead(400, { "Cache-Control": "no-store" }).end();
+      }
+      return;
+    }
     if (
       requestPath === "/api/locale-bootstrap" &&
       (root === productRoot || root === localePreviewRoot)
@@ -179,6 +213,7 @@ export function createReviewServer(root = reviewRoot) {
         .end(body);
     }
   });
+  return server;
 }
 
 if (

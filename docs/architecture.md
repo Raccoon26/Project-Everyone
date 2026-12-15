@@ -33,6 +33,8 @@
 
 ## 인프라 계정 경계
 
+DEV-13의 [Google 인증·세션·이전 계약](account.md)은 `infrastructure/account`와 루프백 검토 서버에서 검증한다. 공개 정적 제품의 로그인 경로는 비회원 학습과 로컬 기록으로 이어진다.
+
 향후 Cloudflare 구성과 배포는 Project Everyone 전용 Account ID `9632c3fc47f622a31e7f55f0a76bd788`을 강제한다. [계정 제한 및 검증 규칙](cloudflare-account.md)
 
 DEV-06은 검증된 미디어를 DEV-03 릴리스의 해시 manifest에 저장하고 DEV-05 읽기 화면에서 정확한 미디어 개정을 해결한다. 제품 권한 연결 이전에는 합성 검토 릴리스만 표시한다. [미디어 아키텍처](media/engine.md)

@@ -1,0 +1,34 @@
+---
+import Account from "../account/Account.astro";
+import { localize } from "../navigation/localized.ts";
+import { paths } from "../navigation/paths.ts";
+import ProductShell from "../navigation/ProductShell.astro";
+
+const { t, href, locale } = await localize(Astro.url.pathname);
+const data = href("/my-learning/data/");
+---
+
+<ProductShell
+  title={t("login")}
+  layout="login"
+  current={paths.login}
+  crumbs={[{ label: t("login") }]}
+>
+  <aside slot="sidebar" class="account-sidebar">
+    <nav aria-label={t("login")}>
+      <ul role="list">
+        <li>
+          <a href={href(paths.login)} aria-current="page">{t("login")}</a>
+        </li>
+        <li><a href={href(paths.settings)}>{t("settings")}</a></li>
+        <li><a href={data}>{t("pgData")}</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <Account
+    {locale}
+    guest={href(paths.subjects)}
+    {data}
+    pending={t("loginPending")}
+  />
+</ProductShell>

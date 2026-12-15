@@ -1,0 +1,68 @@
+.account-sidebar {
+  min-inline-size: 0;
+  border: 1px solid var(--color-border);
+}
+
+.account-sidebar ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.account-sidebar a {
+  display: block;
+  color: var(--color-text);
+  padding: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.account-sidebar li + li {
+  border-block-start: 1px solid var(--color-border);
+}
+
+.account-sidebar [aria-current="page"] {
+  border-inline-start: 3px solid var(--color-primary);
+  background: var(--color-selected);
+  color: var(--color-primary);
+}
+
+.account-page {
+  min-inline-size: 0;
+  color: var(--color-text);
+}
+
+.account-page > p {
+  margin-block: var(--space-3);
+}
+
+.account-card {
+  max-inline-size: 34rem;
+  margin-inline: auto;
+  margin-block: var(--space-4);
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-card :where(h2, h3, p, label, summary, bdi) {
+  color: var(--color-text);
+}
+
+.account-card :where(button, a, input) {
+  max-inline-size: 100%;
+  white-space: normal;
+}
+
+.account-card summary {
+  cursor: pointer;
+}
+
+.account-card > .ds-button {
+  justify-self: start;
+  text-align: start;
+}
+
+.account-page [hidden] {
+  display: none;
+}

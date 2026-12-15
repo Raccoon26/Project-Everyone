@@ -151,7 +151,7 @@ export async function* scanRows(tx: Transaction, search: Search = {}) {
     after = page.next;
   } while (after);
 }
-/** Future account transfer remains an explicit, server-acknowledged operation. */
+/** Cursor and acknowledgement contract reserved for incremental account data. */
 export type TransferCursor = {
   profileId: string;
   cursor?: string;
@@ -861,13 +861,16 @@ export class Progress {
   async snapshot(
     kinds?: ReadonlySet<Kind>,
     include: (row: Row) => boolean = () => true,
+    visit?: (row: Row) => void,
   ) {
     return this.store.transaction(false, async (tx) => {
       const records: Row[] = [];
       for await (const row of scanRows(tx, {
         filter: (entry) => (!kinds || kinds.has(entry.kind)) && include(entry),
-      }))
+      })) {
+        visit?.(row);
         records.push(row);
+      }
       return records;
     });
   }

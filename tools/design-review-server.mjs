@@ -39,6 +39,8 @@ const mime = {
   ".json": "application/json; charset=utf-8",
   ".webmanifest": "application/manifest+json; charset=utf-8",
 };
+const searchFile =
+  /^\/search-data\/(catalog|[a-f0-9]{64}|pack-[a-f0-9]{24}-[a-f0-9]{24})\.json$/u;
 
 function resolveAsset(root, input) {
   const pathname = new URL(input, "http://127.0.0.1").pathname;
@@ -127,6 +129,7 @@ export function createReviewServer(root = reviewRoot) {
       if (
         !path ||
         (extname(path) === ".json" &&
+          !searchFile.test(requestPath) &&
           !/^\/offline-(?:catalog\.json|packs\/[0-9a-f]{24}\.json)$/u.test(
             requestPath,
           ) &&
@@ -157,9 +160,12 @@ export function createReviewServer(root = reviewRoot) {
       const headers = {
         "Content-Type": mime[extname(path)],
         "Cache-Control":
-          request.headers["x-pe-offline-static"] === "1"
-            ? "public, max-age=0"
-            : "no-store",
+          searchFile.test(requestPath) &&
+          requestPath !== "/search-data/catalog.json"
+            ? "public, max-age=31536000, immutable"
+            : request.headers["x-pe-offline-static"] === "1"
+              ? "public, max-age=0"
+              : "no-store",
         "X-Content-Type-Options": "nosniff",
         ...(bankReview
           ? { "Server-Timing": "read;dur=" + readMs.toFixed(3) }

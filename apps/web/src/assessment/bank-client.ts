@@ -96,6 +96,7 @@ export async function bankPage(
   const entry = catalog.indices[group];
   if (!entry || !Number.isInteger(page) || page < 1 || page > entry.pages)
     return undefined;
+  if (page === 1 && entry.first) return bankData<IndexPage>(entry.first, trace);
   const directory = entry.directories[Math.floor((page - 1) / 64)];
   if (!directory) return undefined;
   const files = await bankData<Locator[]>(directory, trace);

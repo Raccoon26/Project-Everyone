@@ -106,6 +106,9 @@ export async function openLearningCatalog(
   );
   const courses = latest.filter(({ kind }) => kind === "course");
   const concepts = latest.filter(({ kind }) => kind === "concept");
+  const classifications = latest.filter(
+    ({ kind }) => kind === "discipline" || kind === "topic",
+  );
 
   const info = (key: ContentKey) => index.get(identity(key));
   const revisions = (id: string) => histories.get(id) ?? [];
@@ -160,6 +163,7 @@ export async function openLearningCatalog(
     manifest: snapshot.manifest,
     courses,
     concepts,
+    classifications,
     info,
     revisions,
     isWithdrawn,

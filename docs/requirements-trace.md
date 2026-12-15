@@ -131,3 +131,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 | 3–7, 11–14 | [PWA와 다운로드 계약](offline.md) · [공개 브라우저 검사](../tests/browser/offline-public.spec.ts) · [검토 브라우저 검사](../tests/browser/offline.spec.ts) |
 | 8–9        | [분할 백업 형식 및 원자적 복원](offline.md#대규모-백업과-복원) · [계약 검사](../tests/unit/offline-archive.test.ts)                                        |
 | 10         | [기존 계정 동의와 동기화](sync.md) · [오프라인 재접속 검사](../tests/browser/sync.spec.ts)                                                                 |
+
+## DEV-16 교재·문제은행 검색
+
+- 1–2, 11–14, 16–18 · [환경·규모·성능·회귀·운영 검증](dev-16-report.md)
+- 3–5, 8–10, 15 · [검색·언어·오프라인 계약](search.md) · [브라우저 검사](../tests/browser/material-search.spec.ts)
+- 6–7, 13 · [색인 검증·갱신·롤백](search.md#색인과-승인-경계) · [단위 검사](../tests/unit/material-search.test.ts)

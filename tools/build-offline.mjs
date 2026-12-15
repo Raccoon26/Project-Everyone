@@ -22,7 +22,7 @@ const builtAsset = /^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css|png|webp)$/u;
 const localOrigin = "https://offline.invalid";
 const localized = "(?:[a-z]{2,3}(?:-[a-z]{4})?/)?";
 const shellPage = new RegExp(
-  "^/" + localized + "(?:offline/|my-learning/(?:[a-z-]+/)*)?$",
+  "^/" + localized + "(?:offline/|search/|my-learning/(?:[a-z-]+/)*)?$",
   "u",
 );
 const textbook = new RegExp(
@@ -42,7 +42,13 @@ function titleOf(html, fallback) {
 
 export async function buildOffline(
   root,
-  { review = false, release = null, question = false, grading = false } = {},
+  {
+    review = false,
+    release = null,
+    question = false,
+    grading = false,
+    search,
+  } = {},
 ) {
   const directory = join(root, "offline-packs");
   await mkdir(directory, { recursive: true });
@@ -179,11 +185,17 @@ export async function buildOffline(
   }
   const packs = [];
   async function pack(meta, paths) {
+    const id = sha(meta.kind + "\n" + meta.path).slice(0, 24);
+    const indexed = await search?.(meta, id);
+    if (indexed) {
+      for (const path of [indexed.path, ...indexed.files])
+        urls.set(path, path.slice(1));
+      paths.push(indexed.path, ...indexed.files);
+    }
     const files = (await projection(paths)).filter(
       ({ path }) => !path.startsWith("/app"),
     );
     const bytes = files.reduce((sum, file) => sum + file.bytes, 0);
-    const id = sha(meta.kind + "\n" + meta.path).slice(0, 24);
     const revision = sha(JSON.stringify(files)).slice(0, 24);
     const json = JSON.stringify({ version: 1, id, revision, files });
     const path = "/offline-packs/" + id + ".json";
@@ -191,6 +203,7 @@ export async function buildOffline(
     packs.push({
       ...meta,
       id,
+      ...(indexed ? { search: indexed.path } : {}),
       revision,
       pathToManifest: path,
       sha256: sha(json),

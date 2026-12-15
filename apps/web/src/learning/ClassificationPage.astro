@@ -1,0 +1,72 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import { getLearningCatalog } from "./data.ts";
+import {
+  linked,
+  suffix,
+  textbookUrl,
+} from "../../../../packages/learning-engine/src/catalog.ts";
+
+export const getStaticPaths = (async () => {
+  const catalog = await getLearningCatalog();
+  return (
+    catalog?.classifications.map((item) => ({
+      params: {
+        classification: `${item.kind}/${suffix(item)}/${item.revision}`,
+      },
+      props: { key: { id: item.id, revision: item.revision } },
+    })) ?? []
+  );
+}) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const catalog = (await getLearningCatalog())!;
+const key = Astro.props.key;
+const row = (await catalog.reading().record(key))!;
+const { t, href } = await localize(Astro.url.pathname);
+const courses = catalog.courses.filter(
+  (course) => course.topic?.id === row.id || course.subject?.id === row.id,
+);
+const labels = row.kind === "topic" ? t("qbTopic") : t("allSubjects");
+---
+
+<ProductShell
+  title={row.title}
+  layout="subjects"
+  sidebar
+  crumbs={[
+    { label: labels, href: "/subjects/" },
+    { label: row.title, lang: row.locale },
+  ]}
+>
+  <section class="ds-stack">
+    <p class="lr-preview-label">{t("lrReviewSample")}</p>
+    <h1 lang={row.locale} dir="auto">{row.title}</h1>
+    <p lang={row.locale} dir="auto">{String(row.data.intro)}</p>
+    <p>{t("revision")} {row.revision}</p>
+    {
+      courses.length > 0 && (
+        <section>
+          <>
+            <h2>{t("lrTextbooks")}</h2>
+            <ul>
+              {courses.map((course) => (
+                <li>
+                  <a href={href(textbookUrl(course))}>
+                    <bdi lang={course.locale}>{course.title}</bdi>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        </section>
+      )
+    }
+    {
+      linked(row, "subject").length > 0 && (
+        <a href={href("/subjects/")}>{t("allSubjects")}</a>
+      )
+    }
+  </section>
+</ProductShell>

@@ -70,6 +70,10 @@ function initialize(root: HTMLElement) {
   restore(scale, cached.scale);
   restore(width, cached.width);
   restore(spacing, cached.spacing);
+  restore(
+    explanation,
+    new URLSearchParams(window.location.search).get("material-language"),
+  );
   if (focus) focus.checked = cached.focus === true;
   if (parallel) parallel.checked = cached.parallel === true;
 

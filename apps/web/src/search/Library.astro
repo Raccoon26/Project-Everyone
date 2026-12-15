@@ -1,0 +1,305 @@
+---
+import { facets } from "../../../../packages/content-schema/src/search/model.ts";
+import { localize } from "../navigation/localized.ts";
+const { locale, href, t } = await localize(Astro.url.pathname);
+declare const __LEARNING_REVIEW__: boolean;
+const base = {
+  title: "Search learning materials",
+  prompt: "Search approved titles and study text",
+  query: "Search terms",
+  submit: "Search materials",
+  reset: "Clear material filters",
+  advanced: "More filters",
+  all: "All",
+  scope: "Search scope",
+  online: "All approved materials",
+  saved: "Downloaded materials",
+  sort: "Result order",
+  asc: "Collection order",
+  desc: "Reverse collection order",
+  loading: "Searching learning materials",
+  cancel: "Cancel search",
+  cancelled: "Search cancelled",
+  empty: "No materials match these conditions.",
+  unavailable: "The search index could not be verified. Try again.",
+  offline: "Searching this device’s downloads.",
+  partial:
+    "Part of the downloaded index is unavailable. Other verified results are shown.",
+  older: "Some downloads are from an earlier version.",
+  first: "First page",
+  previous: "Previous results page",
+  next: "Next results page",
+  page: "Results page",
+  count: "Matching materials",
+  retired: "Withdrawn",
+  replacement: "Open replacement",
+  practice: "Practice this question",
+  translate: "Verified translation",
+  evidence: "Synthetic review materials",
+  caption: "Search results",
+  newest: "Check for updated materials",
+  fields: {
+    discipline: "Subject",
+    topic: "Topic",
+    course: "Course",
+    unit: "Unit",
+    language: "Material language",
+    country: "Country",
+    region: "Region",
+    curriculum: "Curriculum and revision",
+    difficulty: "Difficulty",
+    type: "Question type",
+    level: "LEVEL",
+    revision: "Content revision",
+    status: "Publication status",
+    kind: "Material type",
+  },
+  kinds: {
+    discipline: "Discipline",
+    topic: "Topic",
+    course: "Course",
+    textbook: "Textbook",
+    unit: "Unit",
+    concept: "Concept",
+    question: "Question",
+    example: "Worked example",
+    rule: "Generation rule",
+  },
+  published: "Published",
+};
+const ko = {
+  ...base,
+  title: "학습 자료 검색",
+  prompt: "승인된 자료의 제목과 학습 본문을 검색합니다.",
+  query: "검색어",
+  submit: "자료 검색",
+  reset: "자료 검색 조건 초기화",
+  advanced: "필터 더 보기",
+  all: "전체",
+  scope: "검색 범위",
+  online: "전체 승인 자료",
+  saved: "다운로드 자료",
+  sort: "결과 순서",
+  asc: "자료 묶음 순",
+  desc: "자료 묶음 역순",
+  loading: "학습 자료 검색 중",
+  cancel: "검색 취소",
+  cancelled: "검색을 취소했습니다.",
+  empty: "이 조건에 맞는 학습 자료가 없습니다.",
+  unavailable: "검색 색인을 확인하지 못했습니다. 다시 시도하세요.",
+  offline: "이 기기에 내려받은 자료를 검색합니다.",
+  partial: "다운로드 색인 일부를 사용할 수 없어 검증된 결과만 표시합니다.",
+  older: "이전 개정의 다운로드 자료가 포함됩니다.",
+  first: "첫 페이지",
+  previous: "이전 결과 페이지",
+  next: "다음 결과 페이지",
+  page: "결과 페이지",
+  count: "검색된 학습 자료",
+  retired: "폐기됨",
+  replacement: "대체 자료 열기",
+  practice: "이 문제 풀기",
+  translate: "검토된 번역",
+  evidence: "합성 검토 자료",
+  caption: "검색 결과",
+  newest: "새 자료 확인",
+  published: "공개됨",
+  fields: {
+    discipline: "학문",
+    topic: "세부 분야",
+    course: "과정",
+    unit: "단원",
+    language: "자료 언어",
+    country: "국가",
+    region: "지역",
+    curriculum: "교육과정 및 개정",
+    difficulty: "난이도",
+    type: "문제 유형",
+    level: "LEVEL",
+    revision: "콘텐츠 개정",
+    status: "공개 상태",
+    kind: "자료 종류",
+  },
+  kinds: {
+    discipline: "학문",
+    topic: "세부 분야",
+    course: "과정",
+    textbook: "교재",
+    unit: "단원",
+    concept: "개념",
+    question: "문제",
+    example: "풀이 예제",
+    rule: "생성 규칙",
+  },
+};
+const title = {
+  ja: "教材・問題検索",
+  "zh-Hans": "搜索学习资料",
+  "zh-Hant": "搜尋學習資料",
+  ar: "البحث عن مواد تعليمية",
+}[locale];
+const labels = locale === "ko" ? ko : { ...base, title: title ?? base.title };
+const prominent = ["kind", "discipline", "language", "unit"];
+const typed = new Set(["topic", "course", "unit", "curriculum"]);
+---
+
+<details
+  class="ds-stack learning-search"
+  data-library
+  data-ui={locale}
+  data-prefix={href("/")}
+  data-channel={__LEARNING_REVIEW__ ? "test" : "public"}
+  data-search-text={JSON.stringify(labels)}
+>
+  <summary>{labels.title}</summary>
+  <p>{labels.prompt}</p>
+  {__LEARNING_REVIEW__ && <p class="lr-preview-label">{labels.evidence}</p>}
+  <noscript
+    ><p>
+      {t("browseWithoutSearch")}
+      <a href={href("/learn/")}>{t("lrTextbooks")}</a>
+    </p></noscript
+  >
+  <form
+    class="ds-stack"
+    data-library-form
+    role="search"
+    aria-label={labels.title}
+    action={href("/search/")}
+  >
+    <input type="hidden" name="library" value="1" />
+    <label
+      >{labels.query}<input
+        name="sq"
+        type="search"
+        maxlength="160"
+        autocomplete="off"
+        class="ds-control"
+      /></label
+    >
+    <div class="learning-search-fields">
+      <label
+        >{labels.scope}<select class="ds-control" name="scope"
+          ><option value="all">{labels.online}</option><option value="saved"
+            >{labels.saved}</option
+          ></select
+        ></label
+      >
+      <label
+        >{labels.sort}<select class="ds-control" name="so"
+          ><option value="asc">{labels.asc}</option><option value="desc"
+            >{labels.desc}</option
+          ></select
+        ></label
+      >
+      {
+        facets
+          .filter((name) => prominent.includes(name))
+          .map((name) => (
+            <label>
+              {labels.fields[name]}
+              {typed.has(name) ? (
+                <>
+                  <input
+                    class="ds-control"
+                    name={"s-" + name}
+                    list={"library-" + name}
+                    placeholder={labels.all}
+                    maxlength="128"
+                    autocomplete="off"
+                  />
+                  <datalist id={"library-" + name} />
+                </>
+              ) : (
+                <select class="ds-control" name={"s-" + name}>
+                  <option value="">{labels.all}</option>
+                </select>
+              )}
+            </label>
+          ))
+      }
+    </div>
+    <details>
+      <summary>{labels.advanced}</summary>
+      <div class="learning-search-fields">
+        {
+          facets
+            .filter((name) => !prominent.includes(name))
+            .map((name) => (
+              <label>
+                {labels.fields[name]}
+                {typed.has(name) ? (
+                  <>
+                    <input
+                      class="ds-control"
+                      name={"s-" + name}
+                      list={"library-" + name}
+                      placeholder={labels.all}
+                      maxlength="128"
+                      autocomplete="off"
+                    />
+                    <datalist id={"library-" + name} />
+                  </>
+                ) : (
+                  <select class="ds-control" name={"s-" + name}>
+                    <option value="">{labels.all}</option>
+                  </select>
+                )}
+              </label>
+            ))
+        }
+      </div>
+    </details>
+    <div class="ds-flex">
+      <button class="ds-button ds-button--primary" type="submit"
+        >{labels.submit}</button
+      >
+      <button class="ds-button" type="reset">{labels.reset}</button>
+      <button class="ds-button" type="button" data-library-cancel disabled
+        >{labels.cancel}</button
+      >
+    </div>
+  </form>
+  <p data-library-status role="status" aria-live="polite"></p>
+  <section aria-label={labels.caption} data-library-results>
+    <ol class="portal-list" data-library-list></ol>
+  </section>
+  <nav data-library-pages aria-label={labels.page} hidden>
+    <div class="ds-flex">
+      <a class="ds-button" data-library-previous>{labels.previous}</a>
+      <span data-library-page aria-current="page"></span>
+      <a class="ds-button" data-library-next>{labels.next}</a>
+    </div>
+  </nav>
+</details>
+<script>
+  import "./client.ts";
+</script>
+<style is:global>
+  .learning-search {
+    padding-block: var(--space-3);
+    border-block: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+  .learning-search-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--space-2);
+  }
+  .learning-search .ds-control {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .learning-search summary {
+    font-weight: 600;
+    color: var(--color-primary);
+    cursor: pointer;
+  }
+  @media (forced-colors: active) {
+    .learning-search .ds-button--primary {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+  }
+</style>

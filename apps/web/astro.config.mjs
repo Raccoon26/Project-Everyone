@@ -4,6 +4,7 @@ import { defineConfig } from "astro/config";
 import languages from "../../content/localization/locales.json" with { type: "json" };
 import { buildKnowledge } from "../../packages/knowledge-engine/src/build.ts";
 import { fileURLToPath } from "node:url";
+import { buildOffline } from "../../tools/build-offline.mjs";
 
 const reviewTags = [
   "ko",
@@ -39,6 +40,11 @@ export const productConfig = ({
       ? localeFilter.includes(tag) || tag === "en" || tag === "ko"
       : languages[tag].status === "UI_AVAILABLE",
   );
+  const publicOffline =
+    !learningReviewStore &&
+    !questionReview &&
+    !localizationPreview &&
+    process.env.DESIGN_SYSTEM_REVIEW !== "1";
   return {
     output: "static",
     vite: {
@@ -55,6 +61,9 @@ export const productConfig = ({
             !localizationPreview,
         ),
         __QUESTION_REVIEW__: JSON.stringify(questionReview),
+        __OFFLINE_ENABLED__: JSON.stringify(
+          publicOffline || Boolean(learningReviewStore),
+        ),
         __LEARNING_MEDIA_FILES__: JSON.stringify(learningMediaFiles),
         __LEARNING_REVIEW_STORE__: JSON.stringify(learningReviewStore),
         __LEARNING_REVIEW_SIGNALS__: JSON.stringify(learningSignals),
@@ -147,6 +156,10 @@ export const productConfig = ({
               ...active.map((tag) => "/" + tag.toLowerCase()),
             ]) {
               injectRoute({
+                pattern: prefix + "/offline/",
+                entrypoint: "./src/offline/Offline.astro",
+              });
+              injectRoute({
                 pattern: prefix + "/knowledge/",
                 entrypoint: "./src/knowledge/Knowledge.astro",
               });
@@ -211,6 +224,7 @@ export const productConfig = ({
                 );
               }),
             );
+            if (publicOffline) await buildOffline(fileURLToPath(dir));
           },
         },
       },

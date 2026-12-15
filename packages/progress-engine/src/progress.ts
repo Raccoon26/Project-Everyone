@@ -2,6 +2,7 @@ import { identity, type ContentKey } from "../../content-schema/src/model.ts";
 import { examId, examResultId, planningRecords, planLink } from "./planning.ts";
 import type { EvaluationEvent } from "../../assessment-engine/src/grading/evaluate.ts";
 import type { LearningEvent } from "../../learning-engine/src/events.ts";
+import { checkBackupLinks } from "./backup-links.ts";
 import {
   attemptId,
   localDay,
@@ -41,6 +42,19 @@ export function addCounts(dst: Counts, src: Counts, factor = 1) {
   return dst;
 }
 const epochKey = "generation";
+export const backupRevisionKey = "backup-source-revision";
+export const restoreWork = "restore:";
+export const restoreRows = restoreWork + "row:";
+export type RestorePlan = {
+  identity: string;
+  sourceRevision: string | undefined;
+  replace: boolean;
+  total: number;
+  duplicates: number;
+  conflicts: number;
+  unavailable: number;
+  examples: string[];
+};
 const positionKey = (content: ContentKey, context: Context) =>
   "r:" + (context.course?.id ?? "independent") + "~" + content.id;
 async function bookmarkKey(content: ContentKey, position?: string) {
@@ -72,6 +86,7 @@ const stable = (value: unknown): string => {
   return JSON.stringify(value) ?? "null";
 };
 export const sameData = (a: unknown, b: unknown) => stable(a) === stable(b);
+export const canonicalBackupRecord = (row: Row) => stable(row);
 
 function contribution(row: Row) {
   const counts = emptyCounts();
@@ -124,12 +139,17 @@ function mutation(tx: Transaction) {
       await tx.put(row);
       await delta(row, 1);
     },
+    async insertBatch(rows: Row[]) {
+      await Promise.all(rows.map((row) => tx.put(row)));
+      for (const row of rows) await delta(row, 1);
+    },
     async remove(row: Row) {
       await delta(row, -1);
       await tx.remove(row.id);
     },
     async flush() {
       for (const daily of pending.values()) await tx.saveDaily(daily);
+      pending.clear();
     },
   };
 }
@@ -220,6 +240,7 @@ export class Progress {
       const update = mutation(tx);
       const result = await work(tx, update);
       await update.flush();
+      await tx.setMeta(backupRevisionKey, crypto.randomUUID());
       return result;
     });
   }
@@ -873,6 +894,190 @@ export class Progress {
       }
       return records;
     });
+  }
+
+  async previewArchive(
+    identity: string,
+    replace: boolean,
+    signal?: AbortSignal,
+  ) {
+    return this.store.transaction(false, async (tx): Promise<RestorePlan> => {
+      const ready = await tx.backup.get<{ identity: string; scope: string }>(
+        restoreWork + "ready",
+      );
+      if (ready?.identity !== identity)
+        throw new Conflict("The staged backup changed");
+      if (replace && ready.scope !== "all")
+        throw new Conflict("A scoped backup can only be merged");
+      const sourceRevision = await tx.meta<string>(backupRevisionKey);
+      const plan: RestorePlan = {
+        identity,
+        sourceRevision,
+        replace,
+        total: 0,
+        duplicates: 0,
+        conflicts: 0,
+        unavailable: 0,
+        examples: [],
+      };
+      const staged = (id: string) => tx.backup.get<Row>(restoreRows + id);
+      const lookup = async (id: string) => {
+        const previous = replace ? undefined : await tx.get(id);
+        if (previous) return previous;
+        if (
+          (await staged("t:" + id)) ||
+          (!replace && (await tx.get("t:" + id)))
+        )
+          return undefined;
+        return staged(id);
+      };
+      let cursor: string | undefined;
+      for (;;) {
+        signal?.throwIfAborted();
+        const page: { key: string; value: Row }[] = await tx.backup.page<Row>(
+          restoreRows,
+          cursor,
+        );
+        if (!page.length) break;
+        const results = await Promise.all(
+          page.map(async ({ value: row }) => {
+            signal?.throwIfAborted();
+            const [previous, removed, stagedRemoval, localRemoval] =
+              await Promise.all([
+                replace ? undefined : tx.get(row.id),
+                row.kind === "tombstone" && !replace
+                  ? tx.get(row.removed)
+                  : undefined,
+                staged("t:" + row.id),
+                replace ? undefined : tx.get("t:" + row.id),
+              ]);
+            if (previous && sameData(previous, row))
+              return "duplicates" as const;
+            if (previous || removed) return "conflicts" as const;
+            if (stagedRemoval || localRemoval) return "duplicates" as const;
+            try {
+              await checkBackupLinks(row, lookup, sameData);
+            } catch {
+              return "unavailable" as const;
+            }
+          }),
+        );
+        plan.total += page.length;
+        for (const [index, status] of results.entries()) {
+          if (!status) continue;
+          plan[status]++;
+          if (status !== "duplicates" && plan.examples.length < 8)
+            plan.examples.push(page[index]!.value.id);
+        }
+        cursor = page.at(-1)!.key;
+      }
+      return plan;
+    });
+  }
+
+  async restoreArchive(
+    plan: RestorePlan,
+    signal?: AbortSignal,
+    onProgress?: (rows: number) => void,
+  ) {
+    if (plan.unavailable || plan.conflicts)
+      throw new Conflict("Resolve the backup conflicts first");
+    const generation = plan.replace ? crypto.randomUUID() : this.generation;
+    const result = await this.write(async (tx, update) => {
+      const ready = await tx.backup.get<{ identity: string; scope: string }>(
+        restoreWork + "ready",
+      );
+      if (
+        ready?.identity !== plan.identity ||
+        (plan.replace && ready.scope !== "all") ||
+        (await tx.meta(backupRevisionKey)) !== plan.sourceRevision
+      )
+        throw new Conflict(
+          "Study records or staged backup changed since preview",
+        );
+      if (plan.replace) {
+        await tx.clear();
+        await tx.setMeta(epochKey, generation);
+      }
+      let visited = 0,
+        inserted = 0,
+        skipped = 0,
+        importsAttempts = false;
+      let cursor: string | undefined;
+      const staged = (id: string) => tx.backup.get<Row>(restoreRows + id);
+      for (;;) {
+        signal?.throwIfAborted();
+        const page: { key: string; value: Row }[] = await tx.backup.page<Row>(
+          restoreRows,
+          cursor,
+        );
+        if (!page.length) break;
+        const additions = await Promise.all(
+          page.map(async ({ value: row }) => {
+            signal?.throwIfAborted();
+            const [current, localRemoval, stagedRemoval, removed] =
+              await Promise.all([
+                tx.get(row.id),
+                tx.get("t:" + row.id),
+                staged("t:" + row.id),
+                row.kind === "tombstone" ? tx.get(row.removed) : undefined,
+              ]);
+            if (current && !sameData(current, row))
+              throw new Conflict(
+                "A backup record conflicts with an existing record",
+              );
+            if (current || localRemoval || stagedRemoval) return undefined;
+            if (removed)
+              throw new Conflict("The backup removes an existing record");
+            return row;
+          }),
+        );
+        signal?.throwIfAborted();
+        const rows = additions.filter((row) => row !== undefined);
+        await update.insertBatch(rows);
+        const profile = rows.find((row) => row.kind === "profile");
+        if (profile && !(await tx.meta("profile")))
+          await tx.setMeta("profile", profile.id);
+        importsAttempts ||= rows.some((row) => row.kind === "attempt");
+        visited += page.length;
+        inserted += rows.length;
+        skipped += page.length - rows.length;
+        await update.flush();
+        cursor = page.at(-1)!.key;
+        onProgress?.(visited);
+      }
+      if (visited !== plan.total || skipped !== plan.duplicates)
+        throw new Conflict("The restore preview changed");
+      cursor = undefined;
+      for (;;) {
+        signal?.throwIfAborted();
+        const page: { key: string; value: Row }[] = await tx.backup.page<Row>(
+          restoreRows,
+          cursor,
+        );
+        if (!page.length) break;
+        await Promise.all(
+          page.map(async ({ value: row }) => {
+            signal?.throwIfAborted();
+            const actual = await tx.get(row.id);
+            if (!actual && !(await tx.get("t:" + row.id)))
+              throw new Error("Restored record missing");
+            if (actual) {
+              if (!sameData(actual, row))
+                throw new Error("Restored record changed");
+              await checkBackupLinks(actual, (id) => tx.get(id), sameData);
+            }
+          }),
+        );
+        cursor = page.at(-1)!.key;
+      }
+      if (importsAttempts) await tx.setMeta("review-backfill", null);
+      signal?.throwIfAborted();
+      await tx.backup.clear(restoreWork);
+      return { inserted, skipped };
+    });
+    this.generation = generation;
+    return result;
   }
 
   async importRows(records: Row[], replace: boolean, signal?: AbortSignal) {

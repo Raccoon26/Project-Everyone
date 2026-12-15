@@ -3,6 +3,7 @@ import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildOffline } from "./build-offline.mjs";
 import { sha256 } from "../packages/content-schema/src/canonical.ts";
 import {
   activateRelease,
@@ -280,6 +281,15 @@ try {
   await writeFile(
     join(out, "question-bank", "catalog.json"),
     JSON.stringify(catalog),
+  );
+  console.log(
+    "Offline review:",
+    await buildOffline(out, {
+      review: true,
+      release: request.id,
+      question: true,
+      grading,
+    }),
   );
   console.log(
     JSON.stringify({

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { readyOffline } from "./offline-support.ts";
 
 test.beforeEach(async ({ context, baseURL }) => {
   await context.addCookies([
@@ -36,6 +37,36 @@ const copy = "Sync now or retry";
 const consent =
   "I agree to sync this device's learning records with the account shown above.";
 const syncStatus = (page: Page) => page.locator("[data-sync-status]");
+
+test("preserves edits made under the offline worker and resumes only with account consent", async ({
+  page,
+  context,
+}) => {
+  let pushes = 0;
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === "/api/account/sync/push") pushes++;
+  });
+  await signIn(page);
+  await readyOffline(page);
+  await context.setOffline(true);
+  await page.goto("/en/my-learning/notes/");
+  await page.locator("[data-pg-editor] > summary").click();
+  await page.getByLabel("Title", { exact: true }).fill("Offline sync note");
+  await page
+    .getByLabel("Note text")
+    .fill("Written offline with a signed-in device");
+  await expect(page.locator(".pg-list")).toContainText(
+    "Written offline with a signed-in device",
+  );
+  await context.setOffline(false);
+  await page.goto("/en/login/");
+  await expect(page.getByRole("button", { name: copy })).toBeVisible();
+  expect(pushes).toBe(0);
+  await page.getByRole("checkbox", { name: consent }).check();
+  await page.getByRole("button", { name: copy }).click();
+  await expect(syncStatus(page)).toContainText("Sync complete");
+  expect(pushes).toBe(1);
+});
 
 test("requires explicit consent and pushes only changed device records", async ({
   page,

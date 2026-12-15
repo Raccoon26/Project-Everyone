@@ -37,6 +37,7 @@ const mime = {
   ".avif": "image/avif",
   ".wav": "audio/wav",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
 };
 
 function resolveAsset(root, input) {
@@ -126,6 +127,9 @@ export function createReviewServer(root = reviewRoot) {
       if (
         !path ||
         (extname(path) === ".json" &&
+          !/^\/offline-(?:catalog\.json|packs\/[0-9a-f]{24}\.json)$/u.test(
+            requestPath,
+          ) &&
           !(noindex && requestPath === "/learning-media/manifest.json") &&
           !(
             bankReview &&
@@ -152,7 +156,10 @@ export function createReviewServer(root = reviewRoot) {
       const readMs = performance.now() - readStart;
       const headers = {
         "Content-Type": mime[extname(path)],
-        "Cache-Control": "no-store",
+        "Cache-Control":
+          request.headers["x-pe-offline-static"] === "1"
+            ? "public, max-age=0"
+            : "no-store",
         "X-Content-Type-Options": "nosniff",
         ...(bankReview
           ? { "Server-Timing": "read;dur=" + readMs.toFixed(3) }

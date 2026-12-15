@@ -1,0 +1,139 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import { offlineMessages } from "./messages.ts";
+const { locale, href } = await localize(Astro.url.pathname);
+const t = offlineMessages(locale);
+---
+
+<ProductShell
+  title={t.title}
+  layout="dashboard"
+  current="/offline/"
+  crumbs={[{ label: t.title }]}
+>
+  <section class="ds-stack" data-offline-view data-messages={JSON.stringify(t)}>
+    <h1>{t.title}</h1>
+    <p>{t.intro}</p>
+    <p role="status" data-offline-network>{t.online}</p>
+    <p data-offline-missing hidden>
+      {t.missing}
+      <a href={href("/offline/")}>{t.title}</a>
+    </p>
+    <section aria-labelledby="pe-downloads">
+      <h2 id="pe-downloads">{t.downloads}</h2>
+      <p role="status" aria-live="polite" data-offline-status>{t.preparing}</p>
+      <p data-offline-install-help>{t.installHelp}</p>
+      <div class="ds-flex">
+        <button class="ds-button" type="button" data-offline-install hidden
+          >{t.install}</button
+        >
+        <button class="ds-button" type="button" data-offline-check disabled
+          >{t.check}</button
+        >
+        <button class="ds-button" type="button" data-offline-apply hidden
+          >{t.apply}</button
+        >
+        <button class="ds-button" type="button" data-offline-prune disabled
+          >{t.old}</button
+        >
+        <button class="ds-button" type="button" data-offline-persist hidden
+          >{t.persist}</button
+        >
+      </div>
+      <p data-offline-space>{t.unknown}</p>
+      <p data-offline-review hidden>{t.review}</p>
+      <div class="ds-flex">
+        <label
+          >{t.language}
+          <select class="ds-control" data-offline-language
+            ><option value="">{t.all}</option></select
+          >
+        </label>
+        <button type="button" class="ds-button" data-offline-remove disabled
+          >{t.removeSelected}</button
+        >
+      </div>
+      <div data-offline-packs><p>{t.absent}</p></div>
+    </section>
+    <section class="ds-stack" data-offline-archive aria-labelledby="pe-archive">
+      <h2 id="pe-archive">{t.backups}</h2>
+      <p>{t.private}</p>
+      <p><a href={href("/my-learning/data/")}>{t.legacy}</a></p>
+      <div class="ds-flex">
+        <label
+          >{t.scope}
+          <select class="ds-control" data-archive-scope>
+            <option value="all">{t.all}</option>
+            <option value="learning">{t.learning}</option>
+            <option value="review">{t.reviewScope}</option>
+            <option value="planning">{t.planning}</option>
+            <option value="personal">{t.personal}</option>
+          </select>
+        </label>
+        <button type="button" class="ds-button" data-archive-prepare
+          >{t.prepare}</button
+        >
+        <button type="button" class="ds-button" data-archive-save disabled
+          >{t.saveFile}</button
+        >
+        <button type="button" class="ds-button" data-archive-discard
+          >{t.discard}</button
+        >
+      </div>
+      <div class="ds-flex">
+        <label
+          >{t.upload}<input
+            class="ds-control"
+            type="file"
+            accept=".pebackup,application/octet-stream"
+            data-archive-file
+          /></label
+        >
+        <button type="button" class="ds-button" data-archive-stage
+          >{t.stage}</button
+        >
+        <button type="button" class="ds-button" data-archive-discard-restore
+          >{t.discardRestore}</button
+        >
+      </div>
+      <div class="ds-flex">
+        <label><input type="checkbox" data-archive-replace /> {t.replace}</label
+        >
+        <button type="button" class="ds-button" data-archive-preview disabled
+          >{t.analyze}</button
+        >
+        <button
+          type="button"
+          class="ds-button ds-button--primary"
+          data-archive-commit
+          disabled>{t.applyRestore}</button
+        >
+        <button type="button" class="ds-button" data-archive-pause disabled
+          >{t.pause}</button
+        >
+      </div>
+      <progress aria-label={t.progress} data-archive-progress hidden></progress>
+      <p aria-live="polite" role="status" data-archive-status></p>
+      <p data-archive-preview-result></p>
+    </section>
+  </section>
+</ProductShell>
+<script>
+  import "./offline-client.ts";
+  import "./archive-client.ts";
+</script>
+<style is:global>
+  [data-offline-view] .ds-flex > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+  }
+  [data-offline-view] .ds-flex .ds-control {
+    display: block;
+    max-inline-size: 100%;
+  }
+  [data-offline-view] progress {
+    max-inline-size: 100%;
+  }
+</style>

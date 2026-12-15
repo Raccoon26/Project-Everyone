@@ -48,7 +48,8 @@
     "grading:scale-test": "node tools/measure-grading.ts",
     "question:scale-test": "node tools/measure-questions.ts",
     "planning:measure": "node tools/measure-planning.mjs",
-    "knowledge:measure": "node tools/measure-knowledge.ts"
+    "knowledge:measure": "node tools/measure-knowledge.ts",
+    "offline:measure": "node tools/measure-offline.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

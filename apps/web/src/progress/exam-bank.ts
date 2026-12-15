@@ -3,6 +3,7 @@ import {
   bankData,
   bankPage,
   locateReview,
+  type BankTrace,
 } from "../assessment/bank-client.ts";
 import { setupAudio } from "../learning/audio-client.ts";
 import {
@@ -42,10 +43,13 @@ type Material = {
   rule?: Rule;
   body?: HTMLElement;
 };
-export function examBank() {
+export function examBank(trace?: BankTrace) {
   let catalogue: Promise<BankCatalog> | undefined;
   const open = async () => {
-    const data = await (catalogue ??= bankData<BankCatalog>().catch((error) => {
+    const data = await (catalogue ??= bankData<BankCatalog>(
+      undefined,
+      trace,
+    ).catch((error) => {
       catalogue = undefined;
       throw error;
     }));
@@ -82,11 +86,12 @@ export function examBank() {
     for (const group of groups) {
       const total = Math.min(16, catalog.indices[group]?.pages ?? 0);
       for (let page = 1; page <= total; page++) {
-        const shard = await bankPage(catalog, page, group);
+        const shard = await bankPage(catalog, page, group, trace);
         if (shard) pages.push(shard);
       }
     }
-    return {
+    const started = trace && performance.now();
+    const result = {
       catalog,
       fixed: [
         ...new Map(
@@ -103,6 +108,9 @@ export function examBank() {
         ).values(),
       ],
     };
+    if (trace && started !== undefined)
+      trace("index", performance.now() - started);
+    return result;
   }
   async function material(
     exam: Exam,

@@ -24,6 +24,23 @@ import {
 
 type Plan = RecordOf<"study-plan">;
 type Task = RecordOf<"study-task">;
+type LearningPath = RecordOf<"learning-path">;
+type PathInput = Pick<
+  LearningPath,
+  | "context"
+  | "goal"
+  | "release"
+  | "algorithm"
+  | "alternative"
+  | "steps"
+  | "reported"
+  | "hidden"
+>;
+type PlanLink = {
+  target?: { id: string; revision: number };
+  settings: PlanInput;
+  tasks: TaskInput[];
+};
 type Exam = RecordOf<"exam-session">;
 type Outcome = RecordOf<"exam-result">;
 type Attempt = RecordOf<"attempt">;
@@ -154,6 +171,99 @@ export function planningRecords(store: Store, write: Write) {
     });
   }
   return {
+    pathway(
+      input: PathInput,
+      id = "kp:" + crypto.randomUUID(),
+      revision = 0,
+      link?: PlanLink,
+    ) {
+      return write(async (tx) => {
+        const old = await expected(tx, id, revision);
+        if (old && old.kind !== "learning-path")
+          throw new Conflict("Invalid learning path identifier");
+        let connected = old?.plan;
+        const now = Date.now();
+        if (link) {
+          if (
+            !link.tasks.length ||
+            link.tasks.length > 1000 ||
+            new Set(link.tasks.map(({ source }) => source)).size !==
+              link.tasks.length
+          )
+            throw new Error("Invalid learning path task selection");
+          const planId = link.target?.id ?? crypto.randomUUID();
+          const previous = await expected(
+            tx,
+            planId,
+            link.target?.revision ?? 0,
+          );
+          if (previous && previous.kind !== "study-plan")
+            throw new Conflict("Invalid plan identifier");
+          const plan = changed("study-plan", {
+            ...(previous ?? link.settings),
+            ...stamp(
+              previous?.context ?? link.settings.context,
+              now,
+              previous?.zone,
+              (previous?.revision ?? 0) + 1,
+            ),
+            id: planId,
+            kind: "study-plan",
+            policyVersion: 1,
+          });
+          const existing = new Set<string>();
+          let after: OrderKey | undefined;
+          do {
+            const page = await tx.query({
+              kind: "study-task",
+              scope: planLink(planId),
+              limit: 500,
+              ascending: true,
+              after,
+            });
+            for (const task of page.records)
+              if (task.kind === "study-task") existing.add(task.source);
+            after = page.next;
+          } while (after);
+          await tx.put(plan);
+          await event(tx, plan, previous ? "reschedule" : "create");
+          for (const task of link.tasks) {
+            if (existing.has(task.source)) continue;
+            await tx.put(
+              changed("study-task", {
+                ...task,
+                ...stamp(plan.context, now, plan.zone),
+                id: crypto.randomUUID(),
+                kind: "study-task",
+                plan: planId,
+              }),
+            );
+          }
+          connected = planId;
+        }
+        if (old) {
+          await tx.put(
+            changed("learning-path-revision", {
+              ...old,
+              id: id + ":" + old.revision,
+              kind: "learning-path-revision",
+              path: id,
+              version: old.revision,
+            }),
+          );
+        }
+        const result = changed("learning-path", {
+          ...input,
+          ...stamp(input.context, now, old?.zone, revision + 1),
+          id,
+          kind: "learning-path",
+          content: input.goal,
+          plan: connected,
+        });
+        await tx.put(result);
+        return result;
+      });
+    },
     tasks(plan: string, after?: OrderKey) {
       return store.transaction(false, (tx) =>
         tx.query({

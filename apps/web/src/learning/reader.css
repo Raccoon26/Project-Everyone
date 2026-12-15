@@ -163,6 +163,9 @@
   .lr-sources {
     font-size: 0.9em;
   }
+  .lr-sources :where(div, p, span, bdi) {
+    color: var(--color-text);
+  }
   .lr-sources p {
     margin-block-start: 0;
   }

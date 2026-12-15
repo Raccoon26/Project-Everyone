@@ -14,14 +14,11 @@ import {
 } from "../../../../packages/content-schema/src/questions.ts";
 import foundation from "../../../../content/foundation/registry.json";
 import { getLearningCatalog } from "../learning/data.ts";
-import {
-  lessonUrl,
-  linked,
-} from "../../../../packages/learning-engine/src/catalog.ts";
 import "./progress.css";
 import "./planning.css";
 
 declare const __GRADING_REVIEW__: boolean;
+declare const __KNOWLEDGE_HASH__: string | null;
 export const getStaticPaths = (() =>
   Object.keys(planningPages).map((name) => ({
     params: { planning: name === "home" ? undefined : name },
@@ -30,31 +27,6 @@ const { locale, t, href } = await localize(Astro.url.pathname);
 const page = (Astro.params.planning ?? "home") as keyof typeof planningPages;
 const title = t(planningPages[page]);
 const catalogue = await getLearningCatalog();
-const reading = catalogue?.reading();
-const materials = (
-  await Promise.all(
-    catalogue?.courses.slice(0, 40).map(async (course) => {
-      const available = await Promise.all(
-        course.units.slice(0, 6).map(async (unit) => {
-          const row = await reading?.record(unit);
-          return row && !catalogue.isWithdrawn(unit)
-            ? {
-                id: unit.id,
-                revision: unit.revision,
-                title: row.title,
-                href: href(lessonUrl(course, unit, true)),
-                course: { id: course.id, revision: course.revision },
-                disciplines: row.disciplines,
-                prerequisites: linked(row, "prerequisite"),
-                scope: row.scope,
-              }
-            : undefined;
-        }),
-      );
-      return available.flatMap((row) => (row ? [row] : []));
-    }) ?? [],
-  )
-).flat();
 const purposeLabels = [
   "plDiagnostics",
   "plConcept",
@@ -154,6 +126,7 @@ const opts = (base: string) =>
             ))
         }
         <li><a href={href("/my-learning/review/")}>{t("rvCenter")}</a></li>
+        <li><a href={href("/my-learning/pathways/")}>{t("knPath")}</a></li>
       </ul>
     </nav>
   </aside>
@@ -163,7 +136,9 @@ const opts = (base: string) =>
     data-locale={locale}
     data-planning-labels={JSON.stringify(planningLabels(t))}
     data-progress-labels={JSON.stringify(progressLabels(t))}
-    data-materials={JSON.stringify(materials)}
+    data-knowledge-hash={__KNOWLEDGE_HASH__}
+    data-more-label={t("knMore")}
+    data-partial-label={t("knPartial")}
     data-release={catalogue?.manifest.releaseId}
     data-bank={__GRADING_REVIEW__ ? "available" : undefined}
   >

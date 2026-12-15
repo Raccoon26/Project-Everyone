@@ -173,7 +173,10 @@ window.runPlanningBenchmark = async (size) => {
         calendar.start,
       ),
     );
-    const studyBank = examBank();
+    let bankStages: Record<string, number> = {};
+    const studyBank = examBank((stage, ms) => {
+      bankStages[stage] = (bankStages[stage] ?? 0) + ms;
+    });
     for (const count of [20, 50, 100]) {
       const blueprint: Blueprint = {
         id: "benchmark",
@@ -201,6 +204,13 @@ window.runPlanningBenchmark = async (size) => {
       const input = await measure("index" + count, () =>
         studyBank.candidates(blueprint),
       );
+      measurements["indexStages" + count] = Object.fromEntries(
+        Object.entries(bankStages).map(([stage, ms]) => [
+          stage,
+          Number(ms.toFixed(2)),
+        ]),
+      );
+      bankStages = {};
       const selection = await measure("compose" + count, () =>
         compose(blueprint, input.fixed, input.rules),
       );

@@ -47,7 +47,8 @@
     "preview:grading": "node tools/design-review-server.mjs 4328 grading",
     "grading:scale-test": "node tools/measure-grading.ts",
     "question:scale-test": "node tools/measure-questions.ts",
-    "planning:measure": "node tools/measure-planning.mjs"
+    "planning:measure": "node tools/measure-planning.mjs",
+    "knowledge:measure": "node tools/measure-knowledge.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

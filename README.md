@@ -101,3 +101,9 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 ## DEV-11 학습 계획과 자가 평가
 
 개인 계획, 주·월 일정, 오늘의 학습, 자기 신고 LEVEL은 `/ko/my-learning/planning/`에 있습니다. 로컬 검토에서 `pnpm build:grading-review`와 `pnpm preview:grading`을 실행하고 `http://127.0.0.1:4328/en/my-learning/planning/`에서 합성 진단과 모의시험을 확인합니다. 제품 빌드는 승인 자료가 없는 시험에 미제공 상태를 표시합니다. [학습 계획 계약](docs/planning/architecture.md) · [평가 계약](docs/planning/exams.md) · [DEV-11 보고서](docs/dev-11-report.md)
+
+## DEV-12 지식 지도와 개인 학습 경로
+
+`pnpm build:grading-review`와 `pnpm preview:grading`을 실행한 후 [로컬 학문 지도](http://127.0.0.1:4328/ko/knowledge/)에서 학문 또는 개념을 고릅니다. 검토 예제의 [LEVEL 9 개념](http://127.0.0.1:4328/ko/knowledge/?id=concept%3Aknowledge-level-9&rev=1)에서 선수 지식을 탐색하고 목표로 선택할 수 있습니다. 개인 학습 경로를 생성한 뒤 저장하거나 DEV-11 학습 계획에서 31일 일정을 확인할 수 있습니다. `pnpm build`의 제품 경로에는 공개 승인 현황이 표시됩니다.
+
+[등록·선수 관계·Local-first 저장 계약](docs/knowledge/architecture.md) · [합성 규모 실측](docs/knowledge/performance.md) · [DEV-12 보고서](docs/dev-12-report.md)

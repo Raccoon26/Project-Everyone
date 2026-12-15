@@ -86,7 +86,7 @@ const emit = (records: ReturnType<typeof reviewed>) =>
   publication(validateRegistry(records), testRelease).records;
 
 describe("versioned content registration", () => {
-  it("defines strict payloads for all 47 editorial types", () => {
+  it("defines strict payloads for all 48 editorial types", () => {
     const payloads: Record<Kind, Record<string, unknown>> = {
       discipline: { intro: "Fixture" },
       topic: { intro: "Fixture" },
@@ -103,6 +103,7 @@ describe("versioned content registration", () => {
       learningObjective: { outcome: "Fixture" },
       prerequisite: { reason: "Fixture" },
       relatedConcept: { reason: "Fixture" },
+      knowledgeRelation: { relation: "shared", reason: "Fixture" },
       levelFramework: {
         code: "jp",
         system: "national",
@@ -161,7 +162,7 @@ describe("versioned content registration", () => {
       regionalContent: regulatory.data,
       localizedTerminology: { term: "Fixture", equivalent: "Fixture" },
     };
-    expect(Object.keys(payloads)).toHaveLength(47);
+    expect(Object.keys(payloads)).toHaveLength(48);
     for (const [kind, payload] of Object.entries(payloads)) {
       const schema = models[kind as Kind].schema;
       expect(schema.safeParse(payload).success, kind).toBe(true);

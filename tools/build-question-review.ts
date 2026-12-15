@@ -27,6 +27,7 @@ import { textbookFixture } from "../tests/fixtures/learning.ts";
 import { gradingProjection } from "../packages/assessment-engine/src/grading/projection.ts";
 import { gradingRecords } from "../tests/fixtures/grading.ts";
 import { questionRecords } from "../tests/fixtures/questions.ts";
+import { knowledgeRecords } from "../tests/fixtures/knowledge.ts";
 import { testRaster, testTone } from "../tests/fixtures/media-bytes.ts";
 import { checkMediaFile } from "./media-files.ts";
 
@@ -56,7 +57,10 @@ try {
     await writeFile(join(source, mediaFilename(asset.file)), asset.bytes);
   const { registry: raw } = textbookFixture((disciplines) =>
     grading
-      ? gradingRecords(disciplines, raster.file, tone.file, true)
+      ? [
+          ...gradingRecords(disciplines, raster.file, tone.file, true),
+          ...knowledgeRecords(disciplines),
+        ]
       : questionRecords(disciplines, raster.file, tone.file),
   );
   const registry = validateRegistry(raw);

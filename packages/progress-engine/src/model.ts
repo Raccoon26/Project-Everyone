@@ -282,6 +282,16 @@ export const goalKinds = [
   "exam",
   "custom",
 ] as const;
+const pathwayFields = {
+  goal: key,
+  release: z.string().regex(/^[a-z0-9][a-z0-9-]{0,63}$/),
+  algorithm: revision,
+  alternative: z.number().int().min(0).max(32),
+  steps: z.array(key).max(2000),
+  reported: z.array(key).max(2000),
+  hidden: z.array(key).max(2000),
+  plan: uuid.optional(),
+};
 export const reviewReasons = [
   "wrong",
   "partial",
@@ -560,6 +570,18 @@ export const rows = z
     }),
     z.strictObject({
       ...base,
+      kind: z.literal("learning-path"),
+      ...pathwayFields,
+    }),
+    z.strictObject({
+      ...base,
+      kind: z.literal("learning-path-revision"),
+      path: rowId,
+      version: revision,
+      ...pathwayFields,
+    }),
+    z.strictObject({
+      ...base,
       kind: z.literal("study-task"),
       plan: rowId,
       source: rowId,
@@ -703,6 +725,26 @@ export const rows = z
       invalid("Invalid review settings key");
     if (row.kind === "study-plan" && !uuid.safeParse(row.id).success)
       invalid("Invalid study plan key");
+    if (
+      row.kind === "learning-path" &&
+      (!row.id.startsWith("kp:") || !uuid.safeParse(row.id.slice(3)).success)
+    )
+      invalid("Invalid learning path key");
+    if (
+      row.kind === "learning-path-revision" &&
+      (!row.path.startsWith("kp:") ||
+        !uuid.safeParse(row.path.slice(3)).success ||
+        row.id !== row.path + ":" + row.version)
+    )
+      invalid("Invalid learning path revision key");
+    if (row.kind === "learning-path" || row.kind === "learning-path-revision") {
+      for (const list of [row.steps, row.reported, row.hidden])
+        if (
+          new Set(list.map(({ id, revision }) => id + "@" + revision)).size !==
+          list.length
+        )
+          invalid("A learning path contains duplicate references");
+    }
     if (
       row.kind === "plan-event" &&
       (row.resulting !== row.previous + 1 || !uuid.safeParse(row.id).success)

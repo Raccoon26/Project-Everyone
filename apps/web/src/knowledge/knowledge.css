@@ -1,0 +1,150 @@
+@layer pages {
+  .kn-navigation,
+  .kn-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.7rem 1rem;
+    margin-block: 1rem;
+  }
+  .kn-navigation [aria-current] {
+    font-weight: bold;
+  }
+  .kn-controls label,
+  .kn-browser label {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .kn-controls label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  [data-knowledge] input:not([type="checkbox"]),
+  [data-knowledge] select {
+    min-block-size: 2.5rem;
+    inline-size: 100%;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 0.25rem;
+    font: inherit;
+  }
+  .kn-grid {
+    display: grid;
+    grid-template-columns: minmax(9rem, 13rem) minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .kn-browser {
+    align-self: start;
+    border: 1px solid var(--color-border);
+    padding: 0.75rem;
+  }
+  .kn-browser ul li,
+  .kn-lines li {
+    border-block-end: 1px solid var(--color-border);
+    padding-block: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+  .kn-browser h2 {
+    font-size: 1.05rem;
+  }
+  .kn-detail {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .kn-detail,
+  .kn-detail
+    :where(h2, h3, h4, p, li, strong, summary, label, bdi, .kn-focus-node) {
+    color: var(--color-text);
+  }
+  .kn-detail h2:focus {
+    outline: 2px solid currentColor;
+    outline-offset: 0.18rem;
+  }
+  .kn-lines li {
+    padding-inline-start: 0.2rem;
+  }
+  .kn-detail ol > li {
+    padding-block: 0.5rem;
+  }
+  .kn-detail summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .kn-map {
+    border: 1px solid var(--color-border);
+    overflow: auto;
+    padding: 1rem;
+    max-block-size: 26rem;
+    overscroll-behavior: contain;
+  }
+  .kn-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(9rem, 1fr));
+    gap: 1.5em;
+    align-items: center;
+    text-align: center;
+    min-inline-size: 32em;
+  }
+  .kn-column {
+    display: grid;
+    gap: 0.6em;
+  }
+  .kn-column a,
+  .kn-focus-node {
+    position: relative;
+    display: block;
+    border: 1px solid var(--color-border);
+    padding: 0.5em;
+    background: var(--color-surface);
+  }
+  .kn-focus-node {
+    border: 2px solid currentColor;
+    font-weight: 700;
+  }
+  .kn-column:first-child a::after,
+  .kn-column:last-child a::before {
+    content: "";
+    inline-size: 1.5em;
+    position: absolute;
+    inset-block-start: 50%;
+    border-block-start: 1px solid currentColor;
+  }
+  .kn-column:first-child a::after {
+    inset-inline-start: 100%;
+  }
+  .kn-column:last-child a::before {
+    inset-inline-end: 100%;
+  }
+  .kn-disciplines {
+    columns: 3 11rem;
+  }
+  .kn-disciplines li {
+    break-inside: avoid;
+    padding-block: 0.33rem;
+  }
+  .kn-line-link + .ds-button {
+    margin-inline-start: 0.75rem;
+  }
+  .kn-saved-plan {
+    margin-block: 0.65rem;
+  }
+  [data-knowledge] [hidden] {
+    display: none !important;
+  }
+  @media (max-width: 850px) {
+    .kn-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .kn-browser ul {
+      columns: 3 10rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .kn-column a,
+    .kn-focus-node {
+      border-color: ButtonText;
+    }
+  }
+}

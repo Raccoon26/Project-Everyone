@@ -1,0 +1,161 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import { catalog } from "../navigation/data.ts";
+import { getLearningCatalog } from "../learning/data.ts";
+import { formats } from "../../../../packages/localization/src/messages.ts";
+import { regions } from "../../../../packages/localization/src/preferences.ts";
+import { knowledgeLabels } from "./labels.ts";
+import "./knowledge.css";
+
+declare const __GRADING_REVIEW__: boolean;
+declare const __KNOWLEDGE_HASH__: string | null;
+const { t, href, locale, path } = await localize(Astro.url.pathname);
+const personal = path === "/my-learning/pathways/";
+const active = personal ? "/my-learning/" : "/knowledge/";
+const heading = t(personal ? "knPath" : "knMap");
+const release = __GRADING_REVIEW__
+  ? (await getLearningCatalog())?.manifest.releaseId
+  : undefined;
+const format = formats(locale);
+const countries = [...regions.countries].sort((a, b) =>
+  format.region(a).localeCompare(format.region(b), locale),
+);
+---
+
+<ProductShell
+  title={heading}
+  layout={personal ? "dashboard" : "subjects"}
+  current={active}
+  crumbs={[
+    {
+      label: t(personal ? "dashboard" : "subjects"),
+      href: personal ? "/my-learning/" : "/subjects/",
+    },
+    { label: heading },
+  ]}
+>
+  <div class="portal-title">
+    <h1>{heading}</h1>
+    <p>{t("knIntro")}</p>
+  </div>
+  <nav class="kn-navigation" aria-label={heading}>
+    <a href={href("/knowledge/")} aria-current={!personal ? "page" : undefined}
+      >{t("knMap")}</a
+    >
+    <a
+      href={href("/my-learning/pathways/")}
+      aria-current={personal ? "page" : undefined}>{t("knPath")}</a
+    >
+    <a href={href("/my-learning/planning/")}>{t("plPlan")}</a>
+  </nav>
+  {
+    release ? (
+      <div
+        data-knowledge={personal ? "personal" : "map"}
+        data-release={release}
+        data-manifest-hash={__KNOWLEDGE_HASH__}
+        data-map={href("/knowledge/")}
+        data-path={href("/my-learning/pathways/")}
+        data-labels={JSON.stringify(knowledgeLabels(t))}
+      >
+        <p role="status" data-kn-status>
+          {t("knLoading")}
+        </p>
+        <div data-kn-ready hidden>
+          <div class="kn-controls">
+            <label>
+              {t("knRegion")}
+              <select data-kn-country>
+                <option value="">{t("international")}</option>
+                {countries.map((code) => (
+                  <option value={code}>{format.region(code)}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {t("knSubdivision")}
+              <input
+                data-kn-subdivision
+                pattern="[A-Z]{2}-[A-Z0-9]{1,3}"
+                maxlength="6"
+              />
+            </label>
+            <label>
+              {t("pgCurriculum")}
+              <select data-kn-curriculum>
+                <option value="">{t("international")}</option>
+              </select>
+            </label>
+          </div>
+          <div class="kn-grid">
+            <nav aria-label={t("knBrowse")} class="kn-browser">
+              <label>
+                {t("knGoalGroup")}
+                <select data-kn-group>
+                  <option value="discipline">{t("knDiscipline")}</option>
+                  <option value="course">{t("courses")}</option>
+                  <option value="concept">{t("pgConcept")}</option>
+                  <option value="curriculum">{t("pgCurriculum")}</option>
+                  <option value="exam">{t("exams")}</option>
+                  {Array.from({ length: 10 }, (_, level) => (
+                    <option value={"level:" + level}>
+                      {t("knLevel")} {format.number(level)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <ul class="ds-list-reset" data-kn-directory />
+              <button
+                type="button"
+                class="ds-button"
+                data-kn-directory-more
+                hidden
+              >
+                {t("knMore")}
+              </button>
+              {personal && (
+                <section>
+                  <h2>{t("knSaved")}</h2>
+                  <ul class="ds-list-reset" data-kn-saved />
+                  <button
+                    type="button"
+                    class="ds-button"
+                    data-kn-saved-more
+                    hidden
+                  >
+                    {t("knMore")}
+                  </button>
+                </section>
+              )}
+            </nav>
+            <section class="kn-detail" data-kn-detail aria-label={heading}>
+              <p>{t(personal ? "knChoose" : "knAll")}</p>
+            </section>
+          </div>
+        </div>
+      </div>
+    ) : (
+      <>
+        <p class="ds-notice">{t("knEmpty")}</p>
+        {!personal && (
+          <section>
+            <h2>{t("knDiscipline")}</h2>
+            <ul class="kn-disciplines">
+              {catalog.subjects.map((item) => (
+                <li>
+                  <a href={href(item.href)} dir="auto">
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </>
+    )
+  }
+</ProductShell>
+<script>
+  import "./client.ts";
+</script>

@@ -235,6 +235,9 @@ test("preserves RTL, text enlargement, responsive layout, keyboard focus, and re
     "color",
     "rgb(230, 237, 244)",
   );
+  await expect(
+    page.getByText("Synthetic attribution", { exact: true }).first(),
+  ).toHaveCSS("color", "rgb(230, 237, 244)");
   const results = await new AxeBuilder({ page })
     .include("[data-question-practice]")
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])

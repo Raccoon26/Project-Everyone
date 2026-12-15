@@ -122,13 +122,24 @@ test("shares filters and matches RTL, narrow text, keyboard and accessibility re
     area.getByRole("link", { name: "Two fractions", exact: true }),
   ).toBeVisible();
   await page.addStyleTag({ content: "html {font-size:200%}" });
-  for (const width of [320, 390, 600, 850, 1280, 1920]) {
-    await page.setViewportSize({ width, height: 700 });
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth + 1,
-      ),
-    ).toBe(true);
+  for (const font of [
+    "",
+    "body {font-family:monospace;letter-spacing:0.12em}",
+  ]) {
+    const style = font ? await page.addStyleTag({ content: font }) : undefined;
+    for (const width of [320, 390, 600, 601, 768, 850, 1280, 1920]) {
+      await page.setViewportSize({ width, height: 700 });
+      const scrollWidth = await page.evaluate(
+        () => document.documentElement.scrollWidth,
+      );
+      expect(
+        scrollWidth,
+        `${width}px, ${font ? "wide fallback" : "default font"}`,
+      ).toBeLessThanOrEqual(width + 1);
+    }
+    await style?.evaluate((element) => {
+      element.parentNode?.removeChild(element);
+    });
   }
   await page.emulateMedia({
     colorScheme: "dark",

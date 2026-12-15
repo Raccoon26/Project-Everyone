@@ -1,13 +1,15 @@
 .portal-title {
   padding-block-end: var(--space-2);
   border-block-end: var(--border-width) solid var(--color-border);
+  overflow-wrap: anywhere;
 }
 .portal-filters {
   border: var(--border-width) solid var(--color-border);
+  container-type: inline-size;
 }
 .portal-filter-row {
   display: grid;
-  grid-template-columns: minmax(6rem, 8rem) minmax(0, 1fr);
+  grid-template-columns: min(8rem, 40%) minmax(0, 1fr);
 }
 .portal-filter-row + .portal-filter-row {
   border-block-start: var(--border-width) solid var(--color-border);
@@ -16,6 +18,7 @@
   padding: var(--space-2);
   font-weight: 700;
   background: var(--color-surface);
+  overflow-wrap: anywhere;
 }
 .portal-filter-row > :last-child {
   min-inline-size: 0;
@@ -30,6 +33,16 @@
 }
 .portal-filter-row select {
   max-inline-size: min(16rem, 100%);
+}
+.portal-filter-row .ds-button {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 22rem) {
+  .portal-filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .portal-list-heading {
   justify-content: space-between;

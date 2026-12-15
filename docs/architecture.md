@@ -33,6 +33,8 @@
 
 ## 인프라 계정 경계
 
+DEV-14는 [동기화 Worker와 D1 계약](sync.md)을 제공한다. 정적 학습 경로와 기기 IndexedDB는 계정 API 없이 계속 동작한다.
+
 DEV-13의 [Google 인증·세션·이전 계약](account.md)은 `infrastructure/account`와 루프백 검토 서버에서 검증한다. 공개 정적 제품의 로그인 경로는 비회원 학습과 로컬 기록으로 이어진다.
 
 향후 Cloudflare 구성과 배포는 Project Everyone 전용 Account ID `9632c3fc47f622a31e7f55f0a76bd788`을 강제한다. [계정 제한 및 검증 규칙](cloudflare-account.md)

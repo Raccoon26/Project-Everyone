@@ -37,6 +37,19 @@ export const metrics = [
 ] as const;
 export type Counts = Record<(typeof metrics)[number], number>;
 export type Daily = { id: string; day: string; scope: string; counts: Counts };
+export type DeviceChange = { id: string; row: Row | null; sequence: number };
+export interface DeviceJournal {
+  enable(): Promise<{ generation: string; sequence: number }>;
+  generation(): Promise<string>;
+  seed(
+    after: string | null,
+    limit: number,
+  ): Promise<{ records: Row[]; more: boolean }>;
+  changes(
+    after: number,
+    limit: number,
+  ): Promise<{ records: DeviceChange[]; more: boolean }>;
+}
 export interface Transaction {
   get(id: string): Promise<Row | undefined>;
   query(search: Search): Promise<{ records: Row[]; next?: OrderKey }>;
@@ -62,15 +75,17 @@ export interface Transaction {
 }
 export interface Store {
   readonly persistent: boolean;
+  readonly journal?: DeviceJournal;
   transaction<T>(
     write: boolean,
     fn: (tx: Transaction) => Promise<T>,
   ): Promise<T>;
   close(): void;
 }
-export const databaseVersion = 3;
+export const databaseVersion = 4;
 export const databaseName = "project-everyone-progress";
-const tables = ["records", "daily", "metadata"] as const;
+const tables = ["records", "daily", "metadata", "sync-dirty"] as const;
+const trackSyncKey = "sync-device-journal-v1";
 const indexes: Index[] = [
   "byKind",
   "byScope",
@@ -310,6 +325,11 @@ function schema(db: IDBDatabase, tx: IDBTransaction, oldVersion: number) {
   }
   if (!db.objectStoreNames.contains("metadata"))
     db.createObjectStore("metadata");
+  if (!db.objectStoreNames.contains("sync-dirty"))
+    db.createObjectStore("sync-dirty", {
+      keyPath: "sequence",
+      autoIncrement: true,
+    }).createIndex("id", "id", { unique: true });
   if (oldVersion === 1 && existing) {
     tx.objectStore("metadata").put(true, "rebuild");
     const upgrade = records.openCursor();
@@ -353,8 +373,64 @@ export async function indexedStore(
     };
   });
   db.onversionchange = () => db.close();
+  type Dirty = { id: string; sequence: number };
+  const journal: DeviceJournal = {
+    async enable() {
+      const tx = db.transaction(["metadata", "sync-dirty"], "readwrite");
+      const done = completed(tx);
+      const data = tx.objectStore("metadata");
+      const [generation, cursor] = await Promise.all([
+        request<string>(data.get("generation")),
+        request(tx.objectStore("sync-dirty").openKeyCursor(null, "prev")),
+        request(data.put(true, trackSyncKey)),
+      ]);
+      await done;
+      return { generation, sequence: Number(cursor?.key ?? 0) };
+    },
+    generation: () =>
+      request<string>(
+        db.transaction("metadata").objectStore("metadata").get("generation"),
+      ),
+    async seed(after, limit) {
+      const entries = await request<Entry[]>(
+        db
+          .transaction("records")
+          .objectStore("records")
+          .getAll(
+            after === null ? undefined : IDBKeyRange.lowerBound(after, true),
+            limit + 1,
+          ),
+      );
+      return {
+        records: entries.slice(0, limit).map((entry) => rows.parse(entry.row)),
+        more: entries.length > limit,
+      };
+    },
+    async changes(after, limit) {
+      const tx = db.transaction(["sync-dirty", "records"]);
+      const entries = await request<Dirty[]>(
+        tx
+          .objectStore("sync-dirty")
+          .getAll(IDBKeyRange.lowerBound(after, true), limit + 1),
+      );
+      const records = await Promise.all(
+        entries.slice(0, limit).map(async (entry) => {
+          const value = await request<Entry | undefined>(
+            tx.objectStore("records").get(entry.id),
+          );
+          return {
+            id: entry.id,
+            sequence: entry.sequence,
+            row: value ? rows.parse(value.row) : null,
+          };
+        }),
+      );
+      return { records, more: entries.length > limit };
+    },
+  };
   return {
     persistent: true,
+    journal,
     close: () => db.close(),
     async transaction<T>(write: boolean, fn: (tx: Transaction) => Promise<T>) {
       const transaction = db.transaction(
@@ -366,6 +442,15 @@ export async function indexedStore(
       const records = transaction.objectStore("records");
       const metadata = transaction.objectStore("metadata");
       const daily = transaction.objectStore("daily");
+      const dirty = transaction.objectStore("sync-dirty");
+      let tracking: Promise<boolean> | undefined;
+      const tracked = () =>
+        (tracking ??= request<boolean>(metadata.get(trackSyncKey)));
+      async function noteChange(id: string) {
+        const previous = await request(dirty.index("id").getKey(id));
+        if (previous !== undefined) await request(dirty.delete(previous));
+        await request(dirty.add({ id }));
+      }
       const service: Transaction = {
         get: async (id) => {
           const entry = await request<Entry | undefined>(records.get(id));
@@ -425,9 +510,24 @@ export async function indexedStore(
         },
         put: async (row) => {
           await request(records.put(indexRow(row)));
+          if (
+            row.kind !== "profile" &&
+            row.kind !== "tombstone" &&
+            (await tracked())
+          )
+            await noteChange(row.id);
         },
         remove: async (id) => {
+          const previous = (await tracked())
+            ? await request<Entry | undefined>(records.get(id))
+            : undefined;
           await request(records.delete(id));
+          if (
+            previous &&
+            previous.row.kind !== "profile" &&
+            previous.row.kind !== "tombstone"
+          )
+            await noteChange(id);
         },
         meta: async <T>(key: string) =>
           request<T | undefined>(metadata.get(key)),
@@ -449,6 +549,7 @@ export async function indexedStore(
             request(records.clear()),
             request(metadata.clear()),
             request(daily.clear()),
+            request(dirty.clear()),
           ]);
         },
       };

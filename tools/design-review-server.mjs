@@ -213,6 +213,7 @@ export function createReviewServer(root = reviewRoot) {
         .end(body);
     }
   });
+  server.on("close", () => account?.close());
   return server;
 }
 

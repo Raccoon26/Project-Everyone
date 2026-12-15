@@ -7,8 +7,15 @@ import {
 } from "../infrastructure/account/http.ts";
 import { oidcProvider } from "../infrastructure/account/oidc.ts";
 import { createAccountService } from "../infrastructure/account/service.ts";
+import {
+  d1Accounts,
+  purgeClosedAccount,
+} from "../infrastructure/sync/account-repository.ts";
+import { syncApi } from "../infrastructure/sync/api.ts";
+import { localD1 } from "./local-d1.ts";
 
 export function createAccountReview(origin: string) {
+  const { db, close } = localD1();
   const issuer = origin + accountPath + "review-provider";
   const clientId = "local-account-review";
   const pairs = crypto.subtle.generateKey(
@@ -100,7 +107,7 @@ export function createAccountReview(origin: string) {
       },
       transport,
     ),
-    { loopbackReview: true },
+    { loopbackReview: true, store: d1Accounts(db), sync: syncApi(db) },
   );
   const headers = {
     "Cache-Control": "no-store",
@@ -110,9 +117,18 @@ export function createAccountReview(origin: string) {
       "default-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
     "X-Content-Type-Options": "nosniff",
   };
-  return async (request: Request) => {
+  async function handle(request: Request) {
     const url = new URL(request.url);
-    if (url.href.split("?")[0] !== issuer) return service(request);
+    if (url.href.split("?")[0] !== issuer) {
+      const result = await service(request);
+      if (
+        request.method === "POST" &&
+        url.pathname === accountPath + "delete" &&
+        result.ok
+      )
+        await purgeClosedAccount(db, Date.now());
+      return result;
+    }
     const cohort =
       /(?:^|;\s*)pe_review_cohort=([a-f0-9-]{36})(?:;|$)/u.exec(
         request.headers.get("cookie") ?? "",
@@ -200,5 +216,6 @@ export function createAccountReview(origin: string) {
       });
     }
     return new Response(null, { status: 405, headers });
-  };
+  }
+  return Object.assign(handle, { close });
 }

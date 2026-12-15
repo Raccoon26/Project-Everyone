@@ -76,6 +76,15 @@ export async function exportBackup(
   }
   if (records.length > backupRowLimit)
     throw new Error("Choose a narrower export scope");
+  return encodeBackup(records, byteLimit);
+}
+
+export async function encodeBackup(
+  records: readonly Row[],
+  byteLimit = backupBytesLimit,
+) {
+  if (records.length > backupRowLimit)
+    throw new Error("Choose a narrower export scope");
   const body = records.map((record) => JSON.stringify(record)).join("\n");
   const bytes = encoder.encode(body);
   if (bytes.length > byteLimit - 2048)

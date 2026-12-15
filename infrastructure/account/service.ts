@@ -8,6 +8,7 @@ import {
 } from "./contracts.ts";
 import { digest, object, PayloadLimit, readText, token } from "./http.ts";
 import type { IdentityProvider } from "./oidc.ts";
+import { memoryAccounts, type AccountStore } from "./store.ts";
 
 const minutes = 60_000;
 const flowAge = 5 * minutes;
@@ -20,26 +21,7 @@ const noStore = {
 };
 const callback = accountPath + "callback";
 
-type Flow = {
-  started: number;
-  nonce: string;
-  verifier: string;
-  returnTo: string;
-  sessionKey?: string;
-};
-type Session = {
-  account: string;
-  csrf: string;
-  expires: number;
-  idleUntil: number;
-  freshUntil: number;
-};
-type Account = {
-  identity: string;
-  transfers: Map<string, { receipt: Receipt; body: string }>;
-};
-
-function response(status: number, data: unknown, extra?: HeadersInit) {
+export function response(status: number, data: unknown, extra?: HeadersInit) {
   const headers = new Headers(noStore);
   new Headers(extra).forEach((value, key) => headers.set(key, value));
   return Response.json(data, { status, headers });
@@ -75,11 +57,18 @@ function returnPath(value: unknown) {
   return "/login/";
 }
 
-/** Single-process contract for review. The deployed store must make these commits atomic. */
 export function createAccountService(
   origin: string,
   provider: IdentityProvider,
-  options: { loopbackReview?: boolean; now?: () => number } = {},
+  options: {
+    loopbackReview?: boolean;
+    now?: () => number;
+    store?: AccountStore;
+    sync?: (
+      request: Request,
+      owner: { account: string; session: string; now: number },
+    ) => Promise<Response>;
+  } = {},
 ) {
   const site = new URL(origin);
   const review = options.loopbackReview === true;
@@ -92,10 +81,7 @@ export function createAccountService(
   const prefix = review ? "" : "__Host-";
   const browserFlow = prefix + "pe_flow";
   const browserSession = prefix + "pe_session";
-  const accounts = new Map<string, Account>();
-  const identities = new Map<string, string>();
-  const flows = new Map<string, Flow>();
-  const sessions = new Map<string, Session>();
+  const store = options.store ?? memoryAccounts();
 
   function cookie(name: string, value: string, seconds: number) {
     return (
@@ -109,31 +95,36 @@ export function createAccountService(
     );
   }
 
-  function active(key: string | undefined) {
-    const session = key && sessions.get(key);
-    return session && session.idleUntil > now() && session.expires > now()
-      ? session
-      : undefined;
-  }
-
-  function revokeAccount(account: string) {
-    for (const [key, session] of sessions)
-      if (session.account === account) sessions.delete(key);
-  }
-
   return async function account(request: Request) {
     const url = new URL(request.url);
     if (url.origin !== origin || !url.pathname.startsWith(accountPath))
       return response(404, { error: "unavailable" });
     const route = url.pathname.slice(accountPath.length);
     const time = now();
-    for (const [key, flow] of flows)
-      if (flow.started + flowAge <= time) flows.delete(key);
-    for (const key of sessions.keys()) if (!active(key)) sessions.delete(key);
-
     const rawSession = cookieValue(request, browserSession);
     const key = rawSession && (await digest(rawSession));
-    let session = active(key);
+    let session = await store.active(key, time);
+
+    if (route.startsWith("sync/") && options.sync) {
+      if (request.method !== "POST") return response(405, { error: "method" });
+      if (request.headers.get("origin") !== origin)
+        return response(403, { error: "origin" });
+      if (!key || !session) return response(401, { error: "session" });
+      if (request.headers.get("x-account-csrf") !== session.csrf)
+        return response(403, { error: "session" });
+      if (request.headers.get("x-account-target") !== session.account)
+        return response(409, { error: "target" });
+      if (
+        session.idleUntil < time + 25 * minutes &&
+        session.idleUntil < session.expires
+      )
+        await store.touch(key, time + 30 * minutes);
+      return options.sync(request, {
+        account: session.account,
+        session: key,
+        now: time,
+      });
+    }
 
     if (request.method === "GET" && url.pathname === callback) {
       const state = cookieValue(request, browserFlow);
@@ -141,8 +132,7 @@ export function createAccountService(
       if (!state || state !== url.searchParams.get("state"))
         return redirect("/login/?account=failed", [cleared]);
       const flowKey = await digest(state);
-      const flow = flows.get(flowKey);
-      if (flow) flows.delete(flowKey);
+      const flow = await store.consumeFlow(flowKey, time - flowAge);
       const code = url.searchParams.get("code");
       if (!flow || !code || code.length > 2048 || url.searchParams.has("error"))
         return redirect((flow?.returnTo ?? "/login/") + "?account=failed", [
@@ -160,8 +150,8 @@ export function createAccountService(
           digest(JSON.stringify([identity.issuer, identity.subject])),
           digest(raw),
         ]);
-        let accountId = identities.get(identityKey);
-        session = active(key);
+        session = await store.active(key, now());
+        let accountId = await store.identity(identityKey, false);
         if (flow.sessionKey) {
           if (
             key !== flow.sessionKey ||
@@ -175,25 +165,21 @@ export function createAccountService(
         } else if (session) {
           throw new Error("Sign out before switching accounts");
         }
-        if (sessions.size >= 512 && !session)
-          throw new Error("Session capacity reached");
-        if (!accountId) {
-          if (accounts.size >= 128) throw new Error("Account capacity reached");
-          accountId = crypto.randomUUID();
-          accounts.set(accountId, {
-            identity: identityKey,
-            transfers: new Map(),
-          });
-          identities.set(identityKey, accountId);
-        }
-        if (key) sessions.delete(key);
-        sessions.set(sessionKey, {
-          account: accountId,
-          csrf: token(),
-          expires: now() + 480 * minutes,
-          idleUntil: now() + 30 * minutes,
-          freshUntil: flow.sessionKey ? now() + flowAge : 0,
-        });
+        accountId ??= await store.identity(identityKey, true);
+        if (!accountId) throw new Error("Account capacity reached");
+        const created = await store.startSession(
+          sessionKey,
+          {
+            account: accountId,
+            csrf: token(),
+            expires: now() + 480 * minutes,
+            idleUntil: now() + 30 * minutes,
+            freshUntil: flow.sessionKey ? now() + flowAge : 0,
+          },
+          flow.sessionKey,
+          now(),
+        );
+        if (!created) throw new Error("Session unavailable");
         return redirect(flow.returnTo, [
           cleared,
           cookie(browserSession, raw, 8 * 3600),
@@ -209,9 +195,8 @@ export function createAccountService(
             account: session.account,
             csrf: session.csrf,
             fresh: session.freshUntil > time,
-            transfers: [
-              ...(accounts.get(session.account)?.transfers.values() ?? []),
-            ].map(({ receipt }) => receipt),
+            transfers: await store.receipts(session.account),
+            ...(options.sync ? { sync: true as const } : {}),
           }
         : { account: null };
       return response(200, result);
@@ -219,11 +204,12 @@ export function createAccountService(
 
     if (request.method === "GET" && route === "transfer") {
       if (!session) return response(401, { error: "signed-out" });
-      const stored = accounts
-        .get(session.account)
-        ?.transfers.get(url.searchParams.get("id") ?? "");
+      const stored = await store.transfer(
+        session.account,
+        url.searchParams.get("id") ?? "",
+      );
       if (!stored) return response(404, { error: "unavailable" });
-      return new Response(stored.body, {
+      return new Response(stored, {
         headers: {
           ...noStore,
           "Content-Type": "application/x-ndjson; charset=utf-8",
@@ -245,8 +231,13 @@ export function createAccountService(
     ) {
       return response(session ? 403 : 401, { error: "session" });
     }
-    if (session)
-      session.idleUntil = Math.min(now() + 30 * minutes, session.expires);
+    if (
+      session &&
+      key &&
+      session.idleUntil < time + 25 * minutes &&
+      session.idleUntil < session.expires
+    )
+      await store.touch(key, time + 30 * minutes);
 
     try {
       switch (route) {
@@ -262,16 +253,20 @@ export function createAccountService(
             digest(state),
             digest(verifier),
           ]);
-          if (flows.size >= 128) return response(429, { error: "capacity" });
-          if (session && !active(key))
+          if (session && !(await store.active(key, now())))
             return response(401, { error: "session" });
-          flows.set(flowKey, {
-            started: now(),
-            nonce,
-            verifier,
-            returnTo: returnPath(returnTo),
-            sessionKey: session && key ? key : undefined,
-          });
+          const added = await store.addFlow(
+            flowKey,
+            {
+              started: now(),
+              nonce,
+              verifier,
+              returnTo: returnPath(returnTo),
+              sessionKey: session && key ? key : undefined,
+            },
+            now() - flowAge,
+          );
+          if (!added) return response(429, { error: "capacity" });
           const parameters = new URLSearchParams({
             redirect_uri: origin + callback,
             response_type: "code",
@@ -292,7 +287,7 @@ export function createAccountService(
           );
         }
         case "logout":
-          if (key) sessions.delete(key);
+          if (key) await store.end(key);
           return response(
             200,
             {},
@@ -305,14 +300,16 @@ export function createAccountService(
           const body = object(JSON.parse(await readText(request, 2048)));
           if (body.confirm !== route || body.account !== session.account)
             return response(400, { error: "confirmation" });
-          if (!active(key)) return response(401, { error: "session" });
-          const target = accounts.get(session.account);
-          if (!target) return response(401, { error: "session" });
-          revokeAccount(session.account);
-          if (route === "delete") {
-            identities.delete(target.identity);
-            accounts.delete(session.account);
-          }
+          if (
+            !key ||
+            !(await store.closeAccount(
+              session.account,
+              key,
+              route === "delete",
+              now(),
+            ))
+          )
+            return response(401, { error: "session" });
           return response(
             200,
             {},
@@ -331,30 +328,24 @@ export function createAccountService(
           const blob = new Blob([body]);
           const { header } = await inspectBackup(blob, request.signal);
           if (!header.rowCount) return response(400, { error: "empty" });
-          const target = accounts.get(session.account);
-          if (!target || !active(key))
+          if (!key || !(await store.active(key, now())))
             return response(401, { error: "session" });
-          const existing = [...target.transfers.values()].find(
-            ({ receipt }) => receipt.sha256 === header.sha256,
-          );
-          if (existing) return response(200, existing.receipt);
-          let bytes = 0;
-          for (const account of accounts.values())
-            for (const { receipt } of account.transfers.values())
-              bytes += receipt.bytes;
-          if (
-            target.transfers.size >= 16 ||
-            bytes + blob.size > 64 * 1024 * 1024
-          )
-            return response(429, { error: "capacity" });
-          const receipt = {
+          const receipt: Receipt = {
             id: crypto.randomUUID(),
             sha256: header.sha256,
             records: header.rowCount,
             bytes: blob.size,
           };
-          target.transfers.set(receipt.id, { receipt, body });
-          return response(201, receipt);
+          const saved = await store.saveTransfer(
+            session.account,
+            key,
+            body,
+            receipt,
+            now(),
+          );
+          return saved
+            ? response(saved.created ? 201 : 200, saved.receipt)
+            : response(429, { error: "capacity" });
         }
         default:
           return response(404, { error: "unavailable" });

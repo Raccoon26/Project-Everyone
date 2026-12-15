@@ -9,6 +9,7 @@ export const kinds = [
   "concept",
   "question",
   "example",
+  "experiment",
   "rule",
 ] as const;
 export const facets = [
@@ -22,6 +23,8 @@ export const facets = [
   "curriculum",
   "difficulty",
   "type",
+  "visualization",
+  "offline",
   "level",
   "revision",
   "status",

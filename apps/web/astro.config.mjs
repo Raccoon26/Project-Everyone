@@ -160,6 +160,15 @@ export const productConfig = ({
               ...active.map((tag) => "/" + tag.toLowerCase()),
             ]) {
               injectRoute({
+                pattern: prefix + "/laboratory/",
+                entrypoint: "./src/laboratory/Index.astro",
+              });
+              if (gradingReview)
+                injectRoute({
+                  pattern: prefix + "/laboratory/[slug]/[revision]/",
+                  entrypoint: "./src/laboratory/Experiment.astro",
+                });
+              injectRoute({
                 pattern: prefix + "/offline/",
                 entrypoint: "./src/offline/Offline.astro",
               });

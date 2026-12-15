@@ -11,6 +11,7 @@ import {
   levelNumber,
 } from "../../../../packages/progress-engine/src/planning-model.ts";
 import type { Row } from "../../../../packages/progress-engine/src/model.ts";
+import { progressPath } from "../../../../packages/progress-engine/src/progress.ts";
 import type { OrderKey } from "../../../../packages/progress-engine/src/store.ts";
 import type {
   Plan,
@@ -496,7 +497,10 @@ export async function plans(ui: StudyUI, page: string) {
                 : msg("plPending")),
         ),
       );
-      if (task.content) {
+      if (task.content?.id.startsWith("experiment:")) {
+        const path = progressPath(task.content);
+        if (path) section.append(link(labels.pgLearning, ui.prefix + path));
+      } else if (task.content) {
         const material = await materials.node(task.content, active.context);
         if (material?.href)
           section.append(link(labels.pgLearning, ui.prefix + material.href));

@@ -29,6 +29,7 @@ const textbook = new RegExp(
   "^/(" + localized + ")courses/([^/]+)/textbook/$",
   "u",
 );
+const experiment = /^\/(en|ko)\/laboratory\/[a-z0-9][a-z0-9-]*\/[1-9]\d*\/$/u;
 
 const book =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#194b77"/><g transform="translate(14 14) scale(.9)" fill="none" stroke="#fff"><path d="M3 8h12l5 4 5-4h12v23H25l-5 4-5-4H3z" stroke-width="2.4"/><path d="M20 12v23M8 14h7m-7 5h7m-7 5h7m10-10h7m-7 5h7m-7 5h7" stroke-width="1.6"/></g></svg>';
@@ -213,6 +214,29 @@ export async function buildOffline(
     });
   }
   if (release) {
+    for (const [path, file] of urls.entries()) {
+      const match = experiment.exec(path);
+      if (!match) continue;
+      const html = (await source(file)).toString("utf8");
+      const id = /data-lab-pack="(experiment:[a-z0-9-]+@[1-9]\d*)"/u.exec(
+        html,
+      )?.[1];
+      const language = /data-lab-language="([a-zA-Z0-9-]+)"/u.exec(html)?.[1];
+      if (!id || !language)
+        throw new Error("Laboratory download lacks an exact material identity");
+      if (match[1] !== (language === "ko" ? "ko" : "en")) continue;
+      await pack(
+        {
+          kind: "experiment",
+          title: titleOf(html, id),
+          path,
+          language,
+          release,
+          revisions: [id],
+        },
+        [path],
+      );
+    }
     // The caller supplies a release only after the static publisher admits it to the
     // active channel. The current public build has no published learning release.
     for (const [path, file] of urls.entries()) {

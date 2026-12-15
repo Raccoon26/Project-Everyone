@@ -10,7 +10,6 @@ declare const __QUESTION_REVIEW__: boolean;
 export const getStaticPaths = (() => {
   const pages: [string, MessageKey, Layout, MessageKey][] = [
     [paths.practice, "practice", "assessment", "practicePending"],
-    [paths.laboratory, "lab", "lab", "labPending"],
     [paths.exams, "exams", "assessment", "examsPending"],
     [paths.teachers, "teachers", "institution", "teachersPending"],
   ];

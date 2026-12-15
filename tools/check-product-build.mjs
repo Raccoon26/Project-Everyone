@@ -50,6 +50,14 @@ assert.equal(webApp.scope, "/");
 assert.equal(webApp.start_url, "/offline/");
 assert.equal(webApp.display, "standalone");
 assert(pages.includes("offline/index.html"), "Missing offline start page");
+assert(
+  pages.includes("laboratory/index.html"),
+  "Missing public laboratory status page",
+);
+assert(
+  !pages.some((path) => /(?:^|\/)laboratory\/.+\/index\.html$/u.test(path)),
+  "Synthetic laboratory pages leaked to product",
+);
 assert(emitted.includes("service-worker.js"), "Missing worker");
 for (const icon of webApp.icons)
   assert(emitted.includes(icon.src.slice(1)), "Missing install icon");

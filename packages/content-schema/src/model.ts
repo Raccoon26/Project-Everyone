@@ -7,6 +7,7 @@ import {
   questionTypes,
 } from "./questions.ts";
 import { audioFile, chart, drawing, rasterFile, timeline } from "./media.ts";
+import { labConfiguration, labLesson } from "./laboratory.ts";
 
 export const contentId = z
   .string()
@@ -432,10 +433,16 @@ export const models = {
     { levelFramework: ref(["levelFramework"], 1, 1) },
   ),
   experiment: contract(
-    { objective: short, description: text },
+    { objective: short, description: text, laboratory: labLesson.optional() },
     {
       module: ref(["experimentModule"], 1, 1),
       configuration: ref(["simulationConfiguration"], 0, 1),
+      course: ref(["course"]),
+      unit: ref(["unit"]),
+      curriculum: ref(["curriculum"]),
+      question: ref(["question"]),
+      example: ref(["example"]),
+      solution: ref(["answerExplanation"], 0, 1),
       concept,
       media,
     },
@@ -451,6 +458,7 @@ export const models = {
         z.string().regex(/^[a-z][a-zA-Z0-9_]{0,63}$/),
         z.union([z.number(), z.boolean()]),
       ),
+      laboratory: labConfiguration.optional(),
     },
     { module: ref(["experimentModule"], 1, 1) },
   ),

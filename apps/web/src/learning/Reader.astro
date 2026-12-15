@@ -10,6 +10,9 @@ import Material from "./Material.astro";
 import SourceList from "./SourceList.astro";
 import { changes, levelLabel } from "./learning-labels.ts";
 import { learningReview } from "./data.ts";
+import { labs } from "../laboratory/data.ts";
+import { labPath } from "../../../../packages/learning-engine/src/lab.ts";
+import { identity } from "../../../../packages/content-schema/src/model.ts";
 import {
   resolveLesson,
   courseOutline,
@@ -37,6 +40,11 @@ const reading = await resolveLesson(
 );
 declare const __QUESTION_REVIEW__: boolean;
 const model = reading.state === "ready" ? reading : undefined;
+const runnable = new Set(
+  (model?.references.experiment.length ? await labs() : []).map(({ row }) =>
+    identity(row),
+  ),
+);
 const parent = model?.course;
 const outline = parent ? courseOutline(catalog, parent) : undefined;
 const title = model?.base.title ?? t("lrUnavailable");
@@ -498,16 +506,22 @@ const replacement =
             {model.references.question.length > 0 && (
               <p>{t("lrQuestionsPending")}</p>
             )}
-            {model.references.experiment.length > 0 && (
-              <p>{t("lrExperimentsPending")}</p>
-            )}
+            {model.references.experiment.some(
+              (item) => !runnable.has(identity(item)),
+            ) && <p>{t("lrExperimentsPending")}</p>}
             <ul>
               {[
                 ...model.references.experiment,
                 ...model.references.question,
               ].map((item) => (
                 <li>
-                  <bdi lang={item.locale}>{item.title}</bdi>
+                  {runnable.has(identity(item)) ? (
+                    <a href={href(labPath(item))}>
+                      <bdi lang={item.locale}>{item.title}</bdi>
+                    </a>
+                  ) : (
+                    <bdi lang={item.locale}>{item.title}</bdi>
+                  )}
                 </li>
               ))}
             </ul>

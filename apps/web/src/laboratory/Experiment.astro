@@ -1,0 +1,595 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import {
+  conceptUrl,
+  lessonUrl,
+  linked,
+  suffix,
+  textbookUrl,
+} from "../../../../packages/learning-engine/src/catalog.ts";
+import { materialAnchor } from "../../../../packages/learning-engine/src/lesson.ts";
+import {
+  initialSeed,
+  labPath,
+} from "../../../../packages/learning-engine/src/lab.ts";
+import { identity } from "../../../../packages/content-schema/src/model.ts";
+import { labs } from "./data.ts";
+import { labLabels } from "./labels.ts";
+
+export const getStaticPaths = (async () =>
+  (await labs()).map(({ row }) => ({
+    params: { slug: suffix(row), revision: String(row.revision) },
+    props: { key: identity(row) },
+  }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { t, locale, href } = await localize(Astro.url.pathname);
+const labels = labLabels(locale);
+const lab = (await labs()).find(
+  ({ row }) => identity(row) === Astro.props.key,
+)!;
+const {
+  row,
+  module,
+  configuration,
+  lesson,
+  config,
+  defaults,
+  resources,
+  baseline,
+} = lab;
+const profile = lesson.profiles[0]!;
+const unit = resources.find(({ role }) => role === "unit")?.record;
+const course = resources.find(
+  ({ role, record }) =>
+    role === "course" &&
+    (!unit ||
+      linked(record, "units").some((key) => identity(key) === identity(unit))),
+)?.record;
+const concept = resources.find(({ role }) => role === "concept")?.record;
+const solution = resources.find(({ role }) => role === "solution")?.record;
+const urlOf = ({ role, record }: (typeof resources)[number]) => {
+  if (role === "course") return textbookUrl(record);
+  if (role === "unit") {
+    const parent = resources.find(
+      (item) =>
+        item.role === "course" &&
+        linked(item.record, "units").some(
+          (key) => identity(key) === identity(record),
+        ),
+    )?.record;
+    return parent && lessonUrl(parent, record, true);
+  }
+  if (role === "concept") return conceptUrl(record, true);
+  if (role === "question")
+    return `/practice/?item=${encodeURIComponent(record.id)}&revision=${record.revision}&language=${encodeURIComponent(record.locale)}`;
+  if (
+    role === "example" &&
+    course &&
+    unit &&
+    linked(unit, "material").some((key) => identity(key) === identity(record))
+  )
+    return lessonUrl(course, unit, true) + "#" + materialAnchor(record);
+};
+const axisTitles = config.axes.map(({ label, unit }) => `${label} (${unit})`);
+const state = JSON.stringify({
+  config,
+  defaults,
+  labels,
+  profiles: lesson.profiles,
+  steps: lesson.steps,
+  key: { id: row.id, revision: row.revision },
+  module: identity(module),
+  configuration: identity(configuration),
+  title: row.title,
+  locale: row.locale,
+  discipline: row.disciplines[0],
+  course: course && { id: course.id, revision: course.revision },
+  unit: unit && { id: unit.id, revision: unit.revision },
+});
+const view3d = config.model === "orbit";
+const observations = baseline.filter(
+  (_, i) =>
+    i % Math.ceil(baseline.length / 8) === 0 || i === baseline.length - 1,
+);
+const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 5 });
+const actionLabels = {
+  zoomIn: labels.zoomIn,
+  zoomOut: labels.zoomOut,
+  panLeft: labels.panLeft,
+  panRight: labels.panRight,
+  reset: labels.resetView,
+};
+---
+
+<ProductShell
+  title={row.title}
+  current="/laboratory/"
+  layout="lab"
+  crumbs={[
+    { label: t("lab"), href: "/laboratory/" },
+    { label: row.title, lang: row.locale },
+  ]}
+>
+  <article
+    class="ds-stack lab-workspace"
+    lang={locale === "ko" ? "ko" : "en"}
+    data-laboratory={state}
+    data-lab-pack={identity(row)}
+    data-lab-language={row.locale}
+  >
+    <header class="ds-page-heading">
+      <p class="ds-meta">{labels.samples}</p>
+      <h1 lang={row.locale} dir="auto">{row.title}</h1>
+      <p>
+        {t("revision")}
+        {row.revision} · {row.locale} · <code>{row.id}</code>
+      </p>
+      <ul class="ds-flex ds-list-reset" aria-label={t("revision")}>
+        {
+          (await labs())
+            .filter((item) => item.row.id === row.id)
+            .map((item) => (
+              <li>
+                <a
+                  href={href(labPath(item.row))}
+                  aria-current={
+                    item.row.revision === row.revision ? "page" : undefined
+                  }
+                >
+                  {t("revision")} {item.row.revision}
+                </a>
+              </li>
+            ))
+        }
+      </ul>
+    </header>
+    <section>
+      <h2>{labels.learning}</h2><p lang={row.locale} dir="auto">
+        {String(row.data.objective)}
+      </p>
+      <dl>
+        <dt>{labels.assumptions}</dt><dd lang={row.locale} dir="auto">
+          {lesson.assumptions}
+        </dd>
+        <dt>{labels.limits}</dt><dd lang={row.locale} dir="auto">
+          {lesson.limitations}
+        </dd>
+      </dl>
+    </section>
+    <section>
+      <h2>{labels.procedure}</h2>
+      <ol lang={row.locale}>{lesson.steps.map((step) => <li>{step}</li>)}</ol>
+      <label
+        >{labels.step}
+        <select class="ds-control" data-lab-step disabled
+          >{
+            lesson.steps.map((_, i) => <option value={i}>{i + 1}</option>)
+          }</select
+        ></label
+      >
+      <p data-lab-step-text lang={row.locale}>{lesson.steps[0]}</p>
+    </section>
+    <form class="ds-stack" data-lab-form>
+      <fieldset class="ds-form-group" data-lab-fields disabled>
+        <legend>{labels.inputs}</legend>
+        <div class="lab-fields">
+          <label
+            >{labels.level}
+            <select class="ds-control" name="level"
+              >{
+                lesson.profiles.map(({ level }) => (
+                  <option value={level}>LEVEL {level}</option>
+                ))
+              }</select
+            ></label
+          >
+          {
+            config.variables.map(
+              ({ key, label, unit, minimum, maximum, minLevel }) => (
+                <label
+                  data-lab-variable={key}
+                  hidden={minLevel > profile.level}
+                >
+                  <span lang={row.locale}>
+                    {label} ({unit})
+                  </span>
+                  <input
+                    class="ds-control"
+                    name={key}
+                    type="number"
+                    required
+                    step={key === "focus" ? "1" : "any"}
+                    min={minimum}
+                    max={maximum}
+                    value={defaults[key]!.value}
+                  />
+                  <small>
+                    {format.format(minimum)} – {format.format(maximum)}
+                  </small>
+                </label>
+              ),
+            )
+          }
+          {
+            config.model === "sample" && (
+              <label>
+                {labels.seed}{" "}
+                <input
+                  class="ds-control"
+                  name="seed"
+                  type="number"
+                  required
+                  min="0"
+                  max="4294967295"
+                  step="1"
+                  value={initialSeed}
+                />
+              </label>
+            )
+          }
+        </div>
+        <p data-lab-guidance lang={row.locale} dir="auto">{profile.guidance}</p>
+        <p
+          data-lab-formula
+          lang={row.locale}
+          dir="auto"
+          hidden={!profile.formula}
+        >
+          {profile.formula}
+        </p>
+        <p
+          data-lab-detail
+          lang={row.locale}
+          dir="auto"
+          hidden={!profile.detail}
+        >
+          {profile.detail}
+        </p>
+        <label class="lab-note"
+          >{labels.prediction}<textarea
+            class="ds-control"
+            name="prediction"
+            maxlength="1000"
+            rows="2"></textarea></label
+        >
+      </fieldset>
+      <div class="ds-flex">
+        <button
+          class="ds-button ds-button--primary"
+          type="submit"
+          disabled
+          data-lab-run>{labels.run}</button
+        >
+        <button class="ds-button" type="button" disabled data-lab-pause
+          >{labels.pause}</button
+        >
+        <button class="ds-button" type="button" disabled data-lab-stop
+          >{labels.stop}</button
+        >
+        <button class="ds-button" type="reset" disabled data-lab-reset
+          >{labels.reset}</button
+        >
+      </div>
+      <progress data-lab-progress aria-label={labels.running} hidden></progress>
+      <p data-lab-status role="status" aria-atomic="true"></p>
+    </form>
+    <section
+      class="ds-stack"
+      aria-labelledby="lab-observations"
+      data-lab-results
+    >
+      <h2 id="lab-observations">{labels.observations}</h2>
+      <p id="lab-alternative" lang={row.locale} dir="auto">
+        {lesson.alternative}
+      </p>
+      <div class="ds-flex" data-lab-plot-tools hidden>
+        {
+          Object.entries(actionLabels).map(([value, name]) => (
+            <button class="ds-button" type="button" data-lab-view={value}>
+              {name}
+            </button>
+          ))
+        }
+        <button class="ds-button" type="button" data-lab-keep disabled
+          >{labels.keep}</button
+        >
+        {
+          view3d && (
+            <button class="ds-button" type="button" data-lab-open3d>
+              {labels.view3d}
+            </button>
+          )
+        }
+      </div>
+      <p data-lab-legend hidden>{labels.key}</p>
+      <canvas
+        width="640"
+        height="320"
+        data-lab-plot
+        role="img"
+        aria-label={labels.visual}
+        aria-describedby="lab-alternative"
+        hidden></canvas>
+      {
+        view3d && (
+          <section
+            data-lab-3d
+            class="ds-stack"
+            hidden
+            aria-label={labels.view3d}
+          >
+            <div class="ds-flex">
+              {Object.entries({
+                left: labels.left,
+                right: labels.right,
+                up: labels.up,
+                down: labels.down,
+                zoomIn: labels.zoomIn,
+                zoomOut: labels.zoomOut,
+                reset: labels.resetView,
+                pause: labels.pause,
+                close: labels.close3d,
+              }).map(([value, name]) => (
+                <button class="ds-button" type="button" data-lab-camera={value}>
+                  {name}
+                </button>
+              ))}
+            </div>
+            <canvas
+              width="640"
+              height="320"
+              data-lab-space
+              role="img"
+              aria-label={labels.view3d}
+              aria-describedby="lab-structure"
+            />
+            <label>
+              {labels.structure}{" "}
+              <select class="ds-control" data-lab-structure>
+                <>
+                  <option value="orbit">{labels.orbit}</option>
+                  <option value="center">{labels.center}</option>
+                </>
+              </select>
+            </label>
+            <p id="lab-structure" data-lab-structure-text>
+              {labels.orbitHelp}
+            </p>
+          </section>
+        )
+      }
+      <div
+        class="ds-scroll"
+        tabindex="0"
+        role="region"
+        aria-labelledby="lab-observations"
+      >
+        <table class="ds-table lab-table">
+          <thead
+            ><tr
+              >{
+                axisTitles.map((title) => (
+                  <th scope="col" lang={row.locale}>
+                    {title}
+                  </th>
+                ))
+              }{view3d && <th scope="col">Z ({config.axes[1].unit})</th>}<th
+                scope="col">{labels.comparison}</th
+              ></tr
+            ></thead
+          >
+          <tbody data-lab-table>
+            {
+              observations.map(({ x, y, z, label, detail }) => (
+                <tr>
+                  <>
+                    <th scope="row" lang={row.locale}>
+                      {format.format(x)}
+                      {label && ` · ${label}`}
+                    </th>
+                    <td lang={row.locale}>
+                      {format.format(y)}
+                      {detail && ` · ${detail}`}
+                    </td>
+                  </>
+                  {view3d && <td>{format.format(z ?? 0)}</td>}
+                  <td>—</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <nav
+      class="ds-flex"
+      data-lab-row-pages
+      aria-label={labels.observations}
+      hidden
+    >
+      <button class="ds-button" type="button" data-lab-previous
+        >{labels.previousRows}</button
+      >
+      <span role="status" data-lab-row-range></span>
+      <button class="ds-button" type="button" data-lab-next
+        >{labels.nextRows}</button
+      >
+    </nav>
+    <details>
+      <summary>{labels.modelAnswer}</summary>
+      <p lang={row.locale} dir="auto">{lesson.explanation}</p>
+      {
+        solution && (
+          <section lang={solution.locale} dir="auto">
+            <>
+              <h3>
+                {solution.title} · {t("revision")} {solution.revision}
+              </h3>
+              <p class="lab-solution">{String(solution.data.body)}</p>
+            </>
+          </section>
+        )
+      }
+    </details>
+    <section class="ds-stack">
+      <label class="lab-note"
+        >{labels.notes}<textarea
+          class="ds-control"
+          data-lab-notes
+          maxlength="2000"
+          rows="3"></textarea></label
+      >
+      <div class="ds-flex">
+        <button type="button" class="ds-button" data-lab-save disabled
+          >{labels.save}</button
+        >
+        <button type="button" class="ds-button" data-lab-bookmark disabled
+          >{labels.bookmark}</button
+        >
+        <a href={href("/my-learning/notes/")}>{t("pgNotes")}</a>
+      </div>
+      <p role="status" data-lab-personal></p>
+      <details data-lab-plan>
+        <summary>{labels.planAdd}</summary>
+        <form class="lab-fields" data-lab-planner>
+          <label
+            >{labels.plan}<select
+              class="ds-control"
+              name="plan"
+              disabled
+              required></select></label
+          >
+          <label
+            >{labels.planDate}<input
+              class="ds-control"
+              name="date"
+              type="date"
+              required
+            /></label
+          >
+          <label
+            >{labels.planMinutes}<input
+              class="ds-control"
+              name="minutes"
+              type="number"
+              min="1"
+              max="720"
+              value="15"
+              required
+            /></label
+          >
+          <button type="submit" class="ds-button" data-lab-plan-save disabled
+            >{labels.planAdd}</button
+          >
+        </form>
+        <p role="status" data-lab-plan-status></p>
+      </details>
+    </section>
+    <nav aria-label={labels.links} class="ds-stack">
+      <h2>{labels.links}</h2>
+      <ul>
+        {
+          resources
+            .filter(({ role }) => role !== "solution")
+            .map((resource) => {
+              const url = urlOf(resource);
+              const name =
+                labels.resources[
+                  resource.role as keyof typeof labels.resources
+                ];
+              const title = (
+                <bdi lang={resource.record.locale}>
+                  {resource.record.title} · {t("revision")}{" "}
+                  {resource.record.revision}
+                </bdi>
+              );
+              return (
+                <li>
+                  {name} {url ? <a href={href(url)}>{title}</a> : title}
+                </li>
+              );
+            })
+        }
+        <li>
+          <a
+            href={href(
+              concept
+                ? `/knowledge/?id=${encodeURIComponent(concept.id)}&rev=${concept.revision}`
+                : "/knowledge/",
+            )}>{labels.map}</a
+          >
+        </li>
+        <li><a href={href("/my-learning/planning/")}>{labels.plan}</a></li>
+        <li><a href={href("/my-learning/review/")}>{labels.review}</a></li>
+        <li><a href={href("/offline/")}>{labels.offline}</a></li>
+      </ul>
+    </nav>
+    {
+      row.sources.length > 0 && (
+        <section>
+          <>
+            <h2>{labels.sources}</h2>
+            <ul>
+              {row.sources.map((source) => (
+                <li>
+                  {source.title} · {source.license} · {source.attribution}
+                </li>
+              ))}
+            </ul>
+          </>
+        </section>
+      )
+    }
+  </article>
+</ProductShell>
+<script>
+  import "./client.ts";
+</script>
+<style>
+  .lab-workspace {
+    overflow-wrap: anywhere;
+  }
+  .lab-workspace :is(.ds-button, .ds-control) {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .lab-fields {
+    display: grid;
+    gap: var(--space-2);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .lab-fields label,
+  .lab-note {
+    min-inline-size: 0;
+  }
+  .lab-fields .ds-control,
+  .lab-note textarea {
+    display: block;
+    inline-size: 100%;
+  }
+  .lab-workspace canvas {
+    display: block;
+    inline-size: min(100%, 40rem);
+    block-size: auto;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+  .lab-table {
+    min-inline-size: 15rem;
+  }
+  .lab-table :is(th, td) {
+    vertical-align: top;
+  }
+  .lab-solution {
+    white-space: pre-line;
+  }
+  @media (forced-colors: active) {
+    .lab-workspace .ds-button--primary {
+      background: ButtonFace;
+      color: ButtonText;
+      border-color: ButtonText;
+    }
+  }
+</style>

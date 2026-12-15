@@ -30,3 +30,5 @@
 공통 정의는 [LEVEL 모듈](../../packages/content-schema/src/levels.ts)에서 읽는다. 국가별 학년, 대학, JLPT·TOPIK·CEFR·입학·자격 체계와 교육과정 연도는 독립 ID/개정을 가진다. 개념과 단원 순서는 그 체계의 매핑 데이터로 지정하고 공통 개념 ID는 유지한다.
 
 DEV-07은 기존 `question`에 학습 입력 세부 정보와 정확한 개정 관계를 더하고 `questionStimulus`와 `questionGenerator`를 등록한다. [문제은행 입력·등록 계약](../questions/engine.md)
+
+DEV-17은 `experiment`와 `simulationConfiguration`의 선택 `laboratory` 필드를 정의한다. `experimentModule`의 정확한 개정으로 승인된 모형과 입력 단위·범위를 확인한다. 기존 레코드의 검증과 편집 스키마 v2를 유지한다. [가상 실험·실습 계약](../laboratory.md)

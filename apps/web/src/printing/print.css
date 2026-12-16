@@ -1,0 +1,132 @@
+[data-print-studio] {
+  color: var(--color-text);
+  background: var(--color-background);
+}
+.print-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  min-inline-size: 0;
+  border: 1px solid var(--color-border);
+}
+.print-controls > label {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+.print-controls input,
+.print-controls select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+[data-print-studio] li {
+  overflow-wrap: anywhere;
+  margin-block: 0.4rem;
+}
+[data-print-studio] .ds-button {
+  margin-inline-end: 0.25rem;
+}
+.print-document {
+  max-inline-size: 54rem;
+  margin: 2rem auto;
+  padding: clamp(0.65rem, 4vw, 2rem);
+  border: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+.print-document img {
+  max-inline-size: 100%;
+  max-block-size: 190mm;
+  object-fit: contain;
+}
+.print-document table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.print-document td,
+.print-document th {
+  border: 1px solid var(--color-border);
+  padding: 0.25em;
+}
+.print-document math,
+.print-document pre {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+.print-document .print-ident {
+  font-size: 0.875em;
+}
+.print-document .print-answer-space {
+  min-block-size: 2.5rem;
+  border-block-end: 1px solid;
+  margin-block: 0.7rem;
+}
+@page pe-a4 {
+  size: A4;
+  margin: 17mm 16mm 18mm;
+  @top-center {
+    content: "Project Everyone";
+    font: 9pt sans-serif;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font: 9pt sans-serif;
+  }
+}
+@page pe-letter {
+  size: letter;
+  margin: 17mm 16mm 18mm;
+  @top-center {
+    content: "Project Everyone";
+    font: 9pt sans-serif;
+  }
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font: 9pt sans-serif;
+  }
+}
+@media print {
+  [data-print-studio],
+  .print-document {
+    display: block;
+    color: black;
+    background: white;
+  }
+  .print-document {
+    max-inline-size: none;
+    padding: 0;
+    border: 0;
+    margin: 0;
+    font-size: 11pt;
+  }
+  .print-document[data-paper="a4"] {
+    page: pe-a4;
+  }
+  .print-document[data-paper="letter"] {
+    page: pe-letter;
+  }
+  .print-document .print-cover,
+  .print-document .print-chapter + .print-chapter {
+    break-before: page;
+  }
+  .print-document .print-cover {
+    break-before: auto;
+    break-after: page;
+  }
+  .print-document :is(h1, h2, h3, h4, dt) {
+    break-after: avoid;
+  }
+  .print-document :is(.print-question, .print-options, figure, tr) {
+    break-inside: avoid;
+  }
+  .print-document :is(pre, math) {
+    overflow: visible;
+    white-space: pre-wrap;
+  }
+  .print-document img {
+    max-block-size: 170mm;
+  }
+  .print-document a {
+    color: inherit;
+  }
+}

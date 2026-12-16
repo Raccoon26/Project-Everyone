@@ -24,6 +24,8 @@ const searchPage = /^\/(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?search\/$/u;
 const searchAsset =
   /^\/search-data\/(?:[a-f0-9]{64}|pack-[a-f0-9]{24}-[a-f0-9]{24})\.json$/u;
 const educationAsset = /^\/education-data\/[a-f0-9]{64}\.json$/u;
+const printAsset = /^\/print-data\/(?:catalog|[1-9]\d*)\.json$/u;
+const printPage = /^\/(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?teachers\/print\/$/u;
 const educationPage =
   /^\/(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?(?:curricula|exams)\/$/u;
 const labPage = /^\/(?:en|ko)\/laboratory\/[a-z0-9][a-z0-9-]*\/[1-9]\d*\/$/u;
@@ -184,6 +186,8 @@ async function openManifest(pack, signal) {
       !(
         assetPath.test(entry.path) ||
         searchAsset.test(entry.path) ||
+        printAsset.test(entry.path) ||
+        printPage.test(entry.path) ||
         educationAsset.test(entry.path) ||
         educationPage.test(entry.path) ||
         labPage.test(entry.path)
@@ -622,6 +626,7 @@ globalThis.addEventListener("fetch", (event) => {
       assetPath.test(url.pathname) ||
       labPage.test(url.pathname) ||
       educationAsset.test(url.pathname) ||
+      printAsset.test(url.pathname) ||
       searchAsset.test(url.pathname)
     )
   )

@@ -150,3 +150,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 1–2, 15–19 · [환경·저장공간·성능·검증·운영](dev-18-report.md)
 - 3–6, 9–10, 12, 14 · [등록·비교·출처 대장](education.md) · [개정과 공개 승인 단위 검사](../tests/unit/education.test.ts)
 - 7–8, 11, 13, 16–17 · [시험·학습 기록·검색·오프라인](education.md) · [탐색, 연습시험 및 오프라인 브라우저 검사](../tests/browser/education.spec.ts) · [공개 경계 검사](../tests/browser/education-public.spec.ts)
+
+## DEV-19 교육기관용 편집·인쇄·PDF
+
+- 1–2, 10–11, 13–14 · [작업 환경, 저장공간, 운영 및 검증](dev-19-report.md)
+- 3–9, 12 · [편집, 개정 보존, 인쇄 및 공개 경계](printing.md)
+- 5–8, 11 · [시드·배점 단위 검사](../tests/unit/printing.test.ts) · [브라우저와 오프라인 검사](../tests/browser/printing.spec.ts) · [제품 경계 검사](../tests/browser/printing-public.spec.ts) · [Chromium PDF 재열기 실측](../tools/measure-printing.mjs)

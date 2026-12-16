@@ -22,7 +22,9 @@ const builtAsset = /^\/_astro\/[A-Za-z0-9_.-]+\.(?:js|css|png|webp)$/u;
 const localOrigin = "https://offline.invalid";
 const localized = "(?:[a-z]{2,3}(?:-[a-z]{4})?/)?";
 const shellPage = new RegExp(
-  "^/" + localized + "(?:offline/|search/|my-learning/(?:[a-z-]+/)*)?$",
+  "^/" +
+    localized +
+    "(?:offline/|search/|teachers/print/|my-learning/(?:[a-z-]+/)*)?$",
   "u",
 );
 const textbook = new RegExp(
@@ -218,6 +220,21 @@ export async function buildOffline(
     });
   }
   if (release) {
+    const printFiles = [...urls.keys()].filter((path) =>
+      /^\/print-data\/(?:catalog|[1-9]\d*)\.json$/u.test(path),
+    );
+    if (grading && printFiles.length)
+      await pack(
+        {
+          kind: "print-index",
+          title: "Teaching materials index",
+          path: "/en/teachers/print/",
+          release,
+          language: "und",
+          revisions: [],
+        },
+        ["/en/teachers/print/", ...printFiles],
+      );
     for (const group of education) {
       const base = new URL(group.path, localOrigin).pathname;
       const pages = [...urls.keys()].filter(

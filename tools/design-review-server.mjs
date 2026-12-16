@@ -132,6 +132,10 @@ export function createReviewServer(root = reviewRoot) {
         (extname(path) === ".json" &&
           !searchFile.test(requestPath) &&
           !educationFile.test(requestPath) &&
+          !(
+            root === gradingReviewRoot &&
+            /^\/print-data\/(?:catalog|[1-9]\d*)\.json$/u.test(requestPath)
+          ) &&
           !/^\/offline-(?:catalog\.json|packs\/[0-9a-f]{24}\.json)$/u.test(
             requestPath,
           ) &&

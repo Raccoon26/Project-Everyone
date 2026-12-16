@@ -1,0 +1,270 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import { printLabels } from "./labels.ts";
+import "./print.css";
+declare const __GRADING_REVIEW__: boolean;
+const { locale, href, t } = await localize(Astro.url.pathname);
+const l = printLabels(locale);
+---
+
+<ProductShell
+  title={l.title}
+  current="/teachers/"
+  layout="institution"
+  crumbs={[{ label: t("teachers"), href: "/teachers/" }, { label: l.title }]}
+>
+  <div
+    data-print-studio
+    data-review={__GRADING_REVIEW__ ? "yes" : "no"}
+    data-labels={JSON.stringify(l)}
+  >
+    <section
+      class="ds-stack ds-no-print"
+      data-print-editor
+      aria-labelledby="print-editor-title"
+    >
+      <h1 id="print-editor-title">{l.title}</h1>
+      <p>{__GRADING_REVIEW__ ? l.review : l.unavailable}</p>
+      <p>{l.boundary}</p>
+      {
+        __GRADING_REVIEW__ && (
+          <>
+            <form data-print-filters class="ds-stack">
+              <fieldset class="print-controls">
+                <legend>{l.scope}</legend>
+                <label>
+                  {l.mode}
+                  <select name="mode" class="ds-control">
+                    <>
+                      <option value="book">{l.book}</option>
+                      <option value="exam">{l.exam}</option>
+                    </>
+                  </select>
+                </label>
+                <label>
+                  {l.discipline}
+                  <select name="discipline" class="ds-control">
+                    <option value="all">{l.all}</option>
+                  </select>
+                </label>
+                <label>
+                  {l.region}
+                  <input
+                    name="territory"
+                    class="ds-control"
+                    placeholder="KR / JP / NZ / CA-QC"
+                    maxlength="12"
+                  />
+                </label>
+                <label>
+                  {l.curriculum}
+                  <input
+                    name="curriculum"
+                    class="ds-control"
+                    placeholder="curriculum:id@1"
+                    maxlength="120"
+                  />
+                </label>
+                <label>
+                  {l.course}
+                  <input
+                    name="course"
+                    class="ds-control"
+                    placeholder="course:id@1"
+                    maxlength="120"
+                  />
+                </label>
+                <label>
+                  {l.unit}
+                  <input
+                    name="unit"
+                    class="ds-control"
+                    placeholder="unit:id@1"
+                    maxlength="120"
+                  />
+                </label>
+                <label>
+                  LEVEL
+                  <select name="level" class="ds-control">
+                    <option value="">{l.all}</option>
+                    {Array.from({ length: 10 }, (_, i) => (
+                      <option>{i}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {l.language}
+                  <select name="language" class="ds-control">
+                    <option value="">{l.original}</option>
+                  </select>
+                </label>
+                <label data-book-control>
+                  {l.depth}
+                  <select name="depth" class="ds-control">
+                    <>
+                      <option value="standard">{l.standard}</option>
+                      <option value="easy">{l.easy}</option>
+                      <option value="expert">{l.expert}</option>
+                      <option value="">{l.all}</option>
+                    </>
+                  </select>
+                </label>
+                <label data-exam-control hidden>
+                  {l.difficulty}
+                  <select name="difficulty" class="ds-control">
+                    <option value="">{l.all}</option>
+                    {["intro", "standard", "advanced"].map((value) => (
+                      <option value={value}>
+                        {l[value as "intro" | "standard" | "advanced"]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label data-exam-control hidden>
+                  {l.questionType}
+                  <select name="type" class="ds-control">
+                    <option value="">{l.all}</option>
+                  </select>
+                </label>
+                <label>
+                  {l.page}
+                  <input
+                    type="number"
+                    class="ds-control"
+                    name="page"
+                    min="1"
+                    value="1"
+                    required
+                  />
+                </label>
+              </fieldset>
+              <div class="ds-flex">
+                <button class="ds-button" type="submit">
+                  {l.load}
+                </button>
+              </div>
+            </form>
+            <p role="status" data-print-status />
+            <section aria-labelledby="print-matches-title">
+              <>
+                <h2 id="print-matches-title">{l.available}</h2>
+                <ol data-print-matches />
+              </>
+            </section>
+            <form class="ds-stack" data-print-settings>
+              <fieldset class="print-controls">
+                <legend>{l.settings}</legend>
+                <label>
+                  {l.documentTitle}
+                  <input name="title" class="ds-control" maxlength="120" />
+                </label>
+                <label>
+                  {l.paper}
+                  <select name="paper" class="ds-control">
+                    <>
+                      <option value="a4">A4</option>
+                      <option value="letter">US Letter</option>
+                    </>
+                  </select>
+                </label>
+                <label data-exam-control hidden>
+                  {l.minutes}
+                  <input
+                    name="minutes"
+                    type="number"
+                    class="ds-control"
+                    min="0"
+                    max="720"
+                    value="40"
+                  />
+                </label>
+                <label data-exam-control hidden>
+                  {l.count}
+                  <input
+                    name="count"
+                    type="number"
+                    class="ds-control"
+                    min="1"
+                    max="200"
+                    value="5"
+                  />
+                </label>
+                <label data-exam-control hidden>
+                  {l.seed}
+                  <input
+                    name="seed"
+                    type="number"
+                    class="ds-control"
+                    min="0"
+                    max="4294967295"
+                    value="19"
+                  />
+                </label>
+                <label data-book-control>
+                  <input name="examples" type="checkbox" checked /> {l.examples}
+                </label>
+                <label data-book-control>
+                  <input name="resources" type="checkbox" checked />{" "}
+                  {l.resources}
+                </label>
+                <label data-book-control>
+                  <input name="figures" type="checkbox" checked /> {l.figures}
+                </label>
+                <label data-exam-control hidden>
+                  <input name="nameLine" type="checkbox" /> {l.blankName}
+                </label>
+              </fieldset>
+              <button type="button" class="ds-button" data-print-random hidden>
+                {l.random}
+              </button>
+              <section aria-labelledby="print-selected-title">
+                <>
+                  <h2 id="print-selected-title">{l.selected}</h2>
+                  <ol data-print-selected />
+                </>
+              </section>
+              <div class="ds-flex">
+                <button class="ds-button ds-button--primary" type="submit">
+                  {l.preview}
+                </button>
+                <button
+                  class="ds-button"
+                  type="button"
+                  data-print-answers
+                  hidden
+                >
+                  {l.answers}
+                </button>
+                <button
+                  class="ds-button"
+                  type="button"
+                  data-print-export
+                  disabled
+                >
+                  {l.export}
+                </button>
+                <button class="ds-button" type="button" data-print-save>
+                  {l.save}
+                </button>
+                <button class="ds-button" type="button" data-print-restore>
+                  {l.restore}
+                </button>
+              </div>
+            </form>
+            <p>
+              <a href={href("/offline/")}>{l.download}</a> ·{" "}
+              <a href={href("/curricula/")}>{l.curricula}</a>
+            </p>
+          </>
+        )
+      }
+    </section>
+    <article class="print-document" data-print-document hidden tabindex="-1">
+    </article>
+  </div>
+</ProductShell>
+
+<script>
+  import "./studio.ts";
+</script>

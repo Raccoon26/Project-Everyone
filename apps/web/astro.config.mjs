@@ -195,6 +195,10 @@ export const productConfig = ({
                   entrypoint: "./src/education/Explorer.astro",
                 });
               injectRoute({
+                pattern: prefix + "/teachers/print/",
+                entrypoint: "./src/printing/Studio.astro",
+              });
+              injectRoute({
                 pattern: prefix + "/laboratory/",
                 entrypoint: "./src/laboratory/Index.astro",
               });

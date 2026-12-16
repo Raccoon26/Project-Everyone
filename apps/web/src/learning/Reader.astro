@@ -200,6 +200,22 @@ const replacement =
           <h1 lang={model.base.locale} dir="auto">
             {model.base.title}
           </h1>
+          {__QUESTION_REVIEW__ && (
+            <a
+              class="ds-no-print"
+              href={
+                href("/teachers/print/") +
+                "?" +
+                new URLSearchParams({
+                  unit: identity(model.base),
+                  discipline: model.base.disciplines[0] ?? "all",
+                  ...(parent ? { course: identity(parent) } : {}),
+                })
+              }
+            >
+              PDF
+            </a>
+          )}
           <p class="ds-meta">
             {model.subjects.map((subject) => (
               <>
@@ -501,7 +517,12 @@ const replacement =
         )}
         {(model.references.question.length > 0 ||
           model.references.experiment.length > 0) && (
-          <section class="lr-references">
+          <section
+            class="lr-references"
+            data-print-exercises={JSON.stringify(
+              model.references.question.map(identity),
+            )}
+          >
             <h2>{t("lrLearningResource")}</h2>
             {model.references.question.length > 0 && (
               <p>{t("lrQuestionsPending")}</p>

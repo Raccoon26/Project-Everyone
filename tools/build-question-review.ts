@@ -4,6 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildOffline } from "./build-offline.mjs";
+import { buildPrintCatalog } from "./build-print-catalog.ts";
+import { printingRecords } from "../tests/fixtures/printing.ts";
 import { buildReviewSearch } from "./build-search.ts";
 import { sha256 } from "../packages/content-schema/src/canonical.ts";
 import {
@@ -81,7 +83,13 @@ try {
         target: { id: comparison.id, revision: comparison.revision },
       },
     ];
-    return [...bank, ...knowledgeRecords(disciplines), ...labs, ...education];
+    return [
+      ...bank,
+      ...knowledgeRecords(disciplines),
+      ...labs,
+      ...education,
+      ...printingRecords(disciplines),
+    ];
   });
   if (grading) {
     raw.countries.push("KR", "CA");
@@ -326,6 +334,7 @@ try {
     fixed: bank.fixed,
     rules: bank.rules,
   });
+  if (grading) await buildPrintCatalog(out, request.id, projected);
   console.log(
     "Offline review:",
     await buildOffline(out, {

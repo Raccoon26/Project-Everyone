@@ -123,3 +123,7 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 ## DEV-17 가상 실험실과 실습
 
 `pnpm build:grading-review`와 `pnpm preview:grading`으로 `/en/laboratory/` 또는 `/ko/laboratory/`에서 합성 실습을 검토합니다. 학습 조건을 바꾸고 결과를 비교하거나 기기 노트, 북마크, 학습 계획에 기록할 수 있습니다. 선택 다운로드를 완료한 실습은 오프라인에서 실행됩니다. 제품 실험실에는 정식 공개 상태가 표시됩니다. [실습 모델 및 등록 계약](docs/laboratory.md) · [DEV-17 실측과 검증](docs/dev-17-report.md)
+
+## DEV-18 국가별 교육과정과 시험
+
+`/ko/curricula/`에서 두 지역 또는 개정을 비교하고 `/ko/exams/`에서 시험 구조와 채점 정책을 확인합니다. 검토 서버에서는 한국·일본·뉴질랜드, 캐나다 퀘벡 및 국제 공통 합성 개정을 선택할 수 있습니다. 제품은 검토·권리·공개 승인을 받은 개정만 표시합니다. [교육과정 계약과 공식 출처](docs/education.md) · [DEV-18 검증 및 실측](docs/dev-18-report.md)

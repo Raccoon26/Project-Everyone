@@ -144,3 +144,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 3–11, 19 · [등록·실행·모델 및 LEVEL 계약](laboratory.md) · [수치·참조·오류 단위 검사](../tests/unit/laboratory.test.ts)
 - 12–13, 16, 18 · [학습 기록·검색·다운로드](laboratory.md) · [브라우저 및 오프라인 검사](../tests/browser/laboratory.spec.ts) · [제품 공개 경계 검사](../tests/browser/laboratory-public.spec.ts)
 - 14–15 · [외부 도구 검토](laboratory.md#외부-도구-검토) · [운영과 보안](dev-17-report.md#검증과-운영-경계)
+
+## DEV-18 국가별 교육과정·시험
+
+- 1–2, 15–19 · [환경·저장공간·성능·검증·운영](dev-18-report.md)
+- 3–6, 9–10, 12, 14 · [등록·비교·출처 대장](education.md) · [개정과 공개 승인 단위 검사](../tests/unit/education.test.ts)
+- 7–8, 11, 13, 16–17 · [시험·학습 기록·검색·오프라인](education.md) · [탐색, 연습시험 및 오프라인 브라우저 검사](../tests/browser/education.spec.ts) · [공개 경계 검사](../tests/browser/education-public.spec.ts)

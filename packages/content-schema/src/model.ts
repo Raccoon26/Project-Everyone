@@ -8,6 +8,11 @@ import {
 } from "./questions.ts";
 import { audioFile, chart, drawing, rasterFile, timeline } from "./media.ts";
 import { labConfiguration, labLesson } from "./laboratory.ts";
+import {
+  curriculumDetails,
+  examDetails,
+  levelAlignment,
+} from "./curriculum.ts";
 
 export const contentId = z
   .string()
@@ -292,17 +297,27 @@ export const models = {
     levels: z.array(z.strictObject({ code: short, label: short })).min(1),
   }),
   curriculum: contract(
-    { authority: short, year: z.number().int().min(1000).max(9999) },
+    {
+      authority: short,
+      year: z.number().int().min(1000).max(9999),
+      education: curriculumDetails.optional(),
+    },
     {
       framework: ref(["levelFramework"], 1, 1),
       mapping: ref(["curriculumMapping"]),
+      replaces: ref(["curriculum"], 0, 1),
     },
   ),
   curriculumMapping: contract(
-    { levelCode: short, order: z.number().int().nonnegative() },
+    {
+      levelCode: short,
+      order: z.number().int().nonnegative(),
+      alignment: levelAlignment.optional(),
+    },
     {
       framework: ref(["levelFramework"], 1, 1),
       sequence: ref(["unit", "concept"], 1),
+      objective: ref(["learningObjective"]),
     },
   ),
   explanation: contract(
@@ -422,10 +437,17 @@ export const models = {
     },
   ),
   exam: contract(
-    { durationMinutes: z.number().int().positive(), period: short },
+    {
+      durationMinutes: z.number().int().positive(),
+      period: short,
+      education: examDetails.optional(),
+    },
     {
       assessment: ref(["assessment"], 1),
       framework: ref(["examFramework"], 1, 1),
+      curriculum: ref(["curriculum"]),
+      concept,
+      policy: ref(["gradingContract"]),
     },
   ),
   examFramework: contract(
@@ -541,6 +563,8 @@ export const models = {
           "answerExplanation",
           "hint",
           "experiment",
+          "curriculum",
+          "exam",
           "regionalContent",
         ],
         1,

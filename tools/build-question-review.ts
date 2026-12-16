@@ -31,6 +31,11 @@ import { gradingRecords } from "../tests/fixtures/grading.ts";
 import { questionRecords } from "../tests/fixtures/questions.ts";
 import { knowledgeRecords } from "../tests/fixtures/knowledge.ts";
 import { labRecords } from "../tests/fixtures/laboratory.ts";
+import { educationRecords } from "../tests/fixtures/education.ts";
+import {
+  projectEducation,
+  writeEducation,
+} from "../packages/content-schema/src/education-build.ts";
 import { testRaster, testTone } from "../tests/fixtures/media-bytes.ts";
 import { checkMediaFile } from "./media-files.ts";
 
@@ -61,12 +66,27 @@ try {
   const { registry: raw } = textbookFixture((disciplines, existing) => {
     if (!grading) return questionRecords(disciplines, raster.file, tone.file);
     const bank = gradingRecords(disciplines, raster.file, tone.file, true);
-    return [
-      ...bank,
-      ...knowledgeRecords(disciplines),
-      ...labRecords(disciplines, [...existing, ...bank]),
+    const education = educationRecords(disciplines, [...existing, ...bank]);
+    const labs = labRecords(disciplines, [...existing, ...bank]);
+    const comparison = education.find(
+      ({ id, revision }) => id === "curriculum:dev18-kr" && revision === 2,
+    )!;
+    const quadratic = labs.find(
+      ({ id, revision }) => id === "experiment:lab-quadratic" && revision === 2,
+    )!;
+    quadratic.links = [
+      ...quadratic.links,
+      {
+        role: "curriculum",
+        target: { id: comparison.id, revision: comparison.revision },
+      },
     ];
+    return [...bank, ...knowledgeRecords(disciplines), ...labs, ...education];
   });
+  if (grading) {
+    raw.countries.push("KR", "CA");
+    raw.subdivisions.push({ code: "CA-QC", parent: "CA" });
+  }
   const registry = validateRegistry(raw);
   const snapshot = await stageRelease(root, registry, request, {
     readMedia: async (entry) => (await checkMediaFile(source, entry)).bytes,
@@ -82,6 +102,9 @@ try {
   );
   if (!verified || verified.manifest.releaseId !== request.id)
     throw new Error("Unverified question release");
+  const education = grading
+    ? await writeEducation(root, projectEducation(projected))
+    : undefined;
   const bank = buildBank(projected, request.asOf);
   await Promise.all(bank.rules.map(prepareRule));
   const views = join(root, "views.json");
@@ -121,6 +144,8 @@ try {
       env: {
         ...process.env,
         LEARNING_REVIEW_STORE: root,
+        EDUCATION_INDEX: JSON.stringify(education?.index ?? null),
+        EDUCATION_AS_OF: request.asOf,
         ...(grading
           ? {
               LEARNING_REVIEW_REPLACEMENTS: JSON.stringify(
@@ -135,6 +160,10 @@ try {
       stdio: "inherit",
     },
   );
+  if (education)
+    await cp(join(root, "education-data"), join(out, "education-data"), {
+      recursive: true,
+    });
   const mediaOutput = join(out, "learning-media");
   await mkdir(mediaOutput, { recursive: true });
   for (const file of media) {
@@ -304,6 +333,7 @@ try {
       release: request.id,
       question: true,
       grading,
+      education: education?.packs,
       search,
     }),
   );

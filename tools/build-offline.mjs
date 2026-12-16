@@ -49,6 +49,7 @@ export async function buildOffline(
     question = false,
     grading = false,
     search,
+    education = [],
   } = {},
 ) {
   const directory = join(root, "offline-packs");
@@ -186,7 +187,10 @@ export async function buildOffline(
   }
   const packs = [];
   async function pack(meta, paths) {
-    const id = sha(meta.kind + "\n" + meta.path).slice(0, 24);
+    const id = sha(meta.kind + "\n" + (meta.openPath ?? meta.path)).slice(
+      0,
+      24,
+    );
     const indexed = await search?.(meta, id);
     if (indexed) {
       for (const path of [indexed.path, ...indexed.files])
@@ -214,6 +218,28 @@ export async function buildOffline(
     });
   }
   if (release) {
+    for (const group of education) {
+      const base = new URL(group.path, localOrigin).pathname;
+      const pages = [...urls.keys()].filter(
+        (path) =>
+          path.endsWith(base) &&
+          new RegExp("^/" + localized + "(?:curricula|exams)/$", "u").test(
+            path,
+          ),
+      );
+      await pack(
+        {
+          kind: "education",
+          title: group.title,
+          path: base,
+          openPath: group.path,
+          release,
+          language: "und",
+          revisions: group.revisions,
+        },
+        [...pages, ...group.tags.map((hash) => `/education-data/${hash}.json`)],
+      );
+    }
     for (const [path, file] of urls.entries()) {
       const match = experiment.exec(path);
       if (!match) continue;

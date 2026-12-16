@@ -193,7 +193,15 @@ const opts = (base: string) =>
                 </select>
               </label>
               {(
-                ["course", "unit", "curriculum", "exam", "country"] as const
+                [
+                  "course",
+                  "unit",
+                  "curriculum",
+                  "exam",
+                  "country",
+                  "subdivision",
+                  "year",
+                ] as const
               ).map((name, index) => (
                 <label>
                   {t(
@@ -204,6 +212,8 @@ const opts = (base: string) =>
                         "pgCurriculum",
                         "pgExam",
                         "pgCountry",
+                        "pgSubdivision",
+                        "curriculumYear",
                       ] as const
                     )[index]!,
                   )}

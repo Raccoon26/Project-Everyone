@@ -11,6 +11,7 @@ export default defineConfig({
       ...product.vite.define,
       __NAVIGATION_FIXTURE__: JSON.stringify(fixture),
       __LOCALIZATION_PREVIEW__: "false",
+      __EDUCATION_ROUTES__: "false",
       __LOCALE_ROUTES__: '["ko","en"]',
     },
   },

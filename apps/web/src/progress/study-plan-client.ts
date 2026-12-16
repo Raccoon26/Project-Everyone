@@ -82,6 +82,24 @@ export async function plans(ui: StudyUI, page: string) {
     field(form, "start", local);
     field(form, "target", shift(local, 30));
   }
+  function editionDefaults() {
+    if (
+      !form ||
+      selected ||
+      !["curriculum", "exam"].some((key) => ui.url.searchParams.has(key))
+    )
+      return;
+    for (const key of [
+      "title",
+      "country",
+      "subdivision",
+      "curriculum",
+      "exam",
+      "year",
+    ])
+      field(form, key, ui.url.searchParams.get(key)?.slice(0, 160));
+    field(form, "goal", "curriculum");
+  }
   function fill(plan: Plan) {
     if (!form) return;
     const pinpoint = (key: ContentKey | undefined) =>
@@ -96,6 +114,8 @@ export async function plans(ui: StudyUI, page: string) {
       curriculum: pinpoint(plan.context.curriculum),
       exam: pinpoint(plan.context.exam),
       country: plan.context.country,
+      subdivision: plan.context.subdivision,
+      year: plan.context.year,
       current: plan.currentLevel,
       targetLevel: plan.targetLevel,
       importance: plan.importance,
@@ -559,6 +579,7 @@ export async function plans(ui: StudyUI, page: string) {
       );
   }
   defaults();
+  editionDefaults();
   taskFormValues();
   if (form) {
     if (selected) {

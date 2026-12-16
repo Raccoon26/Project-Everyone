@@ -1,0 +1,146 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import Notice from "@project-everyone/design-system/components/Notice.astro";
+import { localize } from "../navigation/localized.ts";
+import { educationLabels } from "./labels.ts";
+import type { EducationIndex } from "../../../../packages/content-schema/src/education-view.ts";
+declare const __EDUCATION_INDEX__: EducationIndex | null;
+declare const __EDUCATION_AS_OF__: string | null;
+declare const __GRADING_REVIEW__: boolean;
+const { t, locale, href, path } = await localize(Astro.url.pathname);
+const exam = path.startsWith("/exams");
+const labels = educationLabels(locale);
+const title = exam ? t("exams") : labels.curricula;
+const directory = __EDUCATION_INDEX__?.[exam ? "exam" : "curriculum"];
+const enabled = directory && Object.keys(directory).length;
+---
+
+<ProductShell
+  {title}
+  layout="assessment"
+  current={path}
+  crumbs={[{ label: title }]}
+>
+  <section
+    class="ds-stack"
+    data-education
+    data-kind={exam ? "exam" : "curriculum"}
+    data-index={enabled ? JSON.stringify(directory) : undefined}
+    data-date={__EDUCATION_AS_OF__}
+    data-text={JSON.stringify(labels)}
+    data-prefix={href("/").replace(/\/$/u, "")}
+  >
+    <h1>{title}</h1>
+    {locale !== "en" && locale !== "ko" && <p lang="en">{labels.fallback}</p>}
+    {
+      __GRADING_REVIEW__ && enabled && (
+        <p class="lr-preview-label" lang={locale === "ko" ? "ko" : "en"}>
+          {labels.synthetic}
+        </p>
+      )
+    }
+    <nav class="ds-flex" aria-label={t("availableNavigation")}>
+      <a href={href(exam ? "/curricula/" : "/exams/")}
+        >{exam ? labels.curriculaLink : labels.examsLink}</a
+      >
+      <a href={href("/my-learning/planning/exams/")}>{t("plExams")}</a>
+      <a href={href("/subjects/")}>{t("allSubjects")}</a>
+      {enabled && <a href={href("/offline/")}>{labels.offline}</a>}
+    </nav>
+    {
+      enabled ? (
+        <div
+          lang={locale === "ko" ? "ko" : "en"}
+          class="ds-stack"
+          data-education-forms
+        >
+          <label>
+            {labels.date}{" "}
+            <input
+              class="ds-control"
+              type="date"
+              name="asOf"
+              value={__EDUCATION_AS_OF__}
+            />
+          </label>
+          <div class="education-columns">
+            {(exam ? [labels.left] : [labels.left, labels.right]).map(
+              (caption, i) => (
+                <fieldset class="ds-stack" data-edition-side={i}>
+                  <legend>{caption}</legend>
+                  {(
+                    [
+                      ["country", labels.country],
+                      ["region", labels.region],
+                      ["page", labels.page],
+                      ["stage", labels.stage],
+                      ["subject", labels.subjects],
+                      ["level", labels.level],
+                      ["edition", labels.edition],
+                    ] as const
+                  ).map(([name, label]) => (
+                    <label>
+                      {label}
+                      <select class="ds-control" {name} disabled>
+                        <option value="">
+                          {name === "edition" ? labels.none : labels.all}
+                        </option>
+                      </select>
+                    </label>
+                  ))}
+                  <article class="ds-stack" data-edition-output />
+                </fieldset>
+              ),
+            )}
+          </div>
+          <p role="status" data-education-status />
+          <section class="ds-stack" data-education-compare />
+        </div>
+      ) : (
+        <Notice state="empty" label={t("comingSoon")}>
+          <p>{exam ? t("examsPending") : labels.pending}</p>
+        </Notice>
+      )
+    }
+  </section>
+</ProductShell>
+
+<style>
+  [data-education] {
+    color: var(--color-text);
+    background-color: var(--color-background);
+  }
+  @media (forced-colors: active) {
+    [data-education] {
+      color: CanvasText;
+      background-color: Canvas;
+    }
+  }
+  .education-columns {
+    display: grid;
+    gap: var(--space-4, 1rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  [data-edition-side] {
+    min-inline-size: 0;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--color-border);
+  }
+  [data-edition-side] label {
+    display: grid;
+    gap: 0.25rem;
+  }
+  [data-edition-side] select {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    inline-size: 100%;
+  }
+  [data-education-compare] {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+</style>
+<script>
+  import "./client.ts";
+</script>

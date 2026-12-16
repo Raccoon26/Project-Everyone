@@ -40,6 +40,8 @@ export type PublicRecord = Pick<
     locator: string;
     license: string;
     attribution: string;
+    publishedOn?: string;
+    accessedOn?: string;
   }>;
 };
 
@@ -260,6 +262,38 @@ export function publication(
       );
 
     const sourceItems = provisions.get(k) ?? [];
+    if (
+      (record.kind === "curriculum" || record.kind === "exam") &&
+      record.data.education
+    ) {
+      const education = record.data.education as {
+        period: { reviewedOn: string; review: string };
+        origin?: string;
+      };
+      if (
+        education.period.reviewedOn > release.asOf ||
+        (release.channel === "public" && education.period.review !== "reviewed")
+      )
+        block(
+          "EDUCATION_REVIEW",
+          "data.education.period",
+          "Review the exact jurisdictional edition before release",
+          target,
+        );
+      if (
+        education.origin !== "independent-practice" &&
+        !sourceItems.some(
+          ({ type, locator }) =>
+            type === "official" && locator.startsWith("https://"),
+        )
+      )
+        block(
+          "EDUCATION_OFFICIAL_SOURCE",
+          "sources",
+          "Attach the official publication to this exact edition",
+          target,
+        );
+    }
     if (!sourceItems.length)
       block(
         "SOURCE_MISSING",
@@ -323,6 +357,10 @@ export function publication(
           author: source.author,
           publisher: source.publisher,
           locator: source.locator,
+          ...((record.kind === "curriculum" || record.kind === "exam") &&
+          record.data.education
+            ? { publishedOn: source.publishedOn, accessedOn: source.accessedOn }
+            : {}),
           license: license.name,
           attribution: validGrant.attribution,
         },

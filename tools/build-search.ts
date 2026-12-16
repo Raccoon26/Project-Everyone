@@ -36,6 +36,11 @@ import {
 } from "../packages/content-schema/src/search/model.ts";
 import subjects from "../content/navigation/catalog.json" with { type: "json" };
 import { subjectPath } from "../packages/content-schema/src/routes.ts";
+import {
+  educationPages,
+  projectEducation,
+} from "../packages/content-schema/src/education-build.ts";
+import { editionAddress } from "../packages/content-schema/src/education-view.ts";
 
 type Channel =
   | { channel: "test" }
@@ -138,13 +143,20 @@ export async function buildReviewSearch(options: {
   const labels = Object.fromEntries(
     records
       .filter((record) =>
-        ["discipline", "topic", "course", "unit", "curriculum"].includes(
-          record.kind,
-        ),
+        [
+          "discipline",
+          "topic",
+          "course",
+          "unit",
+          "curriculum",
+          "exam",
+        ].includes(record.kind),
       )
       .map((record) => [record.id, record.title]),
   );
-  for (const record of records.filter((record) => record.kind === "curriculum"))
+  for (const record of records.filter(
+    (record) => record.kind === "curriculum" || record.kind === "exam",
+  ))
     labels[keyOf(record)] = record.title + " · " + record.revision;
   const allowedCourses = records.filter((record) => record.kind === "course");
   const parents = new Map<string, PublicRecord[]>();
@@ -361,6 +373,54 @@ export async function buildReviewSearch(options: {
     });
     added.add(identity(record));
   }
+  const examQuestions = new Map<string, ContentKey[]>();
+  for (const group of educationPages(projectEducation(records))) {
+    for (const edition of group.entries) {
+      const href = editionAddress(
+        group.kind,
+        group.territory,
+        group.page,
+        edition,
+      );
+      if (!(await isPage(href))) continue;
+      const curricula = [
+        ...edition.curricula,
+        ...(edition.kind === "curriculum" ? [edition] : []),
+      ];
+      for (const variant of [edition, ...edition.translations]) {
+        all.push({
+          id: edition.id,
+          revision: edition.revision,
+          locale: variant.locale,
+          title: short(variant.title, 240),
+          kind: edition.kind,
+          status: "published",
+          href,
+          translation:
+            variant === edition
+              ? undefined
+              : { id: variant.id, revision: variant.revision },
+          filters: {
+            discipline: edition.disciplines,
+            curriculum: keys(curricula),
+            exam: edition.kind === "exam" ? keys([edition]) : [],
+            ...region(edition.scope),
+          },
+        });
+      }
+      const original = byKey.get(identity(edition))!;
+      if (edition.exam && edition.exam.policy !== "protected")
+        for (const assessment of linked(original, "assessment")) {
+          const approved = byKey.get(identity(assessment));
+          if (!approved) continue;
+          for (const question of linked(approved, "question")) {
+            const group = examQuestions.get(identity(question)) ?? [];
+            group.push(edition);
+            examQuestions.set(identity(question), group);
+          }
+        }
+    }
+  }
   if (fixed) {
     // The bank has already excluded restricted, unreviewed, expired and unavailable questions.
     const translations = new Map<string, PublicRecord>();
@@ -404,6 +464,10 @@ export async function buildReviewSearch(options: {
             topic: keys(facets.topics),
             unit: keys(facets.units),
             curriculum: keys(facets.curricula),
+            exam: keys([
+              ...facets.exams,
+              ...(examQuestions.get(identity(key)) ?? []),
+            ]),
             level: [String(facets.level)],
             difficulty: [facets.difficulty],
             type: [facets.type],
@@ -437,6 +501,7 @@ export async function buildReviewSearch(options: {
         topic: keys(facets.topics),
         unit: keys(facets.units),
         curriculum: keys(facets.curricula),
+        exam: keys(facets.exams),
         level: [String(facets.level)],
         difficulty: [facets.difficulty],
         type: [facets.type],

@@ -27,8 +27,10 @@ import {
   contextFrom,
   control,
   el,
+  field,
   get,
   link,
+  reference,
   table,
   value,
   type StudyUI,
@@ -59,6 +61,8 @@ function formatClock(left: number) {
     .join(":");
 }
 function filterTarget(data: FormData) {
+  const curriculum = reference(value(data, "curriculum"));
+  const exam = reference(value(data, "exam"));
   return {
     discipline: value(data, "discipline"),
     course: value(data, "course")?.split("@")[0],
@@ -71,8 +75,14 @@ function filterTarget(data: FormData) {
     type: value(data, "type"),
     country: value(data, "country")?.toUpperCase(),
     subdivision: value(data, "subdivision")?.toUpperCase(),
-    curriculum: value(data, "curriculum")?.split("@")[0],
-    exam: value(data, "exam")?.split("@")[0],
+    curriculum: curriculum?.id,
+    curriculumRevision: value(data, "curriculum")?.includes("@")
+      ? curriculum?.revision
+      : undefined,
+    exam: exam?.id,
+    examRevision: value(data, "exam")?.includes("@")
+      ? exam?.revision
+      : undefined,
   };
 }
 function createBlueprint(data: FormData, diagnostic: boolean): Blueprint {
@@ -134,6 +144,24 @@ export async function examinations(ui: StudyUI, page: string) {
   const { root, pick, output, engine, labels, msg, path, say, fail } = ui;
   const bank = examBank();
   const builder = pick<HTMLFormElement>("[data-pl-blueprint]");
+  if (
+    builder &&
+    ui.url.searchParams.has("exam") &&
+    !ui.url.searchParams.has("session")
+  ) {
+    for (const name of [
+      "title",
+      "exam",
+      "curriculum",
+      "country",
+      "subdivision",
+      "minutes",
+      "count",
+      "sections",
+    ])
+      field(builder, name, ui.url.searchParams.get(name)?.slice(0, 160));
+    field(builder, "mode", "fixed");
+  }
   const level = pick<HTMLFormElement>("[data-pl-level]");
   const id = ui.url.searchParams.get("session");
   const localBank = root.dataset.bank === "available";

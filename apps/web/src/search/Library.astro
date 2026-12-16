@@ -47,6 +47,7 @@ const base = {
     country: "Country",
     region: "Region",
     curriculum: "Curriculum and revision",
+    exam: "Examination and revision",
     difficulty: "Difficulty",
     type: "Question or experiment type",
     visualization: "Visualization",
@@ -66,6 +67,8 @@ const base = {
     question: "Question",
     example: "Worked example",
     experiment: "Experiment",
+    curriculum: "Curriculum",
+    exam: "Examination",
     rule: "Generation rule",
   },
   published: "Published",
@@ -115,6 +118,7 @@ const ko = {
     country: "국가",
     region: "지역",
     curriculum: "교육과정 및 개정",
+    exam: "시험 및 개정",
     difficulty: "난이도",
     type: "문제·실습 유형",
     visualization: "시각화",
@@ -134,6 +138,8 @@ const ko = {
     question: "문제",
     example: "풀이 예제",
     experiment: "가상 실습",
+    curriculum: "교육과정",
+    exam: "시험",
     rule: "생성 규칙",
   },
 };
@@ -145,7 +151,7 @@ const title = {
 }[locale];
 const labels = locale === "ko" ? ko : { ...base, title: title ?? base.title };
 const prominent = ["kind", "discipline", "language", "unit"];
-const typed = new Set(["topic", "course", "unit", "curriculum"]);
+const typed = new Set(["topic", "course", "unit", "curriculum", "exam"]);
 ---
 
 <details

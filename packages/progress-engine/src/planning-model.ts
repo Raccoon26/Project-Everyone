@@ -4,6 +4,7 @@ import {
   countryCode,
   date,
   key,
+  revision,
 } from "../../content-schema/src/model.ts";
 import {
   difficulty,
@@ -82,11 +83,22 @@ export const assessmentTarget = z
       .regex(/^[A-Z]{2}-[A-Z0-9]{1,3}$/u)
       .optional(),
     curriculum: contentId.optional(),
+    curriculumRevision: revision.optional(),
     exam: contentId.optional(),
+    examRevision: revision.optional(),
   })
   .refine(
-    ({ country, subdivision }) =>
-      !subdivision || subdivision.startsWith(country + "-"),
+    ({
+      country,
+      subdivision,
+      curriculum,
+      curriculumRevision,
+      exam,
+      examRevision,
+    }) =>
+      (!subdivision || subdivision.startsWith(country + "-")) &&
+      (!curriculumRevision || !!curriculum) &&
+      (!examRevision || !!exam),
   );
 export const assessmentBlueprint = z
   .strictObject({

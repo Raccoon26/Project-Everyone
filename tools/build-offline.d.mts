@@ -6,5 +6,11 @@ export function buildOffline(
     question?: boolean;
     grading?: boolean;
     search?: import("./build-search.ts").PackSearch;
+    education?: {
+      title: string;
+      path: string;
+      tags: string[];
+      revisions: string[];
+    }[];
   },
 ): Promise<{ version: string; shell: number; packs: number; bytes: number }>;

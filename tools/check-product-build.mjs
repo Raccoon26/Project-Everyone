@@ -54,6 +54,15 @@ assert(
   pages.includes("laboratory/index.html"),
   "Missing public laboratory status page",
 );
+for (const route of ["curricula", "exams"])
+  assert(
+    pages.includes(`${route}/index.html`),
+    "Missing public education route: " + route,
+  );
+assert(
+  !emitted.some((path) => path.startsWith("education-data/")),
+  "Unapproved education projection in public build",
+);
 assert(
   !pages.some((path) => /(?:^|\/)laboratory\/.+\/index\.html$/u.test(path)),
   "Synthetic laboratory pages leaked to product",

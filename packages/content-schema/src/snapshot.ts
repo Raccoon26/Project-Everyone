@@ -100,6 +100,8 @@ const publicRecord = recordSchema
           .extend({
             license: text,
             attribution: text,
+            publishedOn: date.optional(),
+            accessedOn: date.optional(),
           }),
       )
       .min(1),

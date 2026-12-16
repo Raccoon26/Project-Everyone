@@ -93,6 +93,7 @@ export function contextFrom(data: FormData): Context {
     unit: reference(value(data, "unit")),
     curriculum: reference(value(data, "curriculum")),
     exam: reference(value(data, "exam")),
+    year: value(data, "year") ? Number(value(data, "year")) : undefined,
   });
 }
 export function field(

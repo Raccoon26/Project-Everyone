@@ -1,4 +1,5 @@
 import type { ZodIssue } from "zod";
+import { examDetails } from "./curriculum.ts";
 import {
   questionDetails,
   questionInputProblem,
@@ -390,6 +391,7 @@ export function validateRegistry(
       >;
       const counts = new Map<string, number>();
       const linked = new Set<string>();
+      const mappingPositions = new Set<string>();
       for (const [position, link] of record.links.entries()) {
         const field = "links." + position;
         const rule = Object.hasOwn(roles, link.role)
@@ -493,7 +495,56 @@ export function validateRegistry(
               record,
             );
           }
+          if (found.data.alignment) {
+            const position = JSON.stringify([
+              found.data.levelCode,
+              (found.data.alignment as { subject: string }).subject,
+              found.data.order,
+            ]);
+            if (mappingPositions.has(position))
+              report(
+                "DUPLICATE_MAPPING",
+                field,
+                "Use one mapping per local stage, subject and sequence position",
+                record,
+              );
+            mappingPositions.add(position);
+            if (JSON.stringify(found.scope) !== JSON.stringify(record.scope))
+              report(
+                "MAPPING_SCOPE",
+                field,
+                "Use a mapping within the same territorial scope",
+                record,
+              );
+          }
         }
+        if (record.kind === "curriculum" && link.role === "replaces") {
+          if (
+            Number(found.data.year) >= Number(record.data.year) ||
+            JSON.stringify(found.scope) !== JSON.stringify(record.scope)
+          )
+            report(
+              "CURRICULUM_SUCCESSION",
+              field,
+              "Link an earlier curriculum from the same territory",
+              record,
+            );
+        }
+        if (
+          record.kind === "exam" &&
+          record.data.education &&
+          link.role === "policy" &&
+          !found.links.some(
+            ({ role, target }) =>
+              role === "exam" && identity(target) === identity(record),
+          )
+        )
+          report(
+            "EXAM_POLICY_REVISION",
+            field,
+            "Pin grading policies to this exact exam revision",
+            record,
+          );
 
         if (
           link.role === "parent" &&
@@ -673,9 +724,16 @@ export function validateRegistry(
         );
         const target = framework && exact.get(identity(framework.target));
         const levels = target?.data.levels;
+        const alignment = record.data.alignment as
+          { localStages: string[] } | undefined;
         if (
           !Array.isArray(levels) ||
-          !levels.some((entry) => entry.code === record.data.levelCode)
+          !levels.some((entry) => entry.code === record.data.levelCode) ||
+          (alignment &&
+            (!alignment.localStages.includes(String(record.data.levelCode)) ||
+              alignment.localStages.some(
+                (code) => !levels.some((entry) => entry.code === code),
+              )))
         ) {
           report(
             "CURRICULUM_LEVEL",
@@ -684,6 +742,29 @@ export function validateRegistry(
             record,
           );
         }
+      }
+      if (record.kind === "exam" && record.data.education) {
+        const exam = examDetails.safeParse(record.data.education).data;
+        if (
+          exam &&
+          exam.sections.reduce(
+            (minutes, section) => minutes + section.minutes,
+            0,
+          ) > Number(record.data.durationMinutes)
+        )
+          report(
+            "EXAM_DURATION",
+            "data.education.sections",
+            "Keep section time within the exact exam time limit",
+            record,
+          );
+        if (exam?.policy === "official-verified" && !counts.get("policy"))
+          report(
+            "EXAM_POLICY_REQUIRED",
+            "links.policy",
+            "Link the verified official grading policy revision",
+            record,
+          );
       }
       if (record.kind === "regionalContent") {
         const value = regionalDates(record);

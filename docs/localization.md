@@ -20,4 +20,6 @@
 
 DEV-04는 자동 초기값을 표시 UI에 연결하고 수동 선택을 로컬에 저장한다. [구현 명세](localization/implementation.md) 네트워크나 IP가 바뀌어도 직접 선택과 계정 우선순위를 유지한다. 추론은 표시 언어와 최초 설명 언어만 채운다. 학습 대상·보조 언어, 관심 국가, 법률 관할, 교육과정은 독립적으로 선택한다.
 
+DEV-18 비교 화면은 URL에 두 교육과정의 국가·지역·정확 개정·적용 기준일을 보존한다. UI가 한국어인 경우에도 일본어 원문과 검토된 한국어 제목을 각각 표시할 수 있다. 접속 국가 추론이나 UI 언어 변경이 선택 개정을 바꾸지 않는다. [교육과정과 원문·번역](education.md)
+
 Cloudflare의 국가 정보는 승인된 운영 검증에서 접속 국가 코드만 입력으로 전달한다. 원본 IP는 수집하거나 저장하지 않는다. 유료 GeoIP API와 매 페이지 요청을 처리하는 Worker를 사용하지 않는다. 최초 접속의 최소 처리 후 로컬 설정을 재사용하는 흐름을 DEV-04에서 구현하고 모의 입력으로 검증한다. [Cloudflare Request](https://developers.cloudflare.com/workers/runtime-apis/request/) · [정적 자산 라우팅](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)

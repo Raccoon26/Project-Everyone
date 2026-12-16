@@ -10,6 +10,7 @@ type Pack = {
   id: string;
   title: string;
   path: string;
+  openPath?: string;
   language: string;
   release: string;
   course?: string;
@@ -256,7 +257,7 @@ function manage(root: HTMLElement) {
       controls.append(add, pause, cancel);
       if (pack.saved) {
         const open = label("a", t.open);
-        open.href = pack.path;
+        open.href = pack.openPath ?? pack.path;
         controls.append(open);
       }
       if (pack.state !== "available") controls.append(remove);

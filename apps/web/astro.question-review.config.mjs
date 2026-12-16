@@ -16,5 +16,7 @@ export default defineConfig(
     learningMediaFiles: JSON.parse(process.env.LEARNING_MEDIA_FILES ?? "[]"),
     questionReview: true,
     gradingReview: Boolean(process.env.GRADING_REVIEW_VIEWS),
+    educationIndex: JSON.parse(process.env.EDUCATION_INDEX ?? "null"),
+    educationAsOf: process.env.EDUCATION_AS_OF,
   }),
 );

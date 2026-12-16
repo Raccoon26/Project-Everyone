@@ -24,6 +24,8 @@ DEV-03 활성 스냅숏을 검증하고 자료 언어·종류·주 분야별로 
 
 DEV-17 자료는 `s-kind=experiment`로 조회한다. `s-type`에는 모형 ID, `s-visualization`에는 `2D`·`3D`·`text`, `s-offline`에는 `available`을 전달할 수 있다. 자료·단원·교육과정의 정확한 개정 및 원문 언어 필터를 사용한다. [실습 등록 및 오프라인](laboratory.md)
 
+DEV-18은 승인된 `curriculum`과 `exam` 메타데이터를 색인한다. `s-exam=ID@개정`과 `s-curriculum=ID@개정`으로 시험·개정에 연결된 자료를 찾는다. 시험 참여 페이지와 분할 검색 모두 답안 및 보호 채점 규칙을 공개 색인에서 제외한다. [교육과정·시험 계약](education.md)
+
 ## 재현
 
 `pnpm search:measure --extended`는 1천·1만·10만·100만 문제를 검증한다. `pnpm search:measure 2000000 --extended`는 200만 독립 문제와 50만 풀이 예제, 1만 생성 규칙을 검증한다. 작업공간 내부의 `PE_SEARCH_OUTPUT` 또는 기본 테스트 생성 경로를 사용한다. `node tools/measure-search-browser.mjs <규모 로그> [--limited]`는 같은 색인을 루프백 서버와 브라우저에서 재현한다. [DEV-16 성능과 검증](dev-16-report.md)

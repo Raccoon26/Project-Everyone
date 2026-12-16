@@ -5,7 +5,14 @@ import languages from "../../content/localization/locales.json" with { type: "js
 import { buildKnowledge } from "../../packages/knowledge-engine/src/build.ts";
 import { fileURLToPath } from "node:url";
 import { buildOffline } from "../../tools/build-offline.mjs";
-import { writeSearchRelease } from "../../tools/build-search.ts";
+import {
+  buildReviewSearch,
+  writeSearchRelease,
+} from "../../tools/build-search.ts";
+import {
+  openEducationRelease,
+  writeEducation,
+} from "../../packages/content-schema/src/education-build.ts";
 
 const reviewTags = [
   "ko",
@@ -31,7 +38,11 @@ export const productConfig = ({
   learningMediaFiles = [],
   questionReview = false,
   gradingReview = false,
+  educationIndex = null,
+  educationAsOf = null,
+  educationPublication = null,
 } = {}) => {
+  let publicEducation;
   const knowledgeDirectory =
     gradingReview && learningReviewStore
       ? join(learningReviewStore, "knowledge-data")
@@ -69,6 +80,9 @@ export const productConfig = ({
         __LEARNING_REVIEW_STORE__: JSON.stringify(learningReviewStore),
         __LEARNING_REVIEW_SIGNALS__: JSON.stringify(learningSignals),
         __LEARNING_REVIEW_REPLACEMENTS__: JSON.stringify(learningReplacements),
+        __EDUCATION_INDEX__: JSON.stringify(educationIndex),
+        __EDUCATION_ROUTES__: "true",
+        __EDUCATION_AS_OF__: JSON.stringify(educationAsOf),
       },
     },
     ...(questionReview
@@ -88,6 +102,22 @@ export const productConfig = ({
         name: "project-everyone-localized-routes",
         hooks: {
           "astro:config:setup": async ({ injectRoute, updateConfig }) => {
+            if (publicOffline && educationPublication) {
+              const release = await openEducationRelease(
+                educationPublication.store,
+                educationPublication.authorize,
+              );
+              const assets = await writeEducation(undefined, release.editions);
+              updateConfig({
+                vite: {
+                  define: {
+                    __EDUCATION_INDEX__: JSON.stringify(assets.index),
+                    __EDUCATION_AS_OF__: JSON.stringify(release.manifest.asOf),
+                  },
+                },
+              });
+              publicEducation = release;
+            }
             const assets = knowledgeDirectory
               ? await buildKnowledge(
                   learningReviewStore,
@@ -159,6 +189,11 @@ export const productConfig = ({
               "",
               ...active.map((tag) => "/" + tag.toLowerCase()),
             ]) {
+              for (const route of ["/curricula/", "/exams/"])
+                injectRoute({
+                  pattern: prefix + route,
+                  entrypoint: "./src/education/Explorer.astro",
+                });
               injectRoute({
                 pattern: prefix + "/laboratory/",
                 entrypoint: "./src/laboratory/Index.astro",
@@ -237,7 +272,29 @@ export const productConfig = ({
                 );
               }),
             );
-            if (!learningReviewStore)
+            if (publicEducation) {
+              const root = fileURLToPath(dir);
+              const output = await writeEducation(
+                root,
+                publicEducation.editions,
+              );
+              const search = await buildReviewSearch({
+                root,
+                store: educationPublication.store,
+                policy: {
+                  channel: "public",
+                  authorize: (manifest) =>
+                    manifest.releaseId === publicEducation.manifest.releaseId &&
+                    educationPublication.authorize(manifest),
+                },
+                replacements: [],
+              });
+              await buildOffline(root, {
+                release: publicEducation.manifest.releaseId,
+                education: output.packs,
+                search,
+              });
+            } else if (!learningReviewStore)
               await writeSearchRelease(
                 fileURLToPath(dir),
                 "public-unpublished",
@@ -245,7 +302,8 @@ export const productConfig = ({
                 [],
                 {},
               );
-            if (publicOffline) await buildOffline(fileURLToPath(dir));
+            if (publicOffline && !publicEducation)
+              await buildOffline(fileURLToPath(dir));
           },
         },
       },

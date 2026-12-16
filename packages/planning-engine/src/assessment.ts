@@ -38,6 +38,8 @@ export type Target = Pick<
   concept?: string;
   objective?: string;
   prerequisite?: string;
+  curriculumRevision?: number;
+  examRevision?: number;
 };
 export type Blueprint = {
   id: string;
@@ -91,6 +93,16 @@ function eligible(facets: Facets, target: Target) {
   )
     return false;
   return (
+    (!target.curriculumRevision ||
+      facets.curricula.some(
+        (key) =>
+          key.id === target.curriculum &&
+          key.revision === target.curriculumRevision,
+      )) &&
+    (!target.examRevision ||
+      facets.exams.some(
+        (key) => key.id === target.exam && key.revision === target.examRevision,
+      )) &&
     matches(facets, {
       ...target,
       mode: "mixed",
@@ -120,7 +132,10 @@ function policyScope(policy: AssessmentPolicyScope, target: Target) {
     (scope.kind === "subdivision" ? scope.subdivision : undefined) ===
       target.subdivision &&
     policy.curriculum?.id === target.curriculum &&
-    policy.exam?.id === target.exam
+    policy.exam?.id === target.exam &&
+    (!target.curriculumRevision ||
+      policy.curriculum?.revision === target.curriculumRevision) &&
+    (!target.examRevision || policy.exam?.revision === target.examRevision)
   );
 }
 

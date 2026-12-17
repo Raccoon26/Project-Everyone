@@ -5,6 +5,7 @@ export default [
   {
     ignores: [
       "design/baseline-01c/**",
+      ".content-store/**",
       "**/dist/**",
       "**/dist-review/**",
       "**/dist-navigation-fixture/**",

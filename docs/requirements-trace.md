@@ -162,3 +162,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 3–8, 11–12 · [개정, 배치, 권한과 통계](editorial.md) · [편집실 브라우저 계약](../tests/browser/editorial.spec.ts) · [발행과 권한 단위 검사](../tests/unit/editorial.test.ts)
 - 9–10, 13–14 · [후보, 복구, 감사 및 운영 범위](editorial.md#후보와-복구) · [제품 경계 검사](../tests/browser/editorial-public.spec.ts)
 - 1–2, 15–18 · [환경·실측·회귀·운영 결과](dev-20-report.md) · [합성 규모 측정 코드](../tools/editorial-scale.ts)
+
+## DEV-21 전 학문 교육 자료 제작
+
+- 2–10 · [전 학문 제작 현황·국가별 근거·원고 품질](content/production.md) · [배치 01 작성 수량](dev-21-report.md)
+- 11–13, 16 · [등록·재개·권리 계약](content/production.md#배치-등록과-재개) · [로컬 실무 검증](../tools/check-production.ts) · [검증과 미검토 범위](dev-21-report.md#검사와-남은-검토)
+- 14–15, 17–18 · [배치 실측·장기 목표·다음 위치](dev-21-report.md#실측과-다음-배치)

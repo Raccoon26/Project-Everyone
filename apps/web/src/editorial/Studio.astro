@@ -1,0 +1,282 @@
+---
+import ProductShell from "../navigation/ProductShell.astro";
+import { localize } from "../navigation/localized.ts";
+import {
+  kinds,
+  states,
+} from "../../../../packages/content-schema/src/model.ts";
+const { href } = await localize(Astro.url.pathname);
+---
+
+<ProductShell title="Content administration" current="/admin/" layout="admin">
+  <div data-editorial class="ds-stack" lang="en">
+    <h1>Content administration</h1>
+    <p>Local review with synthetic accounts and content.</p>
+    <p><a href={href("/login/")}>Sign in to a review account</a></p>
+    <p role="status" data-status>Checking editorial access…</p>
+    <div data-workspace class="ds-stack" hidden>
+      <h2>Content and revisions</h2>
+      <form data-filter class="ds-stack">
+        <div class="editorial-fields">
+          <label
+            >Title or ID <input
+              name="q"
+              type="search"
+              class="ds-control"
+              maxlength="150"
+            /></label
+          >
+          <label
+            >Type <select name="kind" class="ds-control"
+              ><option value="">All</option>{
+                kinds.map((kind) => <option>{kind}</option>)
+              }</select
+            ></label
+          >
+          <label
+            >Status <select name="state" class="ds-control"
+              ><option value="">All</option>{
+                states.map((state) => <option>{state}</option>)
+              }</select
+            ></label
+          >
+          <label
+            >Field ID <input
+              name="discipline"
+              class="ds-control"
+              placeholder="discipline:01"
+            /></label
+          >
+          <label
+            >Language tag <input
+              name="locale"
+              class="ds-control"
+              placeholder="en"
+            /></label
+          >
+          <label
+            >Country or subdivision <input
+              name="territory"
+              class="ds-control"
+              placeholder="JP or JP-13"
+            /></label
+          >
+          <label
+            >LEVEL <input
+              name="level"
+              class="ds-control"
+              type="number"
+              min="0"
+              max="9"
+            /></label
+          >
+          <label
+            >Curriculum ID@revision <input
+              name="curriculum"
+              class="ds-control"
+            /></label
+          >
+        </div>
+        <div class="editorial-actions">
+          <button class="ds-button ds-button--primary" type="submit"
+            >Find content</button
+          >
+          <button class="ds-button" type="button" data-next disabled
+            >Next page</button
+          >
+        </div>
+      </form>
+      <ul data-results aria-label="Content results"></ul>
+      <section data-details hidden aria-labelledby="editorial-detail">
+        <h3 id="editorial-detail" tabindex="-1">Selected revision</h3>
+        <div class="editorial-actions">
+          <label
+            >Compare with revision <select class="ds-control" data-history
+            ></select></label
+          >
+          <button class="ds-button" type="button" data-compare
+            >Compare revisions</button
+          >
+        </div>
+        <pre
+          data-detail
+          role="region"
+          aria-label="Revision and review details"
+          tabindex="0">
+        </pre>
+        <pre
+          data-diff
+          role="region"
+          aria-label="Revision comparison"
+          tabindex="0"
+          hidden>
+        </pre>
+      </section>
+      <section
+        data-controls
+        hidden
+        aria-labelledby="editorial-controls"
+        class="ds-stack"
+      >
+        <h2 id="editorial-controls">Editorial actions</h2>
+        <form data-change class="ds-stack">
+          <label
+            >Action <select name="action" class="ds-control" required
+            ></select></label
+          >
+          <label
+            >Reason or review evidence <input
+              name="reason"
+              class="ds-control"
+              required
+              maxlength="320"
+            /></label
+          >
+          <label data-for="review" hidden
+            >Review type <select name="type" class="ds-control"></select></label
+          >
+          <label data-for="review" hidden
+            >Outcome <select name="outcome" class="ds-control"
+              ><option value="passed">Passed</option><option
+                value="changes-required">Changes required</option
+              ></select
+            ></label
+          >
+          <label data-for="verify-rights" hidden
+            >Rights IDs (comma separated) <input
+              name="grants"
+              class="ds-control"
+            /></label
+          >
+          <label data-for="approve" hidden
+            >Approval expires before <input
+              name="expiresBefore"
+              class="ds-control"
+              type="date"
+            /></label
+          >
+          <label data-for="retire" hidden
+            >Retirement state <select class="ds-control" name="state"
+              ><option>DEPRECATED</option><option>ARCHIVED</option></select
+            ></label
+          >
+          <label data-for="withdraw" hidden
+            >Withdrawal category <select class="ds-control" name="category"
+              ><option>rights</option><option>safety</option><option
+                >legal</option
+              ><option>retired</option></select
+            ></label
+          >
+          <label data-for="withdraw" hidden
+            >Replacement ID (optional) <input
+              class="ds-control"
+              name="replacementId"
+            /></label
+          >
+          <label data-for="withdraw" hidden
+            >Replacement revision <input
+              type="number"
+              min="1"
+              class="ds-control"
+              name="replacementRevision"
+            /></label
+          >
+          <label data-for="stage activate rollback" hidden
+            >Release ID <input name="release" class="ds-control" /></label
+          >
+          <label data-for="stage" hidden
+            >Exact release members (optional JSON array) <textarea
+              class="ds-control"
+              name="members"
+              rows="3"></textarea></label
+          >
+          <label data-for="batch" hidden
+            >Batch JSON (records, sources, licenses, rights) <textarea
+              class="ds-control"
+              name="batch"
+              rows="8"></textarea></label
+          >
+          <label data-for="batch" hidden
+            ><input name="dryRun" type="checkbox" checked /> Validate without saving</label
+          >
+          <button class="ds-button ds-button--primary" type="submit"
+            >Run action</button
+          >
+        </form>
+      </section>
+      <section aria-labelledby="editorial-metrics" class="ds-stack">
+        <h2 id="editorial-metrics">Statistics, releases and audit</h2>
+        <div class="editorial-actions">
+          <button class="ds-button" type="button" data-view="statistics"
+            >View statistics</button
+          >
+          <button class="ds-button" type="button" data-view="release"
+            >Active release</button
+          >
+          <label
+            >Candidate release ID <input
+              name="previewRelease"
+              class="ds-control"
+            /></label
+          >
+          <button class="ds-button" type="button" data-view="preview"
+            >Preview verified candidate</button
+          >
+          <button class="ds-button" type="button" data-view="audit" hidden
+            >Audit log</button
+          >
+        </div>
+        <pre
+          data-output
+          role="region"
+          aria-label="Editorial output"
+          tabindex="0"
+          hidden>
+        </pre>
+      </section>
+    </div>
+  </div>
+</ProductShell>
+<script>
+  import "./client.ts";
+</script>
+<style>
+  .editorial-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+  }
+  label:not([hidden]) {
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+  }
+  .editorial-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: end;
+  }
+  button {
+    min-height: 2.75rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  textarea {
+    width: 100%;
+  }
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: var(--color-surface);
+    color: var(--color-text);
+    padding: 0.75rem;
+  }
+  ul {
+    margin-block: 0;
+    padding-inline-start: 1.5rem;
+  }
+  li + li {
+    margin-block-start: 0.375rem;
+  }
+</style>

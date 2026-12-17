@@ -101,14 +101,7 @@ describe("DESIGN-01C contracts", () => {
     const eligible = Object.keys(layouts).filter((layout) =>
       canShowAd({ layout: layout as Layout, eligible: true }),
     );
-    expect(eligible).toEqual([
-      "portal",
-      "subjects",
-      "lesson",
-      "assessment",
-      "dashboard",
-      "lab",
-    ]);
+    expect(eligible).toEqual(["portal", "subjects", "lesson", "dashboard"]);
     expect(canShowAd({ layout: "portal", eligible: false })).toBe(false);
   });
 

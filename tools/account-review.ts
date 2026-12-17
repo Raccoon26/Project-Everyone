@@ -13,9 +13,45 @@ import {
 } from "../infrastructure/sync/account-repository.ts";
 import { syncApi } from "../infrastructure/sync/api.ts";
 import { localD1 } from "./local-d1.ts";
+import { join, resolve } from "node:path";
+import { mkdtemp } from "node:fs/promises";
+import { editorialEndpoint } from "../infrastructure/editorial/api.ts";
+import { editorialWorkspace } from "../infrastructure/editorial/workspace.ts";
+import { checkedDirectory } from "../packages/content-schema/src/snapshot.ts";
+import { roles, type Grant } from "../packages/content-schema/src/editorial.ts";
+import { editorialSeed } from "../tests/fixtures/editorial.ts";
 
 export function createAccountReview(origin: string) {
   const { db, close } = localD1();
+  const store = d1Accounts(db);
+  const editorialSubjects = new Map(
+    roles.map((role) => ["editor-" + role, role]),
+  );
+  const editorialAccounts = new Map<string, { cohort: string; grant: Grant }>();
+  const workspaces = new Map<string, ReturnType<typeof editorialWorkspace>>();
+  const editorial = editorialEndpoint(async (account) => {
+    const access = editorialAccounts.get(account);
+    if (!access) return;
+    const { cohort, grant } = access;
+    let workspace = workspaces.get(cohort);
+    if (!workspace) {
+      if (workspaces.size >= 64) return;
+      workspace = (async () => {
+        const directory = await checkedDirectory(
+          resolve(process.env.PE_ADMIN_STORE ?? ".content-store"),
+          true,
+        );
+        return editorialWorkspace(
+          await mkdtemp(join(directory, "review-editorial-")),
+          editorialSeed(),
+          { channel: "test" },
+        );
+      })();
+      workspaces.set(cohort, workspace);
+      void workspace.catch(() => workspaces.delete(cohort));
+    }
+    return { grant, workspace: await workspace };
+  });
   const issuer = origin + accountPath + "review-provider";
   const clientId = "local-account-review";
   const pairs = crypto.subtle.generateKey(
@@ -95,19 +131,39 @@ export function createAccountReview(origin: string) {
     });
   };
 
+  const provider = oidcProvider(
+    {
+      issuer,
+      clientId,
+      authorization: issuer,
+      token: issuer + "/token",
+      keys: issuer + "/keys",
+    },
+    transport,
+  );
   const service = createAccountService(
     origin,
-    oidcProvider(
-      {
-        issuer,
-        clientId,
-        authorization: issuer,
-        token: issuer + "/token",
-        keys: issuer + "/keys",
+    {
+      ...provider,
+      async exchange(input) {
+        const identity = await provider.exchange(input);
+        const [cohort, subject] = identity.subject.split(":");
+        const role = editorialSubjects.get(subject ?? "");
+        if (cohort && subject && role) {
+          const account = await store.identity(
+            await digest(JSON.stringify([identity.issuer, identity.subject])),
+            true,
+          );
+          if (account)
+            editorialAccounts.set(account, {
+              cohort,
+              grant: { actor: subject, role },
+            });
+        }
+        return identity;
       },
-      transport,
-    ),
-    { loopbackReview: true, store: d1Accounts(db), sync: syncApi(db) },
+    },
+    { loopbackReview: true, store, sync: syncApi(db), editorial },
   );
   const headers = {
     "Cache-Control": "no-store",
@@ -170,6 +226,16 @@ export function createAccountReview(origin: string) {
           '">' +
           '<p><button name="subject" value="learner-a">Review account A</button></p>' +
           '<p><button name="subject" value="learner-b">Review account B</button></p>' +
+          [...editorialSubjects]
+            .map(
+              ([subject, role]) =>
+                '<p><button name="subject" value="' +
+                subject +
+                '">Editorial review: ' +
+                role +
+                "</button></p>",
+            )
+            .join("") +
           '<p><button name="subject" value="cancel">Cancel sign-in</button></p></form></main></html>',
         {
           headers: {
@@ -192,7 +258,8 @@ export function createAccountReview(origin: string) {
         !entry ||
         entry.cohort !== cohort ||
         entry.expires <= Date.now() ||
-        !["learner-a", "learner-b", "cancel"].includes(subject ?? "")
+        (!["learner-a", "learner-b", "cancel"].includes(subject ?? "") &&
+          !editorialSubjects.has(subject ?? ""))
       )
         return new Response("Invalid review consent", { status: 400, headers });
       const target = new URL(origin + accountPath + "callback");
@@ -217,5 +284,14 @@ export function createAccountReview(origin: string) {
     }
     return new Response(null, { status: 405, headers });
   }
-  return Object.assign(handle, { close });
+  return Object.assign(handle, {
+    close: () => {
+      close();
+      for (const workspace of workspaces.values())
+        void workspace.then(
+          (store) => store.close(),
+          () => undefined,
+        );
+    },
+  });
 }

@@ -156,3 +156,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 1–2, 10–11, 13–14 · [작업 환경, 저장공간, 운영 및 검증](dev-19-report.md)
 - 3–9, 12 · [편집, 개정 보존, 인쇄 및 공개 경계](printing.md)
 - 5–8, 11 · [시드·배점 단위 검사](../tests/unit/printing.test.ts) · [브라우저와 오프라인 검사](../tests/browser/printing.spec.ts) · [제품 경계 검사](../tests/browser/printing-public.spec.ts) · [Chromium PDF 재열기 실측](../tools/measure-printing.mjs)
+
+## DEV-20 콘텐츠 편집과 발행 관리
+
+- 3–8, 11–12 · [개정, 배치, 권한과 통계](editorial.md) · [편집실 브라우저 계약](../tests/browser/editorial.spec.ts) · [발행과 권한 단위 검사](../tests/unit/editorial.test.ts)
+- 9–10, 13–14 · [후보, 복구, 감사 및 운영 범위](editorial.md#후보와-복구) · [제품 경계 검사](../tests/browser/editorial-public.spec.ts)
+- 1–2, 15–18 · [환경·실측·회귀·운영 결과](dev-20-report.md) · [합성 규모 측정 코드](../tools/editorial-scale.ts)

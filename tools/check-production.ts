@@ -1,0 +1,380 @@
+import assert from "node:assert/strict";
+import { lstat } from "node:fs/promises";
+import { isAbsolute, relative, resolve } from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import { parseArgs } from "node:util";
+import { buildBank } from "../packages/assessment-engine/src/bank.ts";
+import {
+  generate,
+  prepareRule,
+} from "../packages/assessment-engine/src/generate.ts";
+import { gradingProjection } from "../packages/assessment-engine/src/grading/projection.ts";
+import { compare } from "../packages/assessment-engine/src/grading/evaluators.ts";
+import {
+  canonical,
+  fingerprint,
+  sha256,
+} from "../packages/content-schema/src/canonical.ts";
+import { change } from "../packages/content-schema/src/editorial.ts";
+import {
+  identity,
+  type ContentRecord,
+} from "../packages/content-schema/src/model.ts";
+import {
+  ContentError,
+  validateRegistry,
+} from "../packages/content-schema/src/validation.ts";
+import {
+  publication,
+  type PublicRecord,
+} from "../packages/content-schema/src/publication.ts";
+import {
+  checkedDirectory,
+  checkedFile,
+} from "../packages/content-schema/src/snapshot.ts";
+import { renderBlocks } from "../packages/learning-engine/src/blocks.ts";
+import { projectLabs } from "../packages/learning-engine/src/lab-catalog.ts";
+import { runLab } from "../packages/learning-engine/src/lab.ts";
+import { validateQuestionRegistration } from "./question-registration.ts";
+import { readJson, readWorkspace } from "./content-input.ts";
+import { editorialStatistics } from "../infrastructure/editorial/statistics.ts";
+
+type Row = {
+  discipline: string;
+  levels: number[];
+  originalLocales: string[];
+  records: number;
+  counts: Record<string, number>;
+};
+type Entry = { id: string; asOf: string; sha256: string; rows: Row[] };
+const { values } = parseArgs({
+  options: {
+    batch: { type: "string" },
+    id: { type: "string" },
+    registered: { type: "boolean" },
+  },
+});
+const { registry: baseline } = await readWorkspace();
+const ledger = (await readJson("docs/content/production-ledger.json")) as {
+  schemaVersion: number;
+  batches: Entry[];
+};
+assert.equal(ledger.schemaVersion, 1);
+assert.ok(Array.isArray(ledger.batches));
+assert.equal(
+  new Set(ledger.batches.map(({ id }) => id)).size,
+  ledger.batches.length,
+);
+for (const item of ledger.batches) {
+  assert.match(item.id, /^dev21-batch-[0-9]{2,}$/u);
+  assert.match(item.sha256, /^[a-f0-9]{64}$/u);
+  assert.equal(
+    new Date(item.asOf + "T00:00:00Z").toISOString().slice(0, 10),
+    item.asOf,
+  );
+  assert.ok(item.rows.length);
+  assert.equal(
+    new Set(item.rows.map(({ discipline }) => discipline)).size,
+    item.rows.length,
+  );
+  for (const row of item.rows) {
+    assert.ok(
+      baseline.records.some(
+        (record) =>
+          record.id === row.discipline && record.kind === "discipline",
+      ),
+    );
+    assert.ok(
+      row.originalLocales.length &&
+        row.originalLocales.every((locale) =>
+          baseline.locales.includes(locale),
+        ),
+    );
+    assert.ok(
+      row.levels.every(
+        (level) => Number.isInteger(level) && level >= 0 && level <= 9,
+      ),
+    );
+    assert.ok(
+      Object.values(row.counts).every(
+        (count) => Number.isSafeInteger(count) && count >= 0,
+      ),
+    );
+    assert.ok(
+      Number.isSafeInteger(row.records) &&
+        row.records >=
+          Object.values(row.counts).reduce((total, count) => total + count, 0),
+    );
+  }
+}
+if (values.batch) {
+  const entry = ledger.batches.find(({ id }) => id === values.id);
+  assert.ok(entry, "Specify the production ledger ID with --id");
+  await verifyBatch(entry, values.batch, values.registered ?? false);
+} else {
+  assert.ok(
+    !values.id && !values.registered,
+    "Provide --batch for private verification",
+  );
+  console.log(
+    `Production ledger: ${ledger.batches.length} batch entries; private source excluded from public catalog`,
+  );
+}
+
+async function verifyBatch(entry: Entry, path: string, registered: boolean) {
+  const started = performance.now();
+  const folder = await checkedDirectory(".content-store");
+  const file = resolve(path);
+  const inside = relative(folder, file);
+  assert.ok(
+    inside && !isAbsolute(inside) && !/^\.\.(?:[/\\]|$)/u.test(inside),
+    "Batch must be in the private work directory",
+  );
+  assert.ok((await lstat(file)).size <= 4 * 1024 * 1024);
+  const bytes = await checkedFile(file);
+  assert.equal(sha256(bytes), entry.sha256);
+  const data = JSON.parse(bytes.toString("utf8")) as object;
+  const batch = change.parse({
+    ...data,
+    action: "batch",
+    reason: "Production verification",
+    dryRun: true,
+  });
+  assert.equal(batch.action, "batch");
+  assert.deepEqual(Object.keys(data).sort(), [
+    "licenses",
+    "records",
+    "rights",
+    "sources",
+  ]);
+  const registry = validateRegistry(
+    {
+      ...baseline,
+      records: [...baseline.records, ...batch.records],
+      sources: [...baseline.sources, ...batch.sources],
+      rights: [...baseline.rights, ...batch.rights],
+      licenses: [...baseline.licenses, ...batch.licenses],
+    },
+    entry.id,
+  );
+  const records = registry.records.slice(baseline.records.length);
+  const toKey = ({ id, revision }: ContentRecord) => ({ id, revision });
+  for (const record of records) {
+    assert.equal(record.origin, "authored");
+    assert.equal(record.state, "DRAFT");
+    assert.ok(
+      batch.sources.some((s) => identity(s.target) === identity(record)),
+    );
+    assert.ok(
+      batch.rights.some((r) => identity(r.target) === identity(record)),
+    );
+  }
+  assert.ok(batch.licenses.every((x) => x.status === "pending"));
+  assert.ok(batch.rights.every((x) => !x.verified));
+  assert.throws(
+    () =>
+      publication(registry, {
+        id: "draft-release-guard",
+        channel: "public",
+        asOf: entry.asOf,
+        members: records.map(toKey),
+      }),
+    (error: unknown) =>
+      error instanceof ContentError &&
+      error.issues.length === records.length &&
+      error.issues.every((issue) => issue.code === "NOT_PUBLISHABLE"),
+  );
+  const batchKeys = new Set(records.map(identity));
+  assert.ok(
+    publication(registry, {
+      id: "automatic-release-guard",
+      channel: "public",
+      asOf: entry.asOf,
+    }).records.every((record) => !batchKeys.has(identity(record))),
+  );
+  const duplicates = await validateQuestionRegistration(registry);
+  assert.equal(
+    duplicates.duplicates.length,
+    0,
+    "Exact duplicate question candidates need triage before this batch is accepted",
+  );
+  const stats = editorialStatistics(
+    registry,
+    new Set(),
+    entry.asOf + "T00:00:00.000Z",
+  );
+  const counted = [
+    "course",
+    "unit",
+    "explanation",
+    "question",
+    "example",
+    "questionGenerator",
+    "translation",
+    "experiment",
+  ];
+  for (const field of entry.rows) {
+    const owned = records.filter(
+      (record) => record.disciplines[0] === field.discipline,
+    );
+    assert.equal(owned.length, field.records);
+    assert.deepEqual(
+      field.counts,
+      Object.fromEntries(
+        counted.map((kind) => [
+          kind,
+          owned.filter((x) => x.kind === kind).length,
+        ]),
+      ),
+    );
+    const units = owned.filter((x) => x.kind === "unit");
+    assert.deepEqual(
+      [...new Set(units.map((x) => x.data.level))].sort(),
+      field.levels,
+    );
+    assert.deepEqual(
+      [...new Set(units.map((x) => x.locale))].sort(),
+      field.originalLocales,
+    );
+  }
+  assert.ok(
+    records.every((row) =>
+      entry.rows.some((field) => field.discipline === row.disciplines[0]),
+    ),
+  );
+  const reviewQueue = registered ? await verifyStored(folder, records) : null;
+
+  // Exercise consumer data shapes in memory. These records stay private and receive no release signatures or approvals.
+  const view: PublicRecord[] = records.map((row) => ({
+    ...row,
+    fingerprint: fingerprint(row),
+    sources: [],
+  }));
+  const bank = buildBank(view, entry.asOf);
+  const questionCount = records.filter((x) => x.kind === "question").length;
+  assert.equal(bank.fixed.length, questionCount);
+  const grading = gradingProjection(view, bank.fixed, entry.asOf);
+  let manual = 0;
+  for (const [index, item] of grading.entries()) {
+    assert.ok(item, "Every instructional question needs feedback");
+    const prompt = bank.fixed[index]!.prompts[0]!;
+    const { model, policies } = item.bundle;
+    assert.equal(item.feedback.content.answer, model.response);
+    const rule = policies[0]!.policy.rule;
+    const order = prompt.choices?.map((x) => x.id) ?? [];
+    if (rule.kind === "manual") {
+      assert.ok(item.feedback.rubric?.criteria.length);
+      const result = compare(
+        prompt,
+        { kind: "text", value: "Study response" },
+        model,
+        rule,
+        1,
+        order,
+      );
+      assert.ok("state" in result && result.state === "MANUAL_REVIEW_REQUIRED");
+      manual++;
+    }
+    if (rule.kind === "choice") {
+      for (const choice of order) {
+        const result = compare(
+          prompt,
+          { kind: "choice", ids: [choice] },
+          model,
+          rule,
+          1,
+          order,
+        );
+        assert.ok(
+          "earned" in result &&
+            result.earned === Number(model.choices?.includes(choice)),
+        );
+      }
+    }
+    if (rule.kind === "numeric") {
+      const result = compare(
+        prompt,
+        { kind: "text", value: model.response },
+        model,
+        rule,
+        1,
+        order,
+      );
+      assert.ok("earned" in result && result.earned === 1);
+    }
+  }
+  let generatorChecks = 0;
+  for (const rule of bank.rules) {
+    const prepared = await prepareRule(rule);
+    for (let seed = 0; seed < 128; seed++) {
+      const item = await generate(rule, seed, prepared);
+      assert.ok(item.verification.answer && item.verification.reasoning);
+      generatorChecks++;
+    }
+  }
+  const labs = projectLabs(view);
+  assert.equal(
+    labs.length,
+    records.filter((row) => row.kind === "experiment").length,
+  );
+  for (const lab of labs) {
+    const result = await runLab(lab.config, lab.defaults, 1238233, {
+      signal: new AbortController().signal,
+    });
+    assert.deepEqual(result.rows, lab.baseline);
+  }
+  for (const row of records.filter((r) =>
+    ["explanation", "example", "answerExplanation", "translation"].includes(
+      r.kind,
+    ),
+  )) {
+    assert.ok(
+      renderBlocks(String(row.data.body), row.data.format, "private-check")
+        .blocks.length,
+    );
+  }
+  console.log(
+    JSON.stringify({
+      id: entry.id,
+      records: records.length,
+      bytes: bytes.length,
+      questionCount,
+      manual,
+      generatorChecks,
+      labs: labs.length,
+      exactDuplicates: duplicates.duplicates.length,
+      numericPatternCandidates: stats.duplicateCandidateCount,
+      published: 0,
+      reviewQueue,
+      milliseconds: Math.round(performance.now() - started),
+    }),
+  );
+}
+
+async function verifyStored(parent: string, records: ContentRecord[]) {
+  const directory = await checkedDirectory(resolve(parent, "dev20-authoring"));
+  const file = resolve(directory, "editorial.sqlite");
+  const info = await lstat(file);
+  assert.ok(info.isFile() && !info.isSymbolicLink() && info.nlink === 1);
+  const db = new DatabaseSync(file, { readOnly: true });
+  try {
+    let queued = 0;
+    const get = db.prepare(
+      "SELECT body FROM records WHERE id=? AND revision=?",
+    );
+    for (const row of records) {
+      const saved = get.get(row.id, row.revision);
+      assert.ok(
+        saved,
+        "Registered private revision is missing: " + identity(row),
+      );
+      const current = JSON.parse(String(saved.body)) as ContentRecord;
+      assert.ok(["DRAFT", "IN_REVIEW"].includes(current.state));
+      assert.equal(canonical({ ...current, state: row.state }), canonical(row));
+      if (current.state === "IN_REVIEW") queued++;
+    }
+    return queued;
+  } finally {
+    db.close();
+  }
+}

@@ -19,6 +19,7 @@ import { change } from "../packages/content-schema/src/editorial.ts";
 import {
   identity,
   type ContentRecord,
+  type Registry,
 } from "../packages/content-schema/src/model.ts";
 import {
   ContentError,
@@ -44,9 +45,22 @@ type Row = {
   levels: number[];
   originalLocales: string[];
   records: number;
+  structuredVisuals?: number;
   counts: Record<string, number>;
 };
-type Entry = { id: string; asOf: string; sha256: string; rows: Row[] };
+type Entry = {
+  id: string;
+  asOf: string;
+  sha256: string;
+  rows: Row[];
+  atRegistration?: {
+    storedVariants: number;
+    validated: number;
+    awaitingReview: number;
+    approved: number;
+    published: number;
+  };
+};
 const { values } = parseArgs({
   options: {
     batch: { type: "string" },
@@ -100,11 +114,26 @@ for (const item of ledger.batches) {
         (count) => Number.isSafeInteger(count) && count >= 0,
       ),
     );
+    if (row.structuredVisuals !== undefined)
+      assert.ok(
+        Number.isSafeInteger(row.structuredVisuals) &&
+          row.structuredVisuals >= 0,
+      );
+    const counted =
+      Object.values(row.counts).reduce((total, count) => total + count, 0) +
+      (row.structuredVisuals ?? 0);
+    assert.ok(Number.isSafeInteger(row.records) && row.records >= counted);
+  }
+  if (item.atRegistration) {
+    const total = item.rows.reduce((sum, row) => sum + row.records, 0);
+    const { storedVariants, validated, awaitingReview, approved, published } =
+      item.atRegistration;
     assert.ok(
-      Number.isSafeInteger(row.records) &&
-        row.records >=
-          Object.values(row.counts).reduce((total, count) => total + count, 0),
+      [storedVariants, validated, awaitingReview, approved, published].every(
+        (count) => Number.isSafeInteger(count) && count >= 0 && count <= total,
+      ),
     );
+    assert.ok(awaitingReview + approved <= validated && published <= approved);
   }
 }
 if (values.batch) {
@@ -218,6 +247,15 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
       (record) => record.disciplines[0] === field.discipline,
     );
     assert.equal(owned.length, field.records);
+    if (field.structuredVisuals !== undefined)
+      assert.equal(
+        owned.filter(
+          (row) =>
+            (row.kind === "chart" && row.data.plot) ||
+            (["diagram", "map"].includes(row.kind) && row.data.drawing),
+        ).length,
+        field.structuredVisuals,
+      );
     assert.deepEqual(
       field.counts,
       Object.fromEntries(
@@ -242,7 +280,14 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
       entry.rows.some((field) => field.discipline === row.disciplines[0]),
     ),
   );
-  const reviewQueue = registered ? await verifyStored(folder, records) : null;
+  const reviewQueue = registered
+    ? await verifyStored(folder, records, batch)
+    : null;
+  if (entry.atRegistration) {
+    assert.equal(records.length, entry.atRegistration.validated);
+    if (reviewQueue !== null)
+      assert.equal(reviewQueue, entry.atRegistration.awaitingReview);
+  }
 
   // Exercise consumer data shapes in memory. These records stay private and receive no release signatures or approvals.
   const view: PublicRecord[] = records.map((row) => ({
@@ -351,7 +396,11 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
   );
 }
 
-async function verifyStored(parent: string, records: ContentRecord[]) {
+async function verifyStored(
+  parent: string,
+  records: ContentRecord[],
+  batch: Pick<Registry, "sources" | "rights" | "licenses">,
+) {
   const directory = await checkedDirectory(resolve(parent, "dev20-authoring"));
   const file = resolve(directory, "editorial.sqlite");
   const info = await lstat(file);
@@ -372,6 +421,20 @@ async function verifyStored(parent: string, records: ContentRecord[]) {
       assert.ok(["DRAFT", "IN_REVIEW"].includes(current.state));
       assert.equal(canonical({ ...current, state: row.state }), canonical(row));
       if (current.state === "IN_REVIEW") queued++;
+    }
+    const controls = db.prepare("SELECT body FROM controls WHERE slot=1").get();
+    assert.ok(controls, "The private editorial store has no provenance table");
+    const stored = JSON.parse(String(controls.body)) as typeof batch;
+    for (const field of ["sources", "rights", "licenses"] as const) {
+      const exact = new Map(
+        stored[field].map((item) => [item.id, canonical(item)]),
+      );
+      for (const item of batch[field])
+        assert.equal(
+          exact.get(item.id),
+          canonical(item),
+          "Registered private provenance differs: " + item.id,
+        );
     }
     return queued;
   } finally {

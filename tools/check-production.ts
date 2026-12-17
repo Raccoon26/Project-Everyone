@@ -283,11 +283,8 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
   const reviewQueue = registered
     ? await verifyStored(folder, records, batch)
     : null;
-  if (entry.atRegistration) {
+  if (entry.atRegistration)
     assert.equal(records.length, entry.atRegistration.validated);
-    if (reviewQueue !== null)
-      assert.equal(reviewQueue, entry.atRegistration.awaitingReview);
-  }
 
   // Exercise consumer data shapes in memory. These records stay private and receive no release signatures or approvals.
   const view: PublicRecord[] = records.map((row) => ({

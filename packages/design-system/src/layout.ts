@@ -25,9 +25,7 @@ const learningLayouts = new Set<Layout>([
   "portal",
   "subjects",
   "lesson",
-  "assessment",
   "dashboard",
-  "lab",
 ]);
 export function canShowAd({
   layout,

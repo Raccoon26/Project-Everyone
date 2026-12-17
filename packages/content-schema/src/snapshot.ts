@@ -364,11 +364,14 @@ export async function stageRelease(
     timings?: { extractionMs?: number; buildMs?: number };
     authorized?: PublicationAuthority;
     readMedia?: (record: PublicRecord) => Promise<Buffer>;
+    allowRecord?: (record: PublicRecord) => boolean;
   } = {},
 ) {
   const start = performance.now();
-  const { timings, authorized } = options;
+  const { timings, authorized, allowRecord } = options;
   const { release, records } = publication(registry, input, authorized);
+  if (allowRecord && records.some((record) => !allowRecord(record)))
+    throw new Error("Release contains a restricted record");
   if (timings) timings.extractionMs = performance.now() - start;
   const started = performance.now();
   const result = await withStore(location, async (root) => {
@@ -503,6 +506,20 @@ async function verifyStaged(
   return candidate;
 }
 
+export async function inspectStagedSnapshot(
+  location: string,
+  id: string,
+  mode: "public" | "test",
+) {
+  releaseId.parse(id);
+  const root = await checkedDirectory(location);
+  const releases = await checkedDirectory(join(root, "releases"));
+  const snapshot = await verifyStaged(root, releases, id);
+  if (snapshot.manifest.releaseId !== id || snapshot.manifest.channel !== mode)
+    throw new Error("Release identity or channel mismatch");
+  return snapshot;
+}
+
 function blocked(
   { contents, disciplines }: Awaited<ReturnType<typeof verifySnapshot>>,
   withdrawals: Pointer["withdrawals"],
@@ -553,6 +570,64 @@ async function writePointer(root: string, data: Pointer) {
   }
 }
 
+async function applyWithdrawals(
+  root: string,
+  releases: string,
+  pointer: Pointer,
+  tombstones: Registry["tombstones"],
+) {
+  const withdrawals = new Map(
+    pointer.withdrawals.map((item) => [withdrawalKey(item), item]),
+  );
+  for (const item of tombstones) withdrawals.set(withdrawalKey(item), item);
+  const current = {
+    ...pointer,
+    withdrawals: [...withdrawals.values()].sort((a, b) =>
+      order(withdrawalKey(a), withdrawalKey(b)),
+    ),
+  };
+  if (canonical(current.withdrawals) === canonical(pointer.withdrawals))
+    return current;
+  if (current.active) {
+    const verified = await verifyStaged(root, releases, current.active).catch(
+      () => null,
+    );
+    if (!verified || blocked(verified, current.withdrawals))
+      current.active = null;
+  }
+  await writePointer(root, current);
+  return current;
+}
+
+export async function recordWithdrawals(
+  location: string,
+  tombstones: Registry["tombstones"],
+  mode: "public" | "test",
+) {
+  return withStore(location, async (root) => {
+    const pointer = await readPointer(root, mode);
+    return applyWithdrawals(root, join(root, "releases"), pointer, tombstones);
+  });
+}
+
+export async function deactivateRevision(
+  location: string,
+  target: z.infer<typeof key>,
+  mode: "public" | "test",
+) {
+  return withStore(location, async (root) => {
+    const pointer = await readPointer(root, mode);
+    if (!pointer.active) return;
+    const verified = await verifyStaged(
+      root,
+      join(root, "releases"),
+      pointer.active,
+    ).catch(() => null);
+    if (!verified || verified.contents.has(identity(target)))
+      await writePointer(root, { ...pointer, active: null });
+  });
+}
+
 export async function activateRelease(
   location: string,
   id: string,
@@ -563,29 +638,12 @@ export async function activateRelease(
   return withStore(location, async (root) => {
     const releases = await checkedDirectory(join(root, "releases"));
     const pointer = await readPointer(root, mode);
-    const withdrawals = new Map(
-      pointer.withdrawals.map((item) => [withdrawalKey(item), item]),
+    const current = await applyWithdrawals(
+      root,
+      releases,
+      pointer,
+      registry.tombstones,
     );
-    for (const item of registry.tombstones)
-      withdrawals.set(withdrawalKey(item), item);
-    const current = {
-      ...pointer,
-      withdrawals: [...withdrawals.values()].sort((a, b) =>
-        order(withdrawalKey(a), withdrawalKey(b)),
-      ),
-    };
-    if (canonical(current.withdrawals) !== canonical(pointer.withdrawals)) {
-      if (current.active) {
-        const verified = await verifyStaged(
-          root,
-          releases,
-          current.active,
-        ).catch(() => null);
-        if (!verified || blocked(verified, current.withdrawals))
-          current.active = null;
-      }
-      await writePointer(root, current);
-    }
     const candidate = await verifyStaged(root, releases, id);
     if (
       candidate.manifest.releaseId !== id ||

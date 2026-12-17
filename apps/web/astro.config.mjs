@@ -204,6 +204,11 @@ export const productConfig = ({
               });
               if (gradingReview)
                 injectRoute({
+                  pattern: prefix + "/admin/",
+                  entrypoint: "./src/editorial/Studio.astro",
+                });
+              if (gradingReview)
+                injectRoute({
                   pattern: prefix + "/laboratory/[slug]/[revision]/",
                   entrypoint: "./src/laboratory/Experiment.astro",
                 });

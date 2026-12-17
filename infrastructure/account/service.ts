@@ -68,6 +68,10 @@ export function createAccountService(
       request: Request,
       owner: { account: string; session: string; now: number },
     ) => Promise<Response>;
+    editorial?: (
+      request: Request,
+      owner: { account: string; now: number },
+    ) => Promise<Response>;
   } = {},
 ) {
   const site = new URL(origin);
@@ -105,7 +109,12 @@ export function createAccountService(
     const key = rawSession && (await digest(rawSession));
     let session = await store.active(key, time);
 
-    if (route.startsWith("sync/") && options.sync) {
+    const privateEndpoint = route.startsWith("sync/")
+      ? options.sync
+      : route.startsWith("editorial/")
+        ? options.editorial
+        : undefined;
+    if (privateEndpoint) {
       if (request.method !== "POST") return response(405, { error: "method" });
       if (request.headers.get("origin") !== origin)
         return response(403, { error: "origin" });
@@ -119,7 +128,7 @@ export function createAccountService(
         session.idleUntil < session.expires
       )
         await store.touch(key, time + 30 * minutes);
-      return options.sync(request, {
+      return privateEndpoint(request, {
         account: session.account,
         session: key,
         now: time,

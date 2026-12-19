@@ -212,6 +212,92 @@ it("requires independent subject, rights and publisher roles, exact revision evi
   });
 });
 
+it("submits an exact learning draft without changing its provenance and rejects invalid submission targets", async () => {
+  const seed = editorialSeed();
+  const listing = record(
+    "discipline:editorial-listing",
+    "discipline",
+    { intro: "Synthetic listing" },
+    {
+      purpose: "listing",
+      slug: "editorial-listing",
+      visibility: "listed",
+      author: writer.actor,
+    },
+  );
+  const withdrawn = record(
+    "concept:editorial-withdrawn",
+    "concept",
+    { summary: "Synthetic withdrawal" },
+    { author: writer.actor },
+  );
+  const answer = record("answer:editorial-incomplete", "answer", {
+    response: "1",
+  });
+  const incomplete = record(
+    "question:editorial-incomplete",
+    "question",
+    {
+      prompt: "Synthetic incomplete exercise",
+      type: "numeric",
+      practice: { level: 2, difficulty: "introductory" },
+    },
+    {
+      author: writer.actor,
+      links: [{ role: "answer", target: target(answer) }],
+    },
+  );
+  seed.records.push(listing, withdrawn, answer, incomplete);
+  seed.tombstones.push({
+    ...target(withdrawn),
+    on: "2026-05-01",
+    reason: "retired",
+  });
+  const { workspace, run } = await setup(seed);
+  const draft = seed.records[1]!;
+  const command = (item: typeof draft) => ({
+    action: "submit",
+    target: target(item),
+    fingerprint: workspace.detail(writer, item).fingerprint,
+  });
+  const database = new DatabaseSync(workspace.databasePath, { readOnly: true });
+  try {
+    const previous = workspace.detail(writer, draft);
+    const metadata = database
+      .prepare("SELECT body FROM controls WHERE slot=1")
+      .get();
+    await expect(
+      run(writer, { ...command(draft), fingerprint: "a".repeat(64) }),
+    ).rejects.toThrow("REVISION_CHANGED");
+    await expect(
+      run({ role: "writer", actor: "other-writer" }, command(draft)),
+    ).rejects.toThrow("FORBIDDEN");
+    await expect(run(writer, command(listing))).rejects.toMatchObject({
+      issues: [expect.objectContaining({ code: "LISTING_CONTRACT" })],
+    });
+    await expect(run(writer, command(withdrawn))).rejects.toThrow(
+      "REVISION_UNAVAILABLE",
+    );
+    await expect(run(writer, command(incomplete))).rejects.toThrow(
+      "ANSWER_EXPLANATION_REQUIRED",
+    );
+    const id = crypto.randomUUID();
+    const applied = await run(writer, command(draft), id);
+    expect(applied).toMatchObject({ state: "IN_REVIEW" });
+    expect(await run(writer, command(draft), id)).toEqual(applied);
+    const current = workspace.detail(writer, draft);
+    expect(current.sources).toEqual(previous.sources);
+    expect(current.rights).toEqual(previous.rights);
+    expect(current.reviews).toEqual(previous.reviews);
+    expect(current.approvals).toEqual(previous.approvals);
+    expect(
+      database.prepare("SELECT body FROM controls WHERE slot=1").get(),
+    ).toEqual(metadata);
+  } finally {
+    database.close();
+  }
+});
+
 it("does not activate unapproved candidates and blocks rollback after retirement or withdrawal", async () => {
   const { workspace, seed, run } = await setup();
   const [approved, draft] = seed.records;

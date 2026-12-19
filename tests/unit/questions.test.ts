@@ -234,6 +234,124 @@ describe("question records and release boundaries", () => {
 });
 
 describe("deterministic generation and session input", () => {
+  it("generates ideal gear trains with independently checked turns and direction", async () => {
+    const gear: Rule = {
+      ...rule,
+      key: { id: "question-generator:gear-train-motion", revision: 1 },
+      facets: { ...emptyFacets, type: "choice", level: 3 },
+      data: {
+        module: "gear-train-motion",
+        version: 1,
+        level: 3,
+        difficulty: "introductory",
+        type: "choice",
+        parameters: { maxRatioTerm: 5 },
+      },
+    };
+    const coverage = new Set<string>();
+    const prepared = await prepareRule(gear);
+    for (let seed = 0; seed < 128; seed++) {
+      const item = await generate(gear, seed, prepared);
+      const values = item.prompt.prompt.match(/\d+/gu)!.map(Number);
+      const hasIdler = values.length === 4;
+      const input = values[0]!;
+      const output = values[hasIdler ? 2 : 1]!;
+      const turns = values.at(-1)!;
+      const clockwise =
+        item.prompt.prompt.includes("turns clockwise") ||
+        item.prompt.prompt.includes("turn clockwise");
+      const expectedTurns = (turns * input) / output;
+      const expectedDirection =
+        hasIdler === clockwise ? "clockwise" : "counterclockwise";
+      const expectedText = `${expectedTurns} ${expectedTurns === 1 ? "turn" : "turns"}, ${expectedDirection}`;
+      expect(
+        item.prompt
+          .choices!.filter((choice) => choice.text === expectedText)
+          .map((choice) => choice.id),
+      ).toEqual([item.verification.answer]);
+      expect(await generate(gear, seed, prepared)).toEqual(item);
+      coverage.add(`${hasIdler}:${clockwise}:${Math.sign(input - output)}`);
+    }
+    expect(coverage.size).toBe(12);
+    await expect(
+      prepareRule({
+        ...gear,
+        data: { ...gear.data, parameters: { maxRatioTerm: 9 } },
+      }),
+    ).rejects.toThrow(/out of range/);
+  });
+
+  it("generates conditional execution and hypothetical sieve problems with independently checked solutions", async () => {
+    const conditional: Rule = {
+      ...rule,
+      key: { id: "question-generator:conditional-update", revision: 1 },
+      facets: { ...emptyFacets, level: 2 },
+      data: {
+        module: "conditional-update",
+        version: 1,
+        level: 2,
+        difficulty: "introductory",
+        type: "numeric",
+        parameters: { maximum: 12 },
+      },
+    };
+    const sieve: Rule = {
+      ...conditional,
+      key: { id: "question-generator:sieve-opening", revision: 1 },
+      facets: { ...conditional.facets, type: "choice" },
+      data: {
+        ...conditional.data,
+        module: "sieve-opening",
+        type: "choice",
+        parameters: { smallMaximum: 6 },
+      },
+    };
+    const conditionalPrepared = await prepareRule(conditional);
+    const sievePrepared = await prepareRule(sieve);
+    const coverage = new Set<number>();
+    for (let seed = 0; seed < 128; seed++) {
+      const update = await generate(conditional, seed, conditionalPrepared);
+      const values = update.prompt.prompt.match(/\d+/gu)!.map(Number);
+      expect(values).toHaveLength(5);
+      const [initial, add, threshold, whenTrue, whenFalse] = values;
+      const current = initial! + add!;
+      coverage.add(Math.sign(current - threshold!));
+      expect(Number(update.verification.answer)).toBe(
+        current + (current >= threshold! ? whenTrue! : whenFalse!),
+      );
+      const opening = await generate(sieve, seed, sievePrepared);
+      const [small, large] = opening.prompt.prompt.match(/\d+/gu)!.map(Number);
+      const valid = opening.prompt.choices!.filter(({ text }) => {
+        const width = Number.parseInt(text, 10);
+        return width > small! && width <= large!;
+      });
+      expect(
+        new Set(opening.prompt.choices!.map(({ text }) => text)).size,
+      ).toBe(4);
+      expect(valid.map(({ id }) => id)).toEqual([opening.verification.answer]);
+    }
+    expect([...coverage].sort()).toEqual([-1, 0, 1]);
+    expect(await generate(conditional, 19)).toEqual(
+      await generate(conditional, 19),
+    );
+    expect(await generate(sieve, 19)).toEqual(await generate(sieve, 19));
+    await expect(
+      prepareRule({
+        ...conditional,
+        data: { ...conditional.data, parameters: { maximum: 0 } },
+      }),
+    ).rejects.toThrow("out of range");
+    await expect(
+      prepareRule({
+        ...sieve,
+        data: { ...sieve.data, parameters: { smallMaximum: 99 } },
+      }),
+    ).rejects.toThrow("out of range");
+    await expect(
+      prepareRule({ ...sieve, facets: { ...sieve.facets, locale: "ko" } }),
+    ).rejects.toThrow("Unsupported generator");
+  });
+
   it("replays a rule revision independently of parameter object insertion order", async () => {
     const result = await generate(rule, 42);
     expect(

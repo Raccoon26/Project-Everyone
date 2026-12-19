@@ -21,3 +21,33 @@ export const filterCount: Module = {
     return Number(answer) + excluded === values.length;
   },
 };
+
+export const conditionalUpdate: Module = {
+  type: "numeric",
+  levels: [2, 4],
+  parameters: { maximum: [6, 30, 12] },
+  create(pick, { maximum }) {
+    const initial = pick(2, maximum!);
+    const increase = pick(1, 4);
+    const current = initial + increase;
+    const threshold = current + pick(-2, 2);
+    const whenTrue = pick(3, 5);
+    const otherwise = pick(0, 2);
+    const chosen = current >= threshold ? whenTrue : otherwise;
+    return {
+      prompt: `Start with x = ${initial}. Add ${increase} to x. If the new x is at least ${threshold}, add ${whenTrue} to x; otherwise add ${otherwise}. What is the final value of x?`,
+      answer: String(current + chosen),
+      reasoning: `The first instruction gives ${current}. Since ${current} ${current >= threshold ? "is" : "is not"} at least ${threshold}, add ${chosen} to get ${current + chosen}.`,
+      witness: [initial, increase, threshold, whenTrue, otherwise],
+    };
+  },
+  check({ answer, witness }) {
+    if (witness.length !== 5 || !witness.every(Number.isSafeInteger))
+      return false;
+    const [initial, increase, threshold, whenTrue, otherwise] = witness;
+    const current = initial! + increase!;
+    const expected =
+      current < threshold! ? current + otherwise! : current + whenTrue!;
+    return Number(answer) === expected;
+  },
+};

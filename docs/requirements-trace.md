@@ -174,4 +174,5 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 배치 07~08 · [의학·보건·생활교육·교육학·시험·자격증 원고 및 누적 초기 22개 분야 검증](dev-21-continuous-07-08-report.md) · [LEVEL 0–9 선수 관계 계획 및 지속 제작 대장](content/production-plan.json)
 - 배치 09~10 · [수학·외국어·법학·의학·보건 하위 분야 확장, LEVEL 0·1·6 및 정확한 선수 개념 재사용](dev-21-continuous-09-10-report.md) · [자동 선정 대장](content/production-ledger.json)
 - 배치 11~14 · [예술·물리학·생활교육·교육학·생명과학·우주과학·시험·자격증·통계학 원고 및 검산](dev-21-continuous-11-14-report.md) · [디스크 기반 누적 검증](../tools/production-comparison.ts) · [문자 유사도 후보 비교](../tools/check-production-similarity.ts) · [개정·중복 회귀](../tests/unit/production-comparison.test.ts)
+- 배치 15~18 · [컴퓨터과학·화학·인문학·경영학·경제학·지구과학·언어학·공학 제작 및 등록 검증](dev-21-continuous-15-18-report.md) · [검토 요청 증분 처리 및 회귀](../tests/unit/editorial.test.ts) · [생성 규칙의 계산·재현·입력 검사](../tests/unit/questions.test.ts)
 - 14–15, 17–18 · [배치 실측·장기 목표·다음 위치](dev-21-report.md#실측과-다음-배치)

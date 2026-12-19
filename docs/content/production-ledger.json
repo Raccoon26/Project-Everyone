@@ -480,40 +480,216 @@
           "concepts": 2
         }
       ]
+    },
+    {
+      "id": "dev21-batch-07",
+      "asOf": "2026-12-19",
+      "sha256": "6c0f2d97b70643a2955b493b09923eaf8d586c41a95ef8bf2d49331f9544f1a3",
+      "selection": [
+        {
+          "discipline": "discipline:17",
+          "title": "의학·보건",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "주장·근거·출처 구분, 전문 검토 필요",
+          "requires": [],
+          "unit": "health-information-source-check",
+          "area": "보건 정보 읽기",
+          "currentUnits": 0,
+          "currentQuestions": 0,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 3,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "의학·보건 등록 단원 0개·문항 0개, 하위 범위 0개, 해당 LEVEL 0개(전체 3개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 주장·근거·출처 구분, 전문 검토 필요."
+        },
+        {
+          "discipline": "discipline:19",
+          "title": "생활교육",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "시간 읽기와 순서 비교",
+          "requires": [],
+          "unit": "daily-schedule-sequence",
+          "area": "일상 일정 관리",
+          "currentUnits": 0,
+          "currentQuestions": 0,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 4,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "생활교육 등록 단원 0개·문항 0개, 하위 범위 0개, 해당 LEVEL 0개(전체 4개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 시간 읽기와 순서 비교."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 81,
+        "awaitingReview": 81,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:17",
+          "levels": [5],
+          "originalLocales": ["ko"],
+          "records": 36,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 5,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 0,
+            "experiment": 0
+          },
+          "structuredVisuals": 0,
+          "concepts": 2
+        },
+        {
+          "discipline": "discipline:19",
+          "levels": [2],
+          "originalLocales": ["ko"],
+          "records": 45,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 6,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        }
+      ]
+    },
+    {
+      "id": "dev21-batch-08",
+      "asOf": "2026-12-19",
+      "sha256": "790ec330902f9b25ce8adedda363307c085c20a5527e278050bfce976f4ed9cd",
+      "selection": [
+        {
+          "discipline": "discipline:21",
+          "title": "교육학",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "학습 목표와 관찰 가능한 근거",
+          "requires": [],
+          "unit": "formative-feedback-evidence",
+          "area": "형성평가",
+          "currentUnits": 0,
+          "currentQuestions": 0,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 4,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "교육학 등록 단원 0개·문항 0개, 하위 범위 0개, 해당 LEVEL 0개(전체 4개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 학습 목표와 관찰 가능한 근거."
+        },
+        {
+          "discipline": "discipline:22",
+          "title": "시험·자격증",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "문제와 평가 목표 구분",
+          "requires": [],
+          "unit": "assessment-blueprint-alignment",
+          "area": "자체 연습 설계",
+          "currentUnits": 0,
+          "currentQuestions": 0,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 4,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "시험·자격증 등록 단원 0개·문항 0개, 하위 범위 0개, 해당 LEVEL 0개(전체 4개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 문제와 평가 목표 구분."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 90,
+        "awaitingReview": 90,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:21",
+          "levels": [5],
+          "originalLocales": ["ko"],
+          "records": 44,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 6,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 0,
+          "concepts": 2
+        },
+        {
+          "discipline": "discipline:22",
+          "levels": [4],
+          "originalLocales": ["ko"],
+          "records": 46,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 7,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 0
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        }
+      ]
     }
   ],
   "planning": {
     "schemaVersion": 1,
     "asOf": "2026-12-19",
-    "lastCompleted": "dev21-batch-06",
+    "lastCompleted": "dev21-batch-08",
     "segment": 1,
     "milestone": 500000,
-    "remainingInSegment": 499932,
+    "remainingInSegment": 499908,
     "remaining": {
-      "question": 1999932,
-      "unit": 99982,
-      "example": 499972,
+      "question": 1999908,
+      "unit": 99978,
+      "example": 499964,
       "questionGenerator": 9999,
-      "experiment": 991
+      "experiment": 989
     },
     "totals": {
-      "course": 18,
-      "unit": 18,
-      "concept": 36,
-      "explanation": 64,
-      "question": 68,
-      "example": 28,
+      "course": 22,
+      "unit": 22,
+      "concept": 44,
+      "explanation": 80,
+      "question": 92,
+      "example": 36,
       "questionGenerator": 1,
-      "translation": 10,
-      "experiment": 9
+      "translation": 13,
+      "experiment": 11
     },
-    "exactRecords": 598,
-    "structuredVisuals": 8,
+    "exactRecords": 769,
+    "structuredVisuals": 10,
     "states": {
-      "IN_REVIEW": 598
+      "IN_REVIEW": 769
     },
-    "levels": [0, 0, 4, 7, 4, 3, 0, 0, 0, 0],
-    "questionLevels": [0, 0, 12, 26, 16, 14, 0, 0, 0, 0],
+    "levels": [0, 0, 5, 7, 5, 5, 0, 0, 0, 0],
+    "questionLevels": [0, 0, 18, 26, 23, 25, 0, 0, 0, 0],
     "territories": {
       "CA-QC": 1,
       "JP": 1,
@@ -740,12 +916,14 @@
       {
         "discipline": "discipline:17",
         "title": "의학·보건",
-        "records": 0,
-        "units": 0,
-        "questions": 0,
-        "levels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "areas": {},
+        "records": 36,
+        "units": 1,
+        "questions": 5,
+        "levels": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 0, 5, 0, 0, 0, 0],
+        "areas": {
+          "보건 정보 읽기": 1
+        },
         "territories": {}
       },
       {
@@ -766,12 +944,14 @@
       {
         "discipline": "discipline:19",
         "title": "생활교육",
-        "records": 0,
-        "units": 0,
-        "questions": 0,
-        "levels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "areas": {},
+        "records": 45,
+        "units": 1,
+        "questions": 6,
+        "levels": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 6, 0, 0, 0, 0, 0, 0, 0],
+        "areas": {
+          "일상 일정 관리": 1
+        },
         "territories": {}
       },
       {
@@ -790,87 +970,107 @@
       {
         "discipline": "discipline:21",
         "title": "교육학",
-        "records": 0,
-        "units": 0,
-        "questions": 0,
-        "levels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "areas": {},
+        "records": 44,
+        "units": 1,
+        "questions": 6,
+        "levels": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 0, 6, 0, 0, 0, 0],
+        "areas": {
+          "형성평가": 1
+        },
         "territories": {}
       },
       {
         "discipline": "discipline:22",
         "title": "시험·자격증",
-        "records": 0,
-        "units": 0,
-        "questions": 0,
-        "levels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-        "areas": {},
+        "records": 46,
+        "units": 1,
+        "questions": 7,
+        "levels": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 7, 0, 0, 0, 0, 0],
+        "areas": {
+          "자체 연습 설계": 1
+        },
         "territories": {}
       }
     ],
-    "nextBatch": "dev21-batch-07",
+    "nextBatch": "dev21-batch-09",
     "next": [
       {
-        "discipline": "discipline:17",
-        "title": "의학·보건",
-        "level": 5,
+        "discipline": "discipline:01",
+        "title": "수학",
+        "unit": "quantity-object-match",
+        "area": "수 감각",
+        "level": 0,
         "territory": "international",
-        "prerequisite": "주장·근거·출처 구분, 전문 검토 필요",
+        "prerequisite": "사물을 가리키고 같은 수의 집합 비교하기",
         "requires": [],
-        "unit": "health-information-source-check",
-        "area": "보건 정보 읽기",
-        "currentUnits": 0,
-        "currentQuestions": 0,
+        "currentUnits": 1,
+        "currentQuestions": 2,
         "areaUnits": 0,
         "fieldLevelUnits": 0,
-        "globalLevelUnits": 3,
+        "globalLevelUnits": 0,
         "fieldTerritorialMappings": 0,
         "territorialMappings": 0,
-        "reason": "의학·보건 등록 단원 0개·문항 0개, 하위 범위 0개, 해당 LEVEL 0개(전체 3개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 주장·근거·출처 구분, 전문 검토 필요."
+        "reason": "수학 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 사물을 가리키고 같은 수의 집합 비교하기."
       },
       {
-        "discipline": "discipline:19",
-        "title": "생활교육",
-        "level": 2,
+        "discipline": "discipline:10",
+        "title": "외국어",
+        "unit": "english-classroom-requests",
+        "area": "영어 의사소통",
+        "level": 1,
         "territory": "international",
-        "prerequisite": "시간 읽기와 순서 비교",
+        "prerequisite": "질문과 부탁 구분",
         "requires": [],
-        "unit": "daily-schedule-sequence",
-        "area": "일상 일정 관리",
-        "currentUnits": 0,
-        "currentQuestions": 0,
+        "currentUnits": 1,
+        "currentQuestions": 2,
         "areaUnits": 0,
         "fieldLevelUnits": 0,
-        "globalLevelUnits": 4,
+        "globalLevelUnits": 0,
         "fieldTerritorialMappings": 0,
         "territorialMappings": 0,
-        "reason": "생활교육 등록 단원 0개·문항 0개, 하위 범위 0개, 해당 LEVEL 0개(전체 4개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 시간 읽기와 순서 비교."
+        "reason": "외국어 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 질문과 부탁 구분."
       }
     ],
     "waitingForPrerequisites": [
       {
-        "unit": "public-health-observation-evidence",
+        "unit": "iteration-loop-trace",
+        "missing": ["unit:program-sequence-branch@1"]
+      },
+      {
+        "unit": "loop-invariant-correctness",
+        "missing": ["unit:iteration-loop-trace@1"]
+      },
+      {
+        "unit": "amortized-cost-methods",
+        "missing": ["unit:loop-invariant-correctness@1"]
+      },
+      {
+        "unit": "algorithm-experiment-design",
         "missing": [
-          "unit:health-information-source-check@1",
-          "unit:health-information-source-check@1"
+          "unit:amortized-cost-methods@1",
+          "unit:sampling-and-variation@1"
         ]
       },
       {
-        "unit": "personal-item-planning",
-        "missing": ["unit:daily-schedule-sequence@1"]
+        "unit": "reproducible-benchmark-investigation",
+        "missing": ["unit:algorithm-experiment-design@1"]
       },
       {
-        "unit": "instructional-sequence-prerequisites",
+        "unit": "assessment-validity-evidence",
+        "missing": ["unit:instructional-sequence-prerequisites@1"]
+      },
+      {
+        "unit": "design-based-research-evidence",
         "missing": [
-          "unit:formative-feedback-evidence@1",
-          "unit:formative-feedback-evidence@1"
+          "unit:assessment-validity-evidence@1",
+          "unit:sampling-and-variation@1"
         ]
       },
       {
-        "unit": "qualification-document-reading",
-        "missing": ["unit:assessment-blueprint-alignment@1"]
+        "unit": "education-research-reproducibility-review",
+        "missing": ["unit:design-based-research-evidence@1"]
       }
     ],
     "needsPlanning": []

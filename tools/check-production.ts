@@ -22,10 +22,7 @@ import {
   type ContentRecord,
   type Registry,
 } from "../packages/content-schema/src/model.ts";
-import {
-  ContentError,
-  validateRegistry,
-} from "../packages/content-schema/src/validation.ts";
+import { ContentError } from "../packages/content-schema/src/validation.ts";
 import {
   publication,
   type PublicRecord,
@@ -37,9 +34,8 @@ import {
 import { renderBlocks } from "../packages/learning-engine/src/blocks.ts";
 import { projectLabs } from "../packages/learning-engine/src/lab-catalog.ts";
 import { runLab } from "../packages/learning-engine/src/lab.ts";
-import { validateQuestionRegistration } from "./question-registration.ts";
 import { readJson, readWorkspace } from "./content-input.ts";
-import { editorialStatistics } from "../infrastructure/editorial/statistics.ts";
+import { compareProductionBatches } from "./production-comparison.ts";
 
 type Row = {
   discipline: string;
@@ -268,20 +264,8 @@ async function verifyBatch(
       ...(row.previous ? [row.previous] : []),
     ].some((key) => !knownKeys.has(identity(key))),
   );
-  const allRecords = [...baseline.records, ...own];
-  const allSources = [...baseline.sources, ...batch.sources];
-  const allRights = [...baseline.rights, ...batch.rights];
-  const licenses = new Map(
-    [...baseline.licenses, ...batch.licenses].map((item) => [item.id, item]),
-  );
-  assert.equal(
-    licenses.size,
-    baseline.licenses.length + batch.licenses.length,
-    "Duplicate current license ID",
-  );
-  if (comparePrior || needsPrior) {
-    // Read each already registered batch once. Exact cross-batch prerequisite
-    // links are validated against the original revision, with its provenance.
+  async function* priorBatches() {
+    if (!comparePrior && !needsPrior) return;
     for (const prior of ledger.batches.slice(
       0,
       ledger.batches.indexOf(entry),
@@ -296,28 +280,16 @@ async function verifyBatch(
         ),
         folder,
       );
-      allRecords.push(
-        ...previous.records.map((row) => recordSchema.parse(row)),
-      );
-      allSources.push(...previous.sources);
-      allRights.push(...previous.rights);
-      for (const item of previous.licenses) {
-        const existing = licenses.get(item.id);
-        if (existing) assert.equal(canonical(existing), canonical(item));
-        else licenses.set(item.id, item);
-      }
+      yield { id: prior.id, batch: previous };
     }
   }
-  const registry = validateRegistry(
-    {
-      ...baseline,
-      records: allRecords,
-      sources: allSources,
-      rights: allRights,
-      licenses: [...licenses.values()],
-    },
-    entry.id,
+  const comparison = await compareProductionBatches(
+    folder,
+    baseline,
+    { id: entry.id, batch },
+    priorBatches(),
   );
+  const { registry } = comparison;
   const records = registry.records.filter((row) => ownKeys.has(identity(row)));
   assert.equal(records.length, own.length);
   const toKey = ({ id, revision }: ContentRecord) => ({ id, revision });
@@ -354,17 +326,10 @@ async function verifyBatch(
       asOf: entry.asOf,
     }).records.every((record) => !batchKeys.has(identity(record))),
   );
-  const comparisonRegistry = registry;
-  const duplicates = await validateQuestionRegistration(comparisonRegistry);
   assert.equal(
-    duplicates.duplicates.length,
+    comparison.exactDuplicates,
     0,
     "Exact duplicate question candidates need triage before this batch is accepted",
-  );
-  const stats = editorialStatistics(
-    comparisonRegistry,
-    new Set(),
-    entry.asOf + "T00:00:00.000Z",
   );
   const counted = [
     "course",
@@ -492,6 +457,67 @@ async function verifyBatch(
         );
       }
     }
+    if (rule.kind === "multiple" && rule.method === "exact") {
+      const expected = model.choices!;
+      const correct = compare(
+        prompt,
+        { kind: "choice", ids: expected.toReversed() },
+        model,
+        rule,
+        1,
+        order,
+      );
+      assert.ok("earned" in correct && correct.earned === 1);
+      const missing = compare(
+        prompt,
+        { kind: "choice", ids: expected.slice(1) },
+        model,
+        rule,
+        1,
+        order,
+      );
+      assert.ok("earned" in missing && missing.earned === 0);
+      const extra = order.find((id) => !expected.includes(id));
+      if (extra) {
+        const wrong = compare(
+          prompt,
+          { kind: "choice", ids: [...expected, extra] },
+          model,
+          rule,
+          1,
+          order,
+        );
+        assert.ok("earned" in wrong && wrong.earned === 0);
+      }
+    }
+    if (rule.kind === "cells" && prompt.type === "order") {
+      const values = Object.fromEntries(
+        order.map((id, position) => [
+          id,
+          model.cells![rule.slots[position]!.id]![0]!,
+        ]),
+      );
+      const correct = compare(
+        prompt,
+        { kind: "cells", values },
+        model,
+        rule,
+        1,
+        order,
+      );
+      assert.ok("earned" in correct && correct.earned === 1);
+      const first = order[0]!;
+      const second = order[1]!;
+      const invalid = compare(
+        prompt,
+        { kind: "cells", values: { ...values, [first]: values[second]! } },
+        model,
+        rule,
+        1,
+        order,
+      );
+      assert.ok("state" in invalid && invalid.state === "INVALID_RESPONSE");
+    }
     if (rule.kind === "numeric") {
       const result = compare(
         prompt,
@@ -544,13 +570,12 @@ async function verifyBatch(
       manual,
       generatorChecks,
       labs: labs.length,
-      exactDuplicates: duplicates.duplicates.length,
-      numericPatternCandidates: stats.duplicateCandidateCount,
+      exactDuplicates: comparison.exactDuplicates,
+      numericPatternCandidates: comparison.numericPatternCandidates,
+      peakClosureRecords: comparison.peakClosureRecords,
       ...(comparePrior
         ? {
-            comparedQuestions: comparisonRegistry.records.filter(
-              (row) => row.kind === "question",
-            ).length,
+            comparedQuestions: comparison.comparedQuestions,
           }
         : {}),
       published: 0,
@@ -586,19 +611,33 @@ async function verifyStored(
       assert.equal(canonical({ ...current, state: row.state }), canonical(row));
       if (current.state === "IN_REVIEW") queued++;
     }
-    const controls = db.prepare("SELECT body FROM controls WHERE slot=1").get();
-    assert.ok(controls, "The private editorial store has no provenance table");
-    const stored = JSON.parse(String(controls.body)) as typeof batch;
+    assert.ok(
+      db.prepare("SELECT slot FROM controls WHERE slot=1").get(),
+      "The private editorial store has no provenance table",
+    );
     for (const field of ["sources", "rights", "licenses"] as const) {
-      const exact = new Map(
-        stored[field].map((item) => [item.id, canonical(item)]),
+      const expected = new Map(
+        batch[field].map((item) => [item.id, canonical(item)]),
       );
-      for (const item of batch[field])
+      const rows = db.prepare(
+        `SELECT value FROM controls, json_each(controls.body, '$.${field}') WHERE slot=1`,
+      );
+      for (const saved of rows.iterate()) {
+        const item = JSON.parse(String(saved.value)) as { id: string };
+        const value = expected.get(item.id);
+        if (value === undefined) continue;
         assert.equal(
-          exact.get(item.id),
           canonical(item),
+          value,
           "Registered private provenance differs: " + item.id,
         );
+        expected.delete(item.id);
+      }
+      assert.equal(
+        expected.size,
+        0,
+        "Missing registered private provenance: " + field,
+      );
     }
     return queued;
   } finally {

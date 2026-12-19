@@ -57,7 +57,8 @@
     "editorial:scale-test": "node tools/editorial-scale.ts",
     "editorial:register": "node tools/editorial-register.ts",
     "check:production": "node tools/check-production.ts",
-    "content:plan": "node tools/plan-production.ts"
+    "content:plan": "node tools/plan-production.ts",
+    "content:similarity": "node tools/check-production-similarity.ts"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

@@ -1,6 +1,7 @@
 import { canonical, sha256 } from "../packages/content-schema/src/canonical.ts";
 import {
   identity,
+  type ContentRecord,
   type Registry,
 } from "../packages/content-schema/src/model.ts";
 import {
@@ -10,6 +11,28 @@ import {
 } from "../packages/content-schema/src/questions.ts";
 import { prepareRule } from "../packages/assessment-engine/src/generate.ts";
 import { hasInvalidFormula } from "../packages/learning-engine/src/blocks.ts";
+
+export function questionSignature(record: ContentRecord) {
+  const details = questionDetails.safeParse(record.data.practice).data;
+  const labels =
+    details?.choices?.map(({ text }) => text) ??
+    (record.data.options as string[] | undefined) ??
+    [];
+  return sha256(
+    canonical([
+      record.origin,
+      record.locale,
+      record.scope,
+      record.data.type,
+      normalizeLabel(String(record.data.prompt)),
+      labels.map(normalizeLabel).sort(),
+      record.links
+        .filter(({ role }) => role === "media" || role === "stimulus")
+        .map(({ target }) => identity(target))
+        .sort(),
+    ]),
+  );
+}
 
 export async function validateQuestionRegistration(registry: Registry) {
   const latest = new Map<string, Registry["records"][number]>();
@@ -78,25 +101,7 @@ export async function validateQuestionRegistration(registry: Registry) {
     const prompt = String(record.data.prompt);
     if (record.data.format === "markdown" && hasInvalidFormula(prompt))
       throw new Error("Invalid question formula: " + identity(record));
-    const details = questionDetails.safeParse(record.data.practice).data;
-    const labels =
-      details?.choices?.map(({ text }) => text) ??
-      (record.data.options as string[] | undefined) ??
-      [];
-    const signature = sha256(
-      canonical([
-        record.origin,
-        record.locale,
-        record.scope,
-        record.data.type,
-        normalizeLabel(prompt),
-        labels.map(normalizeLabel).sort(),
-        record.links
-          .filter(({ role }) => role === "media" || role === "stimulus")
-          .map(({ target }) => identity(target))
-          .sort(),
-      ]),
-    );
+    const signature = questionSignature(record);
     const previous = signatures.get(signature);
     if (previous)
       duplicates.push({ first: previous, duplicate: identity(record) });

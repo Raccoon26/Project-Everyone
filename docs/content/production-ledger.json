@@ -656,40 +656,216 @@
           "concepts": 2
         }
       ]
+    },
+    {
+      "id": "dev21-batch-09",
+      "asOf": "2026-12-19",
+      "sha256": "a676df6081e5a705c7ab990c1e5c2087b070ceb7d5fdf96f8413911c5e1ab9fb",
+      "selection": [
+        {
+          "discipline": "discipline:01",
+          "title": "수학",
+          "unit": "quantity-object-match",
+          "area": "수 감각",
+          "level": 0,
+          "territory": "international",
+          "prerequisite": "사물을 가리키고 같은 수의 집합 비교하기",
+          "requires": [],
+          "currentUnits": 1,
+          "currentQuestions": 2,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 0,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "수학 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 사물을 가리키고 같은 수의 집합 비교하기."
+        },
+        {
+          "discipline": "discipline:10",
+          "title": "외국어",
+          "unit": "english-classroom-requests",
+          "area": "영어 의사소통",
+          "level": 1,
+          "territory": "international",
+          "prerequisite": "질문과 부탁 구분",
+          "requires": [],
+          "currentUnits": 1,
+          "currentQuestions": 2,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 0,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "외국어 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 질문과 부탁 구분."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 80,
+        "awaitingReview": 80,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:01",
+          "levels": [0],
+          "originalLocales": ["ko"],
+          "records": 40,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 5,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        },
+        {
+          "discipline": "discipline:10",
+          "levels": [1],
+          "originalLocales": ["ko"],
+          "records": 40,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 6,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 0,
+            "experiment": 0
+          },
+          "structuredVisuals": 0,
+          "concepts": 2
+        }
+      ]
+    },
+    {
+      "id": "dev21-batch-10",
+      "asOf": "2026-12-19",
+      "sha256": "66d06ab3af5bd7e61e94d89f5b4ffbb13e40549a395ee713c0b214041fe39ed3",
+      "selection": [
+        {
+          "discipline": "discipline:16",
+          "title": "법학",
+          "unit": "legal-primary-secondary-source",
+          "area": "법학의 기초",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "법 문서의 출처 확인, 전문 검토 필요",
+          "requires": ["unit:legal-document-source-scope@1"],
+          "currentUnits": 1,
+          "currentQuestions": 4,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 0,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "법학 등록 단원 1개·문항 4개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 법 문서의 출처 확인, 전문 검토 필요."
+        },
+        {
+          "discipline": "discipline:17",
+          "title": "의학·보건",
+          "unit": "public-health-observation-evidence",
+          "area": "공중보건",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "관찰 자료와 인과 주장 구분, 전문 검토 필요",
+          "requires": ["unit:health-information-source-check@1"],
+          "currentUnits": 1,
+          "currentQuestions": 5,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 0,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "reason": "의학·보건 등록 단원 1개·문항 5개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 관찰 자료와 인과 주장 구분, 전문 검토 필요."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 79,
+        "awaitingReview": 79,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:16",
+          "levels": [6],
+          "originalLocales": ["ko"],
+          "records": 36,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 5,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 0,
+            "experiment": 0
+          },
+          "structuredVisuals": 0,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:17",
+          "levels": [6],
+          "originalLocales": ["ko"],
+          "records": 43,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 6,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 0,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        }
+      ]
     }
   ],
   "planning": {
     "schemaVersion": 1,
     "asOf": "2026-12-19",
-    "lastCompleted": "dev21-batch-08",
+    "lastCompleted": "dev21-batch-10",
     "segment": 1,
     "milestone": 500000,
-    "remainingInSegment": 499908,
+    "remainingInSegment": 499886,
     "remaining": {
-      "question": 1999908,
-      "unit": 99978,
-      "example": 499964,
+      "question": 1999886,
+      "unit": 99974,
+      "example": 499956,
       "questionGenerator": 9999,
-      "experiment": 989
+      "experiment": 987
     },
     "totals": {
-      "course": 22,
-      "unit": 22,
-      "concept": 44,
-      "explanation": 80,
-      "question": 92,
-      "example": 36,
+      "course": 26,
+      "unit": 26,
+      "concept": 50,
+      "explanation": 96,
+      "question": 114,
+      "example": 44,
       "questionGenerator": 1,
-      "translation": 13,
-      "experiment": 11
+      "translation": 14,
+      "experiment": 13
     },
-    "exactRecords": 769,
-    "structuredVisuals": 10,
+    "exactRecords": 928,
+    "structuredVisuals": 12,
     "states": {
-      "IN_REVIEW": 769
+      "IN_REVIEW": 928
     },
-    "levels": [0, 0, 5, 7, 5, 5, 0, 0, 0, 0],
-    "questionLevels": [0, 0, 18, 26, 23, 25, 0, 0, 0, 0],
+    "levels": [1, 1, 5, 7, 5, 5, 2, 0, 0, 0],
+    "questionLevels": [5, 6, 18, 26, 23, 25, 11, 0, 0, 0],
     "territories": {
       "CA-QC": 1,
       "JP": 1,
@@ -700,13 +876,14 @@
       {
         "discipline": "discipline:01",
         "title": "수학",
-        "records": 22,
-        "units": 1,
-        "questions": 2,
-        "levels": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+        "records": 62,
+        "units": 2,
+        "questions": 7,
+        "levels": [1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+        "questionLevels": [5, 0, 2, 0, 0, 0, 0, 0, 0, 0],
         "areas": {
-          "비와 비율": 1
+          "비와 비율": 1,
+          "수 감각": 1
         },
         "territories": {
           "NZ": 1
@@ -821,12 +998,13 @@
       {
         "discipline": "discipline:10",
         "title": "외국어",
-        "records": 23,
-        "units": 1,
-        "questions": 2,
-        "levels": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+        "records": 63,
+        "units": 2,
+        "questions": 8,
+        "levels": [0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        "questionLevels": [0, 6, 2, 0, 0, 0, 0, 0, 0, 0],
         "areas": {
+          "영어 의사소통": 1,
           "일본어 표현": 1
         },
         "territories": {
@@ -903,26 +1081,28 @@
       {
         "discipline": "discipline:16",
         "title": "법학",
-        "records": 33,
-        "units": 1,
-        "questions": 4,
-        "levels": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 4, 0, 0, 0, 0],
+        "records": 69,
+        "units": 2,
+        "questions": 9,
+        "levels": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 0, 4, 5, 0, 0, 0],
         "areas": {
-          "법적 문서 읽기": 1
+          "법적 문서 읽기": 1,
+          "법학의 기초": 1
         },
         "territories": {}
       },
       {
         "discipline": "discipline:17",
         "title": "의학·보건",
-        "records": 36,
-        "units": 1,
-        "questions": 5,
-        "levels": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 5, 0, 0, 0, 0],
+        "records": 79,
+        "units": 2,
+        "questions": 11,
+        "levels": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 0, 5, 6, 0, 0, 0],
         "areas": {
-          "보건 정보 읽기": 1
+          "보건 정보 읽기": 1,
+          "공중보건": 1
         },
         "territories": {}
       },
@@ -994,43 +1174,45 @@
         "territories": {}
       }
     ],
-    "nextBatch": "dev21-batch-09",
+    "nextBatch": "dev21-batch-11",
     "next": [
       {
-        "discipline": "discipline:01",
-        "title": "수학",
-        "unit": "quantity-object-match",
-        "area": "수 감각",
-        "level": 0,
-        "territory": "international",
-        "prerequisite": "사물을 가리키고 같은 수의 집합 비교하기",
-        "requires": [],
-        "currentUnits": 1,
-        "currentQuestions": 2,
-        "areaUnits": 0,
-        "fieldLevelUnits": 0,
-        "globalLevelUnits": 0,
-        "fieldTerritorialMappings": 0,
-        "territorialMappings": 0,
-        "reason": "수학 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 사물을 가리키고 같은 수의 집합 비교하기."
-      },
-      {
-        "discipline": "discipline:10",
-        "title": "외국어",
-        "unit": "english-classroom-requests",
-        "area": "영어 의사소통",
+        "discipline": "discipline:18",
+        "title": "예술",
+        "unit": "rhythm-beat-pattern",
+        "area": "음악",
         "level": 1,
         "territory": "international",
-        "prerequisite": "질문과 부탁 구분",
+        "prerequisite": "반복과 박자 느끼기",
         "requires": [],
         "currentUnits": 1,
         "currentQuestions": 2,
         "areaUnits": 0,
         "fieldLevelUnits": 0,
-        "globalLevelUnits": 0,
+        "globalLevelUnits": 1,
         "fieldTerritorialMappings": 0,
         "territorialMappings": 0,
-        "reason": "외국어 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 지역 교육과정 후보 매핑 0개(전체 0개). 선수 지식: 질문과 부탁 구분."
+        "regionalPriority": 1,
+        "reason": "예술 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 1개), 국제 공통 원고 후보. 선수 지식: 반복과 박자 느끼기."
+      },
+      {
+        "discipline": "discipline:03",
+        "title": "물리학",
+        "unit": "light-shadow-shapes",
+        "area": "빛과 그림자",
+        "level": 1,
+        "territory": "international",
+        "prerequisite": "빛과 물체 관찰",
+        "requires": [],
+        "currentUnits": 1,
+        "currentQuestions": 5,
+        "areaUnits": 0,
+        "fieldLevelUnits": 0,
+        "globalLevelUnits": 1,
+        "fieldTerritorialMappings": 0,
+        "territorialMappings": 0,
+        "regionalPriority": 1,
+        "reason": "물리학 등록 단원 1개·문항 5개, 하위 범위 0개, 해당 LEVEL 0개(전체 1개), 국제 공통 원고 후보. 선수 지식: 빛과 물체 관찰."
       }
     ],
     "waitingForPrerequisites": [
@@ -1073,6 +1255,6 @@
         "missing": ["unit:design-based-research-evidence@1"]
       }
     ],
-    "needsPlanning": []
+    "needsPlanning": ["discipline:10", "discipline:16", "discipline:17"]
   }
 }

@@ -61,6 +61,25 @@
           "territory": "NZ",
           "prerequisite": "표본과 중앙값",
           "requires": ["unit:median-and-tail@1"]
+        },
+        {
+          "unit": "conditional-probability-tree",
+          "area": "조건부 확률",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "표본공간, 분수, 사건과 순서 있는 결과, 되돌려 뽑기",
+          "requires": ["unit:chance-sample-space@1"]
+        },
+        {
+          "unit": "estimation-uncertainty-interval",
+          "area": "추정과 불확실성",
+          "level": 7,
+          "territory": "international",
+          "prerequisite": "표본 변이, 확률, 수치 요약과 반복 표본에서의 분포",
+          "requires": [
+            "unit:sampling-and-variation@1",
+            "unit:conditional-probability-tree@1"
+          ]
         }
       ]
     },
@@ -399,6 +418,22 @@
           "territory": "KR",
           "prerequisite": "공동 활동과 규칙",
           "requires": []
+        },
+        {
+          "unit": "community-resource-distribution",
+          "area": "사회 제도와 자원",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "공동체 참여와 적용 범위, 필요와 공정성",
+          "requires": ["unit:community-rules-context@1"]
+        },
+        {
+          "unit": "survey-questionnaire-validity",
+          "area": "사회 연구 방법",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "설문 표본과 모집단, 질문의 중립성과 자료 확인",
+          "requires": ["unit:survey-sampling@1"]
         }
       ]
     },
@@ -534,6 +569,22 @@
           "territory": "international",
           "prerequisite": "관찰·인과 구별, 지표와 분모, 측정 오차, 전문 검토 필요",
           "requires": ["unit:public-health-observation-evidence@1"]
+        },
+        {
+          "unit": "health-evidence-study-selection",
+          "area": "보건 학술 자료 평가",
+          "level": 8,
+          "territory": "international",
+          "prerequisite": "결과 측정과 불확실성, 연구 유형, 비교 범위 및 독립 전문 검토",
+          "requires": ["unit:health-research-outcome-measurement@1"]
+        },
+        {
+          "unit": "health-data-privacy-aggregation",
+          "area": "보건 연구 데이터 관리",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "자료 수집과 정보 출처 구별, 개인정보 최소화, 전문 검토 필요",
+          "requires": ["unit:health-information-source-check@1"]
         }
       ]
     },
@@ -604,6 +655,22 @@
           "territory": "international",
           "prerequisite": "활동과 역할 설명",
           "requires": []
+        },
+        {
+          "unit": "workplace-document-version-control",
+          "area": "업무 문서 관리",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "업무 역할과 인수인계, 날짜 및 변경 정보 읽기",
+          "requires": ["unit:work-handover@1"]
+        },
+        {
+          "unit": "career-learning-gap-plan",
+          "area": "직업 역량 개발",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "과업과 역량, 학습 결과의 증거 및 평가 범위",
+          "requires": ["unit:career-task-evidence@1"]
         }
       ]
     },
@@ -686,6 +753,25 @@
           "requires": [
             "unit:qualification-document-reading@1",
             "unit:assessment-blueprint-alignment@1"
+          ]
+        },
+        {
+          "unit": "practice-exam-result-analysis",
+          "area": "시험 연습과 피드백",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "학습 목표, 배점, 오답 및 풀이 근거",
+          "requires": ["unit:assessment-blueprint-alignment@1"]
+        },
+        {
+          "unit": "assessment-equating-interpretation",
+          "area": "시험 결과 비교",
+          "level": 7,
+          "territory": "international",
+          "prerequisite": "수행 평가 기준, 타당도 근거, 점수와 측정 조건 비교",
+          "requires": [
+            "unit:performance-rubric-evidence@1",
+            "unit:assessment-validity-evidence@1"
           ]
         }
       ]

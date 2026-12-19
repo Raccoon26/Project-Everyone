@@ -1552,77 +1552,671 @@
           "concepts": 2
         }
       ]
+    },
+    {
+      "id": "dev21-batch-19",
+      "asOf": "2026-12-19",
+      "sha256": "9454877c7d5122dc2f8e36bb34858813849dfc5a15a8469e06a73c2f9d4bf604",
+      "selection": [
+        {
+          "discipline": "discipline:13",
+          "title": "사회과학",
+          "unit": "community-rules-context",
+          "area": "사회학",
+          "level": 2,
+          "territory": "KR",
+          "prerequisite": "공동 활동과 규칙",
+          "requires": [],
+          "currentUnits": 1,
+          "currentQuestions": 2,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 8,
+          "fieldTerritorialMappings": 1,
+          "territorialMappings": 1,
+          "regionalPriority": 2,
+          "reason": "사회과학 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 8개), 지역 KR의 교육과정 후보 매핑 1개(전체 1개). 선수 지식: 공동 활동과 규칙."
+        },
+        {
+          "discipline": "discipline:20",
+          "title": "직업교육",
+          "unit": "career-task-evidence",
+          "area": "진로 탐색",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "활동과 역할 설명",
+          "requires": [],
+          "currentUnits": 1,
+          "currentQuestions": 2,
+          "areaUnits": 0,
+          "fieldLevelUnits": 1,
+          "globalLevelUnits": 8,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "직업교육 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 1개(전체 8개), 국제 공통 원고 후보. 선수 지식: 활동과 역할 설명."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 176,
+        "awaitingReview": 176,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:13",
+          "levels": [2],
+          "originalLocales": ["ko"],
+          "records": 88,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 16,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        },
+        {
+          "discipline": "discipline:20",
+          "levels": [4],
+          "originalLocales": ["ko"],
+          "records": 88,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 16,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        }
+      ]
+    },
+    {
+      "id": "dev21-batch-20",
+      "asOf": "2026-12-19",
+      "sha256": "b318e66abb7aee157747adee14d26660cc29b43036df0091a0d5f306374760c5",
+      "selection": [
+        {
+          "discipline": "discipline:17",
+          "title": "의학·보건",
+          "unit": "health-research-outcome-measurement",
+          "area": "보건 연구 방법",
+          "level": 7,
+          "territory": "international",
+          "prerequisite": "관찰·인과 구별, 지표와 분모, 측정 오차, 전문 검토 필요",
+          "requires": ["unit:public-health-observation-evidence@1"],
+          "currentUnits": 2,
+          "currentQuestions": 11,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 0,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "의학·보건 등록 단원 2개·문항 11개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 국제 공통 원고 후보. 선수 지식: 관찰·인과 구별, 지표와 분모, 측정 오차, 전문 검토 필요."
+        },
+        {
+          "discipline": "discipline:21",
+          "title": "교육학",
+          "unit": "assessment-validity-evidence",
+          "area": "교육 측정",
+          "level": 7,
+          "territory": "international",
+          "prerequisite": "학습 증거, 교육 목표 정렬, 측정 오차와 타당도 개념",
+          "requires": [
+            "unit:instructional-sequence-prerequisites@1",
+            "unit:assessment-blueprint-alignment@1"
+          ],
+          "currentUnits": 2,
+          "currentQuestions": 16,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 0,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "교육학 등록 단원 2개·문항 16개, 하위 범위 0개, 해당 LEVEL 0개(전체 0개), 국제 공통 원고 후보. 선수 지식: 학습 증거, 교육 목표 정렬, 측정 오차와 타당도 개념."
+        },
+        {
+          "discipline": "discipline:15",
+          "title": "경영학",
+          "unit": "project-scope-change-evaluation",
+          "area": "프로젝트 관리",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "역할과 책임, 일정 의존성, 처리량과 범위 기준",
+          "requires": [
+            "unit:team-role-coordination@1",
+            "unit:workflow-bottleneck-throughput@1"
+          ],
+          "currentUnits": 2,
+          "currentQuestions": 15,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 3,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "경영학 등록 단원 2개·문항 15개, 하위 범위 0개, 해당 LEVEL 0개(전체 3개), 국제 공통 원고 후보. 선수 지식: 역할과 책임, 일정 의존성, 처리량과 범위 기준."
+        },
+        {
+          "discipline": "discipline:22",
+          "title": "시험·자격증",
+          "unit": "performance-rubric-evidence",
+          "area": "실기 평가와 근거",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "시험 목표·안내서 적용 범위, 평가 목표와 배점의 정렬",
+          "requires": [
+            "unit:qualification-document-reading@1",
+            "unit:assessment-blueprint-alignment@1"
+          ],
+          "currentUnits": 2,
+          "currentQuestions": 15,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 3,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "시험·자격증 등록 단원 2개·문항 15개, 하위 범위 0개, 해당 LEVEL 0개(전체 3개), 국제 공통 원고 후보. 선수 지식: 시험 목표·안내서 적용 범위, 평가 목표와 배점의 정렬."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 334,
+        "awaitingReview": 334,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:17",
+          "levels": [7],
+          "originalLocales": ["ko"],
+          "records": 84,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:21",
+          "levels": [7],
+          "originalLocales": ["ko"],
+          "records": 83,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:15",
+          "levels": [6],
+          "originalLocales": ["ko"],
+          "records": 83,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:22",
+          "levels": [6],
+          "originalLocales": ["ko"],
+          "records": 84,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        }
+      ]
+    },
+    {
+      "id": "dev21-batch-21",
+      "asOf": "2026-12-19",
+      "sha256": "a2e1860ff58aeb35da06382c54c8ae0fcb404c709259643e0492506556f52ade",
+      "selection": [
+        {
+          "discipline": "discipline:01",
+          "title": "수학",
+          "unit": "addition-number-bonds",
+          "area": "수와 연산",
+          "level": 1,
+          "territory": "KR",
+          "prerequisite": "수와 사물의 개수 대응",
+          "requires": [],
+          "currentUnits": 2,
+          "currentQuestions": 7,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 5,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 1,
+          "regionalPriority": 0,
+          "reason": "수학 등록 단원 2개·문항 7개, 하위 범위 0개, 해당 LEVEL 0개(전체 5개), 지역 KR의 교육과정 후보 매핑 0개(전체 1개). 선수 지식: 수와 사물의 개수 대응."
+        },
+        {
+          "discipline": "discipline:08",
+          "title": "공학",
+          "unit": "mechanical-system-energy-balance",
+          "area": "기계 시스템",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "운동 전달과 기어 관계, 일과 에너지, 효율의 정의",
+          "requires": ["unit:mechanism-motion-transfer@1"],
+          "currentUnits": 2,
+          "currentQuestions": 16,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 5,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "공학 등록 단원 2개·문항 16개, 하위 범위 0개, 해당 LEVEL 0개(전체 5개), 국제 공통 원고 후보. 선수 지식: 운동 전달과 기어 관계, 일과 에너지, 효율의 정의."
+        },
+        {
+          "discipline": "discipline:14",
+          "title": "경제학",
+          "unit": "real-nominal-value-comparison",
+          "area": "거시경제 통계",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "가격지수, 가중치, 시간에 따른 비율 비교",
+          "requires": ["unit:aggregate-price-index@1"],
+          "currentUnits": 2,
+          "currentQuestions": 16,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 5,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "경제학 등록 단원 2개·문항 16개, 하위 범위 0개, 해당 LEVEL 0개(전체 5개), 국제 공통 원고 후보. 선수 지식: 가격지수, 가중치, 시간에 따른 비율 비교."
+        },
+        {
+          "discipline": "discipline:13",
+          "title": "사회과학",
+          "unit": "survey-questionnaire-validity",
+          "area": "사회 연구 방법",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "설문 표본과 모집단, 질문의 중립성과 자료 확인",
+          "requires": ["unit:survey-sampling@1"],
+          "currentUnits": 2,
+          "currentQuestions": 18,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 5,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "사회과학 등록 단원 2개·문항 18개, 하위 범위 0개, 해당 LEVEL 0개(전체 5개), 국제 공통 원고 후보. 선수 지식: 설문 표본과 모집단, 질문의 중립성과 자료 확인."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 340,
+        "awaitingReview": 340,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:01",
+          "levels": [1],
+          "originalLocales": ["ko"],
+          "records": 89,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        },
+        {
+          "discipline": "discipline:08",
+          "levels": [6],
+          "originalLocales": ["ko"],
+          "records": 84,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:14",
+          "levels": [6],
+          "originalLocales": ["ko"],
+          "records": 83,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:13",
+          "levels": [6],
+          "originalLocales": ["ko"],
+          "records": 84,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        }
+      ]
+    },
+    {
+      "id": "dev21-batch-22",
+      "asOf": "2026-12-19",
+      "sha256": "2257c6062c92c2d68ae9c6fbb7a4d435753c8cc19277eaf646b4f934141c84b9",
+      "selection": [
+        {
+          "discipline": "discipline:09",
+          "title": "컴퓨터과학",
+          "unit": "iteration-loop-trace",
+          "area": "알고리즘 기초",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "조건, 반복, 실행 상태와 탐색",
+          "requires": ["unit:program-sequence-branch@1"],
+          "currentUnits": 2,
+          "currentQuestions": 12,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 7,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "컴퓨터과학 등록 단원 2개·문항 12개, 하위 범위 0개, 해당 LEVEL 0개(전체 7개), 국제 공통 원고 후보. 선수 지식: 조건, 반복, 실행 상태와 탐색."
+        },
+        {
+          "discipline": "discipline:12",
+          "title": "인문학",
+          "unit": "ethical-reasoning-tradeoffs",
+          "area": "윤리적 논증",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "주장과 근거, 사실 확인, 영향과 가치의 구별",
+          "requires": ["unit:argument-premise-conclusion@1"],
+          "currentUnits": 2,
+          "currentQuestions": 12,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 7,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "인문학 등록 단원 2개·문항 12개, 하위 범위 0개, 해당 LEVEL 0개(전체 7개), 국제 공통 원고 후보. 선수 지식: 주장과 근거, 사실 확인, 영향과 가치의 구별."
+        },
+        {
+          "discipline": "discipline:20",
+          "title": "직업교육",
+          "unit": "career-learning-gap-plan",
+          "area": "직업 역량 개발",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "과업과 역량, 학습 결과의 증거 및 평가 범위",
+          "requires": ["unit:career-task-evidence@1"],
+          "currentUnits": 2,
+          "currentQuestions": 18,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 7,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "직업교육 등록 단원 2개·문항 18개, 하위 범위 0개, 해당 LEVEL 0개(전체 7개), 국제 공통 원고 후보. 선수 지식: 과업과 역량, 학습 결과의 증거 및 평가 범위."
+        },
+        {
+          "discipline": "discipline:02",
+          "title": "통계학",
+          "unit": "chance-sample-space",
+          "area": "확률과 추론",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "가능한 경우 세기",
+          "requires": [],
+          "currentUnits": 2,
+          "currentQuestions": 13,
+          "areaUnits": 0,
+          "fieldLevelUnits": 0,
+          "globalLevelUnits": 9,
+          "fieldTerritorialMappings": 0,
+          "territorialMappings": 0,
+          "regionalPriority": 1,
+          "reason": "통계학 등록 단원 2개·문항 13개, 하위 범위 0개, 해당 LEVEL 0개(전체 9개), 국제 공통 원고 후보. 선수 지식: 가능한 경우 세기."
+        }
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 321,
+        "awaitingReview": 321,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:09",
+          "levels": [5],
+          "originalLocales": ["ko"],
+          "records": 79,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 14,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:12",
+          "levels": [5],
+          "originalLocales": ["ko"],
+          "records": 78,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 14,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:20",
+          "levels": [5],
+          "originalLocales": ["ko"],
+          "records": 80,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 14,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 1
+        },
+        {
+          "discipline": "discipline:02",
+          "levels": [2],
+          "originalLocales": ["ko"],
+          "records": 84,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 15,
+            "example": 3,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        }
+      ]
     }
   ],
   "planning": {
     "schemaVersion": 1,
     "asOf": "2026-12-19",
-    "lastCompleted": "dev21-batch-18",
+    "lastCompleted": "dev21-batch-22",
     "initialProduction": {
       "questionTarget": 1000,
-      "remainingQuestions": 737,
+      "remainingQuestions": 528,
       "targetReached": false
     },
     "segment": 1,
     "milestone": 500000,
-    "remainingInSegment": 499737,
+    "remainingInSegment": 499528,
     "remaining": {
-      "question": 1999737,
-      "unit": 99958,
-      "example": 499909,
+      "question": 1999528,
+      "unit": 99944,
+      "example": 499867,
       "questionGenerator": 9996,
-      "experiment": 971
+      "experiment": 957
     },
     "totals": {
-      "course": 42,
-      "unit": 42,
-      "concept": 80,
-      "explanation": 160,
-      "question": 263,
-      "example": 91,
+      "course": 56,
+      "unit": 56,
+      "concept": 98,
+      "explanation": 216,
+      "question": 472,
+      "example": 133,
       "questionGenerator": 4,
-      "translation": 31,
-      "experiment": 29
+      "translation": 45,
+      "experiment": 43
     },
-    "exactRecords": 1898,
-    "structuredVisuals": 28,
+    "exactRecords": 3069,
+    "structuredVisuals": 42,
     "states": {
-      "IN_REVIEW": 1898
+      "IN_REVIEW": 3069
     },
-    "levels": [2, 5, 8, 9, 8, 7, 3, 0, 0, 0],
-    "questionLevels": [12, 40, 47, 46, 54, 43, 21, 0, 0, 0],
+    "levels": [2, 6, 10, 9, 9, 10, 8, 2, 0, 0],
+    "questionLevels": [12, 55, 78, 46, 70, 85, 96, 30, 0, 0],
     "territories": {
       "CA-QC": 1,
       "JP": 1,
-      "KR": 1,
+      "KR": 2,
       "NZ": 2
     },
     "coverage": [
       {
         "discipline": "discipline:01",
         "title": "수학",
-        "records": 62,
-        "units": 2,
-        "questions": 7,
-        "levels": [1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [5, 0, 2, 0, 0, 0, 0, 0, 0, 0],
+        "records": 151,
+        "units": 3,
+        "questions": 22,
+        "levels": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0],
+        "questionLevels": [5, 15, 2, 0, 0, 0, 0, 0, 0, 0],
         "areas": {
+          "수와 연산": 1,
           "비와 비율": 1,
           "수 감각": 1
         },
         "territories": {
+          "KR": 1,
           "NZ": 1
         }
       },
       {
         "discipline": "discipline:02",
         "title": "통계학",
-        "records": 87,
-        "units": 2,
-        "questions": 13,
-        "levels": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 2, 11, 0, 0, 0, 0, 0],
+        "records": 171,
+        "units": 3,
+        "questions": 28,
+        "levels": [0, 0, 1, 1, 1, 0, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 15, 2, 11, 0, 0, 0, 0, 0],
         "areas": {
+          "확률과 추론": 1,
           "기술통계": 1,
           "표본 추론": 1
         },
@@ -1703,12 +2297,13 @@
       {
         "discipline": "discipline:08",
         "title": "공학",
-        "records": 111,
-        "units": 2,
-        "questions": 16,
-        "levels": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 10, 6, 0, 0, 0, 0, 0],
+        "records": 195,
+        "units": 3,
+        "questions": 31,
+        "levels": [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 10, 6, 0, 15, 0, 0, 0],
         "areas": {
+          "기계 시스템": 1,
           "기계공학": 1,
           "구조 설계": 1
         },
@@ -1717,13 +2312,14 @@
       {
         "discipline": "discipline:09",
         "title": "컴퓨터과학",
-        "records": 83,
-        "units": 2,
-        "questions": 12,
-        "levels": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 10, 0, 2, 0, 0, 0, 0, 0],
+        "records": 162,
+        "units": 3,
+        "questions": 26,
+        "levels": [0, 0, 1, 0, 1, 1, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 10, 0, 2, 14, 0, 0, 0, 0],
         "areas": {
           "탐색 알고리즘": 1,
+          "알고리즘 기초": 1,
           "프로그래밍": 1
         },
         "territories": {}
@@ -1761,13 +2357,14 @@
       {
         "discipline": "discipline:12",
         "title": "인문학",
-        "records": 86,
-        "units": 2,
-        "questions": 12,
-        "levels": [0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 2, 10, 0, 0, 0, 0, 0],
+        "records": 164,
+        "units": 3,
+        "questions": 26,
+        "levels": [0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 2, 10, 14, 0, 0, 0, 0],
         "areas": {
           "철학·논증": 1,
+          "윤리적 논증": 1,
           "역사 자료": 1
         },
         "territories": {}
@@ -1775,12 +2372,14 @@
       {
         "discipline": "discipline:13",
         "title": "사회과학",
-        "records": 23,
-        "units": 1,
-        "questions": 2,
-        "levels": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 2, 0, 0, 0, 0, 0, 0],
+        "records": 195,
+        "units": 3,
+        "questions": 33,
+        "levels": [0, 0, 1, 1, 0, 0, 1, 0, 0, 0],
+        "questionLevels": [0, 0, 16, 2, 0, 0, 15, 0, 0, 0],
         "areas": {
+          "사회학": 1,
+          "사회 연구 방법": 1,
           "사회 조사": 1
         },
         "territories": {
@@ -1790,26 +2389,28 @@
       {
         "discipline": "discipline:14",
         "title": "경제학",
-        "records": 105,
-        "units": 2,
-        "questions": 16,
-        "levels": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 6, 10, 0, 0, 0, 0],
+        "records": 188,
+        "units": 3,
+        "questions": 31,
+        "levels": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 6, 10, 15, 0, 0, 0],
         "areas": {
           "거시경제": 1,
-          "기초 미시경제": 1
+          "기초 미시경제": 1,
+          "거시경제 통계": 1
         },
         "territories": {}
       },
       {
         "discipline": "discipline:15",
         "title": "경영학",
-        "records": 104,
-        "units": 2,
-        "questions": 15,
-        "levels": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 10, 5, 0, 0, 0, 0],
+        "records": 187,
+        "units": 3,
+        "questions": 30,
+        "levels": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 10, 5, 15, 0, 0, 0],
         "areas": {
+          "프로젝트 관리": 1,
           "조직 관리": 1,
           "업무 흐름": 1
         },
@@ -1832,13 +2433,14 @@
       {
         "discipline": "discipline:17",
         "title": "의학·보건",
-        "records": 79,
-        "units": 2,
-        "questions": 11,
-        "levels": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 5, 6, 0, 0, 0],
+        "records": 163,
+        "units": 3,
+        "questions": 26,
+        "levels": [0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 0, 5, 6, 15, 0, 0],
         "areas": {
           "보건 정보 읽기": 1,
+          "보건 연구 방법": 1,
           "공중보건": 1
         },
         "territories": {}
@@ -1876,12 +2478,14 @@
       {
         "discipline": "discipline:20",
         "title": "직업교육",
-        "records": 20,
-        "units": 1,
-        "questions": 2,
-        "levels": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
+        "records": 188,
+        "units": 3,
+        "questions": 32,
+        "levels": [0, 0, 0, 0, 2, 1, 0, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 18, 14, 0, 0, 0, 0],
         "areas": {
+          "직업 역량 개발": 1,
+          "진로 탐색": 1,
           "업무 인수인계": 1
         },
         "territories": {}
@@ -1889,12 +2493,13 @@
       {
         "discipline": "discipline:21",
         "title": "교육학",
-        "records": 107,
-        "units": 2,
-        "questions": 16,
-        "levels": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 0, 6, 10, 0, 0, 0],
+        "records": 190,
+        "units": 3,
+        "questions": 31,
+        "levels": [0, 0, 0, 0, 0, 1, 1, 1, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 0, 6, 10, 15, 0, 0],
         "areas": {
+          "교육 측정": 1,
           "형성평가": 1,
           "교육과정": 1
         },
@@ -1903,63 +2508,105 @@
       {
         "discipline": "discipline:22",
         "title": "시험·자격증",
-        "records": 103,
-        "units": 2,
-        "questions": 15,
-        "levels": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-        "questionLevels": [0, 0, 0, 0, 7, 8, 0, 0, 0, 0],
+        "records": 187,
+        "units": 3,
+        "questions": 30,
+        "levels": [0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+        "questionLevels": [0, 0, 0, 0, 7, 8, 15, 0, 0, 0],
         "areas": {
           "자체 연습 설계": 1,
+          "실기 평가와 근거": 1,
           "자격 체계": 1
         },
         "territories": {}
       }
     ],
-    "nextBatch": "dev21-batch-19",
+    "nextBatch": "dev21-batch-23",
     "next": [
       {
-        "discipline": "discipline:13",
-        "title": "사회과학",
-        "unit": "community-rules-context",
-        "area": "사회학",
-        "level": 2,
-        "territory": "KR",
-        "prerequisite": "공동 활동과 규칙",
-        "requires": [],
-        "currentUnits": 1,
-        "currentQuestions": 2,
-        "areaUnits": 0,
-        "fieldLevelUnits": 0,
-        "globalLevelUnits": 8,
-        "fieldTerritorialMappings": 1,
-        "territorialMappings": 1,
-        "regionalPriority": 2,
-        "reason": "사회과학 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 0개(전체 8개), 지역 KR의 교육과정 후보 매핑 1개(전체 1개). 선수 지식: 공동 활동과 규칙."
-      },
-      {
-        "discipline": "discipline:20",
-        "title": "직업교육",
-        "unit": "career-task-evidence",
-        "area": "진로 탐색",
+        "discipline": "discipline:05",
+        "title": "생명과학",
+        "unit": "cell-structure-functions",
+        "area": "세포생물학",
         "level": 4,
         "territory": "international",
-        "prerequisite": "활동과 역할 설명",
+        "prerequisite": "생물이 여러 구조로 이루어짐",
         "requires": [],
-        "currentUnits": 1,
-        "currentQuestions": 2,
+        "currentUnits": 2,
+        "currentQuestions": 13,
         "areaUnits": 0,
-        "fieldLevelUnits": 1,
-        "globalLevelUnits": 8,
+        "fieldLevelUnits": 0,
+        "globalLevelUnits": 9,
         "fieldTerritorialMappings": 0,
         "territorialMappings": 0,
         "regionalPriority": 1,
-        "reason": "직업교육 등록 단원 1개·문항 2개, 하위 범위 0개, 해당 LEVEL 1개(전체 8개), 국제 공통 원고 후보. 선수 지식: 활동과 역할 설명."
+        "reason": "생명과학 등록 단원 2개·문항 13개, 하위 범위 0개, 해당 LEVEL 0개(전체 9개), 국제 공통 원고 후보. 선수 지식: 생물이 여러 구조로 이루어짐."
+      },
+      {
+        "discipline": "discipline:03",
+        "title": "물리학",
+        "unit": "force-motion-change",
+        "area": "역학",
+        "level": 4,
+        "territory": "international",
+        "prerequisite": "속력과 방향",
+        "requires": ["unit:motion-distance-time@1"],
+        "currentUnits": 2,
+        "currentQuestions": 14,
+        "areaUnits": 0,
+        "fieldLevelUnits": 0,
+        "globalLevelUnits": 9,
+        "fieldTerritorialMappings": 0,
+        "territorialMappings": 0,
+        "regionalPriority": 1,
+        "reason": "물리학 등록 단원 2개·문항 14개, 하위 범위 0개, 해당 LEVEL 0개(전체 9개), 국제 공통 원고 후보. 선수 지식: 속력과 방향."
+      },
+      {
+        "discipline": "discipline:04",
+        "title": "화학",
+        "unit": "chemical-formula-composition",
+        "area": "원소·화합물",
+        "level": 4,
+        "territory": "international",
+        "prerequisite": "입자 모형, 혼합물과 구성 물질의 구분, 자연수의 곱셈",
+        "requires": [
+          "unit:particle-model-states@1",
+          "unit:mixture-classification@1"
+        ],
+        "currentUnits": 2,
+        "currentQuestions": 14,
+        "areaUnits": 0,
+        "fieldLevelUnits": 0,
+        "globalLevelUnits": 9,
+        "fieldTerritorialMappings": 0,
+        "territorialMappings": 0,
+        "regionalPriority": 1,
+        "reason": "화학 등록 단원 2개·문항 14개, 하위 범위 0개, 해당 LEVEL 0개(전체 9개), 국제 공통 원고 후보. 선수 지식: 입자 모형, 혼합물과 구성 물질의 구분, 자연수의 곱셈."
+      },
+      {
+        "discipline": "discipline:06",
+        "title": "지구과학",
+        "unit": "weather-station-measurement",
+        "area": "기상 관측",
+        "level": 4,
+        "territory": "international",
+        "prerequisite": "날씨 자료의 조건과 누락, 단위와 반복 측정",
+        "requires": ["unit:weather-record-patterns@1"],
+        "currentUnits": 2,
+        "currentQuestions": 15,
+        "areaUnits": 0,
+        "fieldLevelUnits": 0,
+        "globalLevelUnits": 9,
+        "fieldTerritorialMappings": 0,
+        "territorialMappings": 0,
+        "regionalPriority": 1,
+        "reason": "지구과학 등록 단원 2개·문항 15개, 하위 범위 0개, 해당 LEVEL 0개(전체 9개), 국제 공통 원고 후보. 선수 지식: 날씨 자료의 조건과 누락, 단위와 반복 측정."
       }
     ],
     "waitingForPrerequisites": [
       {
-        "unit": "loop-invariant-correctness",
-        "missing": ["unit:iteration-loop-trace@1"]
+        "unit": "estimation-uncertainty-interval",
+        "missing": ["unit:conditional-probability-tree@1"]
       },
       {
         "unit": "amortized-cost-methods",
@@ -1972,10 +2619,6 @@
       {
         "unit": "reproducible-benchmark-investigation",
         "missing": ["unit:algorithm-experiment-design@1"]
-      },
-      {
-        "unit": "design-based-research-evidence",
-        "missing": ["unit:assessment-validity-evidence@1"]
       },
       {
         "unit": "education-research-reproducibility-review",

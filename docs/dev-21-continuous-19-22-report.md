@@ -63,3 +63,5 @@
 ## 회귀 및 운영
 
 이전 구간의 PR #32와 main Foundation CI는 성공했다. 현재 구간에서 저장소·비밀 패턴·콘텐츠·제작 대장·지역화 검사, TypeScript, Astro 검사, ESLint와 단위 테스트 274개가 통과했다. Windows 심볼릭 링크 환경 권한으로 기존 1개 검사를 건너뛰었다. 모든 미리보기 빌드를 완료하고 공개 제품의 HTML 287개, 파일 335개, 지역 리소스·링크 참조 25,360개를 검증했다. Chromium·Firefox·WebKit 브라우저 회귀 375개가 통과했으며 기존 Chromium 전용 조건 12개를 건너뛰었다(5.3분). DESIGN-01C 원본 153개 파일과 SHA-256 152개 항목 모두 일치했다. Windows 설치된 CLI로 동등 검사를 수행했으며 동결 설치·의존성 검사·전체 `pnpm verify`는 Foundation CI 결과를 확인한다. Cloudflare 접근·변경, 운영 배포, 유료 전환, 광고 활성화 및 승인 없는 공개는 수행하지 않았다.
+
+[PR #33](https://github.com/Raccoon26/Project-Everyone/pull/33)의 커밋 `d0169c0d4884e847f7cb9c35caa8da6f7a53202c`에서 [Foundation CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50501993753) 전체 검증이 성공했다. main 보호 규칙 및 필수 리뷰 상태를 확인한 뒤 정상 병합했고 [main CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50502898922)도 성공했다. main과 origin/main `fc19f01b1033795e0cdf8cbc3d0c292a35163055`의 일치 및 기존 작업 트리 보존을 확인했다.

@@ -36,8 +36,8 @@
           "area": "대수학",
           "level": 3,
           "territory": "international",
-          "prerequisite": "등호와 사칙연산",
-          "requires": []
+          "prerequisite": "등호, 사칙연산, 자연수의 부분과 전체 관계 및 정수 계산",
+          "requires": ["unit:addition-number-bonds@1"]
         }
       ]
     },
@@ -103,6 +103,17 @@
           "territory": "international",
           "prerequisite": "속력과 방향",
           "requires": ["unit:motion-distance-time@1"]
+        },
+        {
+          "unit": "wave-frequency-wavelength",
+          "area": "파동",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "거리·시간·속력, 주기적 변화와 그래프 읽기",
+          "requires": [
+            "unit:motion-distance-time@1",
+            "unit:force-motion-change@1"
+          ]
         }
       ]
     },
@@ -129,6 +140,17 @@
             "unit:particle-model-states@1",
             "unit:mixture-classification@1"
           ]
+        },
+        {
+          "unit": "reaction-equation-conservation",
+          "area": "화학 반응과 보존",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "화학식, 원자 수와 계수, 상태 변화 및 화학 변화의 차이",
+          "requires": [
+            "unit:chemical-formula-composition@1",
+            "unit:particle-model-states@1"
+          ]
         }
       ]
     },
@@ -152,6 +174,17 @@
           "territory": "international",
           "prerequisite": "생물이 여러 구조로 이루어짐",
           "requires": []
+        },
+        {
+          "unit": "ecosystem-energy-flow",
+          "area": "생태계 에너지",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "개체군과 군집, 식물의 광합성 기능, 세포의 에너지 전환",
+          "requires": [
+            "unit:population-habitat@1",
+            "unit:cell-structure-functions@1"
+          ]
         }
       ]
     },
@@ -208,6 +241,17 @@
           "requires": [
             "unit:star-day-night-pattern@1",
             "unit:lunar-phase-observation@1"
+          ]
+        },
+        {
+          "unit": "stellar-spectrum-evidence",
+          "area": "별빛과 분광",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "별과 행성의 빛 구별, 빛의 성질과 관측 모형",
+          "requires": [
+            "unit:star-day-night-pattern@1",
+            "unit:solar-system-orbit-comparison@1"
           ]
         }
       ]
@@ -540,6 +584,29 @@
           "territory": "JP",
           "prerequisite": "1차·2차 법률 출처, 문서 관할, 공포일·시행일 및 개정 이력, 전문 검토 필요",
           "requires": ["unit:legal-primary-secondary-source@1"]
+        },
+        {
+          "unit": "legal-interpretation-evidence-limits",
+          "area": "법령 해석 연구 방법",
+          "level": 8,
+          "territory": "international",
+          "prerequisite": "권위별 법률 자료의 역할, 법률 논증 검토, 개정 및 적용 시점과 관할",
+          "requires": [
+            "unit:legal-authority-reasoning-method@1",
+            "unit:legal-revision-date-reading@1"
+          ]
+        },
+        {
+          "unit": "legal-authority-reasoning-method",
+          "area": "법률 논증의 자료와 근거",
+          "level": 7,
+          "territory": "international",
+          "prerequisite": "일차·이차 법률 자료, 개정과 적용 시점, 전제·결론 및 반례",
+          "requires": [
+            "unit:legal-primary-secondary-source@1",
+            "unit:legal-revision-date-reading@1",
+            "unit:argument-premise-conclusion@1"
+          ]
         }
       ]
     },
@@ -608,6 +675,14 @@
           "territory": "international",
           "prerequisite": "모양과 위치, 명도와 대비",
           "requires": ["unit:value-and-contrast@1"]
+        },
+        {
+          "unit": "visual-narrative-sequence",
+          "area": "시각 서사",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "시각 구성, 강조, 시선 흐름과 사건의 순서",
+          "requires": ["unit:shape-balance-visual-composition@1"]
         }
       ]
     },
@@ -638,6 +713,17 @@
           "prerequisite": "물건 챙기기와 정리, 일상 순서, 다른 사람의 필요",
           "requires": [
             "unit:personal-item-planning@1",
+            "unit:daily-schedule-sequence@1"
+          ]
+        },
+        {
+          "unit": "household-resource-planning",
+          "area": "일상 자원의 이용",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "일상 순서, 공동 공간의 역할 분담, 필요한 물건과 수량",
+          "requires": [
+            "unit:shared-space-task-planning@1",
             "unit:daily-schedule-sequence@1"
           ]
         }

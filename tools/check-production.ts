@@ -74,6 +74,13 @@ const { registry: baseline } = await readWorkspace();
 const ledger = (await readJson("docs/content/production-ledger.json")) as {
   schemaVersion: number;
   batches: Entry[];
+  planning?: {
+    lastCompleted: string;
+    exactRecords: number;
+    states: Record<string, number>;
+    coverage: { discipline: string; units: number; questions: number }[];
+    next: { discipline: string; unit: string; reason: string }[];
+  };
 };
 assert.equal(ledger.schemaVersion, 1);
 assert.ok(Array.isArray(ledger.batches));
@@ -155,6 +162,60 @@ if (values.batch) {
     !values.id && !values.registered && !values["compare-prior"],
     "Provide --batch for private verification",
   );
+  if (ledger.planning) {
+    const { lastCompleted, exactRecords, states, coverage, next } =
+      ledger.planning;
+    assert.equal(lastCompleted, ledger.batches.at(-1)?.id);
+    assert.equal(
+      exactRecords,
+      ledger.batches.reduce(
+        (n, batch) =>
+          n + batch.rows.reduce((count, row) => count + row.records, 0),
+        0,
+      ),
+    );
+    assert.equal(
+      exactRecords,
+      Object.values(states).reduce((n, count) => n + count, 0),
+    );
+    const disciplines = baseline.records
+      .filter((row) => row.kind === "discipline")
+      .map((row) => row.id);
+    assert.deepEqual(
+      coverage.map((row) => row.discipline).sort(),
+      disciplines.sort(),
+    );
+    const plan = (await readJson("docs/content/production-plan.json")) as {
+      schemaVersion: number;
+      fields: {
+        discipline: string;
+        foundation: string;
+        next: { unit: string }[];
+      }[];
+    };
+    assert.equal(plan.schemaVersion, 1);
+    assert.equal(
+      new Set(plan.fields.map((field) => field.discipline)).size,
+      plan.fields.length,
+    );
+    assert.equal(
+      new Set(next.map((item) => item.discipline)).size,
+      next.length,
+    );
+    for (const item of next) {
+      const field = plan.fields.find(
+        (field) => field.discipline === item.discipline,
+      );
+      assert.ok(
+        field &&
+          [
+            field.foundation,
+            ...field.next.map((candidate) => candidate.unit),
+          ].includes(item.unit),
+      );
+      assert.ok(item.reason.trim().length);
+    }
+  }
   console.log(
     `Production ledger: ${ledger.batches.length} batch entries; private source excluded from public catalog`,
   );
@@ -364,8 +425,28 @@ async function verifyBatch(
     sources: [],
   }));
   const bank = buildBank(view, entry.asOf);
-  const questionCount = records.filter((x) => x.kind === "question").length;
-  assert.equal(bank.fixed.length, questionCount);
+  const questions = records.filter((x) => x.kind === "question");
+  const questionCount = questions.length;
+  const awaitingValidity = questions.filter(
+    (row) =>
+      row.disciplines.some((id) =>
+        [
+          "discipline:16",
+          "discipline:17",
+          "discipline:finance",
+          "discipline:tax",
+        ].includes(id),
+      ) && !(row.data.practice as { validity?: unknown } | undefined)?.validity,
+  );
+  for (const row of awaitingValidity) {
+    assert.equal(row.risk, "high");
+    assert.ok(
+      !bank.fixed.some((item) => identity(item.row.key) === identity(row)),
+    );
+  }
+  // Drafts requiring actual high-risk validity review must remain excluded
+  // from the practice projection. Ordinary practice rows must still project.
+  assert.equal(bank.fixed.length, questionCount - awaitingValidity.length);
   const grading = gradingProjection(view, bank.fixed, entry.asOf);
   let manual = 0;
   for (const [index, item] of grading.entries()) {
@@ -452,6 +533,7 @@ async function verifyBatch(
       records: records.length,
       bytes: bytes.length,
       questionCount,
+      awaitingValidity: awaitingValidity.length,
       manual,
       generatorChecks,
       labs: labs.length,

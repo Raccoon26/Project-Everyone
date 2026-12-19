@@ -138,4 +138,4 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 
 ## DEV-21 교육 자료 제작
 
-배치 01~04에서 14개 분야의 학습 과정 원고와 독립 문제 48개를 로컬 편집실에 등록하고 검토를 요청했습니다. 배치 04에는 우주과학의 달 위상과 공학의 하중 전달 경로를 추가했습니다. [전 학문 제작 현황](docs/content/production.md) · [배치 01](docs/dev-21-report.md) · [배치 02](docs/dev-21-batch-02-report.md) · [배치 03](docs/dev-21-batch-03-report.md) · [배치 04](docs/dev-21-batch-04-report.md)
+배치 01~06에서 18개 분야의 학습 과정 원고와 독립 문제 68개를 로컬 편집실에 등록하고 검토를 요청했습니다. 다음 제작 분야는 실제 등록 수량과 교육 범위의 공백을 대조해 자동 선정합니다. 현재 원고는 독립 검토 대기 상태이며 정식 승인·공개 수는 0개입니다. [전 학문 제작 현황](docs/content/production.md) · [배치 01](docs/dev-21-report.md) · [배치 02](docs/dev-21-batch-02-report.md) · [배치 03](docs/dev-21-batch-03-report.md) · [배치 04](docs/dev-21-batch-04-report.md) · [배치 05~06](docs/dev-21-continuous-05-06-report.md)

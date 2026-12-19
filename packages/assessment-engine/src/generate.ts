@@ -15,12 +15,18 @@ const supported: Record<string, () => Promise<Module>> = {
     import("./generators/physics.ts").then((m) => m.constantSpeed),
   "molecular-ratio@1": () =>
     import("./generators/chemistry.ts").then((m) => m.molecularRatio),
+  "sieve-opening@1": () =>
+    import("./generators/chemistry.ts").then((m) => m.sieveOpening),
   "contextual-vocabulary@1": () =>
     import("./generators/language.ts").then((m) => m.contextualVocabulary),
   "filter-count@1": () =>
     import("./generators/computing.ts").then((m) => m.filterCount),
+  "conditional-update@1": () =>
+    import("./generators/computing.ts").then((m) => m.conditionalUpdate),
   "linear-equilibrium@1": () =>
     import("./generators/economics.ts").then((m) => m.linearEquilibrium),
+  "gear-train-motion@1": () =>
+    import("./generators/engineering.ts").then((m) => m.gearTrainMotion),
 };
 
 export async function prepareRule(rule: Rule) {

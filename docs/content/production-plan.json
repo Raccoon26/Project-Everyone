@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "targets": {
+    "initialQuestionTarget": 1000,
     "question": 2000000,
     "unit": 100000,
     "example": 500000,
@@ -98,6 +99,17 @@
           "territory": "international",
           "prerequisite": "물질의 모양과 성질",
           "requires": []
+        },
+        {
+          "unit": "chemical-formula-composition",
+          "area": "원소·화합물",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "입자 모형, 혼합물과 구성 물질의 구분, 자연수의 곱셈",
+          "requires": [
+            "unit:particle-model-states@1",
+            "unit:mixture-classification@1"
+          ]
         }
       ]
     },
@@ -136,6 +148,22 @@
           "territory": "international",
           "prerequisite": "날짜·온도 기록 읽기",
           "requires": []
+        },
+        {
+          "unit": "rock-cycle-processes",
+          "area": "지질학",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "암석 관찰의 특징, 상태 변화, 침식과 퇴적의 기초",
+          "requires": ["unit:particle-model-states@1"]
+        },
+        {
+          "unit": "weather-station-measurement",
+          "area": "기상 관측",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "날씨 자료의 조건과 누락, 단위와 반복 측정",
+          "requires": ["unit:weather-record-patterns@1"]
         }
       ]
     },
@@ -177,6 +205,25 @@
           "territory": "international",
           "prerequisite": "힘과 방향, 움직임",
           "requires": []
+        },
+        {
+          "unit": "materials-selection-tradeoffs",
+          "area": "재료공학",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "재료 성질의 관찰, 힘과 구조, 교육용 모형의 한계",
+          "requires": [
+            "unit:structural-load-path@1",
+            "unit:mixture-classification@1"
+          ]
+        },
+        {
+          "unit": "mechanical-system-energy-balance",
+          "area": "기계 시스템",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "운동 전달과 기어 관계, 일과 에너지, 효율의 정의",
+          "requires": ["unit:mechanism-motion-transfer@1"]
         }
       ]
     },
@@ -290,6 +337,22 @@
           "territory": "international",
           "prerequisite": "듣는 소리와 문자의 구분",
           "requires": []
+        },
+        {
+          "unit": "word-morpheme-analysis",
+          "area": "형태론",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "단어와 의미, 형태가 반복되는 예 비교",
+          "requires": []
+        },
+        {
+          "unit": "phonological-context-variation",
+          "area": "음운론",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "음소와 최소 대립쌍, 언어 변종 및 발음 환경",
+          "requires": ["unit:speech-sound-contrast@1"]
         }
       ]
     },
@@ -305,6 +368,22 @@
           "territory": "international",
           "prerequisite": "주장과 이유 구별",
           "requires": []
+        },
+        {
+          "unit": "literary-narrative-perspective",
+          "area": "문학·서사",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "글의 등장인물과 말하는 사람 구별, 근거가 되는 문장 찾기",
+          "requires": []
+        },
+        {
+          "unit": "ethical-reasoning-tradeoffs",
+          "area": "윤리적 논증",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "주장과 근거, 사실 확인, 영향과 가치의 구별",
+          "requires": ["unit:argument-premise-conclusion@1"]
         }
       ]
     },
@@ -341,6 +420,22 @@
           "territory": "international",
           "prerequisite": "비율과 지수",
           "requires": []
+        },
+        {
+          "unit": "opportunity-cost-choices",
+          "area": "경제학 기초",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "제한된 시간과 자원, 대안 비교",
+          "requires": []
+        },
+        {
+          "unit": "real-nominal-value-comparison",
+          "area": "거시경제 통계",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "가격지수, 가중치, 시간에 따른 비율 비교",
+          "requires": ["unit:aggregate-price-index@1"]
         }
       ]
     },
@@ -362,6 +457,25 @@
           "territory": "international",
           "prerequisite": "역할과 의사소통",
           "requires": []
+        },
+        {
+          "unit": "inventory-flow-records",
+          "area": "운영·재고",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "입고·출고와 덧셈·뺄셈, 수량 기록",
+          "requires": []
+        },
+        {
+          "unit": "project-scope-change-evaluation",
+          "area": "프로젝트 관리",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "역할과 책임, 일정 의존성, 처리량과 범위 기준",
+          "requires": [
+            "unit:team-role-coordination@1",
+            "unit:workflow-bottleneck-throughput@1"
+          ]
         }
       ]
     },
@@ -562,6 +676,17 @@
           "territory": "JP",
           "prerequisite": "시험 안내서의 개정과 적용 범위",
           "requires": []
+        },
+        {
+          "unit": "performance-rubric-evidence",
+          "area": "실기 평가와 근거",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "시험 목표·안내서 적용 범위, 평가 목표와 배점의 정렬",
+          "requires": [
+            "unit:qualification-document-reading@1",
+            "unit:assessment-blueprint-alignment@1"
+          ]
         }
       ]
     }

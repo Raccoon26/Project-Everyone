@@ -90,6 +90,29 @@ export function editorialDatabase(file: string, register: Registry) {
       (db.prepare("SELECT body FROM controls WHERE slot=1").get() as RecordRow)
         .body,
     ) as EditorialControls;
+  function targetControls<
+    K extends "sources" | "rights" | "reviews" | "approvals",
+  >(field: K, key: ContentKey): EditorialControls[K] {
+    const rows = db
+      .prepare(
+        `SELECT value FROM controls,json_each(controls.body,'$.${field}')
+      WHERE slot=1 AND json_extract(value,'$.target.id')=? AND json_extract(value,'$.target.revision')=?
+      ORDER BY CAST(json_each.key AS INTEGER)`,
+      )
+      .all(key.id, key.revision);
+    return rows.map((row) =>
+      JSON.parse(String(row.value)),
+    ) as EditorialControls[K];
+  }
+  const withdrawn = (key: ContentKey) =>
+    Boolean(
+      db
+        .prepare(
+          `SELECT 1 FROM controls,json_each(controls.body,'$.tombstones') WHERE slot=1
+    AND json_extract(value,'$.id')=? AND (json_extract(value,'$.revision') IS NULL OR json_extract(value,'$.revision')=?) LIMIT 1`,
+        )
+        .get(key.id, key.revision),
+    );
   const read = (key: ContentKey) => {
     const row = db
       .prepare("SELECT body FROM records WHERE id=? AND revision=?")
@@ -260,6 +283,8 @@ export function editorialDatabase(file: string, register: Registry) {
     write,
     registry,
     controls,
+    targetControls,
+    withdrawn,
     updateControls: (data: Registry) =>
       putControls.run(canonical({ ...data, records: undefined })),
     select,

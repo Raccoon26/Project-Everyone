@@ -70,6 +70,7 @@ const plan = JSON.parse(
 ) as {
   schemaVersion: number;
   targets: {
+    initialQuestionTarget: number;
     question: number;
     unit: number;
     example: number;
@@ -81,6 +82,12 @@ const plan = JSON.parse(
 };
 assert.equal(ledger.schemaVersion, 1);
 assert.equal(plan.schemaVersion, 1);
+assert.ok(
+  Number.isSafeInteger(plan.targets.initialQuestionTarget) &&
+    plan.targets.initialQuestionTarget > 0 &&
+    plan.targets.initialQuestionTarget <= plan.targets.question,
+  "Invalid initial production target",
+);
 const { registry } = await readWorkspace();
 const disciplines = registry.records.filter((row) => row.kind === "discipline");
 const known = new Set(disciplines.map((row) => row.id));
@@ -374,6 +381,14 @@ try {
     schemaVersion: 1,
     asOf: new Date().toISOString().slice(0, 10),
     lastCompleted,
+    initialProduction: {
+      questionTarget: plan.targets.initialQuestionTarget,
+      remainingQuestions: Math.max(
+        0,
+        plan.targets.initialQuestionTarget - totals.question,
+      ),
+      targetReached: totals.question >= plan.targets.initialQuestionTarget,
+    },
     segment:
       milestone === null
         ? "complete"

@@ -96,6 +96,17 @@ const deny = () => {
   throw new EditorialError("FORBIDDEN", 403);
 };
 const equalKey = (a: ContentKey, b: ContentKey) => identity(a) === identity(b);
+function hasAnswerExplanation(
+  row: ContentRecord,
+  find: (key: ContentKey) => ContentRecord | undefined,
+) {
+  const answer = row.links.find((link) => link.role === "answer")?.target;
+  return Boolean(
+    answer &&
+    (row.links.some((link) => link.role === "solution") ||
+      find(answer)?.links.some((link) => link.role === "explanation")),
+  );
+}
 
 export async function editorialWorkspace(
   directory: string,
@@ -140,16 +151,14 @@ export async function editorialWorkspace(
   function detail(grant: Grant, key: ContentKey) {
     const row = db.read(key);
     if (!row) throw new EditorialError("REVISION_UNAVAILABLE", 404);
-    const controls = db.controls();
-    const exact = (item: { target: ContentKey }) => equalKey(item.target, key);
-    const reviews = controls.reviews
-      .filter(exact)
+    const reviews = db
+      .targetControls("reviews", key)
       .map(({ actor, ...review }) => ({
         ...review,
         own: actor === grant.actor,
       }));
-    const approvals = controls.approvals
-      .filter(exact)
+    const approvals = db
+      .targetControls("approvals", key)
       .map(({ actor, ...approval }) => ({
         ...approval,
         own: actor === grant.actor,
@@ -159,8 +168,8 @@ export async function editorialWorkspace(
       fingerprint: fingerprint(row),
       reviews,
       approvals,
-      sources: controls.sources.filter(exact),
-      rights: controls.rights.filter(exact),
+      sources: db.targetControls("sources", key),
+      rights: db.targetControls("rights", key),
       history: db.history(row.id, Number.MAX_SAFE_INTEGER),
     };
   }
@@ -363,14 +372,7 @@ export async function editorialWorkspace(
     }
     for (const row of changed) {
       if (row.kind !== "question" || !row.data.practice) continue;
-      const answer = row.links.find((link) => link.role === "answer")?.target;
-      const solution =
-        row.links.some((link) => link.role === "solution") ||
-        (answer &&
-          exact
-            .get(identity(answer))
-            ?.links.some((link) => link.role === "explanation"));
-      if (!answer || !solution)
+      if (!hasAnswerExplanation(row, (key) => exact.get(identity(key))))
         invalid.push(
           contentIssue(
             "ANSWER_EXPLANATION_REQUIRED",
@@ -396,9 +398,47 @@ export async function editorialWorkspace(
     };
   }
 
+  // Submitting an already validated draft changes only its state. No review,
+  // approval, provenance, reference, or publication data is modified.
+  function submit(
+    grant: Grant,
+    command: Extract<Change, { action: "submit" }>,
+  ) {
+    const row = db.read(command.target);
+    if (!row || db.withdrawn(command.target))
+      throw new EditorialError("REVISION_UNAVAILABLE", 404);
+    if (fingerprint(row) !== command.fingerprint)
+      throw new EditorialError("REVISION_CHANGED");
+    if (row.author !== grant.actor) deny();
+    if (row.state !== "DRAFT")
+      throw new EditorialError("NEW_REVISION_REQUIRED");
+    if (!lifecycle[row.state].includes("IN_REVIEW"))
+      throw new EditorialError("STATE_TRANSITION");
+    if (row.purpose === "listing")
+      throw new ContentError([
+        contentIssue(
+          "LISTING_CONTRACT",
+          "slug",
+          "Use a stable normalized slug and a distinct draft-state listing for navigation only",
+          row,
+        ),
+      ]);
+    if (
+      row.kind === "question" &&
+      row.data.practice &&
+      permitted(row) &&
+      !hasAnswerExplanation(row, db.read)
+    )
+      throw new EditorialError("ANSWER_EXPLANATION_REQUIRED", 422);
+    return { ...row, state: "IN_REVIEW" as const };
+  }
+
   function revision(
     grant: Grant,
-    command: Extract<Change, { target: ContentKey }>,
+    command: Exclude<
+      Extract<Change, { target: ContentKey }>,
+      Extract<Change, { action: "submit" }>
+    >,
     day: string,
     before: Registry,
   ) {
@@ -417,26 +457,6 @@ export async function editorialWorkspace(
       before.records[index] = { ...row, state };
     };
     switch (command.action) {
-      case "submit": {
-        if (!own) deny();
-        if (row.state !== "DRAFT")
-          throw new EditorialError("NEW_REVISION_REQUIRED");
-        if (row.kind === "question" && row.data.practice && permitted(row)) {
-          const answer = row.links.find(
-            (link) => link.role === "answer",
-          )?.target;
-          const solution =
-            row.links.some((link) => link.role === "solution") ||
-            (answer &&
-              before.records
-                .find((item) => equalKey(item, answer))
-                ?.links.some((link) => link.role === "explanation"));
-          if (!answer || !solution)
-            throw new EditorialError("ANSWER_EXPLANATION_REQUIRED", 422);
-        }
-        transition("IN_REVIEW");
-        break;
-      }
       case "verify-rights": {
         if (own) deny();
         if (
@@ -660,12 +680,15 @@ export async function editorialWorkspace(
           });
           return result;
         }
-        const result = revision(grant, command, day, db.registry());
+        const result =
+          command.action === "submit"
+            ? { row: submit(grant, command), next: undefined }
+            : revision(grant, command, day, db.registry());
         if (command.action === "withdraw") {
           db.audit(grant, { ...description, result: "started" });
           await recordWithdrawals(
             releaseRoot,
-            result.next.tombstones,
+            result.next!.tombstones,
             options.channel,
           );
         }
@@ -682,7 +705,7 @@ export async function editorialWorkspace(
         };
         db.transaction(() => {
           db.write(result.row);
-          db.updateControls(result.next);
+          if (result.next) db.updateControls(result.next);
           db.audit(grant, { ...description, result: "committed" });
           db.saveReceipt(grant.actor, id, request, outcome);
         });

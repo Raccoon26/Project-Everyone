@@ -11,6 +11,17 @@ import {
 import { normalizeLabel } from "../../packages/content-schema/src/questions.ts";
 import type { ListQuery } from "../../packages/content-schema/src/editorial.ts";
 
+export function numericQuestionShape(row: ContentRecord) {
+  return sha256(
+    canonical([
+      row.locale,
+      row.disciplines.slice().sort(),
+      row.data.type,
+      normalizeLabel(String(row.data.prompt)).replace(/\p{N}+/gu, "#"),
+    ]),
+  );
+}
+
 function matches(row: ContentRecord, query?: ListQuery) {
   if (!query) return true;
   const { kind, state, locale, discipline, territory, level, curriculum, q } =
@@ -162,14 +173,7 @@ export function editorialStatistics(
       continue;
     if (row.kind === "question") {
       authored.questionIdentities++;
-      const shape = sha256(
-        canonical([
-          row.locale,
-          row.disciplines.slice().sort(),
-          row.data.type,
-          normalizeLabel(String(row.data.prompt)).replace(/\p{N}+/gu, "#"),
-        ]),
-      );
+      const shape = numericQuestionShape(row);
       const old = themes.get(shape);
       if (old) {
         summary.duplicateCandidateCount++;

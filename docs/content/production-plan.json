@@ -151,6 +151,17 @@
           "territory": "international",
           "prerequisite": "낮과 밤 관찰",
           "requires": []
+        },
+        {
+          "unit": "solar-system-orbit-comparison",
+          "area": "행성과 태양계",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "지구 자전과 태양 둘레 운동, 달의 관측",
+          "requires": [
+            "unit:star-day-night-pattern@1",
+            "unit:lunar-phase-observation@1"
+          ]
         }
       ]
     },
@@ -242,6 +253,22 @@
           "territory": "international",
           "prerequisite": "질문과 부탁 구분",
           "requires": []
+        },
+        {
+          "unit": "french-greetings-introductions",
+          "area": "프랑스어 의사소통",
+          "level": 1,
+          "territory": "international",
+          "prerequisite": "인사와 자기소개, 글자와 소리의 구분",
+          "requires": []
+        },
+        {
+          "unit": "japanese-particles-place-action",
+          "area": "일본어 문법",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "일본어 문장 표현, 활동이나 이동을 나타내는 말",
+          "requires": ["unit:japanese-register@1"]
         }
       ]
     },
@@ -356,6 +383,14 @@
           "territory": "international",
           "prerequisite": "법 문서의 출처 확인, 전문 검토 필요",
           "requires": ["unit:legal-document-source-scope@1"]
+        },
+        {
+          "unit": "legal-revision-date-reading",
+          "area": "법령 개정과 적용 시점",
+          "level": 6,
+          "territory": "JP",
+          "prerequisite": "1차·2차 법률 출처, 문서 관할, 공포일·시행일 및 개정 이력, 전문 검토 필요",
+          "requires": ["unit:legal-primary-secondary-source@1"]
         }
       ]
     },
@@ -377,6 +412,14 @@
           "territory": "international",
           "prerequisite": "관찰 자료와 인과 주장 구분, 전문 검토 필요",
           "requires": ["unit:health-information-source-check@1"]
+        },
+        {
+          "unit": "health-research-outcome-measurement",
+          "area": "보건 연구 방법",
+          "level": 7,
+          "territory": "international",
+          "prerequisite": "관찰·인과 구별, 지표와 분모, 측정 오차, 전문 검토 필요",
+          "requires": ["unit:public-health-observation-evidence@1"]
         }
       ]
     },
@@ -392,6 +435,14 @@
           "territory": "international",
           "prerequisite": "반복과 박자 느끼기",
           "requires": []
+        },
+        {
+          "unit": "shape-balance-visual-composition",
+          "area": "시각 구성",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "모양과 위치, 명도와 대비",
+          "requires": ["unit:value-and-contrast@1"]
         }
       ]
     },
@@ -413,6 +464,17 @@
           "territory": "international",
           "prerequisite": "물건 분류와 정리",
           "requires": []
+        },
+        {
+          "unit": "shared-space-task-planning",
+          "area": "공동 생활",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "물건 챙기기와 정리, 일상 순서, 다른 사람의 필요",
+          "requires": [
+            "unit:personal-item-planning@1",
+            "unit:daily-schedule-sequence@1"
+          ]
         }
       ]
     },

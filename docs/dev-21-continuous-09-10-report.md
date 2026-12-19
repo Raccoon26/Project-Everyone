@@ -58,3 +58,5 @@
 배치 01~10 전체의 정확한 개정, 원본 해시, 누적 문항 중복 및 비승인 공개 차단 검사를 통과했다. 단위 테스트 268개 통과, Windows 심볼릭 링크 권한 예외 1개 건너뜀. 일시 중지할 때 진행 중인 브라우저 검사를 중단하고 재개 시 동일 검사 전체를 다시 실행했다. Chromium·Firefox·WebKit 372개 통과, Chromium 전용 조건 12개 건너뜀(4.8분). TypeScript, ESLint, Prettier, 다국어·콘텐츠·제작 대장·저장소·비밀 패턴 검사, DESIGN-01C 153파일과 SHA-256 152항목을 확인했다. 기존 제품 빌드 HTML 287개, 파일 334개에서 링크와 리소스 참조 25,360개를 검사했고 신규 비공개 단원 식별자가 포함되지 않았다. 동결 설치와 전체 `pnpm verify`는 Foundation CI에서 확인한다.
 
 2026-12-19 16:38 JST 재개 후 종료된 검사의 내부 임시 디렉터리를 확인했다. 임시 파일 186개(논리 길이 3,231,551 B)를 E: 휴지통으로 이동했고 검증 로그와 실제 원고·편집 DB를 보존했다. 배치 09~10 최초 E: 여유 공간은 2,487,568,015,360 B, 중단 전후 외부 활동이 포함된 현재 정리 직후 여유 공간은 2,487,561,392,128 B였다. 전체 디스크 변화를 제작 파일 차이로 간주하지 않는다. 시스템 전체 쓰기와 물리 파일 할당 크기는 별도 계측하지 못했다.
+
+PR [#30](https://github.com/Raccoon26/Project-Everyone/pull/30)의 구현 커밋 `2cd9e8b23b26bca6b49a9a30e046a3c115f868c6`은 [Foundation CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50460927567) 성공 후 정상 병합됐다. main `8a559c81d8edfdec1e53f4ee4a5fe747f8b08a4a`의 [Foundation CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50461753464) 성공과 로컬 main 동기화를 확인했다.

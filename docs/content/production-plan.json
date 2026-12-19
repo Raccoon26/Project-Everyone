@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "question": 2000000,
+    "unit": 100000,
+    "example": 500000,
+    "questionGenerator": 10000,
+    "experiment": 1000,
+    "questionMilestones": [500000, 1000000, 1500000, 2000000]
+  },
+  "fields": [
+    {
+      "discipline": "discipline:01",
+      "foundation": "percentage-base",
+      "foundationArea": "비와 비율",
+      "next": [
+        {
+          "unit": "addition-number-bonds",
+          "area": "수와 연산",
+          "level": 1,
+          "territory": "KR",
+          "prerequisite": "수와 사물의 개수 대응",
+          "requires": []
+        },
+        {
+          "unit": "linear-equation-balance",
+          "area": "대수학",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "등호와 사칙연산",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:02",
+      "foundation": "median-and-tail",
+      "foundationArea": "기술통계",
+      "next": [
+        {
+          "unit": "chance-sample-space",
+          "area": "확률과 추론",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "가능한 경우 세기",
+          "requires": []
+        },
+        {
+          "unit": "sampling-and-variation",
+          "area": "표본 추론",
+          "level": 4,
+          "territory": "NZ",
+          "prerequisite": "표본과 중앙값",
+          "requires": ["unit:median-and-tail@1"]
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:03",
+      "foundation": "motion-distance-time",
+      "foundationArea": "운동학",
+      "next": [
+        {
+          "unit": "light-shadow-shapes",
+          "area": "빛과 그림자",
+          "level": 1,
+          "territory": "international",
+          "prerequisite": "빛과 물체 관찰",
+          "requires": []
+        },
+        {
+          "unit": "force-motion-change",
+          "area": "역학",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "속력과 방향",
+          "requires": ["unit:motion-distance-time@1"]
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:04",
+      "foundation": "particle-model-states",
+      "foundationArea": "물질의 상태",
+      "next": [
+        {
+          "unit": "mixture-classification",
+          "area": "혼합물",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "물질의 모양과 성질",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:05",
+      "foundation": "population-habitat",
+      "foundationArea": "생태",
+      "next": [
+        {
+          "unit": "plant-parts-observation",
+          "area": "생물의 구조",
+          "level": 1,
+          "territory": "international",
+          "prerequisite": "식물 관찰과 비교",
+          "requires": []
+        },
+        {
+          "unit": "cell-structure-functions",
+          "area": "세포생물학",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "생물이 여러 구조로 이루어짐",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:06",
+      "foundation": "map-scale-distance",
+      "foundationArea": "지도 읽기",
+      "next": [
+        {
+          "unit": "weather-record-patterns",
+          "area": "기상",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "날짜·온도 기록 읽기",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:07",
+      "foundation": "lunar-phase-observation",
+      "foundationArea": "관측 천문학",
+      "next": [
+        {
+          "unit": "star-day-night-pattern",
+          "area": "지구 자전과 하늘",
+          "level": 1,
+          "territory": "international",
+          "prerequisite": "낮과 밤 관찰",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:08",
+      "foundation": "structural-load-path",
+      "foundationArea": "구조 설계",
+      "next": [
+        {
+          "unit": "mechanism-motion-transfer",
+          "area": "기계공학",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "힘과 방향, 움직임",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:09",
+      "foundation": "binary-search-interval",
+      "foundationArea": "탐색 알고리즘",
+      "next": [
+        {
+          "unit": "program-sequence-branch",
+          "area": "프로그래밍",
+          "level": 2,
+          "territory": "international",
+          "prerequisite": "순서, 조건 표현",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:10",
+      "foundation": "japanese-register",
+      "foundationArea": "일본어 표현",
+      "next": [
+        {
+          "unit": "english-classroom-requests",
+          "area": "영어 의사소통",
+          "level": 1,
+          "territory": "international",
+          "prerequisite": "질문과 부탁 구분",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:11",
+      "foundation": "contextual-implicature",
+      "foundationArea": "화용론",
+      "first": {
+        "level": 5,
+        "territory": "international",
+        "prerequisite": "문장 의미와 화자·청자·상황",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "speech-sound-contrast",
+          "area": "음성학",
+          "level": 3,
+          "territory": "international",
+          "prerequisite": "듣는 소리와 문자의 구분",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:12",
+      "foundation": "historical-evidence",
+      "foundationArea": "역사 자료",
+      "next": [
+        {
+          "unit": "argument-premise-conclusion",
+          "area": "철학·논증",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "주장과 이유 구별",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:13",
+      "foundation": "survey-sampling",
+      "foundationArea": "사회 조사",
+      "next": [
+        {
+          "unit": "community-rules-context",
+          "area": "사회학",
+          "level": 2,
+          "territory": "KR",
+          "prerequisite": "공동 활동과 규칙",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:14",
+      "foundation": "opportunity-cost-choice",
+      "foundationArea": "기초 미시경제",
+      "first": {
+        "level": 4,
+        "territory": "international",
+        "prerequisite": "제한된 시간·자원과 대안 비교",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "aggregate-price-index",
+          "area": "거시경제",
+          "level": 5,
+          "territory": "international",
+          "prerequisite": "비율과 지수",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:15",
+      "foundation": "workflow-bottleneck-throughput",
+      "foundationArea": "업무 흐름",
+      "first": {
+        "level": 5,
+        "territory": "international",
+        "prerequisite": "작업 순서, 단위 시간당 처리량",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "team-role-coordination",
+          "area": "조직 관리",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "역할과 의사소통",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:16",
+      "foundation": "legal-document-source-scope",
+      "foundationArea": "법적 문서 읽기",
+      "first": {
+        "level": 5,
+        "territory": "JP",
+        "prerequisite": "문서 발행기관·날짜·적용 지역 구별, 전문 검토 필요",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "legal-primary-secondary-source",
+          "area": "법학의 기초",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "법 문서의 출처 확인, 전문 검토 필요",
+          "requires": ["unit:legal-document-source-scope@1"]
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:17",
+      "foundation": "health-information-source-check",
+      "foundationArea": "보건 정보 읽기",
+      "first": {
+        "level": 5,
+        "territory": "international",
+        "prerequisite": "주장·근거·출처 구분, 전문 검토 필요",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "public-health-observation-evidence",
+          "area": "공중보건",
+          "level": 6,
+          "territory": "international",
+          "prerequisite": "관찰 자료와 인과 주장 구분, 전문 검토 필요",
+          "requires": ["unit:health-information-source-check@1"]
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:18",
+      "foundation": "value-and-contrast",
+      "foundationArea": "기초 시각 표현",
+      "next": [
+        {
+          "unit": "rhythm-beat-pattern",
+          "area": "음악",
+          "level": 1,
+          "territory": "international",
+          "prerequisite": "반복과 박자 느끼기",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:19",
+      "foundation": "daily-schedule-sequence",
+      "foundationArea": "일상 일정 관리",
+      "first": {
+        "level": 2,
+        "territory": "international",
+        "prerequisite": "시간 읽기와 순서 비교",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "personal-item-planning",
+          "area": "생활 기술",
+          "level": 0,
+          "territory": "international",
+          "prerequisite": "물건 분류와 정리",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:20",
+      "foundation": "work-handover",
+      "foundationArea": "업무 인수인계",
+      "next": [
+        {
+          "unit": "career-task-evidence",
+          "area": "진로 탐색",
+          "level": 4,
+          "territory": "international",
+          "prerequisite": "활동과 역할 설명",
+          "requires": []
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:21",
+      "foundation": "formative-feedback-evidence",
+      "foundationArea": "형성평가",
+      "first": {
+        "level": 5,
+        "territory": "international",
+        "prerequisite": "학습 목표와 관찰 가능한 근거",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "instructional-sequence-prerequisites",
+          "area": "교육과정",
+          "level": 6,
+          "territory": "NZ",
+          "prerequisite": "목표와 선수 관계",
+          "requires": ["unit:formative-feedback-evidence@1"]
+        }
+      ]
+    },
+    {
+      "discipline": "discipline:22",
+      "foundation": "assessment-blueprint-alignment",
+      "foundationArea": "자체 연습 설계",
+      "first": {
+        "level": 4,
+        "territory": "international",
+        "prerequisite": "문제와 평가 목표 구분",
+        "requires": []
+      },
+      "next": [
+        {
+          "unit": "qualification-document-reading",
+          "area": "자격 체계",
+          "level": 5,
+          "territory": "JP",
+          "prerequisite": "시험 안내서의 개정과 적용 범위",
+          "requires": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+import assert from "node:assert/strict";
+import { readFile, writeFile, rename } from "node:fs/promises";
+import { DatabaseSync } from "node:sqlite";
+import { parseArgs } from "node:util";
+import {
+  fingerprint,
+  sha256,
+} from "../packages/content-schema/src/canonical.ts";
+import { change } from "../packages/content-schema/src/editorial.ts";
+import {
+  recordSchema,
+  type ContentRecord,
+} from "../packages/content-schema/src/model.ts";
+import { readWorkspace } from "./content-input.ts";
+
+type Candidate = {
+  unit: string;
+  area: string;
+  level: number;
+  territory: string;
+  prerequisite: string;
+  requires: string[];
+};
+type FieldPlan = {
+  discipline: string;
+  foundation: string;
+  foundationArea: string;
+  first?: Omit<Candidate, "unit" | "area">;
+  next: Candidate[];
+};
+type RankedCandidate = Candidate & {
+  discipline: string;
+  title: string;
+  currentUnits: number;
+  currentQuestions: number;
+  areaUnits: number;
+  fieldLevelUnits: number;
+  globalLevelUnits: number;
+  fieldTerritorialMappings: number;
+  territorialMappings: number;
+  priorityIndex: number;
+};
+type Ledger = {
+  schemaVersion: number;
+  batches: {
+    id: string;
+    sha256: string;
+    rows: { discipline: string; records: number }[];
+  }[];
+  planning?: unknown;
+};
+const { values } = parseArgs({
+  options: { save: { type: "boolean" }, size: { type: "string" } },
+});
+const size = Number(values.size ?? 2);
+assert.ok(Number.isSafeInteger(size) && size > 0);
+const root = ".content-store/dev21";
+const ledgerPath = "docs/content/production-ledger.json";
+const ledger = JSON.parse(await readFile(ledgerPath, "utf8")) as Ledger;
+const plan = JSON.parse(
+  await readFile("docs/content/production-plan.json", "utf8"),
+) as {
+  schemaVersion: number;
+  targets: {
+    question: number;
+    unit: number;
+    example: number;
+    questionGenerator: number;
+    experiment: number;
+    questionMilestones: number[];
+  };
+  fields: FieldPlan[];
+};
+assert.equal(ledger.schemaVersion, 1);
+assert.equal(plan.schemaVersion, 1);
+const { registry } = await readWorkspace();
+const disciplines = registry.records.filter((row) => row.kind === "discipline");
+const known = new Set(disciplines.map((row) => row.id));
+assert.equal(
+  new Set(plan.fields.map((field) => field.discipline)).size,
+  plan.fields.length,
+);
+assert.ok(plan.fields.every((field) => known.has(field.discipline)));
+const fields = new Map(plan.fields.map((field) => [field.discipline, field]));
+const unitAreas = new Map<string, string>();
+const plannedIds = new Set<string>();
+for (const field of plan.fields) {
+  for (const candidate of [
+    { unit: field.foundation, area: field.foundationArea },
+    ...field.next,
+  ]) {
+    assert.match(candidate.unit, /^[a-z0-9][a-z0-9-]+$/u);
+    const id = "unit:" + candidate.unit;
+    assert.ok(!plannedIds.has(id), "Duplicate planned unit " + id);
+    plannedIds.add(id);
+    unitAreas.set(id, candidate.area);
+  }
+}
+
+const kinds = [
+  "course",
+  "unit",
+  "concept",
+  "explanation",
+  "question",
+  "example",
+  "questionGenerator",
+  "translation",
+  "experiment",
+] as const;
+type CountKind = (typeof kinds)[number];
+const totals = Object.fromEntries(kinds.map((kind) => [kind, 0])) as Record<
+  CountKind,
+  number
+>;
+const blank = () => Array<number>(10).fill(0);
+const coverage = disciplines.map((discipline) => ({
+  discipline: discipline.id,
+  title: discipline.title,
+  records: 0,
+  units: 0,
+  questions: 0,
+  levels: blank(),
+  questionLevels: blank(),
+  areas: {} as Record<string, number>,
+  territories: {} as Record<string, number>,
+}));
+const byField = new Map(coverage.map((row) => [row.discipline, row]));
+const levels = blank(),
+  questionLevels = blank();
+const territories: Record<string, number> = {};
+const states: Record<string, number> = {};
+let exactRecords = 0,
+  structuredVisuals = 0;
+const db = new DatabaseSync(".content-store/dev20-authoring/editorial.sqlite", {
+  readOnly: true,
+});
+try {
+  const stored = db.prepare(
+    "SELECT body FROM records WHERE id=? AND revision=?",
+  );
+  for (const entry of ledger.batches) {
+    assert.match(entry.id, /^dev21-batch-\d{2,}$/u);
+    const bytes = await readFile(
+      `${root}/${entry.id.slice(6)}/registration.json`,
+    );
+    assert.ok(bytes.length <= 4 * 1024 * 1024);
+    assert.equal(sha256(bytes), entry.sha256, entry.id);
+    const batch = change.parse({
+      ...JSON.parse(bytes.toString("utf8")),
+      action: "batch",
+      reason: "Production inventory",
+      dryRun: true,
+    });
+    assert.equal(batch.action, "batch");
+    assert.equal(
+      batch.records.length,
+      entry.rows.reduce((sum, row) => sum + row.records, 0),
+    );
+    for (const input of batch.records) {
+      const raw = recordSchema.parse(input);
+      const found = stored.get(raw.id, raw.revision);
+      assert.ok(found, "Missing registered " + raw.id);
+      const actual = JSON.parse(String(found.body)) as ContentRecord;
+      assert.equal(fingerprint(actual), fingerprint(raw), raw.id);
+      assert.equal(actual.origin, "authored");
+      states[actual.state] = (states[actual.state] ?? 0) + 1;
+      exactRecords++;
+      for (const id of actual.disciplines) {
+        const coverageRow = byField.get(id);
+        if (coverageRow) coverageRow.records++;
+      }
+    }
+  }
+  const actualCount = db
+    .prepare(
+      "SELECT COUNT(*) n FROM records WHERE json_extract(body,'$.origin')='authored' AND json_extract(body,'$.purpose')='learning'",
+    )
+    .get();
+  assert.equal(
+    Number(actualCount?.n),
+    exactRecords,
+    "Reconcile registered learning revisions with the ledger before selecting a new batch",
+  );
+  const latest =
+    db.prepare(`SELECT body FROM records r WHERE json_extract(r.body,'$.origin')='authored'
+    AND json_extract(r.body,'$.purpose')='learning'
+    AND NOT EXISTS (SELECT 1 FROM records n WHERE n.id=r.id AND n.revision>r.revision)
+    AND r.state NOT IN ('ARCHIVED','WITHDRAWN','DEPRECATED') ORDER BY r.id`);
+  for (const entry of latest.iterate()) {
+    const row = JSON.parse(String(entry.body)) as ContentRecord;
+    if (Object.hasOwn(totals, row.kind)) totals[row.kind as CountKind]++;
+    if (
+      (row.kind === "chart" && row.data.plot) ||
+      (["diagram", "map"].includes(row.kind) && row.data.drawing)
+    )
+      structuredVisuals++;
+    const level = Number(
+      row.kind === "question"
+        ? (row.data.practice as { level?: number } | undefined)?.level
+        : row.data.level,
+    );
+    const validLevel = Number.isInteger(level) && level >= 0 && level <= 9;
+    if (row.kind === "unit" && validLevel)
+      levels[level] = (levels[level] ?? 0) + 1;
+    if (row.kind === "question" && validLevel)
+      questionLevels[level] = (questionLevels[level] ?? 0) + 1;
+    const territory =
+      row.scope.kind === "international"
+        ? "international"
+        : row.scope.kind === "subdivision"
+          ? row.scope.subdivision
+          : row.scope.country;
+    if (row.kind === "curriculumMapping")
+      territories[territory] = (territories[territory] ?? 0) + 1;
+    for (const discipline of row.disciplines) {
+      const item = byField.get(discipline);
+      if (!item) continue;
+      if (row.kind === "unit") {
+        item.units++;
+        if (validLevel) item.levels[level] = (item.levels[level] ?? 0) + 1;
+        const area = unitAreas.get(row.id) ?? "분류 검토 대기";
+        item.areas[area] = (item.areas[area] ?? 0) + 1;
+      }
+      if (row.kind === "question") {
+        item.questions++;
+        if (validLevel)
+          item.questionLevels[level] = (item.questionLevels[level] ?? 0) + 1;
+      }
+      if (row.kind === "curriculumMapping")
+        item.territories[territory] = (item.territories[territory] ?? 0) + 1;
+    }
+  }
+  const unit = db.prepare(
+    "SELECT 1 FROM records WHERE id=? AND revision=? AND state NOT IN ('ARCHIVED','WITHDRAWN','DEPRECATED')",
+  );
+  const knownUnit = db.prepare("SELECT 1 FROM records WHERE id=? LIMIT 1");
+  const exists = (id: string) => Boolean(knownUnit.get("unit:" + id));
+  const ready: RankedCandidate[] = [];
+  const waiting: (RankedCandidate & { missing: string[] })[] = [];
+  for (const [index, field] of plan.fields.entries()) {
+    const stat = byField.get(field.discipline)!;
+    const first = field.first && {
+      ...field.first,
+      unit: field.foundation,
+      area: field.foundationArea,
+    };
+    const candidates = [...(first ? [first] : []), ...field.next];
+    for (const candidate of candidates) {
+      assert.ok(
+        Number.isInteger(candidate.level) &&
+          candidate.level >= 0 &&
+          candidate.level <= 9,
+      );
+      if (exists(candidate.unit)) continue;
+      const missing = candidate.requires.filter((key) => {
+        const [id, revision] = key.split("@");
+        assert.ok(id && revision, "Invalid prerequisite " + key);
+        return !unit.get(id, Number(revision));
+      });
+      if (first && candidate.unit !== first.unit && !exists(first.unit))
+        missing.push("unit:" + first.unit + "@1");
+      const choice = {
+        discipline: field.discipline,
+        title: stat.title,
+        ...candidate,
+        currentUnits: stat.units,
+        currentQuestions: stat.questions,
+        areaUnits: stat.areas[candidate.area] ?? 0,
+        fieldLevelUnits: stat.levels[candidate.level] ?? 0,
+        globalLevelUnits: levels[candidate.level] ?? 0,
+        fieldTerritorialMappings: stat.territories[candidate.territory] ?? 0,
+        territorialMappings: territories[candidate.territory] ?? 0,
+        priorityIndex: index,
+      };
+      if (missing.length) waiting.push({ ...choice, missing });
+      else ready.push(choice);
+    }
+  }
+  ready.sort(
+    (a, b) =>
+      a.currentUnits - b.currentUnits ||
+      // Complete the already-sequenced first coverage of every field, then use
+      // observed area, LEVEL and territory gaps to order extensions.
+      (a.currentUnits === 0 && b.currentUnits === 0
+        ? a.priorityIndex - b.priorityIndex
+        : 0) ||
+      a.areaUnits - b.areaUnits ||
+      a.fieldLevelUnits - b.fieldLevelUnits ||
+      a.globalLevelUnits - b.globalLevelUnits ||
+      a.fieldTerritorialMappings - b.fieldTerritorialMappings ||
+      a.territorialMappings - b.territorialMappings ||
+      a.currentQuestions - b.currentQuestions ||
+      a.priorityIndex - b.priorityIndex,
+  );
+  const next = [];
+  const selected = new Set<string>();
+  for (const candidate of ready) {
+    if (selected.has(candidate.discipline)) continue;
+    const { priorityIndex, ...rest } = candidate;
+    void priorityIndex;
+    selected.add(candidate.discipline);
+    next.push({
+      ...rest,
+      reason: `${candidate.title} 등록 단원 ${candidate.currentUnits}개·문항 ${candidate.currentQuestions}개, 하위 범위 ${candidate.areaUnits}개, 해당 LEVEL ${candidate.fieldLevelUnits}개(전체 ${candidate.globalLevelUnits}개), 지역 교육과정 후보 매핑 ${candidate.fieldTerritorialMappings}개(전체 ${candidate.territorialMappings}개). 선수 지식: ${candidate.prerequisite}.`,
+    });
+    if (next.length === size) break;
+  }
+  const milestone =
+    plan.targets.questionMilestones.find(
+      (target) => totals.question < target,
+    ) ?? null;
+  const lastCompleted = ledger.batches.at(-1)?.id ?? null;
+  const checkpoint = {
+    schemaVersion: 1,
+    asOf: new Date().toISOString().slice(0, 10),
+    lastCompleted,
+    segment:
+      milestone === null
+        ? "complete"
+        : plan.targets.questionMilestones.indexOf(milestone) + 1,
+    milestone,
+    remainingInSegment: milestone === null ? 0 : milestone - totals.question,
+    remaining: Object.fromEntries(
+      (
+        [
+          "question",
+          "unit",
+          "example",
+          "questionGenerator",
+          "experiment",
+        ] as const
+      ).map((kind) => [kind, Math.max(0, plan.targets[kind] - totals[kind])]),
+    ),
+    totals,
+    exactRecords,
+    structuredVisuals,
+    states,
+    levels,
+    questionLevels,
+    territories,
+    coverage,
+    nextBatch: lastCompleted
+      ? `dev21-batch-${String(Number(lastCompleted.slice(12)) + 1).padStart(2, "0")}`
+      : "dev21-batch-01",
+    next,
+    waitingForPrerequisites: waiting.map(({ unit, missing }) => ({
+      unit,
+      missing,
+    })),
+    needsPlanning: coverage
+      .filter(
+        (row) =>
+          !fields.has(row.discipline) ||
+          (!ready.some((c) => c.discipline === row.discipline) &&
+            !waiting.some((c) => c.discipline === row.discipline)),
+      )
+      .map((row) => row.discipline),
+  };
+  if (values.save) {
+    assert.ok(
+      next.length || milestone === null,
+      "Extend the educational plan for the next available areas before continuing",
+    );
+    const checkpointPath = `${root}/production-checkpoint.json`;
+    // The ledger references every bounded private input by SHA-256; retain
+    // those manifests in the checkpoint rather than duplicating private IDs.
+    const saved = {
+      ...checkpoint,
+      manifests: ledger.batches.map(({ id, sha256 }) => ({
+        id,
+        sha256,
+        path: `${root}/${id.slice(6)}/registration.json`,
+      })),
+    };
+    await writeFile(
+      checkpointPath + ".tmp",
+      JSON.stringify(saved, null, 2) + "\n",
+    );
+    await rename(checkpointPath + ".tmp", checkpointPath);
+    ledger.planning = checkpoint;
+    await writeFile(
+      ledgerPath + ".tmp",
+      JSON.stringify(ledger, null, 2) + "\n",
+    );
+    await rename(ledgerPath + ".tmp", ledgerPath);
+  }
+  console.log(JSON.stringify(checkpoint, null, 2));
+} finally {
+  db.close();
+}

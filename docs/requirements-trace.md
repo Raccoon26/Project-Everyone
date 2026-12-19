@@ -169,4 +169,5 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 11–13, 16 · [등록·재개·권리 계약](content/production.md#배치-등록과-재개) · [로컬 실무 검증](../tools/check-production.ts) · [검증과 미검토 범위](dev-21-report.md#검사와-남은-검토)
 - 배치 02 · [물리학·지구과학 원고 수량, 검산, 로컬 등록과 공개 차단](dev-21-batch-02-report.md) · [출처와 교육과정 개정 근거](content/production.md#배치-02-교육과정-근거와-로컬-원고)
 - 배치 03 · [화학·생명과학 원고 수량, 모형·표본 판단, 기존 배치 보존과 합산 중복 검증](dev-21-batch-03-report.md) · [공식 교육과정 후보](content/production.md#배치-03-교육과정-근거와-로컬-원고)
+- 배치 04 · [우주과학·공학 원고 수량, 방향·위상·평형 검산, 그림과 오프라인 실습 검증](dev-21-batch-04-report.md) · [제작 현황](content/production.md#배치-04-출처와-로컬-원고)
 - 14–15, 17–18 · [배치 실측·장기 목표·다음 위치](dev-21-report.md#실측과-다음-배치)

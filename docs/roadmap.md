@@ -57,4 +57,4 @@ DEV-19는 개정별 교과서와 학생용 시험지·공개 연습 정답지의
 
 DEV-20은 비공개 로컬 편집실, 배치 등록과 개정별 검토, 승인·후보·복구, 감사와 통계를 연결한다. 실제 운영 권한과 제작 단계의 검토 전제는 [편집실 계약](editorial.md)과 [DEV-20 보고서](dev-20-report.md)에 기록한다.
 
-DEV-21 배치 01~06은 18개 분야의 로컬 원고를 등록하고 독립 검토를 요청했다. 전체 제작은 진행 중이며 이후 배치마다 실제 등록 데이터에 기반한 자동 선정과 체크포인트 갱신을 수행한다. [배치 01](dev-21-report.md) · [배치 02](dev-21-batch-02-report.md) · [배치 03](dev-21-batch-03-report.md) · [배치 04](dev-21-batch-04-report.md) · [배치 05~06](dev-21-continuous-05-06-report.md) · [다음 시작 위치](content/production.md#연속-제작-자동-선정과-체크포인트)
+DEV-21 배치 01~08은 초기 22개 분야 전체의 첫 로컬 원고를 등록하고 독립 검토를 요청했다. 이후에는 하위 분야·LEVEL·지역별 공백과 선수 지식에 따라 범위를 확장하며 전체 제작이 계속된다. [배치 01](dev-21-report.md) · [배치 02](dev-21-batch-02-report.md) · [배치 03](dev-21-batch-03-report.md) · [배치 04](dev-21-batch-04-report.md) · [배치 05~06](dev-21-continuous-05-06-report.md) · [배치 07~08](dev-21-continuous-07-08-report.md) · [다음 시작 위치](content/production.md#연속-제작-자동-선정과-체크포인트)

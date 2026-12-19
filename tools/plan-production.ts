@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { readFile, writeFile, rename } from "node:fs/promises";
+import { lstat, readFile, realpath, writeFile, rename } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { resolve } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import {
@@ -12,6 +14,10 @@ import {
   type ContentRecord,
 } from "../packages/content-schema/src/model.ts";
 import { readWorkspace } from "./content-input.ts";
+import {
+  checkedDirectory,
+  checkedFile,
+} from "../packages/content-schema/src/snapshot.ts";
 
 type Candidate = {
   unit: string;
@@ -55,6 +61,7 @@ const { values } = parseArgs({
 const size = Number(values.size ?? 2);
 assert.ok(Number.isSafeInteger(size) && size > 0);
 const root = ".content-store/dev21";
+await checkedDirectory(root);
 const ledgerPath = "docs/content/production-ledger.json";
 const ledger = JSON.parse(await readFile(ledgerPath, "utf8")) as Ledger;
 const plan = JSON.parse(
@@ -84,9 +91,14 @@ assert.ok(plan.fields.every((field) => known.has(field.discipline)));
 const fields = new Map(plan.fields.map((field) => [field.discipline, field]));
 const unitAreas = new Map<string, string>();
 const plannedIds = new Set<string>();
+const plannedPrerequisites = new Map<string, string[]>();
 for (const field of plan.fields) {
   for (const candidate of [
-    { unit: field.foundation, area: field.foundationArea },
+    {
+      unit: field.foundation,
+      area: field.foundationArea,
+      requires: field.first?.requires ?? [],
+    },
     ...field.next,
   ]) {
     assert.match(candidate.unit, /^[a-z0-9][a-z0-9-]+$/u);
@@ -94,8 +106,37 @@ for (const field of plan.fields) {
     assert.ok(!plannedIds.has(id), "Duplicate planned unit " + id);
     plannedIds.add(id);
     unitAreas.set(id, candidate.area);
+    const required = candidate.requires.map((key) => {
+      assert.match(key, /^unit:[a-z0-9][a-z0-9-]+@[1-9][0-9]*$/u);
+      return key.split("@")[0]!;
+    });
+    plannedPrerequisites.set(id, required);
   }
 }
+// Detect cyclic prerequisites in the proposed curriculum before any writing.
+const children = new Map<string, string[]>();
+const indegree = new Map<string, number>();
+for (const [id, required] of plannedPrerequisites) {
+  const internal = [...new Set(required.filter((key) => plannedIds.has(key)))];
+  indegree.set(id, internal.length);
+  for (const key of internal) {
+    const group = children.get(key) ?? [];
+    group.push(id);
+    children.set(key, group);
+  }
+}
+const available = [...indegree]
+  .filter(([, count]) => count === 0)
+  .map(([id]) => id);
+for (let i = 0; i < available.length; i++) {
+  const id = available[i]!;
+  for (const child of children.get(id) ?? []) {
+    const count = indegree.get(child)! - 1;
+    indegree.set(child, count);
+    if (count === 0) available.push(child);
+  }
+}
+assert.equal(available.length, plannedIds.size, "Cyclic planned prerequisites");
 
 const kinds = [
   "course",
@@ -132,7 +173,16 @@ const territories: Record<string, number> = {};
 const states: Record<string, number> = {};
 let exactRecords = 0,
   structuredVisuals = 0;
-const db = new DatabaseSync(".content-store/dev20-authoring/editorial.sqlite", {
+const dbPath = resolve(".content-store/dev20-authoring/editorial.sqlite");
+await checkedDirectory(".content-store/dev20-authoring");
+const dbInfo = await lstat(dbPath);
+assert.ok(
+  dbInfo.isFile() &&
+    !dbInfo.isSymbolicLink() &&
+    dbInfo.nlink === 1 &&
+    (await realpath(dbPath)) === dbPath,
+);
+const db = new DatabaseSync(dbPath, {
   readOnly: true,
 });
 try {
@@ -141,10 +191,9 @@ try {
   );
   for (const entry of ledger.batches) {
     assert.match(entry.id, /^dev21-batch-\d{2,}$/u);
-    const bytes = await readFile(
-      `${root}/${entry.id.slice(6)}/registration.json`,
-    );
-    assert.ok(bytes.length <= 4 * 1024 * 1024);
+    const file = `${root}/${entry.id.slice(6)}/registration.json`;
+    assert.ok((await lstat(file)).size <= 4 * 1024 * 1024);
+    const bytes = await checkedFile(file);
     assert.equal(sha256(bytes), entry.sha256, entry.id);
     const batch = change.parse({
       ...JSON.parse(bytes.toString("utf8")),
@@ -373,17 +422,19 @@ try {
         path: `${root}/${id.slice(6)}/registration.json`,
       })),
     };
+    const checkpointTemporary = checkpointPath + "." + randomUUID() + ".tmp";
     await writeFile(
-      checkpointPath + ".tmp",
+      checkpointTemporary,
       JSON.stringify(saved, null, 2) + "\n",
+      { flag: "wx" },
     );
-    await rename(checkpointPath + ".tmp", checkpointPath);
+    await rename(checkpointTemporary, checkpointPath);
     ledger.planning = checkpoint;
-    await writeFile(
-      ledgerPath + ".tmp",
-      JSON.stringify(ledger, null, 2) + "\n",
-    );
-    await rename(ledgerPath + ".tmp", ledgerPath);
+    const ledgerTemporary = ledgerPath + "." + randomUUID() + ".tmp";
+    await writeFile(ledgerTemporary, JSON.stringify(ledger, null, 2) + "\n", {
+      flag: "wx",
+    });
+    await rename(ledgerTemporary, ledgerPath);
   }
   console.log(JSON.stringify(checkpoint, null, 2));
 } finally {

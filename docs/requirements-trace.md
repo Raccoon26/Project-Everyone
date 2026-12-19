@@ -171,4 +171,5 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 배치 03 · [화학·생명과학 원고 수량, 모형·표본 판단, 기존 배치 보존과 합산 중복 검증](dev-21-batch-03-report.md) · [공식 교육과정 후보](content/production.md#배치-03-교육과정-근거와-로컬-원고)
 - 배치 04 · [우주과학·공학 원고 수량, 방향·위상·평형 검산, 그림과 오프라인 실습 검증](dev-21-batch-04-report.md) · [제작 현황](content/production.md#배치-04-출처와-로컬-원고)
 - 배치 05~06 · [언어학·경제학·경영학·법학의 제작·등록 검증](dev-21-continuous-05-06-report.md) · [실제 편집실 개정 기반 자동 선정 및 재개](content/production.md#연속-제작-자동-선정과-체크포인트) · [계획과 목표](content/production-plan.json) · [제작 대장](content/production-ledger.json)
+- 배치 07~08 · [의학·보건·생활교육·교육학·시험·자격증 원고 및 누적 초기 22개 분야 검증](dev-21-continuous-07-08-report.md) · [LEVEL 0–9 선수 관계 계획 및 지속 제작 대장](content/production-plan.json)
 - 14–15, 17–18 · [배치 실측·장기 목표·다음 위치](dev-21-report.md#실측과-다음-배치)

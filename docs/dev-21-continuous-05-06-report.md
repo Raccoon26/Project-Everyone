@@ -56,3 +56,9 @@ Windows 기존 단위 테스트 268개 통과, 심볼릭 링크 권한 EPERM 1�
 저장소·비밀 패턴·콘텐츠·다국어·제작 대장 검사, TypeScript 및 Astro(125개 파일, 오류·경고 0), ESLint와 Prettier를 로컬에서 실행했다. 기존 콘텐츠 합성 규모 회귀(단원 1,000개, 문항 20,000개, 스냅숏 롤백), 문제은행, 채점 및 실습 1,000개 합성 규모 검사도 통과했다. 합성 자료는 실제 제작 수량에 포함하지 않는다. Windows pnpm 잠금 경로 예외를 고려해 직접 설치된 CLI를 사용했으며 정확한 전체 `pnpm verify` 및 동결 설치는 Foundation CI에서 검증 대상으로 유지한다.
 
 프로젝트 `E:/Project-Everyone` 내부 경로로 임시·캐시·테스트 출력 등을 지정하고 기존 Node 및 브라우저 설치를 재사용했다. 신규 프로그램 설치와 Python 별칭 실행은 하지 않았다. 공유 캐시·사용자 파일·원고·정답·DB는 보존한다. 시스템 전체 파일 쓰기는 별도 계측하지 않았다. Cloudflare 접근·변경, 운영 배포, 유료 전환, 광고 활성화 및 승인 없는 콘텐츠 공개는 0건이다.
+
+## 병합 후 확인
+
+구현 SHA `076e6e96e3846a9417196af0d334a296a51a61ba`, main 병합 SHA `646f08207edd993aa5bd441a85637eb14e1c1012`. PR의 Foundation CI 전체 `pnpm verify`·동결 설치와 병합 후 main CI를 확인했다. 로컬 main을 동일 SHA로 동기화했다. [PR #28](https://github.com/Raccoon26/Project-Everyone/pull/28) · [PR CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50446336409) · [main CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50447251344)
+
+이번 구간의 재생성 가능한 내부 임시 파일 108개(논리 길이 2,297,801 B)를 E: 휴지통으로 이동했다. 작업 최초 E: 여유 공간 2,487,578,861,568 B, 이동 직후 2,487,573,520,384 B였다. 검증 로그는 보존했으며 프로젝트 전체 사전 용량은 별도 계측하지 않았다. 이어지는 배치 07 작업 중 기존 배치 05~06의 그래프와 실습에도 별도의 Chromium 오프라인 비공개 검토를 실행했다. 실제 `plot`과 `runLab`의 결과를 적용한 320·390·768·1200px 검토 페이지에서 그래프 잘림 및 전체 가로 넘침 0건, 실습 선택 카드 실행 및 HTTP 요청 0건을 확인했다. [배치 07~08](dev-21-continuous-07-08-report.md)

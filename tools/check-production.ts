@@ -18,6 +18,7 @@ import {
 import { change } from "../packages/content-schema/src/editorial.ts";
 import {
   identity,
+  recordSchema,
   type ContentRecord,
   type Registry,
 } from "../packages/content-schema/src/model.ts";
@@ -257,17 +258,68 @@ async function verifyBatch(
   const started = performance.now();
   const folder = await checkedDirectory(".content-store");
   const { batch, bytes } = await readProductionBatch(entry, path, folder);
+  const own = batch.records.map((row) => recordSchema.parse(row));
+  const ownKeys = new Set(own.map(identity));
+  assert.equal(ownKeys.size, own.length);
+  const knownKeys = new Set([...baseline.records, ...own].map(identity));
+  const needsPrior = own.some((row) =>
+    [
+      ...row.links.map((item) => item.target),
+      ...(row.previous ? [row.previous] : []),
+    ].some((key) => !knownKeys.has(identity(key))),
+  );
+  const allRecords = [...baseline.records, ...own];
+  const allSources = [...baseline.sources, ...batch.sources];
+  const allRights = [...baseline.rights, ...batch.rights];
+  const licenses = new Map(
+    [...baseline.licenses, ...batch.licenses].map((item) => [item.id, item]),
+  );
+  assert.equal(
+    licenses.size,
+    baseline.licenses.length + batch.licenses.length,
+    "Duplicate current license ID",
+  );
+  if (comparePrior || needsPrior) {
+    // Read each already registered batch once. Exact cross-batch prerequisite
+    // links are validated against the original revision, with its provenance.
+    for (const prior of ledger.batches.slice(
+      0,
+      ledger.batches.indexOf(entry),
+    )) {
+      const { batch: previous } = await readProductionBatch(
+        prior,
+        resolve(
+          folder,
+          "dev21",
+          prior.id.slice("dev21-".length),
+          "registration.json",
+        ),
+        folder,
+      );
+      allRecords.push(
+        ...previous.records.map((row) => recordSchema.parse(row)),
+      );
+      allSources.push(...previous.sources);
+      allRights.push(...previous.rights);
+      for (const item of previous.licenses) {
+        const existing = licenses.get(item.id);
+        if (existing) assert.equal(canonical(existing), canonical(item));
+        else licenses.set(item.id, item);
+      }
+    }
+  }
   const registry = validateRegistry(
     {
       ...baseline,
-      records: [...baseline.records, ...batch.records],
-      sources: [...baseline.sources, ...batch.sources],
-      rights: [...baseline.rights, ...batch.rights],
-      licenses: [...baseline.licenses, ...batch.licenses],
+      records: allRecords,
+      sources: allSources,
+      rights: allRights,
+      licenses: [...licenses.values()],
     },
     entry.id,
   );
-  const records = registry.records.slice(baseline.records.length);
+  const records = registry.records.filter((row) => ownKeys.has(identity(row)));
+  assert.equal(records.length, own.length);
   const toKey = ({ id, revision }: ContentRecord) => ({ id, revision });
   for (const record of records) {
     assert.equal(record.origin, "authored");
@@ -302,52 +354,7 @@ async function verifyBatch(
       asOf: entry.asOf,
     }).records.every((record) => !batchKeys.has(identity(record))),
   );
-  let comparisonRegistry = registry;
-  if (comparePrior) {
-    const priorEntries = ledger.batches.slice(0, ledger.batches.indexOf(entry));
-    const priorBatches = await Promise.all(
-      priorEntries.map(async (prior) => {
-        const { batch: previous } = await readProductionBatch(
-          prior,
-          resolve(
-            folder,
-            "dev21",
-            prior.id.slice("dev21-".length),
-            "registration.json",
-          ),
-          folder,
-        );
-        return previous;
-      }),
-    );
-    const licenses = new Map(registry.licenses.map((item) => [item.id, item]));
-    for (const previous of priorBatches) {
-      for (const item of previous.licenses) {
-        const existing = licenses.get(item.id);
-        if (existing) assert.equal(canonical(existing), canonical(item));
-        else licenses.set(item.id, item);
-      }
-    }
-    comparisonRegistry = validateRegistry(
-      {
-        ...registry,
-        records: [
-          ...registry.records,
-          ...priorBatches.flatMap((item) => item.records),
-        ],
-        sources: [
-          ...registry.sources,
-          ...priorBatches.flatMap((item) => item.sources),
-        ],
-        rights: [
-          ...registry.rights,
-          ...priorBatches.flatMap((item) => item.rights),
-        ],
-        licenses: [...licenses.values()],
-      },
-      entry.id + "-comparison",
-    );
-  }
+  const comparisonRegistry = registry;
   const duplicates = await validateQuestionRegistration(comparisonRegistry);
   assert.equal(
     duplicates.duplicates.length,

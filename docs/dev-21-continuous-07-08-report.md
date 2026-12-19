@@ -58,3 +58,7 @@ Windows 단위 테스트 268개 통과, 심볼릭 링크 EPERM 1개 건너뜀. C
 프로젝트 내부에서 임시·캐시·브라우저 프로필·테스트 출력을 관리했고 기존 도구를 재사용했다. 시스템 전체 쓰기 계측은 미수행이다. 원고·정답·출처·편집 DB와 Git 이력을 보존한다. Cloudflare 접근이나 변경, 유료 전환, 운영 배포, 광고 활성화와 정식 공개는 수행하지 않았다.
 
 배치 07~08 전 E: 여유 공간 2,487,573,528,576 B, 임시 파일을 정리한 직후 2,487,568,199,680 B였다. 확인된 내부 임시 파일 108개(논리 길이 2,297,801 B)를 E: 휴지통으로 이동하고 재현에 필요한 검증 로그와 원고를 유지했다. 프로젝트의 재귀 논리 길이는 이전 구간 정리 직후 831,709,940 B(59,366개 파일), 이번 정리 후 834,206,098 B(59,414개 파일)였다. 다음 배치의 로컬 초고도 포함하는 파일 길이 합계이며 물리 할당 용량과 동일한 측정치가 아니다.
+
+## 병합 후 확인
+
+구현 SHA `64e31d580f43272aa7f6aac96ea1c8a34ece1dc4`, main 병합 SHA `b4a41abac08f281e7a2fab8e82f62e773a63b6cd`. PR 및 main의 Foundation CI에서 동결 설치와 전체 `pnpm verify`를 확인했고 로컬 main을 같은 SHA에 동기화했다. 배치 01~08 등록 후 검증을 전부 다시 수행했다. [PR #29](https://github.com/Raccoon26/Project-Everyone/pull/29) · [PR CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50448709626) · [main CI](https://github.com/Raccoon26/Project-Everyone/actions/runs/50449489182)

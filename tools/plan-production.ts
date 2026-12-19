@@ -44,6 +44,7 @@ type RankedCandidate = Candidate & {
   globalLevelUnits: number;
   fieldTerritorialMappings: number;
   territorialMappings: number;
+  regionalPriority: number;
   priorityIndex: number;
 };
 type Ledger = {
@@ -309,6 +310,11 @@ try {
       });
       if (first && candidate.unit !== first.unit && !exists(first.unit))
         missing.push("unit:" + first.unit + "@1");
+      const fieldTerritorialMappings =
+        stat.territories[candidate.territory] ?? 0;
+      let regionalPriority = 1;
+      if (candidate.territory !== "international")
+        regionalPriority = fieldTerritorialMappings === 0 ? 0 : 2;
       const choice = {
         discipline: field.discipline,
         title: stat.title,
@@ -318,8 +324,9 @@ try {
         areaUnits: stat.areas[candidate.area] ?? 0,
         fieldLevelUnits: stat.levels[candidate.level] ?? 0,
         globalLevelUnits: levels[candidate.level] ?? 0,
-        fieldTerritorialMappings: stat.territories[candidate.territory] ?? 0,
+        fieldTerritorialMappings,
         territorialMappings: territories[candidate.territory] ?? 0,
+        regionalPriority,
         priorityIndex: index,
       };
       if (missing.length) waiting.push({ ...choice, missing });
@@ -337,6 +344,9 @@ try {
       a.areaUnits - b.areaUnits ||
       a.fieldLevelUnits - b.fieldLevelUnits ||
       a.globalLevelUnits - b.globalLevelUnits ||
+      // A relevant country/subdivision with no field mapping is an actual
+      // regional gap; international content has no such mapping to count.
+      a.regionalPriority - b.regionalPriority ||
       a.fieldTerritorialMappings - b.fieldTerritorialMappings ||
       a.territorialMappings - b.territorialMappings ||
       a.currentQuestions - b.currentQuestions ||
@@ -351,7 +361,7 @@ try {
     selected.add(candidate.discipline);
     next.push({
       ...rest,
-      reason: `${candidate.title} 등록 단원 ${candidate.currentUnits}개·문항 ${candidate.currentQuestions}개, 하위 범위 ${candidate.areaUnits}개, 해당 LEVEL ${candidate.fieldLevelUnits}개(전체 ${candidate.globalLevelUnits}개), 지역 교육과정 후보 매핑 ${candidate.fieldTerritorialMappings}개(전체 ${candidate.territorialMappings}개). 선수 지식: ${candidate.prerequisite}.`,
+      reason: `${candidate.title} 등록 단원 ${candidate.currentUnits}개·문항 ${candidate.currentQuestions}개, 하위 범위 ${candidate.areaUnits}개, 해당 LEVEL ${candidate.fieldLevelUnits}개(전체 ${candidate.globalLevelUnits}개), ${candidate.territory === "international" ? "국제 공통 원고 후보" : `지역 ${candidate.territory}의 교육과정 후보 매핑 ${candidate.fieldTerritorialMappings}개(전체 ${candidate.territorialMappings}개)`}. 선수 지식: ${candidate.prerequisite}.`,
     });
     if (next.length === size) break;
   }

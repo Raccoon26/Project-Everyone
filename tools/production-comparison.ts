@@ -209,11 +209,19 @@ export async function compareProductionBatches(
     const count = db
       .prepare("SELECT COUNT(*) AS count FROM records WHERE kind='question'")
       .get();
+    const logicalCount = db
+      .prepare(
+        `SELECT COUNT(*) AS count FROM records r
+      WHERE r.kind='question' AND r.state NOT IN ('WITHDRAWN','ARCHIVED','DEPRECATED')
+      AND NOT EXISTS (SELECT 1 FROM records n WHERE n.id=r.id AND n.revision>r.revision)`,
+      )
+      .get();
     return {
       registry,
       exactDuplicates: duplicateCount("signature"),
       numericPatternCandidates: duplicateCount("shape"),
       comparedQuestions: Number(count!.count),
+      comparedLogicalQuestions: Number(logicalCount!.count),
       peakClosureRecords,
     };
   } finally {

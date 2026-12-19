@@ -10,7 +10,11 @@ import { dirname, join, resolve } from "node:path";
 import { expect, it } from "vitest";
 import { compareProductionBatches } from "../../tools/production-comparison.ts";
 import { checkProductionSimilarity } from "../../tools/check-production-similarity.ts";
-import { sha256 } from "../../packages/content-schema/src/canonical.ts";
+import {
+  fingerprint,
+  sha256,
+} from "../../packages/content-schema/src/canonical.ts";
+import { buildBank } from "../../packages/assessment-engine/src/bank.ts";
 import {
   addRevision,
   record,
@@ -85,12 +89,65 @@ it("rejects repeated exact revisions and checks current signatures after a new r
   const duplicate = question("duplicate", "Find a value.");
   const result = await compare([[first]], [second, duplicate]);
   expect(result.comparedQuestions).toBe(3);
+  expect(result.comparedLogicalQuestions).toBe(2);
   expect(result.exactDuplicates).toBe(0);
   expect(
     result.registry.records
       .filter(({ id }) => id === first.id)
       .map(({ revision }) => revision),
   ).toEqual([1, 2]);
+});
+
+it("keeps earlier exact answer and media dependencies in a revised question without adding an independent item", async () => {
+  const illustration = record(
+    "diagram:revision-media",
+    "diagram",
+    {
+      alt: "A row of three objects",
+      description: "Three objects for a synthetic question",
+    },
+    draft,
+  );
+  const answer = record(
+    "answer:revision-media",
+    "answer",
+    { response: "3" },
+    draft,
+  );
+  const first = record(
+    "question:revision-media",
+    "question",
+    {
+      prompt: "Count the illustrated objects.",
+      type: "numeric",
+      practice: { level: 1, difficulty: "introductory" },
+    },
+    { ...draft, links: [ref("answer", answer)] },
+  );
+  const revised = addRevision(first, {
+    links: [...first.links, ref("media", illustration)],
+  });
+  const result = await compare([[first, answer, illustration]], [revised]);
+  expect(result.comparedQuestions).toBe(2);
+  expect(result.comparedLogicalQuestions).toBe(1);
+  expect(result.exactDuplicates).toBe(0);
+  const view = result.registry.records.map((row) => ({
+    ...row,
+    fingerprint: fingerprint(row),
+    sources: [],
+  }));
+  const fixed = buildBank(view, "2026-02-01").fixed;
+  expect(fixed).toHaveLength(1);
+  expect(fixed[0]?.row.key).toEqual({ id: first.id, revision: 2 });
+  expect(fixed[0]?.media.map(({ id, revision }) => ({ id, revision }))).toEqual(
+    [{ id: illustration.id, revision: 1 }],
+  );
+  expect(
+    result.registry.records.find(
+      (row) => row.id === first.id && row.revision === 1,
+    ),
+  ).toEqual(first);
+  expect(revised.links[0]).toEqual(ref("answer", answer));
 });
 
 it("finds number-only lexical variants across batches and keeps other languages separate", async () => {

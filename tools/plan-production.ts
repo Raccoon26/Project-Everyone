@@ -180,7 +180,8 @@ const levels = blank(),
 const territories: Record<string, number> = {};
 const states: Record<string, number> = {};
 let exactRecords = 0,
-  structuredVisuals = 0;
+  structuredVisuals = 0,
+  questionRevisions = 0;
 const dbPath = resolve(".content-store/dev20-authoring/editorial.sqlite");
 await checkedDirectory(".content-store/dev20-authoring");
 const dbInfo = await lstat(dbPath);
@@ -221,6 +222,7 @@ try {
       const actual = JSON.parse(String(found.body)) as ContentRecord;
       assert.equal(fingerprint(actual), fingerprint(raw), raw.id);
       assert.equal(actual.origin, "authored");
+      if (raw.kind === "question" && raw.revision > 1) questionRevisions++;
       states[actual.state] = (states[actual.state] ?? 0) + 1;
       exactRecords++;
       for (const id of actual.disciplines) {
@@ -408,6 +410,7 @@ try {
     ),
     totals,
     exactRecords,
+    questionRevisions,
     structuredVisuals,
     states,
     levels,

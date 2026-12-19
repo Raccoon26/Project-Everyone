@@ -51,6 +51,9 @@ type Entry = {
   asOf: string;
   sha256: string;
   rows: Row[];
+  revisionOnly?: boolean;
+  independentQuestionsAdded?: number;
+  questionRevisions?: number;
   atRegistration?: {
     storedVariants: number;
     validated: number;
@@ -143,6 +146,13 @@ for (const item of ledger.batches) {
       ),
     );
     assert.ok(awaitingReview + approved <= validated && published <= approved);
+  }
+  if (item.revisionOnly) {
+    assert.equal(item.independentQuestionsAdded, 0);
+    assert.equal(
+      item.questionRevisions,
+      item.rows.reduce((sum, row) => sum + row.counts.question!, 0),
+    );
   }
 }
 if (values.batch) {
@@ -292,6 +302,13 @@ async function verifyBatch(
   const { registry } = comparison;
   const records = registry.records.filter((row) => ownKeys.has(identity(row)));
   assert.equal(records.length, own.length);
+  if (entry.revisionOnly) {
+    assert.ok(records.every((row) => row.revision > 1));
+    assert.equal(
+      entry.questionRevisions,
+      records.filter((row) => row.kind === "question").length,
+    );
+  }
   const toKey = ({ id, revision }: ContentRecord) => ({ id, revision });
   for (const record of records) {
     assert.equal(record.origin, "authored");
@@ -390,13 +407,23 @@ async function verifyBatch(
   if (entry.atRegistration)
     assert.equal(records.length, entry.atRegistration.validated);
 
-  // Exercise consumer data shapes in memory. These records stay private and receive no release signatures or approvals.
-  const view: PublicRecord[] = records.map((row) => ({
+  // Exercise consumer data shapes using the exact dependency closure. A later
+  // question revision can retain its earlier answer, grading policy and figure.
+  // These records stay private and receive no release signatures or approvals.
+  const view: PublicRecord[] = registry.records.map((row) => ({
     ...row,
     fingerprint: fingerprint(row),
     sources: [],
   }));
-  const bank = buildBank(view, entry.asOf);
+  const projectedBank = buildBank(view, entry.asOf);
+  const bank = {
+    fixed: projectedBank.fixed.filter((item) =>
+      batchKeys.has(identity(item.row.key)),
+    ),
+    rules: projectedBank.rules.filter((item) =>
+      batchKeys.has(identity(item.key)),
+    ),
+  };
   const questions = records.filter((x) => x.kind === "question");
   const questionCount = questions.length;
   const awaitingValidity = questions.filter(
@@ -419,6 +446,21 @@ async function verifyBatch(
   // Drafts requiring actual high-risk validity review must remain excluded
   // from the practice projection. Ordinary practice rows must still project.
   assert.equal(bank.fixed.length, questionCount - awaitingValidity.length);
+  const exactView = new Map(view.map((row) => [identity(row), row]));
+  for (const item of bank.fixed) {
+    const question = exactView.get(identity(item.row.key))!;
+    for (const { target } of question.links.filter(
+      ({ role }) => role === "media",
+    )) {
+      const media = exactView.get(identity(target));
+      assert.ok(media, "Missing exact question media");
+      if (media.kind !== "mediaReference") {
+        assert.ok(
+          item.media.some((record) => identity(record) === identity(target)),
+        );
+      }
+    }
+  }
   const grading = gradingProjection(view, bank.fixed, entry.asOf);
   let manual = 0;
   for (const [index, item] of grading.entries()) {
@@ -539,7 +581,9 @@ async function verifyBatch(
       generatorChecks++;
     }
   }
-  const labs = projectLabs(view);
+  const labs = projectLabs(view).filter(({ row }) =>
+    batchKeys.has(identity(row)),
+  );
   assert.equal(
     labs.length,
     records.filter((row) => row.kind === "experiment").length,
@@ -566,6 +610,7 @@ async function verifyBatch(
       records: records.length,
       bytes: bytes.length,
       questionCount,
+      questionRevisions: questions.filter((row) => row.revision > 1).length,
       awaitingValidity: awaitingValidity.length,
       manual,
       generatorChecks,
@@ -576,6 +621,7 @@ async function verifyBatch(
       ...(comparePrior
         ? {
             comparedQuestions: comparison.comparedQuestions,
+            comparedLogicalQuestions: comparison.comparedLogicalQuestions,
           }
         : {}),
       published: 0,

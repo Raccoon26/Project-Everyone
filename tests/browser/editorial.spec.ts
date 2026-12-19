@@ -118,6 +118,83 @@ test("staff can filter, review requests and inspect private details with DESIGN-
   expect(external).toEqual([]);
 });
 
+test("a delayed older filter response preserves keyboard focus and revision selection", async ({
+  page,
+  baseURL,
+}) => {
+  await page
+    .context()
+    .addCookies([
+      { name: "pe_review_cohort", value: crypto.randomUUID(), url: baseURL! },
+    ]);
+  await login(page, "Editorial review: writer");
+  await expect(status(page)).toContainText("writer");
+  let intercepted!: () => void;
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (intercepted = resolve));
+  const resume = new Promise<void>((resolve) => (release = resolve));
+  let delayed = false;
+  await page.route("**/api/account/editorial/studio", async (route) => {
+    const body = route.request().postDataJSON() as {
+      view?: string;
+      query?: { q?: string };
+    };
+    if (
+      !delayed &&
+      body.view === "list" &&
+      body.query?.q === "editorial-draft"
+    ) {
+      delayed = true;
+      const response = await route.fetch();
+      intercepted();
+      await resume;
+      await route.fulfill({
+        response,
+        headers: { ...response.headers(), "x-test-delayed-filter": "1" },
+      });
+    } else await route.continue();
+  });
+  await page.getByLabel("Title or ID").fill("editorial-draft");
+  const find = page.getByRole("button", { name: "Find content" });
+  try {
+    await find.click();
+    await held;
+    const recent = page.waitForResponse(
+      (response) =>
+        response.url().endsWith("/api/account/editorial/studio") &&
+        response.request().postDataJSON()?.query?.q === "editorial-draft" &&
+        response.headers()["x-test-delayed-filter"] !== "1",
+    );
+    await find.click();
+    await (await recent).finished();
+    await expect(status(page)).toContainText("1 revisions shown");
+    const item = page.getByRole("button", { name: /Editorial draft example/u });
+    await expect(item).toBeVisible();
+    await item.focus();
+    const older = page.waitForResponse(
+      (response) => response.headers()["x-test-delayed-filter"] === "1",
+    );
+    release();
+    await (await older).finished();
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+        ),
+    );
+    await expect(item).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(
+      page.getByRole("heading", { name: "Selected revision" }),
+    ).toBeFocused();
+    await expect(
+      page.getByRole("region", { name: "Revision and review details" }),
+    ).toContainText("editorial-draft");
+  } finally {
+    release();
+  }
+});
+
 test("separate accounts share only a granted cohort and cannot set each other's target", async ({
   page,
   browser,

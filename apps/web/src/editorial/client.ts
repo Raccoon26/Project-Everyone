@@ -44,7 +44,9 @@ function setup(root: HTMLElement) {
     next: ContentKey | null = null;
   let request: { body: string; id: string } | undefined,
     generation = 0,
-    refreshVersion = 0;
+    refreshVersion = 0,
+    listVersion = 0,
+    detailVersion = 0;
   const pretty = (value: unknown) => JSON.stringify(value, null, 2);
   const say = (message: string) => {
     status.textContent = message;
@@ -55,6 +57,8 @@ function setup(root: HTMLElement) {
   };
   function reset() {
     generation++;
+    listVersion++;
+    detailVersion++;
     workspace.hidden = true;
     controls.hidden = true;
     details.hidden = true;
@@ -87,14 +91,16 @@ function setup(root: HTMLElement) {
     const value: unknown = await result.json();
     if (epoch !== generation) throw new Error("Session changed");
     if (!result.ok) {
-      if (result.status === 401 || result.status === 403) reset();
-      else show(output, value);
       const code = (value as { error?: string }).error;
-      throw new Error(
+      const message =
         code === "FORBIDDEN"
           ? "Editorial access is unavailable"
-          : (code ?? "The request failed"),
-      );
+          : (code ?? "The request failed");
+      if (result.status === 401 || result.status === 403) {
+        reset();
+        say(message);
+      } else show(output, value);
+      throw new Error(message);
     }
     return value as T;
   }
@@ -118,18 +124,34 @@ function setup(root: HTMLElement) {
     return query;
   }
   async function page(after?: ContentKey) {
+    const version = ++listVersion;
     say("Loading revisions…");
     const query = filterValues();
     if (after) query.after = after;
-    const result = await call<Page>({ view: "list", query });
+    let result: Page;
+    try {
+      result = await call<Page>({ view: "list", query });
+    } catch (error) {
+      if (version !== listVersion) return false;
+      throw error;
+    }
+    if (version !== listVersion) return false;
     next = result.next;
     nextButton.disabled = !next;
+    const active = document.activeElement;
+    const focusedKey =
+      active instanceof HTMLButtonElement && results.contains(active)
+        ? active.dataset.revisionKey
+        : undefined;
+    let focusedButton: HTMLButtonElement | undefined;
     results.replaceChildren();
     for (const item of result.items) {
       const entry = document.createElement("li"),
         button = document.createElement("button");
       button.type = "button";
       button.className = "ds-button";
+      button.dataset.revisionKey = item.id + "@" + item.revision;
+      if (button.dataset.revisionKey === focusedKey) focusedButton = button;
       button.textContent =
         item.title +
         " · " +
@@ -144,14 +166,25 @@ function setup(root: HTMLElement) {
       entry.append(button);
       results.append(entry);
     }
+    focusedButton?.focus({ preventScroll: true });
     say(
       result.items.length +
         " revisions shown" +
         (next ? " · more available" : ""),
     );
+    return true;
   }
   async function open(target: ContentKey, focus = false) {
-    selected = await call<Detail>({ view: "detail", target });
+    const version = ++detailVersion;
+    let result: Detail;
+    try {
+      result = await call<Detail>({ view: "detail", target });
+    } catch (error) {
+      if (version !== detailVersion) return;
+      throw error;
+    }
+    if (version !== detailVersion) return;
+    selected = result;
     details.hidden = false;
     diff.hidden = true;
     show(detail, selected);
@@ -199,8 +232,7 @@ function setup(root: HTMLElement) {
       get('[data-view="audit"]').hidden = access.role !== "operations";
       fields();
       workspace.hidden = false;
-      await page();
-      say("Editorial role · " + access.role);
+      if (await page()) say("Editorial role · " + access.role);
     } catch (error) {
       if (version !== refreshVersion) return;
       reset();

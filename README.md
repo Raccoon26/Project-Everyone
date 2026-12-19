@@ -138,4 +138,4 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 
 ## DEV-21 교육 자료 제작
 
-배치 01과 02에서 10개 분야의 학습 과정 원고와 독립 문제 26개를 로컬 편집실에 등록하고 검토를 요청했습니다. 배치 02에는 물리학의 운동과 지구과학의 지도 축척을 추가했습니다. [전 학문 제작 현황](docs/content/production.md) · [배치 01](docs/dev-21-report.md) · [배치 02](docs/dev-21-batch-02-report.md)
+배치 01~03에서 12개 분야의 학습 과정 원고와 독립 문제 36개를 로컬 편집실에 등록하고 검토를 요청했습니다. 배치 03에는 화학의 입자 모형과 생명과학의 개체군·서식지를 추가했습니다. [전 학문 제작 현황](docs/content/production.md) · [배치 01](docs/dev-21-report.md) · [배치 02](docs/dev-21-batch-02-report.md) · [배치 03](docs/dev-21-batch-03-report.md)

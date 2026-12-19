@@ -20,7 +20,9 @@
             "experiment": 0
           },
           "originalLocales": ["ko"],
-          "records": 22
+          "records": 22,
+          "concepts": 2,
+          "structuredVisuals": 0
         },
         {
           "discipline": "discipline:02",
@@ -36,7 +38,9 @@
             "experiment": 0
           },
           "originalLocales": ["en"],
-          "records": 21
+          "records": 21,
+          "concepts": 2,
+          "structuredVisuals": 0
         },
         {
           "discipline": "discipline:09",
@@ -52,7 +56,9 @@
             "experiment": 0
           },
           "originalLocales": ["en"],
-          "records": 20
+          "records": 20,
+          "concepts": 2,
+          "structuredVisuals": 0
         },
         {
           "discipline": "discipline:10",
@@ -68,7 +74,9 @@
             "experiment": 0
           },
           "originalLocales": ["ja"],
-          "records": 23
+          "records": 23,
+          "concepts": 2,
+          "structuredVisuals": 0
         },
         {
           "discipline": "discipline:12",
@@ -84,7 +92,9 @@
             "experiment": 1
           },
           "originalLocales": ["ko"],
-          "records": 23
+          "records": 23,
+          "concepts": 2,
+          "structuredVisuals": 0
         },
         {
           "discipline": "discipline:13",
@@ -100,7 +110,9 @@
             "experiment": 0
           },
           "originalLocales": ["ko"],
-          "records": 23
+          "records": 23,
+          "concepts": 2,
+          "structuredVisuals": 0
         },
         {
           "discipline": "discipline:18",
@@ -116,7 +128,9 @@
             "experiment": 0
           },
           "originalLocales": ["en"],
-          "records": 24
+          "records": 24,
+          "concepts": 2,
+          "structuredVisuals": 0
         },
         {
           "discipline": "discipline:20",
@@ -132,9 +146,18 @@
             "experiment": 0
           },
           "originalLocales": ["en"],
-          "records": 20
+          "records": 20,
+          "concepts": 2,
+          "structuredVisuals": 0
         }
-      ]
+      ],
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 176,
+        "awaitingReview": 176,
+        "approved": 0,
+        "published": 0
+      }
     },
     {
       "id": "dev21-batch-02",
@@ -163,7 +186,8 @@
             "translation": 1,
             "experiment": 1
           },
-          "structuredVisuals": 1
+          "structuredVisuals": 1,
+          "concepts": 2
         },
         {
           "discipline": "discipline:06",
@@ -180,7 +204,58 @@
             "translation": 1,
             "experiment": 1
           },
-          "structuredVisuals": 1
+          "structuredVisuals": 1,
+          "concepts": 2
+        }
+      ]
+    },
+    {
+      "id": "dev21-batch-03",
+      "asOf": "2026-12-19",
+      "sha256": "8b888e7448228d43587fafe347c0d9b168185c983d92954e605ca0bb88374817",
+      "atRegistration": {
+        "storedVariants": 0,
+        "validated": 87,
+        "awaitingReview": 87,
+        "approved": 0,
+        "published": 0
+      },
+      "rows": [
+        {
+          "discipline": "discipline:04",
+          "levels": [3],
+          "originalLocales": ["ko"],
+          "records": 44,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 5,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
+        },
+        {
+          "discipline": "discipline:05",
+          "levels": [3],
+          "originalLocales": ["ko"],
+          "records": 43,
+          "counts": {
+            "course": 1,
+            "unit": 1,
+            "explanation": 4,
+            "question": 5,
+            "example": 2,
+            "questionGenerator": 0,
+            "translation": 1,
+            "experiment": 1
+          },
+          "structuredVisuals": 1,
+          "concepts": 2
         }
       ]
     }

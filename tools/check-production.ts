@@ -45,6 +45,7 @@ type Row = {
   levels: number[];
   originalLocales: string[];
   records: number;
+  concepts?: number;
   structuredVisuals?: number;
   counts: Record<string, number>;
 };
@@ -66,6 +67,7 @@ const { values } = parseArgs({
     batch: { type: "string" },
     id: { type: "string" },
     registered: { type: "boolean" },
+    "compare-prior": { type: "boolean" },
   },
 });
 const { registry: baseline } = await readWorkspace();
@@ -119,9 +121,12 @@ for (const item of ledger.batches) {
         Number.isSafeInteger(row.structuredVisuals) &&
           row.structuredVisuals >= 0,
       );
+    if (row.concepts !== undefined)
+      assert.ok(Number.isSafeInteger(row.concepts) && row.concepts >= 0);
     const counted =
       Object.values(row.counts).reduce((total, count) => total + count, 0) +
-      (row.structuredVisuals ?? 0);
+      (row.structuredVisuals ?? 0) +
+      (row.concepts ?? 0);
     assert.ok(Number.isSafeInteger(row.records) && row.records >= counted);
   }
   if (item.atRegistration) {
@@ -139,10 +144,15 @@ for (const item of ledger.batches) {
 if (values.batch) {
   const entry = ledger.batches.find(({ id }) => id === values.id);
   assert.ok(entry, "Specify the production ledger ID with --id");
-  await verifyBatch(entry, values.batch, values.registered ?? false);
+  await verifyBatch(
+    entry,
+    values.batch,
+    values.registered ?? false,
+    values["compare-prior"] ?? false,
+  );
 } else {
   assert.ok(
-    !values.id && !values.registered,
+    !values.id && !values.registered && !values["compare-prior"],
     "Provide --batch for private verification",
   );
   console.log(
@@ -150,9 +160,7 @@ if (values.batch) {
   );
 }
 
-async function verifyBatch(entry: Entry, path: string, registered: boolean) {
-  const started = performance.now();
-  const folder = await checkedDirectory(".content-store");
+async function readProductionBatch(entry: Entry, path: string, folder: string) {
   const file = resolve(path);
   const inside = relative(folder, file);
   assert.ok(
@@ -176,6 +184,18 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
     "rights",
     "sources",
   ]);
+  return { batch, bytes };
+}
+
+async function verifyBatch(
+  entry: Entry,
+  path: string,
+  registered: boolean,
+  comparePrior: boolean,
+) {
+  const started = performance.now();
+  const folder = await checkedDirectory(".content-store");
+  const { batch, bytes } = await readProductionBatch(entry, path, folder);
   const registry = validateRegistry(
     {
       ...baseline,
@@ -221,14 +241,60 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
       asOf: entry.asOf,
     }).records.every((record) => !batchKeys.has(identity(record))),
   );
-  const duplicates = await validateQuestionRegistration(registry);
+  let comparisonRegistry = registry;
+  if (comparePrior) {
+    const priorEntries = ledger.batches.slice(0, ledger.batches.indexOf(entry));
+    const priorBatches = await Promise.all(
+      priorEntries.map(async (prior) => {
+        const { batch: previous } = await readProductionBatch(
+          prior,
+          resolve(
+            folder,
+            "dev21",
+            prior.id.slice("dev21-".length),
+            "registration.json",
+          ),
+          folder,
+        );
+        return previous;
+      }),
+    );
+    const licenses = new Map(registry.licenses.map((item) => [item.id, item]));
+    for (const previous of priorBatches) {
+      for (const item of previous.licenses) {
+        const existing = licenses.get(item.id);
+        if (existing) assert.equal(canonical(existing), canonical(item));
+        else licenses.set(item.id, item);
+      }
+    }
+    comparisonRegistry = validateRegistry(
+      {
+        ...registry,
+        records: [
+          ...registry.records,
+          ...priorBatches.flatMap((item) => item.records),
+        ],
+        sources: [
+          ...registry.sources,
+          ...priorBatches.flatMap((item) => item.sources),
+        ],
+        rights: [
+          ...registry.rights,
+          ...priorBatches.flatMap((item) => item.rights),
+        ],
+        licenses: [...licenses.values()],
+      },
+      entry.id + "-comparison",
+    );
+  }
+  const duplicates = await validateQuestionRegistration(comparisonRegistry);
   assert.equal(
     duplicates.duplicates.length,
     0,
     "Exact duplicate question candidates need triage before this batch is accepted",
   );
   const stats = editorialStatistics(
-    registry,
+    comparisonRegistry,
     new Set(),
     entry.asOf + "T00:00:00.000Z",
   );
@@ -247,6 +313,11 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
       (record) => record.disciplines[0] === field.discipline,
     );
     assert.equal(owned.length, field.records);
+    if (field.concepts !== undefined)
+      assert.equal(
+        owned.filter((row) => row.kind === "concept").length,
+        field.concepts,
+      );
     if (field.structuredVisuals !== undefined)
       assert.equal(
         owned.filter(
@@ -386,6 +457,13 @@ async function verifyBatch(entry: Entry, path: string, registered: boolean) {
       labs: labs.length,
       exactDuplicates: duplicates.duplicates.length,
       numericPatternCandidates: stats.duplicateCandidateCount,
+      ...(comparePrior
+        ? {
+            comparedQuestions: comparisonRegistry.records.filter(
+              (row) => row.kind === "question",
+            ).length,
+          }
+        : {}),
       published: 0,
       reviewQueue,
       milliseconds: Math.round(performance.now() - started),

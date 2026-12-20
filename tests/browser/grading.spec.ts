@@ -79,6 +79,46 @@ test("loads a requested hint, grades on submission, and lazy-loads exact feedbac
   await expect(page.locator("[data-gr-results]")).toBeFocused();
 });
 
+test("selects the exact Japanese question, hint and feedback while retaining stable choice IDs", async ({
+  page,
+}) => {
+  const traffic: string[] = [];
+  page.on("request", (request) =>
+    traffic.push(new URL(request.url()).pathname),
+  );
+  await page.goto(
+    "/ja/practice/?item=question%3Adev08-1&revision=1&language=ja&translation=translation%3Adev22-fixture-fraction-ja%401",
+  );
+  await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+  await expect(page.locator("[data-bank-heading]")).toHaveText(
+    "二つの分数を比べる",
+  );
+  await expect(page.locator("[data-bank-prompt] math")).toHaveCount(2);
+  expect(
+    traffic.filter((path) => path.startsWith("/grading-bank/feedback/")).length,
+  ).toBe(0);
+  await page.locator("[data-gr-hint]").click();
+  await expect(page.locator("[data-gr-hints] li").first()).toHaveAttribute(
+    "lang",
+    "ja",
+  );
+  await expect(page.locator("[data-gr-hints]")).toContainText("同じ分母");
+  await page.getByRole("radio", { name: "2分の1" }).check();
+  await page.locator("[data-gr-check]").click();
+  const feedback = page.locator("[data-gr-feedback]");
+  await expect(feedback).toHaveAttribute("lang", "ja");
+  await expect(feedback).toHaveAttribute(
+    "data-gr-translation",
+    "translation:dev22-fixture-fraction-feedback-ja@1",
+  );
+  await expect(feedback).toContainText("6分の3のほうが大きくなります。");
+  await expect(feedback.locator("math")).toHaveCount(1);
+  await expect(page.locator("[data-gr-detail] h3")).toHaveText("正解");
+  expect(
+    traffic.filter((path) => path.startsWith("/grading-bank/feedback/")),
+  ).toEqual([expect.stringMatching(/-ja\/$/u)]);
+});
+
 test("handles weighted partial answers and independently selects a regional policy", async ({
   page,
 }) => {

@@ -11,6 +11,10 @@ import { hasInvalidFormula } from "../../../learning-engine/src/blocks.ts";
 import type { Fixed } from "../bank.ts";
 import type { Feedback, GradingBundle, GradingContext } from "./evaluate.ts";
 import { validateModel, type ModelAnswer } from "./evaluators.ts";
+import {
+  translationIndex,
+  translationProblems,
+} from "../../../content-schema/src/translation.ts";
 
 const link = (item: PublicRecord, role: string) =>
   item.links.filter((entry) => entry.role === role).map(({ target }) => target);
@@ -21,7 +25,13 @@ const sameOptionalKey = (a?: ContentKey, b?: ContentKey) =>
 export type GradingViews = {
   bundle: GradingBundle;
   feedback: Feedback;
-  hints: { locale: string; clue: string; key: ContentKey }[];
+  feedbackVariants?: Feedback[];
+  hints: {
+    locale: string;
+    clue: string;
+    key: ContentKey;
+    variants?: { locale: string; clue: string; translation: ContentKey }[];
+  }[];
   media: PublicRecord[];
 };
 
@@ -31,6 +41,16 @@ export function gradingProjection(
   asOf: string,
 ) {
   const exact = new Map(records.map((record) => [identity(record), record]));
+  const translations = translationIndex(records);
+  const usableVariants = (original: PublicRecord) =>
+    translations
+      .variants(original)
+      .filter(
+        (variant) =>
+          !translationProblems(variant, original, (target) =>
+            exact.get(identity(target)),
+          ).length,
+      );
   function get(target: ContentKey | undefined, kind: PublicRecord["kind"]) {
     const item = target && exact.get(identity(target));
     if (!item || item.kind !== kind)
@@ -179,6 +199,47 @@ export function gradingProjection(
       categories: base.categories,
       unitLabel: base.unitLabel,
     };
+    const feedback: Feedback = {
+      question: key(question),
+      answer: key(answer),
+      explanation: key(explanation),
+      locale: explanation.locale,
+      content,
+      rubric,
+    };
+    const feedbackVariants = usableVariants(explanation).flatMap(
+      (variant): Feedback[] => {
+        const translated = gradingExplanation.safeParse(variant.data.feedback);
+        if (!translated.success) return [];
+        const translatedRubric =
+          rubric &&
+          usableVariants(get(rubric.key, "rubric")).find(
+            (item) => item.locale === variant.locale && item.data.rubricLabels,
+          );
+        if (rubric && !translatedRubric) return [];
+        const labels = translatedRubric?.data.rubricLabels as
+          { label: string; description?: string }[] | undefined;
+        return [
+          {
+            ...feedback,
+            locale: variant.locale,
+            translation: key(variant),
+            content: translated.data,
+            rubricTranslation: translatedRubric && key(translatedRubric),
+            rubric:
+              rubric && labels
+                ? {
+                    ...rubric,
+                    criteria: rubric.criteria.map((criterion, index) => ({
+                      ...criterion,
+                      ...labels[index],
+                    })),
+                  }
+                : rubric,
+          },
+        ];
+      },
+    );
     return {
       bundle: {
         question: key(question),
@@ -187,18 +248,17 @@ export function gradingProjection(
         prompt,
         policies,
       },
-      feedback: {
-        question: key(question),
-        answer: key(answer),
-        explanation: key(explanation),
-        locale: explanation.locale,
-        content,
-        rubric,
-      },
+      feedback,
+      feedbackVariants,
       hints: hints.map((hint) => ({
         key: key(hint),
         locale: hint.locale,
         clue: String(hint.data.clue),
+        variants: usableVariants(hint).map((variant) => ({
+          locale: variant.locale,
+          clue: String(variant.data.body),
+          translation: key(variant),
+        })),
       })),
       media: [
         ...new Map(

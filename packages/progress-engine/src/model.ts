@@ -106,6 +106,7 @@ export const contextSchema = z
     courseUnits: z.number().int().min(0).optional(),
     ui: localeCode.optional(),
     explanation: localeCode.optional(),
+    translation: key.optional(),
     target: localeCode.optional(),
     support: localeCode.optional(),
     difficulty: z.enum(difficulty).optional(),
@@ -168,6 +169,7 @@ export const draftSelection = z.strictObject({
 const draftEntry = z
   .strictObject({
     key,
+    translation: key.optional(),
     replay: replaySchema.optional(),
     grading: key.optional(),
     response: responseSchema.optional(),
@@ -209,6 +211,7 @@ const score = z
   .refine(({ earned, maximum }) => earned <= maximum);
 const examItem = z.strictObject({
   key,
+  translation: key.optional(),
   identity: contentId,
   signature: digest,
   section: token,

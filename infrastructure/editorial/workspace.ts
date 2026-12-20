@@ -45,6 +45,10 @@ import {
 } from "../../packages/content-schema/src/editorial.ts";
 import { editorialDatabase } from "./database.ts";
 import { editorialStatistics } from "./statistics.ts";
+import {
+  originalOf,
+  translationReviewState,
+} from "../../packages/content-schema/src/translation.ts";
 
 export class EditorialError extends Error {
   readonly code: string;
@@ -163,6 +167,11 @@ export async function editorialWorkspace(
         ...approval,
         own: actor === grant.actor,
       }));
+    const source = row.kind === "translation" ? originalOf(row) : undefined;
+    const original = source && db.read(source);
+    const latest = source && db.history(source.id, Number.MAX_SAFE_INTEGER)[0];
+    const current =
+      source && latest && db.read({ id: source.id, revision: latest.revision });
     return {
       record: row,
       fingerprint: fingerprint(row),
@@ -171,6 +180,21 @@ export async function editorialWorkspace(
       sources: db.targetControls("sources", key),
       rights: db.targetControls("rights", key),
       history: db.history(row.id, Number.MAX_SAFE_INTEGER),
+      ...(source
+        ? {
+            translation: {
+              original: source,
+              sourceLocale: original?.locale,
+              sourceCurrentRevision: current?.revision,
+              state: translationReviewState(
+                row,
+                original,
+                current,
+                db.withdrawn(row) || db.withdrawn(source),
+              ),
+            },
+          }
+        : {}),
     };
   }
   function allow(grant: Grant, command: Change) {

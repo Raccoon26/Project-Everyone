@@ -51,9 +51,9 @@ const title = model?.base.title ?? t("lrUnavailable");
 const languages = model
   ? [
       ...new Set(
-        model.displayItems.flatMap((item) =>
-          item.views.map((view) => view.tag),
-        ),
+        model.displayItems
+          .flatMap((item) => item.views.map((view) => view.tag))
+          .concat(model.baseVariants.map((view) => view.tag)),
       ),
     ].sort()
   : [];
@@ -155,6 +155,7 @@ const replacement =
             : undefined
         }
         data-reader-original={model.base.locale}
+        data-reader-header={JSON.stringify(model.baseVariants)}
         data-reader-no-level={t("lrNoLevel")}
         data-reader-no-translation={t("lrNoTranslation")}
         data-reader-original-label={t("lrOriginal")}
@@ -197,7 +198,7 @@ const replacement =
           >
             {t("knMap")}
           </a>
-          <h1 lang={model.base.locale} dir="auto">
+          <h1 lang={model.base.locale} dir="auto" data-record-title>
             {model.base.title}
           </h1>
           {__QUESTION_REVIEW__ && (
@@ -241,11 +242,17 @@ const replacement =
               </bdi>
             </p>
           )}
-          {typeof model.base.data.summary === "string" && (
-            <p lang={model.base.locale} dir="auto">
-              {model.base.data.summary}
-            </p>
-          )}
+          <p
+            lang={model.base.locale}
+            dir="auto"
+            data-record-summary
+            hidden={typeof model.base.data.summary !== "string"}
+          >
+            {model.base.data.summary as string | undefined}
+          </p>
+          <p data-record-language-status role="status" class="ds-meta" hidden>
+            {t("lrNoTranslation")}
+          </p>
         </header>
         <div class="ds-no-print" data-progress-reader hidden>
           <div class="ds-flex">

@@ -14,24 +14,9 @@ import {
   writeEducation,
 } from "../../packages/content-schema/src/education-build.ts";
 
-const reviewTags = [
-  "ko",
-  "en",
-  "ja",
-  "zh-Hans",
-  "zh-Hant",
-  "ar",
-  "he",
-  "fa",
-  "ur",
-  "de",
-  "fr",
-  "hi",
-  "th",
-];
 export const productConfig = ({
   localizationPreview = false,
-  localeFilter = reviewTags,
+  localeFilter = Object.keys(languages),
   learningReviewStore = null,
   learningSignals = [],
   learningReplacements = [],

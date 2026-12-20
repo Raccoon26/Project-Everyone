@@ -114,6 +114,7 @@ const dates = [
             <div
               data-reader-variant={view.tag}
               data-reader-title={view.title}
+              data-material-revision={`${view.key.id}@${view.key.revision}`}
               lang={view.tag}
               dir={view.dir}
               hidden={view.tag !== show?.tag}

@@ -2,6 +2,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { checkCountryLanguages } from "../packages/content-schema/src/access.ts";
 import {
   checkMessages,
+  checkSectionMessages,
+  parseCatalog,
+  direction,
   messageKeys,
 } from "../packages/localization/src/messages.ts";
 import {
@@ -37,9 +40,63 @@ assert.deepEqual(
 for (const locale of tags) {
   assert.equal(new Intl.Locale(locale).baseName, locale);
   checkMessages(
-    JSON.parse(readFileSync(new URL(locale + ".json", urls), "utf8")),
+    parseCatalog(readFileSync(new URL(locale + ".json", urls), "utf8")),
     true,
   );
+}
+const sectionDirectory = new URL(
+  "../content/localization/sections/",
+  import.meta.url,
+);
+const englishSections = parseCatalog(
+  readFileSync(new URL("en.json", sectionDirectory), "utf8"),
+);
+const sectionCount = (section: Record<string, unknown>): number =>
+  Object.values(section).reduce<number>(
+    (sum, value) =>
+      sum +
+      (typeof value === "string"
+        ? 1
+        : sectionCount(value as Record<string, unknown>)),
+    0,
+  );
+const coverage = new Map<string, number>();
+for (const file of readdirSync(sectionDirectory)) {
+  const tag = file.replace(/\.json$/u, "");
+  assert(
+    tags.includes(tag) && file === tag + ".json",
+    "Register the section language",
+  );
+  const sections = parseCatalog(
+    readFileSync(new URL(file, sectionDirectory), "utf8"),
+  );
+  for (const [name, copy] of Object.entries(sections)) {
+    const original = englishSections[name];
+    assert(
+      original &&
+        typeof copy === "object" &&
+        copy !== null &&
+        !Array.isArray(copy),
+      "Register the section and its messages",
+    );
+    checkSectionMessages(
+      original as Record<string, unknown>,
+      copy as Record<string, unknown>,
+      name + ".",
+    );
+  }
+  coverage.set(tag, sectionCount(sections));
+}
+for (const tag of publishedLanguages)
+  assert.equal(
+    coverage.get(tag),
+    sectionCount(englishSections),
+    "Every released UI language has the full section dictionaries",
+  );
+for (const tag of tags) {
+  assert.equal(direction(tag), languageRegistry[tag]?.direction);
+  assert.equal(Intl.NumberFormat.supportedLocalesOf([tag]).length, 1);
+  assert.equal(Intl.DateTimeFormat.supportedLocalesOf([tag]).length, 1);
 }
 const usages = new URL("../apps/web/src/", import.meta.url);
 const source =
@@ -92,4 +149,7 @@ assert.deepEqual(contract.assets.run_worker_first, ["/api/locale-bootstrap"]);
 assert(!contract.assets.run_worker_first.some((path) => path.includes("*")));
 console.log(
   `Localization: ${tags.length} complete dictionaries x ${messageKeys.length} message keys, ${publishedLanguages.length} product UI languages, ${Object.keys(countryLanguages).length} country mappings, ${regions.countries.length} selectable countries`,
+);
+console.log(
+  `Section localization: ${sectionCount(englishSections)} keys in ${Object.keys(englishSections).length} sections; ${[...coverage].map(([tag, count]) => `${tag}=${count}`).join(", ")}; other sections use English fallback.`,
 );

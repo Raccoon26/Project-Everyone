@@ -50,6 +50,8 @@ export type Feedback = {
   question: ContentKey;
   answer: ContentKey;
   explanation: ContentKey;
+  translation?: ContentKey;
+  rubricTranslation?: ContentKey;
   locale: string;
   content: GradingExplanation;
   rubric?: {

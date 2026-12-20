@@ -65,6 +65,10 @@ export type QuestionRow = {
   gradingAssets?: {
     bundle: Locator;
     feedback: Locator;
+    feedbackVariants?: Record<
+      string,
+      { file: Locator; translation: ContentKey }
+    >;
     hints?: Locator;
     study: boolean;
     alternatives?: { label: string; key: ContentKey }[];
@@ -90,6 +94,7 @@ export type Selection = {
 };
 export type Prompt = {
   key: ContentKey;
+  translation?: ContentKey;
   type: QuestionType;
   locale: string;
   title: string;
@@ -110,6 +115,7 @@ export type Response =
 export type ResponseState = "unanswered" | "partial" | "answered";
 export type Entry = {
   key: ContentKey;
+  translation?: ContentKey;
   replay?: ReplayKey;
   choiceOrder: string[];
   responseState: ResponseState;

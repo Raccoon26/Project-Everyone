@@ -191,7 +191,7 @@ export function textbookFixture(
     "translation",
     {
       translatedTitle: "묶어서 세기",
-      body: "## 묶어서 세기\n\n물체를 한 번씩 세면 묶음을 바꾸어도 전체 개수는 같습니다.",
+      body: "## 묶어서 세기\n\n물체를 한 번씩 세면 묶음을 바꾸어도 전체 개수는 같습니다.\n\n```math\nn = n_1 + n_2\n```",
       format: "markdown",
       segment: "grouping",
       terminology: ["묶음"],
@@ -207,7 +207,7 @@ export function textbookFixture(
     "translation",
     {
       translatedTitle: "العد بالمجموعات",
-      body: "## ترتيب الأشياء\n\nنعد كل شكل مرة واحدة.",
+      body: "## ترتيب الأشياء\n\nنعد كل شكل مرة واحدة.\n\n```math\nn = n_1 + n_2\n```",
       format: "markdown",
       segment: "grouping",
       terminology: ["مجموعة"],
@@ -339,6 +339,26 @@ export function textbookFixture(
       ...[chapter, section, current].map((item) => ref("units", item)),
     ],
   });
+  const textbookJa = record(
+    "translation:dev22-fixture-reader-math-ja",
+    "translation",
+    {
+      translatedTitle: "数えることの基礎",
+      body: "表示機能の確認に使う架空の教科書です。",
+      terminology: ["数える"],
+    },
+    { locale: "ja", links: [ref("original", mathematics)] },
+  );
+  const unitJa = record(
+    "translation:dev22-fixture-counting-ja",
+    "translation",
+    {
+      translatedTitle: "ものの数を数える",
+      body: "確認用の単元を読んでから、例題と比べましょう。",
+      terminology: ["ものの数"],
+    },
+    { locale: "ja", links: [ref("original", current)] },
+  );
 
   const proof = record(
     "proof:toy-correspondence",
@@ -748,7 +768,12 @@ export function textbookFixture(
     added,
   ];
   const fixture: Registry = reviewed(
-    [...accepted, ...(extraRecords?.(disciplines, accepted) ?? [])],
+    [
+      ...accepted,
+      textbookJa,
+      unitJa,
+      ...(extraRecords?.(disciplines, accepted) ?? []),
+    ],
     true,
   );
   fixture.locales.push("ar");

@@ -39,6 +39,13 @@ type Options = {
   ) => Promise<unknown> | undefined;
 };
 type TrackedResult = GradingResult & { applied?: GradingContext };
+type Hint = {
+  locale: string;
+  clue: string;
+  variants?: { locale: string; clue: string }[];
+};
+const hintLanguage = (hint: Hint, locale: string) =>
+  hint.variants?.find((item) => item.locale === locale) ?? hint;
 
 export function initGrading(root: HTMLElement, options: Options) {
   const at = <T extends HTMLElement = HTMLElement>(name: string) =>
@@ -154,10 +161,9 @@ export function initGrading(root: HTMLElement, options: Options) {
       void file(asset.hints)
         .then((result) => {
           if (ticket !== sequence) return;
-          const contents = JSON.parse(result) as {
-            locale: string;
-            clue: string;
-          }[];
+          const contents = (JSON.parse(result) as Hint[]).map((hint) =>
+            hintLanguage(hint, prompt.locale),
+          );
           hintsCount = contents.length;
           hintsShown.set(position, contents.slice(0, initial));
           renderHints();
@@ -191,10 +197,9 @@ export function initGrading(root: HTMLElement, options: Options) {
     const ticket = sequence;
     busy(true);
     void (async () => {
-      const content = JSON.parse(await file(locator)) as {
-        locale: string;
-        clue: string;
-      }[];
+      const content = (JSON.parse(await file(locator)) as Hint[]).map((hint) =>
+        hintLanguage(hint, state.prompt.locale),
+      );
       if (ticket !== sequence || state.session.state !== "active") return;
       hintsCount = content.length;
       const count = hintsShown.get(state.position)?.length ?? 0;
@@ -204,7 +209,10 @@ export function initGrading(root: HTMLElement, options: Options) {
         assisted.add(state.position);
         options.onChange?.();
         renderHints();
-        status.textContent = content[count].clue;
+        const announcement = create("span", content[count].clue);
+        announcement.lang = content[count].locale;
+        announcement.dir = "auto";
+        status.replaceChildren(announcement);
         if (showHint.hidden) {
           hints.tabIndex = -1;
           hints.focus();
@@ -390,6 +398,7 @@ export function initGrading(root: HTMLElement, options: Options) {
     item: Item,
     destination: HTMLElement,
     ticket: number,
+    locale: string,
   ) {
     if (result.generatedFeedback) {
       destination.lang = "en";
@@ -401,7 +410,9 @@ export function initGrading(root: HTMLElement, options: Options) {
       );
       return;
     }
-    const target = payload(item)?.feedback;
+    const assets = payload(item);
+    const translated = assets?.feedbackVariants?.[locale];
+    const target = translated?.file ?? assets?.feedback;
     if (!target || !result.answer) return;
     const documentFragment = new DOMParser().parseFromString(
       await file(target),
@@ -414,6 +425,9 @@ export function initGrading(root: HTMLElement, options: Options) {
       !frame ||
       frame.dataset.grFeedback !== keyText(result.question) ||
       frame.dataset.grAnswer !== keyText(result.answer) ||
+      (translated &&
+        (frame.lang !== locale ||
+          frame.dataset.grTranslation !== keyText(translated.translation))) ||
       (result.rubric && frame.dataset.grRubric !== keyText(result.rubric))
     )
       throw new Error("Feedback revision mismatch");
@@ -440,6 +454,8 @@ export function initGrading(root: HTMLElement, options: Options) {
       );
       if (content) content.before(create("h4", text(label!)));
     }
+    if (frame.lang !== locale)
+      destination.append(create("p", text("original")));
     destination.append(imported);
     setupAudio(imported, {
       speed: options.speed,
@@ -451,6 +467,7 @@ export function initGrading(root: HTMLElement, options: Options) {
     item: Item,
     immediate: boolean,
     onReveal?: () => void,
+    locale = current?.prompt.locale ?? options.locale,
   ) {
     if (!result.answer && !result.generatedFeedback) return;
     const destination = create("div");
@@ -463,7 +480,7 @@ export function initGrading(root: HTMLElement, options: Options) {
       trigger.disabled = true;
       status.textContent = text("loading");
       try {
-        await reveal(result, item, destination, ticket);
+        await reveal(result, item, destination, ticket, locale);
         if (ticket !== sequence) return;
         status.textContent = "";
         trigger.setAttribute("aria-expanded", "true");
@@ -656,11 +673,19 @@ export function initGrading(root: HTMLElement, options: Options) {
         controls.append(selection, control);
         detail.append(controls);
       }
-      feedbackControl(result, item, false, () => {
-        if (revealed.has(position)) return;
-        revealed.add(position);
-        void options.onEvaluation?.(session, position, result);
-      });
+      feedbackControl(
+        result,
+        item,
+        false,
+        () => {
+          if (revealed.has(position)) return;
+          revealed.add(position);
+          void options.onEvaluation?.(session, position, result);
+        },
+        prompts.get(position)?.locale ??
+          session.selection.locale ??
+          options.locale,
+      );
     };
     for (const [position, result] of results.entries()) {
       const item = items[position]!;

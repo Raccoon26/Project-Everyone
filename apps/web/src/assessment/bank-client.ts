@@ -9,7 +9,7 @@ function checkedPath(path: string) {
     !/^\/question-bank\/(?:items\/(?:exam-|shared-)?[1-9]\d*\/|pages\/[1-9]\d*\.json)$/u.test(
       path,
     ) &&
-    !/^\/grading-bank\/(?:feedback\/[1-9]\d*\/|(?:models|hints)\/[1-9]\d*\.json)$/u.test(
+    !/^\/grading-bank\/(?:feedback\/[1-9]\d*(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\/|(?:models|hints)\/[1-9]\d*\.json)$/u.test(
       path,
     )
   )

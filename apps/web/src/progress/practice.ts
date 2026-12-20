@@ -53,6 +53,7 @@ export function practiceContext(
         : undefined,
     questionType: prompt?.type ?? facets?.type,
     explanation: prompt?.locale,
+    translation: prompt?.translation,
     target: prompt?.targetLocale,
     support: prompt?.supportLocale,
   });

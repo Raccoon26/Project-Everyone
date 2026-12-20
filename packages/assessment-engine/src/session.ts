@@ -149,6 +149,7 @@ export function startSession(
       const ids = prompt.choices?.map(({ id }) => id) ?? [];
       return {
         key: { ...prompt.key },
+        translation: prompt.translation ? { ...prompt.translation } : undefined,
         grading: prompt.grading ? { ...prompt.grading } : undefined,
         replay: replay ? { ...replay, rule: { ...replay.rule } } : undefined,
         choiceOrder: selection.shuffle

@@ -1,4 +1,5 @@
 ---
+import { sectionLocale } from "../navigation/section-labels.ts";
 import { accountLabels } from "./labels.ts";
 import Sync from "./Sync.astro";
 import "./account.css";
@@ -17,7 +18,7 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
 
 <div
   class="account-page"
-  lang={locale === "ko" ? "ko" : "en"}
+  lang={sectionLocale(locale, "account")}
   data-account={enabled ? "enabled" : "offline"}
   data-labels={enabled ? JSON.stringify(labels) : undefined}
 >

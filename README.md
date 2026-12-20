@@ -65,7 +65,7 @@ pnpm dev --port 4324
 
 ## DEV-04 다국어 포털
 
-`pnpm build` 후 `pnpm preview`로 한국어 원본과 영어 폴백을 확인한다. `pnpm build:locale-preview` 후 `pnpm preview:locales`는 http://127.0.0.1:4325 에서 선정된 검토 언어의 로컬 미리보기를 연다. 접속 국가 모의 설정과 언어별 상태는 [구현 명세](docs/localization/implementation.md) 및 [지원 상태](docs/localization/languages.md)에 있다.
+`pnpm build` 후 `pnpm preview`로 한국어 원본과 영어 폴백을 확인한다. `pnpm build:locale-preview` 후 `pnpm preview:locales`는 http://127.0.0.1:4325 에서 현재 등록된 33개 언어의 로컬 미리보기를 연다. 접속 국가 모의 설정과 언어별 상태는 [구현 명세](docs/localization/implementation.md) 및 [지원 상태](docs/localization/languages.md)에 있다.
 
 ## DEV-05 교과서와 학습 렌더러
 
@@ -138,4 +138,8 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 
 ## DEV-21 교육 자료 제작
 
-배치 01~31의 실제 원고 등록으로 초기 22개 분야와 LEVEL 0~9에 독립 문제 1,000개, 단원 92개, 풀이 예제 241개를 확보했습니다. 분야 선정은 실제 등록량, 학습 수준·하위 분야·지역별 범위, 선수 개념을 대조해 자동으로 진행했습니다. 배치 32는 기존 19문항의 그림 참조 개정이며 신규 문항은 없습니다. 전체 학습 개정 6,099개가 독립 검토 대기이고 정식 승인·공개 수는 0개입니다. 초기 목표에 도달해 신규 제작을 종료하고 DEV-22의 사용자 지시를 기다립니다. [초기 목표 완료 및 인계 보고서](docs/dev-21-initial-1000-report.md) · [전 학문 제작 현황](docs/content/production.md) · [배치 01](docs/dev-21-report.md) · [배치 02](docs/dev-21-batch-02-report.md) · [배치 03](docs/dev-21-batch-03-report.md) · [배치 04](docs/dev-21-batch-04-report.md) · [배치 05~06](docs/dev-21-continuous-05-06-report.md) · [배치 07~08](docs/dev-21-continuous-07-08-report.md) · [배치 09~10](docs/dev-21-continuous-09-10-report.md) · [배치 11~14](docs/dev-21-continuous-11-14-report.md) · [배치 15~18](docs/dev-21-continuous-15-18-report.md) · [배치 19~22](docs/dev-21-continuous-19-22-report.md) · [배치 23~26](docs/dev-21-continuous-23-26-report.md)
+배치 01~31의 실제 원고 등록으로 초기 22개 분야와 LEVEL 0~9에 독립 문제 1,000개, 단원 92개, 풀이 예제 241개를 확보했습니다. 분야 선정은 실제 등록량, 학습 수준·하위 분야·지역별 범위, 선수 개념을 대조해 자동으로 진행했습니다. 배치 32는 기존 19문항의 그림 참조 개정이며 신규 문항은 없습니다. 전체 학습 개정 6,099개가 독립 검토 대기이고 정식 승인·공개 수는 0개입니다. 초기 목표에 도달해 DEV-21 신규 제작을 종료했습니다. [초기 목표 완료 및 인계 보고서](docs/dev-21-initial-1000-report.md) · [전 학문 제작 현황](docs/content/production.md) · [배치 01](docs/dev-21-report.md) · [배치 02](docs/dev-21-batch-02-report.md) · [배치 03](docs/dev-21-batch-03-report.md) · [배치 04](docs/dev-21-batch-04-report.md) · [배치 05~06](docs/dev-21-continuous-05-06-report.md) · [배치 07~08](docs/dev-21-continuous-07-08-report.md) · [배치 09~10](docs/dev-21-continuous-09-10-report.md) · [배치 11~14](docs/dev-21-continuous-11-14-report.md) · [배치 15~18](docs/dev-21-continuous-15-18-report.md) · [배치 19~22](docs/dev-21-continuous-19-22-report.md) · [배치 23~26](docs/dev-21-continuous-23-26-report.md)
+
+## DEV-22 다국어 검증과 번역 후보
+
+공통 UI 749개 키와 8개 후속 영역 511개 키를 사전으로 관리합니다. 한국어와 영어 제품 UI를 유지하며 일본어 번역을 작성·교정한 로컬 검토 후보로 제공하고 나머지 초기 언어 후보의 폴백 상태를 기록했습니다. 독립 문제 1,000개를 유지하며 기존 번역 후보 84개를 대조하고 35개 수정 개정과 17개 신규 후보를 로컬 편집실에 등록했습니다. 정식 승인 및 공개는 대기입니다. [다국어 구현 계약](docs/localization/dev-22-contract.md) · [33개 언어 지원 대장](docs/localization/dev-22-language-audit.md) · [DEV-22 검증 결과](docs/dev-22-report.md)

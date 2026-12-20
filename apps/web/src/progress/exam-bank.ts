@@ -170,14 +170,24 @@ export function examBank(trace?: BankTrace) {
     if (!locator)
       throw new Error("The approved question fragment is unavailable");
     const root = frame(await bankBytes(locator), keyText(fixed.key));
-    const variant = root.querySelector<HTMLElement>("[data-bank-variant]");
+    const variants = [
+      ...root.querySelectorAll<HTMLElement>("[data-bank-variant]"),
+    ];
+    const variant =
+      variants.find((item) => item.lang === exam.context.explanation) ??
+      variants[0];
     if (!variant?.dataset.bankVariant)
       throw new Error("Missing assessment prompt");
     const prompt = {
       ...(JSON.parse(variant.dataset.bankVariant) as Omit<Prompt, "prompt">),
       prompt: "",
     };
-    if (!sameKey(prompt.key, entry.key))
+    if (
+      !sameKey(prompt.key, entry.key) ||
+      (entry.translation &&
+        (!prompt.translation ||
+          !sameKey(prompt.translation, entry.translation)))
+    )
       throw new Error("Question prompt mismatch");
     const pane = document.createElement("div");
     if (entry.stimulus && fixed.stimulusFragment) {
@@ -239,6 +249,10 @@ export function examBank(trace?: BankTrace) {
         level: viewed.facets.level,
         difficulty: viewed.facets.difficulty,
         questionType: viewed.facets.type,
+        translation: entry.translation,
+        explanation: entry.translation
+          ? exam.context.explanation
+          : viewed.facets.locale,
       };
       let result: GradingResult;
       if (viewed.rule)
@@ -341,7 +355,11 @@ export function examBank(trace?: BankTrace) {
         current.generatedFeedback.reasoning;
       return text;
     }
-    const path = viewed.row?.gradingAssets?.feedback;
+    const assets = viewed.row?.gradingAssets;
+    const translation =
+      exam.context.explanation &&
+      assets?.feedbackVariants?.[exam.context.explanation];
+    const path = translation ? translation.file : assets?.feedback;
     if (!path || !result.answer) return;
     const parsed = new DOMParser().parseFromString(
       await bankBytes(path),
@@ -351,6 +369,9 @@ export function examBank(trace?: BankTrace) {
     if (
       frame?.dataset.grFeedback !== keyText(entry.key) ||
       frame.dataset.grAnswer !== keyText(result.answer) ||
+      (translation &&
+        (frame.lang !== exam.context.explanation ||
+          frame.dataset.grTranslation !== keyText(translation.translation))) ||
       (result.rubric && frame.dataset.grRubric !== keyText(result.rubric))
     )
       throw new Error("Feedback revision mismatch");
@@ -375,6 +396,7 @@ export function examBank(trace?: BankTrace) {
 function single(exam: Exam, draft: Draft): Session {
   const entry: Entry = {
     key: draft.key,
+    translation: draft.translation,
     replay: draft.replay,
     choiceOrder: draft.choiceOrder,
     response: draft.response,

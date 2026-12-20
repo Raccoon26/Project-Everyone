@@ -6,6 +6,7 @@ import type {
   ContentKey,
   ContentRecord,
 } from "../../../../packages/content-schema/src/model.ts";
+import type { SectionLabels } from "../navigation/section-labels.ts";
 import { difference } from "./difference.ts";
 
 const root = document.querySelector<HTMLElement>("[data-editorial]");
@@ -22,6 +23,8 @@ type Detail = {
 };
 
 function setup(root: HTMLElement) {
+  const t = JSON.parse(root.dataset.labels!) as SectionLabels<"editorial">;
+  const number = new Intl.NumberFormat(root.lang);
   const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
     root.querySelector<T>(selector)!;
   const status = get("[data-status]"),
@@ -87,15 +90,12 @@ function setup(root: HTMLElement) {
       },
       body: JSON.stringify(body),
     });
-    if (epoch !== generation) throw new Error("Session changed");
+    if (epoch !== generation) throw new Error(t.sessionChanged);
     const value: unknown = await result.json();
-    if (epoch !== generation) throw new Error("Session changed");
+    if (epoch !== generation) throw new Error(t.sessionChanged);
     if (!result.ok) {
       const code = (value as { error?: string }).error;
-      const message =
-        code === "FORBIDDEN"
-          ? "Editorial access is unavailable"
-          : (code ?? "The request failed");
+      const message = code === "FORBIDDEN" ? t.forbidden : (code ?? t.failed);
       if (result.status === 401 || result.status === 403) {
         reset();
         say(message);
@@ -105,7 +105,7 @@ function setup(root: HTMLElement) {
     return value as T;
   }
   const report = (error: unknown) =>
-    say(error instanceof Error ? error.message : "The request failed");
+    say(error instanceof Error ? error.message : t.failed);
   function option(select: HTMLSelectElement, value: string, label = value) {
     const row = document.createElement("option");
     row.value = value;
@@ -125,7 +125,7 @@ function setup(root: HTMLElement) {
   }
   async function page(after?: ContentKey) {
     const version = ++listVersion;
-    say("Loading revisions…");
+    say(t.loading);
     const query = filterValues();
     if (after) query.after = after;
     let result: Page;
@@ -168,9 +168,8 @@ function setup(root: HTMLElement) {
     }
     focusedButton?.focus({ preventScroll: true });
     say(
-      result.items.length +
-        " revisions shown" +
-        (next ? " · more available" : ""),
+      t.shown.replace("{count}", number.format(result.items.length)) +
+        (next ? " · " + t.more : ""),
     );
     return true;
   }
@@ -195,7 +194,9 @@ function setup(root: HTMLElement) {
       option(
         history,
         String(item.revision),
-        "Revision " + item.revision + " · " + item.state,
+        t.revision.replace("{count}", number.format(item.revision)) +
+          " · " +
+          item.state,
       );
     comparison.disabled = !history.options.length;
     if (focus) get("#editorial-detail").focus();
@@ -211,7 +212,7 @@ function setup(root: HTMLElement) {
       if (version !== refreshVersion) return;
       if (!current.account) {
         reset();
-        say("Sign in with an editorial review account.");
+        say(t.signInRequired);
         return;
       }
       if (
@@ -232,7 +233,7 @@ function setup(root: HTMLElement) {
       get('[data-view="audit"]').hidden = access.role !== "operations";
       fields();
       workspace.hidden = false;
-      if (await page()) say("Editorial role · " + access.role);
+      if (await page()) say(t.role + " · " + access.role);
     } catch (error) {
       if (version !== refreshVersion) return;
       reset();
@@ -258,7 +259,7 @@ function setup(root: HTMLElement) {
           previous: { id, revision: Number(history.value) },
         });
         show(diff, difference(value.previous.record, value.current.record));
-        say("Comparison is available.");
+        say(t.compared);
       })().catch(report),
   );
   actions.addEventListener("change", fields);
@@ -288,7 +289,7 @@ function setup(root: HTMLElement) {
         if (action === "stage" && val("members"))
           command.members = JSON.parse(val("members"));
       } else {
-        if (!selected) throw new Error("Select a revision first.");
+        if (!selected) throw new Error(t.select);
         command = {
           ...command,
           target: {
@@ -324,11 +325,7 @@ function setup(root: HTMLElement) {
       if (!["stage", "activate", "rollback"].includes(action)) await page();
       if (command.target) await open(command.target as ContentKey);
       show(output, result);
-      say(
-        action === "batch" && command.dryRun
-          ? "Batch validated. Nothing was saved."
-          : "Editorial action completed.",
-      );
+      say(action === "batch" && command.dryRun ? t.validated : t.completed);
     })()
       .catch(report)
       .finally(() => {
@@ -356,7 +353,7 @@ function setup(root: HTMLElement) {
                   : {}),
             }),
           );
-          say("Editorial output is available.");
+          say(t.available);
         })().catch(report),
     );
   const channel =

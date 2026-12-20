@@ -372,6 +372,25 @@ test("keeps downloaded course and rubric shards available offline and repairs ca
     await expect(page.locator("[data-gr-feedback]")).toContainText(
       "Explain the contradiction",
     );
+    expect(
+      practiceManifest.files.some(({ path }: { path: string }) =>
+        /\/grading-bank\/feedback\/\d+-ja\/$/u.test(path),
+      ),
+    ).toBe(true);
+    await page.goto(
+      proxy.origin +
+        practice.path +
+        "?item=question%3Adev08-1&revision=1&language=ja&translation=translation%3Adev22-fixture-fraction-ja%401",
+    );
+    await expect(page.locator("[data-bank-heading]")).toHaveText(
+      "二つの分数を比べる",
+    );
+    await page.getByRole("radio", { name: "2分の1" }).check();
+    await page.locator("[data-gr-check]").click();
+    await expect(page.locator("[data-gr-feedback]")).toHaveAttribute(
+      "data-gr-translation",
+      "translation:dev22-fixture-fraction-feedback-ja@1",
+    );
   } finally {
     await proxy.close();
   }

@@ -9,6 +9,7 @@ export const kinds = [
   "concept",
   "question",
   "example",
+  "explanation",
   "experiment",
   "curriculum",
   "exam",

@@ -29,3 +29,7 @@
 ## DEV-15 재검토
 
 2026-12-15 JST에 잠금 파일과 npm 레지스트리의 Astro 7.5.1, SVGO 4.1.0 및 css-select 7.0.0 메타데이터를 확인했다. SVGO가 요구하는 `css-what ^7.0.0`과 `css-select ^6.0.0`에는 수정판 css-what 8.1.0의 호환 조합이 없다. 잠금 파일을 유지해 기존 중간 등급 공지 세 건이 남는다. 설치 아이콘은 프로젝트 내부의 고정된 책 윤곽을 래스터화한다. 웹이나 백업 파일의 외부 SVG 입력 및 최적화 경로는 계속 비활성화한다. [SVGO 메타데이터](https://registry.npmjs.org/svgo/latest) · [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff)
+
+## DEV-22 재검토
+
+2026-12-20 JST에 세 GitHub 공지의 수정 버전이 8.1.0이고 잠금 버전 7.0.0이 모두 영향받는 범위임을 확인했다. npm 공개 레지스트리에서 SVGO 최신 4.1.0은 css-what `^7.0.0`, css-select `^6.0.0`을 계속 요구하며 css-select 최신 7.0.0은 css-what `^8.0.0`을 요구한다. 호환되는 상위 수정 경로가 확인되지 않아 강제 업데이트 없이 기존 SVG 입력·최적화 비활성 상태를 유지한다. 번역은 검증된 텍스트 및 Markdown 계약을 사용하며 임의 HTML, 스크립트, 사용자·외부 SVG를 활성화하지 않는다. [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff) · [SVGO 공식 메타데이터](https://registry.npmjs.org/svgo/latest)

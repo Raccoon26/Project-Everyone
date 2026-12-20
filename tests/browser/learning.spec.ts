@@ -8,6 +8,42 @@ const regional = "/en/courses/reader-region/units/reading-dates/";
 const language = "/en/courses/reader-language/units/word-order/";
 const long = "/en/courses/reader-new-field/units/classifying/";
 
+test("changes exact textbook and unit title translations independently of the UI language", async ({
+  page,
+}) => {
+  await page.goto(
+    textbook +
+      "?material-language=ja&material-translation=translation%3Adev22-fixture-reader-math-ja%401",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "数えることの基礎",
+  );
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute(
+    "data-material-revision",
+    "translation:dev22-fixture-reader-math-ja@1",
+  );
+  await page.goto(
+    math +
+      "?material-language=ja&material-translation=translation%3Adev22-fixture-counting-ja%401",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "ものの数を数える",
+  );
+  await expect(page.locator("[data-reading]")).toHaveAttribute(
+    "data-reader-content",
+    /"revision":2/u,
+  );
+  await page.goto(
+    math +
+      "?material-language=ja&material-translation=translation%3Adev22-fixture-counting-ja%4099",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Counting objects",
+  );
+  await expect(page.locator("[data-record-language-status]")).toBeVisible();
+});
+
 test("reads textbook chapters, stable links, exact revisions and worked solutions", async ({
   page,
 }) => {

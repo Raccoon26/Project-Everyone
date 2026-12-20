@@ -41,3 +41,7 @@
 ## DEV-24 재검토
 
 2026-12-20 JST에 npm 메타데이터를 다시 확인했다. Astro 7.5.2가 SVGO ^4.1.0을 요구하고 최신 SVGO 4.1.0이 css-what ^7.0.0 및 css-select ^6.0.0을 요구한다. css-select 7.0.0은 css-what ^8.0.0을 사용한다. 수정판 8.1.0을 연결할 호환 경로가 확인되지 않아 세 중간 등급 공지 우회 방지 및 기존 외부·사용자 SVG 입력과 최적화 비활성 상태를 유지한다. 운영 승인 전 다시 검토한다. [Astro 메타데이터](https://registry.npmjs.org/astro/latest) · [SVGO 메타데이터](https://registry.npmjs.org/svgo/latest).
+
+## DEV-28 재검토
+
+2026-12-21 JST 공식 npm 메타데이터의 Astro 7.5.2, SVGO 4.1.0, css-select 7.0.0 및 기존 GitHub 공지의 수정판 css-what 8.1.0을 재확인했다. 잠금 범위에서 호환 수정판이 확인되지 않는다. 직접 감사의 중간 등급 3건은 유지하며 기존 외부·사용자 SVG 처리와 최적화를 활성화하지 않았다. [SVGO](https://registry.npmjs.org/svgo/latest) · [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff).

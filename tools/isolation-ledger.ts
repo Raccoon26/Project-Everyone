@@ -7,28 +7,33 @@ import {
   manualObservationFits,
   providerFromEnvironment,
 } from "./isolation-budget.ts";
-import { isolatedPlan } from "./prepare-isolated-validation.ts";
+import { dev28Plan, isolatedPlan } from "./prepare-isolated-validation.ts";
 
-const root = resolve(import.meta.dirname, "../.git/dev27-runtime");
+const dev28 = process.env.PE_ISOLATION_PLAN === "dev28";
+const plan = dev28 ? dev28Plan : isolatedPlan;
+const root = resolve(
+  import.meta.dirname,
+  dev28 ? "../.git/dev28-runtime" : "../.git/dev27-runtime",
+);
 const file = join(root, "remote-budget.sqlite");
 const origin = process.env.PE_ISOLATED_ORIGIN ?? "";
 const address = new URL(origin);
 assert(
   address.origin === origin &&
     address.protocol === "https:" &&
-    address.hostname.startsWith(isolatedPlan.worker + ".") &&
+    address.hostname.startsWith(plan.worker + ".") &&
     /^[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/u.test(address.hostname),
 );
 const command = process.argv[2];
 if (command === "init") {
   // Initialization is deliberately explicit and exclusive after user approval.
   initializeIsolationLedger(file, {
-    accountId: isolatedPlan.accountId,
+    accountId: plan.accountId,
     origin,
     profile: "Free",
-    approvedLimit: isolatedPlan.requestBudget,
-    approvedReads: isolatedPlan.readBudget,
-    approvedWrites: isolatedPlan.writeBudget,
+    approvedLimit: plan.requestBudget,
+    approvedReads: plan.readBudget,
+    approvedWrites: plan.writeBudget,
   });
 } else {
   const ledger = new IsolationLedger(file, origin);

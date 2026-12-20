@@ -69,6 +69,31 @@ export function d1Accounts(db: Database): AccountStore {
           .bind(key, now, now),
       );
     },
+    async signIn(identity, key, session) {
+      // D1 batches are transactional. A failed session insert also rolls
+      // back the new identity, including concurrent first sign-ins.
+      const result = await db.batch<{ key: string }>([
+        db
+          .prepare(
+            "INSERT INTO pe_accounts(id,identity) VALUES(?,?) ON CONFLICT(identity) DO NOTHING",
+          )
+          .bind(crypto.randomUUID(), identity),
+        db
+          .prepare(
+            `INSERT INTO pe_sessions(key,account,csrf,expires,idle_until,fresh_until)
+          SELECT ?,id,?,?,?,? FROM pe_accounts WHERE identity=? AND deleted_at IS NULL RETURNING key`,
+          )
+          .bind(
+            key,
+            session.csrf,
+            session.expires,
+            session.idleUntil,
+            session.freshUntil,
+            identity,
+          ),
+      ]);
+      return Boolean(result[1]?.results[0]);
+    },
     async startSession(key, session, previous, now) {
       const result = await db.batch<{ key: string }>([
         db

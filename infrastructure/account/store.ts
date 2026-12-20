@@ -20,6 +20,12 @@ export interface AccountStore {
   consumeFlow(key: string, oldest: number): Promise<Flow | undefined>;
   addFlow(key: string, flow: Flow, oldest: number): Promise<boolean>;
   identity(key: string, create: boolean): Promise<string | undefined>;
+  signIn(
+    identity: string,
+    key: string,
+    session: Omit<Session, "account">,
+    now: number,
+  ): Promise<boolean>;
   active(key: string | undefined, now: number): Promise<Session | undefined>;
   startSession(
     key: string,
@@ -89,6 +95,24 @@ export function memoryAccounts(): AccountStore {
     },
     async active(key, now) {
       return active(key, now);
+    },
+    async signIn(identity, key, session, now) {
+      for (const existing of sessions.keys())
+        if (!active(existing, now)) sessions.delete(existing);
+      const known = identities.get(identity);
+      if (
+        sessions.size >= 512 ||
+        sessions.has(key) ||
+        (!known && accounts.size >= 128)
+      )
+        return false;
+      const account = known ?? crypto.randomUUID();
+      if (!known) {
+        accounts.set(account, { identity, transfers: new Map() });
+        identities.set(identity, account);
+      }
+      sessions.set(key, { ...session, account });
+      return true;
     },
     async startSession(key, session, previous, now) {
       for (const key of sessions.keys())

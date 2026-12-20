@@ -13,10 +13,23 @@ type Environment = Parameters<typeof production.fetch>[1] & {
   ISOLATION_EXPIRES?: string;
   ISOLATION_SYNTHETIC_SYNC?: string;
   ISOLATION_GOOGLE_TEST?: string;
+  ISOLATION_BROWSER_ACCESS?: string;
 };
 
 function privateResponse(result: Response) {
-  const headers = new Headers(result.headers);
+  const headers = new Headers();
+  result.headers.forEach((value, name) => {
+    if (name !== "set-cookie") headers.append(name, value);
+  });
+  // Cloudflare exposes separate cookie values through getAll; Node uses getSetCookie.
+  const source = result.headers as Headers & {
+    getAll?: (name: string) => string[];
+    getSetCookie?: () => string[];
+  };
+  for (const value of source.getSetCookie?.() ??
+    source.getAll?.("Set-Cookie") ??
+    [])
+    headers.append("Set-Cookie", value);
   headers.set("Cache-Control", "private, no-store");
   headers.set("X-Robots-Tag", "noindex, nofollow");
   headers.set("Referrer-Policy", "no-referrer");
@@ -31,6 +44,22 @@ async function authorized(request: Request, expected: string) {
   let difference = 0;
   for (let i = 0; i < actual.length; i++)
     difference |= actual.charCodeAt(i) ^ expected.charCodeAt(i);
+  return difference === 0;
+}
+
+const isolationCookie = "__Host-pe-isolation";
+function browserAuthorized(request: Request, secret: string) {
+  if (!/^[A-Za-z0-9_-]{43}$/u.test(secret)) return false;
+  const matches = (request.headers.get("Cookie") ?? "")
+    .split(";")
+    .map((part) => part.trim())
+    .filter((part) => part.startsWith(isolationCookie + "="));
+  if (matches.length !== 1) return false;
+  const actual = matches[0]!.slice(isolationCookie.length + 1);
+  if (actual.length !== secret.length) return false;
+  let difference = 0;
+  for (let i = 0; i < actual.length; i++)
+    difference |= actual.charCodeAt(i) ^ secret.charCodeAt(i);
   return difference === 0;
 }
 
@@ -102,7 +131,31 @@ export default {
       !/^[A-Za-z0-9_-]{43}$/u.test(expected)
     )
       return privateResponse(response(404, { error: "unavailable" }));
-    if (!(await authorized(request, expected)))
+    const basic = await authorized(request, expected);
+    const browserSecret = env.ISOLATION_BROWSER_ACCESS ?? "";
+    if (
+      url.pathname === "/api/isolation/access" &&
+      basic &&
+      request.method === "GET" &&
+      /^[A-Za-z0-9_-]{43}$/u.test(browserSecret)
+    ) {
+      const seconds = Math.max(0, Math.floor((expires - Date.now()) / 1000));
+      return privateResponse(
+        new Response(null, {
+          status: 303,
+          headers: {
+            Location: env.PUBLIC_ORIGIN + "/en/login/",
+            "Set-Cookie":
+              isolationCookie +
+              "=" +
+              browserSecret +
+              "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=" +
+              seconds,
+          },
+        }),
+      );
+    }
+    if (!basic && !browserAuthorized(request, browserSecret))
       return privateResponse(
         response(
           401,

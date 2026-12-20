@@ -48,3 +48,5 @@ DEV-08의 채점 계약은 기존 콘텐츠 레코드와 브라우저 세션을 
 DEV-12의 `packages/knowledge-engine`은 검증된 콘텐츠 개정에서 해시 분할 지식 그래프를 투영한다. 경로와 추천은 기기에서 계산하고 IndexedDB v3의 기존 보호 계약으로 DEV-11 학습 계획과 연결한다. [지식 그래프와 등록 계약](knowledge/architecture.md) · [검증 상태](dev-12-report.md)
 
 DEV-15는 `tools/build-offline.mjs`에서 정적 자산과 승인된 릴리스 조각의 manifest를 만들고 브라우저에서 관리한다. 브라우저는 앱 셸과 해시가 일치하는 다운로드에 CacheStorage를, 기기 기록 및 체크포인트에 IndexedDB를 사용한다. DEV-14 v4 동기화 테이블을 유지하면서 백업용 v5 테이블을 추가한다. [PWA와 백업 계약](offline.md)
+
+DEV-25의 [운영 준비 라우터](../infrastructure/production-worker.ts)는 승인된 운영 진입점의 계약을 구현한다. 정적 자산 fallback과 API 경로 및 계정 가드를 확인하며 locale·sync 활성 설정은 분리한다. GitHub 병합과 운영 자원 변경은 별개이고 [운영 승인과 장애 대응](production-readiness.md)의 계정·Free·권리·배포 검증을 따른다.

@@ -1,4 +1,7 @@
-import { PackedReader } from "../../../../packages/content-schema/src/packed-assets.ts";
+import {
+  PackedReader,
+  type PackedRead,
+} from "../../../../packages/content-schema/src/packed-assets.ts";
 import { diagnostic } from "../beta/diagnostics.ts";
 
 export function packedReview() {
@@ -46,10 +49,13 @@ export async function reviewAsset(
   path: string,
   maximum: number,
   options: RequestInit = {},
+  scopedRead?: PackedRead,
 ) {
   if (!packedReview()) return fetch(path, options);
   try {
-    const bytes = await (reader ??= new PackedReader(read)).get(path, maximum);
+    const bytes = scopedRead
+      ? await scopedRead(path, maximum)
+      : await (reader ??= new PackedReader(read, true)).get(path, maximum);
     return new Response(new Uint8Array(bytes), {
       headers: { "Content-Length": String(bytes.length) },
     });
@@ -57,4 +63,14 @@ export async function reviewAsset(
     diagnostic("integrity", "mismatch");
     throw error;
   }
+}
+export async function checkPackedReview() {
+  if (packedReview())
+    await (reader ??= new PackedReader(read, true)).assertCurrent();
+}
+export async function withPackedReview<T>(
+  work: (scopedRead?: PackedRead) => Promise<T>,
+) {
+  if (!packedReview()) return work();
+  return (reader ??= new PackedReader(read, true)).withRead(work);
 }

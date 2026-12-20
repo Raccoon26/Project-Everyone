@@ -26,6 +26,17 @@ import {
 import { assessStaticBudget } from "./usage-model.ts";
 
 type Asset = { path: string; bytes: Uint8Array };
+export type PackingOptions = {
+  targetBytes?: number;
+  separateFamilies?: boolean;
+};
+function targetBytes(options: PackingOptions) {
+  const target = options.targetBytes ?? packLimit;
+  if (!Number.isSafeInteger(target) || target < 1 || target > objectLimit)
+    throw new RangeError("Invalid pack target size");
+  return target;
+}
+const family = (path: string) => path.split("/")[1];
 const json = (item: unknown) => Buffer.from(JSON.stringify(item));
 const key = (ref: ObjectRef) => ref.sha256 + ".bin";
 const describe = (bytes: Uint8Array): ObjectRef => ({
@@ -36,7 +47,9 @@ const describe = (bytes: Uint8Array): ObjectRef => ({
 export async function estimatePacking(
   entries: { path: string; bytes: number }[],
   prefixDigits: 1 | 2 = 2,
+  options: PackingOptions = {},
 ) {
+  const target = targetBytes(options);
   const groups = new Map<string, typeof entries>();
   for (const asset of [...entries].sort((a, b) =>
     a.path.localeCompare(b.path, "en"),
@@ -88,7 +101,13 @@ export async function estimatePacking(
       current = 0;
     };
     for (const asset of group) {
-      if (current && current + asset.bytes > packLimit) flush();
+      if (
+        current &&
+        (current + asset.bytes > target ||
+          (options.separateFamilies &&
+            family(pending[0]!.path) !== family(asset.path)))
+      )
+        flush();
       current += asset.bytes;
       bytes += asset.bytes;
       pending.push(asset);
@@ -139,13 +158,16 @@ export async function stagePacked(
   release: string,
   assets: Asset[],
   prefixDigits: 1 | 2 = 2,
+  options: PackingOptions = {},
 ) {
+  const target = targetBytes(options);
   const sorted = [...assets].sort((a, b) => a.path.localeCompare(b.path, "en"));
   if (new Set(sorted.map(({ path }) => path)).size !== sorted.length)
     throw new Error("Duplicate packed paths");
   const planned = await estimatePacking(
     sorted.map(({ path, bytes }) => ({ path, bytes: bytes.length })),
     prefixDigits,
+    options,
   );
   if (
     !assessStaticBudget(
@@ -185,7 +207,13 @@ export async function stagePacked(
       length = 0;
     }
     for (const asset of group) {
-      if (length && length + asset.bytes.length > packLimit) await flush();
+      if (
+        length &&
+        (length + asset.bytes.length > target ||
+          (options.separateFamilies &&
+            family(pending[0]!.path) !== family(asset.path)))
+      )
+        await flush();
       pending.push(asset);
       length += asset.bytes.length;
     }

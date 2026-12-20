@@ -204,3 +204,10 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 8–9 · [정확 개정·철회·발행 리허설](../tests/unit/material-search.test.ts) · [정적 묶음 검증·롤백](../tests/unit/packed-assets.test.ts) · [파일 용량·브라우저 비교](../tools/measure-beta-packing.ts).
 - 10–11 · [Free 모형](free-operations.md) · [동기화 보안 회귀](../tests/browser/sync.spec.ts) · [진단·대기 상태 검사](../tests/unit/beta.test.ts).
 - 16–21 · [저장공간·검증·운영 인계](dev-24-report.md) · [DEV-25 승인 전 사항](beta.md#dev-25-승인-전-사항).
+
+## DEV-25 운영 환경 검증 및 출시 준비
+
+- 1–6, 18–24 · [계정 읽기 전용 결과, 실제 자료·무료 조건·출시 상태](dev-25-report.md) · [운영 단계별 승인과 복구](production-readiness.md).
+- 7–9 · [실제 정적 후보 manifest](../tools/production-artifact.ts) · [분할 묶음 예산·브라우저 갱신 실측](../tools/measure-beta-packing.ts) · [원자 활성화·철회](../tests/unit/packed-assets.test.ts).
+- 10–12 · [로컬 운영 Worker](../infrastructure/production-worker.ts) · [D1 검토](../tools/verify-sync-runtime.mjs) · [무료 추정](../tools/usage-model.ts) · [감속·재시도](../tests/unit/sync.test.ts).
+- 13–17 · [보안·오프라인·접근성 실제 회귀와 잔여 검증](dev-25-report.md) · [운영 장애 대응](production-readiness.md#운영-장애-및-복구-리허설).

@@ -62,6 +62,14 @@ try {
       () => document.documentElement.scrollWidth <= globalThis.innerWidth,
     ),
   );
+  // Rehearse an application clock one day later without reconnecting.
+  await restored.clock.setSystemTime(
+    new Date(Date.now() + 24 * 60 * 60 * 1000),
+  );
+  await restored.reload();
+  await expect(restored.locator(".pg-list")).toContainText(
+    "Synthetic local note survives restart",
+  );
   await context.setOffline(false);
   await restored.reload();
   await expect(restored.locator(".pg-list")).toContainText(
@@ -75,6 +83,7 @@ try {
       rotated: true,
       externalRequests: 0,
       recovered: true,
+      simulatedOfflineClockHours: 24,
       profile,
     }),
   );

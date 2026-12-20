@@ -21,6 +21,11 @@ export type PackedPointer = {
   manifest: ObjectRef;
   withdrawn: string[];
 };
+export class PackedReleaseChanged extends Error {
+  constructor() {
+    super("Packed release changed; reload the page");
+  }
+}
 
 export function logicalPath(path: string) {
   return (
@@ -99,6 +104,7 @@ const decode = (bytes: Uint8Array) =>
     new TextDecoder("utf-8", { fatal: true }).decode(bytes),
   ) as unknown;
 type Read = (path: string, max: number) => Promise<Uint8Array>;
+export type PackedRead = Read;
 
 export class PackedReader {
   private objects = new Map<
@@ -110,9 +116,12 @@ export class PackedReader {
     pointer: PackedPointer;
     manifest: PackedManifest;
   }>;
+  private current?: Promise<PackedPointer>;
   private read: Read;
-  constructor(read: Read) {
+  private readonly live: boolean;
+  constructor(read: Read, live = false) {
     this.read = read;
+    this.live = live;
   }
   private async checked(ref: ObjectRef) {
     const cached = this.objects.get(ref.sha256);
@@ -157,10 +166,14 @@ export class PackedReader {
       throw error;
     }
   }
-  private async active() {
-    const pointer = pointerOf(
-      decode(await this.read(packedRoot + "active.json", objectLimit)),
-    );
+  private currentPointer() {
+    return (this.current ??= this.read(packedRoot + "active.json", objectLimit)
+      .then((bytes) => pointerOf(decode(bytes)))
+      .finally(() => {
+        this.current = undefined;
+      }));
+  }
+  private async active(pointer: PackedPointer) {
     return {
       pointer,
       manifest: manifestOf(
@@ -169,7 +182,56 @@ export class PackedReader {
       ),
     };
   }
+  private async selection() {
+    const latest = await this.currentPointer();
+    const selected = await (this.manifest ??= this.active(latest).catch(
+      (error) => {
+        this.manifest = undefined;
+        throw error;
+      },
+    ));
+    if (
+      this.live &&
+      (selected.pointer.manifest.sha256 !== latest.manifest.sha256 ||
+        selected.pointer.release !== latest.release ||
+        JSON.stringify(selected.pointer.withdrawn) !==
+          JSON.stringify(latest.withdrawn))
+    )
+      throw new PackedReleaseChanged();
+    return { ...selected, latest };
+  }
+  async withRead<T>(work: (read: PackedRead) => Promise<T>) {
+    const selected = await this.selection();
+    let closed = false;
+    try {
+      const result = await work((path, max) => {
+        if (closed) throw new Error("Packed read scope closed");
+        return this.readMember(path, max, selected);
+      });
+      const latest = await this.currentPointer();
+      if (
+        selected.pointer.manifest.sha256 !== latest.manifest.sha256 ||
+        selected.pointer.release !== latest.release ||
+        JSON.stringify(selected.pointer.withdrawn) !==
+          JSON.stringify(latest.withdrawn)
+      )
+        throw new PackedReleaseChanged();
+      return result;
+    } finally {
+      closed = true;
+    }
+  }
+  async assertCurrent() {
+    await this.selection();
+  }
   async get(path: string, maximum: number) {
+    return this.readMember(path, maximum, await this.selection());
+  }
+  private async readMember(
+    path: string,
+    maximum: number,
+    selected: Awaited<ReturnType<PackedReader["selection"]>>,
+  ) {
     if (
       !logicalPath(path) ||
       !Number.isSafeInteger(maximum) ||
@@ -177,12 +239,7 @@ export class PackedReader {
       maximum > objectLimit
     )
       throw new Error("Invalid packed member path or limit");
-    const { pointer, manifest } = await (this.manifest ??= this.active().catch(
-      (error) => {
-        this.manifest = undefined;
-        throw error;
-      },
-    ));
+    const { pointer, manifest, latest } = selected;
     const bucket =
       manifest.buckets[await bucketFor(path, manifest.prefixDigits)];
     if (!bucket) throw new Error("Packed member unavailable");
@@ -193,7 +250,8 @@ export class PackedReader {
     if (
       !memberRef(member) ||
       member.bytes > maximum ||
-      pointer.withdrawn.includes(member.sha256)
+      pointer.withdrawn.includes(member.sha256) ||
+      latest.withdrawn.includes(member.sha256)
     )
       throw new Error("Invalid or withdrawn packed member");
     const pack = await this.checked(member.pack);

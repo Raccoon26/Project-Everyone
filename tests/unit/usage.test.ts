@@ -5,7 +5,43 @@ import {
   estimateFreeCapacity,
   estimateBetaCapacity,
   maximumModeledDau,
+  estimateProductionCapacity,
+  productionAssumptions,
 } from "../../tools/usage-model.ts";
+
+it("separates guest, initial upload, delta sync and reserve thresholds", () => {
+  const baseline = estimateProductionCapacity(1000);
+  expect(baseline).toMatchObject({
+    dau: 1000,
+    guests: 750,
+    loggedIn: 250,
+    syncUsers: 200,
+    firstSyncUsers: 10,
+    initialRecords: 200,
+    recordedChanges: 800,
+    diagnosticRemoteRequests: 0,
+    exceeded: [],
+  });
+  expect(estimateProductionCapacity(1000, true).d1RowsWritten).toBe(
+    baseline.d1RowsWritten * 2,
+  );
+  const guest = estimateProductionCapacity(100000, false, {
+    ...productionAssumptions,
+    loginFraction: 0,
+  });
+  expect(guest.syncUsers).toBe(0);
+  expect(guest.d1RowsWritten).toBe(120);
+  expect(guest.staticRequests).toBe(10300000);
+  expect(estimateProductionCapacity(100000, true).exceeded).toContain(
+    "d1RowsWritten",
+  );
+  expect(() =>
+    estimateProductionCapacity(1, false, {
+      ...productionAssumptions,
+      loginFraction: 1.5,
+    }),
+  ).toThrow(RangeError);
+});
 
 it("models local beta export with no Worker or D1 cost and isolates static request overhead", () => {
   const base = estimateFreeCapacity(1000);

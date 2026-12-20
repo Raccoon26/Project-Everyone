@@ -109,6 +109,7 @@ async function init(root: HTMLElement) {
           onEvaluationStart: () => {
             persisted.started();
           },
+          onEvaluationFailure: () => notice(pStatus, pLabels, "pgFailure"),
           onChange: () => remember(),
           onEvaluation: (session, position, result) => {
             const item = items[position];

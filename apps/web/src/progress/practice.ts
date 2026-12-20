@@ -5,6 +5,7 @@ import type {
 } from "../../../../packages/assessment-engine/src/contracts.ts";
 import type { GradingResult } from "../../../../packages/assessment-engine/src/grading/evaluate.ts";
 import type { ContentKey } from "../../../../packages/content-schema/src/model.ts";
+import { diagnostic } from "../beta/diagnostics.ts";
 import { Conflict } from "../../../../packages/progress-engine/src/progress.ts";
 import {
   stamp,
@@ -92,6 +93,10 @@ export function practiceProgress(
       changed();
       return result;
     } catch (error) {
+      if (error instanceof DOMException && error.name === "QuotaExceededError")
+        diagnostic("storage", "quota");
+      else if (!(error instanceof Conflict))
+        diagnostic("storage", "unavailable");
       if (ticket === reporting)
         notice(
           status,
@@ -215,7 +220,10 @@ export function practiceProgress(
           }),
         );
       })
-      .catch(() => undefined));
+      .then(
+        () => true,
+        () => false,
+      ));
   }
   function stop() {
     timer?.close();

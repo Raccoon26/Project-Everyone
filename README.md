@@ -159,3 +159,5 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 DEV-26의 지정 Free 계정 읽기·신규 격리 Worker/D1·실제 정적 제공 및 접근 제한 검증과 자원 정리 결과는 [DEV-26 보고서](docs/dev-26-report.md) 및 [격리 운영 절차](docs/isolated-production.md)에 기록했다. 실제 운영 쓰기 동기화, 갱신·철회·롤백 및 정식 공개는 후속 승인·검증 대기다.
 
 DEV-27은 [Free/Paid 운영 프로필 및 비용 추정](docs/operations-profiles.md), 영속 요청 예산 보호, 신규 승인된 격리 실증 및 자원 정리를 완료했다. 실제 Google 인증 콜백 실패와 후속 출시 승인 조건은 [DEV-27 보고서](docs/dev-27-report.md)를 참고한다.
+
+DEV-28은 Cloudflare 호환 설정에 따른 Google 토큰 교환 오류를 수정하고 승인된 격리 환경에서 실제 로그인·재로그인·세션 유지·로그아웃과 합성 기록 동기화를 검증했다. 새 인증 시각 증명이 필요한 계정 전체 철회와 삭제, 정식 공개는 조건으로 남는다. [DEV-28 보고서](docs/dev-28-report.md).

@@ -3,6 +3,7 @@ import { googleProvider } from "../account/oidc.ts";
 import { projectCloudflareAccountId } from "../../tools/cloudflare-account.ts";
 import { d1Accounts, purgeClosedAccount } from "./account-repository.ts";
 import { syncApi } from "./api.ts";
+import { d1AuthDiagnostics, pruneAuthDiagnostics } from "./auth-diagnostics.ts";
 import { metered, type Database, type Usage } from "./db.ts";
 import {
   configuredOperation,
@@ -17,6 +18,7 @@ type Environment = OperatingEnvironment & {
   CLOUDFLARE_ACCOUNT_ID?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  AUTH_DIAGNOSTICS_ENABLED?: string;
   SYNC_RATE?: { limit(input: { key: string }): Promise<{ success: boolean }> };
   SYNC_METRICS?: { writeDataPoint(data: { doubles: number[] }): void };
 };
@@ -56,6 +58,9 @@ export default {
         googleProvider(env.GOOGLE_CLIENT_ID!, env.GOOGLE_CLIENT_SECRET!),
         {
           store: d1Accounts(db),
+          ...(env.AUTH_DIAGNOSTICS_ENABLED === "1" && {
+            diagnostics: d1AuthDiagnostics(db),
+          }),
           sync: syncApi(db, usage, {
             ...(env.SYNC_RATE && {
               rate: async (key) =>
@@ -95,6 +100,10 @@ export default {
     }
   },
   async scheduled(_controller: unknown, env: Environment) {
-    if (configured(env)) await purgeClosedAccount(env.DB, Date.now());
+    if (configured(env)) {
+      if (env.AUTH_DIAGNOSTICS_ENABLED === "1")
+        await pruneAuthDiagnostics(env.DB, Date.now());
+      await purgeClosedAccount(env.DB, Date.now());
+    }
   },
 };

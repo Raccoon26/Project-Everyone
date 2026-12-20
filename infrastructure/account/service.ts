@@ -7,7 +7,8 @@ import {
   type Receipt,
 } from "./contracts.ts";
 import { digest, object, PayloadLimit, readText, token } from "./http.ts";
-import type { IdentityProvider } from "./oidc.ts";
+import { OidcFailure, type IdentityProvider } from "./oidc.ts";
+import { callbackReporter, type CallbackDiagnostic } from "./diagnostics.ts";
 import { memoryAccounts, type AccountStore } from "./store.ts";
 
 const minutes = 60_000;
@@ -64,6 +65,7 @@ export function createAccountService(
     loopbackReview?: boolean;
     now?: () => number;
     store?: AccountStore;
+    diagnostics?: CallbackDiagnostic;
     sync?: (
       request: Request,
       owner: { account: string; session: string; now: number },
@@ -107,7 +109,127 @@ export function createAccountService(
     const time = now();
     const rawSession = cookieValue(request, browserSession);
     const key = rawSession && (await digest(rawSession));
-    let session = await store.active(key, time);
+    if (request.method === "GET" && url.pathname === callback) {
+      const report = callbackReporter(options.diagnostics, now);
+      await report("callback_received");
+      const state = cookieValue(request, browserFlow);
+      const cleared = cookie(browserFlow, "", 0);
+      let returnTo = "/login/";
+      let stage: Parameters<typeof report>[0] = "state_validation_failed";
+      let reason: Parameters<typeof report>[1] = "database_failure";
+      const fail = () => redirect(returnTo + "?account=failed", [cleared]);
+      try {
+        if (
+          !state ||
+          url.searchParams.getAll("state").length !== 1 ||
+          state !== url.searchParams.get("state")
+        ) {
+          await report(stage, "missing_or_mismatched_state");
+          return fail();
+        }
+        const flow = await store.consumeFlow(
+          await digest(state),
+          time - flowAge,
+        );
+        if (!flow) {
+          await report(stage, "missing_or_expired_flow");
+          return fail();
+        }
+        returnTo = returnPath(flow.returnTo);
+        const code = url.searchParams.get("code");
+        if (
+          url.searchParams.getAll("code").length !== 1 ||
+          !code ||
+          code.length > 2048 ||
+          url.searchParams.has("error")
+        ) {
+          await report(stage, "provider_denied_or_missing_code");
+          return fail();
+        }
+        await report("state_validated");
+        stage = "token_exchange_failed";
+        reason = "other_provider_error";
+        const identity = await provider.exchange({
+          code,
+          redirect: origin + callback,
+          verifier: flow.verifier,
+          nonce: flow.nonce,
+          report,
+        });
+        stage = "account_lookup_failed";
+        reason = "database_failure";
+        const raw = token();
+        const [identityKey, sessionKey] = await Promise.all([
+          digest(JSON.stringify([identity.issuer, identity.subject])),
+          digest(raw),
+        ]);
+        const session = await store.active(key, now());
+        const accountId = await store.identity(identityKey, false);
+        if (flow.sessionKey) {
+          if (
+            key !== flow.sessionKey ||
+            !accountId ||
+            session?.account !== accountId
+          ) {
+            await report(stage, "fresh_proof_required");
+            return fail();
+          }
+          if (identity.authenticatedAt === undefined) {
+            await report(stage, "fresh_proof_missing");
+            return fail();
+          }
+          if (
+            identity.authenticatedAt < flow.started - 30_000 ||
+            now() - identity.authenticatedAt > flowAge
+          ) {
+            await report(stage, "fresh_proof_stale");
+            return fail();
+          }
+        } else if (session) {
+          await report(stage, "account_switch_denied");
+          return fail();
+        }
+        stage = "session_cookie_failed";
+        reason = "invalid_cookie_response";
+        // Construct both Set-Cookie fields before committing account/session writes.
+        const success = redirect(returnTo, [
+          cleared,
+          cookie(browserSession, raw, 8 * 3600),
+        ]);
+        const current = now();
+        const next = {
+          csrf: token(),
+          expires: current + 480 * minutes,
+          idleUntil: current + 30 * minutes,
+          freshUntil: flow.sessionKey ? current + flowAge : 0,
+        };
+        stage = accountId ? "session_write_failed" : "account_create_failed";
+        reason = accountId
+          ? "database_failure"
+          : "atomic_account_session_failed";
+        const created = accountId
+          ? await store.startSession(
+              sessionKey,
+              { ...next, account: accountId },
+              flow.sessionKey,
+              current,
+            )
+          : await store.signIn(identityKey, sessionKey, next, current);
+        if (!created) {
+          await report(stage, "session_unavailable");
+          return fail();
+        }
+        await report("session_written");
+        await report("callback_completed", undefined, success.status);
+        return success;
+      } catch (error) {
+        if (error instanceof OidcFailure)
+          await report(error.stage, error.reason, error.status);
+        else await report(stage, reason);
+        return fail();
+      }
+    }
+    const session = await store.active(key, time);
 
     const privateEndpoint = route.startsWith("sync/")
       ? options.sync
@@ -133,69 +255,6 @@ export function createAccountService(
         session: key,
         now: time,
       });
-    }
-
-    if (request.method === "GET" && url.pathname === callback) {
-      const state = cookieValue(request, browserFlow);
-      const cleared = cookie(browserFlow, "", 0);
-      if (!state || state !== url.searchParams.get("state"))
-        return redirect("/login/?account=failed", [cleared]);
-      const flowKey = await digest(state);
-      const flow = await store.consumeFlow(flowKey, time - flowAge);
-      const code = url.searchParams.get("code");
-      if (!flow || !code || code.length > 2048 || url.searchParams.has("error"))
-        return redirect((flow?.returnTo ?? "/login/") + "?account=failed", [
-          cleared,
-        ]);
-      try {
-        const identity = await provider.exchange({
-          code,
-          redirect: origin + callback,
-          verifier: flow.verifier,
-          nonce: flow.nonce,
-        });
-        const raw = token();
-        const [identityKey, sessionKey] = await Promise.all([
-          digest(JSON.stringify([identity.issuer, identity.subject])),
-          digest(raw),
-        ]);
-        session = await store.active(key, now());
-        let accountId = await store.identity(identityKey, false);
-        if (flow.sessionKey) {
-          if (
-            key !== flow.sessionKey ||
-            !accountId ||
-            session?.account !== accountId ||
-            identity.authenticatedAt === undefined ||
-            identity.authenticatedAt < flow.started - 30_000 ||
-            now() - identity.authenticatedAt > flowAge
-          )
-            throw new Error("Fresh account proof required");
-        } else if (session) {
-          throw new Error("Sign out before switching accounts");
-        }
-        accountId ??= await store.identity(identityKey, true);
-        if (!accountId) throw new Error("Account capacity reached");
-        const created = await store.startSession(
-          sessionKey,
-          {
-            account: accountId,
-            csrf: token(),
-            expires: now() + 480 * minutes,
-            idleUntil: now() + 30 * minutes,
-            freshUntil: flow.sessionKey ? now() + flowAge : 0,
-          },
-          flow.sessionKey,
-          now(),
-        );
-        if (!created) throw new Error("Session unavailable");
-        return redirect(flow.returnTo, [
-          cleared,
-          cookie(browserSession, raw, 8 * 3600),
-        ]);
-      } catch {
-        return redirect(flow.returnTo + "?account=failed", [cleared]);
-      }
     }
 
     if (request.method === "GET" && route === "session") {
@@ -286,7 +345,15 @@ export function createAccountService(
             nonce,
             prompt: "select_account",
           });
-          if (session) parameters.set("max_age", "0");
+          if (session) {
+            parameters.set("max_age", "0");
+            // Google supplies auth_time only for eligible clients with the
+            // additional claim enabled. The signed proof remains mandatory.
+            parameters.set(
+              "claims",
+              JSON.stringify({ id_token: { auth_time: { essential: true } } }),
+            );
+          }
           return response(
             200,
             { location: provider.authorization(parameters).href },

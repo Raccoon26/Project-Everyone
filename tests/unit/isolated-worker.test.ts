@@ -81,6 +81,41 @@ it("denies static assets, alternate origins, missing or expired authorization be
     expect(await granted.text()).toBe("private synthetic asset");
     expect(granted.headers.get("Cache-Control")).toBe("private, no-store");
     expect(paths).toEqual(["/en/"]);
+    const browserSecret = token();
+    const browserEnv = { ...env, ISOLATION_BROWSER_ACCESS: browserSecret };
+    const bootstrap = await worker.fetch(
+      request("/api/isolation/access", authorization),
+      browserEnv,
+    );
+    expect(bootstrap.status).toBe(303);
+    expect(bootstrap.headers.get("location")).toBe(origin + "/en/login/");
+    expect(bootstrap.headers.getSetCookie()).toHaveLength(1);
+    const isolatedCookie = bootstrap.headers.getSetCookie()[0]!.split(";")[0]!;
+    expect(isolatedCookie).toBe("__Host-pe-isolation=" + browserSecret);
+    expect(bootstrap.headers.getSetCookie()[0]).toContain(
+      "HttpOnly; Secure; SameSite=Lax",
+    );
+    const fromBrowser = (cookie: string) =>
+      new Request(origin + "/en/", { headers: { cookie } });
+    expect(
+      (await worker.fetch(fromBrowser(isolatedCookie), browserEnv)).status,
+    ).toBe(200);
+    expect(
+      (
+        await worker.fetch(
+          fromBrowser(isolatedCookie + "; " + isolatedCookie),
+          browserEnv,
+        )
+      ).status,
+    ).toBe(401);
+    expect(
+      (
+        await worker.fetch(fromBrowser(isolatedCookie), {
+          ...browserEnv,
+          ISOLATION_EXPIRES: "0",
+        })
+      ).status,
+    ).toBe(404);
     expect(
       (
         await worker.fetch(request("/", authorization), {

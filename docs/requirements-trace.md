@@ -224,3 +224,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 6–8, 12–14, 23–25 · [격리 원장과 절차](isolated-production.md) · [원자적 예약 검사](../tests/unit/isolation-ledger.test.ts) · [실제 브라우저 요청 보호](../tools/verify-isolation-browser-guard.mjs).
 - 15–17 · [정적 및 합성 동기화 실증 도구](../tools/verify-isolated-remote.ts) · [검색·문제·오프라인](../tools/measure-isolated-browser.mjs) · [갱신·철회·롤백](../tools/verify-isolated-release.mjs).
 - 19–21, 26–29 · [DEV-27 검증 결과](dev-27-report.md) · [운영 승인 계약](production-readiness.md).
+
+## DEV-28 Google OIDC 콜백 및 실제 인증 검증
+
+- 1–8, 15–16 · [서버 진단](../infrastructure/account/diagnostics.ts) · [OIDC 호환성 및 검증](../infrastructure/account/oidc.ts) · [원자적인 D1 계정/세션](../infrastructure/sync/account-repository.ts) · [콜백 회귀](../tests/unit/account-callback.test.ts) · [workerd 검증](../tools/verify-oidc-runtime.mjs).
+- 9–14, 19–21 · [격리 승인과 예산](isolated-production.md) · [실제 인증·동기화·재인증 및 정리 결과](dev-28-report.md). 실제 재인증 및 계정 삭제는 출시 차단 상태로 분리한다.
+- 17–18, 22–26 · [회귀·기존 콘텐츠 보존 및 최종 출시 조건](dev-28-report.md) · [운영 준비](production-readiness.md).

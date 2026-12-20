@@ -8,7 +8,7 @@ const issuer = "https://accounts.google.com";
 const exchange = {
   redirect: "https://review.example/api/account/callback",
   code: "review-code",
-  verifier: "review-verifier",
+  verifier: "a".repeat(43),
   nonce: "review-nonce",
 };
 let keys: CryptoKeyPair;
@@ -49,7 +49,10 @@ async function build(claims: object = {}) {
   const provider = googleProvider(client, "review-only", async (url, init) => {
     urls.push(String(url));
     if (url === "https://oauth2.googleapis.com/token") {
-      expect(init?.redirect).toBe("error");
+      expect(init?.redirect).toBe("manual");
+      expect(new Headers(init?.headers).get("Content-Type")).toBe(
+        "application/x-www-form-urlencoded",
+      );
       expect(init?.body).toBeInstanceOf(URLSearchParams);
       const form = init?.body as URLSearchParams;
       expect(form.get("redirect_uri")).toBe(exchange.redirect);
@@ -115,4 +118,101 @@ describe("Google identity provider adapter with signed review tokens", () => {
       "authenticatedAt",
     );
   });
+  it.each([
+    ["invalid_grant", "invalid_grant"],
+    ["invalid_client", "invalid_client"],
+    ["redirect_uri_mismatch", "redirect_uri_mismatch"],
+    ["arbitrary-sensitive-value", "other_provider_error"],
+  ])(
+    "reduces provider errors to safe categories (%s)",
+    async (error, reason) => {
+      const provider = googleProvider(client, "review-only", async () =>
+        Response.json(
+          { error, error_description: "do not retain" },
+          { status: 400 },
+        ),
+      );
+      await expect(provider.exchange(exchange)).rejects.toMatchObject({
+        stage: "token_exchange_failed",
+        reason,
+        status: 400,
+      });
+    },
+  );
+  it("rejects a missing verifier before any network request", async () => {
+    const provider = googleProvider(client, "review-only", async () => {
+      throw new Error("unexpected request");
+    });
+    await expect(
+      provider.exchange({ ...exchange, verifier: "" }),
+    ).rejects.toMatchObject({
+      stage: "pkce_exchange_failed",
+      reason: "invalid_verifier",
+    });
+    await expect(
+      provider.exchange({
+        ...exchange,
+        redirect: "http://review.example/callback",
+      }),
+    ).rejects.toMatchObject({
+      stage: "token_exchange_failed",
+      reason: "invalid_redirect_uri",
+    });
+    await expect(provider.exchange(exchange)).rejects.toMatchObject({
+      stage: "token_exchange_failed",
+      reason: "provider_network",
+    });
+  });
+  it("rejects token endpoint redirects without making a second request", async () => {
+    let calls = 0;
+    const provider = googleProvider(
+      client,
+      "review-only",
+      async (_url, init) => {
+        calls++;
+        expect(init?.redirect).toBe("manual");
+        return new Response(null, {
+          status: 307,
+          headers: { Location: "https://untrusted.example/" },
+        });
+      },
+    );
+    await expect(provider.exchange(exchange)).rejects.toMatchObject({
+      stage: "token_exchange_failed",
+      status: 307,
+    });
+    expect(calls).toBe(1);
+  });
+  it.each(["network", "redirect"])(
+    "fails closed on key retrieval %s",
+    async (kind) => {
+      const configured = googleProvider(
+        client,
+        "review-only",
+        async (url, init) => {
+          if (url === "https://www.googleapis.com/oauth2/v3/certs") {
+            expect(init?.redirect).toBe("manual");
+            if (kind === "network")
+              throw Error("synthetic key network failure");
+            return new Response(null, {
+              status: 302,
+              headers: { Location: "https://untrusted.example/" },
+            });
+          }
+          // Construct a bounded token response with a parseable signing header.
+          expect(init?.redirect).toBe("manual");
+          const header = encode(
+            new TextEncoder().encode(
+              JSON.stringify({ alg: "RS256", kid: "review-key" }),
+            ),
+          );
+          return Response.json({ id_token: header + ".YQ.YQ" });
+        },
+      );
+      await expect(configured.exchange(exchange)).rejects.toMatchObject({
+        stage: "id_token_validation_failed",
+        reason: "signing_key_unavailable",
+      });
+    },
+  );
 });

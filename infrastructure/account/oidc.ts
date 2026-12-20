@@ -1,4 +1,26 @@
 import { decode, object, readText } from "./http.ts";
+import type {
+  CallbackReason,
+  CallbackReporter,
+  CallbackStage,
+} from "./diagnostics.ts";
+
+export class OidcFailure extends Error {
+  readonly stage: CallbackStage;
+  readonly reason: CallbackReason;
+  readonly status?: number;
+  constructor(
+    stage: CallbackStage,
+    reason: CallbackReason,
+    message: string,
+    status?: number,
+  ) {
+    super(message);
+    this.stage = stage;
+    this.reason = reason;
+    this.status = status;
+  }
+}
 
 export type Identity = {
   issuer: string;
@@ -11,6 +33,7 @@ export type CodeExchange = {
   redirect: string;
   verifier: string;
   nonce: string;
+  report?: CallbackReporter;
 };
 
 export interface IdentityProvider {
@@ -64,7 +87,9 @@ export function oidcProvider(
   let refreshing: Promise<void> | undefined;
   async function refresh() {
     const response = await request(config.keys, {
-      redirect: "error",
+      // Older Workers compatibility dates reject redirect:"error" before I/O.
+      // Manual mode never follows the redirect; the non-2xx check below rejects it.
+      redirect: "manual",
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) throw new Error("Provider key response failed");
@@ -116,7 +141,31 @@ export function oidcProvider(
       url.searchParams.set("client_id", config.clientId);
       return url;
     },
-    async exchange({ code, redirect, verifier, nonce }) {
+    async exchange({ code, redirect, verifier, nonce, report }) {
+      if (!/^[A-Za-z0-9._~-]{43,128}$/u.test(verifier))
+        throw new OidcFailure(
+          "pkce_exchange_failed",
+          "invalid_verifier",
+          "Invalid PKCE verifier",
+        );
+      const redirectUrl = new URL(redirect);
+      // Loopback is reserved for the local review provider. Google requires HTTPS here.
+      if (
+        redirectUrl.username ||
+        redirectUrl.password ||
+        redirectUrl.search ||
+        redirectUrl.hash ||
+        (redirectUrl.protocol !== "https:" &&
+          !(
+            config.issuer !== "https://accounts.google.com" &&
+            redirectUrl.hostname === "127.0.0.1"
+          ))
+      )
+        throw new OidcFailure(
+          "token_exchange_failed",
+          "invalid_redirect_uri",
+          "Invalid redirect URI",
+        );
       const form = new URLSearchParams({
         client_id: config.clientId,
         code,
@@ -125,78 +174,152 @@ export function oidcProvider(
         grant_type: "authorization_code",
       });
       if (config.clientSecret) form.set("client_secret", config.clientSecret);
-      const response = await request(config.token, {
-        method: "POST",
-        body: form,
-        redirect: "error",
-        signal: AbortSignal.timeout(8000),
-      });
-      if (!response.ok) throw new Error("Provider token response failed");
-      const { id_token: idToken } = object(
-        JSON.parse(await readText(response, 32 * 1024)),
-      );
-      if (typeof idToken !== "string" || idToken.length > 8192)
-        throw new Error("Invalid identity token");
-      const [header, payload, signature, extra] = idToken.split(".");
-      if (!header || !payload || !signature || extra !== undefined)
-        throw new Error("Invalid identity token");
-      const decoder = new TextDecoder("utf-8", { fatal: true });
-      const metadata = object(JSON.parse(decoder.decode(decode(header))));
-      if (
-        metadata.alg !== "RS256" ||
-        typeof metadata.kid !== "string" ||
-        metadata.kid.length > 128 ||
-        metadata.crit !== undefined
-      )
-        throw new Error("Invalid signing algorithm");
-      const key = await crypto.subtle.importKey(
-        "jwk",
-        await keyFor(metadata.kid),
-        { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-        false,
-        ["verify"],
-      );
-      const verified = await crypto.subtle.verify(
-        "RSASSA-PKCS1-v1_5",
-        key,
-        decode(signature),
-        new TextEncoder().encode(header + "." + payload),
-      );
-      if (!verified) throw new Error("Identity signature failed");
-      const claims = object(JSON.parse(decoder.decode(decode(payload))));
-      const time = Math.floor(now() / 1000);
-      if (
-        (claims.iss !== config.issuer &&
-          !config.issuerAliases?.includes(String(claims.iss))) ||
-        claims.aud !== config.clientId ||
-        (claims.azp !== undefined && claims.azp !== config.clientId) ||
-        claims.nonce !== nonce ||
-        typeof claims.sub !== "string" ||
-        !/^[\x21-\x7e]{1,255}$/u.test(claims.sub) ||
-        typeof claims.exp !== "number" ||
-        !Number.isSafeInteger(claims.exp) ||
-        claims.exp <= time ||
-        typeof claims.iat !== "number" ||
-        !Number.isSafeInteger(claims.iat) ||
-        claims.iat > time + 30 ||
-        claims.iat < time - 600 ||
-        (claims.nbf !== undefined &&
-          (typeof claims.nbf !== "number" ||
-            !Number.isSafeInteger(claims.nbf) ||
-            claims.nbf > time + 30))
-      )
-        throw new Error("Identity claims failed");
-      const authTime = claims.auth_time;
-      return {
-        issuer: config.issuer,
-        subject: claims.sub,
-        ...(typeof authTime === "number" &&
-        Number.isSafeInteger(authTime) &&
-        authTime > 0 &&
-        authTime <= time + 30
-          ? { authenticatedAt: authTime * 1000 }
-          : {}),
-      };
+      let response: Response;
+      try {
+        response = await request(config.token, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: form,
+          redirect: "manual",
+          signal: AbortSignal.timeout(8000),
+        });
+      } catch {
+        throw new OidcFailure(
+          "token_exchange_failed",
+          "provider_network",
+          "Provider token request failed",
+        );
+      }
+      if (!response.ok) {
+        const allowed = [
+          "invalid_grant",
+          "invalid_client",
+          "redirect_uri_mismatch",
+          "invalid_request",
+          "access_denied",
+          "temporarily_unavailable",
+        ] as const;
+        let reason: CallbackReason = "other_provider_error";
+        try {
+          const error = object(
+            JSON.parse(await readText(response, 4096)),
+          ).error;
+          const matching = allowed.find((value) => value === error);
+          if (matching) reason = matching;
+        } catch {
+          /* Provider text is never recorded. */
+        }
+        throw new OidcFailure(
+          "token_exchange_failed",
+          reason,
+          "Provider token response failed",
+          response.status,
+        );
+      }
+      await report?.("token_exchange_completed", undefined, response.status);
+      let idToken: unknown;
+      try {
+        idToken = object(
+          JSON.parse(await readText(response, 32 * 1024)),
+        ).id_token;
+      } catch {
+        throw new OidcFailure(
+          "id_token_validation_failed",
+          "invalid_token_response",
+          "Invalid token response",
+        );
+      }
+      try {
+        if (typeof idToken !== "string" || idToken.length > 8192)
+          throw new Error("Invalid identity token");
+        const [header, payload, signature, extra] = idToken.split(".");
+        if (!header || !payload || !signature || extra !== undefined)
+          throw new Error("Invalid identity token");
+        const decoder = new TextDecoder("utf-8", { fatal: true });
+        const metadata = object(JSON.parse(decoder.decode(decode(header))));
+        if (
+          metadata.alg !== "RS256" ||
+          typeof metadata.kid !== "string" ||
+          metadata.kid.length > 128 ||
+          metadata.crit !== undefined
+        )
+          throw new Error("Invalid signing algorithm");
+        let signingKey: PublicKey;
+        try {
+          signingKey = await keyFor(metadata.kid);
+        } catch {
+          throw new OidcFailure(
+            "id_token_validation_failed",
+            "signing_key_unavailable",
+            "Signing key unavailable",
+          );
+        }
+        const key = await crypto.subtle.importKey(
+          "jwk",
+          signingKey,
+          { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+          false,
+          ["verify"],
+        );
+        const verified = await crypto.subtle.verify(
+          "RSASSA-PKCS1-v1_5",
+          key,
+          decode(signature),
+          new TextEncoder().encode(header + "." + payload),
+        );
+        if (!verified)
+          throw new OidcFailure(
+            "id_token_validation_failed",
+            "invalid_signature",
+            "Identity signature failed",
+          );
+        const claims = object(JSON.parse(decoder.decode(decode(payload))));
+        const time = Math.floor(now() / 1000);
+        if (
+          (claims.iss !== config.issuer &&
+            !config.issuerAliases?.includes(String(claims.iss))) ||
+          claims.aud !== config.clientId ||
+          (claims.azp !== undefined && claims.azp !== config.clientId) ||
+          claims.nonce !== nonce ||
+          typeof claims.sub !== "string" ||
+          !/^[\x21-\x7e]{1,255}$/u.test(claims.sub) ||
+          typeof claims.exp !== "number" ||
+          !Number.isSafeInteger(claims.exp) ||
+          claims.exp <= time ||
+          typeof claims.iat !== "number" ||
+          !Number.isSafeInteger(claims.iat) ||
+          claims.iat > time + 30 ||
+          claims.iat < time - 600 ||
+          (claims.nbf !== undefined &&
+            (typeof claims.nbf !== "number" ||
+              !Number.isSafeInteger(claims.nbf) ||
+              claims.nbf > time + 30))
+        )
+          throw new OidcFailure(
+            "id_token_validation_failed",
+            "invalid_claims",
+            "Identity claims failed",
+          );
+        const authTime = claims.auth_time;
+        await report?.("id_token_validation_completed");
+        return {
+          issuer: config.issuer,
+          subject: claims.sub,
+          ...(typeof authTime === "number" &&
+          Number.isSafeInteger(authTime) &&
+          authTime > 0 &&
+          authTime <= time + 30
+            ? { authenticatedAt: authTime * 1000 }
+            : {}),
+        };
+      } catch (error) {
+        if (error instanceof OidcFailure) throw error;
+        throw new OidcFailure(
+          "id_token_validation_failed",
+          "invalid_identity_token",
+          "Invalid identity token",
+        );
+      }
     },
   };
 }

@@ -178,12 +178,12 @@ describe("DEV-14 local D1 sync contract", () => {
       { body: "Pending local edit", revision: 2 },
     );
   });
-  it("applies both migrations and uses the account/cursor index for keyset pages", () => {
+  it("applies all migrations and uses the account/cursor index for keyset pages", () => {
     const local = setup();
     expect(
       local.sqlite.prepare("SELECT count(*) AS n FROM local_migrations").get()
         ?.n,
-    ).toBe(2);
+    ).toBe(3);
     const plan = local.sqlite
       .prepare(
         `EXPLAIN QUERY PLAN SELECT id,body FROM pe_records

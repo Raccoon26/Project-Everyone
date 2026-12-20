@@ -42,3 +42,7 @@
 실제 Google 검증은 새 테스트 클라이언트와 `openid` 범위, 승인된 현재 테스트 계정 및 격리 콜백만 사용하며 합성 세션과 동시에 활성화하지 않는다. 실제 Google 사용자 데이터 정책의 동의는 사용자가 수행한다. [Google OIDC 계약](https://developers.google.com/identity/openid-connect/openid-connect). 환경 설정 없음, 기한 만료 또는 실제 인증 구성 불일치 상태는 차단한다.
 
 직접 브라우저 시험은 자동 원격 요청 보호가 적용되지 않는 별도 방식이다. 사용자가 해당 방식과 별도 시험 예약을 명시적으로 승인한 경우에만 `reserve-manual`로 공통 원장에 3배 예약을 설정하고, 공급자 측 최신 관측을 비교한다. 고유한 `PE_ISOLATION_STAGE`는 `manual-`로 시작하며 `PE_ISOLATED_CLIENT_LIMIT`, `PE_ISOLATION_MANUAL_READS`, `PE_ISOLATION_MANUAL_WRITES`로 직접 시험 범위를 지정한다. 종료 시 새 공급자 지표를 제공하고 `PE_ISOLATION_MANUAL_OUTCOME`에 실제 결과를 기록한 `finish-manual`을 실행한다. 예상 공급자 증분을 초과하거나 수치가 역행하면 중지한다. 수동 시험의 공급자 집계와 자동 송신 관측량은 합산하거나 동일하게 표시하지 않는다. DEV-27에서는 사용자 승인으로 Google 직접 시험 100건을 예상하고 300건을 예약했다. 콜백 실패 후 종료와 지연 집계, 신규 자원 삭제를 [보고서](dev-27-report.md)에 기록했다.
+
+## DEV-28 실제 브라우저 인증
+
+DEV-28 전용 승인과 경로를 위해 `PE_ISOLATION_PLAN=dev28`로 새로운 원장을 사용한다. `ISOLATION_BROWSER_ACCESS`에는 새 고엔트로피 비밀값을 연결한다. 정확한 격리 origin의 `/api/isolation/access`에서 Basic 인증으로 발급한 단기 host-only 쿠키를 통해 Google로부터 돌아오는 콜백까지 접근을 제한한다. production에는 해당 시작 경로가 없다. 진단 목적의 D1 migration 0003 및 `AUTH_DIAGNOSTICS_ENABLED=1`은 별도 승인 및 운영자 조회 범위로 한정한다. 종료 후 비활성화·삭제와 자격 증명 폐기를 확인한다. 실제 로그인과 동기화 성공 및 새 인증 시각 미확인 결과는 [DEV-28 보고서](dev-28-report.md)에 기록한다.

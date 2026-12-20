@@ -7,7 +7,109 @@ import {
   maximumModeledDau,
   estimateProductionCapacity,
   productionAssumptions,
+  estimateLifecycleCapacity,
+  freeProtection,
 } from "../../tools/usage-model.ts";
+import {
+  reserveIsolationRequests,
+  reserveIsolationD1,
+  verifyIsolationTarget,
+} from "../../tools/isolation-budget.ts";
+import { projectCloudflareAccountId } from "../../tools/cloudflare-account.ts";
+
+it("accounts for deletion and export traffic and isolates the Worker-first gate cost", () => {
+  const prior = estimateProductionCapacity(1000);
+  const result = estimateLifecycleCapacity(1000);
+  expect(result.deletions).toBe(1);
+  expect(result.exports).toBe(3);
+  expect(result.workerRequests).toBe(prior.workerRequests + 6);
+  expect(result.isolatedWorkerRequests).toBe(
+    result.workerRequests + result.staticRequests,
+  );
+  expect(estimateLifecycleCapacity(1000, true).d1RowsWritten).toBe(
+    result.d1RowsWritten * 2,
+  );
+});
+
+it("uses fresh account-wide measurements at the 70/80/95 percent protection boundaries", () => {
+  const now = 1_800_000_000_000;
+  const usage = {
+    workerRequests: 69999,
+    d1RowsRead: 100,
+    d1RowsWritten: 100,
+    storageMB: 1,
+  };
+  expect(freeProtection(usage, now, now).state).toBe("normal");
+  expect(
+    freeProtection({ ...usage, workerRequests: 70000 }, now, now).state,
+  ).toBe("alert");
+  expect(
+    freeProtection({ ...usage, d1RowsWritten: 80000 }, now, now).state,
+  ).toBe("slow");
+  expect(
+    freeProtection({ ...usage, d1RowsWritten: 95000 }, now, now),
+  ).toMatchObject({ state: "read-only", upload: false, retryAfter: 120 });
+  expect(freeProtection(usage, now - 16 * 60000, now).state).toBe("unverified");
+  expect(freeProtection({}, now, now).upload).toBe(false);
+});
+
+it("reserves across runs before requests and refuses overshoot, stale or blocked provider measurements", () => {
+  const state = { approvedLimit: 2000, reserved: 0, blocked: false };
+  const now = 1_800_000_000_000;
+  const target = {
+    accountId: projectCloudflareAccountId,
+    origin: "https://project-everyone-dev26-validation.example.workers.dev",
+  };
+  expect(() => verifyIsolationTarget(target, target.origin)).not.toThrow();
+  expect(() =>
+    verifyIsolationTarget(
+      target,
+      "https://project-everyone-dev26-validation.other.workers.dev",
+    ),
+  ).toThrow();
+  expect(() =>
+    verifyIsolationTarget({ ...target, accountId: "wrong" }, target.origin),
+  ).toThrow();
+  const first = reserveIsolationRequests(state, 360, 0, now, now);
+  expect(first.reserved).toBe(1080);
+  expect(reserveIsolationRequests(first, 100, 500, now, now).reserved).toBe(
+    1380,
+  );
+  expect(() => reserveIsolationRequests(first, 200, 500, now, now)).toThrow();
+  expect(() => reserveIsolationRequests(first, 1, 2141, now, now)).toThrow();
+  expect(() =>
+    reserveIsolationRequests(first, 1, 500, now - 301000, now),
+  ).toThrow();
+  expect(() =>
+    reserveIsolationRequests({ ...state, blocked: true }, 1, 0, now, now),
+  ).toThrow();
+  const d1 = {
+    approvedReads: 50000,
+    approvedWrites: 5000,
+    reservedReads: 0,
+    reservedWrites: 0,
+  };
+  const firstD1 = reserveIsolationD1(
+    d1,
+    { reads: 800, writes: 300 },
+    { reads: 45, writes: 41 },
+  );
+  expect(firstD1).toMatchObject({ reservedReads: 845, reservedWrites: 341 });
+  expect(() =>
+    reserveIsolationD1(
+      firstD1,
+      { reads: 1, writes: 1 },
+      { reads: 45, writes: 4000 },
+    ),
+  ).toThrow();
+  expect(() =>
+    reserveIsolationD1(
+      firstD1,
+      { reads: 1, writes: 1 },
+      { reads: NaN, writes: 1 },
+    ),
+  ).toThrow();
+});
 
 it("separates guest, initial upload, delta sync and reserve thresholds", () => {
   const baseline = estimateProductionCapacity(1000);

@@ -211,3 +211,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 7–9 · [실제 정적 후보 manifest](../tools/production-artifact.ts) · [분할 묶음 예산·브라우저 갱신 실측](../tools/measure-beta-packing.ts) · [원자 활성화·철회](../tests/unit/packed-assets.test.ts).
 - 10–12 · [로컬 운영 Worker](../infrastructure/production-worker.ts) · [D1 검토](../tools/verify-sync-runtime.mjs) · [무료 추정](../tools/usage-model.ts) · [감속·재시도](../tests/unit/sync.test.ts).
 - 13–17 · [보안·오프라인·접근성 실제 회귀와 잔여 검증](dev-25-report.md) · [운영 장애 대응](production-readiness.md#운영-장애-및-복구-리허설).
+
+## DEV-26 격리 운영 실증
+
+- 1–8 · [계정·Free 구독·자원 구성과 실제 정적 무결성](dev-26-report.md) · [격리 Worker 및 보안 경계](../infrastructure/isolated-worker.ts) · [직접 업로드 준비](../tools/prepare-isolated-validation.ts).
+- 9–12, 17–18 · [실제 원격 계측과 남은 발행 검증](dev-26-report.md) · [시험 묶음 준비](../tools/prepare-isolated-review.ts) · [누적 요청 예산](../tools/isolation-budget.ts) · [무료 운영 보호 모형](../tools/usage-model.ts).
+- 13–16, 19–25 · [격리 승인·합성 세션·개인정보·정리](isolated-production.md) · [실측 및 출시 게이트](dev-26-report.md).

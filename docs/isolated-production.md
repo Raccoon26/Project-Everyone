@@ -1,0 +1,30 @@
+# DEV-26 격리 운영 절차
+
+이 절차는 Project Everyone의 승인된 단기 검증 환경에 한정한다. 전용 계정 `9632c3fc47f622a31e7f55f0a76bd788`의 인증·설정·리소스 소유권을 대조하고, Free 활성 구독과 현재 청구 상태를 확인한다. 신규 자원 이름은 `project-everyone-dev26-validation`과 `project-everyone-dev26-validation-db`다. 운영 도메인·기존 자원·광고·결제 및 정식 공개는 별도 승인이다.
+
+2026-12-20 JST 사용자 승인은 위 이름의 Worker 1개와 D1 1개, 기존 workers.dev 주소, 전체 경로 인증, preview URL 비활성화, 합성 학습 자료, 최대 Worker 요청 2,000건 및 D1 쓰기 5,000행·읽기 50,000행 및 두 신규 자원 삭제에 한정되었다. 실제 계정의 Free 상태를 확인한 뒤 생성했다. 이번 검증의 제공자 집계는 2,141 Worker 요청에 도달했다. 이후 서비스 호출을 중단하고 두 신규 자원 모두 삭제했다. 추가 격리 생성과 실증은 새 승인 범위에서만 수행한다. [DEV-26 보고서](dev-26-report.md).
+
+## 구성과 접근 제한
+
+- [격리 Worker](../infrastructure/isolated-worker.ts)는 기존 [운영 Worker](../infrastructure/production-worker.ts)를 호출하기 전에 지정 계정, 정확한 HTTPS origin, 시간 제한, 암호학적 해시로 확인한 일회용 고엔트로피 인증 정보를 검사한다. 오류·무인증·다른 주소는 자산 및 D1에 접근할 수 없다. 인증이 충족된 응답에는 `Cache-Control: private, no-store` 및 `X-Robots-Tag: noindex, nofollow`를 지정한다.
+- `assets.run_worker_first: true`, `ASSETS` 바인딩, `html_handling: auto-trailing-slash`, `not_found_handling: 404-page`를 격리 설정에 사용한다. 미인증 자산 직접 접근을 막기 위한 설정이며, 정식 제품의 asset-first와 `/api`·`/api/*`만 Worker-first로 설정하는 원칙을 유지한다. Cloudflare Access는 별도 Zero Trust 승인과 정책 확인 후 검토할 수 있다. [자산 라우팅](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/) · [Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/).
+- 생성 시 `SYNC_ENABLED=0`, `SYNC_READ_ONLY=1`, `ISOLATION_SYNTHETIC_SYNC=0` 및 Google 설정 미지정을 확인한다. 로컬 검증된 합성 세션을 별도 승인된 새 D1에만 등록하며, 합성 모드에서 OAuth start/callback을 차단한다. 실제 Google OAuth는 승인된 테스트 자격 증명과 테스트 계정으로 별도 운영 검증한다. 잠금·재시도·동기화 보호는 기존 엔진을 재사용한다.
+- 업로드 및 검증 링크, API 토큰, 일회용 인증 정보, 합성 세션은 Git에 저장하지 않는다. 운영 리소스는 검증과 정리의 매 단계마다 계정과 정확한 이름·ID를 확인한다.
+
+## 후보 생성과 발행
+
+`tools/prepare-isolated-validation.ts`는 기존 제품 빌드를 검사하여 공개 catalog에 미승인 자료가 없는지 확인하고 `.git/dev26-runtime/product-candidate`에 복사한다. 해시와 파일 크기를 재확인한 뒤 Cloudflare 직접 업로드 manifest를 생성한다. Cloudflare의 32자리 업로드 키와 내부 전체 SHA-256 지문을 구별한다. 기존 프로젝트 내부 esbuild를 사용하여 격리 Worker를 bundle한다. API 업로드는 정확한 계정의 `assets-upload-session` → 반환된 bucket별 업로드 → completion JWT를 사용한 version/script 업로드 순서다. 업로드 JWT와 접근용 인증 정보는 응답 출력 및 Git에서 제외한다. [공식 직접 업로드 계약](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
+
+`tools/prepare-isolated-review.ts`는 기존 테스트 grading fixture를 사용해 제한된 검색/문제 페이지와 묶음형 활성 객체만 포함한 초기·갱신·철회 롤백 후보를 생성한다. 정식 제품과 시험 channel을 분리하고 공개 승인된 실제 교육 자료 0개 상태를 보호한다. 파일 생성·manifest 확인·로컬 검증 및 별도 승인된 운영 발행은 개별 단계다. 앱을 활성화하기 전에 route/preview 및 접근 제한을 확인하고, 이전 활성 manifest와 최신 철회 집합을 비교한다. 실제 호스팅 원자성은 갱신 후 실제 새 버전·오래 열린 페이지·이전 주소를 검사하여 확인한다.
+
+## 실제 검증 요청 예산
+
+이번 실증은 클라이언트의 요청 카운터를 개별 실행에서만 제한했다. 공급자 측 `workersInvocationsAdaptive` 집계가 2,141로 나타나 승인된 2,000건을 초과했다. 따라서 실제 요청 수의 상한 확인에는 개별 클라이언트의 카운터만으로 충분하지 않다. 공급자 집계는 적응형 추정이며 지연 및 내부 라우팅·재시도 등으로 차이가 발생할 수 있다. 해당 검증 자원은 삭제되었다.
+
+후속 동의 범위에서는 `tools/isolation-budget.ts`의 단일 로컬 원장을 초기화하고 승인 한도, 누적 예약, 차단 상태를 기록한다. 매 테스트 전에 지정 Worker의 최신 공급자 aggregate와 조회 시점을 환경 변수 `PE_ISOLATION_PROVIDER_REQUESTS`, `PE_ISOLATION_PROVIDER_OBSERVED_AT`, `PE_ISOLATION_PROVIDER_D1_READS`, `PE_ISOLATION_PROVIDER_D1_WRITES`로 전달한다. D1 읽기·쓰기 승인 예산과 누적 예약도 같은 원장에 보존한다. 최신 5분 내 계측이 없거나 이미 차단된 상태는 실행을 거절한다. 계획한 모든 클라이언트 요청의 3배를 보수적으로 예약하고 승인 한도의 20%를 남긴다. 실패·중단·재시도에서도 예약을 재사용하지 않는다. 공급자 실제 집계를 매 실행에서 확인하며 예상 범위를 넘으면 서비스 검증을 즉시 중지한다. 이 보수 산정은 향후 실측으로 검증해야 하며 절대적 공급자 요청 상한을 보증하지 않는다. 승인된 검증 환경에서 주소 및 비밀 확인이 가능할 경우에만 실행한다.
+
+`tools/verify-isolated-remote.ts --assets`는 HTTP 응답의 실제 파일별 SHA-256, `--sync --read-only`는 기존 읽기 전용 동기화 및 세션 경계를 검사한다. `--sync`의 실제 쓰기 및 내용 충돌·내보내기·로그아웃·계정 삭제 검증과 `tools/verify-isolated-release.mjs`의 원격 갱신/철회 검증은 이번 요청 상한에서 미실행이다. `tools/measure-isolated-browser.mjs`는 `PE_ISOLATED_ENGINE`, `PE_ISOLATED_WIDTH`, `PE_ISOLATED_REPETITIONS`, `PE_ISOLATED_CLIENT_LIMIT`으로 한 번에 보수적으로 제한한다. 실패한 요청·측정도 실제 공급자 사용량에 포함하여 매 단계 이후 확인한다. [공급자 집계와 샘플링](https://developers.cloudflare.com/analytics/graphql-api/sampling/).
+
+## 정리 및 복구
+
+운영 경로 삭제 전 마지막 지표와 D1 크기를 기록하고 정확한 생성 ID·계정과 대조한다. 승인된 신규 Worker를 삭제하여 주소를 제거한 후 신규 D1만 삭제한다. 목록을 다시 조회하여 이전 상태를 확인한다. 원고·편집실 DB 및 실제 사용자 데이터에 대한 삭제 권한은 이 검증에 포함되지 않는다. 운영 장애에 대한 실제 서비스 복구는 완료된 로컬 회귀와 구분한다. [운영 대응](production-readiness.md).

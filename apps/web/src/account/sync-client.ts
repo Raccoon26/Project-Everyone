@@ -29,6 +29,21 @@ type Vault = Awaited<ReturnType<typeof openVault>>;
 const encoder = new TextEncoder();
 const maximumRounds = 5;
 
+export class SyncWaiting extends Error {
+  readonly until: number;
+  constructor(header: string | null, now = Date.now()) {
+    super("waiting");
+    const seconds = header && /^\d+$/u.test(header) ? Number(header) : NaN;
+    const date = header && !Number.isFinite(seconds) ? Date.parse(header) : NaN;
+    const wait = Number.isFinite(seconds)
+      ? seconds * 1000
+      : Number.isFinite(date)
+        ? date - now
+        : 30_000;
+    this.until = now + Math.min(24 * 60 * 60 * 1000, Math.max(1000, wait));
+  }
+}
+
 function delay(ms: number, signal: AbortSignal) {
   return new Promise<void>((resolve, reject) => {
     const abort = () => {
@@ -82,7 +97,8 @@ async function rpc<T>(
       const data = (await result
         .json()
         .catch(() => ({ error: "service" }))) as { error: string };
-      if (result.status === 429) throw new Error("waiting");
+      if (result.status === 429)
+        throw new SyncWaiting(result.headers.get("Retry-After"));
       if (
         result.status === 401 ||
         (result.status === 409 && data.error === "target")
@@ -92,7 +108,7 @@ async function rpc<T>(
         result.status === 503 &&
         (attempt === 2 || result.headers.has("Retry-After"))
       )
-        throw new Error("waiting");
+        throw new SyncWaiting(result.headers.get("Retry-After"));
       if (result.status !== 503) throw new Error(data.error);
     }
     const jitter = crypto.getRandomValues(new Uint16Array(1))[0]! % 125;

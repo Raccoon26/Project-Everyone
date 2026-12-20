@@ -1,3 +1,5 @@
+import { diagnostic } from "../beta/diagnostics.ts";
+import { reviewAsset, packedReview } from "../assessment/packed-client.ts";
 import {
   assetRoot,
   byteLimit,
@@ -27,11 +29,15 @@ async function bytes(path: string, maximum: number, saved = false) {
     maximum > byteLimit
   )
     throw new Error("Unexpected index path");
-  const response = await fetch(path + (saved ? "?saved=1" : ""), {
+  const options: RequestInit = {
     redirect: "error",
     credentials: "omit",
     cache: path.endsWith("catalog.json") ? "no-cache" : "default",
-  });
+  };
+  const response =
+    saved && !packedReview()
+      ? await fetch(path + "?saved=1", options)
+      : await reviewAsset(path, maximum, options);
   if (
     !response.ok ||
     !response.body ||
@@ -360,6 +366,7 @@ function init(root: HTMLDetailsElement) {
         .join(" ");
     } catch {
       if (!signal.aborted) {
+        diagnostic("search", "unavailable");
         status.textContent = t.unavailable!;
         list.replaceChildren();
         pages.hidden = true;

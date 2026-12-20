@@ -391,6 +391,14 @@ test("keeps downloaded course and rubric shards available offline and repairs ca
       "data-gr-translation",
       "translation:dev22-fixture-fraction-feedback-ja@1",
     );
+    await page.locator("[data-bank-review]").click();
+    await page.locator("[data-bank-submit]").click();
+    await expect(page.locator("[data-pg-practice-status]")).toHaveText(
+      "Saved to this device.",
+    );
+    disconnected = false;
+    await page.goto(proxy.origin + "/en/my-learning/grades/");
+    await expect(page.locator(".pg-list")).toContainText("Correct");
   } finally {
     await proxy.close();
   }

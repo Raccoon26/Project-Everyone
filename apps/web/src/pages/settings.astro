@@ -1,6 +1,7 @@
 ---
 import RegionalStatus from "../navigation/RegionalStatus.astro";
 import ProductShell from "../navigation/ProductShell.astro";
+import BetaPanel from "../beta/Panel.astro";
 import { paths } from "../navigation/paths.ts";
 import { availableUiLanguages, localize } from "../navigation/localized.ts";
 import {
@@ -138,6 +139,7 @@ const countries = regions.countries
         }
       </ul>
     </details>
+    <BetaPanel {locale} accountHref={href(paths.login)} />
     <a href="#portal-theme">{t("theme")}</a>
     <a href={href(paths.home)}>{t("home")}</a>
   </div>

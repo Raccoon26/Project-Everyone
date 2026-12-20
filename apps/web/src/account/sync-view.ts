@@ -1,9 +1,11 @@
+import { diagnostic } from "../beta/diagnostics.ts";
 import {
   downloadAccount,
   readSyncStatus,
   resolveConflict,
   restoreAccount,
   synchronize,
+  SyncWaiting,
   type SyncSession,
 } from "./sync-client.ts";
 import { forgetVault, type Entry } from "./sync-vault.ts";
@@ -39,6 +41,8 @@ export function syncView(root: HTMLElement) {
   let current: SyncSession | undefined;
   let controller = new AbortController();
   let busy = false;
+  let activeAction: string | undefined;
+  let retryUntil = 0;
   const say = (state: keyof SyncLabels) => {
     status.textContent = labels[state];
   };
@@ -78,8 +82,12 @@ export function syncView(root: HTMLElement) {
   function run(action: string, custom?: ReadConflict) {
     const session = current;
     if (!session || busy) return;
+    if (Date.now() < retryUntil) {
+      say("waiting");
+      return;
+    }
     if (
-      (action === "sync" && !consent.checked && !custom) ||
+      (action === "sync" && !consent.checked) ||
       (action === "restore" && !restoreConsent.checked)
     ) {
       say("missingConsent");
@@ -89,6 +97,7 @@ export function syncView(root: HTMLElement) {
     const active = controller.signal;
     const signal = AbortSignal.any([active, AbortSignal.timeout(80_000)]);
     busy = true;
+    activeAction = action;
     say("running");
     void (async () => {
       if (custom) {
@@ -104,6 +113,7 @@ export function syncView(root: HTMLElement) {
         const result = await synchronize(session, signal);
         signal.throwIfAborted();
         conflicts(result.conflicts);
+        if (result.conflicts.length) diagnostic("synchronization", "conflict");
         say(
           result.conflicts.length
             ? "conflict"
@@ -116,14 +126,41 @@ export function syncView(root: HTMLElement) {
       .catch((error: unknown) => {
         if (active.aborted) return;
         const code = error instanceof Error ? error.message : "";
+        if (error instanceof SyncWaiting)
+          retryUntil = Math.max(retryUntil, error.until);
+        diagnostic(
+          "synchronization",
+          code === "waiting"
+            ? "waiting"
+            : code === "conflict"
+              ? "conflict"
+              : "unavailable",
+        );
         say(
           errors.get(code) ??
             (action === "restore" ? "restoreError" : "service"),
         );
       })
       .finally(() => {
-        if (!active.aborted) busy = false;
+        if (!active.aborted) {
+          busy = false;
+          activeAction = undefined;
+        }
       });
+  }
+  for (const [control, action] of [
+    [consent, "sync"],
+    [restoreConsent, "restore"],
+  ] as const) {
+    control.addEventListener("change", () => {
+      if (!control.checked && activeAction === action) {
+        controller.abort();
+        controller = new AbortController();
+        busy = false;
+        activeAction = undefined;
+        say("missingConsent");
+      }
+    });
   }
   type ReadConflict = (
     session: SyncSession,
@@ -140,7 +177,7 @@ export function syncView(root: HTMLElement) {
     if (current) say("offline");
   });
   globalThis.addEventListener("online", () => {
-    if (current && !busy) say("ready");
+    if (current && !busy) say(Date.now() < retryUntil ? "waiting" : "ready");
   });
   return {
     set(next?: SyncSession) {
@@ -149,6 +186,8 @@ export function syncView(root: HTMLElement) {
       controller.abort();
       controller = new AbortController();
       busy = false;
+      activeAction = undefined;
+      if (current?.account !== next?.account) retryUntil = 0;
       current = next;
       panel.hidden = !next;
       consent.checked = false;

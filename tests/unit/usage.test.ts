@@ -3,8 +3,21 @@ import {
   assessStaticBudget,
   estimateUsage,
   estimateFreeCapacity,
+  estimateBetaCapacity,
   maximumModeledDau,
 } from "../../tools/usage-model.ts";
+
+it("models local beta export with no Worker or D1 cost and isolates static request overhead", () => {
+  const base = estimateFreeCapacity(1000);
+  expect(estimateBetaCapacity(1000, 5)).toMatchObject({
+    workerRequests: base.workerRequests,
+    d1RowsWritten: base.d1RowsWritten,
+    diagnosticWorkerRequests: 0,
+    diagnosticD1Rows: 0,
+    staticRequests: base.staticRequests + 20000,
+  });
+  expect(() => estimateBetaCapacity(1000, -1)).toThrow(RangeError);
+});
 
 it("includes conflict retries in requests and reads and keeps accepted writes idempotent", () => {
   expect(estimateUsage(1_000)).toEqual({

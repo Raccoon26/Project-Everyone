@@ -1,4 +1,5 @@
 import { sha256Hex } from "../../../../packages/assessment-engine/src/random.ts";
+import { reviewAsset } from "./packed-client.ts";
 import type {
   BankCatalog,
   IndexPage,
@@ -28,7 +29,9 @@ export async function bankBytes(file?: Locator, trace?: BankTrace) {
   )
     throw new Error("Invalid asset manifest");
   const headersStart = trace && performance.now();
-  const response = await fetch(path, { redirect: "error" });
+  const response = await reviewAsset(path, file?.bytes ?? limit, {
+    redirect: "error",
+  });
   if (trace && headersStart !== undefined) {
     trace("headers", performance.now() - headersStart);
     const match = /^read;dur=(\d+(?:\.\d+)?)$/.exec(

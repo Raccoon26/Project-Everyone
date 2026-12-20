@@ -52,6 +52,33 @@ const heading = (page) =>
 const scenarios = [
   { name: "home", origin: publicOrigin, path: "/en/", ready: heading },
   {
+    name: "beta-settings",
+    origin: publicOrigin,
+    path: "/en/settings/",
+    ready: async (page) => {
+      await page.locator("[data-beta-form]").waitFor();
+      await page.locator("[data-beta-form]:not([inert])").waitFor();
+    },
+    action: async (page) => {
+      const start = performance.now();
+      await page.locator('[data-beta-panel] [name="participating"]').check();
+      await page.locator('[data-beta-panel] [name="diagnostics"]').check();
+      await page.locator('[data-beta-form] button[type="submit"]').click();
+      await page
+        .locator("[data-beta-state]")
+        .filter({ hasText: "Diagnostics enabled" })
+        .waitFor();
+      const consentMs = performance.now() - start;
+      const stop = performance.now();
+      await page.locator("[data-beta-withdraw]").click();
+      await page
+        .locator("[data-beta-state]")
+        .filter({ hasText: "Not participating" })
+        .waitFor();
+      return { consentMs, withdrawMs: performance.now() - stop };
+    },
+  },
+  {
     name: "subjects",
     origin: publicOrigin,
     path: "/en/subjects/",

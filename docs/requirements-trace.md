@@ -196,3 +196,11 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 9–10 · [로컬 동시 사용자](../tools/measure-sync-load.ts) · [Free 비용 모형](free-operations.md#dev-23-재검토와-운영-범위) · [예산 단위 검사](../tests/unit/usage.test.ts).
 - 11–12 · [보안 및 기존 SVG 공지](security.md) · [동기화 거부 회귀](../tests/unit/sync.test.ts) · [정확 개정·공개 범위](content/release.md).
 - 13–16, 18 · [기존 세 브라우저 범위와 실환경 제한](dev-23-report.md) · [제품 브라우저 실측](../tools/measure-integration-browser.mjs) · [33개 언어 대장](localization/dev-22-language-audit.md).
+
+## DEV-24 제한 베타 준비
+
+- 3–6 · [참여·선택 진단·개인정보 계약](beta.md) · [진단 단위 검사](../tests/unit/beta.test.ts) · [제품 동의 브라우저 검사](../tests/browser/beta-public.spec.ts).
+- 7, 12–15 · [사용자 흐름 및 접근성·성능 검사 결과](dev-24-report.md) · [브라우저 실측](../tools/measure-integration-browser.mjs).
+- 8–9 · [정확 개정·철회·발행 리허설](../tests/unit/material-search.test.ts) · [정적 묶음 검증·롤백](../tests/unit/packed-assets.test.ts) · [파일 용량·브라우저 비교](../tools/measure-beta-packing.ts).
+- 10–11 · [Free 모형](free-operations.md) · [동기화 보안 회귀](../tests/browser/sync.spec.ts) · [진단·대기 상태 검사](../tests/unit/beta.test.ts).
+- 16–21 · [저장공간·검증·운영 인계](dev-24-report.md) · [DEV-25 승인 전 사항](beta.md#dev-25-승인-전-사항).

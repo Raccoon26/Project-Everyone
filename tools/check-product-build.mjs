@@ -29,7 +29,7 @@ assert(
     JSON.stringify(assetBudget),
 );
 const forbidden =
-  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|knowledge-data|print-data|progress-check|review-check|planning-check|learn\/recovery)(?:[/.]|$)/i;
+  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|knowledge-data|print-data|packed-assets|progress-check|review-check|planning-check|learn\/recovery)(?:[/.]|$)/i;
 assert(
   !emitted.some((file) => forbidden.test(file)),
   "Internal routes or fixtures in the public build",
@@ -127,6 +127,10 @@ const origin = "https://product-build.invalid";
 let links = 0;
 
 for (const [path, html] of documents) {
+  assert(
+    !/<meta\b[^>]*name=["']pe-packed-test["']/iu.test(html),
+    "Packed synthetic review mode leaked into public HTML: " + path,
+  );
   assert(
     ![
       "NAVIGATION_FIXTURE",

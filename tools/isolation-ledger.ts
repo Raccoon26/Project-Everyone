@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import { join, resolve } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
 import {
   initializeIsolationLedger,
   IsolationLedger,
+  manualObservationFits,
   providerFromEnvironment,
 } from "./isolation-budget.ts";
 import { isolatedPlan } from "./prepare-isolated-validation.ts";
@@ -31,7 +33,51 @@ if (command === "init") {
 } else {
   const ledger = new IsolationLedger(file, origin);
   try {
-    if (command === "observe") ledger.recordProvider(providerFromEnvironment());
+    if (command === "reserve-manual") {
+      // Direct, explicitly approved browser verification is conservatively
+      // reserved in the same ledger. Provider metrics are recorded separately;
+      // this path does not claim individual client-side pre-admission.
+      const stage = process.env.PE_ISOLATION_STAGE ?? "";
+      assert(/^manual-[-a-z0-9]{1,62}$/u.test(stage));
+      const limit = Number(process.env.PE_ISOLATED_CLIENT_LIMIT);
+      const reads = Number(process.env.PE_ISOLATION_MANUAL_READS);
+      const writes = Number(process.env.PE_ISOLATION_MANUAL_WRITES);
+      const before = providerFromEnvironment();
+      const { key } = ledger.reserve(stage, limit, { reads, writes }, before);
+      try {
+        writeFileSync(
+          join(root, stage + ".json"),
+          JSON.stringify({
+            key,
+            before,
+            planned: { clients: limit, reads, writes },
+          }),
+          { flag: "wx", mode: 0o600 },
+        );
+      } catch (error) {
+        ledger.stop();
+        throw error;
+      }
+    } else if (command === "finish-manual") {
+      try {
+        const stage = process.env.PE_ISOLATION_STAGE ?? "";
+        assert(/^manual-[-a-z0-9]{1,62}$/u.test(stage));
+        const { key, before, planned } = JSON.parse(
+          readFileSync(join(root, stage + ".json"), "utf8"),
+        );
+        const outcome = process.env.PE_ISOLATION_MANUAL_OUTCOME;
+        assert(outcome === "passed" || outcome === "failed");
+        const after = providerFromEnvironment();
+        ledger.recordProvider(after);
+        const fits = manualObservationFits(before, after, planned);
+        ledger.finish(stage, key, fits ? outcome : "failed");
+        if (!fits) throw Error("Manual provider delta outside reservation");
+      } catch (error) {
+        ledger.stop();
+        throw error;
+      }
+    } else if (command === "observe")
+      ledger.recordProvider(providerFromEnvironment());
     else if (command === "stop") ledger.stop();
     else if (command !== "status") throw Error("Unknown ledger action");
     console.log(JSON.stringify(ledger.snapshot()));

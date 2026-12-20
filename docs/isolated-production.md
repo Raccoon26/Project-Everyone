@@ -40,3 +40,5 @@
 공급자 집계는 시차·적응형 추정이 있는 별도 관측치다. 외부 접속, 호스트 내부 동작 및 원장 밖에서 이뤄진 요청까지 완전한 실시간 절대 상한으로 보장할 수 없다. 실제 공급자 지표가 따라잡지 못하거나 지표를 못 얻는 경우 새 단계는 중단한다. 검증 종료 전 및 삭제 후 지연 집계를 확인한다. 격리 Worker 전체 응답은 private/no-store이며 Cloudflare 내부 자산 캐시 HIT/MISS와 브라우저 공개 오프라인 저장을 구분한다.
 
 실제 Google 검증은 새 테스트 클라이언트와 `openid` 범위, 승인된 현재 테스트 계정 및 격리 콜백만 사용하며 합성 세션과 동시에 활성화하지 않는다. 실제 Google 사용자 데이터 정책의 동의는 사용자가 수행한다. [Google OIDC 계약](https://developers.google.com/identity/openid-connect/openid-connect). 환경 설정 없음, 기한 만료 또는 실제 인증 구성 불일치 상태는 차단한다.
+
+직접 브라우저 시험은 자동 원격 요청 보호가 적용되지 않는 별도 방식이다. 사용자가 해당 방식과 별도 시험 예약을 명시적으로 승인한 경우에만 `reserve-manual`로 공통 원장에 3배 예약을 설정하고, 공급자 측 최신 관측을 비교한다. 고유한 `PE_ISOLATION_STAGE`는 `manual-`로 시작하며 `PE_ISOLATED_CLIENT_LIMIT`, `PE_ISOLATION_MANUAL_READS`, `PE_ISOLATION_MANUAL_WRITES`로 직접 시험 범위를 지정한다. 종료 시 새 공급자 지표를 제공하고 `PE_ISOLATION_MANUAL_OUTCOME`에 실제 결과를 기록한 `finish-manual`을 실행한다. 예상 공급자 증분을 초과하거나 수치가 역행하면 중지한다. 수동 시험의 공급자 집계와 자동 송신 관측량은 합산하거나 동일하게 표시하지 않는다. DEV-27에서는 사용자 승인으로 Google 직접 시험 100건을 예상하고 300건을 예약했다. 콜백 실패 후 종료와 지연 집계, 신규 자원 삭제를 [보고서](dev-27-report.md)에 기록했다.

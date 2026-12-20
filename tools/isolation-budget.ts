@@ -95,6 +95,46 @@ export type ProviderObservation = {
   reads: number;
   writes: number;
 };
+
+// Explicitly authorized direct browser sessions have no per-request client
+// admission. The final provider delta must stay within the reserved amount;
+// regressions and unobserved measurements cannot be treated as success.
+export function manualObservationFits(
+  before: ProviderObservation,
+  after: ProviderObservation,
+  planned: { clients: number; reads: number; writes: number },
+) {
+  const quantities = [
+    before.at,
+    before.requests,
+    before.reads,
+    before.writes,
+    after.at,
+    after.requests,
+    after.reads,
+    after.writes,
+    planned.clients,
+    planned.reads,
+    planned.writes,
+  ];
+  if (
+    !quantities.every((value) => Number.isSafeInteger(value) && value >= 0) ||
+    planned.clients < 1 ||
+    after.at < before.at
+  )
+    return false;
+  const requests = after.requests - before.requests;
+  const reads = after.reads - before.reads;
+  const writes = after.writes - before.writes;
+  return (
+    requests >= 0 &&
+    reads >= 0 &&
+    writes >= 0 &&
+    requests <= planned.clients * 3 &&
+    reads <= planned.reads &&
+    writes <= planned.writes
+  );
+}
 type LedgerState = IsolationBudget & {
   accountId: string;
   origin: string;

@@ -6,6 +6,7 @@ import { describe, it, expect } from "vitest";
 import {
   initializeIsolationLedger,
   IsolationLedger,
+  manualObservationFits,
   type RequestKind,
 } from "../../tools/isolation-budget.ts";
 import {
@@ -37,6 +38,24 @@ function setup(profile: "Free" | "Paid" = "Free", approvedLimit = 100) {
 }
 
 describe("persistent request admission", () => {
+  it("checks explicitly approved direct-browser provider deltas without treating them as client observations", () => {
+    const before = { at: now, requests: 597, reads: 241, writes: 73 };
+    const planned = { clients: 100, reads: 500, writes: 300 };
+    const after = { at: now + 1000, requests: 847, reads: 249, writes: 77 };
+    expect(manualObservationFits(before, after, planned)).toBe(true);
+    expect(
+      manualObservationFits(before, { ...after, requests: 898 }, planned),
+    ).toBe(false);
+    expect(
+      manualObservationFits(before, { ...after, reads: 742 }, planned),
+    ).toBe(false);
+    expect(
+      manualObservationFits(before, { ...after, requests: 590 }, planned),
+    ).toBe(false);
+    expect(
+      manualObservationFits(before, { ...after, at: now - 1 }, planned),
+    ).toBe(false);
+  });
   it.each(["Free", "Paid"] as const)(
     "enforces the same approval in %s",
     (profile) => {

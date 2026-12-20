@@ -22,6 +22,31 @@ async function start(page: Page, count = "1") {
   await expect(page.locator("[data-bank-heading]")).toBeFocused();
 }
 
+test("keeps a large bank page control bounded and resets it on discipline changes", async ({
+  page,
+}) => {
+  await page.route("**/question-bank/catalog.json", async (route) => {
+    const response = await route.fetch();
+    const catalog = (await response.json()) as BankCatalog;
+    catalog.indices.all!.pages = 31_250;
+    await route.fulfill({ response, json: catalog });
+  });
+  await practice(page);
+  const number = page.locator('[data-bank-form] [name="page"]');
+  await expect(number).toHaveAttribute("type", "number");
+  await expect(number).toHaveAttribute("max", "31250");
+  await expect(number.locator("option")).toHaveCount(0);
+  await number.fill("0");
+  await number.press("Tab");
+  await expect(number).toHaveValue("1");
+  await choose(page, "discipline", "discipline:01");
+  await expect(number).toHaveValue("1");
+  await expect(number).not.toHaveAttribute("max", "31250");
+  await expect(
+    page.getByRole("button", { name: "Start practice" }),
+  ).toBeEnabled();
+});
+
 test("selects a bank question, lazily renders MathML and records an answer through confirmation", async ({
   page,
 }) => {

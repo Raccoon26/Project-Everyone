@@ -293,6 +293,31 @@ test("protects simultaneous notes, merges backups and clears local data with con
   );
 });
 
+test("renders potentially executable local note text literally after reopening", async ({
+  page,
+}) => {
+  const payload =
+    '<img src="/dev23-xss-marker" onerror="document.body.dataset.dev23Injected=1">';
+  const requests: string[] = [];
+  page.on("request", (request) =>
+    requests.push(new URL(request.url()).pathname),
+  );
+  await openStudy(page, base + "notes/");
+  await page.locator("[data-pg-editor] > summary").click();
+  await page.getByLabel("Title", { exact: true }).fill("DEV-23 synthetic note");
+  await page.getByLabel("Note text").fill(payload);
+  await expect(page.locator(".pg-list")).toContainText(payload);
+  await page.reload();
+  await expect(page.locator(".pg-list")).toContainText(payload);
+  await expect(
+    page.locator('.pg-list img[src="/dev23-xss-marker"]'),
+  ).toHaveCount(0);
+  expect(
+    await page.locator("body").getAttribute("data-dev23-injected"),
+  ).toBeNull();
+  expect(requests).not.toContain("/dev23-xss-marker");
+});
+
 test("migrates a valid previous IndexedDB schema and retains the note and index", async ({
   page,
 }) => {

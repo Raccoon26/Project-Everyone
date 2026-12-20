@@ -1017,8 +1017,12 @@ export class Progress {
             signal?.throwIfAborted();
             const [current, localRemoval, stagedRemoval, removed] =
               await Promise.all([
-                tx.get(row.id),
-                tx.get("t:" + row.id),
+                // Replacement already cleared the live rows. The staged archive
+                // has strictly ordered, unique IDs, so only its tombstones can
+                // suppress an incoming row. The final readback still verifies
+                // every restored row and reference inside this transaction.
+                plan.replace ? undefined : tx.get(row.id),
+                plan.replace ? undefined : tx.get("t:" + row.id),
                 staged("t:" + row.id),
                 row.kind === "tombstone" ? tx.get(row.removed) : undefined,
               ]);

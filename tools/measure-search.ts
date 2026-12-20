@@ -145,7 +145,7 @@ console.log(
   }),
 );
 for (const count of sizes) {
-  if (![1000, 10000, 100000, 1000000, 2000000].includes(count))
+  if (![1000, 10000, 100000, 500000, 1000000, 2000000].includes(count))
     throw new Error("Unknown scale test size");
   const useExtended = extended && count >= 1000000;
   const planned: { kind: SearchInput["kind"]; count: number }[] = [
@@ -154,6 +154,8 @@ for (const count of sizes) {
       ? [
           { kind: "example" as const, count: 500000 },
           { kind: "rule" as const, count: 10000 },
+          { kind: "unit" as const, count: 100000 },
+          { kind: "experiment" as const, count: 1000 },
         ]
       : []),
   ];
@@ -213,6 +215,26 @@ for (const count of sizes) {
       }
     }
   }
+  // A separate language partition exercises exact variants of already indexed
+  // questions. It does not increase the independent question count.
+  const translationStarted = performance.now();
+  const translationCount = Math.min(
+    1000,
+    Math.floor(count / (subjects.length * languages.length)),
+  );
+  const translated = Array.from({ length: translationCount }, (_, index) => {
+    const original = fixture(index, 0, 0, "question", 0);
+    return {
+      ...original,
+      locale: "ar",
+      title: "مادة تجريبية " + index,
+      description: "مقارنة بيانات تعليمية تجريبية",
+      body: "مقارنة بيانات تعليمية تجريبية " + index,
+      translation: { id: "translation:scale-ar-" + index, revision: 1 },
+    };
+  });
+  await builder.append("question.translation-ar", translated);
+  construction += elapsed(translationStarted);
   let start = performance.now();
   const complete = await builder.finish();
   construction += elapsed(start);
@@ -249,7 +271,32 @@ for (const count of sizes) {
     coldBytes = downloaded,
     coldRequests = requests;
   const samples = [];
-  for (let i = 0; i < 50; i++) {
+  const firstIds = new Set(firstPage.results.map((row) => row.id));
+  if (firstIds.size !== firstPage.results.length)
+    throw new Error("Duplicate question on the first page");
+  if (firstPage.pages > 1) {
+    const secondPage = await search([manifest], { ...query, page: 2 }, read);
+    if (secondPage.results.some((row) => firstIds.has(row.id)))
+      throw new Error("Adjacent search pages overlap");
+  }
+  const arabic = await search(
+    [manifest],
+    queryFrom(
+      new URLSearchParams({ "s-language": "ar", "s-kind": "question" }),
+    ),
+    read,
+  );
+  if (
+    arabic.count !== translationCount ||
+    arabic.results.some(
+      (row) =>
+        !row.translation ||
+        row.revision !==
+          fixture(parseInt(row.id.slice(-7), 36), 0, 0, "question", 0).revision,
+    )
+  )
+    throw new Error("Translated question count or original revision mismatch");
+  for (let i = 0; i < 100; i++) {
     start = performance.now();
     const result = await search(
       [manifest],
@@ -277,14 +324,19 @@ for (const count of sizes) {
     queryFrom(new URLSearchParams()),
     read,
   );
-  if (unfiltered.count !== planned.reduce((sum, group) => sum + group.count, 0))
+  if (
+    unfiltered.count !==
+    planned.reduce((sum, group) => sum + group.count, 0) + translationCount
+  )
     throw new Error("Search category counts disagree");
   const browse = elapsed(start);
   const metrics = {
     count,
     examples: useExtended ? 500000 : 0,
     rules: useExtended ? 10000 : 0,
-    translations: 0,
+    units: useExtended ? 100000 : 0,
+    experiments: useExtended ? 1000 : 0,
+    translations: translationCount,
     variants: 0,
     revisedQuestions: Math.ceil(count / 23),
     generationMs: generation,
@@ -296,6 +348,8 @@ for (const count of sizes) {
     browseMs: browse,
     p50: percentile(samples, 0.5),
     p95: percentile(samples, 0.95),
+    p99: percentile(samples, 0.99),
+    querySamples: samples.length,
     coldBytes,
     coldRequests,
     files: complete.filesWritten + 1,
@@ -324,9 +378,22 @@ for (const count of sizes) {
     complete.pointer,
     manifest.release + "-update",
     "test",
-    new Map([[samplePartition, changed]]),
+    new Map([
+      [samplePartition, changed],
+      ["question.translation-ar", translated.slice(1)],
+    ]),
   );
   await publishSearch(directory, updated.pointer, "test");
+  const updatedManifest = await readCatalog(updated.pointer, read, "test");
+  const previousTranslation = await search(
+    [updatedManifest],
+    queryFrom(
+      new URLSearchParams({ "s-language": "ar", "s-kind": "question" }),
+    ),
+    read,
+  );
+  if (previousTranslation.count !== translationCount - 1)
+    throw new Error("Stale translation survived the source revision update");
   const updateMs = elapsed(start);
   start = performance.now();
   await publishSearch(directory, complete.pointer, "test");

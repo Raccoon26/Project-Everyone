@@ -246,6 +246,43 @@ describe("DEV-14 local D1 sync contract", () => {
     );
   });
 
+  it("keeps SQL-shaped text account-local and rejects malformed or oversized request bodies", async () => {
+    const local = setup();
+    const a = await member(local, "synthetic-' OR 1=1 --");
+    const b = await member(local, "synthetic-ordinary");
+    const payload =
+      "'); DELETE FROM pe_accounts; -- <img src=x onerror=alert(1)>";
+    const record = note(undefined, payload);
+    expect((await upload(local, a, change(record)))[0]?.status).toBe("applied");
+    const own = await pull(local.db, a, 0);
+    expect(own.records[0]?.record).toEqual(record);
+    expect((await pull(local.db, b, 0)).records).toEqual([]);
+    const headers = {
+      Origin: origin,
+      Cookie: a.cookie,
+      "X-Account-CSRF": a.csrf,
+      "X-Account-Target": a.account,
+      "Content-Type": "application/json",
+    };
+    for (const [body, status] of [
+      ["{", 400],
+      ["x".repeat(messageLimit + 1), 413],
+    ] as const) {
+      const result = await local.fetch(
+        new Request(origin + syncPath + "push", {
+          method: "POST",
+          headers,
+          body,
+        }),
+      );
+      expect(result.status).toBe(status);
+    }
+    expect((await pull(local.db, a, 0)).records).toEqual(own.records);
+    expect(
+      local.sqlite.prepare("PRAGMA integrity_check").get()?.integrity_check,
+    ).toBe("ok");
+  });
+
   it("groups writes atomically, deduplicates retry and rejects event reuse", async () => {
     const local = setup();
     const a = await member(local, "a");

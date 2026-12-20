@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { productRoot } from "./design-review-server.mjs";
+import { assessStaticBudget } from "./usage-model.ts";
 
 const emitted = readdirSync(productRoot, {
   withFileTypes: true,
@@ -14,6 +15,19 @@ const emitted = readdirSync(productRoot, {
       .split(sep)
       .join("/"),
   );
+const assetBudget = assessStaticBudget(
+  emitted.length,
+  emitted.reduce(
+    (largest, file) =>
+      Math.max(largest, statSync(join(productRoot, file)).size),
+    0,
+  ),
+);
+assert(
+  assetBudget.fits,
+  "Public build exceeds the recorded Cloudflare Free static asset limits: " +
+    JSON.stringify(assetBudget),
+);
 const forbidden =
   /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|knowledge-data|print-data|progress-check|review-check|planning-check|learn\/recovery)(?:[/.]|$)/i;
 assert(

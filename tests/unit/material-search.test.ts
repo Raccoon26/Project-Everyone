@@ -2,6 +2,23 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { buildBank } from "../../packages/assessment-engine/src/bank.ts";
+import { gradingProjection } from "../../packages/assessment-engine/src/grading/projection.ts";
+import { publication } from "../../packages/content-schema/src/publication.ts";
+import {
+  stageRelease,
+  activateRelease,
+} from "../../packages/content-schema/src/snapshot.ts";
+import { validateRegistry } from "../../packages/content-schema/src/validation.ts";
+import { sha256 } from "../../packages/content-schema/src/canonical.ts";
+import { buildReviewSearch } from "../../tools/build-search.ts";
+import {
+  addRevision,
+  record,
+  ref,
+  reviewed,
+  testRelease,
+} from "../fixtures/content-engine.ts";
 import {
   openSearchBuild,
   publishSearch,
@@ -69,6 +86,180 @@ async function fixture(paths: (readonly [string, SearchInput[]])[]) {
 }
 
 describe("release search", () => {
+  it("republishes an exact question and model answer together, preserves withdrawal and rejects rollback", async () => {
+    const store = await directory();
+    const output = await directory();
+    const feedback = record(
+      "answer-explanation:dev23-release",
+      "answerExplanation",
+      {
+        body: "First synthetic explanation",
+        feedback: {
+          answer: "2",
+          keyIdea: "Compare values",
+          steps: ["Read the value"],
+        },
+      },
+    );
+    const answer = record(
+      "answer:dev23-release",
+      "answer",
+      { response: "2" },
+      { links: [ref("explanation", feedback)] },
+    );
+    const grading = record(
+      "grading-contract:dev23-release",
+      "gradingContract",
+      {
+        engine: "numeric-tolerance",
+        policy: {
+          version: 1,
+          maximum: 1,
+          rule: { kind: "numeric", decimal: "dot" },
+          effectiveOn: "2026-01-01",
+          reveal: "study",
+        },
+      },
+    );
+    const question = record(
+      "question:dev23-release",
+      "question",
+      {
+        prompt: "Synthetic alpha value",
+        type: "numeric",
+        practice: { level: 1, difficulty: "standard" },
+      },
+      { links: [ref("answer", answer), ref("grading", grading)] },
+    );
+    const initial = validateRegistry(
+      reviewed([feedback, answer, grading, question]),
+    );
+    async function publish(
+      registry: typeof initial,
+      release:
+        typeof testRelease | { id: string; asOf: string; channel: "test" },
+    ) {
+      await stageRelease(store, registry, release);
+      await activateRelease(store, release.id, registry, "test");
+      const records = publication(registry, release).records;
+      const bank = buildBank(records, release.asOf);
+      for (const item of bank.fixed) {
+        const bytes = Buffer.from(JSON.stringify(item.prompts));
+        item.row.fragment = {
+          path: "/question-bank/items/synthetic/",
+          sha256: sha256(bytes),
+          bytes: bytes.length,
+        };
+      }
+      const views = gradingProjection(records, bank.fixed, release.asOf);
+      await buildReviewSearch({
+        root: output,
+        store,
+        policy: { channel: "test" },
+        replacements: registry.replacements,
+        fixed: bank.fixed,
+        rules: bank.rules,
+      });
+      const pointer = JSON.parse(
+        await readFile(join(output, "search-data", "catalog.json"), "utf8"),
+      );
+      const read = searchCache(
+        async (path) => new Uint8Array(await readFile(join(output, path))),
+      );
+      const manifest = await readCatalog(pointer, read, "test");
+      return { views, pointer, manifest, read };
+    }
+    const first = await publish(initial, testRelease);
+    expect(
+      (
+        await search(
+          [first.manifest],
+          query({ sq: "alpha", "s-kind": "question" }),
+          first.read,
+        )
+      ).results[0],
+    ).toMatchObject({ id: question.id, revision: 1 });
+    expect(first.views[0]?.bundle.answer.revision).toBe(1);
+    const nextFeedback = addRevision(feedback, {
+      data: {
+        body: "Updated synthetic explanation",
+        feedback: {
+          answer: "3",
+          keyIdea: "Read updated values",
+          steps: ["Read the new value"],
+        },
+      },
+    });
+    const nextAnswer = addRevision(answer, {
+      data: { response: "3" },
+      links: [ref("explanation", nextFeedback)],
+    });
+    const nextQuestion = addRevision(question, {
+      data: { ...question.data, prompt: "Synthetic beta value" },
+      links: [ref("answer", nextAnswer), ref("grading", grading)],
+    });
+    const next = reviewed([
+      feedback,
+      answer,
+      grading,
+      question,
+      nextFeedback,
+      nextAnswer,
+      nextQuestion,
+    ]);
+    next.records.find(
+      (entry) => entry.id === question.id && entry.revision === 1,
+    )!.state = "WITHDRAWN";
+    next.tombstones.push({
+      id: question.id,
+      revision: 1,
+      on: "2026-02-01",
+      reason: "retired",
+    });
+    next.replacements.push({
+      from: { id: question.id, revision: 1 },
+      to: { id: question.id, revision: 2 },
+      on: "2026-02-01",
+    });
+    const second = await publish(validateRegistry(next), {
+      ...testRelease,
+      id: "dev23-next",
+    });
+    expect(
+      (
+        await search(
+          [second.manifest],
+          query({ sq: "beta", "s-kind": "question" }),
+          second.read,
+        )
+      ).results[0],
+    ).toMatchObject({ id: question.id, revision: 2 });
+    expect(second.views[0]?.bundle.answer).toEqual({
+      id: answer.id,
+      revision: 2,
+    });
+    expect(second.views[0]?.bundle.model.response).toBe("3");
+    const retired = await search(
+      [second.manifest],
+      query({ "s-status": "withdrawn" }),
+      second.read,
+    );
+    expect(retired.results[0]).toMatchObject({
+      id: question.id,
+      revision: 1,
+      status: "withdrawn",
+      replacementKey: question.id + "@2",
+    });
+    expect(JSON.stringify(retired.results)).not.toContain(
+      "Synthetic alpha value",
+    );
+    await expect(
+      publishSearch(join(output, "search-data"), first.pointer, "test"),
+    ).rejects.toThrow(/withdrawal/);
+    await expect(
+      activateRelease(store, testRelease.id, initial, "test"),
+    ).rejects.toThrow(/withdrawn/);
+  });
   it("intersects posting facets and paginates in stable order without loading other disciplines", async () => {
     const { manifest, load, fetched } = await fixture([
       ["en.question.22", Array.from({ length: 55 }, (_, i) => row(i))],

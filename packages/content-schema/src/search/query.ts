@@ -206,22 +206,35 @@ export async function search(
     missing = 0;
   const segments = manifests
     .flatMap((item) => item.segments)
+    .filter(
+      (segment) =>
+        (!filters.language || filters.language === segment.language) &&
+        (!filters.kind ||
+          filters.kind === segment.kind ||
+          (filters.kind === "course" && segment.kind === "textbook")) &&
+        (!filters.discipline ||
+          !segment.discipline ||
+          filters.discipline === segment.discipline),
+    )
     .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
   if (order === "desc") segments.reverse();
-  for (const segment of segments) {
+  // Language and explanation variants increase the number of independent
+  // partitions. Read a bounded group concurrently and preserve sorted order.
+  for (let start = 0; start < segments.length; start += 6) {
     signal?.throwIfAborted();
-    if (
-      (filters.language && filters.language !== segment.language) ||
-      (filters.kind &&
-        filters.kind !== segment.kind &&
-        !(filters.kind === "course" && segment.kind === "textbook")) ||
-      (filters.discipline &&
-        segment.discipline &&
-        filters.discipline !== segment.discipline)
-    )
-      continue;
-    try {
-      const matches = await candidates(segment, terms, read, signal);
+    const group = segments.slice(start, start + 6);
+    const outcomes = await Promise.allSettled(
+      group.map((segment) => candidates(segment, terms, read, signal)),
+    );
+    signal?.throwIfAborted();
+    for (const [index, outcome] of outcomes.entries()) {
+      if (outcome.status === "rejected") {
+        if (!tolerateMissing) throw outcome.reason;
+        missing++;
+        continue;
+      }
+      const segment = group[index]!;
+      const matches = outcome.value;
       const size = matches?.length ?? segment.count;
       const limit = Math.min(size, offset + pageSize - count);
       for (let i = Math.max(0, offset - count); i < limit; i++) {
@@ -229,10 +242,6 @@ export async function search(
         selection.push({ segment, index: matches?.[position] ?? position });
       }
       count += size;
-    } catch (error) {
-      signal?.throwIfAborted();
-      if (!tolerateMissing) throw error;
-      missing++;
     }
   }
   const results: SearchResult[] = [];

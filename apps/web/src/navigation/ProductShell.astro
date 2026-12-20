@@ -1,4 +1,5 @@
 ---
+import { sectionLocale } from "./section-labels.ts";
 import "@project-everyone/design-system/styles.css";
 import "./product.css";
 import Shell from "@project-everyone/design-system/components/Shell.astro";
@@ -45,7 +46,7 @@ const {
   discipline,
   missing = false,
 } = Astro.props;
-const { locale, t, href, dir, path, preview } = await localize(
+const { locale, t, href, dir, path, preview, englishTextKeys } = await localize(
   Astro.url.pathname,
 );
 const available = availableUiLanguages();
@@ -214,7 +215,15 @@ const offline = offlineMessages(locale);
   </Fragment>
   {
     preview && languageRegistry[locale]?.status === "UI_REVIEW_PENDING" && (
-      <p class="ds-meta">{t("draftPreview")}</p>
+      <p class="ds-meta">
+        {t("draftPreview")}
+        {englishTextKeys > 0 && (
+          <span lang="en">
+            {" "}
+            · English text may appear where a translation is unavailable.
+          </span>
+        )}
+      </p>
     )
   }
   <div
@@ -233,7 +242,9 @@ const offline = offlineMessages(locale);
         >
         <a href={href(paths.teachers)}>{t("teachersGuide")}</a><a
           href={href(paths.settings)}>{t("settings")}</a
-        ><a href={href("/offline/")}>{offline.title}</a>
+        ><a href={href("/offline/")} lang={sectionLocale(locale, "offline")}
+          >{offline.title}</a
+        >
       </nav>
       <div id="portal-theme" tabindex="-1">
         <ThemePicker labels={themeLabels} />

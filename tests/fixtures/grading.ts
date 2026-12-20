@@ -535,6 +535,63 @@ export function gradingRecords(
       });
       question.links.push(ref("hint", hint), ref("hint", next));
       additions.push(hint, next);
+      const translatedFeedback: GradingExplanation = {
+        answer: feedback.answer,
+        keyIdea: "分母をそろえて二つの分数を比べます。",
+        steps: [
+          "2分の1を6分の3に直します。",
+          "3分の1を6分の2に直します。",
+          "6分の3のほうが大きくなります。",
+        ],
+        alternatives: [
+          "同じ長さの棒を描いて、二等分した場合と三等分した場合を比べます。",
+        ],
+        misconceptions: [
+          {
+            code: "choices",
+            text: "分子が同じ正の単位分数では、分母が大きいほど一つ分が小さくなります。",
+          },
+        ],
+      };
+      additions.push(
+        record(
+          "translation:dev22-fixture-fraction-ja",
+          "translation",
+          {
+            translatedTitle: "二つの分数を比べる",
+            body: "`math:\\frac{1}{2}` と `math:\\frac{1}{3}` を比べ、大きいほうを選びましょう。",
+            format: "markdown",
+            terminology: ["分数"],
+            questionChoices: [
+              { id: "third", text: "3分の1" },
+              { id: "half", text: "2分の1" },
+            ],
+          },
+          { locale: "ja", links: [ref("original", question)] },
+        ),
+        record(
+          "translation:dev22-fixture-fraction-feedback-ja",
+          "translation",
+          {
+            translatedTitle: "分母をそろえる解き方",
+            body: translatedFeedback.steps.join("\n\n"),
+            format: "markdown",
+            terminology: ["分母"],
+            feedback: translatedFeedback,
+          },
+          { locale: "ja", links: [ref("original", explanation)] },
+        ),
+        record(
+          "translation:dev22-fixture-fraction-hint-ja",
+          "translation",
+          {
+            translatedTitle: "ヒント",
+            body: "二つの分数を同じ分母で表せますか。",
+            terminology: ["分母"],
+          },
+          { locale: "ja", links: [ref("original", hint)] },
+        ),
+      );
     }
   }
   return [...items, ...additions];

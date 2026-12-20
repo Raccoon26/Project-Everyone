@@ -540,6 +540,14 @@ export const models = {
       questionChoices: questionDetails.shape.choices,
       questionFields: questionDetails.shape.fields,
       questionCategories: questionDetails.shape.categories,
+      questionTranslation: z
+        .enum(["equivalent", "instruction-only"])
+        .optional(),
+      feedback: gradingExplanation.optional(),
+      rubricLabels: z
+        .array(z.strictObject({ label: short, description: short.optional() }))
+        .min(1)
+        .optional(),
     },
     {
       original: ref(
@@ -562,6 +570,7 @@ export const models = {
           "answer",
           "answerExplanation",
           "hint",
+          "rubric",
           "experiment",
           "curriculum",
           "exam",

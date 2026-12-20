@@ -1,4 +1,5 @@
 ---
+import { sectionLocale } from "../navigation/section-labels.ts";
 import ProductShell from "../navigation/ProductShell.astro";
 import { localize } from "../navigation/localized.ts";
 import { offlineMessages } from "./messages.ts";
@@ -12,16 +13,15 @@ const t = offlineMessages(locale);
   current="/offline/"
   crumbs={[{ label: t.title }]}
 >
-  <section class="ds-stack" data-offline-view data-messages={JSON.stringify(t)}>
+  <section
+    class="ds-stack"
+    data-offline-view
+    lang={sectionLocale(locale, "offline")}
+    data-messages={JSON.stringify(t)}
+  >
     <h1>{t.title}</h1>
     <p>
-      <a href={href("/search/") + "?library=1&scope=saved"}
-        >{
-          locale === "ko"
-            ? "다운로드한 학습 자료 검색"
-            : "Search downloaded learning materials"
-        }</a
-      >
+      <a href={href("/search/") + "?library=1&scope=saved"}>{t.searchSaved}</a>
     </p>
     <p>{t.intro}</p>
     <p role="status" data-offline-network>{t.online}</p>

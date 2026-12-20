@@ -66,13 +66,20 @@ const region = (scope: PublicRecord["scope"]) =>
           ? { region: [scope.subdivision] }
           : {}),
       };
-const fixedUrl = (key: ContentKey, language: string) =>
+const fixedUrl = (
+  key: ContentKey,
+  language: string,
+  translation?: ContentKey,
+) =>
   "/practice/?item=" +
   encodeURIComponent(key.id) +
   "&revision=" +
   key.revision +
   "&language=" +
-  encodeURIComponent(language);
+  encodeURIComponent(language) +
+  (translation
+    ? "&translation=" + encodeURIComponent(identity(translation))
+    : "");
 
 export async function writeSearchRelease(
   root: string,
@@ -305,7 +312,10 @@ export async function buildReviewSearch(options: {
       for (const child of children) {
         const material = byKey.get(identity(child));
         if (!material) continue;
-        if (material.kind === "example" && !lessonHosts.has(identity(material)))
+        if (
+          ["example", "explanation"].includes(material.kind) &&
+          !lessonHosts.has(identity(material))
+        )
           lessonHosts.set(identity(material), entry);
         if (
           [
@@ -352,7 +362,9 @@ export async function buildReviewSearch(options: {
       },
     });
   }
-  for (const record of records.filter((row) => row.kind === "example")) {
+  for (const record of records.filter(
+    (row) => row.kind === "example" || row.kind === "explanation",
+  )) {
     const host = lessonHosts.get(identity(record));
     if (!host) continue;
     const answer = linked(record, "solution")
@@ -364,11 +376,17 @@ export async function buildReviewSearch(options: {
       revision: record.revision,
       locale: record.locale,
       title: record.title,
-      kind: "example",
+      kind: record.kind === "example" ? "example" : "explanation",
       status: "published",
       description: short(body, 160),
       body: [body, short(answer?.data.body, 1200)].join(" "),
-      href: host.href + "#" + materialAnchor(record),
+      href:
+        host.href +
+        (record.kind === "explanation" && typeof record.data.level === "string"
+          ? "?material-level=" + encodeURIComponent(record.data.level)
+          : "") +
+        "#" +
+        materialAnchor(record),
       filters: { ...host.filters, ...region(record.scope) },
     });
     added.add(identity(record));
@@ -443,7 +461,7 @@ export async function buildReviewSearch(options: {
             ? translations.get(identity(key) + ":" + prompt.locale)
             : undefined;
         if (prompt.locale !== record.locale && !translation) continue;
-        const href = fixedUrl(key, prompt.locale);
+        const href = fixedUrl(key, prompt.locale, prompt.translation);
         all.push({
           id: key.id,
           revision: key.revision,
@@ -524,9 +542,9 @@ export async function buildReviewSearch(options: {
       !base ||
       base.kind === "question" ||
       base.locale === record.locale ||
-      !(["concept", "unit", "example"] as const).some(
-        (kind) => kind === base.kind,
-      )
+      !(
+        ["concept", "unit", "example", "explanation", "textbook"] as const
+      ).some((kind) => kind === base.kind)
     )
       continue;
     if (
@@ -541,7 +559,7 @@ export async function buildReviewSearch(options: {
     const title =
       short(record.data.translatedTitle, 240) || short(record.title, 240);
     const body = short(record.data.body, 2400);
-    const [path, anchor] = base.href.split("#", 2);
+    const [path = base.href, anchor] = base.href.split("#", 2);
     all.push({
       ...base,
       title,
@@ -549,8 +567,11 @@ export async function buildReviewSearch(options: {
       body,
       href:
         path +
-        "?material-language=" +
+        (path.includes("?") ? "&" : "?") +
+        "material-language=" +
         encodeURIComponent(record.locale) +
+        "&material-translation=" +
+        encodeURIComponent(identity(record)) +
         (anchor ? "#" + anchor : ""),
       description: short(body, 160),
       translation: { id: record.id, revision: record.revision },
@@ -567,6 +588,7 @@ export async function buildReviewSearch(options: {
         "unit",
         "concept",
         "example",
+        "explanation",
         "course",
         "experiment",
       ].includes(kind!)

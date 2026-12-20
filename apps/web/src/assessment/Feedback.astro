@@ -16,13 +16,22 @@ export const getStaticPaths = (() => {
     readFileSync(file, "utf8"),
   ) as (GradingViews | null)[];
   return items.flatMap((item, index) =>
-    item ? [{ params: { id: String(index + 1) }, props: { item } }] : [],
+    item
+      ? [item.feedback, ...(item.feedbackVariants ?? [])].map((feedback) => ({
+          params: {
+            id:
+              String(index + 1) +
+              (feedback.translation ? "-" + feedback.locale.toLowerCase() : ""),
+          },
+          props: { item, feedback },
+        }))
+      : [],
   );
 }) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
-const { item } = Astro.props;
+const { item, feedback } = Astro.props;
 const { t } = await localize(Astro.url.pathname);
-const { feedback, media } = item;
+const { media } = item;
 const { content, locale, rubric } = feedback;
 const blocks = (value: string, id: string) =>
   renderBlocks(value, "markdown", id).blocks;
@@ -40,6 +49,10 @@ const blocks = (value: string, id: string) =>
       data-gr-feedback={keyText(feedback.question)}
       data-gr-answer={keyText(feedback.answer)}
       data-gr-explanation={keyText(feedback.explanation)}
+      data-gr-translation={feedback.translation &&
+        keyText(feedback.translation)}
+      data-gr-rubric-translation={feedback.rubricTranslation &&
+        keyText(feedback.rubricTranslation)}
       data-gr-rubric={rubric && keyText(rubric.key)}
       lang={locale}
       dir={direction(locale)}

@@ -716,7 +716,7 @@ export async function examinations(ui: StudyUI, page: string) {
       exam.blueprint.choices,
     );
     if (!item.opened) {
-      await commit({ choices: order });
+      await commit({ choices: order, translation: loaded.prompt.translation });
       if (ticket !== contentEpoch || current?.phase !== "active") return;
     } else if (item.choiceOrder.join(",") !== order.join(",")) {
       shell.append(el("p", msg("plUnavailable")));

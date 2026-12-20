@@ -8,6 +8,10 @@ import { questionSignature } from "./signature.ts";
 import type { PublicRecord } from "../../content-schema/src/publication.ts";
 import { hasInvalidFormula } from "../../learning-engine/src/blocks.ts";
 import type { Facets, Prompt, QuestionRow, Rule } from "./contracts.ts";
+import {
+  translationIndex,
+  translationProblems,
+} from "../../content-schema/src/translation.ts";
 
 export type Fixed = {
   row: QuestionRow;
@@ -25,19 +29,13 @@ function union(keys: ContentKey[]) {
 export function buildBank(records: PublicRecord[], asOf: string) {
   const exact = new Map(records.map((record) => [identity(record), record]));
   const latest = new Map<string, PublicRecord>();
-  const translations = new Map<string, PublicRecord[]>();
+  const translations = translationIndex(records);
   const linkedUnits = new Map<string, ContentKey[]>();
   const linkedCourses = new Map<string, ContentKey[]>();
   const kindOf = (key: ContentKey) => exact.get(identity(key));
   for (const record of records) {
     if ((latest.get(record.id)?.revision ?? 0) < record.revision)
       latest.set(record.id, record);
-    if (record.kind === "translation") {
-      const original = link(record, "original")[0]!;
-      const group = translations.get(identity(original)) ?? [];
-      group.push(record);
-      translations.set(identity(original), group);
-    }
     if (record.kind === "unit" || record.kind === "course") {
       const mapping = record.kind === "unit" ? linkedUnits : linkedCourses;
       for (const target of link(
@@ -180,12 +178,11 @@ export function buildBank(records: PublicRecord[], asOf: string) {
       targetLocale: record.targetLocale,
       supportLocale: record.supportLocale,
     };
-    const variants = (translations.get(identity(key)) ?? []).sort(
-      (a, b) => b.revision - a.revision,
-    );
+    const variants = translations.variants(key);
     const prompts = [base];
     for (const variant of variants) {
       if (prompts.some(({ locale }) => locale === variant.locale)) continue;
+      if (translationProblems(variant, record, kindOf).length) continue;
       const translated = String(variant.data.body);
       if (hasInvalidFormula(translated))
         throw new Error(
@@ -193,6 +190,7 @@ export function buildBank(records: PublicRecord[], asOf: string) {
         );
       prompts.push({
         ...base,
+        translation: { id: variant.id, revision: variant.revision },
         locale: variant.locale,
         title: String(variant.data.translatedTitle),
         prompt: translated,

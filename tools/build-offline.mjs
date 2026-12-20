@@ -330,7 +330,7 @@ export async function buildOffline(
     }
     if (question) {
       const approved = [...urls.keys()].filter((path) =>
-        /^\/(?:question-bank\/(?:catalog\.json|pages\/\d+\.json|items\/(?:\d+|shared-\d+|exam-\d+)\/)|grading-bank\/(?:feedback\/\d+\/|(?:models|hints)\/\d+\.json))$/u.test(
+        /^\/(?:question-bank\/(?:catalog\.json|pages\/\d+\.json|items\/(?:\d+|shared-\d+|exam-\d+)\/)|grading-bank\/(?:feedback\/\d+(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\/|(?:models|hints)\/\d+\.json))$/u.test(
           path,
         ),
       );

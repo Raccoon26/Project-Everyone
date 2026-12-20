@@ -84,7 +84,11 @@ export function localizedRevision(
   );
   const translated = candidates
     .filter((item) =>
-      item.links.some((link) => identity(link.target) === identity(target)),
+      item.links.some(
+        (link) =>
+          link.role === "original" &&
+          identity(link.target) === identity(target),
+      ),
     )
     .sort((a, b) => b.revision - a.revision)[0];
   if (translated)

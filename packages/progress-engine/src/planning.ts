@@ -452,6 +452,7 @@ export function planningRecords(store: Store, write: Write) {
         saveResponse?: boolean;
         mark?: boolean;
         choices?: string[];
+        translation?: Draft["translation"];
         observed?: Draft["observed"];
         next?: number;
         pause?: boolean;
@@ -489,7 +490,12 @@ export function planningRecords(store: Store, write: Write) {
           if (input.saveResponse && !old.observed)
             entry = { ...entry, response: input.response };
           if (input.choices && !old.opened)
-            entry = { ...entry, choiceOrder: input.choices, opened: true };
+            entry = {
+              ...entry,
+              choiceOrder: input.choices,
+              translation: input.translation,
+              opened: true,
+            };
           if (input.mark !== undefined)
             entry = { ...entry, marked: input.mark };
           if (

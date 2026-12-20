@@ -9,7 +9,11 @@ import {
   lessonUrl,
   linked,
 } from "../../../../packages/learning-engine/src/catalog.ts";
-import { courseOutline } from "../../../../packages/learning-engine/src/lesson.ts";
+import {
+  courseOutline,
+  headingVariants,
+} from "../../../../packages/learning-engine/src/lesson.ts";
+import { formats } from "../../../../packages/localization/src/messages.ts";
 import "./reader.css";
 export const getStaticPaths = (async () => {
   const data = await getLearningCatalog();
@@ -27,6 +31,7 @@ const course = catalog.info(content)!;
 const record = (await catalog.reading().record(course))!;
 const outline = courseOutline(catalog, course);
 const { t, href } = await localize(Astro.url.pathname);
+const variants = await headingVariants(catalog, record);
 ---
 
 <ProductShell
@@ -38,12 +43,18 @@ const { t, href } = await localize(Astro.url.pathname);
   ]}
 >
   {learningReview && <p class="lr-preview-label">{t("lrReviewSample")}</p>}
-  <div class="ds-stack">
+  <div
+    class="ds-stack"
+    data-textbook-language
+    data-reader-header={JSON.stringify(variants)}
+    data-reader-original={course.locale}
+  >
     <header class="portal-title">
       <h1
         lang={course.locale}
         dir="auto"
         data-offline-material
+        data-record-title
         data-offline-course-revision={course.revision}
         data-offline-curriculum={linked(record, "curriculum")
           .map(({ id, revision }) => `${id}@${revision}`)
@@ -51,7 +62,25 @@ const { t, href } = await localize(Astro.url.pathname);
       >
         {course.title}
       </h1>
-      <p lang={course.locale} dir="auto">{String(record.data.intro)}</p>
+      <p lang={course.locale} dir="auto" data-record-summary>
+        {String(record.data.intro)}
+      </p>
+      <label class="ds-flex ds-no-print"
+        >{t("explanationLocale")}
+        <select class="ds-control" data-record-language>
+          <option value="">{t("settings")}</option>
+          {
+            variants.map(({ tag }) => (
+              <option lang={tag} value={tag}>
+                {formats(tag).language(tag)}
+              </option>
+            ))
+          }
+        </select>
+      </label>
+      <p role="status" data-record-language-status class="ds-meta" hidden>
+        {t("lrNoTranslation")}
+      </p>
     </header>
     <section>
       <h2>{t("lrCourseContents")}</h2>
@@ -85,3 +114,9 @@ const { t, href } = await localize(Astro.url.pathname);
     </section>
   </div>
 </ProductShell>
+<script>
+  import { initTextbookLanguage } from "./record-language.ts";
+  document
+    .querySelectorAll<HTMLElement>("[data-textbook-language]")
+    .forEach(initTextbookLanguage);
+</script>

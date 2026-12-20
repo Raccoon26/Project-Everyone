@@ -5,6 +5,76 @@ export type Messages = Partial<Record<MessageKey, string>>;
 export const messageKeys = Object.keys(en) as MessageKey[];
 const placeholders = /\{([a-zA-Z][a-zA-Z0-9]*)\}/g;
 
+export function englishTextKeys(messages: Messages) {
+  return messageKeys.filter(
+    (key) => messages[key] === undefined || messages[key] === en[key],
+  );
+}
+
+export function parseCatalog(raw: string): Record<string, unknown> {
+  const value: unknown = JSON.parse(raw);
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new Error("Expected a message dictionary");
+  // JSON.parse alone silently overwrites repeated keys. The string token scanner
+  // also handles escaped quotes, so an escaped spelling of a key is detected.
+  const objects: Set<string>[] = [];
+  for (const token of raw.matchAll(/"(?:\\.|[^"\\])*"|[{}:]|\S/gu)) {
+    const text = token[0];
+    if (text === "{") objects.push(new Set());
+    else if (text === "}") objects.pop();
+    else if (
+      text.startsWith('"') &&
+      /^\s*:/u.test(raw.slice(token.index! + text.length))
+    ) {
+      const key = JSON.parse(text) as string;
+      const keys = objects.at(-1);
+      if (keys?.has(key)) throw new Error("Duplicate message key: " + key);
+      keys?.add(key);
+    }
+  }
+  return value as Record<string, unknown>;
+}
+
+export function checkSectionMessages(
+  source: Record<string, unknown>,
+  copy: Record<string, unknown>,
+  path = "",
+) {
+  for (const key of Object.keys(copy))
+    if (!Object.hasOwn(source, key))
+      throw new Error("Unknown section message: " + path + key);
+  for (const [key, original] of Object.entries(source)) {
+    const translated = copy[key];
+    const field = path + key;
+    if (typeof original === "string") {
+      if (
+        typeof translated !== "string" ||
+        !translated.trim() ||
+        /[<>]/u.test(translated)
+      )
+        throw new Error("Missing or unsafe section message: " + field);
+      const parameters = (value: string) =>
+        Array.from(value.matchAll(placeholders), (match) => match[1])
+          .sort()
+          .join(",");
+      if (parameters(original) !== parameters(translated))
+        throw new Error("Mismatched section parameters: " + field);
+    } else {
+      if (
+        !translated ||
+        typeof translated !== "object" ||
+        Array.isArray(translated)
+      )
+        throw new Error("Missing section: " + field);
+      checkSectionMessages(
+        original as Record<string, unknown>,
+        translated as Record<string, unknown>,
+        field + ".",
+      );
+    }
+  }
+}
+
 export function translator(locale: string, messages: Messages) {
   const number = new Intl.NumberFormat(locale);
   return (key: MessageKey, values: Record<string, string | number> = {}) =>

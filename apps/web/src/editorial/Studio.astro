@@ -5,21 +5,29 @@ import {
   kinds,
   states,
 } from "../../../../packages/content-schema/src/model.ts";
-const { href } = await localize(Astro.url.pathname);
+import { sectionLabels, sectionLocale } from "../navigation/section-labels.ts";
+const { locale, href } = await localize(Astro.url.pathname);
+const labels = sectionLabels(locale, "editorial");
 ---
 
-<ProductShell title="Content administration" current="/admin/" layout="admin">
-  <div data-editorial class="ds-stack" lang="en">
-    <h1>Content administration</h1>
-    <p>Local review with synthetic accounts and content.</p>
-    <p><a href={href("/login/")}>Sign in to a review account</a></p>
-    <p role="status" data-status>Checking editorial access…</p>
+<ProductShell title={labels.title} current="/admin/" layout="admin">
+  <div
+    data-editorial
+    class="ds-stack"
+    lang={sectionLocale(locale, "editorial")}
+    data-labels={JSON.stringify(labels)}
+  >
+    <h1>{labels.title}</h1>
+    <p>{labels.intro}</p>
+    <p><a href={href("/login/")}>{labels.signIn}</a></p>
+    <p role="status" data-status>{labels.checking}</p>
     <div data-workspace class="ds-stack" hidden>
-      <h2>Content and revisions</h2>
+      <h2>{labels.records}</h2>
       <form data-filter class="ds-stack">
         <div class="editorial-fields">
           <label
-            >Title or ID <input
+            >{labels.query}
+            <input
               name="q"
               type="search"
               class="ds-control"
@@ -27,35 +35,36 @@ const { href } = await localize(Astro.url.pathname);
             /></label
           >
           <label
-            >Type <select name="kind" class="ds-control"
-              ><option value="">All</option>{
+            >{labels.kind}
+            <select name="kind" class="ds-control"
+              ><option value="">{labels.all}</option>{
                 kinds.map((kind) => <option>{kind}</option>)
               }</select
             ></label
           >
           <label
-            >Status <select name="state" class="ds-control"
-              ><option value="">All</option>{
+            >{labels.state}
+            <select name="state" class="ds-control"
+              ><option value="">{labels.all}</option>{
                 states.map((state) => <option>{state}</option>)
               }</select
             ></label
           >
           <label
-            >Field ID <input
+            >{labels.field}
+            <input
               name="discipline"
               class="ds-control"
               placeholder="discipline:01"
             /></label
           >
           <label
-            >Language tag <input
-              name="locale"
-              class="ds-control"
-              placeholder="en"
-            /></label
+            >{labels.language}
+            <input name="locale" class="ds-control" placeholder="en" /></label
           >
           <label
-            >Country or subdivision <input
+            >{labels.territory}
+            <input
               name="territory"
               class="ds-control"
               placeholder="JP or JP-13"
@@ -71,43 +80,37 @@ const { href } = await localize(Astro.url.pathname);
             /></label
           >
           <label
-            >Curriculum ID@revision <input
-              name="curriculum"
-              class="ds-control"
-            /></label
+            >{labels.curriculum}
+            <input name="curriculum" class="ds-control" /></label
           >
         </div>
         <div class="editorial-actions">
           <button class="ds-button ds-button--primary" type="submit"
-            >Find content</button
+            >{labels.find}</button
           >
           <button class="ds-button" type="button" data-next disabled
-            >Next page</button
+            >{labels.next}</button
           >
         </div>
       </form>
-      <ul data-results aria-label="Content results"></ul>
+      <ul data-results aria-label={labels.results}></ul>
       <section data-details hidden aria-labelledby="editorial-detail">
-        <h3 id="editorial-detail" tabindex="-1">Selected revision</h3>
+        <h3 id="editorial-detail" tabindex="-1">{labels.selected}</h3>
         <div class="editorial-actions">
           <label
-            >Compare with revision <select class="ds-control" data-history
-            ></select></label
+            >{labels.compareWith}
+            <select class="ds-control" data-history></select></label
           >
           <button class="ds-button" type="button" data-compare
-            >Compare revisions</button
+            >{labels.compare}</button
           >
         </div>
-        <pre
-          data-detail
-          role="region"
-          aria-label="Revision and review details"
-          tabindex="0">
+        <pre data-detail role="region" aria-label={labels.details} tabindex="0">
         </pre>
         <pre
           data-diff
           role="region"
-          aria-label="Revision comparison"
+          aria-label={labels.comparison}
           tabindex="0"
           hidden>
         </pre>
@@ -118,14 +121,15 @@ const { href } = await localize(Astro.url.pathname);
         aria-labelledby="editorial-controls"
         class="ds-stack"
       >
-        <h2 id="editorial-controls">Editorial actions</h2>
+        <h2 id="editorial-controls">{labels.actions}</h2>
         <form data-change class="ds-stack">
           <label
-            >Action <select name="action" class="ds-control" required
-            ></select></label
+            >{labels.action}
+            <select name="action" class="ds-control" required></select></label
           >
           <label
-            >Reason or review evidence <input
+            >{labels.reason}
+            <input
               name="reason"
               class="ds-control"
               required
@@ -133,48 +137,45 @@ const { href } = await localize(Astro.url.pathname);
             /></label
           >
           <label data-for="review" hidden
-            >Review type <select name="type" class="ds-control"></select></label
+            >{labels.reviewType}
+            <select name="type" class="ds-control"></select></label
           >
           <label data-for="review" hidden
-            >Outcome <select name="outcome" class="ds-control"
-              ><option value="passed">Passed</option><option
-                value="changes-required">Changes required</option
+            >{labels.outcome}
+            <select name="outcome" class="ds-control"
+              ><option value="passed">{labels.passed}</option><option
+                value="changes-required">{labels.changes}</option
               ></select
             ></label
           >
           <label data-for="verify-rights" hidden
-            >Rights IDs (comma separated) <input
-              name="grants"
-              class="ds-control"
-            /></label
+            >{labels.rights} <input name="grants" class="ds-control" /></label
           >
           <label data-for="approve" hidden
-            >Approval expires before <input
-              name="expiresBefore"
-              class="ds-control"
-              type="date"
-            /></label
+            >{labels.expires}
+            <input name="expiresBefore" class="ds-control" type="date" /></label
           >
           <label data-for="retire" hidden
-            >Retirement state <select class="ds-control" name="state"
+            >{labels.retirement}
+            <select class="ds-control" name="state"
               ><option>DEPRECATED</option><option>ARCHIVED</option></select
             ></label
           >
           <label data-for="withdraw" hidden
-            >Withdrawal category <select class="ds-control" name="category"
+            >{labels.category}
+            <select class="ds-control" name="category"
               ><option>rights</option><option>safety</option><option
                 >legal</option
               ><option>retired</option></select
             ></label
           >
           <label data-for="withdraw" hidden
-            >Replacement ID (optional) <input
-              class="ds-control"
-              name="replacementId"
-            /></label
+            >{labels.replaceId}
+            <input class="ds-control" name="replacementId" /></label
           >
           <label data-for="withdraw" hidden
-            >Replacement revision <input
+            >{labels.replaceRev}
+            <input
               type="number"
               min="1"
               class="ds-control"
@@ -182,54 +183,50 @@ const { href } = await localize(Astro.url.pathname);
             /></label
           >
           <label data-for="stage activate rollback" hidden
-            >Release ID <input name="release" class="ds-control" /></label
+            >{labels.release} <input name="release" class="ds-control" /></label
           >
           <label data-for="stage" hidden
-            >Exact release members (optional JSON array) <textarea
-              class="ds-control"
-              name="members"
-              rows="3"></textarea></label
+            >{labels.members}
+            <textarea class="ds-control" name="members" rows="3"
+            ></textarea></label
           >
           <label data-for="batch" hidden
-            >Batch JSON (records, sources, licenses, rights) <textarea
-              class="ds-control"
-              name="batch"
-              rows="8"></textarea></label
+            >{labels.batch}
+            <textarea class="ds-control" name="batch" rows="8"
+            ></textarea></label
           >
           <label data-for="batch" hidden
-            ><input name="dryRun" type="checkbox" checked /> Validate without saving</label
+            ><input name="dryRun" type="checkbox" checked /> {labels.dry}</label
           >
           <button class="ds-button ds-button--primary" type="submit"
-            >Run action</button
+            >{labels.run}</button
           >
         </form>
       </section>
       <section aria-labelledby="editorial-metrics" class="ds-stack">
-        <h2 id="editorial-metrics">Statistics, releases and audit</h2>
+        <h2 id="editorial-metrics">{labels.metrics}</h2>
         <div class="editorial-actions">
           <button class="ds-button" type="button" data-view="statistics"
-            >View statistics</button
+            >{labels.statistics}</button
           >
           <button class="ds-button" type="button" data-view="release"
-            >Active release</button
+            >{labels.active}</button
           >
           <label
-            >Candidate release ID <input
-              name="previewRelease"
-              class="ds-control"
-            /></label
+            >{labels.candidate}
+            <input name="previewRelease" class="ds-control" /></label
           >
           <button class="ds-button" type="button" data-view="preview"
-            >Preview verified candidate</button
+            >{labels.preview}</button
           >
           <button class="ds-button" type="button" data-view="audit" hidden
-            >Audit log</button
+            >{labels.audit}</button
           >
         </div>
         <pre
           data-output
           role="region"
-          aria-label="Editorial output"
+          aria-label={labels.output}
           tabindex="0"
           hidden>
         </pre>

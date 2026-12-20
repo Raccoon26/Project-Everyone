@@ -378,17 +378,26 @@ export async function studyAnswer(
   row: QuestionRow,
   allowed: boolean,
   l: PrintLabels,
+  language = "",
 ) {
   if (!allowed || !row.gradingAssets?.study) return element("p", l.noKey);
-  const parsed = template(await bankBytes(row.gradingAssets.feedback));
+  const translation = row.gradingAssets.feedbackVariants?.[language];
+  const parsed = template(
+    await bankBytes(translation?.file ?? row.gradingAssets.feedback),
+  );
   const source = parsed.querySelector<HTMLElement>("[data-gr-feedback]");
   if (
     source?.dataset.grFeedback !== keyText(row.key) ||
     !source.dataset.grAnswer ||
-    !source.dataset.grExplanation
+    !source.dataset.grExplanation ||
+    (translation &&
+      (source.lang !== language ||
+        source.dataset.grTranslation !== keyText(translation.translation)))
   )
     throw new Error("Answer revision mismatch");
   const result = element("div");
+  if (language && source.lang !== language)
+    result.append(element("p", `${l.fallback} · ${source.lang}`));
   result.append(
     element(
       "p",
@@ -396,6 +405,8 @@ export async function studyAnswer(
         source.dataset.grAnswer,
         source.dataset.grExplanation,
         source.dataset.grRubric,
+        source.dataset.grTranslation,
+        source.dataset.grRubricTranslation,
       ]
         .filter(Boolean)
         .join(" · "),

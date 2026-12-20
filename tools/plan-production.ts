@@ -54,6 +54,12 @@ type Ledger = {
     sha256: string;
     rows: { discipline: string; records: number }[];
   }[];
+  localizationBatches?: {
+    id: string;
+    path: string;
+    sha256: string;
+    records: number;
+  }[];
   planning?: unknown;
 };
 const { values } = parseArgs({
@@ -194,13 +200,32 @@ assert.ok(
 const db = new DatabaseSync(dbPath, {
   readOnly: true,
 });
+const registeredBatches = [
+  ...ledger.batches.map((entry) => {
+    assert.match(entry.id, /^dev21-batch-\d{2,}$/u);
+    return {
+      id: entry.id,
+      path: `${root}/${entry.id.slice(6)}/registration.json`,
+      sha256: entry.sha256,
+      records: entry.rows.reduce((sum, row) => sum + row.records, 0),
+      translationsOnly: false,
+    };
+  }),
+  ...(ledger.localizationBatches ?? []).map((entry) => {
+    assert.match(entry.id, /^dev22-localization-\d+$/u);
+    assert.match(
+      entry.path,
+      /^\.content-store\/dev22\/(?:[a-z0-9-]+\/)*registration\.json$/u,
+    );
+    return { ...entry, translationsOnly: true };
+  }),
+];
 try {
   const stored = db.prepare(
     "SELECT body FROM records WHERE id=? AND revision=?",
   );
-  for (const entry of ledger.batches) {
-    assert.match(entry.id, /^dev21-batch-\d{2,}$/u);
-    const file = `${root}/${entry.id.slice(6)}/registration.json`;
+  for (const entry of registeredBatches) {
+    const file = entry.path;
     assert.ok((await lstat(file)).size <= 4 * 1024 * 1024);
     const bytes = await checkedFile(file);
     assert.equal(sha256(bytes), entry.sha256, entry.id);
@@ -211,12 +236,10 @@ try {
       dryRun: true,
     });
     assert.equal(batch.action, "batch");
-    assert.equal(
-      batch.records.length,
-      entry.rows.reduce((sum, row) => sum + row.records, 0),
-    );
+    assert.equal(batch.records.length, entry.records);
     for (const input of batch.records) {
       const raw = recordSchema.parse(input);
+      if (entry.translationsOnly) assert.equal(raw.kind, "translation");
       const found = stored.get(raw.id, raw.revision);
       assert.ok(found, "Missing registered " + raw.id);
       const actual = JSON.parse(String(found.body)) as ContentRecord;
@@ -444,10 +467,10 @@ try {
     // those manifests in the checkpoint rather than duplicating private IDs.
     const saved = {
       ...checkpoint,
-      manifests: ledger.batches.map(({ id, sha256 }) => ({
+      manifests: registeredBatches.map(({ id, sha256, path }) => ({
         id,
         sha256,
-        path: `${root}/${id.slice(6)}/registration.json`,
+        path,
       })),
     };
     const checkpointTemporary = checkpointPath + "." + randomUUID() + ".tmp";

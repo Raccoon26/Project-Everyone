@@ -1,4 +1,5 @@
 ---
+import { sectionLocale } from "../navigation/section-labels.ts";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ProductShell from "../navigation/ProductShell.astro";
 import { localize } from "../navigation/localized.ts";
@@ -114,7 +115,7 @@ const actionLabels = {
 >
   <article
     class="ds-stack lab-workspace"
-    lang={locale === "ko" ? "ko" : "en"}
+    lang={sectionLocale(locale, "laboratory")}
     data-laboratory={state}
     data-lab-pack={identity(row)}
     data-lab-language={row.locale}

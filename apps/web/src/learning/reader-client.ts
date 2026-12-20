@@ -3,6 +3,7 @@ import {
   readPreferences,
 } from "../../../../packages/localization/src/preferences.ts";
 import { languageRegistry } from "../../../../packages/localization/src/routes.ts";
+import { applyRecordLanguage } from "./record-language.ts";
 import {
   learningEventType,
   type LearningEvent,
@@ -66,14 +67,13 @@ function initialize(root: HTMLElement) {
     )
       select.value = value;
   }
-  restore(level, cached.level);
+  const request = new URLSearchParams(window.location.search);
+  restore(level, request.get("material-level") ?? cached.level);
+  const exactTranslation = request.get("material-translation");
   restore(scale, cached.scale);
   restore(width, cached.width);
   restore(spacing, cached.spacing);
-  restore(
-    explanation,
-    new URLSearchParams(window.location.search).get("material-language"),
-  );
+  restore(explanation, request.get("material-language"));
   if (focus) focus.checked = cached.focus === true;
   if (parallel) parallel.checked = cached.parallel === true;
 
@@ -106,6 +106,7 @@ function initialize(root: HTMLElement) {
       preferences.automatic?.locale ||
       document.documentElement.lang;
     const supportLang = support?.value || preferences.manual.supportLocale;
+    applyRecordLanguage(root, mainLang);
     document.documentElement.dataset.readerFocus = String(
       focus?.checked === true,
     );
@@ -123,8 +124,23 @@ function initialize(root: HTMLElement) {
         ...material.querySelectorAll<HTMLElement>("[data-reader-variant]"),
       ];
       if (!variants.length) continue;
+      const exactMismatch = Boolean(
+        exactTranslation &&
+        location.hash === "#" + material.id &&
+        !variants.some(
+          (variant) =>
+            variant.dataset.readerVariant === mainLang &&
+            variant.dataset.materialRevision === exactTranslation,
+        ),
+      );
       const primary =
-        variants.find((item) => item.dataset.readerVariant === mainLang) ??
+        variants.find(
+          (item) =>
+            item.dataset.readerVariant === mainLang &&
+            (!exactTranslation ||
+              location.hash !== "#" + material.id ||
+              item.dataset.materialRevision === exactTranslation),
+        ) ??
         variants.find(
           (item) =>
             item.dataset.readerVariant === material.dataset.readerOriginal,
@@ -173,7 +189,7 @@ function initialize(root: HTMLElement) {
         const labels = readValues(material.dataset.readerStatuses ?? null);
         const message = labels[mainLang];
         status.textContent =
-          typeof message === "string"
+          !exactMismatch && typeof message === "string"
             ? message
             : (root.dataset.readerNoTranslation ?? "");
         status.hidden = mainLang === material.dataset.readerOriginal;

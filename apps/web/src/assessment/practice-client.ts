@@ -501,6 +501,20 @@ async function init(root: HTMLElement) {
         ...(JSON.parse(variant.dataset.bankVariant!) as Omit<Prompt, "prompt">),
         prompt: "",
       };
+      const requestedTranslation =
+        url.searchParams.get("item") === exact.key.id
+          ? url.searchParams.get("translation")
+          : null;
+      if (
+        !sameKey(loaded.key, exact.key) ||
+        (requestedTranslation &&
+          (!loaded.translation ||
+            keyText(loaded.translation) !== requestedTranslation)) ||
+        (exact.translation &&
+          (!loaded.translation ||
+            !sameKey(exact.translation, loaded.translation)))
+      )
+        throw new Error("Question translation revision mismatch");
       for (const sibling of Array.from(frame.children)) {
         if (sibling.hasAttribute("data-bank-variant") && sibling !== variant)
           continue;
@@ -516,6 +530,7 @@ async function init(root: HTMLElement) {
     if (requestId !== generation) return;
     prompt = loaded;
     viewed.set(position, loaded);
+    exact.translation = loaded.translation;
     exact.grading = loaded.grading;
     if (!choicesHaveBeenSet.has(position)) {
       const ids = loaded.choices?.map(({ id }) => id) ?? [];
@@ -534,6 +549,9 @@ async function init(root: HTMLElement) {
     setupAudio(pane, { speed: labels.speed, unavailable: labels.mediaPending });
     heading.textContent = loaded.title;
     heading.lang = loaded.locale;
+    heading.dir = "auto";
+    fields.lang = loaded.targetLocale ?? loaded.locale;
+    fields.dir = "auto";
     language.hidden = loaded.locale === desired();
     setText(language, "original");
     progress.textContent = message("progress", {

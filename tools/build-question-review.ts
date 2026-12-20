@@ -240,12 +240,35 @@ try {
         feedbackPath,
         checked(await readFile(join(out, feedbackPath, "index.html"))),
       );
+      const feedbackVariants = Object.fromEntries(
+        await Promise.all(
+          (item.feedbackVariants ?? []).map(async (variant) => {
+            const path =
+              "/grading-bank/feedback/" +
+              id +
+              "-" +
+              variant.locale.toLowerCase() +
+              "/";
+            return [
+              variant.locale,
+              {
+                file: describe(
+                  path,
+                  checked(await readFile(join(out, path, "index.html"))),
+                ),
+                translation: variant.translation!,
+              },
+            ];
+          }),
+        ),
+      );
       bank.fixed[index]!.row.assessmentPolicies = item.bundle.policies.map(
         ({ key, context }) => ({ key, ...context }),
       );
       bank.fixed[index]!.row.gradingAssets = {
         bundle: await emit("/grading-bank/models/" + id + ".json", item.bundle),
         feedback,
+        ...(Object.keys(feedbackVariants).length ? { feedbackVariants } : {}),
         study: item.bundle.policies[0]?.policy.reveal === "study",
         alternatives: item.bundle.policies
           .slice(1)

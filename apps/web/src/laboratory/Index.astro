@@ -1,4 +1,5 @@
 ---
+import { sectionLocale } from "../navigation/section-labels.ts";
 import ProductShell from "../navigation/ProductShell.astro";
 import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { localize } from "../navigation/localized.ts";
@@ -25,11 +26,14 @@ const list = [...latest.values()].slice(0, 24);
     {
       list.length ? (
         <>
-          <p class="ds-meta" lang={locale === "ko" ? "ko" : "en"}>
+          <p class="ds-meta" lang={sectionLocale(locale, "laboratory")}>
             {labels.samples}
           </p>
           <p>
-            <a href={href("/search/?library=1&s-kind=experiment")}>
+            <a
+              href={href("/search/?library=1&s-kind=experiment")}
+              lang={sectionLocale(locale, "laboratory")}
+            >
               {labels.find}
             </a>
           </p>

@@ -401,7 +401,7 @@ function mount(root: HTMLElement) {
               !value("curriculum") ||
               (!!policy?.curriculum &&
                 keyText(policy.curriculum) === value("curriculum"));
-            question.append(await studyAnswer(row.item, approved, l));
+            question.append(await studyAnswer(row.item, approved, l, language));
           } else question.append(await studentQuestion(row.item, language, l));
           documentBody.append(question);
         }

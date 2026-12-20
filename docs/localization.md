@@ -1,5 +1,9 @@
 # 다국어와 지역별 자료
 
+## DEV-22 확장
+
+공통 메시지와 후속 기능 사전, 번역 원본·개정·구조화 풀이, 검색 및 오프라인 계약을 [DEV-22 다국어 구현 명세](localization/dev-22-contract.md)에 기록한다. [33개 언어 실측 대장](localization/dev-22-language-audit.md)에서는 키의 구조적 존재, 영어 폴백, 실제 로컬 번역 수, 독립 검토·승인을 구분한다. DEV-21 원고와 1,000개 독립 문제는 보존하며 개정 및 번역은 별도로 계산한다.
+
 ## 독립 환경 설정
 
 `displayLocale`은 탐색·UI, `explanationLocale`은 학습 설명, `targetLocale`은 학습 대상 언어, `supportLocale`은 보조 설명 언어다. `country`, `subdivision`, `curriculumId`, `curriculumYear`는 학습자 선택이며 서로 검증한다. 한 언어가 국가·교육과정 선택을 강제하지 않는다. 33개 초기 후보는 [레지스트리](../content/foundation/registry.json)에 정규 BCP 47 태그로 등록했다. 언어 추가는 레지스트리와 자료 검토의 문제이며 번역 완료를 의미하지 않는다.

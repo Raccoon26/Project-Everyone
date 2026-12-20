@@ -1,4 +1,5 @@
 ---
+import { sectionLocale } from "../navigation/section-labels.ts";
 import ProductShell from "../navigation/ProductShell.astro";
 import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { localize } from "../navigation/localized.ts";
@@ -24,17 +25,22 @@ const enabled = directory && Object.keys(directory).length;
   <section
     class="ds-stack"
     data-education
+    lang={sectionLocale(locale, "education")}
     data-kind={exam ? "exam" : "curriculum"}
     data-index={enabled ? JSON.stringify(directory) : undefined}
     data-date={__EDUCATION_AS_OF__}
     data-text={JSON.stringify(labels)}
     data-prefix={href("/").replace(/\/$/u, "")}
   >
-    <h1>{title}</h1>
-    {locale !== "en" && locale !== "ko" && <p lang="en">{labels.fallback}</p>}
+    <h1 lang={exam ? locale : sectionLocale(locale, "education")}>{title}</h1>
+    {
+      sectionLocale(locale, "education") !== locale && (
+        <p lang="en">{labels.fallback}</p>
+      )
+    }
     {
       __GRADING_REVIEW__ && enabled && (
-        <p class="lr-preview-label" lang={locale === "ko" ? "ko" : "en"}>
+        <p class="lr-preview-label" lang={sectionLocale(locale, "education")}>
           {labels.synthetic}
         </p>
       )
@@ -50,7 +56,7 @@ const enabled = directory && Object.keys(directory).length;
     {
       enabled ? (
         <div
-          lang={locale === "ko" ? "ko" : "en"}
+          lang={sectionLocale(locale, "education")}
           class="ds-stack"
           data-education-forms
         >

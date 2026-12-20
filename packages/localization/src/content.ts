@@ -40,10 +40,33 @@ export function learningView(
         entry.original.revision === target.revision &&
         entry.locale === locale,
     );
+    if (resolved.state !== "original" && signal?.state === "withdrawn") {
+      const original = localizedRevision(
+        records,
+        target,
+        resolved.sourceLocale,
+      );
+      if (!original.content)
+        return { state: "unavailable" as const, revisions: resolved.revisions };
+      return {
+        ...original,
+        state: "withdrawn" as const,
+        lang: original.content.locale,
+        dir: direction(original.content.locale),
+      };
+    }
     const state =
       resolved.state === "original" || resolved.state === "translated"
         ? resolved.state
-        : (signal?.state ?? resolved.state);
+        : (signal?.state ??
+          (statuses.some(
+            (entry) =>
+              entry.original.id === target.id &&
+              entry.original.revision < target.revision &&
+              entry.locale === locale,
+          )
+            ? "stale-translation"
+            : resolved.state));
     return {
       ...resolved,
       state,

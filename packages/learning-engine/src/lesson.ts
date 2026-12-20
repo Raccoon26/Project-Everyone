@@ -68,6 +68,46 @@ function prose(record: PublicRecord) {
 function format(record: PublicRecord) {
   return record.data.format === "markdown" ? "markdown" : "text";
 }
+export async function headingVariants(
+  catalog: LearningCatalog,
+  original: PublicRecord,
+) {
+  const variants = await catalog.reading().variants(original);
+  const signals = catalog.translations.filter(
+    (row) => row.original.id === original.id,
+  );
+  const tags = new Set([
+    original.locale,
+    ...variants.map((row) => row.locale),
+    ...signals.map((row) => row.locale),
+  ]);
+  return [...tags].map((tag) => {
+    const view = learningView(
+      [original, ...variants],
+      original,
+      { explanationLocale: tag },
+      signals,
+    ).explanation;
+    const translated = view.state === "translated";
+    return {
+      tag,
+      state: view.state,
+      available: translated || tag === original.locale,
+      title:
+        translated && view.content
+          ? String(view.content.data.translatedTitle)
+          : original.title,
+      summary:
+        translated && view.content
+          ? String(view.content.data.body)
+          : String(original.data.summary ?? original.data.intro ?? ""),
+      key:
+        translated && view.content
+          ? { id: view.content.id, revision: view.content.revision }
+          : { id: original.id, revision: original.revision },
+    };
+  });
+}
 function explanationLevel(item: PublicRecord): Level | undefined {
   if (item.kind !== "explanation") return undefined;
   return levels.find((level) => level === item.data.level) ?? "standard";
@@ -162,7 +202,7 @@ export async function resolveLesson(
       (restrictedRegion(original) || !region || !region.content);
     const alternates = hidden ? [] : await reader.variants(original);
     const signals = catalog.translations.filter(
-      (entry) => identity(entry.original) === identity(original),
+      (entry) => entry.original.id === original.id,
     );
     const tags = new Set([
       original.locale,
@@ -368,6 +408,7 @@ export async function resolveLesson(
   return {
     state: "ready" as const,
     base,
+    baseVariants: await headingVariants(catalog, base),
     course,
     displayItems,
     objectives,

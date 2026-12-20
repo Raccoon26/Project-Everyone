@@ -179,3 +179,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 배치 23~26 · [16개 추가 단원·226개 독립 문항과 LEVEL 8 학술 방법론 자료 등록·검증](dev-21-continuous-23-26-report.md) · [자동 선정 및 목표 추적](content/production.md#연속-제작-자동-선정과-체크포인트). 초기 목표 1,000개 중 698개 등록, 독립 검토 및 공개 승인 대기.
 - 배치 27~32 · [초기 목표 1,000문항 완료 및 DEV-22 인계](dev-21-initial-1000-report.md). 302개 독립 문항 추가와 기존 19문항 개정(신규 문항 0개), 초기 22개 분야 및 LEVEL 0~9 등록, 실제 편집실의 최신 논리 ID·정확 개정·출처·권리 확인. 독립 전문·언어·권리 검토 및 공개 승인 대기이며 신규 문항 제작을 종료했다.
 - 14–15, 17–18 · [배치 실측·장기 목표·다음 위치](dev-21-report.md#실측과-다음-배치)
+
+## DEV-22 다국어 검증
+
+- 1–6, 10–12 · [33개 언어 실측 대장](localization/dev-22-language-audit.md) · [공통 및 후속 UI 검증](../tools/check-localization.ts). 일본어 후보의 문구 작성·교정, 실제 제공 UI 2개, 나머지 후보 영어 폴백과 검토·활성화 제한.
+- 7–9, 13–15 · [정확한 원문 개정·질문·풀이·검색·오프라인 계약](localization/dev-22-contract.md) · [스키마 검증](../packages/content-schema/src/translation.ts) · [권한 및 데이터 검증](../tests/unit/dev22-localization.test.ts).
+- 16–23 · [실제 편집실·성능·검증·운영·인계 결과](dev-22-report.md) · [비공개 데이터 검증 도구](../tools/audit-localization.ts). 기존 교육과정 후보 7개 및 독립 문제 1,000개 유지, 번역 자체와 독립 검토·승인·공개 분리.

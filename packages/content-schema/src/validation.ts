@@ -17,6 +17,7 @@ import {
   type Registry,
 } from "./model.ts";
 import { fingerprint } from "./canonical.ts";
+import { originalOf, translationProblems } from "./translation.ts";
 
 export interface ContentIssue {
   code: string;
@@ -164,6 +165,7 @@ export function validateRegistry(
     seen.add(entry);
   }
   const { exact, history } = indexRecords(records);
+  const translationIdentities = new Map<string, string>();
   const locales = new Set(data.locales);
   const countries = new Set(data.countries);
   if (locales.size !== data.locales.length)
@@ -647,31 +649,35 @@ export function validateRegistry(
           );
       }
       if (record.kind === "translation") {
-        const target = record.links.find(
-          ({ role }) => role === "original",
-        )?.target;
+        const target = originalOf(record);
         const original = target && exact.get(identity(target));
-        if (original?.kind === "question" && original.data.practice) {
-          const details = questionDetails.parse(original.data.practice);
-          for (const [field, reference] of [
-            ["questionChoices", details.choices],
-            ["questionFields", details.fields],
-            ["questionCategories", details.categories],
-          ] as const) {
-            const variant = record.data[field] as { id: string }[] | undefined;
-            if (
-              (reference?.length ?? 0) !== (variant?.length ?? 0) ||
-              variant?.some(
-                ({ id }) => !reference?.some((option) => option.id === id),
-              )
-            )
-              report(
-                "QUESTION_TRANSLATION_IDS",
-                "data." + field,
-                "Translate every original label using its exact option or field ID",
-                record,
-              );
-          }
+        if (
+          previous &&
+          (originalOf(first)?.id !== target?.id ||
+            first.locale !== record.locale ||
+            (originalOf(previous)?.revision ?? 0) > (target?.revision ?? 0))
+        )
+          report(
+            "TRANSLATION_REVISION",
+            "links.original",
+            "Keep the source identity and target language; advance or retain the source revision",
+            record,
+          );
+        if (original) {
+          const pair = identity(original) + ":" + record.locale;
+          const priorId = translationIdentities.get(pair);
+          if (priorId && priorId !== record.id)
+            report(
+              "DUPLICATE_TRANSLATION",
+              "links.original",
+              "Use revisions of the existing translation for the same source edition and language",
+              record,
+            );
+          translationIdentities.set(pair, record.id);
+          for (const problem of translationProblems(record, original, (key) =>
+            exact.get(identity(key)),
+          ))
+            report(problem.code, problem.field, problem.hint, record);
         }
       }
       if (

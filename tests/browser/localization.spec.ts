@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { storageKey } from "../../packages/localization/src/preferences.ts";
+import { languageRegistry } from "../../packages/localization/src/routes.ts";
 
 test("first visit uses one local country lookup and preserves a manual choice through country changes", async ({
   page,
@@ -132,31 +133,17 @@ test("network failure falls back once and locale-specific 404 retains its langua
   expect(calls).toBe(1);
 });
 
-test("CJK and RTL pages preserve reflow, native controls and declared language", async ({
+test("CJK and RTL plus all registered languages preserve reflow, native controls and declared direction", async ({
   page,
   browserName,
 }) => {
-  const locales = [
-    "ko",
-    "ja",
-    "en",
-    "zh-Hans",
-    "zh-Hant",
-    "ar",
-    "he",
-    "fa",
-    "ur",
-    "de",
-    "hi",
-    "th",
-  ];
-  for (const locale of locales) {
+  for (const [locale, language] of Object.entries(languageRegistry)) {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/" + locale.toLowerCase() + "/settings/");
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
     await expect(page.locator("html")).toHaveAttribute(
       "dir",
-      ["ar", "he", "fa", "ur"].includes(locale) ? "rtl" : "ltr",
+      language.direction,
     );
     await expect(page.locator("[name=displayLocale]")).toBeVisible();
     expect(
@@ -243,4 +230,78 @@ test("cross-tab edits update the legacy view without overriding an explicit lang
   await second.locator("[name=displayLocale]").selectOption("ko");
   await expect(third.locator("html")).toHaveAttribute("lang", "zh-Hant");
   await expect(third).toHaveURL(/\/zh-hant\/$/);
+});
+
+test("Japanese section dictionaries and RTL fallback expose the actual interface language", async ({
+  page,
+}) => {
+  await page.goto("/ja/login/");
+  await expect(page.locator(".account-page")).toHaveAttribute("lang", "ja");
+  await expect(page.locator("h1")).toHaveText("ログイン・アカウント作成");
+  await page.goto("/ja/search/?library=1");
+  await expect(page.locator("[data-library]")).toHaveAttribute("lang", "ja");
+  await expect(
+    page.locator("[data-library]").getByLabel("検索語"),
+  ).toBeVisible();
+  await page.goto("/ar/search/?library=1");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("[data-library]")).toHaveAttribute("lang", "en");
+  await expect(
+    page
+      .locator("[data-library]")
+      .getByRole("button", { name: "Search materials" }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(321);
+});
+
+test("Japanese preview covers primary learning, review, account, search and institution routes", async ({
+  page,
+}) => {
+  const screens = [
+    ["", "学習コース"],
+    ["subjects/", "すべての分野"],
+    ["courses/", "すべての学習コース"],
+    ["learn/", "教科書"],
+    ["practice/", "問題演習"],
+    ["my-learning/", "マイ学習"],
+    ["my-learning/history/", "学習履歴"],
+    ["my-learning/mistakes/", "間違いノート"],
+    ["my-learning/review/", "復習センター"],
+    ["my-learning/review/cards/", "暗記カード"],
+    ["my-learning/planning/", "学習計画"],
+    ["knowledge/", "知識マップ"],
+    ["login/", "ログイン・アカウント作成"],
+    ["offline/", "オフライン学習"],
+    ["search/", "検索"],
+    ["laboratory/", "仮想実験室"],
+    ["curricula/", "教育課程を調べる"],
+    ["exams/", "試験対策"],
+    ["teachers/print/", "教材・試験用紙の作成"],
+    ["my-learning/planning/exams/", "端末内の評価・試験"],
+    ["settings/", "言語・地域の設定"],
+  ];
+  const external: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).hostname !== "127.0.0.1")
+      external.push(request.url());
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [route, title] of screens) {
+    await page.goto("/ja/" + route);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ja");
+    await expect(
+      page.getByRole("heading", { name: title, level: 1, exact: true }),
+    ).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      route,
+    ).toBeLessThanOrEqual(391);
+  }
+  expect(external).toEqual([]);
 });

@@ -6,6 +6,7 @@ import {
 } from "../../../../packages/localization/src/routes.ts";
 import {
   translator,
+  englishTextKeys,
   type Messages,
 } from "../../../../packages/localization/src/messages.ts";
 
@@ -36,6 +37,7 @@ export async function localize(pathname: string) {
     locale,
     t: translator(locale, messages),
     messages,
+    englishTextKeys: locale === "en" ? 0 : englishTextKeys(messages).length,
     href,
     dir: languageRegistry[locale]?.direction ?? "ltr",
     path: unprefixedPath(pathname),

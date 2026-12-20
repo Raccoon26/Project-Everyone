@@ -31,7 +31,7 @@ const educationPage =
 const labPage = /^\/(?:en|ko)\/laboratory\/[a-z0-9][a-z0-9-]*\/[1-9]\d*\/$/u;
 const privatePath = /(?:^|\/)(?:api|login|account|admin|__pe15)(?:\/|$)/iu;
 const assetPath =
-  /^\/(?:_astro\/[a-z0-9_.-]+\.(?:js|css|png|webp)|learning-media\/[a-z0-9_.-]+|question-bank\/(?:catalog\.json|pages\/\d+\.json|items\/(?:\d+|shared-\d+|exam-\d+)\/)|grading-bank\/(?:feedback\/\d+\/|(?:models|hints)\/\d+\.json)|knowledge-data\/[a-z0-9-]+\.json|(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?(?:practice\/|knowledge\/|my-learning\/pathways\/|(?:courses|concepts)\/(?:[^/]+\/)+))$/iu;
+  /^\/(?:_astro\/[a-z0-9_.-]+\.(?:js|css|png|webp)|learning-media\/[a-z0-9_.-]+|question-bank\/(?:catalog\.json|pages\/\d+\.json|items\/(?:\d+|shared-\d+|exam-\d+)\/)|grading-bank\/(?:feedback\/\d+(?:-[a-z0-9]+(?:-[a-z0-9]+)*)?\/|(?:models|hints)\/\d+\.json)|knowledge-data\/[a-z0-9-]+\.json|(?:[a-z]{2,3}(?:-[a-z]{4})?\/)?(?:practice\/|knowledge\/|my-learning\/pathways\/|(?:courses|concepts)\/(?:[^/]+\/)+))$/iu;
 const encodedSizeLimit = 25 * 1024 * 1024;
 const active = new Map();
 let operations = Promise.resolve();

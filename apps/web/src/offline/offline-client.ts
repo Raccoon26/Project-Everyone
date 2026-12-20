@@ -1,3 +1,4 @@
+import { diagnostic } from "../beta/diagnostics.ts";
 import {
   installApplication,
   installAvailable,
@@ -83,7 +84,11 @@ function manage(root: HTMLElement) {
     return labels[code] ?? t.generic;
   };
   const tell = (error: unknown) => {
-    state.textContent = statusText(error instanceof Error ? error.message : "");
+    const code = error instanceof Error ? error.message : "";
+    if (code === "quota") diagnostic("storage", "quota");
+    else if (code === "integrity") diagnostic("integrity", "mismatch");
+    else if (code !== "paused") diagnostic("offline", "unavailable");
+    state.textContent = statusText(code);
   };
   const mb = (bytes: number) =>
     new Intl.NumberFormat(document.documentElement.lang, {

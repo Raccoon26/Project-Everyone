@@ -115,6 +115,34 @@ export function maximumModeledDau(conservative = false) {
   };
 }
 
+export function estimateBetaCapacity(
+  dau: number,
+  additionalStaticRequestsPerPage = 0,
+  conservative = false,
+) {
+  if (
+    !Number.isSafeInteger(additionalStaticRequestsPerPage) ||
+    additionalStaticRequestsPerPage < 0
+  )
+    throw new RangeError(
+      "Additional static requests must be a non-negative integer",
+    );
+  const base = estimateFreeCapacity(dau, conservative);
+  const staticRequests =
+    base.staticRequests +
+    dau * dev23Assumptions.pagesPerDau * additionalStaticRequestsPerPage;
+  return {
+    ...base,
+    staticRequests,
+    staticCacheMisses: Math.round(
+      staticRequests * (1 - dev23Assumptions.cacheHitFraction),
+    ),
+    diagnosticWorkerRequests: 0,
+    diagnosticD1Rows: 0,
+    additionalStaticRequestsPerPage,
+  };
+}
+
 export function assessStaticBudget(files: number, largestFileBytes: number) {
   if (
     !Number.isSafeInteger(files) ||
@@ -140,7 +168,31 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  if (process.argv.includes("--dev23")) {
+  if (process.argv.includes("--dev24")) {
+    const extra = Number(
+      process.argv
+        .find((arg) => arg.startsWith("--packed-extra="))
+        ?.split("=")[1] ?? 0,
+    );
+    const sizes = [100, 1000, 10000, 100000, 1000000];
+    console.log(
+      JSON.stringify(
+        {
+          scope:
+            "local beta diagnostic export only; account and D1 assumptions retained; additional static requests are an explicit model input",
+          limits: freeLimits,
+          baseline: sizes.map((dau) => estimateBetaCapacity(dau, extra)),
+          conservative: sizes.map((dau) =>
+            estimateBetaCapacity(dau, extra, true),
+          ),
+          baseMaximum: maximumModeledDau(),
+          conservativeMaximum: maximumModeledDau(true),
+        },
+        null,
+        2,
+      ),
+    );
+  } else if (process.argv.includes("--dev23")) {
     const sizes = [100, 1000, 10000, 100000, 1000000];
     console.log(
       JSON.stringify(

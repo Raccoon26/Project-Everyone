@@ -1,3 +1,4 @@
+import { diagnostic } from "../beta/diagnostics.ts";
 import {
   clockZone,
   contextSchema,
@@ -112,6 +113,9 @@ export async function save<T>(
     changed();
     return result;
   } catch (error) {
+    if (error instanceof DOMException && error.name === "QuotaExceededError")
+      diagnostic("storage", "quota");
+    else if (!(error instanceof Conflict)) diagnostic("storage", "unavailable");
     notice(
       status,
       labels,

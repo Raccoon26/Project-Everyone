@@ -1,3 +1,4 @@
+import { diagnostic } from "../beta/diagnostics.ts";
 import {
   bankBytes,
   bankData as data,
@@ -570,6 +571,7 @@ async function init(root: HTMLElement) {
     remember(true);
   }
   function failed() {
+    diagnostic("reference", "unavailable");
     setText(status, "unavailable");
   }
   fields.addEventListener("input", capture);

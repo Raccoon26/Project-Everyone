@@ -256,4 +256,6 @@ const offline = offlineMessages(locale);
 <script>
   import "./locale-client.ts";
   import "../offline/register.ts";
+  import { installDiagnostics } from "../beta/diagnostics.ts";
+  installDiagnostics();
 </script>

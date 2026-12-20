@@ -7,6 +7,7 @@ import type {
   Rule,
   Session,
 } from "../../../../packages/assessment-engine/src/contracts.ts";
+import { diagnostic } from "../beta/diagnostics.ts";
 import {
   gradingEvaluator as evaluator,
   keyText,
@@ -292,6 +293,7 @@ export function initGrading(root: HTMLElement, options: Options) {
       });
       return { ...scored, applied: context };
     } catch {
+      diagnostic("grading", "unavailable");
       return fallback;
     }
   }
@@ -492,6 +494,7 @@ export function initGrading(root: HTMLElement, options: Options) {
         }
       } catch {
         if (ticket !== sequence) return;
+        diagnostic("grading", "unavailable");
         status.textContent = text("unavailable");
         trigger.textContent = text("retry");
         trigger.disabled = false;

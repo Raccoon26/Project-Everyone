@@ -1,4 +1,5 @@
 import { bankData, bankPage } from "../assessment/bank-client.ts";
+import { diagnostic } from "../beta/diagnostics.ts";
 import {
   keyText,
   type BankCatalog,
@@ -413,7 +414,10 @@ function mount(root: HTMLElement) {
       status.textContent = l.checked;
       output.focus();
     } catch {
-      if (serial === generation) status.textContent = l.error;
+      if (serial === generation) {
+        diagnostic("reference", "unavailable");
+        status.textContent = l.error;
+      }
     } finally {
       busy = false;
     }

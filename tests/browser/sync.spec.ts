@@ -111,6 +111,7 @@ test("requires explicit consent and pushes only changed device records", async (
 test("shows a delayed sync and allows manual recovery without starting on sign-in", async ({
   page,
 }) => {
+  await page.clock.install();
   await signIn(page);
   await page.getByRole("checkbox", { name: consent }).check();
   await page.context().setOffline(true);
@@ -133,8 +134,49 @@ test("shows a delayed sync and allows manual recovery without starting on sign-i
   await page.getByRole("button", { name: copy }).click();
   await expect(syncStatus(page)).toContainText("Retry later");
   await page.unroute(url);
+  let retries = 0;
+  const countRetry = (request: import("@playwright/test").Request) => {
+    if (request.url().endsWith("/api/account/sync/pull")) retries++;
+  };
+  page.on("request", countRetry);
+  await page.getByRole("button", { name: copy }).click();
+  await expect(syncStatus(page)).toContainText("Retry later");
+  expect(retries).toBe(0);
+  await page.clock.fastForward(30_001);
   await page.getByRole("button", { name: copy }).click();
   await expect(syncStatus(page)).toContainText("Sync complete");
+  expect(retries).toBeGreaterThan(0);
+  page.off("request", countRetry);
+});
+
+test("withdraws sync consent during a request and blocks further transmissions", async ({
+  page,
+}) => {
+  await signIn(page);
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let pulls = 0;
+  await page.route("**/api/account/sync/pull", async (route) => {
+    pulls++;
+    await held;
+    await route.abort().catch(() => undefined);
+  });
+  const control = page.getByRole("checkbox", { name: consent });
+  try {
+    await control.check();
+    await page.getByRole("button", { name: copy }).click();
+    await expect.poll(() => pulls).toBe(1);
+    await control.uncheck();
+    await expect(syncStatus(page)).toContainText("Confirm the selected");
+    release();
+    await page.getByRole("button", { name: copy }).click();
+    await expect(syncStatus(page)).toContainText("Confirm the selected");
+    expect(pulls).toBe(1);
+  } finally {
+    release();
+  }
 });
 
 test("restores an account copy only after explicit device consent", async ({

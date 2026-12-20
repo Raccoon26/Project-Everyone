@@ -1,0 +1,58 @@
+---
+import { betaLabels } from "./labels.ts";
+import { betaVersion } from "./state.ts";
+const { locale, accountHref } = Astro.props;
+const l = betaLabels(locale);
+---
+
+<section
+  class="ds-stack"
+  data-beta-panel
+  data-labels={JSON.stringify(l)}
+  lang={locale === "ko" ? "ko" : "en"}
+  aria-labelledby="beta-title"
+>
+  <h2 id="beta-title">{l.title}</h2>
+  <p>{l.intro}</p>
+  <p class="ds-meta">{l.pending}</p>
+  <form class="ds-stack" data-beta-form inert>
+    <label class="ds-flex"
+      ><input name="participating" type="checkbox" />{l.participate}</label
+    >
+    <label class="ds-flex"
+      ><input
+        name="diagnostics"
+        type="checkbox"
+        aria-describedby="beta-help"
+        disabled
+      />{l.report}</label
+    >
+    <p id="beta-help" class="ds-meta">{l.help}</p>
+    <div class="ds-flex">
+      <button type="submit" class="ds-button ds-button--primary"
+        >{l.save}</button
+      ><button type="button" class="ds-button" data-beta-withdraw
+        >{l.withdraw}</button
+      >
+    </div>
+    <p>
+      <strong>{l.status}</strong> · <span data-beta-state>{l.inactive}</span>
+    </p>
+    <p class="ds-meta">{l.date} {betaVersion} · <span data-beta-date></span></p>
+    <p role="status" data-beta-status aria-live="polite"></p>
+    <p>{l.count}: <output data-beta-count>0</output></p>
+    <div class="ds-flex">
+      <button type="button" class="ds-button" data-beta-access disabled
+        >{l.access}</button
+      ><button type="button" class="ds-button" data-beta-export disabled
+        >{l.export}</button
+      ><button type="button" class="ds-button" data-beta-clear>{l.clear}</button
+      >
+    </div>
+  </form>
+  <p>{l.separate} <a href={accountHref}>{l.account}</a></p>
+  <noscript>{l.noScript}</noscript>
+</section>
+<script>
+  import "./panel.ts";
+</script>

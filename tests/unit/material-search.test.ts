@@ -27,8 +27,14 @@ import {
 } from "../../packages/content-schema/src/search/build.ts";
 import {
   assetRoot,
+  location as searchLocation,
   type SearchInput,
 } from "../../packages/content-schema/src/search/model.ts";
+import {
+  PackedReader,
+  packedRoot,
+} from "../../packages/content-schema/src/packed-assets.ts";
+import { activatePacked, stagePacked } from "../../tools/packed-release.ts";
 import {
   queryFrom,
   readCatalog,
@@ -89,6 +95,7 @@ describe("release search", () => {
   it("republishes an exact question and model answer together, preserves withdrawal and rejects rollback", async () => {
     const store = await directory();
     const output = await directory();
+    const packed = await directory();
     const feedback = record(
       "answer-explanation:dev23-release",
       "answerExplanation",
@@ -167,9 +174,46 @@ describe("release search", () => {
         async (path) => new Uint8Array(await readFile(join(output, path))),
       );
       const manifest = await readCatalog(pointer, read, "test");
-      return { views, pointer, manifest, read };
+      const paths = new Set([
+        assetRoot + "catalog.json",
+        searchLocation(pointer.manifest),
+      ]);
+      for (const segment of manifest.segments)
+        for (const item of [
+          ...segment.documents,
+          ...Object.values(segment.buckets),
+        ])
+          paths.add(searchLocation(item));
+      const assets = await Promise.all(
+        [...paths].map(async (path) => ({
+          path,
+          bytes: await readFile(join(output, path)),
+        })),
+      );
+      const prompt = Buffer.from(JSON.stringify(bank.fixed[0]?.prompts));
+      assets.push({ path: "/question-bank/items/synthetic/", bytes: prompt });
+      assets.push({
+        path: "/grading-bank/models/1.json",
+        bytes: Buffer.from(JSON.stringify(views[0]?.bundle)),
+      });
+      const candidate = await stagePacked(packed, release.id, assets);
+      return { views, pointer, manifest, read, candidate, prompt };
     }
     const first = await publish(initial, testRelease);
+    await activatePacked(packed, first.candidate);
+    const packedReader = () =>
+      new PackedReader(
+        async (path) =>
+          new Uint8Array(
+            await readFile(join(packed, path.slice(packedRoot.length))),
+          ),
+      );
+    const original = packedReader();
+    expect(
+      new TextDecoder().decode(
+        await original.get("/question-bank/items/synthetic/", 512 * 1024),
+      ),
+    ).toContain("Synthetic alpha value");
     expect(
       (
         await search(
@@ -225,6 +269,32 @@ describe("release search", () => {
       ...testRelease,
       id: "dev23-next",
     });
+    await activatePacked(packed, second.candidate, [sha256(first.prompt)]);
+    const current = packedReader();
+    const packedRead = searchCache((path, count) => current.get(path, count));
+    const packedPointer = JSON.parse(
+      new TextDecoder().decode(
+        await current.get(assetRoot + "catalog.json", 8192),
+      ),
+    );
+    const packedManifest = await readCatalog(packedPointer, packedRead, "test");
+    expect(
+      (
+        await search(
+          [packedManifest],
+          query({ sq: "beta", "s-kind": "question" }),
+          packedRead,
+        )
+      ).results[0],
+    ).toMatchObject({ id: question.id, revision: 2 });
+    expect(
+      new TextDecoder().decode(
+        await current.get("/question-bank/items/synthetic/", 512 * 1024),
+      ),
+    ).toContain("Synthetic beta value");
+    await expect(activatePacked(packed, first.candidate)).rejects.toThrow(
+      /withdrawn/u,
+    );
     expect(
       (
         await search(

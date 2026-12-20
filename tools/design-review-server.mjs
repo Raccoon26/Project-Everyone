@@ -1,10 +1,12 @@
 import localeWorker from "../infrastructure/locale-bootstrap/worker.ts";
-import { readFile } from "node:fs/promises";
+import { readFile, realpath } from "node:fs/promises";
 import { createServer } from "node:http";
 import { Readable } from "node:stream";
+import { Buffer } from "node:buffer";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { extname, resolve, sep } from "node:path";
 import { createAccountReview } from "./account-review.ts";
+import { activePackedObjects } from "./packed-release.ts";
 
 export const reviewRoot = fileURLToPath(
   new URL("../apps/web/dist-review", import.meta.url),
@@ -69,14 +71,76 @@ function resolveAsset(root, input) {
     : null;
 }
 
-export function createReviewServer(root = reviewRoot) {
+export function createReviewServer(root = reviewRoot, packedRoot) {
+  if (packedRoot && root !== gradingReviewRoot)
+    throw new Error("Packed assets are limited to isolated grading review");
   const bankReview = root === questionReviewRoot || root === gradingReviewRoot;
   const noindex = root === learningReviewRoot || bankReview;
   const accountReview = root === gradingReviewRoot;
   let account;
+  let packedVersion;
+  let packedVisible;
   const server = createServer(async (request, response) => {
     const requestPath = new URL(request.url ?? "/", "http://127.0.0.1")
       .pathname;
+    if (
+      packedRoot &&
+      /^\/packed-assets\/(?:active\.json|objects\/[a-f0-9]{64}\.bin)$/u.test(
+        requestPath,
+      )
+    ) {
+      try {
+        const workspace = await realpath(
+          fileURLToPath(new URL("../", import.meta.url)),
+        );
+        const selected = await realpath(packedRoot);
+        if (!selected.startsWith(workspace + sep))
+          throw new Error("Invalid packed review root");
+        const file = resolve(
+          selected,
+          requestPath.slice("/packed-assets/".length),
+        );
+        const active = await readFile(resolve(selected, "active.json"));
+        const version = active.toString("utf8");
+        if (packedVersion !== version) {
+          packedVisible = await activePackedObjects(selected, active);
+          packedVersion = version;
+        }
+        if (
+          requestPath.includes("/objects/") &&
+          !packedVisible.has(requestPath.split("/").at(-1).slice(0, -4))
+        )
+          throw new Error("Inactive packed object");
+        const checked = await realpath(file);
+        if (!checked.startsWith(selected + sep))
+          throw new Error("Invalid packed path");
+        const body = requestPath.endsWith("active.json")
+          ? active
+          : await readFile(checked);
+        response
+          .writeHead(200, {
+            "Content-Type": requestPath.endsWith(".json")
+              ? "application/json"
+              : "application/octet-stream",
+            "Content-Length": body.length,
+            "Cache-Control": requestPath.endsWith("active.json")
+              ? "no-store"
+              : "public, max-age=31536000, immutable",
+            "X-Robots-Tag": "noindex",
+          })
+          .end(body);
+      } catch {
+        response.writeHead(404).end();
+      }
+      return;
+    }
+    if (
+      packedRoot &&
+      /^\/(?:question-bank|grading-bank|search-data)\//u.test(requestPath)
+    ) {
+      response.writeHead(404).end();
+      return;
+    }
     if (accountReview && requestPath.startsWith("/api/account/")) {
       const authority = "127.0.0.1:" + server.address().port;
       try {
@@ -161,7 +225,18 @@ export function createReviewServer(root = reviewRoot) {
       )
         throw new Error("Static path unavailable");
       const readStart = performance.now();
-      const body = await readFile(path);
+      const originalBody = await readFile(path);
+      const body =
+        packedRoot && extname(path) === ".html"
+          ? Buffer.from(
+              originalBody
+                .toString("utf8")
+                .replace(
+                  "</head>",
+                  '<meta name="pe-packed-test" content="enabled"></head>',
+                ),
+            )
+          : originalBody;
       const readMs = performance.now() - readStart;
       const headers = {
         "Content-Type": mime[extname(path)],

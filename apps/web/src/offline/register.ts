@@ -24,6 +24,7 @@ export async function installApplication() {
 export function offlineRegistration() {
   if (
     !document.querySelector('meta[name="pe-offline"]') ||
+    document.querySelector('meta[name="pe-packed-test"]') ||
     !globalThis.isSecureContext ||
     !navigator.serviceWorker
   )

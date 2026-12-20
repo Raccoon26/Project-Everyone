@@ -1,3 +1,4 @@
+import { diagnostic } from "../beta/diagnostics.ts";
 import {
   accountPath,
   transferLimit,
@@ -89,6 +90,7 @@ function setup(page: HTMLElement) {
       if (previouslySignedIn && !session) say("signedOut");
       return true;
     } catch {
+      diagnostic("authentication", "unavailable");
       render();
       say("sessionFailed");
       return false;

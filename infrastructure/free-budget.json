@@ -1,0 +1,20 @@
+{
+  "checkedOn": "2026-12-20",
+  "workers": { "requestsPerDay": 100000, "cpuMsPerInvocation": 10 },
+  "d1": {
+    "readRowsPerDay": 5000000,
+    "writtenRowsPerDay": 100000,
+    "singleDatabaseMB": 500,
+    "accountStorageMB": 5000,
+    "databases": 10
+  },
+  "staticAssets": { "filesPerDeployment": 20000, "fileBytes": 26214400 },
+  "pages": { "buildsPerMonth": 500, "buildTimeoutMinutes": 20 },
+  "sources": [
+    "https://developers.cloudflare.com/workers/platform/limits/",
+    "https://developers.cloudflare.com/workers/platform/pricing/",
+    "https://developers.cloudflare.com/d1/platform/limits/",
+    "https://developers.cloudflare.com/d1/platform/pricing/",
+    "https://developers.cloudflare.com/pages/platform/limits/"
+  ]
+}

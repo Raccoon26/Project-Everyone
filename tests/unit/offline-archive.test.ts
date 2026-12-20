@@ -144,6 +144,34 @@ describe("DEV-15 partitioned local backup", () => {
     expect(await target.get(original.id)).toBeUndefined();
   });
 
+  it("preserves a later staged tombstone during multi-chunk replacement", async () => {
+    const source = await seed(Array.from({ length: 300 }, (_, n) => note(n)));
+    const removed = note(0).id;
+    const tombstone: Row = {
+      ...stamp({}, at, "UTC"),
+      id: "t:" + removed,
+      kind: "tombstone",
+      removed,
+      generation: crypto.randomUUID(),
+    };
+    // Simulate a valid archive containing both a stale row and a later deletion.
+    await source.store.transaction(true, (tx) => tx.put(tombstone));
+    const { file, manifest } = await archive(source);
+    expect(manifest.chunks.length).toBeGreaterThan(1);
+    const target = await seed([note(0, "Old device copy"), note(999)]);
+    await stageArchive(target, file);
+    const plan = await target.previewArchive(manifest.sha256, true);
+    expect(plan).toMatchObject({ total: 301, duplicates: 1, conflicts: 0 });
+    await expect(target.restoreArchive(plan)).resolves.toEqual({
+      inserted: 300,
+      skipped: 1,
+    });
+    expect(await target.get(removed)).toBeUndefined();
+    expect(await target.get(tombstone.id)).toEqual(tombstone);
+    expect(await target.get(note(999).id)).toBeUndefined();
+    expect(await target.get(note(299).id)).toEqual(note(299));
+  });
+
   it("keeps opposing local edits, reports missing references and preserves JSONL v1 compatibility", async () => {
     const fileWithConflict = await archive(
       await seed([note(32, "another revision")]),

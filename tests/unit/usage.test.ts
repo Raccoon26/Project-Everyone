@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { estimateUsage } from "../../tools/usage-model.ts";
+import {
+  assessStaticBudget,
+  estimateUsage,
+  estimateFreeCapacity,
+  maximumModeledDau,
+} from "../../tools/usage-model.ts";
 
 it("includes conflict retries in requests and reads and keeps accepted writes idempotent", () => {
   expect(estimateUsage(1_000)).toEqual({
@@ -23,4 +28,32 @@ it("retains management overhead at zero active accounts", () => {
 
 it.each([-1, 1.2, Infinity])("rejects invalid DAU %s", (dau) => {
   expect(() => estimateUsage(dau)).toThrow(RangeError);
+});
+
+it("includes local D1 write evidence and country lookup in the Free envelope without counting static assets as Worker calls", () => {
+  expect(estimateFreeCapacity(1000)).toMatchObject({
+    workerRequests: 2700,
+    d1RowsWritten: 20520,
+    staticRequests: 64000,
+    staticCacheMisses: 12800,
+    exceeded: [],
+  });
+  for (const conservative of [false, true]) {
+    const boundary = maximumModeledDau(conservative);
+    expect(boundary.atMaximum.exceeded).toEqual([]);
+    expect(boundary.next.exceeded).toContain("d1RowsWritten");
+    expect(boundary.next.dau).toBe(boundary.maximumDau + 1);
+  }
+  expect(maximumModeledDau(true).maximumDau).toBeLessThan(
+    maximumModeledDau().maximumDau,
+  );
+});
+
+it("rejects both file-count and individual-file excess in the recorded Free static deployment budget", () => {
+  expect(assessStaticBudget(20000, 25 * 1024 * 1024)).toMatchObject({
+    fits: true,
+    headroomFiles: 0,
+  });
+  expect(assessStaticBudget(20001, 1).fits).toBe(false);
+  expect(assessStaticBudget(1, 25 * 1024 * 1024 + 1).fits).toBe(false);
 });

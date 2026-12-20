@@ -138,11 +138,21 @@ const filters: [string, string][] = [
             }</select
           ></label
         >
-        <label
-          >{t("qbIndexPage")}<select name="page" class="ds-control"
-            ><option value="1">1</option></select
-          ></label
-        >
+        <label>
+          {t("qbIndexPage")}
+          <input
+            name="page"
+            type="number"
+            min="1"
+            max="1"
+            step="1"
+            value="1"
+            class="ds-control"
+          />
+          <span data-bank-page-total class="ds-meta" aria-hidden="true"
+            >/ 1</span
+          >
+        </label>
         <label
           >{t("qbMode")}<select name="mode" class="ds-control">
             <option value="fixed">{t("qbFixed")}</option><option

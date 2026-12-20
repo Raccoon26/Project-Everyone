@@ -234,6 +234,98 @@ assert.equal(
 const replayMs = performance.now() - replayStarted;
 const casesMeasured = [];
 for (const size of [1, 20, 1000, 10000]) casesMeasured.push(await batch(size));
+if (process.argv.includes("--extended")) {
+  const partial = sample(
+    { kind: "multiple", method: "proportional", penalty: 0 },
+    { response: "Both", choices: ["a", "b"] },
+    { kind: "choice", ids: ["a"] },
+    { choices: options },
+  );
+  const written = sample(
+    {
+      kind: "text",
+      normalization: "NFKC",
+      trim: true,
+      ignoreCase: true,
+      ignorePunctuation: false,
+    },
+    { response: "Synthetic response" },
+    { kind: "text", value: " synthetic response " },
+  );
+  const manual = sample(
+    { kind: "manual" },
+    { response: "Supporting evidence" },
+    { kind: "text", value: "My own explanation" },
+  );
+  const extendedCases = [
+    ...cases.map((item) => ({ item, expected: "CORRECT" })),
+    ...cases.map((item, index) => ({
+      item: { ...item, response: wrong[index]! },
+      expected: "INCORRECT",
+    })),
+    { item: partial, expected: "PARTIALLY_CORRECT" },
+    { item: written, expected: "CORRECT" },
+    { item: manual, expected: "MANUAL_REVIEW_REQUIRED" },
+    {
+      item: { ...number, response: { kind: "text", value: "13/0" } as const },
+      expected: "INVALID_RESPONSE",
+    },
+    {
+      item: {
+        ...symbolic,
+        response: { kind: "text", value: "sin(x)" } as const,
+      },
+      expected: "DEFERRED",
+    },
+  ];
+  for (const count of [1000, 10000, 100000, 500000, 1000000, 2000000]) {
+    const start = performance.now();
+    const statusCounts: Record<string, number> = {};
+    const samples: number[] = [];
+    for (let offset = 0; offset < count; offset += 20) {
+      const group = Array.from(
+        { length: Math.min(20, count - offset) },
+        (_, index) => extendedCases[(offset + index) % extendedCases.length]!,
+      );
+      const session = sessionFor(group.map(({ item }) => item));
+      for (const [position, { item, expected }] of group.entries()) {
+        const began = performance.now();
+        const result = await evaluate({
+          kind: "fixed",
+          mode: "submitted",
+          context,
+          prompt: item.prompt,
+          bundle: item.bundle,
+          session,
+          position,
+        });
+        assert.equal(result.status, expected);
+        if (expected === "MANUAL_REVIEW_REQUIRED")
+          assert.equal(result.score, undefined);
+        statusCounts[result.status] = (statusCounts[result.status] ?? 0) + 1;
+        if ((offset + position) % 100 === 0)
+          samples.push(performance.now() - began);
+      }
+    }
+    const milliseconds = performance.now() - start;
+    samples.sort((a, b) => a - b);
+    const p = (fraction: number) =>
+      samples[Math.ceil(samples.length * fraction) - 1];
+    console.log(
+      JSON.stringify({
+        extendedCount: count,
+        milliseconds,
+        statusCounts,
+        evaluationSamples: samples.length,
+        p50Ms: p(0.5),
+        p95Ms: p(0.95),
+        p99Ms: p(0.99),
+        failure: 0,
+        maxRssKiB: process.resourceUsage().maxRSS,
+      }),
+    );
+  }
+}
 console.log(
   JSON.stringify(
     {

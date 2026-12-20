@@ -414,12 +414,30 @@ describe("DEV-11 planning and assessments", () => {
     expect(await other.get(examId(exam.sessionId))).toMatchObject({
       entries: [{ choiceOrder: ["b", "a"], response }],
     });
-    const submitted = await db.planning.update(
-      exam.sessionId,
-      saved.revision,
-      { submit: true },
-      at + 60_000,
+    const submissions = await Promise.allSettled([
+      db.planning.update(
+        exam.sessionId,
+        saved.revision,
+        { submit: true },
+        at + 60_000,
+      ),
+      other.planning.update(
+        exam.sessionId,
+        saved.revision,
+        { submit: true },
+        at + 60_000,
+      ),
+    ]);
+    const accepted = submissions.filter(
+      (result) => result.status === "fulfilled",
     );
+    const rejected = submissions.filter(
+      (result) => result.status === "rejected",
+    );
+    expect(accepted).toHaveLength(1);
+    expect(rejected).toHaveLength(1);
+    expect(rejected[0]!.reason).toBeInstanceOf(Conflict);
+    const submitted = accepted[0]!.value;
     expect(submitted).toMatchObject({
       phase: "sealed",
       reason: "expired",

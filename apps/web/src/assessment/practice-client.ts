@@ -84,6 +84,8 @@ async function init(root: HTMLElement) {
     );
   const select = (name: string) =>
     element<HTMLSelectElement>(form, `[name="${name}"]`);
+  const pageInput = element<HTMLInputElement>(form, '[name="page"]');
+  const pageTotal = element(form, "[data-bank-page-total]");
   const start = element<HTMLButtonElement>(form, 'button[type="submit"]');
   const catalog = await data<BankCatalog>();
   const pLabels = JSON.parse(root.dataset.progressLabels!) as ProgressMessages;
@@ -257,19 +259,17 @@ async function init(root: HTMLElement) {
     start.disabled = true;
     const group = catalog.indices[select("discipline").value || "all"];
     if (resetPage) {
-      fill(
-        "page",
-        new Map(
-          Array.from({ length: group?.pages ?? 0 }, (_, index) => [
-            String(index + 1),
-            format.format(index + 1),
-          ]),
-        ),
-        false,
-      );
-      select("page").value = "1";
+      const pages = group?.pages ?? 0;
+      pageInput.max = String(Math.max(1, pages));
+      pageTotal.textContent = "/ " + format.format(pages);
+      pageInput.value = "1";
     }
-    const index = Math.max(0, Number(select("page").value) - 1);
+    const requested = pageInput.valueAsNumber;
+    const page = Number.isSafeInteger(requested)
+      ? Math.max(1, Math.min(Number(pageInput.max), requested))
+      : 1;
+    pageInput.value = String(page);
+    const index = page - 1;
     const loaded = (await bankPage(
       catalog,
       index + 1,
@@ -641,11 +641,12 @@ async function init(root: HTMLElement) {
   });
   form.addEventListener("change", (event) => {
     if (event.target === select("discipline")) void load(true).catch(failed);
-    else if (event.target === select("page")) void load(false).catch(failed);
+    else if (event.target === pageInput) void load(false).catch(failed);
     else showAvailability();
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (start.disabled) return;
     start.disabled = true;
     const filters = selection();
     void (async () => {
@@ -675,7 +676,7 @@ async function init(root: HTMLElement) {
               },
         ),
       );
-      sessionPage = Math.max(1, Number(select("page").value) || 1);
+      sessionPage = Math.max(1, Number(pageInput.value) || 1);
       showSession(activeSession);
       status.textContent =
         items.length < filters.count
@@ -819,7 +820,7 @@ async function init(root: HTMLElement) {
     } else return setText(status, "noMatch");
     select("discipline").value = "";
     await load(true);
-    select("page").value = String(lookup.page);
+    pageInput.value = String(lookup.page);
     await load(false);
     const {
       course,
@@ -961,7 +962,7 @@ async function init(root: HTMLElement) {
     };
     await load(true);
     sessionPage = first.page;
-    select("page").value = String(sessionPage);
+    pageInput.value = String(sessionPage);
     await load(false);
     if (explanation) select("locale").value = explanation;
     items = group.map(({ selected }) => selected);
@@ -1020,12 +1021,12 @@ async function init(root: HTMLElement) {
     select("discipline").value = snapshot.selection.discipline ?? "";
     await load(true);
     if (
-      !Array.from(select("page").options).some(
-        ({ value }) => value === String(saved.page),
-      )
+      !Number.isSafeInteger(saved.page) ||
+      saved.page < 1 ||
+      saved.page > Number(pageInput.max)
     )
       throw new Error("Archived question bank page");
-    select("page").value = String(saved.page);
+    pageInput.value = String(saved.page);
     await load(false);
     const { generate } =
       await import("../../../../packages/assessment-engine/src/generate.ts");
@@ -1113,7 +1114,7 @@ async function init(root: HTMLElement) {
         : row.facets.locale;
       select("discipline").value = "";
       if (exact) {
-        select("page").value = String(exact.page);
+        pageInput.value = String(exact.page);
         sessionPage = exact.page;
         catalogPage = exact.contents;
       }
@@ -1159,7 +1160,7 @@ async function init(root: HTMLElement) {
       setText(status, "unavailable");
     } else {
       select("discipline").value = "";
-      select("page").value = String(exact.page);
+      pageInput.value = String(exact.page);
       sessionPage = exact.page;
       catalogPage = exact.contents;
       const choice: Selection = {

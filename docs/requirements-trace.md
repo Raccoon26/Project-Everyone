@@ -185,3 +185,14 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 1–6, 10–12 · [33개 언어 실측 대장](localization/dev-22-language-audit.md) · [공통 및 후속 UI 검증](../tools/check-localization.ts). 일본어 후보의 문구 작성·교정, 실제 제공 UI 2개, 나머지 후보 영어 폴백과 검토·활성화 제한.
 - 7–9, 13–15 · [정확한 원문 개정·질문·풀이·검색·오프라인 계약](localization/dev-22-contract.md) · [스키마 검증](../packages/content-schema/src/translation.ts) · [권한 및 데이터 검증](../tests/unit/dev22-localization.test.ts).
 - 16–23 · [실제 편집실·성능·검증·운영·인계 결과](dev-22-report.md) · [비공개 데이터 검증 도구](../tools/audit-localization.ts). 기존 교육과정 후보 7개 및 독립 문제 1,000개 유지, 번역 자체와 독립 검토·승인·공개 분리.
+
+## DEV-23 통합 규모 및 기술 안정화
+
+- 1–4, 19–23 · [실제 등록 자료 보존, 환경, 규모 및 보고](dev-23-report.md) · [단계별 재현 및 체크포인트](integration-validation.md).
+- 5, 12, 17 · [분할 발행 실측](../tools/measure-release-partitions.ts) · [발행·참조·철회·정답 개정 통합 회귀](../tests/unit/material-search.test.ts) · [제품 정적 예산](../tools/check-product-build.mjs).
+- 6 · [검색 실측](../tools/measure-search.ts) · [브라우저 검색](../tools/measure-search-browser.mjs) · [최대 은행 색인](../tools/measure-bank-catalog.ts) · [은행 브라우저](../tools/measure-bank-catalog-browser.mjs) · [대규모 페이지 입력 회귀](../tests/browser/questions.spec.ts).
+- 7 · [혼합 평가 및 지연](../tools/measure-grading.ts) · [공통 평가·동시 제출](../tests/unit/planning.test.ts).
+- 8, 15 · [오프라인 기록·복원](../tools/measure-offline.mjs) · [여러 조각 삭제표와 교체 원자성](../tests/unit/offline-archive.test.ts) · [기록 브라우저 회귀](../tests/browser/progress.spec.ts).
+- 9–10 · [로컬 동시 사용자](../tools/measure-sync-load.ts) · [Free 비용 모형](free-operations.md#dev-23-재검토와-운영-범위) · [예산 단위 검사](../tests/unit/usage.test.ts).
+- 11–12 · [보안 및 기존 SVG 공지](security.md) · [동기화 거부 회귀](../tests/unit/sync.test.ts) · [정확 개정·공개 범위](content/release.md).
+- 13–16, 18 · [기존 세 브라우저 범위와 실환경 제한](dev-23-report.md) · [제품 브라우저 실측](../tools/measure-integration-browser.mjs) · [33개 언어 대장](localization/dev-22-language-audit.md).

@@ -131,7 +131,7 @@ try {
       const warmReload = duration(start);
       const box = page.locator("[data-library] input[name=sq]");
       const queries = [];
-      for (const term of [
+      const terms = [
         "narrative",
         "evidence",
         "curriculum",
@@ -140,7 +140,9 @@ try {
         "study",
         "narrative",
         "chronology",
-      ]) {
+      ];
+      for (let index = 0; index < 100; index++) {
+        const term = terms[index % terms.length];
         start = performance.now();
         await box.fill(term);
         await box.press("Enter");
@@ -177,6 +179,8 @@ try {
           warmReload,
           p50: p(queries, 0.5),
           p95: p(queries, 0.95),
+          p99: p(queries, 0.99),
+          querySamples: queries.length,
           filterMs,
           pageMs,
           indexRequests: index.length,

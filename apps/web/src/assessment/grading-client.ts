@@ -33,11 +33,12 @@ type Options = {
   regradeLabel?: string;
   onChange?: () => void;
   onEvaluationStart?: () => void;
+  onEvaluationFailure?: () => void;
   onEvaluation?: (
     session: Session,
     position: number,
     result: TrackedResult,
-  ) => Promise<unknown> | undefined;
+  ) => Promise<boolean> | undefined;
 };
 type TrackedResult = GradingResult & { applied?: GradingContext };
 type Hint = {
@@ -569,7 +570,9 @@ export function initGrading(root: HTMLElement, options: Options) {
     detail.hidden = true;
     status.textContent = text("loading");
     const results: TrackedResult[] = [];
+    const saves: (Promise<boolean> | undefined)[] = [];
     for (const [position, item] of items.entries()) {
+      options.onEvaluationStart?.();
       const result = await grade(
         session,
         position,
@@ -580,8 +583,12 @@ export function initGrading(root: HTMLElement, options: Options) {
       );
       if (ticket !== sequence) return;
       results.push(result);
-      void options.onEvaluation?.(session, position, result);
+      saves.push(options.onEvaluation?.(session, position, result));
     }
+    const saved = await Promise.all(saves);
+    if (ticket !== sequence) return;
+    if (saved.includes(false) && saved.at(-1) !== false)
+      options.onEvaluationFailure?.();
     const totals = summarize(results);
     summary.replaceChildren();
     overview.hidden = false;

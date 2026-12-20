@@ -273,11 +273,83 @@ export function estimateProductionCapacity(
   };
 }
 
+// The isolated run's all-path access guard incurs a Worker invocation per
+// static request. Production keeps its asset-first routing contract.
+export function estimateLifecycleCapacity(dau: number, conservative = false) {
+  const baseline = estimateProductionCapacity(dau, conservative);
+  const deletions = Math.ceil(baseline.loggedIn * 0.001);
+  const exports = Math.ceil(baseline.loggedIn * 0.01);
+  const factor = conservative ? dev23Assumptions.conservativeD1Multiplier : 1;
+  const counted = {
+    workerRequests: baseline.workerRequests + 3 * deletions + exports,
+    d1RowsRead: baseline.d1RowsRead + (30 * deletions + 38 * exports) * factor,
+    d1RowsWritten: baseline.d1RowsWritten + 15 * deletions * factor,
+    storageMB: baseline.storageMB,
+  };
+  const keys = Object.keys(freeLimits) as (keyof typeof freeLimits)[];
+  return {
+    ...baseline,
+    ...counted,
+    deletions,
+    exports,
+    isolatedWorkerRequests: counted.workerRequests + baseline.staticRequests,
+    exceeded: keys.filter((key) => counted[key] > freeLimits[key]),
+    reserveReached: keys.filter((key) => counted[key] >= freeLimits[key] * 0.8),
+  };
+}
+
+export function freeProtection(
+  usage: Partial<Record<keyof typeof freeLimits, number>>,
+  observedAt: number,
+  now: number,
+) {
+  const keys = Object.keys(freeLimits) as (keyof typeof freeLimits)[];
+  if (
+    !Number.isFinite(observedAt) ||
+    !Number.isFinite(now) ||
+    observedAt > now ||
+    now - observedAt > 15 * 60_000 ||
+    keys.some((key) => !Number.isFinite(usage[key]) || usage[key]! < 0)
+  )
+    return { state: "unverified", upload: false, retryAfter: 120 } as const;
+  const peak = Math.max(...keys.map((key) => usage[key]! / freeLimits[key]));
+  if (peak >= 0.95)
+    return { state: "read-only", upload: false, retryAfter: 120 } as const;
+  if (peak >= 0.8)
+    return { state: "slow", upload: true, retryAfter: 60 } as const;
+  if (peak >= 0.7)
+    return { state: "alert", upload: true, retryAfter: 0 } as const;
+  return { state: "normal", upload: true, retryAfter: 0 } as const;
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  if (process.argv.includes("--dev25")) {
+  if (process.argv.includes("--dev26")) {
+    const sizes = [100, 1000, 2000, 5000, 10000, 100000];
+    console.log(
+      JSON.stringify(
+        {
+          scope: "scenario estimates, not account billing",
+          limits: freeLimits,
+          assumptions: {
+            ...productionAssumptions,
+            deleteFraction: 0.001,
+            exportFraction: 0.01,
+            managementRequests: assumptions.managementRequests,
+            localDiagnosticRequests: 0,
+          },
+          baseline: sizes.map((dau) => estimateLifecycleCapacity(dau)),
+          conservative: sizes.map((dau) =>
+            estimateLifecycleCapacity(dau, true),
+          ),
+        },
+        null,
+        2,
+      ),
+    );
+  } else if (process.argv.includes("--dev25")) {
     const sizes = [100, 1000, 2000, 5000, 10000, 100000];
     console.log(
       JSON.stringify(

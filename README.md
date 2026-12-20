@@ -155,3 +155,5 @@ DEV-08 채점은 합성 검토 빌드에서 확인한다. `pnpm build:grading-re
 ## DEV-25 운영 환경 검증 및 출시 준비
 
 지정 Cloudflare 계정의 읽기 전용 확인, 로컬 운영 Worker 라우팅·정적 후보 해시 검증, 묶음 최적화와 철회·복구 경로를 검증합니다. [운영 승인과 장애 대응](docs/production-readiness.md)과 [DEV-25 보고서](docs/dev-25-report.md)에 실제 확인 범위, 무료 운영 모델 및 정식 공개 전 승인 상태를 기록합니다.
+
+DEV-26의 지정 Free 계정 읽기·신규 격리 Worker/D1·실제 정적 제공 및 접근 제한 검증과 자원 정리 결과는 [DEV-26 보고서](docs/dev-26-report.md) 및 [격리 운영 절차](docs/isolated-production.md)에 기록했다. 실제 운영 쓰기 동기화, 갱신·철회·롤백 및 정식 공개는 후속 승인·검증 대기다.

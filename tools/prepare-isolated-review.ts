@@ -17,7 +17,7 @@ import { sha256 } from "../packages/content-schema/src/canonical.ts";
 import { prepareAssetUpload } from "./prepare-isolated-validation.ts";
 
 const repo = await realpath(resolve(import.meta.dirname, ".."));
-const root = await realpath(join(repo, ".git/dev26-runtime"));
+const root = await realpath(join(repo, ".git/dev27-runtime"));
 assert(root.startsWith(repo + sep));
 const source = join(repo, "apps/web/dist-grading-review");
 const product = join(root, "product-candidate");
@@ -54,10 +54,10 @@ const extra = {
   ),
 };
 const options = { targetBytes: 16384, separateFamilies: true };
-const initial = await stagePacked(staging, "dev26-initial", assets, 2, options);
+const initial = await stagePacked(staging, "dev27-initial", assets, 2, options);
 const next = await stagePacked(
   staging,
-  "dev26-update",
+  "dev27-update",
   [...assets, extra],
   2,
   options,
@@ -128,14 +128,14 @@ const before = await snapshot("review-initial", initial, []);
 const after = await snapshot("review-update", next, []);
 const rollback = await snapshot("review-rollback", initial, [revoked]);
 await assert.rejects(activatePacked(staging, next, [], 0), /withdrawn/u);
-console.log(
-  JSON.stringify({
-    source: "DEV-20/24/25 test grading fixtures",
-    logicalObjects: assets.length,
-    revoked,
-    extraPath: extra.path,
-    before,
-    after,
-    rollback,
-  }),
-);
+const report = JSON.stringify({
+  source: "DEV-20/24/25 test grading fixtures",
+  logicalObjects: assets.length,
+  revoked,
+  extraPath: extra.path,
+  before,
+  after,
+  rollback,
+});
+await writeFile(join(root, "review-prep.log"), report);
+console.log(report);

@@ -14,11 +14,11 @@ import { projectCloudflareAccountId } from "./cloudflare-account.ts";
 
 export const isolatedPlan = {
   accountId: projectCloudflareAccountId,
-  worker: "project-everyone-dev26-validation",
-  database: "project-everyone-dev26-validation-db",
+  worker: "project-everyone-dev27-validation",
+  database: "project-everyone-dev27-validation-db",
   compatibilityDate: "2026-12-20",
   previewsEnabled: false,
-  requestBudget: 2000,
+  requestBudget: 4000,
   readBudget: 50000,
   writeBudget: 5000,
   assets: {
@@ -98,7 +98,7 @@ if (
   resolve(process.argv[1]) === resolve(import.meta.filename)
 ) {
   const repo = await realpath(resolve(import.meta.dirname, ".."));
-  const output = await realpath(join(repo, ".git/dev26-runtime"));
+  const output = await realpath(join(repo, ".git/dev27-runtime"));
   const tools = await realpath(resolve(process.env.PE_LOCAL_TOOLS ?? ""));
   assert(output.startsWith(repo + sep) && tools.startsWith(repo + sep));
   const require = createRequire(join(tools, "package.json"));

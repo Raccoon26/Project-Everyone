@@ -6,11 +6,13 @@ import { accountPath } from "./account/contracts.ts";
 import { d1Accounts } from "./sync/account-repository.ts";
 import { syncApi } from "./sync/api.ts";
 import { metered, type Usage } from "./sync/db.ts";
+import { configuredOperation } from "./operations.ts";
 
 type Environment = Parameters<typeof production.fetch>[1] & {
   ISOLATION_ACCESS_DIGEST?: string;
   ISOLATION_EXPIRES?: string;
   ISOLATION_SYNTHETIC_SYNC?: string;
+  ISOLATION_GOOGLE_TEST?: string;
 };
 
 function privateResponse(result: Response) {
@@ -50,6 +52,7 @@ async function syntheticAccount(request: Request, env: Environment) {
     conflicts: 0,
   };
   const db = metered(env.DB, usage);
+  const operation = configuredOperation(env);
   const account = createAccountService(
     env.PUBLIC_ORIGIN!,
     {
@@ -62,7 +65,13 @@ async function syntheticAccount(request: Request, env: Environment) {
     },
     {
       store: d1Accounts(db),
-      sync: syncApi(db, usage, { readOnly: env.SYNC_READ_ONLY === "1" }),
+      sync: syncApi(db, usage, {
+        readOnly:
+          env.SYNC_READ_ONLY === "1" ||
+          (!operation.upload && operation.state !== "slow"),
+        deferWritesSeconds:
+          operation.state === "slow" ? operation.retryAfter : undefined,
+      }),
     },
   );
   let result: Response;
@@ -104,11 +113,19 @@ export default {
           },
         ),
       );
-    // Do not attach production OAuth credentials to the isolated environment.
+    // Dedicated Google testing is deliberately separate from synthetic sessions.
+    // Only the explicitly configured isolated origin receives the test client.
+    const googleTest =
+      env.ISOLATION_GOOGLE_TEST === "1" &&
+      env.ISOLATION_SYNTHETIC_SYNC !== "1" &&
+      env.SYNC_ENABLED === "1" &&
+      Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
     if (
-      env.SYNC_ENABLED === "1" ||
-      env.GOOGLE_CLIENT_ID ||
-      env.GOOGLE_CLIENT_SECRET
+      !googleTest &&
+      (env.SYNC_ENABLED === "1" ||
+        env.GOOGLE_CLIENT_ID ||
+        env.GOOGLE_CLIENT_SECRET ||
+        env.ISOLATION_GOOGLE_TEST === "1")
     )
       return privateResponse(response(404, { error: "unavailable" }));
     if (

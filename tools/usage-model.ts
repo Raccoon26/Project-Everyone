@@ -1,6 +1,12 @@
 import { pathToFileURL } from "node:url";
 import budget from "../infrastructure/free-budget.json" with { type: "json" };
 import { batchSize, pageSize } from "../infrastructure/sync/contracts.ts";
+import {
+  configuredOperation,
+  paidCost,
+  type Usage,
+} from "../infrastructure/operations.ts";
+import paid from "../infrastructure/paid-budget.json" with { type: "json" };
 
 const assumptions = {
   acceptedSyncsPerDau: 2,
@@ -322,11 +328,141 @@ export function freeProtection(
   return { state: "normal", upload: true, retryAfter: 0 } as const;
 }
 
+// Illustrative 30-day steady-DAU scenario. Stored bytes are a separate
+// retention assumption, not a conversion of billable D1 written rows.
+export function estimateDev27(dau: number, conservative = false) {
+  const base = estimateLifecycleCapacity(dau, conservative);
+  const cpuMsPerRequest = conservative ? 6 : 3;
+  const retainedBytesPerRecord = conservative ? 1024 : 512;
+  const retainedDailyMB =
+    ((base.initialRecords + base.recordedChanges) * retainedBytesPerRecord) /
+    1_000_000;
+  const storageEndMB = base.storageMB + 30 * retainedDailyMB;
+  const storageGBMonths = (base.storageMB + 15 * retainedDailyMB) / 1000;
+  const daily: Usage = {
+    requests: base.workerRequests,
+    cpuMs: base.workerRequests * cpuMsPerRequest,
+    reads: base.d1RowsRead,
+    writes: base.d1RowsWritten,
+    storageMB: storageEndMB,
+    maxDatabaseMB: storageEndMB,
+    databases: 1,
+    staticFiles: 342,
+    largestFileBytes: 259628,
+  };
+  const monthly = {
+    ...daily,
+    requests: daily.requests * 30,
+    cpuMs: daily.cpuMs * 30,
+    reads: daily.reads * 30,
+    writes: daily.writes * 30,
+  };
+  const free = Object.entries({
+    workerRequests: daily.requests,
+    d1RowsRead: daily.reads,
+    d1RowsWritten: daily.writes,
+    storageMB: daily.storageMB,
+  })
+    .filter(
+      ([key, value]) => value > freeLimits[key as keyof typeof freeLimits],
+    )
+    .map(([key]) => key);
+  const pages = dau * dev23Assumptions.pagesPerDau * 30;
+  const ads = [
+    {
+      name: "disabled",
+      eligibleFraction: 0,
+      fill: 0,
+      countryEcpm: { JP: 0, US: 0, other: 0 },
+    },
+    {
+      name: "low",
+      eligibleFraction: 0.25,
+      fill: 0.4,
+      countryEcpm: { JP: 0.3, US: 0.5, other: 0.1 },
+    },
+    {
+      name: "middle",
+      eligibleFraction: 0.4,
+      fill: 0.65,
+      countryEcpm: { JP: 1, US: 1.5, other: 0.3 },
+    },
+    {
+      name: "high",
+      eligibleFraction: 0.5,
+      fill: 0.85,
+      countryEcpm: { JP: 2, US: 3, other: 0.7 },
+    },
+  ].map((scenario) => {
+    const impressions = pages * scenario.eligibleFraction * scenario.fill;
+    const blendedEcpm =
+      0.3 * scenario.countryEcpm.JP +
+      0.2 * scenario.countryEcpm.US +
+      0.5 * scenario.countryEcpm.other;
+    return {
+      ...scenario,
+      impressions,
+      blendedEcpm,
+      grossUsd: (impressions / 1000) * blendedEcpm,
+    };
+  });
+  return {
+    ...base,
+    existingSyncUsers: base.syncUsers - base.firstSyncUsers,
+    publicationAndManagementRequests: assumptions.managementRequests,
+    localDiagnosticsRequests: 0,
+    daily,
+    monthly,
+    storageStartMB: base.storageMB,
+    retainedDailyMB,
+    storageEndMB,
+    storageGBMonths,
+    paidCost: paidCost(monthly, storageGBMonths),
+    paidSingleDatabaseFits: storageEndMB <= paid.d1.singleDatabaseMB,
+    freeExceeded: free,
+    ads,
+  };
+}
+
+export function maximumDev27Dau(conservative = false) {
+  let low = 0,
+    high = 1_000_001;
+  while (high - low > 1) {
+    const middle = Math.floor((low + high) / 2);
+    if (estimateDev27(middle, conservative).freeExceeded.length) high = middle;
+    else low = middle;
+  }
+  return {
+    maximum: low,
+    atMaximum: estimateDev27(low, conservative),
+    next: estimateDev27(high, conservative),
+  };
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  if (process.argv.includes("--dev26")) {
+  if (process.argv.includes("--operating-status")) {
+    console.log(JSON.stringify(configuredOperation(process.env), null, 2));
+  } else if (process.argv.includes("--dev27")) {
+    const sizes = [100, 1000, 2000, 5000, 10000, 50000, 100000, 1000000];
+    console.log(
+      JSON.stringify(
+        {
+          scope:
+            "illustrative USD estimates, 30 days, country mix JP 30%, US 20%, other 50%; advertisement disabled in reality",
+          assumptions: productionAssumptions,
+          base: sizes.map((dau) => estimateDev27(dau)),
+          conservative: sizes.map((dau) => estimateDev27(dau, true)),
+          baseBoundary: maximumDev27Dau(),
+          conservativeBoundary: maximumDev27Dau(true),
+        },
+        null,
+        2,
+      ),
+    );
+  } else if (process.argv.includes("--dev26")) {
     const sizes = [100, 1000, 2000, 5000, 10000, 100000];
     console.log(
       JSON.stringify(

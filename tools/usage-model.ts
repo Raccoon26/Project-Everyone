@@ -1,5 +1,6 @@
 import { pathToFileURL } from "node:url";
 import budget from "../infrastructure/free-budget.json" with { type: "json" };
+import { batchSize, pageSize } from "../infrastructure/sync/contracts.ts";
 
 const assumptions = {
   acceptedSyncsPerDau: 2,
@@ -164,11 +165,145 @@ export function assessStaticBudget(files: number, largestFileBytes: number) {
   };
 }
 
+export const productionAssumptions = {
+  loginFraction: 0.25,
+  syncFractionOfLoggedIn: 0.8,
+  initialFractionOfSyncUsers: 0.05,
+  initialRecordsPerAccount: 20,
+  managementReserve: 0.2,
+  packedSearchesPerDau: 1,
+  packedDetailsPerDau: 1,
+  extraSearchRequests: 29,
+  extraDetailRequests: 10,
+};
+
+export function estimateProductionCapacity(
+  dau: number,
+  conservative = false,
+  profile = productionAssumptions,
+) {
+  if (
+    !Number.isSafeInteger(dau) ||
+    dau < 0 ||
+    [
+      profile.loginFraction,
+      profile.syncFractionOfLoggedIn,
+      profile.initialFractionOfSyncUsers,
+      profile.managementReserve,
+    ].some((value) => !Number.isFinite(value) || value < 0 || value > 1) ||
+    [
+      profile.initialRecordsPerAccount,
+      profile.packedSearchesPerDau,
+      profile.packedDetailsPerDau,
+      profile.extraSearchRequests,
+      profile.extraDetailRequests,
+    ].some((value) => !Number.isSafeInteger(value) || value < 0)
+  )
+    throw new RangeError("Invalid production capacity assumptions");
+  const loggedIn = Math.ceil(dau * profile.loginFraction);
+  const syncUsers = Math.ceil(loggedIn * profile.syncFractionOfLoggedIn);
+  const firstSyncUsers = Math.ceil(
+    syncUsers * profile.initialFractionOfSyncUsers,
+  );
+  const recordedChanges =
+    syncUsers * assumptions.acceptedSyncsPerDau * assumptions.changesPerSync;
+  const initialRecords = firstSyncUsers * profile.initialRecordsPerAccount;
+  const sessions = syncUsers * assumptions.acceptedSyncsPerDau;
+  const firstPages =
+    firstSyncUsers *
+    (Math.ceil(profile.initialRecordsPerAccount / batchSize) +
+      Math.ceil(profile.initialRecordsPerAccount / pageSize));
+  const retries = Math.ceil(
+    (sessions + firstPages) * assumptions.conflictRetryFraction,
+  );
+  const auth = Math.ceil(loggedIn * assumptions.authRequestsPerDau);
+  const factor = conservative ? dev23Assumptions.conservativeD1Multiplier : 1;
+  const counted = {
+    workerRequests:
+      sessions +
+      firstPages +
+      retries +
+      auth +
+      Math.ceil(dau * dev23Assumptions.localeBootstrapPerDau) +
+      assumptions.managementRequests,
+    d1RowsRead:
+      ((sessions + firstPages + retries) * assumptions.readsPerSyncAttempt +
+        auth * assumptions.readsPerAuth +
+        assumptions.managementReads) *
+      factor,
+    d1RowsWritten:
+      ((recordedChanges + initialRecords) *
+        dev23Assumptions.miniflareWritesPerNewRecord +
+        auth * assumptions.writesPerAuth +
+        assumptions.managementWrites) *
+      factor,
+    storageMB:
+      (loggedIn *
+        assumptions.registeredAccountsPerDau *
+        assumptions.bytesPerRegisteredAccount +
+        assumptions.commonStorageBytes) /
+      1_000_000,
+  };
+  const staticRequests =
+    dau *
+    (dev23Assumptions.pagesPerDau * dev23Assumptions.staticRequestsPerPage +
+      profile.packedSearchesPerDau * profile.extraSearchRequests +
+      profile.packedDetailsPerDau * profile.extraDetailRequests);
+  const keys = Object.keys(freeLimits) as (keyof typeof freeLimits)[];
+  return {
+    dau,
+    guests: dau - loggedIn,
+    loggedIn,
+    syncUsers,
+    firstSyncUsers,
+    initialRecords,
+    recordedChanges,
+    firstPages,
+    retries,
+    ...counted,
+    staticRequests,
+    staticCacheMisses: Math.round(
+      staticRequests * (1 - dev23Assumptions.cacheHitFraction),
+    ),
+    diagnosticRemoteRequests: 0,
+    exceeded: keys.filter((key) => counted[key] > freeLimits[key]),
+    reserveReached: keys.filter(
+      (key) => counted[key] > freeLimits[key] * (1 - profile.managementReserve),
+    ),
+  };
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  if (process.argv.includes("--dev24")) {
+  if (process.argv.includes("--dev25")) {
+    const sizes = [100, 1000, 2000, 5000, 10000, 100000];
+    console.log(
+      JSON.stringify(
+        {
+          scope: "scenario estimates, not remote billing or CPU measurements",
+          limits: freeLimits,
+          profile: productionAssumptions,
+          legacyBoundary: maximumModeledDau(),
+          legacyConservativeBoundary: maximumModeledDau(true),
+          baseline: sizes.map((dau) => estimateProductionCapacity(dau)),
+          conservative: sizes.map((dau) =>
+            estimateProductionCapacity(dau, true),
+          ),
+          allLoggedIn: sizes.map((dau) =>
+            estimateProductionCapacity(dau, true, {
+              ...productionAssumptions,
+              loginFraction: 1,
+              syncFractionOfLoggedIn: 1,
+            }),
+          ),
+        },
+        null,
+        2,
+      ),
+    );
+  } else if (process.argv.includes("--dev24")) {
     const extra = Number(
       process.argv
         .find((arg) => arg.startsWith("--packed-extra="))

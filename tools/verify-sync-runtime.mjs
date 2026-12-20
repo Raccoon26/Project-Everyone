@@ -16,13 +16,25 @@ if (!app.startsWith(root + sep) || app === root)
   throw new Error(
     "PE_LOCAL_TOOLS must select installed local tools under this repository",
   );
-const state = join(app, "sync-miniflare");
+const state = resolve(
+  process.env.PE_LOCAL_STATE ?? join(app, "sync-miniflare"),
+);
+if (!state.startsWith(root + sep))
+  throw new Error("Use a local runtime under this repository");
+const productionRehearsal = process.env.PE_PRODUCTION_REHEARSAL === "1";
 await mkdir(state, { recursive: true });
 const require = createRequire(join(app, "package.json"));
 const { build } = require("esbuild");
 const { Miniflare } = require("miniflare");
 const worker = await build({
-  entryPoints: [join(root, "infrastructure/sync/worker.ts")],
+  entryPoints: [
+    join(
+      root,
+      productionRehearsal
+        ? "infrastructure/production-worker.ts"
+        : "infrastructure/sync/worker.ts",
+    ),
+  ],
   bundle: true,
   format: "esm",
   target: "es2024",
@@ -32,7 +44,7 @@ const worker = await build({
 const origin = "https://sync-review.example";
 const emulator = new Miniflare({
   host: "127.0.0.1",
-  cf: false,
+  cf: productionRehearsal ? { country: "JP" } : false,
   resourcePersistencePath: state,
   resourceTmpPath: state,
   telemetry: { enabled: false },
@@ -55,6 +67,7 @@ const emulator = new Miniflare({
             value: projectCloudflareAccountId,
           },
           SYNC_ENABLED: { type: "text", value: "1" },
+          LOCALE_ENABLED: { type: "text", value: "1" },
           GOOGLE_CLIENT_ID: {
             type: "text",
             value: "dev14-review.apps.googleusercontent.com",
@@ -66,6 +79,17 @@ const emulator = new Miniflare({
   ],
 });
 try {
+  if (productionRehearsal) {
+    const locale = await emulator.dispatchFetch(
+      origin + "/api/locale-bootstrap",
+    );
+    assert.equal(locale.status, 200);
+    assert.deepEqual(await locale.json(), { country: "JP" });
+    assert.equal(
+      (await emulator.dispatchFetch(origin + "/api/unknown")).status,
+      404,
+    );
+  }
   const db = await emulator.getD1Database("DB", "dev14-review");
   await db.exec(
     "CREATE TABLE IF NOT EXISTS local_migrations(name TEXT PRIMARY KEY)",
@@ -190,6 +214,7 @@ try {
   console.log(
     JSON.stringify({
       localWorker: "Miniflare/workerd",
+      productionRehearsal,
       records: 1000,
       initial,
       paging,

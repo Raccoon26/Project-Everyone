@@ -8,6 +8,7 @@ import type {
   Session,
 } from "../../../../packages/assessment-engine/src/contracts.ts";
 import { diagnostic } from "../beta/diagnostics.ts";
+import { checkPackedReview } from "./packed-client.ts";
 import {
   gradingEvaluator as evaluator,
   keyText,
@@ -101,7 +102,8 @@ export function initGrading(root: HTMLElement, options: Options) {
     element.addEventListener("click", click);
     return element;
   }
-  function file(locator: Locator) {
+  async function file(locator: Locator) {
+    await checkPackedReview();
     const key = locator.path + "@" + locator.sha256;
     if (!files.has(key)) {
       files.set(
@@ -246,6 +248,7 @@ export function initGrading(root: HTMLElement, options: Options) {
       reason: "asset-unavailable",
     };
     try {
+      await checkPackedReview();
       const { evaluate } =
         await import("../../../../packages/assessment-engine/src/grading/evaluate.ts");
       if (item.kind === "generated") {

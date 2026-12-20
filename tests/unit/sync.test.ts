@@ -146,6 +146,38 @@ async function upload(
 }
 
 describe("DEV-14 local D1 sync contract", () => {
+  it("keeps an interrupted upload retryable across operational read-only and rate limits", async () => {
+    const context = setup();
+    const owner = await member(context, "readiness-synthetic");
+    const first = note();
+    await upload(context, owner, change(first));
+    const pending = change(note(first.id, "Pending local edit", 2), 1);
+    const requestFor = () =>
+      new Request(origin + syncPath + "push", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ version: 1, confirm: true, events: [pending] }),
+      });
+    const readOnly = syncApi(context.db, undefined, { readOnly: true });
+    const stopped = await readOnly(requestFor(), owner);
+    expect(stopped.status).toBe(503);
+    expect(stopped.headers.get("Retry-After")).toBe("120");
+    const rate = syncApi(context.db, undefined, { rate: async () => false });
+    const limited = await rate(requestFor(), owner);
+    expect(limited.status).toBe(429);
+    expect(limited.headers.get("Retry-After")).toBe("60");
+    const current = await pull(context.db, owner, 0);
+    expect(current.records[0]?.record).toMatchObject({
+      body: first.body,
+      revision: 1,
+    });
+    const recovered = await upload(context, owner, pending);
+    expect(recovered[0]?.status).toBe("applied");
+    expect((await upload(context, owner, pending))[0]?.duplicate).toBe(true);
+    expect((await pull(context.db, owner, 0)).records[0]?.record).toMatchObject(
+      { body: "Pending local edit", revision: 2 },
+    );
+  });
   it("applies both migrations and uses the account/cursor index for keyset pages", () => {
     const local = setup();
     expect(

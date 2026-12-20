@@ -1,5 +1,13 @@
 import { diagnostic } from "../beta/diagnostics.ts";
-import { reviewAsset, packedReview } from "../assessment/packed-client.ts";
+import {
+  PackedReleaseChanged,
+  type PackedRead,
+} from "../../../../packages/content-schema/src/packed-assets.ts";
+import {
+  reviewAsset,
+  packedReview,
+  withPackedReview,
+} from "../assessment/packed-client.ts";
 import {
   assetRoot,
   byteLimit,
@@ -21,7 +29,12 @@ type Downloads = {
   unavailable: number;
 };
 
-async function bytes(path: string, maximum: number, saved = false) {
+async function bytes(
+  path: string,
+  maximum: number,
+  saved = false,
+  scopedRead?: PackedRead,
+) {
   if (
     !/^\/search-data\/(?:catalog|[a-f0-9]{64}|pack-[a-f0-9]{24}-[a-f0-9]{24})\.json$/u.test(
       path,
@@ -37,7 +50,7 @@ async function bytes(path: string, maximum: number, saved = false) {
   const response =
     saved && !packedReview()
       ? await fetch(path + "?saved=1", options)
-      : await reviewAsset(path, maximum, options);
+      : await reviewAsset(path, maximum, options, scopedRead);
   if (
     !response.ok ||
     !response.body ||
@@ -62,10 +75,10 @@ async function bytes(path: string, maximum: number, saved = false) {
   return payload.subarray(0, length);
 }
 
-async function pointer(path: string, saved = false) {
+async function pointer(path: string, saved = false, scopedRead?: PackedRead) {
   return JSON.parse(
     new TextDecoder("utf-8", { fatal: true }).decode(
-      await bytes(path, 8192, saved),
+      await bytes(path, 8192, saved, scopedRead),
     ),
   ) as unknown;
 }
@@ -127,9 +140,9 @@ function init(root: HTMLDetailsElement) {
   let running: AbortController | undefined;
   let delay: ReturnType<typeof setTimeout> | undefined;
   let selectedPage = 1;
-  const openCatalog = () =>
-    (online ??= pointer(assetRoot + "catalog.json")
-      .then((input) => readCatalog(input, onlineRead, mode))
+  const openCatalog = (scopedRead?: PackedRead, read = onlineRead) =>
+    (online ??= pointer(assetRoot + "catalog.json", false, scopedRead)
+      .then((input) => readCatalog(input, read, mode))
       .catch((error) => {
         online = undefined;
         throw error;
@@ -302,55 +315,64 @@ function init(root: HTMLDetailsElement) {
     let missing = 0,
       outdated = false;
     try {
-      if (!saved) {
-        try {
-          manifests = [await openCatalog()];
-        } catch (error) {
-          if (!navigator.serviceWorker?.controller) throw error;
-          saved = true;
-        }
-      }
-      if (saved) {
-        const cached = await downloads(signal);
-        missing = cached.unavailable;
-        for (const entry of cached.downloads) {
-          signal.throwIfAborted();
+      const match = await withPackedReview(async (scopedRead) => {
+        const activeRead = scopedRead
+          ? searchCache(
+              (path, count) => bytes(path, count, false, scopedRead),
+              4 * 1024 * 1024,
+            )
+          : onlineRead;
+        if (!saved) {
           try {
-            manifests.push(
-              await readCatalog(
-                await pointer(entry.path, true),
-                savedRead,
-                mode,
-              ),
-            );
-            outdated ||= entry.outdated;
-          } catch {
-            missing++;
+            manifests = [await openCatalog(scopedRead, activeRead)];
+          } catch (error) {
+            if (!navigator.serviceWorker?.controller) throw error;
+            saved = true;
           }
         }
-        // A query only uses one release. Preserve older downloads independently of the network.
-        const current = manifests.at(0)?.release;
-        const mixed = manifests.filter(
-          (item) => item.release !== current,
-        ).length;
-        missing += mixed;
-        if (mixed)
-          manifests = manifests.filter((item) => item.release === current);
-      }
-      signal.throwIfAborted();
-      const read = saved ? savedRead : onlineRead;
-      let match = await search(manifests, query, read, {
-        signal,
-        tolerateMissing: saved,
-      });
-      if (query.page > match.pages) {
-        query = { ...query, page: match.pages };
-        match = await search(manifests, query, read, {
+        if (saved) {
+          const cached = await downloads(signal);
+          missing = cached.unavailable;
+          for (const entry of cached.downloads) {
+            signal.throwIfAborted();
+            try {
+              manifests.push(
+                await readCatalog(
+                  await pointer(entry.path, true),
+                  savedRead,
+                  mode,
+                ),
+              );
+              outdated ||= entry.outdated;
+            } catch {
+              missing++;
+            }
+          }
+          // A query only uses one release. Preserve older downloads independently of the network.
+          const current = manifests.at(0)?.release;
+          const mixed = manifests.filter(
+            (item) => item.release !== current,
+          ).length;
+          missing += mixed;
+          if (mixed)
+            manifests = manifests.filter((item) => item.release === current);
+        }
+        signal.throwIfAborted();
+        const read = saved ? savedRead : activeRead;
+        let match = await search(manifests, query, read, {
           signal,
           tolerateMissing: saved,
         });
-        history.replaceState(null, "", address(query));
-      }
+        if (query.page > match.pages) {
+          query = { ...query, page: match.pages };
+          match = await search(manifests, query, read, {
+            signal,
+            tolerateMissing: saved,
+          });
+          history.replaceState(null, "", address(query));
+        }
+        return match;
+      });
       signal.throwIfAborted();
       selectedPage = query.page;
       options(manifests, query);
@@ -364,10 +386,13 @@ function init(root: HTMLDetailsElement) {
       ]
         .filter(Boolean)
         .join(" ");
-    } catch {
+    } catch (error) {
       if (!signal.aborted) {
         diagnostic("search", "unavailable");
-        status.textContent = t.unavailable!;
+        status.textContent =
+          error instanceof PackedReleaseChanged
+            ? (root.dataset.releaseChanged ?? t.unavailable!)
+            : t.unavailable!;
         list.replaceChildren();
         pages.hidden = true;
       }

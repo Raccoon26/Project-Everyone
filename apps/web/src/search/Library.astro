@@ -18,6 +18,7 @@ const typed = new Set(["topic", "course", "unit", "curriculum", "exam"]);
   data-prefix={href("/")}
   data-channel={__LEARNING_REVIEW__ ? "test" : "public"}
   data-search-text={JSON.stringify(labels)}
+  data-release-changed={t("invalidIndex")}
 >
   <summary>{labels.title}</summary>
   <p>{labels.prompt}</p>

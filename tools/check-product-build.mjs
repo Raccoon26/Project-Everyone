@@ -1,28 +1,13 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
 import { productRoot } from "./design-review-server.mjs";
-import { assessStaticBudget } from "./usage-model.ts";
+import { inventoryArtifact } from "./production-artifact.ts";
 
-const emitted = readdirSync(productRoot, {
-  withFileTypes: true,
-  recursive: true,
-})
-  .filter((entry) => entry.isFile())
-  .map((entry) =>
-    relative(productRoot, join(entry.parentPath, entry.name))
-      .split(sep)
-      .join("/"),
-  );
-const assetBudget = assessStaticBudget(
-  emitted.length,
-  emitted.reduce(
-    (largest, file) =>
-      Math.max(largest, statSync(join(productRoot, file)).size),
-    0,
-  ),
-);
+const artifact = await inventoryArtifact(productRoot);
+const emitted = artifact.files.map(({ path }) => path);
+const assetBudget = artifact.budget;
 assert(
   assetBudget.fits,
   "Public build exceeds the recorded Cloudflare Free static asset limits: " +
@@ -186,4 +171,7 @@ for (const [path, html] of documents) {
 }
 console.log(
   `Public build: ${pages.length} HTML pages, ${emitted.length} files, ${links} local link/resource/action references checked`,
+);
+console.log(
+  `Static artifact: ${artifact.totalBytes} bytes, SHA-256 ${artifact.digest}`,
 );

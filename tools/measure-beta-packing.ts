@@ -49,6 +49,16 @@ const pathOf = (root: string, file: string) =>
     .join("/")
     .replace(/\/index\.html$/u, "/");
 const decode = (line: string) => JSON.parse(line);
+const targetArgument = process.argv.find((value) =>
+  value.startsWith("--target="),
+);
+const packingOptions = targetArgument
+  ? {
+      targetBytes: Number(targetArgument.split("=")[1]),
+      separateFamilies: true,
+    }
+  : {};
+const reviewDigits = process.argv.includes("--prefix=2") ? 2 : 1;
 if (process.argv.includes("--plan")) {
   const previous = await inside(process.argv[3] ?? ".git/dev23-runtime");
   const searchLog = (await readFile(join(previous, "search-all.jsonl"), "utf8"))
@@ -125,12 +135,13 @@ if (process.argv.includes("--plan")) {
     }
   }
   const shellFiles = (await list(productRoot)).length;
-  const result = await estimatePacking(entries);
+  const result = await estimatePacking(entries, 2, packingOptions);
   console.log(
     JSON.stringify({
       scope:
         "sizing from DEV-23 measured existing assets; no regenerated maximum dataset; omitted unbuilt detail/feedback/media",
       shellFiles,
+      packingOptions,
       ...result,
       totalFiles: shellFiles + result.packedFiles,
       budget: assessStaticBudget(
@@ -170,7 +181,13 @@ if (process.argv.includes("--plan")) {
   );
   const shellFiles = files.length - packed.length;
   const start = performance.now();
-  const first = await stagePacked(root, "beta-review-initial", assets, 1);
+  const first = await stagePacked(
+    root,
+    "beta-review-initial",
+    assets,
+    reviewDigits,
+    packingOptions,
+  );
   const initial = await activatePacked(root, first, [], shellFiles);
   const firstObjects = new Set(await readdir(join(root, "objects")));
   const actualSource =
@@ -186,7 +203,8 @@ if (process.argv.includes("--plan")) {
     root,
     "beta-review-update",
     [...assets, extra],
-    1,
+    reviewDigits,
+    packingOptions,
   );
   const changed = (await readdir(join(root, "objects"))).filter(
     (file) => !firstObjects.has(file),
@@ -217,6 +235,8 @@ if (process.argv.includes("--plan")) {
       scope:
         "actual isolated grading review packed candidate; online common question/search client",
       root,
+      packingOptions,
+      prefixDigits: reviewDigits,
       originalAssets: assets.length,
       shellFiles,
       initial: {
@@ -411,6 +431,54 @@ if (process.argv.includes("--plan")) {
             errors: 0,
           }),
         );
+      }
+    }
+    if (targetArgument) {
+      const context = await browser.newContext();
+      const page = await context.newPage();
+      try {
+        await page.goto(
+          origin + "/en/search/?library=1&sq=two+fractions&s-kind=question",
+        );
+        const link = page
+          .locator("[data-library-list]")
+          .getByRole("link", { name: "Two fractions", exact: true });
+        await link.waitFor();
+        const next = await stagePacked(
+          root,
+          "readiness-live",
+          assets,
+          reviewDigits,
+          packingOptions,
+        );
+        await activatePacked(root, next, [], shellFiles);
+        const start = performance.now();
+        await page.locator("[data-library-form] button[type=submit]").click();
+        await link.waitFor({ state: "hidden" });
+        await page
+          .locator('[data-library-results][aria-busy="false"]')
+          .waitFor({ state: "attached" });
+        await page
+          .locator("[data-library-status]")
+          .filter({ hasText: /Reload/u })
+          .waitFor();
+        const detectionMs = performance.now() - start;
+        const reloadStart = performance.now();
+        await page.reload();
+        await link.waitFor();
+        console.log(
+          JSON.stringify({
+            releaseDetection: true,
+            detectionMs,
+            recoveryMs: performance.now() - reloadStart,
+            previous: first.release,
+            current: next.release,
+            scope:
+              "isolated live browser rejects a changed manifest then reloads the active release",
+          }),
+        );
+      } finally {
+        await context.close();
       }
     }
   } finally {

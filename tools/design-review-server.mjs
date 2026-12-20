@@ -78,8 +78,7 @@ export function createReviewServer(root = reviewRoot, packedRoot) {
   const noindex = root === learningReviewRoot || bankReview;
   const accountReview = root === gradingReviewRoot;
   let account;
-  let packedVersion;
-  let packedVisible;
+  let packedSelection;
   const server = createServer(async (request, response) => {
     const requestPath = new URL(request.url ?? "/", "http://127.0.0.1")
       .pathname;
@@ -102,13 +101,22 @@ export function createReviewServer(root = reviewRoot, packedRoot) {
         );
         const active = await readFile(resolve(selected, "active.json"));
         const version = active.toString("utf8");
-        if (packedVersion !== version) {
-          packedVisible = await activePackedObjects(selected, active);
-          packedVersion = version;
+        if (packedSelection?.version !== version)
+          packedSelection = {
+            version,
+            visible: activePackedObjects(selected, active),
+          };
+        const selection = packedSelection;
+        let visible;
+        try {
+          visible = await selection.visible;
+        } catch (error) {
+          if (packedSelection === selection) packedSelection = undefined;
+          throw error;
         }
         if (
           requestPath.includes("/objects/") &&
-          !packedVisible.has(requestPath.split("/").at(-1).slice(0, -4))
+          !visible.has(requestPath.split("/").at(-1).slice(0, -4))
         )
           throw new Error("Inactive packed object");
         const checked = await realpath(file);
@@ -117,6 +125,8 @@ export function createReviewServer(root = reviewRoot, packedRoot) {
         const body = requestPath.endsWith("active.json")
           ? active
           : await readFile(checked);
+        if (!(await readFile(resolve(selected, "active.json"))).equals(active))
+          throw new Error("Packed release changed during request");
         response
           .writeHead(200, {
             "Content-Type": requestPath.endsWith(".json")

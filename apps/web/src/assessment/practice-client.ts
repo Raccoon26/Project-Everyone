@@ -1,4 +1,5 @@
 import { diagnostic } from "../beta/diagnostics.ts";
+import { checkPackedReview } from "./packed-client.ts";
 import {
   bankBytes,
   bankData as data,
@@ -481,6 +482,7 @@ async function init(root: HTMLElement) {
     review.disabled = true;
     confirm.hidden = true;
     const item = items[position]!;
+    await checkPackedReview();
     const exact = activeSession.entries[position]!;
     const pane = create("div");
     let loaded: Prompt;

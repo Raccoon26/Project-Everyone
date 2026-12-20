@@ -6,6 +6,7 @@ import { PackedReader } from "../packages/content-schema/src/packed-assets.ts";
 import { sha256 } from "../packages/content-schema/src/canonical.ts";
 import { isolatedPlan } from "./prepare-isolated-validation.ts";
 import { reserveRemoteRun } from "./isolation-budget.ts";
+import { budgetedFetch, createIsolationGateway } from "./isolation-gateway.ts";
 
 const origin = process.env.PE_ISOLATED_ORIGIN ?? "";
 const url = new URL(origin);
@@ -15,7 +16,7 @@ assert(
     url.hostname.startsWith(isolatedPlan.worker + ".") &&
     /^[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/u.test(url.hostname),
 );
-const runtime = new URL("../.git/dev26-runtime/", import.meta.url);
+const runtime = new URL("../.git/dev27-runtime/", import.meta.url);
 const credentials = JSON.parse(
   await readFile(new URL("isolated-credentials.json", runtime), "utf8"),
 );
@@ -23,23 +24,31 @@ const preparation = JSON.parse(
   await readFile(new URL("review-prep.log", runtime), "utf8"),
 );
 assert(credentials.expires > Date.now());
-const budget = await reserveRemoteRun(
-  fileURLToPath(new URL("remote-budget.json", runtime)),
+const run = reserveRemoteRun(
+  fileURLToPath(new URL("remote-budget.sqlite", runtime)),
   origin,
-  200,
+  260,
 );
 let requests = 0,
-  external = 0;
+  external = 0,
+  directBytes = 0;
+const cacheStatuses = new Map();
 const request = async (path) => {
   assert(
     path.startsWith("/packed-assets/") &&
       new URL(origin + path).origin === origin,
   );
-  assert(++requests <= budget);
-  return globalThis.fetch(origin + path, {
+  requests++;
+  const result = await budgetedFetch(run, origin, path, "poll", {
     headers: { Authorization: credentials.authorization },
-    redirect: "manual",
-    signal: globalThis.AbortSignal.timeout(10000),
+  });
+  const status = result.headers.get("CF-Cache-Status") ?? "absent";
+  cacheStatuses.set(status, (cacheStatuses.get(status) ?? 0) + 1);
+  const body = await result.arrayBuffer();
+  directBytes += body.byteLength;
+  return new globalThis.Response(body, {
+    status: result.status,
+    headers: result.headers,
   });
 };
 const pointer = async () => {
@@ -50,7 +59,7 @@ const pointer = async () => {
 };
 async function waitForRelease(release, withdrawn = false) {
   const start = performance.now();
-  for (let i = 0; i < 25; i++) {
+  for (let i = 0; i < 32; i++) {
     const value = await pointer();
     if (
       value.release === release &&
@@ -68,19 +77,20 @@ const reader = () =>
     return new Uint8Array(await r.arrayBuffer());
   }, true);
 const browser = await chromium.launch();
+let gateway,
+  passed = false;
 try {
+  gateway = await createIsolationGateway(
+    run,
+    origin,
+    credentials.authorization,
+  );
   const context = await browser.newContext({
     serviceWorkers: "block",
-    httpCredentials: { username: "review", password: credentials.password },
-    extraHTTPHeaders: { Authorization: credentials.authorization },
   });
   await context.route("**/*", async (route) => {
-    if (new URL(route.request().url()).origin !== origin) {
+    if (new URL(route.request().url()).origin !== gateway.origin) {
       external++;
-      await route.abort();
-      return;
-    }
-    if (++requests > budget) {
       await route.abort();
       return;
     }
@@ -88,9 +98,9 @@ try {
   });
   const page = await context.newPage();
   const initial = await pointer();
-  assert.equal(initial.release, "dev26-initial");
+  assert.equal(initial.release, "dev27-initial");
   await page.goto(
-    origin + "/en/search/?library=1&sq=two+fractions&s-kind=question",
+    gateway.origin + "/en/search/?library=1&sq=two+fractions&s-kind=question",
   );
   const link = page
     .locator("[data-library-list]")
@@ -100,7 +110,7 @@ try {
     new URL("release-ready.json", runtime),
     JSON.stringify({ ready: true, at: new Date().toISOString() }),
   );
-  const update = await waitForRelease("dev26-update");
+  const update = await waitForRelease("dev27-update");
   const added = await reader().get(preparation.extraPath, 512 * 1024);
   assert.equal(sha256(added), preparation.revoked);
   const staleStart = performance.now();
@@ -127,7 +137,7 @@ try {
       reloadMs,
     }),
   );
-  const rollback = await waitForRelease("dev26-initial", true);
+  const rollback = await waitForRelease("dev27-initial", true);
   const inactive = await request(
     "/packed-assets/objects/" + update.value.manifest.sha256 + ".bin",
   );
@@ -143,11 +153,18 @@ try {
       rollbackObservedMs: rollback.elapsedMs,
       withdrawn: true,
       inactiveStatus: inactive.status,
-      requests,
+      requests: requests + gateway.stats().requests,
+      bodyBytes: directBytes + gateway.stats().bytes,
+      cacheStatuses: Object.fromEntries(cacheStatuses),
       external,
       errors: 0,
     }),
   );
+  assert.equal(external, 0);
+  assert.equal(gateway.stats().errors, 0);
+  passed = true;
 } finally {
   await browser.close();
+  if (gateway) await gateway.close();
+  run.finish(passed);
 }

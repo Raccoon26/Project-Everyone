@@ -4,8 +4,12 @@ import { projectCloudflareAccountId } from "../../tools/cloudflare-account.ts";
 import { d1Accounts, purgeClosedAccount } from "./account-repository.ts";
 import { syncApi } from "./api.ts";
 import { metered, type Database, type Usage } from "./db.ts";
+import {
+  configuredOperation,
+  type OperatingEnvironment,
+} from "../operations.ts";
 
-type Environment = {
+type Environment = OperatingEnvironment & {
   DB: Database;
   PUBLIC_ORIGIN?: string;
   SYNC_ENABLED?: string;
@@ -45,6 +49,7 @@ export default {
       conflicts: 0,
     };
     const db = metered(env.DB, env.SYNC_METRICS ? usage : undefined);
+    const operation = configuredOperation(env);
     try {
       const endpoint = createAccountService(
         env.PUBLIC_ORIGIN!,
@@ -56,7 +61,11 @@ export default {
               rate: async (key) =>
                 (await env.SYNC_RATE!.limit({ key })).success,
             }),
-            readOnly: env.SYNC_READ_ONLY === "1",
+            readOnly:
+              env.SYNC_READ_ONLY === "1" ||
+              (!operation.upload && operation.state !== "slow"),
+            deferWritesSeconds:
+              operation.state === "slow" ? operation.retryAfter : undefined,
           }),
         },
       );

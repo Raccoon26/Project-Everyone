@@ -28,3 +28,15 @@
 ## 정리 및 복구
 
 운영 경로 삭제 전 마지막 지표와 D1 크기를 기록하고 정확한 생성 ID·계정과 대조한다. 승인된 신규 Worker를 삭제하여 주소를 제거한 후 신규 D1만 삭제한다. 목록을 다시 조회하여 이전 상태를 확인한다. 원고·편집실 DB 및 실제 사용자 데이터에 대한 삭제 권한은 이 검증에 포함되지 않는다. 운영 장애에 대한 실제 서비스 복구는 완료된 로컬 회귀와 구분한다. [운영 대응](production-readiness.md).
+
+## DEV-27 요청 원장과 실증
+
+신규 승인에 따라 Worker `project-everyone-dev27-validation`과 D1 `project-everyone-dev27-validation-db`를 지정했다. 검증 예산 Worker 4,000건, D1 읽기 50,000행·쓰기 5,000행이며 80% 예약 한도를 지킨다. Free/Paid와 무관하게 동일 시험 승인 예산을 적용한다. 승인된 account와 정확한 신규 origin을 재확인한다. 준비 도구는 `.git/dev27-runtime`의 새로운 후보를 생성하며 다른 검증 단계의 이전 자원을 재사용하지 않는다.
+
+`node tools/isolation-ledger.ts init`은 같은 폴더에 SQLite 원장을 독점 생성한다. 이전 원장을 덮어쓸 수 없다. 운영자가 5분 내 정확한 script 사용량과 계정 D1 사용량을 읽고 네 환경 변수에 설정한 뒤 `observe`, 단계별 고유 `PE_ISOLATION_STAGE`와 실제 도구를 실행한다. `status`는 누적 예약·관측 및 단계별 성공/실패, HTTP 상태·요청 유형 집계를 보여 준다. `stop`은 이후 실행을 영구 차단한다. 각 예약은 고유한 실행 소유권과 3배 요청 예약, 20% 예비분을 유지하며 프로세스가 중단된 예약도 소진 처리한다. 새 실행은 기존 관측 요청·행 수에 공급자 지표가 따라잡을 때까지 기다린다. 데이터 손상·시계 역행·단계 만료·중복·키 불일치·초과 시 거절한다. SQLite의 잠금과 원장 무결성 검사는 신뢰되는 로컬 파일 보존을 전제로 한다.
+
+[`isolation-gateway.ts`](../tools/isolation-gateway.ts)는 새 로컬 loopback origin을 열고 모든 브라우저 하위 리소스, API, 서비스 워커와 HTTP 리다이렉트의 요청을 송신 전에 같은 원장에 기록한다. 교차 origin 및 임의 메서드를 거부한다. 인증 정보는 게이트웨이에서만 전달하고 브라우저에 저장하지 않는다. 원격 표본·동기화·발행 폴링 역시 `budgetedFetch`를 사용한다. 수동 재시도를 새 단계로 예약하며 기존 요청의 결과는 보존한다. 로컬 실제 Chromium에서 자동 리소스·서비스 워커·리다이렉트 반복 12건을 허용하고 13번째 송신을 차단했다. [`단위 검사`](../tests/unit/isolation-ledger.test.ts) · [`브라우저 보호 검사`](../tools/verify-isolation-browser-guard.mjs).
+
+공급자 집계는 시차·적응형 추정이 있는 별도 관측치다. 외부 접속, 호스트 내부 동작 및 원장 밖에서 이뤄진 요청까지 완전한 실시간 절대 상한으로 보장할 수 없다. 실제 공급자 지표가 따라잡지 못하거나 지표를 못 얻는 경우 새 단계는 중단한다. 검증 종료 전 및 삭제 후 지연 집계를 확인한다. 격리 Worker 전체 응답은 private/no-store이며 Cloudflare 내부 자산 캐시 HIT/MISS와 브라우저 공개 오프라인 저장을 구분한다.
+
+실제 Google 검증은 새 테스트 클라이언트와 `openid` 범위, 승인된 현재 테스트 계정 및 격리 콜백만 사용하며 합성 세션과 동시에 활성화하지 않는다. 실제 Google 사용자 데이터 정책의 동의는 사용자가 수행한다. [Google OIDC 계약](https://developers.google.com/identity/openid-connect/openid-connect). 환경 설정 없음, 기한 만료 또는 실제 인증 구성 불일치 상태는 차단한다.

@@ -217,3 +217,10 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 1–8 · [계정·Free 구독·자원 구성과 실제 정적 무결성](dev-26-report.md) · [격리 Worker 및 보안 경계](../infrastructure/isolated-worker.ts) · [직접 업로드 준비](../tools/prepare-isolated-validation.ts).
 - 9–12, 17–18 · [실제 원격 계측과 남은 발행 검증](dev-26-report.md) · [시험 묶음 준비](../tools/prepare-isolated-review.ts) · [누적 요청 예산](../tools/isolation-budget.ts) · [무료 운영 보호 모형](../tools/usage-model.ts).
 - 13–16, 19–25 · [격리 승인·합성 세션·개인정보·정리](isolated-production.md) · [실측 및 출시 게이트](dev-26-report.md).
+
+## DEV-27 운영 검증과 Free/Paid 확장
+
+- 4–5, 9–11, 18, 22 · [운영 프로필·공식 요금·비용·전환](operations-profiles.md) · [운영 정책 검사](../tests/unit/operations.test.ts) · [계산 도구](../tools/usage-model.ts).
+- 6–8, 12–14, 23–25 · [격리 원장과 절차](isolated-production.md) · [원자적 예약 검사](../tests/unit/isolation-ledger.test.ts) · [실제 브라우저 요청 보호](../tools/verify-isolation-browser-guard.mjs).
+- 15–17 · [정적 및 합성 동기화 실증 도구](../tools/verify-isolated-remote.ts) · [검색·문제·오프라인](../tools/measure-isolated-browser.mjs) · [갱신·철회·롤백](../tools/verify-isolated-release.mjs).
+- 19–21, 26–29 · [DEV-27 검증 결과](dev-27-report.md) · [운영 승인 계약](production-readiness.md).

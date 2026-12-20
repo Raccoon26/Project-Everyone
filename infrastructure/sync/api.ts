@@ -18,6 +18,7 @@ export function syncApi(
   options: {
     rate?: (owner: string) => Promise<boolean>;
     readOnly?: boolean;
+    deferWritesSeconds?: number;
     quota?: number;
   } = {},
 ) {
@@ -48,6 +49,12 @@ export function syncApi(
           503,
           { error: "unavailable" },
           { "Retry-After": "120" },
+        );
+      if (route === "push" && options.deferWritesSeconds)
+        return response(
+          503,
+          { error: "unavailable" },
+          { "Retry-After": String(options.deferWritesSeconds) },
         );
       const allowed = options.rate
         ? await options.rate(owner.account)

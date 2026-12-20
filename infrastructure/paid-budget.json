@@ -1,0 +1,38 @@
+{
+  "checkedOn": "2026-12-21",
+  "workers": {
+    "monthlyBaseUsd": 5,
+    "includedRequests": 10000000,
+    "includedCpuMs": 30000000,
+    "requestUsdPerMillion": 0.3,
+    "cpuUsdPerMillionMs": 0.02,
+    "cpuMsPerInvocation": 300000,
+    "defaultCpuMsPerInvocation": 30000,
+    "memoryMB": 128,
+    "subrequestsPerInvocation": 10000,
+    "workersPerAccount": 500
+  },
+  "d1": {
+    "includedReads": 25000000000,
+    "includedWrites": 50000000,
+    "includedStorageGB": 5,
+    "readUsdPerMillion": 0.001,
+    "writeUsdPerMillion": 1,
+    "storageUsdPerGBMonth": 0.75,
+    "includedDatabases": 100000,
+    "additionalDatabaseUsdPerMonth": 0.1,
+    "maxDatabases": 1000000,
+    "singleDatabaseMB": 10000,
+    "accountStorageMB": 1000000,
+    "timeTravelDays": 30,
+    "queriesPerInvocation": 1000
+  },
+  "staticAssets": { "filesPerDeployment": 100000, "fileBytes": 26214400 },
+  "sources": [
+    "https://developers.cloudflare.com/workers/platform/pricing/",
+    "https://developers.cloudflare.com/workers/platform/limits/",
+    "https://developers.cloudflare.com/d1/platform/pricing/",
+    "https://developers.cloudflare.com/d1/platform/limits/",
+    "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/"
+  ]
+}

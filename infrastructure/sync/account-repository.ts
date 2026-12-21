@@ -1,13 +1,17 @@
 import type { Receipt } from "../account/contracts.ts";
 import type { AccountStore, Flow, Session } from "../account/store.ts";
 import { first, type Database } from "./db.ts";
+import {
+  DeletionJournalUnavailable,
+  recordDeletion,
+} from "./deletion-journal.ts";
 
 const sessionFields =
   "account,csrf,expires,idle_until AS idleUntil,fresh_until AS freshUntil";
 const freshSession = `SELECT 1 FROM pe_sessions
  WHERE account=? AND key=? AND expires>? AND idle_until>? AND fresh_until>?`;
 
-export function d1Accounts(db: Database): AccountStore {
+export function d1Accounts(db: Database, journal?: Database): AccountStore {
   return {
     consumeFlow: (key, oldest) =>
       first<Flow>(
@@ -203,7 +207,17 @@ export function d1Accounts(db: Database): AccountStore {
             .bind(account, account, now),
         ),
       ]);
-      return Boolean(result[0]?.results[0]);
+      const closed = Boolean(result[0]?.results[0]);
+      if (closed && journal) {
+        try {
+          await recordDeletion(journal, account, now);
+        } catch {
+          // The account is closed, but deletion cannot be acknowledged until
+          // its independent journal is durable. Scheduled cleanup retries it.
+          throw new DeletionJournalUnavailable();
+        }
+      }
+      return closed;
     },
     async receipts(account) {
       return (
@@ -331,16 +345,17 @@ export async function purgeClosedAccount(
   db: Database,
   now: number,
   account?: string,
+  journal?: Database,
 ) {
-  const target = await first<{ id: string }>(
+  const target = await first<{ id: string; deleted_at: number }>(
     account
       ? db
           .prepare(
-            "SELECT id FROM pe_accounts WHERE id=? AND deleted_at IS NOT NULL",
+            "SELECT id,deleted_at FROM pe_accounts WHERE id=? AND deleted_at IS NOT NULL",
           )
           .bind(account)
       : db.prepare(
-          "SELECT id FROM pe_accounts WHERE deleted_at IS NOT NULL ORDER BY deleted_at LIMIT 1",
+          "SELECT id,deleted_at FROM pe_accounts WHERE deleted_at IS NOT NULL ORDER BY deleted_at LIMIT 1",
         ),
   );
   const lifecycle = account
@@ -374,6 +389,8 @@ export async function purgeClosedAccount(
     return false;
   }
   const a = target.id;
+  // Never discard the last local tombstone until the separate journal is durable.
+  if (journal) await recordDeletion(journal, a, target.deleted_at);
   await db.batch([
     ...lifecycle,
     db

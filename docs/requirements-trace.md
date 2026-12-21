@@ -242,3 +242,12 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 1–10, 23–27, 34 · [실제 독립 문항의 정확 개정 검토](dev-30-report.md) 및 [대장](content/quality-review-ledger.json) · [로컬 검토 도구](../tools/review-content-quality.ts).
 - 11–22 · 등록 문제은행 채점, 실제 실습 및 생성 규칙 검증, 번역·교육과정 비교와 출처·권리 현황. [DEV-30 보고서](dev-30-report.md).
 - 28–33, 35–40 · 비공개 색인 투영 및 실제 공개 차단, 기존 회귀와 공식 디자인 무결성 확인. 실제 교재·미디어 렌더링, 전체 제품 기능의 비공개 실증 잔량 및 출처·권리·독립 승인을 별도 추적한다.
+
+## DEV-31 출시 준비
+
+- 1–3, 38–41 · [차단 대장](release-readiness-ledger.md) · [실측·판정·인계 보고서](dev-31-report.md).
+- 계정·복수 세션 및 복구·무로그인 삭제 · [개인정보 요청 API](../infrastructure/sync/privacy-requests.ts) · [별도 삭제 원장](../infrastructure/sync/deletion-journal.ts) · [복구 검증](../tests/unit/release-recovery.test.ts) · [계정 UI](../tests/browser/account.spec.ts) · [운영 복원 절차](release-recovery.md).
+- Free 비용·격리 승인·실제 운영 범위 · [격리 계획과 예산](isolated-production.md) · [실제 결과](dev-31-report.md) · [운영 프로필](operations-profiles.md).
+- 콘텐츠 출처·권리·독립 검토 및 초기 승인 · [출처 대조](content/dev-31-source-review.md) · [정확 개정 발행](content/release.md) · [대장](content/quality-review-ledger.json).
+- 지역·미성년자·개인정보 및 이용 정책 · [공개 전 문안](release-policy.md) · [복구 및 개인정보 운영](release-recovery.md).
+- 실제 콘텐츠 사용자 흐름·후보 해시·공개 차단·정적 링크·접근성·최종 회귀 · [DEV-31 보고서](dev-31-report.md) · [정적 후보 도구](../tools/production-artifact.ts) · [공개 제품 검사](../tools/check-product-build.mjs).

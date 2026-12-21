@@ -76,6 +76,13 @@ const themeLabels = {
 };
 declare const __OFFLINE_ENABLED__: boolean;
 const offline = offlineMessages(locale);
+const publicPage =
+  !preview &&
+  !missing &&
+  Boolean(Astro.site) &&
+  !/^\/(?:login|settings|my-learning|search|admin|teachers\/print)(?:\/|$)/u.test(
+    path,
+  );
 ---
 
 <Shell
@@ -98,10 +105,28 @@ const offline = offlineMessages(locale);
         </>
       )
     }
-    {preview && <meta name="robots" content="noindex" />}
+    <meta name="description" content={title + " · " + t("free")} />
+    {!publicPage && <meta name="robots" content="noindex, nofollow" />}
     {
-      !preview && !missing && Astro.site && (
+      publicPage && Astro.site && (
         <>
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={title + " · " + t("free")} />
+          <meta
+            property="og:image"
+            content={new URL("/app-icon-192.png", Astro.site).href}
+          />
+          {path === "/" && (
+            <script
+              type="application/ld+json"
+              set:html={JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "Project Everyone",
+                url: Astro.site.href,
+              })}
+            />
+          )}
           <link
             rel="canonical"
             href={new URL(localePath(path, locale), Astro.site).href}

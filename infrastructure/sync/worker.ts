@@ -5,6 +5,8 @@ import { d1Accounts, purgeClosedAccount } from "./account-repository.ts";
 import { syncApi } from "./api.ts";
 import { d1AuthDiagnostics, pruneAuthDiagnostics } from "./auth-diagnostics.ts";
 import { accountSecurity } from "./account-security.ts";
+import { restoreGate } from "./deletion-journal.ts";
+import { privacyOperators, privacyRequestApi } from "./privacy-requests.ts";
 import { metered, type Database, type Usage } from "./db.ts";
 import {
   configuredOperation,
@@ -13,6 +15,10 @@ import {
 
 type Environment = OperatingEnvironment & {
   DB: Database;
+  DELETION_JOURNAL?: Database;
+  PRIVACY_ENABLED?: string;
+  PRIVACY_OPERATORS?: string;
+  PRIVACY_CONTACT?: string;
   PUBLIC_ORIGIN?: string;
   SYNC_ENABLED?: string;
   SYNC_READ_ONLY?: string;
@@ -33,14 +39,30 @@ function configured(env: Environment) {
       env.PUBLIC_ORIGIN &&
       env.GOOGLE_CLIENT_ID &&
       env.GOOGLE_CLIENT_SECRET &&
-      env.DB,
+      env.DB &&
+      env.DELETION_JOURNAL,
     )
   );
 }
 
 export default {
   async fetch(request: Request, env: Environment) {
-    if (!configured(env)) return response(404, { error: "unavailable" });
+    if (env.CLOUDFLARE_ACCOUNT_ID !== projectCloudflareAccountId)
+      return response(404, { error: "unavailable" });
+    const privacy = new URL(request.url).pathname.startsWith(
+      "/api/account/privacy/",
+    );
+    if (
+      !configured(env) &&
+      !(
+        privacy &&
+        env.PRIVACY_ENABLED === "1" &&
+        env.PUBLIC_ORIGIN &&
+        env.DB &&
+        env.DELETION_JOURNAL
+      )
+    )
+      return response(404, { error: "unavailable" });
     const usage: Usage = {
       requests: 1,
       rowsRead: 0,
@@ -53,15 +75,51 @@ export default {
       conflicts: 0,
     };
     const db = metered(env.DB, env.SYNC_METRICS ? usage : undefined);
+    const journal = metered(
+      env.DELETION_JOURNAL!,
+      env.SYNC_METRICS ? usage : undefined,
+    );
     const operation = configuredOperation(env);
     try {
+      if (!(await restoreGate(db, journal)).ready)
+        return response(
+          503,
+          { error: "maintenance" },
+          { "Retry-After": "120" },
+        );
+      if (privacy) {
+        if (
+          env.PRIVACY_ENABLED !== "1" ||
+          !env.PRIVACY_OPERATORS ||
+          !env.SYNC_RATE ||
+          !env.PRIVACY_CONTACT ||
+          !/^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/u.test(
+            env.PRIVACY_CONTACT,
+          )
+        )
+          return response(404, { error: "unavailable" });
+        return await privacyRequestApi(
+          db,
+          journal,
+          env.PUBLIC_ORIGIN!,
+          privacyOperators(env.PRIVACY_OPERATORS),
+          async (key) => (await env.SYNC_RATE!.limit({ key })).success,
+          Date.now,
+          env.PRIVACY_CONTACT,
+        )(request);
+      }
       const endpoint = createAccountService(
         env.PUBLIC_ORIGIN!,
         googleProvider(env.GOOGLE_CLIENT_ID!, env.GOOGLE_CLIENT_SECRET!),
         {
-          store: d1Accounts(db),
+          store: d1Accounts(db, journal),
           ...(env.PASSKEY_ENABLED === "1" && {
-            security: accountSecurity(db, env.PUBLIC_ORIGIN!),
+            security: accountSecurity(
+              db,
+              env.PUBLIC_ORIGIN!,
+              Date.now,
+              journal,
+            ),
           }),
           ...(env.AUTH_DIAGNOSTICS_ENABLED === "1" && {
             diagnostics: d1AuthDiagnostics(db),
@@ -105,10 +163,18 @@ export default {
     }
   },
   async scheduled(_controller: unknown, env: Environment) {
-    if (configured(env)) {
+    if (
+      configured(env) &&
+      (await restoreGate(env.DB, env.DELETION_JOURNAL!)).ready
+    ) {
       if (env.AUTH_DIAGNOSTICS_ENABLED === "1")
         await pruneAuthDiagnostics(env.DB, Date.now());
-      await purgeClosedAccount(env.DB, Date.now());
+      await purgeClosedAccount(
+        env.DB,
+        Date.now(),
+        undefined,
+        env.DELETION_JOURNAL,
+      );
     }
   },
 };

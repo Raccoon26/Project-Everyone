@@ -7,9 +7,11 @@ import type {
   Statement,
 } from "../infrastructure/sync/db.ts";
 
-export function migrations() {
+export function migrations(kind: "account" | "journal" = "account") {
   const directory = new URL(
-    "../infrastructure/sync/migrations/",
+    kind === "account"
+      ? "../infrastructure/sync/migrations/"
+      : "../infrastructure/sync/journal-migrations/",
     import.meta.url,
   );
   return readdirSync(directory)
@@ -21,12 +23,26 @@ export function migrations() {
     }));
 }
 
-export function localD1(path = ":memory:") {
+// The project migrations use normal SQL statements and top-level triggers.
+// Keep the latter intact when preparing individual D1 batch statements.
+export function migrationStatements(sql: string) {
+  const triggers = sql.match(/^CREATE TRIGGER\b[\s\S]*?^END;\s*$/gmu) ?? [];
+  const statements = sql
+    .replace(/^CREATE TRIGGER\b[\s\S]*?^END;\s*$/gmu, "")
+    .split(";")
+    .filter((part) => part.trim());
+  return [...statements, ...triggers];
+}
+
+export function localD1(
+  path = ":memory:",
+  kind: "account" | "journal" = "account",
+) {
   const sqlite = new DatabaseSync(path, { enableForeignKeyConstraints: true });
   sqlite.exec(
     "CREATE TABLE IF NOT EXISTS local_migrations(name TEXT PRIMARY KEY)",
   );
-  for (const migration of migrations()) {
+  for (const migration of migrations(kind)) {
     if (
       sqlite
         .prepare("SELECT name FROM local_migrations WHERE name=?")

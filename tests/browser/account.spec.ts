@@ -259,3 +259,84 @@ test("keeps account review keyboard accessible at 320–1920px, in dark mode and
     ).violations,
   ).toEqual([]);
 });
+
+test("renders and navigates anonymous recovery and deletion requests with no private account identifier", async ({
+  page,
+}) => {
+  const reference = "review-request-reference";
+  let submitted: Record<string, unknown> | undefined;
+  await page.route("**/api/account/privacy/**", async (route) => {
+    if (route.request().url().endsWith("/available")) {
+      await route.fulfill({
+        json: { available: true, contact: "review@example.invalid" },
+      });
+      return;
+    }
+    const body = route.request().postDataJSON();
+    if (route.request().url().endsWith("/submit")) {
+      submitted = body;
+      await route.fulfill({
+        status: 202,
+        json: { reference, status: "pending", appealAvailable: false },
+      });
+    } else if (route.request().url().endsWith("/appeal")) {
+      await route.fulfill({
+        json: { reference, status: "pending", appealAvailable: false },
+      });
+    } else {
+      await route.fulfill({
+        json: {
+          reference,
+          status: "rejected",
+          reason: "insufficient-evidence",
+          appealAvailable: true,
+        },
+      });
+    }
+  });
+  await page.goto("/en/privacy-review/");
+  await expect(page.getByLabel("Request status code")).toHaveValue(
+    /^[A-Za-z0-9_-]{43}$/,
+  );
+  await page.getByLabel("Request type").selectOption("delete");
+  await page.getByRole("button", { name: "Submit for review" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("[data-privacy-status]")).toContainText(
+    "Waiting for identity verification",
+  );
+  expect(Object.keys(submitted!).sort()).toEqual(["kind", "secret"]);
+  expect(submitted!.kind).toBe("delete");
+  await page.getByRole("button", { name: "Check request status" }).click();
+  await expect(page.locator("[data-privacy-status]")).toContainText(
+    "There is insufficient evidence",
+  );
+  await page.getByRole("button", { name: "Request another review" }).click();
+  await expect(page.locator("[data-privacy-status]")).toContainText(
+    "Waiting for identity verification",
+  );
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl";
+    document.documentElement.style.fontSize = "200%";
+  });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  const axe = await new AxeBuilder({ page })
+    .include("[data-privacy-request]")
+    .analyze();
+  expect(axe.violations).toEqual([]);
+  await page.unroute("**/api/account/privacy/**");
+  await page.route("**/api/account/privacy/available", (route) =>
+    route.fulfill({ status: 503, json: { error: "unavailable" } }),
+  );
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: "Submit for review" }),
+  ).toBeDisabled();
+  await expect(page.locator("[data-privacy-status]")).toHaveText(
+    "The request service is currently unavailable.",
+  );
+});

@@ -8,7 +8,7 @@ import { metered } from "../infrastructure/sync/db.ts";
 import { pull, push } from "../infrastructure/sync/repository.ts";
 import { stamp } from "../packages/progress-engine/src/model.ts";
 import { projectCloudflareAccountId } from "./cloudflare-account.ts";
-import { migrations } from "./local-d1.ts";
+import { migrations, migrationStatements } from "./local-d1.ts";
 
 const app = resolve(process.env.PE_LOCAL_TOOLS ?? "");
 const root = resolve(import.meta.dirname, "..");
@@ -61,6 +61,11 @@ const emulator = new Miniflare({
         },
         env: {
           DB: { type: "d1", id: "dev14-local-review", dev: { remote: false } },
+          DELETION_JOURNAL: {
+            type: "d1",
+            id: "dev31-local-journal",
+            dev: { remote: false },
+          },
           PUBLIC_ORIGIN: { type: "text", value: origin },
           CLOUDFLARE_ACCOUNT_ID: {
             type: "text",
@@ -123,6 +128,28 @@ try {
     );
   }
   const db = await emulator.getD1Database("DB", "dev14-review");
+  const journal = await emulator.getD1Database(
+    "DELETION_JOURNAL",
+    "dev14-review",
+  );
+  await journal.exec(
+    "CREATE TABLE IF NOT EXISTS local_migrations(name TEXT PRIMARY KEY)",
+  );
+  for (const migration of migrations("journal")) {
+    if (
+      await journal
+        .prepare("SELECT name FROM local_migrations WHERE name=?")
+        .bind(migration.name)
+        .first()
+    )
+      continue;
+    await journal.batch([
+      ...migrationStatements(migration.sql).map((sql) => journal.prepare(sql)),
+      journal
+        .prepare("INSERT INTO local_migrations(name) VALUES(?)")
+        .bind(migration.name),
+    ]);
+  }
   await db.exec(
     "CREATE TABLE IF NOT EXISTS local_migrations(name TEXT PRIMARY KEY)",
   );

@@ -28,6 +28,10 @@ const english = {
   requested: "Deletion review requested. Reference",
   deletion:
     "Account deletion removes server learning records, notes, bookmarks, plans, assessments, review data, backups, sessions and registered authentication methods. Closed accounts cannot be accessed. Physical deletion may continue in the background and backup retention applies. Device learning records remain. Export your account backup before deletion if needed.",
+  revocation:
+    "All signed-in devices will be signed out. Account and device learning records stay available, and you can sign in again.",
+  addition: "Register another passkey for this account.",
+  removal: "Remove the selected passkey from this account.",
   verified: "Identity verified for this action for five minutes.",
   expired: "Verification expired. Verify again.",
   failed: "Verification did not complete. Try again or use a recovery method.",
@@ -70,6 +74,10 @@ const korean: typeof english = {
   requested: "계정 삭제 검토 요청 번호",
   deletion:
     "계정을 삭제하면 서버의 학습 기록, 노트, 북마크, 계획, 평가, 복습, 백업, 모든 세션과 인증 수단이 제거됩니다. 삭제된 계정은 이용할 수 없습니다. 실제 데이터 정리는 백그라운드에서 계속될 수 있으며 백업 보존 기간이 적용됩니다. 기기 학습 기록은 유지됩니다. 필요하다면 삭제 전에 계정 백업을 내보내세요.",
+  revocation:
+    "로그인한 모든 기기에서 로그아웃합니다. 계정과 기기의 학습 기록은 보존되며 다시 로그인할 수 있습니다.",
+  addition: "이 계정에 새 패스키를 등록합니다.",
+  removal: "이 계정에서 선택한 패스키를 제거합니다.",
   verified: "이 작업을 위한 본인 확인이 완료되었습니다. 5분 동안 유효합니다.",
   expired: "본인 확인이 만료되었습니다. 다시 확인해 주세요.",
   failed:

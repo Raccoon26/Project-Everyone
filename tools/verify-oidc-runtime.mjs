@@ -3,7 +3,7 @@ import { mkdir, mkdtemp } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { join, resolve, sep } from "node:path";
 import { digest, token, encode } from "../infrastructure/account/http.ts";
-import { migrations } from "./local-d1.ts";
+import { migrations, migrationStatements } from "./local-d1.ts";
 import { projectCloudflareAccountId } from "./cloudflare-account.ts";
 import { reviewAuthenticator } from "../tests/fixtures/passkey-authenticator.ts";
 
@@ -66,6 +66,11 @@ const emulator = new Miniflare({
         },
         env: {
           DB: { type: "d1", id: "oidc-review-local", dev: { remote: false } },
+          DELETION_JOURNAL: {
+            type: "d1",
+            id: "oidc-review-journal",
+            dev: { remote: false },
+          },
           PUBLIC_ORIGIN: text(origin),
           CLOUDFLARE_ACCOUNT_ID: text(projectCloudflareAccountId),
           SYNC_ENABLED: text("1"),
@@ -148,6 +153,14 @@ const emulator = new Miniflare({
 });
 try {
   const db = await emulator.getD1Database("DB", "oidc-review");
+  const journal = await emulator.getD1Database(
+    "DELETION_JOURNAL",
+    "oidc-review",
+  );
+  for (const migration of migrations("journal"))
+    await journal.batch(
+      migrationStatements(migration.sql).map((sql) => journal.prepare(sql)),
+    );
   for (const migration of migrations())
     await db.batch(
       migration.sql

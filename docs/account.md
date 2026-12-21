@@ -12,7 +12,7 @@ Google 연결부는 서버 전용이다. 서비스 오리진을 HTTPS로 지정�
 
 세션은 최대 8시간, 유휴 30분을 적용한다. 쿠키는 host-only, HttpOnly와 SameSite=Lax이며 HTTPS에서는 Secure와 `__Host-`를 적용한다. 변경은 같은 origin의 POST와 세션별 CSRF 값을 검사한다. 가입과 재인증에서 세션 ID를 회전하고 로그인 흐름과 계정 API에는 no-store를 사용한다. 로그아웃은 활성 세션을 철회한다. 기기의 IndexedDB는 이전과 로그아웃 이후에도 사용 가능하며 공유 기기에서는 별도 데이터 관리 화면에서 내보내거나 의도적으로 정리한다. [OWASP 세션 관리](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 
-모든 세션 철회나 계정 삭제는 5분 내 동일한 subject의 새 서명된 `auth_time`과 계정 참조 확인이 필요하다. 새 인증을 증명할 수 없으면 민감한 변경을 거절한다. Google의 실제 `max_age=0` 동작과 필요한 토큰 클레임은 실계정 검증 게이트다. 로그인 접근 복구는 Google에서 처리하며 Project Everyone에서 이메일 수집이나 계정 병합을 시작하지 않는다. 미성년자에게 비회원 경로를 제공하고 보호자·학교 관리 계정의 접근 범위를 화면에 안내한다. 제공업체의 실제 연령·동의·복구 제한과 서비스 운영 지역의 보호자 절차는 별도 검토 후 활성화한다. [Google 계정 연령 요구사항](https://support.google.com/accounts/answer/1350409)
+DEV-13~28에서 정한 Google 재인증 계약은 모든 세션 철회나 계정 삭제에 5분 내 동일 subject의 새 서명된 `auth_time`과 계정 참조 확인을 요구한다. DEV-29는 사용자 승인에 따라 [목적별 Passkey 재인증](#dev-29-추가-인증)을 추가했다. 새 인증을 증명할 수 없으면 민감한 변경을 거절한다. Google 추가 클레임의 실제 제공 조건 및 운영 활성화는 별도 검증 게이트다. 로그인 접근 복구는 Google에서 처리하며 Project Everyone에서 이메일 수집이나 계정 병합을 시작하지 않는다. 미성년자에게 비회원 경로를 제공하고 보호자·학교 관리 계정의 접근 범위를 화면에 안내한다. 제공업체의 실제 연령·동의·복구 제한과 서비스 운영 지역의 보호자 절차는 별도 검토 후 활성화한다. [Google 계정 연령 요구사항](https://support.google.com/accounts/answer/1350409)
 
 ## 계정 소유 기록
 
@@ -33,3 +33,17 @@ DEV-14의 [동기화 계약과 D1 구현](sync.md)은 기존 Google OIDC 및 사
 Google 토큰·키 요청은 고정 HTTPS 주소와 리다이렉트 미추적, HTTP 오류 거부를 적용한다. 신규 계정과 최초 세션은 D1 트랜잭션으로 함께 등록된다. 콜백 진단은 기본 비활성이고 별도 승인된 환경에서 허용된 비민감 단계·사유·상태만 저장한다. D1 migration 0003의 최대 256행·1시간 정리 정책, 운영자 제한 및 정리 스케줄을 적용한다.
 
 실제 로그인과 새로고침·재로그인·로그아웃 및 쓰기 동기화는 격리 시험에서 성공했다. 별도 재인증은 Google 토큰에 `auth_time`이 없어 차단됐다. Google의 해당 클레임 제공에는 게시·검증 및 설정 활성화가 필요하며 제공업체가 새 인증을 강제하는 요청을 지원하지 않는다. 재인증 요청에서 `claims`로 해당 시각을 명시적으로 요청하되 동일 subject와 새 인증 시각 증명이 없으면 민감 작업을 계속 거절한다. 실제 프로젝트 게시·설정 활성화와 별도 강한 재인증 수단은 출시 전 확인한다. [DEV-28 보고서](dev-28-report.md) · [Google Security Bundle](https://developers.google.com/identity/siwg/security-bundle).
+
+## DEV-29 추가 인증
+
+사용자가 승인한 Passkey 방식은 Google 로그인과 내부 UUID 연결을 유지한다. 서버가 서명된 최신 `auth_time`을 검증하는 기존 방법도 유지한다. Google Security Bundle은 게시·검증 및 추가 시각 클레임 활성화를 요구하며, Google에서 새 본인 확인을 강제로 요청하는 기능은 지원하지 않는다. 테스트 프로젝트의 추가 클레임은 비활성 상태였다. `iat`, `prompt=select_account` 또는 버튼 확인만으로 민감 작업을 승인하지 않는다.
+
+새 계정은 로그인 전에 전용 등록 흐름을 선택하고 기존 PKCE/state와 별도의 일회용 설정 쿠키를 결합한다. 생성된 내부 계정과 최초 세션에 한해 5분간 최초 등록 권한을 준다. 기존 계정에는 이 권한을 발급하지 않는다. 등록에는 서버 생성 challenge, origin, 정확한 RP ID, 사용자 presence/verification, none attestation 및 지원 알고리즘 ES256/RS256 검증을 적용한다. 생체정보는 인증 장치 안에서 처리한다. 서버는 공개키 및 검증에 필요한 최소 메타데이터만 저장한다.
+
+민감 작업은 `add`, `remove`, `revoke`, `delete`별 challenge와 사용자 확인 필수 서명을 검증한다. 서버 발급 5분 일회용 증명은 해시로 보관하고 계정·세션·인증 수단·목적에 연결한다. 서명 카운터의 동시 변경을 확인하고 삭제·철회·등록 권한을 D1 트랜잭션에서 다시 검사한다. 성공한 삭제 및 전체 철회는 기존 세션과 그 증명을 함께 무효화한다.
+
+- 추가 등록에는 기존 Passkey 증명 또는 복구 코드가 필요하다. 마지막 Passkey는 일반 제거로 없앨 수 없다.
+- 등록에서 무작위 256비트 일회용 복구 코드를 발급하며 서버에는 해시만 남긴다. 추가 등록·복구 시 코드를 갱신한다. 복구는 기존 인증 수단 및 다른 세션을 철회한다.
+- 모든 증명을 분실했다면 로그인한 사용자는 삭제 검토 요청 번호를 받는다. 실제 운영자 본인 확인, 접근 수단이 없는 사용자의 안전한 접수, 처리 기한·이의제기·보호자 절차를 구축하고 승인해야 한다. 요청만으로 자동 삭제하거나 계정 복구를 승인하지 않는다.
+
+`PASSKEY_ENABLED=1`과 기존 계정 활성화 계약을 명시적으로 승인한 환경에서만 기능을 연다. [데이터 및 검증](dev-29-report.md) · [WebAuthn Level 3](https://www.w3.org/TR/webauthn-3/) · [Google Security Bundle](https://developers.google.com/identity/siwg/security-bundle).

@@ -5,8 +5,10 @@ import { join, resolve, sep } from "node:path";
 import { digest, token, encode } from "../infrastructure/account/http.ts";
 import { migrations } from "./local-d1.ts";
 import { projectCloudflareAccountId } from "./cloudflare-account.ts";
+import { reviewAuthenticator } from "../tests/fixtures/passkey-authenticator.ts";
 
 const root = resolve(import.meta.dirname, "..");
+const passkeys = process.argv.includes("--passkey");
 const tools = resolve(process.env.PE_LOCAL_TOOLS ?? "");
 const state = resolve(
   process.env.PE_LOCAL_STATE ?? join(root, ".git/dev28-runtime/oidc-miniflare"),
@@ -71,6 +73,7 @@ const emulator = new Miniflare({
           GOOGLE_CLIENT_ID: text(client),
           GOOGLE_CLIENT_SECRET: text(secret),
           AUTH_DIAGNOSTICS_ENABLED: text("1"),
+          PASSKEY_ENABLED: text(passkeys ? "1" : "0"),
           ISOLATION_GOOGLE_TEST: text("1"),
           ISOLATION_ACCESS_DIGEST: text(await digest(basic)),
           ISOLATION_BROWSER_ACCESS: text(isolation),
@@ -171,7 +174,11 @@ try {
         "Content-Type": "application/json",
         ...(csrf ? { "X-Account-CSRF": csrf } : {}),
       },
-      body: JSON.stringify({ confirm: true, returnTo: "/en/login/" }),
+      body: JSON.stringify({
+        confirm: true,
+        returnTo: "/en/login/",
+        ...(passkeys && !session && { enroll: true }),
+      }),
     });
     assert.equal(start.status, 200);
     const parameters = new URL((await start.json()).location).searchParams;
@@ -186,15 +193,19 @@ try {
     expectedNonce = parameters.get("nonce");
     expectedChallenge = parameters.get("code_challenge");
     const flow = start.headers.getSetCookie()[0].split(";")[0];
+    const setup = start.headers
+      .getSetCookie()
+      .find((value) => value.startsWith("__Host-pe_setup="))
+      ?.split(";")[0];
     const callback =
       "/api/account/callback?code=" +
       code +
       "&state=" +
       parameters.get("state");
     const response = await call(callback, {
-      headers: { Cookie: cookie + "; " + flow },
+      headers: { Cookie: [cookie, flow, setup].filter(Boolean).join("; ") },
     });
-    return { response, callback, flow };
+    return { response, callback, flow, setup };
   }
   const t0 = performance.now();
   const failed = await begin("review-denied");
@@ -224,8 +235,47 @@ try {
         headers: { Cookie: isolationCookie + "; " + cookie },
       })
     ).json();
-  const profile = await status(session);
+  const profile = await status(
+    [session, first.setup].filter(Boolean).join("; "),
+  );
   assert(profile.account && profile.csrf);
+  const key = passkeys ? await reviewAuthenticator(origin) : undefined;
+  const post = (route, member, cookie, body) =>
+    call("/api/account/" + route, {
+      method: "POST",
+      headers: {
+        Origin: origin,
+        Cookie: isolationCookie + "; " + cookie,
+        "Content-Type": "application/json",
+        "X-Account-CSRF": member.csrf,
+        "X-Account-Target": member.account,
+      },
+      body: JSON.stringify({ account: member.account, ...body }),
+    });
+  if (key) {
+    assert.equal(profile.security.canSetup, true);
+    assert.equal(
+      (await post("security/register/start", profile, session, {})).status,
+      403,
+    );
+    const setupCookie = [session, first.setup].join("; ");
+    const start = await post(
+      "security/register/start",
+      profile,
+      setupCookie,
+      {},
+    );
+    assert.equal(start.status, 200);
+    const registration = await start.json();
+    const finish = await post(
+      "security/register/finish",
+      profile,
+      setupCookie,
+      { credential: await key.register(registration.challenge) },
+    );
+    assert.equal(finish.status, 200);
+    assert.match((await finish.json()).recovery, /^[A-Za-z0-9_-]{43}$/);
+  }
   assert.equal(
     (
       await call(first.callback, {
@@ -260,6 +310,74 @@ try {
     (await db.prepare("SELECT count(*) n FROM pe_sessions").first()).n,
     1,
   );
+  if (key) {
+    const verify = async (member, cookie, purpose, counter) => {
+      const start = await post("security/verify/start", member, cookie, {
+        purpose,
+      });
+      assert.equal(start.status, 200);
+      const { challenge } = await start.json();
+      const finish = await post("security/verify/finish", member, cookie, {
+        purpose,
+        credential: await key.verify(challenge, counter),
+      });
+      assert.equal(finish.status, 200);
+      return (await finish.json()).proof;
+    };
+    const member = await status(rotated);
+    const second = await begin("review-code");
+    const secondCookie = second.response.headers
+      .getSetCookie()[1]
+      .split(";")[0];
+    assert.equal((await status(secondCookie)).account, member.account);
+    const revoke = await verify(member, rotated, "revoke", 1);
+    assert.equal(
+      (
+        await post("delete", member, rotated, {
+          confirm: "delete",
+          proof: revoke,
+        })
+      ).status,
+      401,
+    );
+    assert.equal(
+      (
+        await post("revoke", member, rotated, {
+          confirm: "revoke",
+          proof: revoke,
+        })
+      ).status,
+      200,
+    );
+    assert.equal((await status(secondCookie)).account, null);
+    const retry = await begin("review-code");
+    const retryCookie = retry.response.headers.getSetCookie()[1].split(";")[0];
+    const newMember = await status(retryCookie);
+    const deletion = await verify(newMember, retryCookie, "delete", 2);
+    assert.equal(
+      (
+        await post("delete", newMember, retryCookie, {
+          confirm: "delete",
+          proof: deletion,
+        })
+      ).status,
+      200,
+    );
+    assert.equal((await status(retryCookie)).account, null);
+    for (const table of [
+      "pe_accounts",
+      "pe_sessions",
+      "pe_passkeys",
+      "pe_recovery",
+      "pe_security_proofs",
+      "pe_security_challenges",
+    ]) {
+      assert.equal(
+        (await db.prepare("SELECT count(*) n FROM " + table).first()).n,
+        0,
+      );
+    }
+  }
   console.log(
     JSON.stringify({
       callbackCases: 4,
@@ -268,6 +386,12 @@ try {
       elapsedMs: Math.round(performance.now() - t0),
       separateCookies: true,
       rotation: true,
+      ...(passkeys && {
+        passkeyRegistration: true,
+        passkeyVerification: true,
+        allSessionRevocation: true,
+        physicalDeletion: true,
+      }),
     }),
   );
 } finally {

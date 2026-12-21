@@ -7,13 +7,22 @@ import {
   manualObservationFits,
   providerFromEnvironment,
 } from "./isolation-budget.ts";
-import { dev28Plan, isolatedPlan } from "./prepare-isolated-validation.ts";
+import {
+  dev28Plan,
+  dev29Plan,
+  isolatedPlan,
+} from "./prepare-isolated-validation.ts";
 
 const dev28 = process.env.PE_ISOLATION_PLAN === "dev28";
-const plan = dev28 ? dev28Plan : isolatedPlan;
+const dev29 = process.env.PE_ISOLATION_PLAN === "dev29";
+const plan = dev29 ? dev29Plan : dev28 ? dev28Plan : isolatedPlan;
 const root = resolve(
   import.meta.dirname,
-  dev28 ? "../.git/dev28-runtime" : "../.git/dev27-runtime",
+  dev29
+    ? "../.git/dev29-runtime"
+    : dev28
+      ? "../.git/dev28-runtime"
+      : "../.git/dev27-runtime",
 );
 const file = join(root, "remote-budget.sqlite");
 const origin = process.env.PE_ISOLATED_ORIGIN ?? "";

@@ -4,6 +4,7 @@ import { projectCloudflareAccountId } from "../../tools/cloudflare-account.ts";
 import { d1Accounts, purgeClosedAccount } from "./account-repository.ts";
 import { syncApi } from "./api.ts";
 import { d1AuthDiagnostics, pruneAuthDiagnostics } from "./auth-diagnostics.ts";
+import { accountSecurity } from "./account-security.ts";
 import { metered, type Database, type Usage } from "./db.ts";
 import {
   configuredOperation,
@@ -19,6 +20,7 @@ type Environment = OperatingEnvironment & {
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   AUTH_DIAGNOSTICS_ENABLED?: string;
+  PASSKEY_ENABLED?: string;
   SYNC_RATE?: { limit(input: { key: string }): Promise<{ success: boolean }> };
   SYNC_METRICS?: { writeDataPoint(data: { doubles: number[] }): void };
 };
@@ -58,6 +60,9 @@ export default {
         googleProvider(env.GOOGLE_CLIENT_ID!, env.GOOGLE_CLIENT_SECRET!),
         {
           store: d1Accounts(db),
+          ...(env.PASSKEY_ENABLED === "1" && {
+            security: accountSecurity(db, env.PUBLIC_ORIGIN!),
+          }),
           ...(env.AUTH_DIAGNOSTICS_ENABLED === "1" && {
             diagnostics: d1AuthDiagnostics(db),
           }),

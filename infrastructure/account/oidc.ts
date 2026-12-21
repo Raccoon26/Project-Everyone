@@ -158,7 +158,7 @@ export function oidcProvider(
         (redirectUrl.protocol !== "https:" &&
           !(
             config.issuer !== "https://accounts.google.com" &&
-            redirectUrl.hostname === "127.0.0.1"
+            ["127.0.0.1", "localhost"].includes(redirectUrl.hostname)
           ))
       )
         throw new OidcFailure(

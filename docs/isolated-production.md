@@ -46,3 +46,7 @@
 ## DEV-28 실제 브라우저 인증
 
 DEV-28 전용 승인과 경로를 위해 `PE_ISOLATION_PLAN=dev28`로 새로운 원장을 사용한다. `ISOLATION_BROWSER_ACCESS`에는 새 고엔트로피 비밀값을 연결한다. 정확한 격리 origin의 `/api/isolation/access`에서 Basic 인증으로 발급한 단기 host-only 쿠키를 통해 Google로부터 돌아오는 콜백까지 접근을 제한한다. production에는 해당 시작 경로가 없다. 진단 목적의 D1 migration 0003 및 `AUTH_DIAGNOSTICS_ENABLED=1`은 별도 승인 및 운영자 조회 범위로 한정한다. 종료 후 비활성화·삭제와 자격 증명 폐기를 확인한다. 실제 로그인과 동기화 성공 및 새 인증 시각 미확인 결과는 [DEV-28 보고서](dev-28-report.md)에 기록한다.
+
+## DEV-29 승인된 Passkey 격리 시험
+
+`PE_ISOLATION_PLAN=dev29` 및 `tools/prepare-isolated-validation.ts --dev29`로 전용 후보와 원장을 생성한다. 지정 계정과 신규 이름을 검증하고 승인된 6,000 Worker 요청, D1 50,000 읽기·5,000 쓰기를 적용한다. 직접 브라우저는 단계별 보수 예약과 20% 예비분, 최신 공급자 집계를 사용한다. API 테스트와 실제 장치의 사용자 확인은 구분한다. 테스트 시 `PASSKEY_ENABLED=1`, D1 migration 0004, 기존 OAuth의 임시 콜백/테스트 자격 증명을 사용하며 완료 후 승인된 신규 자원 및 임시 설정을 정리한다. [DEV-29 결과](dev-29-report.md).

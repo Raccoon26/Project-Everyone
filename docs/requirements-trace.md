@@ -230,3 +230,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 1–8, 15–16 · [서버 진단](../infrastructure/account/diagnostics.ts) · [OIDC 호환성 및 검증](../infrastructure/account/oidc.ts) · [원자적인 D1 계정/세션](../infrastructure/sync/account-repository.ts) · [콜백 회귀](../tests/unit/account-callback.test.ts) · [workerd 검증](../tools/verify-oidc-runtime.mjs).
 - 9–14, 19–21 · [격리 승인과 예산](isolated-production.md) · [실제 인증·동기화·재인증 및 정리 결과](dev-28-report.md). 실제 재인증 및 계정 삭제는 출시 차단 상태로 분리한다.
 - 17–18, 22–26 · [회귀·기존 콘텐츠 보존 및 최종 출시 조건](dev-28-report.md) · [운영 준비](production-readiness.md).
+
+## DEV-29 민감 작업 재인증
+
+- 4–10, 16–17 · [Google 조건과 Passkey 계약](account.md#dev-29-추가-인증) · [검증 구현](../infrastructure/sync/account-security.ts) · [실제 서명 단위 검증](../tests/unit/passkey-security.test.ts) · [계정 브라우저 검증](../tests/browser/account.spec.ts).
+- 11–15 · [D1 삭제 및 전체 철회](../infrastructure/sync/account-repository.ts) · [개인정보 보호](privacy.md) · [동기화 경계](sync.md).
+- 18–29 · [격리 절차](isolated-production.md) · [Free/Paid 운영 추정](operations-profiles.md) · [DEV-29 보고서](dev-29-report.md).

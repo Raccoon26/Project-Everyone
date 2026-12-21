@@ -45,3 +45,7 @@
 ## DEV-28 재검토
 
 2026-12-21 JST 공식 npm 메타데이터의 Astro 7.5.2, SVGO 4.1.0, css-select 7.0.0 및 기존 GitHub 공지의 수정판 css-what 8.1.0을 재확인했다. 잠금 범위에서 호환 수정판이 확인되지 않는다. 직접 감사의 중간 등급 3건은 유지하며 기존 외부·사용자 SVG 처리와 최적화를 활성화하지 않았다. [SVGO](https://registry.npmjs.org/svgo/latest) · [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff).
+
+## DEV-29 재검토
+
+2026-12-21 JST npm의 SVGO 4.1.0(`css-what ^7.0.0`, `css-select ^6.0.0`)과 최신 css-what 8.1.0을 재확인했다. `pnpm audit --audit-level high`에서 기존 중간 등급 공지 3건만 보고됐으며 새 고정 WebAuthn 라이브러리의 추가 공지는 감사에서 보고되지 않았다. 현 잠금 조합에 호환되는 수정 경로를 확인하지 못해 외부·사용자 SVG 처리 및 최적화 비활성 상태를 유지한다. [SVGO](https://registry.npmjs.org/svgo/latest) · [css-what](https://registry.npmjs.org/css-what/latest).

@@ -29,3 +29,7 @@ DEV-08은 `pnpm verify`에 채점 검토 빌드와 3개 브라우저 프로젝�
 DEV-09 브라우저 검사는 기존 채점 검토 origin에서 IndexedDB, 정확한 연습 복원, 백업, 오류 및 다중 탭을 테스트한다. Windows에서 심볼릭 링크 생성 권한이 없는 경우 기존 미디어 케이스의 EPERM을 별도 기록한다. Foundation CI의 Linux 검증에서 원래 단언을 실행한다. [DEV-09 검증](progress/verification.md)
 
 DEV-10 복습 단위 시험과 IndexedDB 브라우저 통합을 동일한 `pnpm verify`에 연결한다. 브라우저는 제품의 빈 복습 경로와 별도 채점 origin에서 오답·유사 문제·변형·카드·다중 탭·오프라인·마이그레이션을 검증한다. 규모 실측은 검토 전용 로컬 명령으로 재현한다. [검증](review/verification.md) · [실측](review/performance.md)
+
+## DEV-29 민감 작업 보안 검사
+
+`node node_modules/vitest/vitest.mjs run tests/unit/passkey-security.test.ts`는 서버 nonce, origin·RP ID, ES256 서명·사용자 확인, 다른 계정·세션·목적, 일회성·만료, 복구·동시 삭제·정리 장애 및 전송 중 세션 철회 경계를 합성 키와 SQLite에서 검증한다. `tools/verify-oidc-runtime.mjs --passkey`는 저장소 내부의 기존 Miniflare 런타임·임시 경로를 명시하고 모의 Google과 실제 Worker 모듈 호출을 검증한다. Chromium 가상 인증기 검사는 실제 브라우저 API 및 사이트 보안 경계를 검증하고 Firefox/WebKit은 기존 회귀 및 접근성 검사에 포함한다. 실제 장치 인증은 별도의 승인된 격리 단계에서 사용자가 수행했으며 실제 운영·실제 모바일·스크린리더와 분리한다. [DEV-29 보고서](dev-29-report.md).

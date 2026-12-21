@@ -7,11 +7,9 @@ import {
 } from "../infrastructure/account/http.ts";
 import { oidcProvider } from "../infrastructure/account/oidc.ts";
 import { createAccountService } from "../infrastructure/account/service.ts";
-import {
-  d1Accounts,
-  purgeClosedAccount,
-} from "../infrastructure/sync/account-repository.ts";
+import { d1Accounts } from "../infrastructure/sync/account-repository.ts";
 import { syncApi } from "../infrastructure/sync/api.ts";
+import { accountSecurity } from "../infrastructure/sync/account-security.ts";
 import { localD1 } from "./local-d1.ts";
 import { join, resolve } from "node:path";
 import { mkdtemp } from "node:fs/promises";
@@ -163,7 +161,13 @@ export function createAccountReview(origin: string) {
         return identity;
       },
     },
-    { loopbackReview: true, store, sync: syncApi(db), editorial },
+    {
+      loopbackReview: true,
+      store,
+      sync: syncApi(db),
+      editorial,
+      security: accountSecurity(db, origin),
+    },
   );
   const headers = {
     "Cache-Control": "no-store",
@@ -175,16 +179,7 @@ export function createAccountReview(origin: string) {
   };
   async function handle(request: Request) {
     const url = new URL(request.url);
-    if (url.href.split("?")[0] !== issuer) {
-      const result = await service(request);
-      if (
-        request.method === "POST" &&
-        url.pathname === accountPath + "delete" &&
-        result.ok
-      )
-        await purgeClosedAccount(db, Date.now());
-      return result;
-    }
+    if (url.href.split("?")[0] !== issuer) return service(request);
     const cohort =
       /(?:^|;\s*)pe_review_cohort=([a-f0-9-]{36})(?:;|$)/u.exec(
         request.headers.get("cookie") ?? "",

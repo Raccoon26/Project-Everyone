@@ -6,6 +6,7 @@ export type Flow = {
   verifier: string;
   returnTo: string;
   sessionKey?: string;
+  setupKey?: string;
 };
 
 export type Session = {
@@ -25,6 +26,7 @@ export interface AccountStore {
     key: string,
     session: Omit<Session, "account">,
     now: number,
+    setup?: { secret: string; expires: number },
   ): Promise<boolean>;
   active(key: string | undefined, now: number): Promise<Session | undefined>;
   startSession(
@@ -40,11 +42,13 @@ export interface AccountStore {
     key: string,
     remove: boolean,
     now: number,
+    proof?: string,
   ): Promise<boolean>;
   receipts(account: string): Promise<Receipt[]>;
   transfer(
     account: string,
     receipt: string,
+    access?: { session: string; now: () => number },
   ): Promise<ReadableStream<Uint8Array> | string | undefined>;
   saveTransfer(
     account: string,
@@ -134,7 +138,8 @@ export function memoryAccounts(): AccountStore {
     async end(key) {
       sessions.delete(key);
     },
-    async closeAccount(account, key, remove, now) {
+    async closeAccount(account, key, remove, now, proof) {
+      if (proof) return false;
       const current = active(key, now);
       if (current?.account !== account || current.freshUntil <= now)
         return false;
@@ -153,7 +158,9 @@ export function memoryAccounts(): AccountStore {
         ({ receipt }) => receipt,
       );
     },
-    async transfer(account, receipt) {
+    async transfer(account, receipt, access) {
+      if (access && active(access.session, access.now())?.account !== account)
+        return;
       return accounts.get(account)?.transfers.get(receipt)?.body;
     },
     async saveTransfer(account, key, body, receipt, now) {

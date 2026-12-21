@@ -33,6 +33,79 @@ async function signIn(page: Page) {
   ).toBeVisible();
 }
 
+test("uses a virtual Chromium authenticator for registration, purpose proof and account deletion", async ({
+  page,
+  context,
+  browserName,
+  baseURL,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Virtual authenticator is a Chromium DevTools test; physical devices are separate",
+  );
+  const local = new URL(baseURL!);
+  local.hostname = "localhost"; // WebAuthn RP IDs must be domains. Chrome rejects an IP literal.
+  await context.addCookies([
+    { name: "pe_review_cohort", value: crypto.randomUUID(), url: local.origin },
+  ]);
+  await page.goto(local.origin + "/en/login/");
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("WebAuthn.enable");
+  const { authenticatorId } = await cdp.send(
+    "WebAuthn.addVirtualAuthenticator",
+    {
+      options: {
+        protocol: "ctap2",
+        transport: "internal",
+        hasResidentKey: true,
+        hasUserVerification: true,
+        isUserVerified: true,
+        automaticPresenceSimulation: true,
+      },
+    },
+  );
+  try {
+    await page
+      .getByRole("button", { name: "Create a new account with passkey setup" })
+      .click();
+    await choose(page);
+    await page
+      .getByRole("button", { name: "Register your first passkey" })
+      .click();
+    await expect(page.locator("[data-passkey-status]")).toHaveText(
+      "Passkey registered.",
+    );
+    await expect(page.locator("[data-passkey-code]")).toHaveText(
+      /^[A-Za-z0-9_-]{43}$/,
+    );
+    await page.getByRole("button", { name: "Hide recovery code" }).click();
+    await page
+      .getByRole("combobox", { name: "Action to verify" })
+      .selectOption("delete");
+    await page.getByRole("button", { name: "Verify with a passkey" }).click();
+    await expect(page.locator("[data-passkey-status]")).toHaveText(
+      /Identity verified/,
+    );
+    await page.locator("[data-passkey-confirm]").check();
+    await page
+      .getByRole("button", { name: "Continue with the verified action" })
+      .click();
+    await expect(page.locator("[data-account-status]")).toContainText(
+      "Your account is closed",
+    );
+    expect(
+      (
+        await (
+          await page.request.get(local.origin + "/api/account/session")
+        ).json()
+      ).account,
+    ).toBeNull();
+  } finally {
+    await cdp.send("WebAuthn.removeVirtualAuthenticator", { authenticatorId });
+    await cdp.detach();
+  }
+});
+
 test("signs in without transferring, copies after confirmation, and keeps device records after logout", async ({
   page,
 }) => {
@@ -174,4 +247,15 @@ test("keeps account review keyboard accessible at 320–1920px, in dark mode and
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
+  await expect(
+    page.getByRole("heading", { name: "Passkeys and sensitive actions" }),
+  ).toBeVisible();
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .include("[data-passkey-panel]")
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
 });

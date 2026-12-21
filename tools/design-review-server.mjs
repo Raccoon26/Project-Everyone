@@ -77,7 +77,7 @@ export function createReviewServer(root = reviewRoot, packedRoot) {
   const bankReview = root === questionReviewRoot || root === gradingReviewRoot;
   const noindex = root === learningReviewRoot || bankReview;
   const accountReview = root === gradingReviewRoot;
-  let account;
+  const accounts = new Map();
   let packedSelection;
   const server = createServer(async (request, response) => {
     const requestPath = new URL(request.url ?? "/", "http://127.0.0.1")
@@ -152,14 +152,20 @@ export function createReviewServer(root = reviewRoot, packedRoot) {
       return;
     }
     if (accountReview && requestPath.startsWith("/api/account/")) {
-      const authority = "127.0.0.1:" + server.address().port;
+      const authority = request.headers.host;
       try {
-        if (request.headers.host !== authority) {
+        if (
+          !["127.0.0.1", "localhost"].some(
+            (host) => authority === host + ":" + server.address().port,
+          )
+        ) {
           response.writeHead(421).end();
           return;
         }
         const origin = "http://" + authority;
-        account ??= createAccountReview(origin);
+        if (!accounts.has(origin))
+          accounts.set(origin, createAccountReview(origin));
+        const account = accounts.get(origin);
         const output = await account(
           new globalThis.Request(origin + request.url, {
             method: request.method,
@@ -318,7 +324,9 @@ export function createReviewServer(root = reviewRoot, packedRoot) {
         .end(body);
     }
   });
-  server.on("close", () => account?.close());
+  server.on("close", () => {
+    for (const account of accounts.values()) account.close();
+  });
   return server;
 }
 

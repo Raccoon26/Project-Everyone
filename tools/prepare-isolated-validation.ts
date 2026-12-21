@@ -40,6 +40,13 @@ export const dev28Plan = {
   database: "project-everyone-dev28-validation-db",
 };
 
+export const dev29Plan = {
+  ...isolatedPlan,
+  worker: "project-everyone-dev29-validation",
+  database: "project-everyone-dev29-validation-db",
+  requestBudget: 6000,
+};
+
 export async function prepareAssetUpload(root: string) {
   const artifact = await inventoryArtifact(root);
   const manifest: Record<string, { hash: string; size: number }> = {};
@@ -104,9 +111,18 @@ if (
   resolve(process.argv[1]) === resolve(import.meta.filename)
 ) {
   const repo = await realpath(resolve(import.meta.dirname, ".."));
+  const dev29 = process.argv.includes("--dev29");
   const dev28 = process.argv.includes("--dev28");
+  const plan = dev29 ? dev29Plan : dev28 ? dev28Plan : isolatedPlan;
   const output = await realpath(
-    join(repo, dev28 ? ".git/dev28-runtime" : ".git/dev27-runtime"),
+    join(
+      repo,
+      dev29
+        ? ".git/dev29-runtime"
+        : dev28
+          ? ".git/dev28-runtime"
+          : ".git/dev27-runtime",
+    ),
   );
   const tools = await realpath(resolve(process.env.PE_LOCAL_TOOLS ?? ""));
   assert(output.startsWith(repo + sep) && tools.startsWith(repo + sep));
@@ -122,7 +138,9 @@ if (
   });
   const candidate = join(output, "product-candidate");
   const prepared = await prepareProductCandidate(
-    dev28 ? join(output, "google-product") : join(repo, "apps/web/dist"),
+    dev28 || dev29
+      ? join(output, "google-product")
+      : join(repo, "apps/web/dist"),
     candidate,
   );
   await writeFile(
@@ -131,7 +149,7 @@ if (
   );
   await writeFile(
     join(output, "isolation-plan.json"),
-    JSON.stringify(dev28 ? dev28Plan : isolatedPlan, null, 2),
+    JSON.stringify(plan, null, 2),
   );
   console.log(
     JSON.stringify({

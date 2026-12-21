@@ -8,6 +8,13 @@ export type Receipt = {
   bytes: number;
 };
 
+export type SecurityStatus = {
+  credentials: { id: string; created: number; lastUsed: number | null }[];
+  canSetup: boolean;
+  hasRecovery: boolean;
+  privacyRequest?: string;
+};
+
 export type AccountStatus =
   | {
       account: string;
@@ -15,5 +22,6 @@ export type AccountStatus =
       fresh: boolean;
       transfers: Receipt[];
       sync?: true;
+      security?: SecurityStatus;
     }
-  | { account: null };
+  | { account: null; passkeySetup?: true };

@@ -439,12 +439,71 @@ export function maximumDev27Dau(conservative = false) {
   };
 }
 
+/** Planning scenario for the optional account-security routes. */
+export function estimateDev29(dau: number, conservative = false) {
+  const base = estimateDev27(dau, conservative);
+  const registrations = Math.ceil(base.loggedIn * 0.01);
+  const challenges = Math.ceil(base.loggedIn * 0.02);
+  const factor = conservative ? 2 : 1;
+  const extraRequests = 3 * registrations + 3 * challenges;
+  const daily = {
+    ...base.daily,
+    requests: base.daily.requests + extraRequests,
+    cpuMs: base.daily.cpuMs + extraRequests * (conservative ? 10 : 5),
+    reads: base.daily.reads + factor * (40 * registrations + 30 * challenges),
+    writes: base.daily.writes + factor * (20 * registrations + 15 * challenges),
+    storageMB: base.daily.storageMB + (dau * 4 * 2048) / 1_000_000,
+    maxDatabaseMB: base.daily.maxDatabaseMB + (dau * 4 * 2048) / 1_000_000,
+  };
+  const monthly = {
+    ...daily,
+    requests: daily.requests * 30,
+    cpuMs: daily.cpuMs * 30,
+    reads: daily.reads * 30,
+    writes: daily.writes * 30,
+  };
+  const storageGBMonths =
+    base.storageGBMonths + (dau * 4 * 2048) / 1_000_000_000;
+  const freeExceeded = Object.entries({
+    workerRequests: daily.requests,
+    d1RowsRead: daily.reads,
+    d1RowsWritten: daily.writes,
+    storageMB: daily.storageMB,
+  })
+    .filter(
+      ([key, value]) => value > freeLimits[key as keyof typeof freeLimits],
+    )
+    .map(([key]) => key);
+  return {
+    registrations,
+    challenges,
+    extraRequests,
+    daily,
+    monthly,
+    storageGBMonths,
+    freeExceeded,
+    paidCost: paidCost(monthly, storageGBMonths),
+  };
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   if (process.argv.includes("--operating-status")) {
     console.log(JSON.stringify(configuredOperation(process.env), null, 2));
+  } else if (process.argv.includes("--dev29")) {
+    console.log(
+      JSON.stringify(
+        [100, 1000, 10000, 100000, 1000000].map((dau) => ({
+          dau,
+          base: estimateDev29(dau),
+          conservative: estimateDev29(dau, true),
+        })),
+        null,
+        2,
+      ),
+    );
   } else if (process.argv.includes("--dev27")) {
     const sizes = [100, 1000, 2000, 5000, 10000, 50000, 100000, 1000000];
     console.log(

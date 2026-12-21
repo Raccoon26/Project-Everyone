@@ -76,3 +76,7 @@ Free는 일 요청·D1 읽기/쓰기·저장량과 CPU 추정, 물리 제한을 
 7. 실제 쓰기 제한, 오류 안내, 공급자 비용·사용량을 확인한다. Free 복귀 시 저장·DB·일 요청·일 쓰기·CPU 제한을 사전 확인하고 기록을 보호한다. 이미 발생한 과금은 취소되지 않는다.
 
 실제 유료 전환, 운영 공개, 결제 등록이나 광고 활성화는 별도 승인 사항이다.
+
+## DEV-29 인증 운영 비용
+
+`node tools/usage-model.ts --dev29`는 기존 모형에 로그인 사용자 1%/일 신규 키 등록, 2%/일 민감 작업, 각각 3개 추가 요청, 40/30개 읽기 및 20/15개 쓰기, 보수 모형 행량 2배, 요청당 추가 CPU 5/10ms, 등록 계정당 2KiB 키·복구 상태의 계획 가정을 적용한다. 실제 공급자 과금 행량 및 저장량과 구분하며 사용량이 달라지면 입력 가정을 재검토한다. 기존 Free/Paid 보호와 Paid 전환 승인 경계를 유지한다. [공식 Workers 요금](https://developers.cloudflare.com/workers/platform/pricing/) · [공식 D1 요금](https://developers.cloudflare.com/d1/platform/pricing/).

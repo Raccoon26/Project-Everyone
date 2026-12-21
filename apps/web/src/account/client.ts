@@ -11,6 +11,12 @@ import {
 import { localProgress } from "../progress/local.ts";
 import type { AccountLabels } from "./labels.ts";
 import { syncView } from "./sync-view.ts";
+import {
+  createPasskey,
+  passkeysAvailable,
+  verifyPasskey,
+} from "./passkey-client.ts";
+import type { passkeyLabels } from "./passkey-labels.ts";
 
 type Member = Extract<AccountStatus, { account: string }>;
 type Selection = { body: Blob; account: string };
@@ -23,6 +29,9 @@ function setup(page: HTMLElement) {
     return page.querySelector<T>(selector)!;
   }
   const labels = JSON.parse(page.dataset.labels!) as AccountLabels;
+  const passkeyCopy = JSON.parse(page.dataset.passkeyLabels!) as ReturnType<
+    typeof passkeyLabels
+  >;
   const guest = select("[data-account-guest]");
   const member = select("[data-account-member]");
   const title = select("#account-member-title");
@@ -41,6 +50,15 @@ function setup(page: HTMLElement) {
   let session: Member | undefined;
   let selection: Selection | undefined;
   let busy = false;
+  let sensitiveProof:
+    { proof: string; purpose: string; expires: number } | undefined;
+  let proofTimer: ReturnType<typeof setTimeout> | undefined;
+  const passkeyPanel = select("[data-passkey-panel]");
+  const passkeyStatus = select("[data-passkey-status]");
+  const purpose = select<HTMLSelectElement>("#passkey-purpose");
+  const selectedCredential = select<HTMLSelectElement>("#passkey-credential");
+  const passkeyConfirm = select<HTMLInputElement>("[data-passkey-confirm]");
+  const recoveryInput = select<HTMLInputElement>("#passkey-recovery");
   const sync = syncView(page);
 
   const say = (label: keyof AccountLabels) => {
@@ -52,11 +70,25 @@ function setup(page: HTMLElement) {
     select("[data-account-summary]").textContent = "";
     selection = undefined;
   }
+  function clearProof(expired = false) {
+    sensitiveProof = undefined;
+    if (proofTimer) clearTimeout(proofTimer);
+    select("[data-passkey-confirmation]").hidden = true;
+    passkeyConfirm.checked = false;
+    if (expired) passkeyStatus.textContent = passkeyCopy.expired;
+  }
+  function hideRecovery() {
+    select("[data-passkey-recovery-code]").hidden = true;
+    select("[data-passkey-code]").textContent = "";
+  }
   function render(next?: Member) {
     if (next?.account !== session?.account || next?.csrf !== session?.csrf) {
       clearPreview();
       confirmation.checked = false;
       file.value = "";
+      clearProof();
+      hideRecovery();
+      recoveryInput.value = "";
     }
     session = next;
     sync.set(next?.sync ? next : undefined);
@@ -64,6 +96,26 @@ function setup(page: HTMLElement) {
     member.hidden = !next;
     select("[data-account-id]").textContent = next?.account ?? "";
     select("[data-account-fresh]").hidden = !next?.fresh;
+    passkeyPanel.hidden = !next?.security;
+    const security = next?.security;
+    select('[data-account-action="passkey-first"]').hidden =
+      !security?.canSetup;
+    select("[data-passkey-no-setup]").hidden =
+      !security || security.canSetup || security.credentials.length > 0;
+    select("[data-passkey-verify]").hidden = !security?.credentials.length;
+    selectedCredential.replaceChildren();
+    for (const [index, key] of (security?.credentials ?? []).entries()) {
+      const option = document.createElement("option");
+      option.value = key.id;
+      option.textContent =
+        String(index + 1) +
+        " · " +
+        new Date(key.created).toLocaleDateString(page.lang);
+      selectedCredential.append(option);
+    }
+    select("[data-passkey-request]").textContent = security?.privacyRequest
+      ? passkeyCopy.requested + " " + security.privacyRequest
+      : "";
     transferList.hidden = !next?.transfers.length;
     receipts.replaceChildren();
     for (const receipt of next?.transfers ?? []) {
@@ -87,6 +139,8 @@ function setup(page: HTMLElement) {
       const current = (await response.json()) as AccountStatus;
       const previouslySignedIn = Boolean(session);
       render(current.account === null ? undefined : current);
+      select('[data-account-action="enroll"]').hidden =
+        current.account !== null || !current.passkeySetup;
       if (previouslySignedIn && !session) say("signedOut");
       return true;
     } catch {
@@ -146,18 +200,155 @@ function setup(page: HTMLElement) {
     say("prepared");
   }
 
+  async function securityPost(route: string, body: object) {
+    if (!session) throw Error("session");
+    const account = session.account;
+    const result = await post(
+      "security/" + route,
+      { ...body, account },
+      account,
+    );
+    if (!result.ok || session?.account !== account) throw Error("verification");
+    return result.json() as Promise<Record<string, unknown>>;
+  }
+  async function register(authorization: object) {
+    const options = await securityPost("register/start", authorization);
+    passkeyStatus.textContent = passkeyCopy.working;
+    const credential = await createPasskey(options);
+    const result = await securityPost("register/finish", { credential });
+    if (typeof result.recovery !== "string") throw Error("recovery");
+    clearProof();
+    await refresh();
+    select("[data-passkey-code]").textContent = result.recovery;
+    select("[data-passkey-recovery-code]").hidden = false;
+    passkeyStatus.textContent = passkeyCopy.registered;
+  }
+  async function passkeyAction(name: string) {
+    if (!session?.security) return;
+    if (name === "passkey-hide") {
+      hideRecovery();
+      return;
+    }
+    if (name === "passkey-review") {
+      await securityPost("privacy-request", { confirm: "request" });
+      await refresh();
+      passkeyStatus.textContent = passkeyCopy.requested;
+      return;
+    }
+    if (!passkeysAvailable()) {
+      passkeyStatus.textContent = passkeyCopy.unsupported;
+      return;
+    }
+    try {
+      switch (name) {
+        case "passkey-first":
+          await register({});
+          return;
+        case "passkey-recover": {
+          const recovery = recoveryInput.value.trim();
+          recoveryInput.value = "";
+          await register({ recovery });
+          return;
+        }
+        case "passkey-verify": {
+          clearProof();
+          const action = purpose.value;
+          const options = await securityPost("verify/start", {
+            purpose: action,
+          });
+          passkeyStatus.textContent = passkeyCopy.working;
+          const credential = await verifyPasskey(options);
+          const result = await securityPost("verify/finish", {
+            purpose: action,
+            credential,
+          });
+          if (
+            typeof result.proof !== "string" ||
+            result.purpose !== action ||
+            typeof result.expires !== "number"
+          )
+            throw Error("proof");
+          sensitiveProof = {
+            proof: result.proof,
+            purpose: action,
+            expires: result.expires,
+          };
+          proofTimer = setTimeout(
+            () => clearProof(true),
+            Math.max(0, result.expires - Date.now()),
+          );
+          select("[data-passkey-confirmation]").hidden = false;
+          passkeyStatus.textContent = passkeyCopy.verified;
+          passkeyConfirm.focus();
+          return;
+        }
+        case "passkey-execute": {
+          const verified = sensitiveProof;
+          if (
+            !verified ||
+            verified.purpose !== purpose.value ||
+            verified.expires <= Date.now() ||
+            !passkeyConfirm.checked
+          ) {
+            passkeyStatus.textContent = passkeyCopy.expired;
+            return;
+          }
+          clearProof();
+          if (verified.purpose === "add") {
+            await register({ proof: verified.proof });
+            return;
+          }
+          if (verified.purpose === "remove") {
+            await securityPost("remove", {
+              proof: verified.proof,
+              credentialId: selectedCredential.value,
+              confirm: "remove",
+            });
+            await refresh();
+            passkeyStatus.textContent = passkeyCopy.removed;
+            return;
+          }
+          const account = session.account;
+          const result = await post(
+            verified.purpose,
+            { account, confirm: verified.purpose, proof: verified.proof },
+            account,
+          );
+          if (!result.ok) throw Error("action");
+          render();
+          if (verified.purpose === "delete") sync.forget(account);
+          channel?.postMessage("refresh");
+          guest.querySelector("button")?.focus();
+          if (verified.purpose === "delete")
+            status.textContent = passkeyCopy.closed;
+          else say("signedOut");
+          return;
+        }
+      }
+    } catch (error) {
+      clearProof();
+      passkeyStatus.textContent =
+        error instanceof DOMException && error.name === "NotAllowedError"
+          ? passkeyCopy.cancelled
+          : passkeyCopy.failed;
+    }
+  }
+
   async function action(name: string) {
+    if (name.startsWith("passkey-")) return passkeyAction(name);
     switch (name) {
-      case "start": {
+      case "start":
+      case "enroll": {
         const result = await post("start", {
           returnTo: globalThis.location.pathname,
           confirm: true,
+          ...(name === "enroll" && { enroll: true }),
         });
         if (!result.ok) throw new Error("start");
         const { location } = (await result.json()) as { location: string };
         const target = new URL(location);
         if (
-          (globalThis.location.hostname === "127.0.0.1" &&
+          (["127.0.0.1", "localhost"].includes(globalThis.location.hostname) &&
             target.origin === globalThis.location.origin &&
             target.pathname === accountPath + "review-provider") ||
           (target.origin === "https://accounts.google.com" &&
@@ -260,6 +451,7 @@ function setup(page: HTMLElement) {
       });
   });
   file.addEventListener("change", clearPreview);
+  purpose.addEventListener("change", () => clearProof());
   function checkOnReturn() {
     if (!busy) void refresh();
   }

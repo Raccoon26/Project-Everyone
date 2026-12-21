@@ -2,6 +2,7 @@
 import { sectionLocale } from "../navigation/section-labels.ts";
 import { accountLabels } from "./labels.ts";
 import Sync from "./Sync.astro";
+import { passkeyLabels } from "./passkey-labels.ts";
 import "./account.css";
 
 declare const __ACCOUNT_REVIEW__: boolean;
@@ -13,6 +14,8 @@ const { locale, guest, data, pending } = Astro.props as {
   pending: string;
 };
 const labels = accountLabels(locale);
+const passkey = passkeyLabels(locale);
+const passkeyLang = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
 const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
 ---
 
@@ -21,6 +24,7 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
   lang={sectionLocale(locale, "account")}
   data-account={enabled ? "enabled" : "offline"}
   data-labels={enabled ? JSON.stringify(labels) : undefined}
+  data-passkey-labels={enabled ? JSON.stringify(passkey) : undefined}
 >
   <h1>{labels.title}</h1>
   <p>{labels.optional}</p>
@@ -49,6 +53,15 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
             aria-describedby="account-consent"
           >
             {__ACCOUNT_REVIEW__ ? labels.reviewProvider : labels.google}
+          </button>
+          <button
+            type="button"
+            class="ds-button"
+            data-account-action="enroll"
+            lang={passkeyLang}
+            hidden
+          >
+            {passkey.setup}
           </button>
         </>
       ) : (
@@ -166,6 +179,97 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
               {labels.remove}
             </button>
           </div>
+        </section>
+        <section
+          class="account-card ds-stack"
+          aria-labelledby="passkey-title"
+          data-passkey-panel
+          lang={passkeyLang}
+          hidden
+        >
+          <h2 id="passkey-title">{passkey.title}</h2>
+          <p>{passkey.introduction}</p>
+          <p role="status" data-passkey-status />
+          <button
+            type="button"
+            class="ds-button"
+            data-account-action="passkey-first"
+            hidden
+          >
+            {passkey.first}
+          </button>
+          <p data-passkey-no-setup hidden>
+            {passkey.noSetup}
+          </p>
+          <div class="ds-stack" data-passkey-verify hidden>
+            <label for="passkey-purpose">{passkey.purpose}</label>
+            <select id="passkey-purpose">
+              <option value="delete">{passkey.delete}</option>
+              <option value="revoke">{passkey.revoke}</option>
+              <option value="add">{passkey.add}</option>
+              <option value="remove">{passkey.remove}</option>
+            </select>
+            <label for="passkey-credential">{passkey.keys}</label>
+            <select id="passkey-credential" />
+            <button
+              type="button"
+              class="ds-button"
+              data-account-action="passkey-verify"
+            >
+              {passkey.verify}
+            </button>
+            <div class="ds-stack" data-passkey-confirmation hidden>
+              <p>{passkey.deletion}</p>
+              <label>
+                <input type="checkbox" data-passkey-confirm /> {passkey.confirm}
+              </label>
+              <button
+                type="button"
+                class="ds-button"
+                data-account-action="passkey-execute"
+              >
+                {passkey.execute}
+              </button>
+            </div>
+          </div>
+          <div class="ds-stack" data-passkey-recovery-code hidden>
+            <p>{passkey.code}</p>
+            <output data-passkey-code />
+            <button
+              class="ds-button"
+              type="button"
+              data-account-action="passkey-hide"
+            >
+              {passkey.hide}
+            </button>
+          </div>
+          <details>
+            <summary>{passkey.recoveryTitle}</summary>
+            <p>{passkey.recoveryHint}</p>
+            <label for="passkey-recovery">{passkey.recoveryInput}</label>
+            <input
+              id="passkey-recovery"
+              type="password"
+              autocomplete="off"
+              maxlength="43"
+            />
+            <button
+              type="button"
+              class="ds-button"
+              data-account-action="passkey-recover"
+            >
+              {passkey.recover}
+            </button>
+            <p>{passkey.reviewHint}</p>
+            <button
+              type="button"
+              class="ds-button"
+              data-account-action="passkey-review"
+            >
+              {passkey.review}
+            </button>
+            <p data-passkey-request />
+          </details>
         </section>
       </div>
     )

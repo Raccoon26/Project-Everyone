@@ -14,7 +14,7 @@ export function d1Accounts(db: Database): AccountStore {
         db
           .prepare(
             `DELETE FROM pe_flows WHERE key=? AND started>? RETURNING
-       started,nonce,verifier,return_to AS returnTo,session_key AS sessionKey`,
+       started,nonce,verifier,return_to AS returnTo,session_key AS sessionKey,setup_key AS setupKey`,
           )
           .bind(key, oldest),
       ),
@@ -28,8 +28,8 @@ export function d1Accounts(db: Database): AccountStore {
           .bind(oldest),
         db
           .prepare(
-            `INSERT INTO pe_flows(key,started,nonce,verifier,return_to,session_key)
-         SELECT ?,?,?,?,?,? WHERE (SELECT count(*) FROM pe_flows)<128 RETURNING key`,
+            `INSERT INTO pe_flows(key,started,nonce,verifier,return_to,session_key,setup_key)
+         SELECT ?,?,?,?,?,?,? WHERE (SELECT count(*) FROM pe_flows)<128 RETURNING key`,
           )
           .bind(
             key,
@@ -38,6 +38,7 @@ export function d1Accounts(db: Database): AccountStore {
             flow.verifier,
             flow.returnTo,
             flow.sessionKey ?? null,
+            flow.setupKey ?? null,
           ),
       ]);
       return Boolean(result[1]?.results[0]);
@@ -69,15 +70,16 @@ export function d1Accounts(db: Database): AccountStore {
           .bind(key, now, now),
       );
     },
-    async signIn(identity, key, session) {
+    async signIn(identity, key, session, _now, setup) {
       // D1 batches are transactional. A failed session insert also rolls
       // back the new identity, including concurrent first sign-ins.
+      const newAccount = crypto.randomUUID();
       const result = await db.batch<{ key: string }>([
         db
           .prepare(
             "INSERT INTO pe_accounts(id,identity) VALUES(?,?) ON CONFLICT(identity) DO NOTHING",
           )
-          .bind(crypto.randomUUID(), identity),
+          .bind(newAccount, identity),
         db
           .prepare(
             `INSERT INTO pe_sessions(key,account,csrf,expires,idle_until,fresh_until)
@@ -91,6 +93,16 @@ export function d1Accounts(db: Database): AccountStore {
             session.freshUntil,
             identity,
           ),
+        ...(setup
+          ? [
+              db
+                .prepare(
+                  `INSERT INTO pe_setup_grants(session,account,secret,expires)
+          SELECT ?,id,?,? FROM pe_accounts WHERE id=? AND identity=? AND deleted_at IS NULL`,
+                )
+                .bind(key, setup.secret, setup.expires, newAccount, identity),
+            ]
+          : []),
       ]);
       return Boolean(result[1]?.results[0]);
     },
@@ -134,28 +146,64 @@ export function d1Accounts(db: Database): AccountStore {
     async end(key) {
       await db.prepare("DELETE FROM pe_sessions WHERE key=?").bind(key).all();
     },
-    async closeAccount(account, key, remove, now) {
-      const proof = [account, key, now, now, now] as const;
+    async closeAccount(account, key, remove, now, proofId) {
+      const proof = proofId
+        ? ([
+            account,
+            key,
+            now,
+            now,
+            proofId,
+            account,
+            key,
+            remove ? "delete" : "revoke",
+            now,
+          ] as const)
+        : ([account, key, now, now, now] as const);
+      const authorized = proofId
+        ? `SELECT 1 FROM pe_sessions WHERE account=? AND key=? AND expires>? AND idle_until>?
+          AND EXISTS(SELECT 1 FROM pe_security_proofs WHERE id=? AND account=? AND session=? AND purpose=? AND expires>?)`
+        : freshSession;
       if (!remove) {
-        const result = await db
-          .prepare(
-            `WITH authorized AS MATERIALIZED (${freshSession})
+        const result = await db.batch([
+          db
+            .prepare(
+              `DELETE FROM pe_flows WHERE session_key IN (SELECT key FROM pe_sessions WHERE account=?)
+            AND EXISTS (${authorized})`,
+            )
+            .bind(account, ...proof),
+          db
+            .prepare(
+              `WITH authorized AS MATERIALIZED (${authorized})
           DELETE FROM pe_sessions WHERE account=? AND EXISTS (SELECT 1 FROM authorized) RETURNING key`,
-          )
-          .bind(...proof, account)
-          .all();
-        return result.results.length > 0;
+            )
+            .bind(...proof, account),
+        ]);
+        return Boolean(result[1]?.results.length);
       }
-      const closed = await first(
+      const result = await db.batch([
         db
           .prepare(
             `UPDATE pe_accounts SET identity=NULL,deleted_at=?
-        WHERE id=? AND deleted_at IS NULL AND EXISTS (${freshSession}) RETURNING id`,
+        WHERE id=? AND deleted_at IS NULL AND EXISTS (${authorized}) RETURNING id`,
           )
           .bind(now, account, ...proof),
-      );
-      if (!closed) return false;
-      return true;
+        ...[
+          "DELETE FROM pe_flows WHERE session_key IN (SELECT key FROM pe_sessions WHERE account=?)",
+          "DELETE FROM pe_sessions WHERE account=?",
+          "DELETE FROM pe_passkeys WHERE account=?",
+          "DELETE FROM pe_recovery WHERE account=?",
+          "DELETE FROM pe_privacy_requests WHERE account=?",
+        ].map((sql) =>
+          db
+            .prepare(
+              sql +
+                " AND EXISTS (SELECT 1 FROM pe_accounts WHERE id=? AND deleted_at=?)",
+            )
+            .bind(account, account, now),
+        ),
+      ]);
+      return Boolean(result[0]?.results[0]);
     },
     async receipts(account) {
       return (
@@ -168,31 +216,52 @@ export function d1Accounts(db: Database): AccountStore {
           .all<Receipt>()
       ).results;
     },
-    async transfer(account, id) {
+    async transfer(account, id, access) {
+      const permitted = `SELECT 1 FROM pe_accounts a WHERE a.id=? AND a.deleted_at IS NULL
+        AND (? IS NULL OR EXISTS(SELECT 1 FROM pe_sessions s WHERE s.account=a.id AND s.key=? AND s.expires>? AND s.idle_until>?))`;
+      const accessArgs = () => {
+        const time = access?.now() ?? 0;
+        return [
+          account,
+          access?.session ?? null,
+          access?.session ?? null,
+          time,
+          time,
+        ] as const;
+      };
       const receipt = await first<Receipt>(
         db
           .prepare(
             `SELECT id,bytes FROM pe_transfers
-        WHERE account=? AND id=? AND EXISTS (SELECT 1 FROM pe_accounts WHERE id=? AND deleted_at IS NULL)`,
+        WHERE account=? AND id=? AND EXISTS (${permitted})`,
           )
-          .bind(account, id, account),
+          .bind(account, id, ...accessArgs()),
       );
       if (!receipt) return;
       let part = 0;
-      return new ReadableStream<Uint8Array>({
-        async pull(controller) {
-          const item = await first<{ body: string }>(
-            db
-              .prepare(
-                `SELECT body FROM pe_transfer_parts
-          WHERE account=? AND transfer=? AND part=?`,
-              )
-              .bind(account, id, part++),
-          );
-          if (item) controller.enqueue(new TextEncoder().encode(item.body));
-          else controller.close();
+      return new ReadableStream<Uint8Array>(
+        {
+          async pull(controller) {
+            const item = await first<{
+              permitted: number;
+              body: string | null;
+            }>(
+              db
+                .prepare(
+                  `SELECT EXISTS(${permitted}) AS permitted,
+              (SELECT body FROM pe_transfer_parts WHERE account=? AND transfer=? AND part=?) AS body`,
+                )
+                .bind(...accessArgs(), account, id, part++),
+            );
+            if (!item?.permitted)
+              controller.error(new Error("Transfer authorization ended"));
+            else if (item.body !== null)
+              controller.enqueue(new TextEncoder().encode(item.body));
+            else controller.close();
+          },
         },
-      });
+        { highWaterMark: 0 },
+      );
     },
     async saveTransfer(account, key, body, receipt, now) {
       const statements = [
@@ -258,25 +327,48 @@ export function d1Accounts(db: Database): AccountStore {
 }
 
 /** Closed accounts stop authorizing requests before bounded physical removal. */
-export async function purgeClosedAccount(db: Database, now: number) {
+export async function purgeClosedAccount(
+  db: Database,
+  now: number,
+  account?: string,
+) {
   const target = await first<{ id: string }>(
-    db.prepare(
-      "SELECT id FROM pe_accounts WHERE deleted_at IS NOT NULL ORDER BY deleted_at LIMIT 1",
-    ),
+    account
+      ? db
+          .prepare(
+            "SELECT id FROM pe_accounts WHERE id=? AND deleted_at IS NOT NULL",
+          )
+          .bind(account)
+      : db.prepare(
+          "SELECT id FROM pe_accounts WHERE deleted_at IS NOT NULL ORDER BY deleted_at LIMIT 1",
+        ),
   );
-  const lifecycle = [
-    db
-      .prepare(
-        "DELETE FROM pe_sessions WHERE key IN (SELECT key FROM pe_sessions WHERE expires<=? ORDER BY expires LIMIT 100)",
-      )
-      .bind(now),
-    db
-      .prepare(
-        `DELETE FROM pe_operations WHERE (account,event) IN (
+  const lifecycle = account
+    ? []
+    : [
+        ...[
+          "pe_security_challenges",
+          "pe_security_proofs",
+          "pe_setup_grants",
+        ].map((table) =>
+          db
+            .prepare(
+              `DELETE FROM ${table} WHERE expires<=? AND rowid IN (SELECT rowid FROM ${table} WHERE expires<=? ORDER BY expires LIMIT 100)`,
+            )
+            .bind(now, now),
+        ),
+        db
+          .prepare(
+            "DELETE FROM pe_sessions WHERE key IN (SELECT key FROM pe_sessions WHERE expires<=? ORDER BY expires LIMIT 100)",
+          )
+          .bind(now),
+        db
+          .prepare(
+            `DELETE FROM pe_operations WHERE (account,event) IN (
       SELECT account,event FROM pe_operations WHERE created<=? ORDER BY created LIMIT 250)`,
-      )
-      .bind(now - 30 * 86_400_000),
-  ];
+          )
+          .bind(now - 30 * 86_400_000),
+      ];
   if (!target) {
     await db.batch(lifecycle);
     return false;

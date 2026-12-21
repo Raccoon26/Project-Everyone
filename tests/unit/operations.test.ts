@@ -6,7 +6,11 @@ import {
   recommendPaid,
   type Usage,
 } from "../../infrastructure/operations.ts";
-import { estimateDev27, maximumDev27Dau } from "../../tools/usage-model.ts";
+import {
+  estimateDev27,
+  estimateDev29,
+  maximumDev27Dau,
+} from "../../tools/usage-model.ts";
 
 const now = Date.parse("2026-12-21T03:00:00Z");
 const usage = (overrides: Partial<Usage> = {}): Usage => ({
@@ -167,5 +171,16 @@ describe("operating profiles and estimated charges", () => {
     const boundary = maximumDev27Dau();
     expect(boundary.atMaximum.freeExceeded).toEqual([]);
     expect(boundary.next.freeExceeded.length).toBeGreaterThan(0);
+  });
+  it("adds only modeled account security costs to the existing lifecycle estimates", () => {
+    const baseline = estimateDev27(1000);
+    const estimate = estimateDev29(1000);
+    const conservative = estimateDev29(1000, true);
+    expect(estimate.daily.requests).toBe(
+      baseline.daily.requests + estimate.extraRequests,
+    );
+    expect(estimate.daily.storageMB).toBeGreaterThan(baseline.daily.storageMB);
+    expect(conservative.daily.reads).toBeGreaterThan(estimate.daily.reads);
+    expect(estimateDev29(1000000).freeExceeded.length).toBeGreaterThan(0);
   });
 });

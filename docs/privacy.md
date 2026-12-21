@@ -38,3 +38,13 @@ DEV-10 카드·덱·복습 평가 및 원인 메모는 같은 기기의 저장�
 DEV-11 학습 계획, 자기 신고 LEVEL, 시험 답안 및 성적은 같은 기기의 저장소에 남는다. 시험은 선택한 국가·교육과정과 UI 언어를 별도로 보존한다. 기기에서 내보낸 JSONL에는 개인 문구와 미완료 시험이 들어갈 수 있다. [계획과 시험의 데이터 보호](planning/architecture.md#기기-저장-보존-및-삭제)
 
 DEV-24의 베타 참여와 기기 내 진단은 별도 동의로 관리한다. 진단은 정해진 오류 코드·시각·횟수로 제한하며 30일 보존, 철회 시 삭제, 기기 내 내보내기를 지원한다. 법적 동의 문구와 실제 참여자 범위는 검토 대기다. [베타 및 개인정보 계약](beta.md)
+
+## DEV-29 계정 삭제와 복구
+
+삭제 시 서버에서 대상 계정과 인증 증명을 검증하고 원자적으로 식별자 연결·세션·등록 인증 수단·복구 해시 및 대기 삭제 요청을 철회한다. 물리 정리는 해당 계정의 동기화 기록, 이벤트 및 이전 자료를 제한된 묶음으로 제거하고 잔여 데이터를 예약 작업에서 재시도한다. 사용자가 별도로 지우지 않은 IndexedDB 학습 기록은 남는다. 삭제 후 동일 Google 계정으로 재가입하면 새 내부 UUID를 발급하고 이전 기록 연결은 복구하지 않는다. 새로운 동기화는 명시적 동의가 필요하다.
+
+DB에서 조회 불가능해진 시점과 공급자의 백업 보존 종료는 구분한다. D1 Time Travel 공식 기간은 Free 7일, Paid 30일이다. 복구된 DB에서 삭제된 계정의 재활성화 방지, 삭제 요청 확인·재적용, 법적 보존과 운영 복구 절차는 실제 공개 전에 별도 검증이 필요하다. [D1 Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/).
+
+법적 검토 후보에는 일본 개인정보보호위원회의 APPI 이용 종료 후 소거 및 권리 절차, 한국 개인정보 보호법 36·38조의 정정·삭제 및 만 14세 미만 법정대리인 권리, 미국 FTC COPPA의 해당 아동 대상 동의·부모 접근·삭제·보존 정책, EU GDPR 8·17조의 동의 및 삭제권이 포함된다. 출시 국가와 서비스 적용 요건에 대한 전문 검토, 실제 보호자 절차와 운영 접수는 대기한다. 학습 LEVEL로 연령이나 법적 권한을 유추하지 않는다. [일본 PPC](https://www.ppc.go.jp/personalinfo/faq/APPI_QA/) · [한국 개인정보 포털](https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=196) · [FTC COPPA](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions) · [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
+
+뉴질랜드 개인정보보호위원회의 Privacy Act 2020 IPP4·IPP9 및 교육 부문 아동·청소년 정보 보존 지침은 수집 방식과 적법한 필요 기간 이후의 안전한 처분을 검토하도록 한다. 학교 등 법적 보존 대상의 예외 및 보호자·대리인 접근 권한은 실제 서비스 운영 형태에 맞춰 검토한다. [뉴질랜드 OPC 교육 부문 보존·처분 지침](https://www.privacy.org.nz/resources-and-learning/a-z-topics/protecting-children-and-young-peoples-privacy/childrens-privacy-guidance-for-the-education-sector/chapter-12-retaining-and-disposing-of-information/) · [IPP4](https://www.privacy.org.nz/privacy-principles/4/).

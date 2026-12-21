@@ -52,3 +52,5 @@ DEV-15는 `tools/build-offline.mjs`에서 정적 자산과 승인된 릴리스 �
 DEV-25의 [운영 준비 라우터](../infrastructure/production-worker.ts)는 승인된 운영 진입점의 계약을 구현한다. 정적 자산 fallback과 API 경로 및 계정 가드를 확인하며 locale·sync 활성 설정은 분리한다. GitHub 병합과 운영 자원 변경은 별개이고 [운영 승인과 장애 대응](production-readiness.md)의 계정·Free·권리·배포 검증을 따른다.
 
 DEV-28의 [콜백 계약](account.md)은 고정된 Google 토큰/키 엔드포인트와 Worker 호환 리다이렉트 처리, 선택적 비민감 진단, 원자적 신규 계정 및 세션 저장을 적용한다. 격리 전용 브라우저 접근 쿠키는 production 진입점에서 사용할 수 없다. [실제 결과와 출시 게이트](dev-28-report.md).
+
+DEV-29는 [Passkey 계정 보안 계약](account.md#dev-29-추가-인증)을 기존 Google 로그인과 D1 migration 0004에 선택적으로 연결한다. 목적별 5분 증명, 초기 가입 권한, 복구, 전체 세션 철회 및 물리 삭제 경계를 로컬과 지정 격리 환경에서 검증했다. 기본 `PASSKEY_ENABLED` 비활성 및 정식 공개 승인 대기 상태를 유지한다. [실측·잔여 출시 게이트](dev-29-report.md).

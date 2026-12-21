@@ -124,3 +124,7 @@ DEV-21부터 실제 학습 원고를 작은 배치로 작성한다. 분야별로
 2026-12-20 배치 32 직후 등록된 독립 문항은 정확히 1,000개로 `initialProduction.remainingQuestions`는 0이다. 장기 제작 재개 위치는 `dev21-batch-33`이며 자동 선정 후보는 의학·보건 `unit:health-data-privacy-aggregation@1`(선수 `unit:health-information-source-check@1`), 시험·자격증 `unit:practice-exam-result-analysis@1`(선수 `unit:assessment-blueprint-alignment@1`), 컴퓨터과학 `unit:algorithm-experiment-design@1`(선수 `unit:amortized-cost-methods@1`, `unit:sampling-and-variation@1`)이다. 실제 등록 및 후보 상황에 따라 재개 시 다시 계산한다. 지금은 DEV-22의 별도 지시를 기다린다.
 
 이번 DEV-21의 종료 목표는 실제 독립 문항 1,000개로 달성했으며 `initialProduction`과 정확 개정 수는 실제 편집실 및 체크포인트를 대조해 기록한다. 장기 목표는 독립 문항 2,000,000개(50만 개 단위 네 구간), 단원 100,000개, 풀이 예제 500,000개, 생성 규칙 10,000개, 실습 1,000개로 유지한다. 등록 단위의 구조·검산과 실제 전문·언어·권리 검토는 구분하며, 승인·공개는 별도 절차를 거친다. `--compare-prior`의 개별 배치 검증은 디스크 인덱스를 사용하고 후속 개정의 이전 답안·정책·그림을 정확한 의존 관계에서 검증한다. 배치 32에서 검사한 최대 의존 관계 집합은 1,503개 레코드였다. 편집실 검토 요청은 대상 개정·출처·권리·라이선스만 조회하는 증분 경로를 사용한다. 일괄 등록·계획 처리, 큰 참조 관계의 장기 규모 실측과 증분 처리는 계속 개선해야 한다.
+
+## DEV-30 콘텐츠 품질 재검토
+
+초기 생산 독립 1,000개를 그대로 유지하고 새 정확 개정을 추가했다. [품질 검토 대장](quality-review-ledger.json)과 [DEV-30 검토 보고서](../dev-30-report.md)의 직접 검토·자동 검사·공개 승인 수를 사용한다. 원고 및 정답의 비공개 저장 정책과 기존 제작 대장의 배치별 원본·개정 기록은 보존한다. 남은 직접 검토는 `.content-store/dev30/`의 정확 개정별 체크포인트와 실제 편집 DB를 대조해 이어간다.

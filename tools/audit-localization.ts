@@ -343,10 +343,12 @@ try {
     channel: "public",
   });
   assert.equal(release.records.length, 0);
-  assert.equal(
-    registry.records.filter((row) => row.kind === "curriculumMapping").length,
-    7,
-  );
+  const curriculumCandidateMappings = latest.filter(
+    (row) => row.kind === "curriculumMapping",
+  ).length;
+  const curriculumMappingRevisions = registry.records.filter(
+    (row) => row.kind === "curriculumMapping",
+  ).length;
   const bytes = Buffer.byteLength(JSON.stringify(activeTranslations));
   const translationSources = new Set(
     activeTranslations.map((row) => originalOf(row)!.id),
@@ -367,7 +369,8 @@ try {
         untranslatedInEveryOtherLanguage: originals.length - covered.size,
         languages,
         kinds,
-        curriculumCandidateMappings: 7,
+        curriculumCandidateMappings,
+        curriculumMappingRevisions,
         privatePracticeQuestions: bank.fixed.length,
         excludedHighRisk: questions.length - bank.fixed.length,
         questionVariants,

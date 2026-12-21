@@ -236,3 +236,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 4–10, 16–17 · [Google 조건과 Passkey 계약](account.md#dev-29-추가-인증) · [검증 구현](../infrastructure/sync/account-security.ts) · [실제 서명 단위 검증](../tests/unit/passkey-security.test.ts) · [계정 브라우저 검증](../tests/browser/account.spec.ts).
 - 11–15 · [D1 삭제 및 전체 철회](../infrastructure/sync/account-repository.ts) · [개인정보 보호](privacy.md) · [동기화 경계](sync.md).
 - 18–29 · [격리 절차](isolated-production.md) · [Free/Paid 운영 추정](operations-profiles.md) · [DEV-29 보고서](dev-29-report.md).
+
+## DEV-30 초기 콘텐츠 전수 검토 및 발행 후보
+
+- 1–10, 23–27, 34 · [실제 독립 문항의 정확 개정 검토](dev-30-report.md) 및 [대장](content/quality-review-ledger.json) · [로컬 검토 도구](../tools/review-content-quality.ts).
+- 11–22 · 등록 문제은행 채점, 실제 실습 및 생성 규칙 검증, 번역·교육과정 비교와 출처·권리 현황. [DEV-30 보고서](dev-30-report.md).
+- 28–33, 35–40 · 비공개 색인 투영 및 실제 공개 차단, 기존 회귀와 공식 디자인 무결성 확인. 전체 관련 원고·미디어 리허설 및 출처·권리·독립 승인 잔량을 별도 추적한다.

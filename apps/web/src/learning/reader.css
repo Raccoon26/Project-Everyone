@@ -259,6 +259,25 @@
     inline-size: min(100%, 42rem);
   }
 
+  .lr-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lr-chart-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .lr-chart-legend svg {
+    inline-size: 2rem;
+    flex: 0 0 auto;
+  }
+
   .lr-media audio {
     inline-size: min(100%, 32rem);
   }

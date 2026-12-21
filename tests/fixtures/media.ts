@@ -169,7 +169,10 @@ export function mediaRecords(
   const plots = ["line", "bar", "scatter", "histogram", "pie"].map((style) =>
     record("chart:dev06-" + style, "chart", {
       alt: "Illustrative values relative to three sample observation positions.",
-      series: [{ label: "Sample A", values: [1, 3, 2] }],
+      series: [
+        { label: "Sample A", values: [1, 3, 2] },
+        ...(style === "line" ? [{ label: "Sample B", values: [2, 2, 2] }] : []),
+      ],
       plot: {
         style,
         x: { label: "Position", unit: "sample", scale: "linear" },
@@ -184,6 +187,19 @@ export function mediaRecords(
               { x: 2, y: 2 },
             ],
           },
+          ...(style === "line"
+            ? [
+                {
+                  label: "Sample B",
+                  unit: "count",
+                  points: [
+                    { x: 0, y: 2 },
+                    { x: 1, y: 2 },
+                    { x: 2, y: 2 },
+                  ],
+                },
+              ]
+            : []),
         ],
       },
     }),

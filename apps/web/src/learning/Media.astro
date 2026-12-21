@@ -69,7 +69,7 @@ const dates =
     )
   }
   {graph && <Chart data={graph} description={alt} {title} {t} />}
-  {shapes && <Drawing data={shapes} {title} description={description ?? alt} />}
+  {shapes && <Drawing data={shapes} {title} description={alt} />}
   {
     kind === "map" && (
       <p>
@@ -94,7 +94,7 @@ const dates =
     )
   }
   {description && <p>{description}</p>}
-  {kind === "chart" && <p>{alt}</p>}
+  {(kind === "chart" || (shapes && alt !== description)) && <p>{alt}</p>}
   {
     !src && !graph && !shapes && !dates && (
       <p>

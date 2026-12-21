@@ -29,6 +29,20 @@ test("renders math, raster, accessible charts and structured map without third-p
   await expect(page.locator("figure[data-media-kind=chart] table")).toHaveCount(
     5,
   );
+  const schematic = page.locator("figure[data-media-kind=diagram]");
+  await expect(schematic.locator("svg")).toHaveAttribute(
+    "aria-label",
+    "Triangle and observation marker",
+  );
+  await expect(
+    schematic.getByText("Triangle and observation marker", { exact: true }),
+  ).toBeVisible();
+  const legend = page.locator(".lr-chart-legend");
+  await expect(legend.locator("li")).toHaveText(["Sample A", "Sample B"]);
+  await expect(legend.locator("path").last()).toHaveAttribute(
+    "stroke-dasharray",
+    "3 2",
+  );
   for (const width of [
     320, 360, 390, 599, 600, 601, 768, 820, 849, 850, 851, 1024, 1280, 1440,
     1920,
@@ -37,6 +51,18 @@ test("renders math, raster, accessible charts and structured map without third-p
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
+    expect(
+      await page
+        .locator("[data-axis-label=y]")
+        .evaluateAll((labels) =>
+          labels.every(
+            (label) =>
+              (label as SVGTextElement).getBBox().x +
+                (label as SVGTextElement).getBBox().width <=
+              28,
+          ),
+        ),
+    ).toBe(true);
   }
   expect(
     (

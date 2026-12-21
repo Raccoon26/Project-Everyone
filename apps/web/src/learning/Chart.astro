@@ -25,7 +25,7 @@ const number = new Intl.NumberFormat(Astro.currentLocale ?? "en", {
 
 <svg
   class="lr-visual"
-  viewBox="0 0 352 214"
+  viewBox={data.style === "pie" ? "0 0 352 214" : "-58 0 410 214"}
   role="img"
   aria-label={description}
 >
@@ -73,10 +73,24 @@ const number = new Intl.NumberFormat(Astro.currentLocale ?? "en", {
         <text x="320" y="203" text-anchor="end">
           {number.format(model.maxX)}
         </text>
-        <text x="34" y="15">
+        <text
+          x="24"
+          y="24"
+          text-anchor="end"
+          dominant-baseline="middle"
+          font-size="10"
+          data-axis-label="y"
+        >
           {number.format(model.maxY)}
         </text>
-        <text x="34" y="180">
+        <text
+          x="24"
+          y="184"
+          text-anchor="end"
+          dominant-baseline="middle"
+          font-size="10"
+          data-axis-label="y"
+        >
           {number.format(model.minY)}
         </text>
         {model.sets.map(({ dots, path, index }) => (
@@ -146,6 +160,60 @@ const number = new Intl.NumberFormat(Astro.currentLocale ?? "en", {
     )
   }
 </svg>
+{
+  data.style !== "pie" && data.series.length > 1 && (
+    <ul class="lr-chart-legend">
+      {data.series.map((series, index) => (
+        <li>
+          <svg viewBox="0 0 32 16" aria-hidden="true" focusable="false">
+            {bars ? (
+              <rect
+                x="8"
+                y="3"
+                width="16"
+                height="10"
+                fill={index % 2 ? "none" : "currentColor"}
+                stroke="currentColor"
+                stroke-dasharray={
+                  index > 1 ? `${index + 1} ${index}` : undefined
+                }
+              />
+            ) : (
+              <g stroke="currentColor">
+                {data.style === "line" && (
+                  <path
+                    d="M1 8H31"
+                    stroke-width="2"
+                    stroke-dasharray={
+                      index ? `${index + 2} ${index + 1}` : undefined
+                    }
+                  />
+                )}
+                {index % 2 === 0 ? (
+                  <circle
+                    cx="16"
+                    cy="8"
+                    r={2 + index * 0.3}
+                    fill="currentColor"
+                  />
+                ) : (
+                  <rect
+                    x="14"
+                    y="6"
+                    width={4 + index * 0.3}
+                    height={4 + index * 0.3}
+                    fill="none"
+                  />
+                )}
+              </g>
+            )}
+          </svg>
+          <span>{series.label}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 <details class="lr-plot-data" open>
   <summary>{data.x.label} · {data.y.label}</summary>
   <div

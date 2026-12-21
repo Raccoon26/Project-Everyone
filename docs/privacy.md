@@ -48,3 +48,7 @@ DB에서 조회 불가능해진 시점과 공급자의 백업 보존 종료는 �
 법적 검토 후보에는 일본 개인정보보호위원회의 APPI 이용 종료 후 소거 및 권리 절차, 한국 개인정보 보호법 36·38조의 정정·삭제 및 만 14세 미만 법정대리인 권리, 미국 FTC COPPA의 해당 아동 대상 동의·부모 접근·삭제·보존 정책, EU GDPR 8·17조의 동의 및 삭제권이 포함된다. 출시 국가와 서비스 적용 요건에 대한 전문 검토, 실제 보호자 절차와 운영 접수는 대기한다. 학습 LEVEL로 연령이나 법적 권한을 유추하지 않는다. [일본 PPC](https://www.ppc.go.jp/personalinfo/faq/APPI_QA/) · [한국 개인정보 포털](https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=196) · [FTC COPPA](https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions) · [GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
 
 뉴질랜드 개인정보보호위원회의 Privacy Act 2020 IPP4·IPP9 및 교육 부문 아동·청소년 정보 보존 지침은 수집 방식과 적법한 필요 기간 이후의 안전한 처분을 검토하도록 한다. 학교 등 법적 보존 대상의 예외 및 보호자·대리인 접근 권한은 실제 서비스 운영 형태에 맞춰 검토한다. [뉴질랜드 OPC 교육 부문 보존·처분 지침](https://www.privacy.org.nz/resources-and-learning/a-z-topics/protecting-children-and-young-peoples-privacy/childrens-privacy-guidance-for-the-education-sector/chapter-12-retaining-and-disposing-of-information/) · [IPP4](https://www.privacy.org.nz/privacy-principles/4/).
+
+## DEV-31 운영자 심사 및 백업 삭제 보존
+
+[복구 운영 계약](release-recovery.md)으로 익명 접수 키, 독립 검토·실행·감사 권한, 이의제기, Google 재로그인과 단기 복구 증명, 별도 삭제 원장·복구 epoch를 연결했다. 실제 격리 환경의 D1 Time Travel 후 삭제 재적용과 정상 기록 보존, 실제 Google/Passkey 재등록과 복수 세션 철회를 검증했다. 운영자 심사 역할은 실제 권한 부여 전 합성 검증으로 확인했다. 지역별 신원 확인·대리인 권한·개인정보 보존 및 아동 보호 기준은 [출시 정책 문안](release-policy.md)의 검토 후 적용한다.

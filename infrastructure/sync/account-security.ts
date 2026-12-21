@@ -72,8 +72,8 @@ function authorityCondition(
       values: [owner.account, owner.session, authority.key, owner.now],
     };
   return {
-    sql: "SELECT 1 FROM pe_recovery WHERE account=? AND code_hash=?",
-    values: [owner.account, authority.key],
+    sql: "SELECT 1 FROM pe_recovery WHERE account=? AND code_hash=? AND (expires IS NULL OR expires>?)",
+    values: [owner.account, authority.key, owner.now],
   };
 }
 
@@ -98,6 +98,7 @@ export function accountSecurity(
   db: Database,
   origin: string,
   clock = Date.now,
+  journal?: Database,
 ) {
   const rpID = new URL(origin).hostname;
   const list = async (account: string) =>
@@ -122,8 +123,10 @@ export function accountSecurity(
       ));
     const backup = await first(
       db
-        .prepare("SELECT 1 FROM pe_recovery WHERE account=?")
-        .bind(owner.account),
+        .prepare(
+          "SELECT 1 FROM pe_recovery WHERE account=? AND (expires IS NULL OR expires>?)",
+        )
+        .bind(owner.account, owner.now),
     );
     const request = await first<{ reference: string }>(
       db
@@ -298,7 +301,7 @@ export function accountSecurity(
       db
         .prepare(
           `INSERT INTO pe_recovery(account,code_hash,created) SELECT ?,?,? WHERE ${markerCheck}
-        ON CONFLICT(account) DO UPDATE SET code_hash=excluded.code_hash,created=excluded.created`,
+          ON CONFLICT(account) DO UPDATE SET code_hash=excluded.code_hash,created=excluded.created,expires=NULL,operator_case=NULL`,
         )
         .bind(owner.account, recoveryHash, owner.now, ...markerValues),
       db
@@ -506,7 +509,7 @@ export function accountSecurity(
       // A failed cleanup preserves the logically closed account for the
       // recurring bounded purge. It cannot reactivate the old identity.
       try {
-        await purgeClosedAccount(db, now, account);
+        await purgeClosedAccount(db, now, account, journal);
       } catch {
         /* retry scheduled */
       }

@@ -1,4 +1,4 @@
-import { copyFile, cp } from "node:fs/promises";
+import { copyFile, cp, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { defineConfig } from "astro/config";
 import languages from "../../content/localization/locales.json" with { type: "json" };
@@ -14,6 +14,56 @@ import {
   writeEducation,
 } from "../../packages/content-schema/src/education-build.ts";
 
+async function writeIndexPolicy(directory, origin) {
+  if (!origin) {
+    await writeFile(
+      new URL("robots.txt", directory),
+      "User-agent: *\nDisallow: /\n",
+    );
+    return;
+  }
+  const links = new Set();
+  for (const name of await readdir(directory, { recursive: true })) {
+    if (!name.endsWith(".html")) continue;
+    const html = await readFile(join(fileURLToPath(directory), name), "utf8");
+    const canonical = html.match(
+      /<link\s+rel="canonical"\s+href="([^"]+)"/u,
+    )?.[1];
+    if (
+      !canonical ||
+      /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/u.test(html)
+    )
+      continue;
+    const url = new URL(canonical);
+    if (url.origin !== origin) throw new Error("Unapproved canonical origin");
+    links.add(url.href);
+  }
+  const xml = [...links]
+    .sort()
+    .map(
+      (url) =>
+        "<url><loc>" +
+        url
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;") +
+        "</loc></url>",
+    )
+    .join("");
+  await writeFile(
+    new URL("sitemap.xml", directory),
+    '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+      xml +
+      "</urlset>",
+  );
+  await writeFile(
+    new URL("robots.txt", directory),
+    "User-agent: *\nDisallow: /admin/\nDisallow: /login/\nDisallow: /my-learning/\nSitemap: " +
+      origin +
+      "/sitemap.xml\n",
+  );
+}
+
 export const productConfig = ({
   localizationPreview = false,
   localeFilter = Object.keys(languages),
@@ -26,7 +76,17 @@ export const productConfig = ({
   educationIndex = null,
   educationAsOf = null,
   educationPublication = null,
+  publicOrigin = null,
 } = {}) => {
+  if (publicOrigin) {
+    const site = new URL(publicOrigin);
+    if (site.protocol !== "https:" || site.origin !== publicOrigin)
+      throw new Error("Use the approved HTTPS public origin");
+  }
+  const publicSite =
+    !localizationPreview && !learningReviewStore && !questionReview
+      ? publicOrigin
+      : null;
   let publicEducation;
   const knowledgeDirectory =
     gradingReview && learningReviewStore
@@ -44,6 +104,7 @@ export const productConfig = ({
     process.env.DESIGN_SYSTEM_REVIEW !== "1";
   return {
     output: "static",
+    ...(publicSite && { site: publicSite }),
     vite: {
       define: {
         __NAVIGATION_FIXTURE__: "null",
@@ -52,6 +113,9 @@ export const productConfig = ({
         __LEARNING_REVIEW__: JSON.stringify(Boolean(learningReviewStore)),
         __GRADING_REVIEW__: JSON.stringify(gradingReview),
         __ACCOUNT_REVIEW__: JSON.stringify(gradingReview),
+        __PRIVACY_ENABLED__: JSON.stringify(
+          process.env.PE_PRIVACY_ENABLED === "1" && !localizationPreview,
+        ),
         __ACCOUNT_ENABLED__: JSON.stringify(
           process.env.PE_ACCOUNT_ENABLED === "1" &&
             !gradingReview &&
@@ -147,6 +211,10 @@ export const productConfig = ({
                 : {}),
             };
             if (gradingReview) {
+              injectRoute({
+                pattern: "/en/privacy-review/",
+                entrypoint: "./src/account/PrivacyReview.astro",
+              });
               injectRoute({
                 pattern: "/progress-check/",
                 entrypoint: "./src/progress/Benchmark.astro",
@@ -247,6 +315,7 @@ export const productConfig = ({
             }
           },
           "astro:build:done": async ({ dir }) => {
+            await writeIndexPolicy(dir, publicSite);
             if (knowledgeDirectory)
               await cp(
                 knowledgeDirectory,

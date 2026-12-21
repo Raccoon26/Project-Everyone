@@ -49,3 +49,7 @@
 ## DEV-29 재검토
 
 2026-12-21 JST npm의 SVGO 4.1.0(`css-what ^7.0.0`, `css-select ^6.0.0`)과 최신 css-what 8.1.0을 재확인했다. `pnpm audit --audit-level high`에서 기존 중간 등급 공지 3건만 보고됐으며 새 고정 WebAuthn 라이브러리의 추가 공지는 감사에서 보고되지 않았다. 현 잠금 조합에 호환되는 수정 경로를 확인하지 못해 외부·사용자 SVG 처리 및 최적화 비활성 상태를 유지한다. [SVGO](https://registry.npmjs.org/svgo/latest) · [css-what](https://registry.npmjs.org/css-what/latest).
+
+## DEV-31 감사
+
+2026-12-22 JST 설치된 pinned pnpm의 `audit --audit-level high --json` 결과 중간 등급 3건, 높음 및 치명적 0건을 확인했다. 코드 및 잠금 파일의 기존 SVG 입력·최적화 비활성 설정을 유지한다. 호환 수정 경로 미확정 상태를 공개 전 의존성 차단 대장과 함께 검토한다.

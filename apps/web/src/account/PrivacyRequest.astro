@@ -1,0 +1,59 @@
+---
+import { privacyLabels } from "./privacy-labels.ts";
+const { locale } = Astro.props as { locale: string };
+const labels = privacyLabels(locale);
+const language = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+---
+
+<section
+  class="account-card ds-stack"
+  data-privacy-request
+  data-labels={JSON.stringify(labels)}
+  lang={language}
+  aria-labelledby="privacy-request-title"
+>
+  <h2 id="privacy-request-title">{labels.title}</h2>
+  <p>{labels.introduction}</p>
+  <p data-privacy-contact></p>
+  <label for="privacy-kind">{labels.kind}</label>
+  <select id="privacy-kind" disabled>
+    <option value="recover">{labels.recover}</option>
+    <option value="delete">{labels.delete}</option>
+  </select>
+  <label for="privacy-secret">{labels.key}</label>
+  <input
+    id="privacy-secret"
+    autocomplete="off"
+    spellcheck="false"
+    maxlength="43"
+    disabled
+    aria-describedby="privacy-key-help"
+  />
+  <p id="privacy-key-help">{labels.keyHint}</p>
+  <div class="ds-flex">
+    <button
+      type="button"
+      class="ds-button"
+      data-privacy-action="submit"
+      disabled>{labels.submit}</button
+    >
+    <button
+      type="button"
+      class="ds-button"
+      data-privacy-action="status"
+      disabled>{labels.check}</button
+    >
+    <button
+      type="button"
+      class="ds-button"
+      data-privacy-action="appeal"
+      hidden
+      disabled>{labels.appeal}</button
+    >
+  </div>
+  <p role="status" data-privacy-status></p>
+</section>
+
+<script>
+  import "./privacy-client.ts";
+</script>

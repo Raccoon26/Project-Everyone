@@ -11,6 +11,7 @@ import { OidcFailure, type IdentityProvider } from "./oidc.ts";
 import { callbackReporter, type CallbackDiagnostic } from "./diagnostics.ts";
 import { memoryAccounts, type AccountStore } from "./store.ts";
 import type { AccountSecurity } from "../sync/account-security.ts";
+import { DeletionJournalUnavailable } from "../sync/deletion-journal.ts";
 
 const minutes = 60_000;
 const flowAge = 5 * minutes;
@@ -509,6 +510,12 @@ export function createAccountService(
           return response(404, { error: "unavailable" });
       }
     } catch (error) {
+      if (error instanceof DeletionJournalUnavailable)
+        return response(
+          503,
+          { error: "deletion-pending" },
+          { "Retry-After": "120" },
+        );
       return error instanceof PayloadLimit
         ? response(413, { error: "size" })
         : response(400, { error: "invalid" });

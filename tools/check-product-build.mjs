@@ -14,13 +14,18 @@ assert(
     JSON.stringify(assetBudget),
 );
 const forbidden =
-  /(?:^|\/)(?:design-system|foundation-check|admin|fixture[^/]*|tests|learning-media|question-bank|grading-bank|knowledge-data|print-data|packed-assets|progress-check|review-check|planning-check|learn\/recovery)(?:[/.]|$)/i;
+  /(?:^|\/)(?:design-system|foundation-check|admin|privacy-review|fixture[^/]*|tests|learning-media|question-bank|grading-bank|knowledge-data|print-data|packed-assets|progress-check|review-check|planning-check|learn\/recovery)(?:[/.]|$)/i;
 assert(
   !emitted.some((file) => forbidden.test(file)),
   "Internal routes or fixtures in the public build",
 );
 const pages = emitted.filter((file) => file.endsWith(".html"));
 assert(pages.includes("404.html"), "Missing static 404");
+assert.equal(
+  readFileSync(join(productRoot, "robots.txt"), "utf8"),
+  "User-agent: *\nDisallow: /\n",
+  "The pre-release candidate has no authorized public origin",
+);
 const search = JSON.parse(
   readFileSync(join(productRoot, "search-data/catalog.json"), "utf8"),
 );

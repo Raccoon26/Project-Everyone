@@ -3,10 +3,12 @@ import { sectionLocale } from "../navigation/section-labels.ts";
 import { accountLabels } from "./labels.ts";
 import Sync from "./Sync.astro";
 import { passkeyLabels } from "./passkey-labels.ts";
+import PrivacyRequest from "./PrivacyRequest.astro";
 import "./account.css";
 
 declare const __ACCOUNT_REVIEW__: boolean;
 declare const __ACCOUNT_ENABLED__: boolean;
+declare const __PRIVACY_ENABLED__: boolean;
 const { locale, guest, data, pending } = Astro.props as {
   locale: string;
   guest: string;
@@ -86,6 +88,7 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
       <a href={data}>{labels.data}</a>
     </details>
   </section>
+  {__PRIVACY_ENABLED__ && <PrivacyRequest {locale} />}
   {
     enabled && (
       <div class="ds-stack" data-account-member hidden>
@@ -219,7 +222,7 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
               {passkey.verify}
             </button>
             <div class="ds-stack" data-passkey-confirmation hidden>
-              <p>{passkey.deletion}</p>
+              <p data-passkey-action-description>{passkey.deletion}</p>
               <label>
                 <input type="checkbox" data-passkey-confirm /> {passkey.confirm}
               </label>
@@ -265,9 +268,13 @@ const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
               type="button"
               class="ds-button"
               data-account-action="passkey-review"
+              hidden={__PRIVACY_ENABLED__}
             >
               {passkey.review}
             </button>
+            {__PRIVACY_ENABLED__ && (
+              <a href="#privacy-request-title">{passkey.review}</a>
+            )}
             <p data-passkey-request />
           </details>
         </section>

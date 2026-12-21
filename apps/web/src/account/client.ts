@@ -277,6 +277,14 @@ function setup(page: HTMLElement) {
             () => clearProof(true),
             Math.max(0, result.expires - Date.now()),
           );
+          select("[data-passkey-action-description]").textContent =
+            action === "revoke"
+              ? passkeyCopy.revocation
+              : action === "add"
+                ? passkeyCopy.addition
+                : action === "remove"
+                  ? passkeyCopy.removal
+                  : passkeyCopy.deletion;
           select("[data-passkey-confirmation]").hidden = false;
           passkeyStatus.textContent = passkeyCopy.verified;
           passkeyConfirm.focus();

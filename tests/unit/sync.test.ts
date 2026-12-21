@@ -183,7 +183,12 @@ describe("DEV-14 local D1 sync contract", () => {
     expect(
       local.sqlite.prepare("SELECT count(*) AS n FROM local_migrations").get()
         ?.n,
-    ).toBe(4);
+    ).toBe(5);
+    expect(
+      local.sqlite
+        .prepare("SELECT name FROM local_migrations WHERE name=?")
+        .get("0005_release_recovery.sql"),
+    ).toEqual({ name: "0005_release_recovery.sql" });
     const plan = local.sqlite
       .prepare(
         `EXPLAIN QUERY PLAN SELECT id,body FROM pe_records

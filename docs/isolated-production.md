@@ -50,3 +50,7 @@ DEV-28 전용 승인과 경로를 위해 `PE_ISOLATION_PLAN=dev28`로 새로운 
 ## DEV-29 승인된 Passkey 격리 시험
 
 `PE_ISOLATION_PLAN=dev29` 및 `tools/prepare-isolated-validation.ts --dev29`로 전용 후보와 원장을 생성한다. 지정 계정과 신규 이름을 검증하고 승인된 6,000 Worker 요청, D1 50,000 읽기·5,000 쓰기를 적용한다. 직접 브라우저는 단계별 보수 예약과 20% 예비분, 최신 공급자 집계를 사용한다. API 테스트와 실제 장치의 사용자 확인은 구분한다. 테스트 시 `PASSKEY_ENABLED=1`, D1 migration 0004, 기존 OAuth의 임시 콜백/테스트 자격 증명을 사용하며 완료 후 승인된 신규 자원 및 임시 설정을 정리한다. [DEV-29 결과](dev-29-report.md).
+
+## DEV-31 실제 Google 및 독립 삭제 원장 시험
+
+`PE_ISOLATION_PLAN=dev31`과 `tools/prepare-isolated-validation.ts --dev31`로 전용 격리 후보를 구성한다. 지정 계정, 신규 Worker와 주/원장 D1, 예산 6,000 요청·50,000 읽기·5,000 쓰기, 3배 예약과 예비분을 검증한다. 추가 원장 migration 및 주 DB migration 0005를 적용한다. 실제 복구와 삭제 검증은 [복구 운영 계약](release-recovery.md)에 따라 실행한다. 실제 생성 자원과 임시 OAuth 설정을 정리한 결과는 [DEV-31 보고서](dev-31-report.md)에 기록했다. 다음 시험에는 별도 승인이 필요하다.

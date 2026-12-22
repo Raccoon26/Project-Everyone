@@ -6,7 +6,7 @@ import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { paths } from "../navigation/paths.ts";
 import { localize } from "../navigation/localized.ts";
 import type { MessageKey } from "../../../../packages/localization/src/messages.ts";
-declare const __QUESTION_REVIEW__: boolean;
+declare const __QUESTION_ENABLED__: boolean;
 declare const __EDUCATION_ROUTES__: boolean;
 export const getStaticPaths = (() => {
   const pages: [string, MessageKey, Layout, MessageKey][] = [
@@ -15,7 +15,7 @@ export const getStaticPaths = (() => {
     [paths.teachers, "teachers", "institution", "teachersPending"],
   ];
   return pages
-    .filter(([path]) => !__QUESTION_REVIEW__ || path !== paths.practice)
+    .filter(([path]) => !__QUESTION_ENABLED__ || path !== paths.practice)
     .filter(([path]) => !__EDUCATION_ROUTES__ || path !== paths.exams)
     .map(([path, title, layout, message]) => ({
       params: { section: path.slice(1, -1) },

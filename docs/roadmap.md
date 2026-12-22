@@ -98,3 +98,7 @@ DEV-21 초기 제작 목표인 독립 문제 1,000개를 달성했다. 배치 01
 ## DEV-31 최종 출시 준비 및 차단 대장
 
 [DEV-31 보고서](dev-31-report.md)에 실제 Google 복수 세션 철회, Passkey 복구 및 삭제, 별도 D1 원장과 실제 Time Travel 복원, Free 실측, 비공개 콘텐츠 사용자 여정 및 릴리스 후보 검증을 기록한다. 기술 `READY_WITH_LIMITATIONS`, 콘텐츠 및 운영 `RELEASE_BLOCKED`. [출시 차단 대장](release-readiness-ledger.md)의 실제 전문·언어·권리·공개 승인, 운영 지역 및 주소, 보호자·신원 확인·운영자 권한, 계정 CPU 및 운영 승인을 해결한 후 승인된 범위를 공개할 수 있다. 사용자의 별도 지시를 기다린다.
+
+## DEV-32 최종 출시 준비
+
+[DEV-32 보고서](dev-32-report.md), [출시 차단 대장](release-readiness-ledger.md), [초기 공개 후보](release-initial-manifest.json) 및 [RELEASE-01 계획](release-01-deployment-plan.md)을 기준으로 한다. 사용자 결정은 전 세계 대상·일본 우선, 도메인 이후 구매다. 정확 승인 공개 빌드와 비회원 정적 프로필, 실제 Free 격리 시험 및 정리를 완료했다. 실제 승인된 독립 문제·과정·단원은 각각 0개이며 정책·독립 검토·주소·실제 배포 승인이 남아 있다. DEV-32 개발 검증 완료와 실제 서비스 공개는 별도 판정한다. 이후 신규 DEV를 자동 생성하지 않으며 필요한 조건을 해결한 뒤 명시적 RELEASE-01을 수행한다.

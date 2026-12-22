@@ -10,6 +10,8 @@ import { catalog, courseEntries } from "../../navigation/data.ts";
 import { paths } from "../../navigation/paths.ts";
 
 import { pageSize } from "../../navigation/query.ts";
+import { getLearningCatalog, publicRelease } from "../../learning/data.ts";
+import { textbookUrl } from "../../../../../packages/learning-engine/src/catalog.ts";
 
 export const getStaticPaths = (() => [
   ...catalog.subjects.map((subject) => ({
@@ -28,6 +30,12 @@ const subject = catalog.subjectsById.get(id);
 if (!subject) throw new Error("Invalid statically generated subject ID");
 const topics = catalog.topics.filter((item) => item.subjectId === id);
 const topic = topics.find((item) => item.id === topicId);
+const learning = publicRelease && (await getLearningCatalog());
+const publishedCourses = learning
+  ? learning.courses.filter((course) =>
+      topic ? course.topic?.id === topic.id : course.subject?.id === subject.id,
+    )
+  : [];
 const title = topic?.name ?? subject.name;
 const courses = courseEntries.filter(
   (entry) =>
@@ -86,6 +94,22 @@ const crumbs = [
           ) : (
             <p>{t("noTopics")}</p>
           )}
+        </section>
+      )
+    }
+    {
+      publishedCourses.length > 0 && (
+        <section>
+          <h2>{t("lrTextbooks")}</h2>
+          <ul class="ds-list-rows">
+            {publishedCourses.map((course) => (
+              <li>
+                <a href={href(textbookUrl(course))}>
+                  <bdi lang={course.locale}>{course.title}</bdi>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       )
     }

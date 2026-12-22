@@ -251,3 +251,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 콘텐츠 출처·권리·독립 검토 및 초기 승인 · [출처 대조](content/dev-31-source-review.md) · [정확 개정 발행](content/release.md) · [대장](content/quality-review-ledger.json).
 - 지역·미성년자·개인정보 및 이용 정책 · [공개 전 문안](release-policy.md) · [복구 및 개인정보 운영](release-recovery.md).
 - 실제 콘텐츠 사용자 흐름·후보 해시·공개 차단·정적 링크·접근성·최종 회귀 · [DEV-31 보고서](dev-31-report.md) · [정적 후보 도구](../tools/production-artifact.ts) · [공개 제품 검사](../tools/check-product-build.mjs).
+
+## DEV-32 추적
+
+- 실제 콘텐츠 개정·학문·정답·해설·번역의 승인 및 권리 상태, 비공개 갱신·철회·롤백은 [정확 후보 대장](content/dev-32-candidate-ledger.json) 및 [결과](dev-32-report.md)로 추적한다. 1,000문제 보존, 실제 승인과 공개 0, 독립 검토 및 권리 게이트 유지.
+- 무료 비회원 정적 배포 후보, 로그인 Free 및 Paid 운영 비용, 실제 CPU·D1·요청량은 [운영 프로필](operations-profiles.md)과 [출시 차단 대장](release-readiness-ledger.md)에 기록했다. 전용 계정 시험 자원만 삭제 확인, 정식 배포·광고·유료 전환 없음.
+- 공개 정책, 일본 우선·실제 주소, 기기·접근성 검토 및 실제 공개 승인 조건은 [정책](release-policy.md), [RELEASE-01 계획](release-01-deployment-plan.md), [체크리스트](release-checklist.md)에 연결한다.

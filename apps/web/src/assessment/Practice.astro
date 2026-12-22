@@ -10,7 +10,8 @@ import "./practice.css";
 import GradingPanel from "./GradingPanel.astro";
 import { progressLabels } from "../progress/labels.ts";
 
-declare const __GRADING_REVIEW__: boolean;
+declare const __GRADING_ENABLED__: boolean;
+declare const __QUESTION_REVIEW__: boolean;
 
 const { t, locale, href } = await localize(Astro.url.pathname);
 const types = {
@@ -78,7 +79,13 @@ const filters: [string, string][] = [
     data-progress-labels={JSON.stringify(progressLabels(t))}
   >
     <h1><bdi>{t("qbTitle")}</bdi></h1>
-    <p class="lr-preview-label"><bdi>{t("lrReviewSample")}</bdi></p>
+    {
+      __QUESTION_REVIEW__ && (
+        <p class="lr-preview-label">
+          <bdi>{t("lrReviewSample")}</bdi>
+        </p>
+      )
+    }
     <p><bdi>{t("pgPrivacy")}</bdi></p>
     <div class="ds-flex">
       <a href={href("/my-learning/")}>{t("dashboard")}</a>
@@ -88,7 +95,7 @@ const filters: [string, string][] = [
     </div>
     <p role="status" class="ds-meta" data-pg-practice-status></p>
     {
-      __GRADING_REVIEW__ && (
+      __GRADING_ENABLED__ && (
         <p>
           <bdi>{t("grNotice")}</bdi>
         </p>
@@ -234,7 +241,7 @@ const filters: [string, string][] = [
           >
         </div>
       </section>
-      {__GRADING_REVIEW__ && <GradingPanel {t} />}
+      {__GRADING_ENABLED__ && <GradingPanel {t} />}
     </section>
   </div>
 </ProductShell>

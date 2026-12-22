@@ -17,6 +17,7 @@ import {
 } from "../../../../packages/learning-engine/src/lab.ts";
 import { identity } from "../../../../packages/content-schema/src/model.ts";
 import { labs } from "./data.ts";
+import { learningReview } from "../learning/data.ts";
 import { labLabels } from "./labels.ts";
 
 export const getStaticPaths = (async () =>
@@ -121,7 +122,7 @@ const actionLabels = {
     data-lab-language={row.locale}
   >
     <header class="ds-page-heading">
-      <p class="ds-meta">{labels.samples}</p>
+      {learningReview && <p class="ds-meta">{labels.samples}</p>}
       <h1 lang={row.locale} dir="auto">{row.title}</h1>
       <p>
         {t("revision")}

@@ -8,13 +8,13 @@ import { regions } from "../../../../packages/localization/src/preferences.ts";
 import { knowledgeLabels } from "./labels.ts";
 import "./knowledge.css";
 
-declare const __GRADING_REVIEW__: boolean;
+declare const __GRADING_ENABLED__: boolean;
 declare const __KNOWLEDGE_HASH__: string | null;
 const { t, href, locale, path } = await localize(Astro.url.pathname);
 const personal = path === "/my-learning/pathways/";
 const active = personal ? "/my-learning/" : "/knowledge/";
 const heading = t(personal ? "knPath" : "knMap");
-const release = __GRADING_REVIEW__
+const release = __GRADING_ENABLED__
   ? (await getLearningCatalog())?.manifest.releaseId
   : undefined;
 const format = formats(locale);

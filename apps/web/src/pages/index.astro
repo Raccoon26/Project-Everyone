@@ -4,7 +4,10 @@ import CatalogView from "../navigation/CatalogView.astro";
 import { courseEntries } from "../navigation/data.ts";
 import { paths } from "../navigation/paths.ts";
 import { localize } from "../navigation/localized.ts";
+import { getLearningCatalog, publicRelease } from "../learning/data.ts";
+import { textbookUrl } from "../../../../packages/learning-engine/src/catalog.ts";
 const { t, href } = await localize(Astro.url.pathname);
+const learning = publicRelease && (await getLearningCatalog());
 ---
 
 <ProductShell
@@ -24,6 +27,23 @@ const { t, href } = await localize(Astro.url.pathname);
       <p class="ds-meta">{t("homeIntro")}</p>
       <a href={href(paths.settings)}>{t("settingsTitle")}</a>
     </div>
+    {
+      learning && learning.courses.length > 0 && (
+        <section>
+          <h2>{t("lrTextbooks")}</h2>
+          <ul class="ds-list-rows">
+            {learning.courses.slice(0, 8).map((course) => (
+              <li>
+                <a href={href(textbookUrl(course))}>
+                  <bdi lang={course.locale}>{course.title}</bdi>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a href={href("/learn/")}>{t("allCourses")}</a>
+        </section>
+      )
+    }
     <div data-progress-home data-progress-base={href("/my-learning/")} hidden>
       <a
         class="ds-button"

@@ -31,6 +31,25 @@ type Environment = OperatingEnvironment & {
   SYNC_METRICS?: { writeDataPoint(data: { doubles: number[] }): void };
 };
 
+// Cache only the provider and verified public signing keys. Session and account
+// authorization always use the current request and current D1 state.
+let providerCache:
+  | {
+      client: string;
+      secret: string;
+      provider: ReturnType<typeof googleProvider>;
+    }
+  | undefined;
+function providerFor(client: string, secret: string) {
+  if (providerCache?.client !== client || providerCache.secret !== secret)
+    providerCache = {
+      client,
+      secret,
+      provider: googleProvider(client, secret),
+    };
+  return providerCache.provider;
+}
+
 function configured(env: Environment) {
   return (
     env.SYNC_ENABLED === "1" &&
@@ -49,9 +68,10 @@ export default {
   async fetch(request: Request, env: Environment) {
     if (env.CLOUDFLARE_ACCOUNT_ID !== projectCloudflareAccountId)
       return response(404, { error: "unavailable" });
-    const privacy = new URL(request.url).pathname.startsWith(
-      "/api/account/privacy/",
-    );
+    const path = new URL(request.url).pathname;
+    const privacy = path.startsWith("/api/account/privacy/");
+    if (privacy && env.PRIVACY_ENABLED !== "1")
+      return response(404, { error: "unavailable" });
     if (
       !configured(env) &&
       !(
@@ -79,7 +99,6 @@ export default {
       env.DELETION_JOURNAL!,
       env.SYNC_METRICS ? usage : undefined,
     );
-    const operation = configuredOperation(env);
     try {
       if (!(await restoreGate(db, journal)).ready)
         return response(
@@ -108,9 +127,15 @@ export default {
           env.PRIVACY_CONTACT,
         )(request);
       }
+      // Only writes consume the upload decision. A fresh operation observation
+      // is still required for every push; no authorization decision is cached.
+      const operation =
+        path === "/api/account/sync/push"
+          ? configuredOperation(env)
+          : undefined;
       const endpoint = createAccountService(
         env.PUBLIC_ORIGIN!,
-        googleProvider(env.GOOGLE_CLIENT_ID!, env.GOOGLE_CLIENT_SECRET!),
+        providerFor(env.GOOGLE_CLIENT_ID!, env.GOOGLE_CLIENT_SECRET!),
         {
           store: d1Accounts(db, journal),
           ...(env.PASSKEY_ENABLED === "1" && {
@@ -131,9 +156,11 @@ export default {
             }),
             readOnly:
               env.SYNC_READ_ONLY === "1" ||
-              (!operation.upload && operation.state !== "slow"),
+              (operation !== undefined &&
+                !operation.upload &&
+                operation.state !== "slow"),
             deferWritesSeconds:
-              operation.state === "slow" ? operation.retryAfter : undefined,
+              operation?.state === "slow" ? operation.retryAfter : undefined,
           }),
         },
       );

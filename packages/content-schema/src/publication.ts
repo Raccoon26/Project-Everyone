@@ -384,6 +384,28 @@ export function publication(
       links,
       data,
     } = record;
+    // The foundation catalogue owns listed subject identities. For courses
+    // whose exact subject is that listed primary discipline, the existing
+    // discipline field carries the same public identity without turning the
+    // draft navigation listing into an approved learning record.
+    const learningLinks = links.filter(({ role, target }) => {
+      if (
+        kind !== "course" ||
+        role !== "subject" ||
+        target.revision !== 1 ||
+        target.id !== disciplines[0]
+      )
+        return true;
+      const subject = exact.get(identity(target));
+      return !(
+        subject?.kind === "discipline" &&
+        subject.purpose === "listing" &&
+        subject.visibility === "listed" &&
+        subject.origin === expectedOrigin &&
+        !withdrawn.has(target.id) &&
+        !withdrawn.has(identity(target))
+      );
+    });
     result.push({
       id,
       revision,
@@ -398,7 +420,7 @@ export function publication(
       impact,
       relearn,
       disciplines,
-      links,
+      links: learningLinks,
       data,
       fingerprint: hash,
       sources: citations,

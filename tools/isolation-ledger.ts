@@ -11,28 +11,34 @@ import {
   dev28Plan,
   dev29Plan,
   dev31Plan,
+  dev32Plan,
   isolatedPlan,
 } from "./prepare-isolated-validation.ts";
 
 const dev28 = process.env.PE_ISOLATION_PLAN === "dev28";
 const dev29 = process.env.PE_ISOLATION_PLAN === "dev29";
 const dev31 = process.env.PE_ISOLATION_PLAN === "dev31";
-const plan = dev31
-  ? dev31Plan
-  : dev29
-    ? dev29Plan
-    : dev28
-      ? dev28Plan
-      : isolatedPlan;
+const dev32 = process.env.PE_ISOLATION_PLAN === "dev32";
+const plan = dev32
+  ? dev32Plan
+  : dev31
+    ? dev31Plan
+    : dev29
+      ? dev29Plan
+      : dev28
+        ? dev28Plan
+        : isolatedPlan;
 const root = resolve(
   import.meta.dirname,
-  dev31
-    ? "../.git/dev31-runtime"
-    : dev29
-      ? "../.git/dev29-runtime"
-      : dev28
-        ? "../.git/dev28-runtime"
-        : "../.git/dev27-runtime",
+  dev32
+    ? "../.git/dev32-runtime"
+    : dev31
+      ? "../.git/dev31-runtime"
+      : dev29
+        ? "../.git/dev29-runtime"
+        : dev28
+          ? "../.git/dev28-runtime"
+          : "../.git/dev27-runtime",
 );
 const file = join(root, "remote-budget.sqlite");
 const origin = process.env.PE_ISOLATED_ORIGIN ?? "";

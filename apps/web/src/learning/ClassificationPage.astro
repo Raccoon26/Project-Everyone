@@ -2,7 +2,7 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import ProductShell from "../navigation/ProductShell.astro";
 import { localize } from "../navigation/localized.ts";
-import { getLearningCatalog } from "./data.ts";
+import { learningReview, getLearningCatalog } from "./data.ts";
 import {
   linked,
   suffix,
@@ -41,7 +41,7 @@ const labels = row.kind === "topic" ? t("qbTopic") : t("allSubjects");
   ]}
 >
   <section class="ds-stack">
-    <p class="lr-preview-label">{t("lrReviewSample")}</p>
+    {learningReview && <p class="lr-preview-label">{t("lrReviewSample")}</p>}
     <h1 lang={row.locale} dir="auto">{row.title}</h1>
     <p lang={row.locale} dir="auto">{String(row.data.intro)}</p>
     <p>{t("revision")} {row.revision}</p>

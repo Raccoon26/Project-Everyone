@@ -111,37 +111,44 @@ export function accountSecurity(
         .all<Stored>()
     ).results;
   async function status(owner: Owner): Promise<SecurityStatus> {
-    const keys = await list(owner.account);
-    const setup =
-      owner.setup &&
-      (await first(
-        db
-          .prepare(
-            "SELECT 1 FROM pe_setup_grants WHERE account=? AND session=? AND secret=? AND expires>?",
-          )
-          .bind(owner.account, owner.session, owner.setup, owner.now),
-      ));
-    const backup = await first(
+    type StatusRow = Stored & {
+      setup: number;
+      backup: number;
+      reference: string | null;
+    };
+    const [credentials, settings] = await db.batch<StatusRow>([
       db
         .prepare(
-          "SELECT 1 FROM pe_recovery WHERE account=? AND (expires IS NULL OR expires>?)",
+          "SELECT id,created,last_used FROM pe_passkeys WHERE account=? ORDER BY created,id LIMIT 8",
         )
-        .bind(owner.account, owner.now),
-    );
-    const request = await first<{ reference: string }>(
-      db
-        .prepare("SELECT reference FROM pe_privacy_requests WHERE account=?")
         .bind(owner.account),
-    );
+      db
+        .prepare(
+          `SELECT EXISTS(SELECT 1 FROM pe_setup_grants WHERE account=? AND session=? AND secret=? AND expires>?) AS setup,
+        EXISTS(SELECT 1 FROM pe_recovery WHERE account=? AND (expires IS NULL OR expires>?)) AS backup,
+        (SELECT reference FROM pe_privacy_requests WHERE account=?) AS reference`,
+        )
+        .bind(
+          owner.account,
+          owner.session,
+          owner.setup ?? null,
+          owner.now,
+          owner.account,
+          owner.now,
+          owner.account,
+        ),
+    ]);
+    const keys = credentials!.results;
+    const state = settings!.results[0]!;
     return {
       credentials: keys.map(({ id, created, last_used }) => ({
         id,
         created,
         lastUsed: last_used,
       })),
-      canSetup: Boolean(setup) && keys.length === 0,
-      hasRecovery: Boolean(backup),
-      ...(request && { privacyRequest: request.reference }),
+      canSetup: Boolean(state.setup) && keys.length === 0,
+      hasRecovery: Boolean(state.backup),
+      ...(state.reference && { privacyRequest: state.reference }),
     };
   }
   async function addChallenge(

@@ -74,7 +74,7 @@ const permitted = (row: Pick<ContentRecord, "kind" | "data">) =>
     (row.data.policy as { reveal?: unknown } | undefined)?.reveal ===
       "protected"
   );
-function publicEligibility(registry: Registry) {
+export function publicEligibility(registry: Registry) {
   const exact = new Map(registry.records.map((row) => [identity(row), row]));
   const blocked = new Set<string>();
   const queue = registry.records.filter((row) => !permitted(row));

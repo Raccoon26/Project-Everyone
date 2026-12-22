@@ -12,7 +12,7 @@ import {
 } from "../../../../packages/content-schema/src/questions.ts";
 import { reviewReasons } from "../../../../packages/progress-engine/src/model.ts";
 
-declare const __GRADING_REVIEW__: boolean;
+declare const __GRADING_ENABLED__: boolean;
 export const getStaticPaths = (() =>
   Object.keys(sections).map((view) => ({
     params: { review: view === "overview" ? undefined : view },
@@ -113,7 +113,7 @@ const categoryLabels = [
     data-progress={JSON.stringify(progressLabels(t))}
     data-difficulties={JSON.stringify(difficultyLabels.map((key) => t(key)))}
     data-types={JSON.stringify(types.map((key) => t(key)))}
-    data-practice={__GRADING_REVIEW__ ? href("/practice/") : ""}
+    data-practice={__GRADING_ENABLED__ ? href("/practice/") : ""}
   >
     <header class="portal-title">
       <h1>{title}</h1><p class="ds-meta">{t("pgPrivacy")}</p>

@@ -7,6 +7,8 @@ import { d1Accounts } from "./sync/account-repository.ts";
 import { syncApi } from "./sync/api.ts";
 import { metered, type Usage } from "./sync/db.ts";
 import { configuredOperation } from "./operations.ts";
+import { restoreGate } from "./sync/deletion-journal.ts";
+import { accountSecurity } from "./sync/account-security.ts";
 
 type Environment = Parameters<typeof production.fetch>[1] & {
   ISOLATION_ACCESS_DIGEST?: string;
@@ -81,7 +83,11 @@ async function syntheticAccount(request: Request, env: Environment) {
     conflicts: 0,
   };
   const db = metered(env.DB, usage);
-  const operation = configuredOperation(env);
+  const journal = env.DELETION_JOURNAL && metered(env.DELETION_JOURNAL, usage);
+  if (journal && !(await restoreGate(db, journal)).ready)
+    return response(503, { error: "maintenance" }, { "Retry-After": "120" });
+  const operation =
+    route === "sync/push" ? configuredOperation(env) : undefined;
   const account = createAccountService(
     env.PUBLIC_ORIGIN!,
     {
@@ -93,13 +99,19 @@ async function syntheticAccount(request: Request, env: Environment) {
       },
     },
     {
-      store: d1Accounts(db),
+      store: d1Accounts(db, journal),
+      ...(env.PASSKEY_ENABLED === "1" &&
+        journal && {
+          security: accountSecurity(db, env.PUBLIC_ORIGIN!, Date.now, journal),
+        }),
       sync: syncApi(db, usage, {
         readOnly:
           env.SYNC_READ_ONLY === "1" ||
-          (!operation.upload && operation.state !== "slow"),
+          (operation !== undefined &&
+            !operation.upload &&
+            operation.state !== "slow"),
         deferWritesSeconds:
-          operation.state === "slow" ? operation.retryAfter : undefined,
+          operation?.state === "slow" ? operation.retryAfter : undefined,
       }),
     },
   );
@@ -183,6 +195,7 @@ export default {
       return privateResponse(response(404, { error: "unavailable" }));
     if (
       url.pathname.startsWith(accountPath) &&
+      !url.pathname.startsWith(accountPath + "privacy/") &&
       env.ISOLATION_SYNTHETIC_SYNC === "1"
     )
       return privateResponse(await syntheticAccount(request, env));

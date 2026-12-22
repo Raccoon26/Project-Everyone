@@ -73,7 +73,11 @@ export async function openLearningCatalog(
           scope: record.scope,
           path: file,
           parent: linked(record, "parent")[0],
-          subject: linked(record, "subject")[0],
+          subject:
+            linked(record, "subject")[0] ??
+            (record.kind === "course" && record.disciplines[0]
+              ? { id: record.disciplines[0], revision: 1 }
+              : undefined),
           topic: linked(record, "topic")[0],
           units: linked(record, "units"),
           original: linked(record, "original")[0],

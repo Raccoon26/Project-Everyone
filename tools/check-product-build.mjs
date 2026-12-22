@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { productRoot } from "./design-review-server.mjs";
 import { inventoryArtifact } from "./production-artifact.ts";
+import { checkStaticLinks } from "./check-static-links.ts";
 
 const artifact = await inventoryArtifact(productRoot);
 const emitted = artifact.files.map(({ path }) => path);
@@ -113,8 +114,6 @@ assert(
 const documents = new Map(
   pages.map((path) => [path, readFileSync(join(productRoot, path), "utf8")]),
 );
-const origin = "https://product-build.invalid";
-let links = 0;
 
 for (const [path, html] of documents) {
   assert(
@@ -141,39 +140,8 @@ for (const [path, html] of documents) {
     ].some((marker) => html.includes(marker)),
     "Test fixture in public HTML",
   );
-  const route = path.replace(/index\.html$/, "");
-  const documentUrl = new URL("/" + route, origin);
-  for (const match of html.matchAll(/\b(href|src|action)="([^"]+)"/g)) {
-    const attribute = match[1];
-    const target = new URL(match[2].replaceAll("&amp;", "&"), documentUrl);
-    assert.equal(
-      target.origin,
-      origin,
-      "External " + attribute + " in " + path,
-    );
-    assert(
-      !target.username && !target.password && target.protocol === "https:",
-      "Invalid URL in " + path,
-    );
-    const pathname = decodeURIComponent(target.pathname).slice(1);
-    const file =
-      pathname.endsWith("/") || pathname === ""
-        ? pathname + "index.html"
-        : pathname;
-    assert(
-      emitted.includes(file) && existsSync(join(productRoot, file)),
-      `Missing URL target ${target.pathname} in ${path}`,
-    );
-    if (target.hash && documents.has(file)) {
-      const id = decodeURIComponent(target.hash.slice(1));
-      assert(
-        documents.get(file)?.includes('id="' + id + '"'),
-        `Missing URL fragment ${target.hash} in ${path}`,
-      );
-    }
-    links++;
-  }
 }
+const { links } = checkStaticLinks(productRoot, emitted);
 console.log(
   `Public build: ${pages.length} HTML pages, ${emitted.length} files, ${links} local link/resource/action references checked`,
 );

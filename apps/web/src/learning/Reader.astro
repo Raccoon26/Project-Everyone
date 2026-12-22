@@ -38,7 +38,7 @@ const reading = await resolveLesson(
   route,
   new Date().toISOString().slice(0, 10),
 );
-declare const __QUESTION_REVIEW__: boolean;
+declare const __QUESTION_ENABLED__: boolean;
 const model = reading.state === "ready" ? reading : undefined;
 const runnable = new Set(
   (model?.references.experiment.length ? await labs() : []).map(({ row }) =>
@@ -201,7 +201,7 @@ const replacement =
           <h1 lang={model.base.locale} dir="auto" data-record-title>
             {model.base.title}
           </h1>
-          {__QUESTION_REVIEW__ && (
+          {__QUESTION_ENABLED__ && (
             <a
               class="ds-no-print"
               href={
@@ -484,7 +484,7 @@ const replacement =
             </ul>
           </section>
         )}
-        {__QUESTION_REVIEW__ && (
+        {__QUESTION_ENABLED__ && (
           <p>
             <a
               class="ds-button"

@@ -36,7 +36,7 @@ const btn = (text: string, task: () => void) => {
   return node;
 };
 const root = document.querySelector<HTMLElement>(
-  "[data-print-studio][data-review=yes]",
+  "[data-print-studio][data-print-enabled=yes]",
 );
 if (root) mount(root);
 
@@ -320,9 +320,9 @@ function mount(root: HTMLElement) {
       output.dataset.paper = paper;
       const cover = element("header");
       if (kind === "book") cover.className = "print-cover";
+      if (root.dataset.review === "yes")
+        cover.append(element("p", l.reviewMark), element("p", l.pending));
       cover.append(
-        element("p", l.reviewMark),
-        element("p", l.pending),
         element("h2", answer ? `${l.answer} · ${title}` : title),
         element(
           "p",

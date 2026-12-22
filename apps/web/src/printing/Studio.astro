@@ -5,6 +5,7 @@ import { localize } from "../navigation/localized.ts";
 import { printLabels } from "./labels.ts";
 import "./print.css";
 declare const __GRADING_REVIEW__: boolean;
+declare const __GRADING_ENABLED__: boolean;
 const { locale, href, t } = await localize(Astro.url.pathname);
 const l = printLabels(locale);
 ---
@@ -19,6 +20,7 @@ const l = printLabels(locale);
     data-print-studio
     lang={sectionLocale(locale, "printing")}
     data-review={__GRADING_REVIEW__ ? "yes" : "no"}
+    data-print-enabled={__GRADING_ENABLED__ ? "yes" : "no"}
     data-labels={JSON.stringify(l)}
   >
     <section
@@ -27,10 +29,16 @@ const l = printLabels(locale);
       aria-labelledby="print-editor-title"
     >
       <h1 id="print-editor-title">{l.title}</h1>
-      <p>{__GRADING_REVIEW__ ? l.review : l.unavailable}</p>
+      {
+        __GRADING_REVIEW__ ? (
+          <p>{l.review}</p>
+        ) : (
+          !__GRADING_ENABLED__ && <p>{l.unavailable}</p>
+        )
+      }
       <p>{l.boundary}</p>
       {
-        __GRADING_REVIEW__ && (
+        __GRADING_ENABLED__ && (
           <>
             <form data-print-filters class="ds-stack">
               <fieldset class="print-controls">

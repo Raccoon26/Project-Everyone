@@ -54,6 +54,16 @@ export const dev31Plan = {
   journal: "project-everyone-dev31-validation-journal",
 };
 
+export const dev32Plan = {
+  ...dev31Plan,
+  worker: "project-everyone-dev32-validation",
+  database: "project-everyone-dev32-validation-db",
+  journal: "project-everyone-dev32-validation-journal",
+  requestBudget: 3000,
+  readBudget: 30000,
+  writeBudget: 3000,
+};
+
 export async function prepareAssetUpload(root: string) {
   const artifact = await inventoryArtifact(root);
   const manifest: Record<string, { hash: string; size: number }> = {};
@@ -118,26 +128,31 @@ if (
   resolve(process.argv[1]) === resolve(import.meta.filename)
 ) {
   const repo = await realpath(resolve(import.meta.dirname, ".."));
+  const dev32 = process.argv.includes("--dev32");
   const dev31 = process.argv.includes("--dev31");
   const dev29 = process.argv.includes("--dev29");
   const dev28 = process.argv.includes("--dev28");
-  const plan = dev31
-    ? dev31Plan
-    : dev29
-      ? dev29Plan
-      : dev28
-        ? dev28Plan
-        : isolatedPlan;
+  const plan = dev32
+    ? dev32Plan
+    : dev31
+      ? dev31Plan
+      : dev29
+        ? dev29Plan
+        : dev28
+          ? dev28Plan
+          : isolatedPlan;
   const output = await realpath(
     join(
       repo,
-      dev31
-        ? ".git/dev31-runtime"
-        : dev29
-          ? ".git/dev29-runtime"
-          : dev28
-            ? ".git/dev28-runtime"
-            : ".git/dev27-runtime",
+      dev32
+        ? ".git/dev32-runtime"
+        : dev31
+          ? ".git/dev31-runtime"
+          : dev29
+            ? ".git/dev29-runtime"
+            : dev28
+              ? ".git/dev28-runtime"
+              : ".git/dev27-runtime",
     ),
   );
   const tools = await realpath(resolve(process.env.PE_LOCAL_TOOLS ?? ""));

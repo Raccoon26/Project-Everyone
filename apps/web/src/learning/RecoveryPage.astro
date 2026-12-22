@@ -3,7 +3,11 @@ import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import Notice from "@project-everyone/design-system/components/Notice.astro";
 import ProductShell from "../navigation/ProductShell.astro";
 import { localize } from "../navigation/localized.ts";
-import { getLearningCatalog, learningReviewReplacements } from "./data.ts";
+import {
+  learningReview,
+  getLearningCatalog,
+  learningReviewReplacements,
+} from "./data.ts";
 import {
   conceptUrl,
   lessonUrl,
@@ -40,7 +44,7 @@ const { t, href } = await localize(Astro.url.pathname);
 ---
 
 <ProductShell title={t("lrUnavailable")} layout="recovery">
-  <p class="lr-preview-label">{t("lrReviewSample")}</p>
+  {learningReview && <p class="lr-preview-label">{t("lrReviewSample")}</p>}
   <h1>{t("lrUnavailable")}</h1>
   <Notice state="error" label={t("lrUnavailable")}
     ><p>{t("lrWithdrawn")}</p></Notice

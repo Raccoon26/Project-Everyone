@@ -3,6 +3,10 @@ import { join } from "node:path";
 import { defineConfig } from "astro/config";
 import languages from "../../content/localization/locales.json" with { type: "json" };
 import { buildKnowledge } from "../../packages/knowledge-engine/src/build.ts";
+import {
+  canonical,
+  sha256,
+} from "../../packages/content-schema/src/canonical.ts";
 import { fileURLToPath } from "node:url";
 import { buildOffline } from "../../tools/build-offline.mjs";
 import {
@@ -76,8 +80,19 @@ export const productConfig = ({
   educationIndex = null,
   educationAsOf = null,
   educationPublication = null,
+  publicRelease = null,
   publicOrigin = null,
 } = {}) => {
+  if (
+    publicRelease &&
+    (learningReviewStore ||
+      questionReview ||
+      gradingReview ||
+      localizationPreview)
+  )
+    throw new Error("Public and review content inputs are mutually exclusive");
+  const questionEnabled = questionReview || Boolean(publicRelease);
+  const gradingEnabled = gradingReview || Boolean(publicRelease);
   if (publicOrigin) {
     const site = new URL(publicOrigin);
     if (site.protocol !== "https:" || site.origin !== publicOrigin)
@@ -89,9 +104,10 @@ export const productConfig = ({
       : null;
   let publicEducation;
   const knowledgeDirectory =
-    gradingReview && learningReviewStore
+    publicRelease?.knowledgeDirectory ??
+    (gradingReview && learningReviewStore
       ? join(learningReviewStore, "knowledge-data")
-      : undefined;
+      : undefined);
   const active = Object.keys(languages).filter((tag) =>
     localizationPreview
       ? localeFilter.includes(tag) || tag === "en" || tag === "ko"
@@ -111,6 +127,16 @@ export const productConfig = ({
         __LOCALIZATION_PREVIEW__: JSON.stringify(localizationPreview),
         __LOCALE_ROUTES__: JSON.stringify(active),
         __LEARNING_REVIEW__: JSON.stringify(Boolean(learningReviewStore)),
+        __PUBLIC_RELEASE__: JSON.stringify(
+          publicRelease
+            ? {
+                store: publicRelease.store,
+                manifestHash: publicRelease.manifestHash,
+              }
+            : null,
+        ),
+        __QUESTION_ENABLED__: JSON.stringify(questionEnabled),
+        __GRADING_ENABLED__: JSON.stringify(gradingEnabled),
         __GRADING_REVIEW__: JSON.stringify(gradingReview),
         __ACCOUNT_REVIEW__: JSON.stringify(gradingReview),
         __PRIVACY_ENABLED__: JSON.stringify(
@@ -169,9 +195,16 @@ export const productConfig = ({
             }
             const assets = knowledgeDirectory
               ? await buildKnowledge(
-                  learningReviewStore,
+                  publicRelease?.store ?? learningReviewStore,
                   knowledgeDirectory,
-                  { channel: "test" },
+                  publicRelease
+                    ? {
+                        channel: "public",
+                        authorize: (manifest) =>
+                          sha256(canonical(manifest)) ===
+                          publicRelease.manifestHash,
+                      }
+                    : { channel: "test" },
                   learningReplacements,
                 )
               : undefined;
@@ -203,7 +236,7 @@ export const productConfig = ({
               "/courses/[course]/textbook": "TextbookPage",
               "/courses/[course]/units/[unit]/[...revision]": "UnitPage",
               "/concepts/[concept]/[...revision]": "ConceptPage",
-              ...(learningReviewStore
+              ...(learningReviewStore || publicRelease
                 ? {
                     "/learn/recovery/[id]": "RecoveryPage",
                     "/learn/catalog/[...classification]": "ClassificationPage",
@@ -227,12 +260,13 @@ export const productConfig = ({
                 pattern: "/planning-check/",
                 entrypoint: "./src/progress/PlanningBenchmark.astro",
               });
+            }
+            if (gradingEnabled)
               injectRoute({
                 pattern: "/grading-bank/feedback/[id]",
                 entrypoint: "./src/assessment/Feedback.astro",
               });
-            }
-            if (questionReview) {
+            if (questionEnabled) {
               injectRoute({
                 pattern: "/question-bank/items/[id]",
                 entrypoint: "./src/assessment/Fragment.astro",
@@ -260,7 +294,7 @@ export const productConfig = ({
                   pattern: prefix + "/admin/",
                   entrypoint: "./src/editorial/Studio.astro",
                 });
-              if (gradingReview)
+              if (gradingEnabled)
                 injectRoute({
                   pattern: prefix + "/laboratory/[slug]/[revision]/",
                   entrypoint: "./src/laboratory/Experiment.astro",
@@ -293,7 +327,7 @@ export const productConfig = ({
                 pattern: prefix + "/my-learning/review/[...review]",
                 entrypoint: "./src/progress/Review.astro",
               });
-              if (questionReview)
+              if (questionEnabled)
                 injectRoute({
                   pattern: prefix + "/practice",
                   entrypoint: "./src/assessment/Practice.astro",
@@ -335,6 +369,11 @@ export const productConfig = ({
                 );
               }),
             );
+            if (publicRelease) {
+              // The approved-content builder emits the question/search/print and
+              // offline assets after the HTML fragments have been rendered.
+              return;
+            }
             if (publicEducation) {
               const root = fileURLToPath(dir);
               const output = await writeEducation(

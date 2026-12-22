@@ -54,3 +54,7 @@ DEV-28 전용 승인과 경로를 위해 `PE_ISOLATION_PLAN=dev28`로 새로운 
 ## DEV-31 실제 Google 및 독립 삭제 원장 시험
 
 `PE_ISOLATION_PLAN=dev31`과 `tools/prepare-isolated-validation.ts --dev31`로 전용 격리 후보를 구성한다. 지정 계정, 신규 Worker와 주/원장 D1, 예산 6,000 요청·50,000 읽기·5,000 쓰기, 3배 예약과 예비분을 검증한다. 추가 원장 migration 및 주 DB migration 0005를 적용한다. 실제 복구와 삭제 검증은 [복구 운영 계약](release-recovery.md)에 따라 실행한다. 실제 생성 자원과 임시 OAuth 설정을 정리한 결과는 [DEV-31 보고서](dev-31-report.md)에 기록했다. 다음 시험에는 별도 승인이 필요하다.
+
+## DEV-32
+
+지정 계정의 Workers Free 활성 및 결제 미연결, 청구서 없음 확인 후 합성 Worker 1개와 분리 D1 2개만 신규 구성했다. 70 요청, CPU p99 12.488ms(오류 0), 공급자 읽기 1,510/쓰기 183행, 예약 요청 333/3,000·읽기 7,500/30,000·쓰기 1,500/3,000. 요청 보호 원장을 종료했고 대상 학습·계정·세션·Passkey 0 ਅਤੇ 삭제원장 1을 확인하여 신규 자원 세 개를 정리했다. 마지막 API의 Worker·D1 목록은 각 0개였다. 정식 운영 배포 및 Google OAuth 수정 없음. [CPU 및 정리 근거](dev-32-report.md).

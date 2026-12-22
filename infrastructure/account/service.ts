@@ -112,10 +112,31 @@ export function createAccountService(
     if (url.origin !== origin || !url.pathname.startsWith(accountPath))
       return response(404, { error: "unavailable" });
     const route = url.pathname.slice(accountPath.length);
+    const privateEndpoint = route.startsWith("sync/")
+      ? options.sync
+      : route.startsWith("editorial/")
+        ? options.editorial
+        : undefined;
+    // Reject invalid method/origin before hashing cookies or querying D1.
+    // The callback and read-only session/transfer have their original checks.
+    const read =
+      request.method === "GET" &&
+      ["callback", "session", "transfer"].includes(route);
+    if (!read || privateEndpoint) {
+      if (request.method !== "POST") return response(405, { error: "method" });
+      if (request.headers.get("origin") !== origin)
+        return response(403, { error: "origin" });
+    }
     const time = now();
     const rawSession = cookieValue(request, browserSession);
     const key = rawSession && (await digest(rawSession));
-    const rawSetup = options.security && cookieValue(request, browserSetup);
+    const rawSetup =
+      options.security &&
+      (route === "callback" ||
+        route === "session" ||
+        route.startsWith("security/"))
+        ? cookieValue(request, browserSetup)
+        : undefined;
     const setupKey = rawSetup && (await digest(rawSetup));
     if (request.method === "GET" && url.pathname === callback) {
       const report = callbackReporter(options.diagnostics, now);
@@ -247,15 +268,7 @@ export function createAccountService(
     }
     const session = await store.active(key, time);
 
-    const privateEndpoint = route.startsWith("sync/")
-      ? options.sync
-      : route.startsWith("editorial/")
-        ? options.editorial
-        : undefined;
     if (privateEndpoint) {
-      if (request.method !== "POST") return response(405, { error: "method" });
-      if (request.headers.get("origin") !== origin)
-        return response(403, { error: "origin" });
       if (!key || !session) return response(401, { error: "session" });
       if (request.headers.get("x-account-csrf") !== session.csrf)
         return response(403, { error: "session" });
@@ -316,9 +329,6 @@ export function createAccountService(
       });
     }
 
-    if (request.method !== "POST") return response(405, { error: "method" });
-    if (request.headers.get("origin") !== origin)
-      return response(403, { error: "origin" });
     if (route === "start" && !session) {
       if (request.headers.has("x-account-csrf"))
         return response(401, { error: "signed-out" });

@@ -82,9 +82,9 @@ export function oidcProvider(
   now = Date.now,
 ): IdentityProvider {
   let keys: PublicKey[] = [];
+  let imported = new Map<PublicKey, CryptoKey>();
   let expires = 0;
   let nextRefresh = 0;
-  let refreshing: Promise<void> | undefined;
   async function refresh() {
     const response = await request(config.keys, {
       // Older Workers compatibility dates reject redirect:"error" before I/O.
@@ -109,6 +109,7 @@ export function oidcProvider(
         (key.use === undefined || key.use === "sig")
       );
     });
+    imported = new Map();
     const age = Number(
       response.headers.get("cache-control")?.match(/\bmax-age=(\d+)/u)?.[1] ??
         300,
@@ -121,16 +122,27 @@ export function oidcProvider(
       if (key) return key;
     }
     if (now() >= expires || now() >= nextRefresh) {
-      if (!refreshing) {
-        nextRefresh = now() + 60_000;
-        refreshing = refresh().finally(() => {
-          refreshing = undefined;
-        });
-      }
-      await refreshing;
+      nextRefresh = now() + 60_000;
+      // Workers cannot await another request's pending I/O. Share only a
+      // completed JWKS and resolved verification keys, never a refresh promise.
+      await refresh();
     }
     const key = keys.find((entry) => entry.kid === kid);
     if (!key) throw new Error("Signing key unavailable");
+    return key;
+  }
+
+  async function verificationKey(jwk: PublicKey) {
+    const existing = imported.get(jwk);
+    if (existing) return existing;
+    const key = await crypto.subtle.importKey(
+      "jwk",
+      jwk,
+      { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+      false,
+      ["verify"],
+    );
+    if (keys.includes(jwk)) imported.set(jwk, key);
     return key;
   }
 
@@ -254,13 +266,7 @@ export function oidcProvider(
             "Signing key unavailable",
           );
         }
-        const key = await crypto.subtle.importKey(
-          "jwk",
-          signingKey,
-          { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-          false,
-          ["verify"],
-        );
+        const key = await verificationKey(signingKey);
         const verified = await crypto.subtle.verify(
           "RSASSA-PKCS1-v1_5",
           key,

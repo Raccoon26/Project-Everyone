@@ -4,21 +4,38 @@ import {
   type Replacement,
 } from "../../../../packages/learning-engine/src/catalog.ts";
 import type { TranslationSignal } from "../../../../packages/localization/src/content.ts";
+import {
+  canonical,
+  sha256,
+} from "../../../../packages/content-schema/src/canonical.ts";
+import type { SnapshotManifest } from "../../../../packages/content-schema/src/snapshot.ts";
 
 declare const __LEARNING_REVIEW__: boolean;
 declare const __LEARNING_REVIEW_STORE__: string | null;
 declare const __LEARNING_REVIEW_SIGNALS__: TranslationSignal[];
 declare const __LEARNING_REVIEW_REPLACEMENTS__: Replacement[];
+declare const __PUBLIC_RELEASE__: {
+  store: string;
+  manifestHash: string;
+} | null;
 
 export const learningReview = __LEARNING_REVIEW__;
 export const learningReviewReplacements = __LEARNING_REVIEW_REPLACEMENTS__;
+export const publicRelease = __PUBLIC_RELEASE__;
+export const authorizedManifest = (manifest: SnapshotManifest) =>
+  publicRelease !== null &&
+  manifest.channel === "public" &&
+  sha256(canonical(manifest)) === publicRelease.manifestHash;
 let loaded: Promise<LearningCatalog | undefined> | undefined;
 
 export function getLearningCatalog() {
-  // Product release authority is supported by the reader API and remains disconnected.
-  // A preview flag, environment variable, or active-pointer file cannot authorize product content.
-  return (loaded ??=
-    learningReview && __LEARNING_REVIEW_STORE__
+  return (loaded ??= publicRelease
+    ? openLearningCatalog(
+        publicRelease.store,
+        { channel: "public", authorize: authorizedManifest },
+        { replacements: learningReviewReplacements },
+      )
+    : learningReview && __LEARNING_REVIEW_STORE__
       ? openLearningCatalog(
           __LEARNING_REVIEW_STORE__,
           { channel: "test" },

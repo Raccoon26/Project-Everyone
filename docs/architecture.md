@@ -56,3 +56,7 @@ DEV-28의 [콜백 계약](account.md)은 고정된 Google 토큰/키 엔드포�
 DEV-29는 [Passkey 계정 보안 계약](account.md#dev-29-추가-인증)을 기존 Google 로그인과 D1 migration 0004에 선택적으로 연결한다. 목적별 5분 증명, 초기 가입 권한, 복구, 전체 세션 철회 및 물리 삭제 경계를 로컬과 지정 격리 환경에서 검증했다. 기본 `PASSKEY_ENABLED` 비활성 및 정식 공개 승인 대기 상태를 유지한다. [실측·잔여 출시 게이트](dev-29-report.md).
 
 DEV-31에서 [복구 및 삭제 원장](release-recovery.md)과 복구 epoch 가드를 추가했다. 공개 후보는 별도 실제 HTTPS origin이 없는 경우 색인을 제한하고 [발행 및 출시 차단 대장](release-readiness-ledger.md)을 적용한다. 승인된 자체 창작 자료의 CC BY 4.0 정책 및 지역별 개인정보 [검토 문안](release-policy.md)은 실제 정확 개정의 권리·공개 승인과 독립적으로 관리한다.
+
+## DEV-32 출시 후보 구조
+
+실제 승인 콘텐츠는 기존 편집 DB와 공개 스냅숏 exact manifest를 운영 역할 확인 후에만 제품 빌드에 연결한다. `tools/build-public-release.ts`가 [배포 후보](release-01-deployment-plan.md)를 생성하며 Astro, 검색·채점·지식 지도·실습·인쇄·선택 오프라인 자산을 동일한 정확 release에서 구성한다. 승인 전 후보는 로컬에 보존하고 정식 주소와 계정 API·광고 활성 여부는 운영 프로필에 연결한다. [DEV-32](dev-32-report.md) 및 [출시 차단 대장](release-readiness-ledger.md).

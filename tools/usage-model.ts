@@ -486,12 +486,97 @@ export function estimateDev29(dau: number, conservative = false) {
   };
 }
 
+export function estimateDev32(dau: number, conservative = false) {
+  const baseline = estimateDev29(dau, conservative);
+  const lifecycle = estimateDev27(dau, conservative);
+  // Explicit planning assumptions for independent restore gate and privacy journal.
+  // Request CPU is an average allowance for cost modeling, not a Free per-call guarantee.
+  const cases = Math.ceil(lifecycle.loggedIn * 0.001);
+  const journalBytes = 1_000_000 + 30 * cases * 1024;
+  const additionalRequests = cases * 3;
+  const requests = baseline.daily.requests + additionalRequests;
+  const daily: Usage = {
+    ...baseline.daily,
+    requests,
+    reads:
+      baseline.daily.reads +
+      requests * (conservative ? 10 : 4) +
+      cases * (conservative ? 80 : 40),
+    writes: baseline.daily.writes + cases * (conservative ? 40 : 20),
+    cpuMs:
+      baseline.daily.cpuMs +
+      requests * (conservative ? 0.5 : 0.2) +
+      additionalRequests * (conservative ? 10 : 5),
+    storageMB: baseline.daily.storageMB + journalBytes / 1_000_000,
+    maxDatabaseMB: Math.max(
+      baseline.daily.maxDatabaseMB,
+      journalBytes / 1_000_000,
+    ),
+    databases: baseline.daily.databases + 1,
+  };
+  const monthly = {
+    ...daily,
+    requests: daily.requests * 30,
+    reads: daily.reads * 30,
+    writes: daily.writes * 30,
+    cpuMs: daily.cpuMs * 30,
+  };
+  const storageGBMonths =
+    baseline.storageGBMonths + (1_000_000 + 15 * cases * 1024) / 1_000_000_000;
+  return {
+    dau,
+    guestProfile: {
+      guest: dau,
+      login: 0,
+      sync: 0,
+      workers: 0,
+      d1Reads: 0,
+      d1Writes: 0,
+      storageMB: 0,
+      staticRequests: dau * (4 * 16 + 29 + 10),
+      monthlyUsd: 0,
+    },
+    accountProfile: {
+      guest: dau - lifecycle.loggedIn,
+      login: lifecycle.loggedIn,
+      sync: lifecycle.syncUsers,
+      privacyCases: cases,
+      daily,
+      monthly,
+      storageGBMonths,
+      paidCost: paidCost(monthly, storageGBMonths),
+      freeExceeded: [
+        ...(daily.requests > budget.workers.requestsPerDay ? ["requests"] : []),
+        ...(daily.reads > budget.d1.readRowsPerDay ? ["reads"] : []),
+        ...(daily.writes > budget.d1.writtenRowsPerDay ? ["writes"] : []),
+        ...(daily.maxDatabaseMB > budget.d1.singleDatabaseMB
+          ? ["individual database"]
+          : []),
+        ...(daily.storageMB > budget.d1.accountStorageMB
+          ? ["account storage"]
+          : []),
+      ],
+    },
+  };
+}
+
 if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
   if (process.argv.includes("--operating-status")) {
     console.log(JSON.stringify(configuredOperation(process.env), null, 2));
+  } else if (process.argv.includes("--dev32")) {
+    console.log(
+      JSON.stringify(
+        [100, 1000, 5000, 10000, 50000, 100000, 1000000].map((dau) => ({
+          base: estimateDev32(dau),
+          conservative: estimateDev32(dau, true),
+        })),
+        null,
+        2,
+      ),
+    );
   } else if (process.argv.includes("--dev29")) {
     console.log(
       JSON.stringify(

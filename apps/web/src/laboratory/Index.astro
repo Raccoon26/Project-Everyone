@@ -6,6 +6,7 @@ import { localize } from "../navigation/localized.ts";
 import { labPath } from "../../../../packages/learning-engine/src/lab.ts";
 import { labs } from "./data.ts";
 import { labLabels } from "./labels.ts";
+import { learningReview } from "../learning/data.ts";
 const { t, href, locale } = await localize(Astro.url.pathname);
 const labels = labLabels(locale);
 const latest = new Map<string, Awaited<ReturnType<typeof labs>>[number]>();
@@ -26,9 +27,11 @@ const list = [...latest.values()].slice(0, 24);
     {
       list.length ? (
         <>
-          <p class="ds-meta" lang={sectionLocale(locale, "laboratory")}>
-            {labels.samples}
-          </p>
+          {learningReview && (
+            <p class="ds-meta" lang={sectionLocale(locale, "laboratory")}>
+              {labels.samples}
+            </p>
+          )}
           <p>
             <a
               href={href("/search/?library=1&s-kind=experiment")}

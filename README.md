@@ -171,3 +171,7 @@ DEV-29는 Google 일반 로그인에 선택적 Passkey 민감 작업 검증을 �
 ## DEV-31 정식 출시 전 검증
 
 [DEV-31 보고서](docs/dev-31-report.md), [출시 차단 대장](docs/release-readiness-ledger.md), [계정 복구와 삭제 원장 운영 계약](docs/release-recovery.md) 및 [정책 문안](docs/release-policy.md)에 실제 복수 Google 세션·Passkey·삭제 및 D1 Time Travel 실증, 비공개 실제 콘텐츠 흐름과 Free CPU 측정을 기록했다. 기술 `READY_WITH_LIMITATIONS`, 정식 출시 `RELEASE_BLOCKED`. 실제 콘텐츠의 독립 전문·언어·권리 및 공개 승인, 운영 지역·주소 및 개인정보 보호 절차를 확정해야 한다. 기본 제품 후보는 미승인 자료가 제외되고 검색 엔진의 색인을 제한한다. 실제 배포는 별도 사용자 승인 대상이다.
+
+## DEV-32 출시 준비
+
+[개발 보고서](docs/dev-32-report.md) · [출시 차단 대장](docs/release-readiness-ledger.md) · [초기 공개 구조 후보](docs/release-initial-manifest.json) · [RELEASE-01 배포 계획](docs/release-01-deployment-plan.md). 전 세계 대상 일본 우선, 향후 도메인 구매 계획. 비회원 무료 정적 프로필의 구조와 정확 개정의 공개 빌드를 검증했다. 실제 승인된 교육 자료 0개 및 정책·공개 주소가 미확정인 상태이므로 정식 공개는 RELEASE_BLOCKED다. 실제 학습 자료 및 검토 대장은 비공개 프로젝트 저장소에 보존한다. 운영 배포·유료 전환·광고 활성화는 각각 승인 후 진행한다.

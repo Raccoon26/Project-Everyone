@@ -17,7 +17,7 @@ import { getLearningCatalog } from "../learning/data.ts";
 import "./progress.css";
 import "./planning.css";
 
-declare const __GRADING_REVIEW__: boolean;
+declare const __GRADING_ENABLED__: boolean;
 declare const __KNOWLEDGE_HASH__: string | null;
 export const getStaticPaths = (() =>
   Object.keys(planningPages).map((name) => ({
@@ -140,7 +140,7 @@ const opts = (base: string) =>
     data-more-label={t("knMore")}
     data-partial-label={t("knPartial")}
     data-release={catalogue?.manifest.releaseId}
-    data-bank={__GRADING_REVIEW__ ? "available" : undefined}
+    data-bank={__GRADING_ENABLED__ ? "available" : undefined}
   >
     <header class="portal-title">
       <h1>{title}</h1><p class="ds-meta">{t("pgPrivacy")}</p>
@@ -185,7 +185,7 @@ const opts = (base: string) =>
                   {foundation.disciplines.map(({ id, name }) => (
                     <option value={id}>{name}</option>
                   ))}
-                  {__GRADING_REVIEW__ && (
+                  {__GRADING_ENABLED__ && (
                     <option value="discipline:23">
                       Synthetic interdisciplinary sample
                     </option>
@@ -462,7 +462,7 @@ const opts = (base: string) =>
                   {foundation.disciplines.map(({ id, name }) => (
                     <option value={id}>{name}</option>
                   ))}
-                  {__GRADING_REVIEW__ && (
+                  {__GRADING_ENABLED__ && (
                     <option value="discipline:23">
                       Synthetic interdisciplinary sample
                     </option>

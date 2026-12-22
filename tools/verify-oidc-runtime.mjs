@@ -34,7 +34,8 @@ const basic = "Basic " + globalThis.btoa("review:" + token());
 const isolation = token();
 let expectedNonce,
   expectedChallenge,
-  exchangeCount = 0;
+  exchangeCount = 0,
+  keyRequests = 0;
 const key = await globalThis.crypto.subtle.generateKey(
   {
     name: "RSASSA-PKCS1-v1_5",
@@ -89,10 +90,17 @@ const emulator = new Miniflare({
         outboundService: {
           type: "fetcher",
           async handler(request) {
-            if (request.url === "https://www.googleapis.com/oauth2/v3/certs")
-              return RuntimeResponse.json({
-                keys: [{ ...jwk, kid: "review-key", alg: "RS256", use: "sig" }],
-              });
+            if (request.url === "https://www.googleapis.com/oauth2/v3/certs") {
+              keyRequests++;
+              return RuntimeResponse.json(
+                {
+                  keys: [
+                    { ...jwk, kid: "review-key", alg: "RS256", use: "sig" },
+                  ],
+                },
+                { headers: { "Cache-Control": "public, max-age=1800" } },
+              );
+            }
             assert.equal(request.url, "https://oauth2.googleapis.com/token");
             assert.equal(request.method, "POST");
             assert.match(
@@ -391,10 +399,16 @@ try {
       );
     }
   }
+  assert.equal(
+    keyRequests,
+    1,
+    "Warm Worker reuses only completed signing keys",
+  );
   console.log(
     JSON.stringify({
       callbackCases: 4,
       exchanges: exchangeCount,
+      keyRequests,
       diagnosticEvents: diagnostics.length,
       elapsedMs: Math.round(performance.now() - t0),
       separateCookies: true,

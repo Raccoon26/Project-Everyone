@@ -38,7 +38,7 @@
     "content:build-public": "node tools/build-public-release.ts",
     "test:public-release": "node tools/verify-public-release.ts",
     "content:scale-test": "node tools/content-scale.ts",
-    "check:localization": "node tools/check-localization.ts",
+    "check:localization": "node tools/check-localization.ts && node tools/audit-localization-progress.mjs --check",
     "build:locale-preview": "pnpm --filter @project-everyone/web exec astro build --config astro.locale-preview.config.mjs",
     "preview:locales": "node tools/design-review-server.mjs 4325 locales",
     "measure:localization": "node tools/measure-localization.mjs",

@@ -4,6 +4,8 @@
 
 [LOCALIZATION-QUALITY-01 보고서](docs/localization-quality-01-report.md), [문맥별 용어 대장](content/localization/terminology.json), [언어별·학문별 조사](docs/localization/quality-01-audit.json) 및 [영구 품질 기준](docs/localization/quality-standard.md)을 기준으로 한다. 전체 33개 언어 후보와 22개 학문을 대상으로 관리하며 제품 UI와 검토용 미리보기, 교육 자료의 독립 승인 상태를 구분한다.
 
+[LQ-02 보고서](docs/localization-quality-02-report.md)와 [진행 대장](content/localization/quality-progress.json)에서 33개 언어의 8개 섹션 사전, 직접 검토율 및 남은 키를 확인할 수 있다. 독립 언어 검토와 출시 승인은 대기 중이다.
+
 ## 공식 디자인 기준
 
 승인된 디자인 스타일은 **DESIGN-01C**입니다. 공식 기준 자료는 [design/baseline-01c/](design/baseline-01c/)에 있습니다. 확장된 34개 화면은 디자인 검토와 향후 개발에 참고합니다.

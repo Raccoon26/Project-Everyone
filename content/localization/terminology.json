@@ -2092,7 +2092,8 @@
         "he": "מפת הקשרים בין מושגים",
         "fa": "نقشهٔ روابط مفاهیم",
         "tr": "Kavram ilişkileri haritası"
-      }
+      },
+      "sectionKeys": ["laboratory.map"]
     },
     {
       "id": "pgHistory",
@@ -3692,6 +3693,174 @@
         "fa": "بخش‌هایی که هنوز ترجمه نشده‌اند ممکن است به انگلیسی نمایش داده شوند.",
         "tr": "Henüz çevrilmemiş bölümler İngilizce görüntülenebilir."
       }
+    },
+    {
+      "id": "accountSignOutDevice",
+      "context": "End the account session on the current device, retaining local records",
+      "sectionKeys": ["account.signOut"],
+      "messageKeys": [],
+      "technical": false,
+      "preferred": {
+        "ko": "이 기기에서 로그아웃",
+        "ja": "この端末からログアウト",
+        "zh-Hans": "在此设备上退出登录",
+        "zh-Hant": "在此裝置登出",
+        "vi": "Đăng xuất trên thiết bị này",
+        "th": "ออกจากระบบบนอุปกรณ์นี้",
+        "id": "Keluar dari akun pada perangkat ini",
+        "ms": "Log keluar pada peranti ini",
+        "fil": "Mag-sign out sa device na ito",
+        "hi": "इस डिवाइस से साइन आउट करें",
+        "bn": "এই ডিভাইসে সাইন আউট করুন",
+        "ur": "اس ڈیوائس سے سائن آؤٹ کریں",
+        "ta": "இந்தச் சாதனத்தில் கணக்கிலிருந்து வெளியேறவும்",
+        "en": "Sign out on this device",
+        "fr": "Se déconnecter sur cet appareil",
+        "de": "Auf diesem Gerät abmelden",
+        "nl": "Uitloggen op dit apparaat",
+        "it": "Esci dall’account su questo dispositivo",
+        "es": "Cerrar sesión en este dispositivo",
+        "pt": "Terminar sessão neste dispositivo",
+        "el": "Αποσύνδεση από αυτή τη συσκευή",
+        "sv": "Logga ut på den här enheten",
+        "no": "Logg ut på denne enheten",
+        "da": "Log ud på denne enhed",
+        "fi": "Kirjaudu ulos tältä laitteelta",
+        "pl": "Wyloguj się na tym urządzeniu",
+        "cs": "Odhlásit se na tomto zařízení",
+        "ru": "Выйти на этом устройстве",
+        "uk": "Вийти на цьому пристрої",
+        "ar": "تسجيل الخروج على هذا الجهاز",
+        "he": "יציאה מהחשבון במכשיר הזה",
+        "fa": "خروج از حساب روی این دستگاه",
+        "tr": "Bu cihazda oturumu kapat"
+      }
+    },
+    {
+      "id": "accountSync",
+      "context": "User-initiated synchronization with the connected account",
+      "sectionKeys": ["sync.title"],
+      "messageKeys": [],
+      "technical": true,
+      "preferred": {
+        "ko": "계정 동기화",
+        "ja": "アカウントとの同期",
+        "zh-Hans": "账号同步",
+        "zh-Hant": "帳號同步",
+        "vi": "Đồng bộ tài khoản",
+        "th": "ซิงค์บัญชี",
+        "id": "Sinkronisasi akun",
+        "ms": "Penyegerakan akaun",
+        "fil": "Pag-sync ng account",
+        "hi": "खाता सिंक",
+        "bn": "অ্যাকাউন্ট সিঙ্ক",
+        "ur": "اکاؤنٹ کی ہم وقت سازی",
+        "ta": "கணக்கு ஒத்திசைவு",
+        "en": "Account sync",
+        "fr": "Synchronisation du compte",
+        "de": "Kontosynchronisierung",
+        "nl": "Accountsynchronisatie",
+        "it": "Sincronizzazione dell’account",
+        "es": "Sincronización de cuenta",
+        "pt": "Sincronização da conta",
+        "el": "Συγχρονισμός λογαριασμού",
+        "sv": "Kontosynkronisering",
+        "no": "Kontosynkronisering",
+        "da": "Kontosynkronisering",
+        "fi": "Tilin synkronointi",
+        "pl": "Synchronizacja konta",
+        "cs": "Synchronizace účtu",
+        "ru": "Синхронизация аккаунта",
+        "uk": "Синхронізація облікового запису",
+        "ar": "مزامنة الحساب",
+        "he": "סנכרון החשבון",
+        "fa": "همگام‌سازی حساب",
+        "tr": "Hesap eşitleme"
+      }
+    },
+    {
+      "id": "labRunExperiment",
+      "context": "Start executing a simulation or experiment; distinct from a practice question session",
+      "sectionKeys": ["laboratory.run"],
+      "messageKeys": [],
+      "technical": false,
+      "preferred": {
+        "ko": "실습 실행",
+        "ja": "実験を実行",
+        "zh-Hans": "运行实验",
+        "zh-Hant": "執行實驗",
+        "vi": "Chạy thí nghiệm",
+        "th": "เริ่มการทดลอง",
+        "id": "Jalankan eksperimen",
+        "ms": "Jalankan eksperimen",
+        "fil": "Patakbuhin ang eksperimento",
+        "hi": "प्रयोग चलाएँ",
+        "bn": "পরীক্ষণ চালান",
+        "ur": "تجربہ چلائیں",
+        "ta": "பரிசோதனையை இயக்கு",
+        "en": "Run experiment",
+        "fr": "Lancer l’expérience",
+        "de": "Experiment starten",
+        "nl": "Experiment uitvoeren",
+        "it": "Avvia esperimento",
+        "es": "Ejecutar experimento",
+        "pt": "Executar experiência",
+        "el": "Εκτέλεση πειράματος",
+        "sv": "Kör experiment",
+        "no": "Kjør forsøk",
+        "da": "Kør forsøg",
+        "fi": "Suorita koe",
+        "pl": "Uruchom eksperyment",
+        "cs": "Spustit pokus",
+        "ru": "Запустить эксперимент",
+        "uk": "Запустити експеримент",
+        "ar": "تشغيل التجربة",
+        "he": "הפעלת הניסוי",
+        "fa": "اجرای آزمایش",
+        "tr": "Deneyi çalıştır"
+      }
+    },
+    {
+      "id": "labObservations",
+      "context": "Table of observations, not the simulation model or prediction",
+      "sectionKeys": ["laboratory.observations"],
+      "messageKeys": [],
+      "technical": false,
+      "preferred": {
+        "ko": "관찰 결과 표",
+        "ja": "観察結果の表",
+        "zh-Hans": "观测结果表",
+        "zh-Hant": "觀測結果表",
+        "vi": "Bảng quan sát",
+        "th": "ตารางผลการสังเกต",
+        "id": "Tabel pengamatan",
+        "ms": "Jadual pemerhatian",
+        "fil": "Talahanayan ng mga obserbasyon",
+        "hi": "अवलोकन तालिका",
+        "bn": "পর্যবেক্ষণের সারণি",
+        "ur": "مشاہدات کی جدول",
+        "ta": "கவனிப்பு அட்டவணை",
+        "en": "Observation table",
+        "fr": "Tableau des observations",
+        "de": "Beobachtungstabelle",
+        "nl": "Waarnemingstabel",
+        "it": "Tabella delle osservazioni",
+        "es": "Tabla de observaciones",
+        "pt": "Tabela de observações",
+        "el": "Πίνακας παρατηρήσεων",
+        "sv": "Observationstabell",
+        "no": "Observasjonstabell",
+        "da": "Observationstabel",
+        "fi": "Havaintotaulukko",
+        "pl": "Tabela obserwacji",
+        "cs": "Tabulka pozorování",
+        "ru": "Таблица наблюдений",
+        "uk": "Таблиця спостережень",
+        "ar": "جدول الملاحظات",
+        "he": "טבלת תצפיות",
+        "fa": "جدول مشاهدات",
+        "tr": "Gözlem tablosu"
+      }
     }
   ],
   "regionalNotes": {
@@ -3702,13 +3871,43 @@
     "es": "Broadly intelligible Spanish, regional variations pending",
     "ar": "Modern Standard Arabic",
     "fa": "Standard written Persian",
-    "fil": "Filipino, conventional UI loanwords retained"
+    "fil": "Filipino, conventional UI loanwords retained",
+    "ko": "Contemporary standard Korean, Korean peninsula regional varieties not independently reviewed",
+    "ja": "Standard Japanese, school and adult education register",
+    "vi": "Standard written Vietnamese; regional variants pending review",
+    "th": "Standard written Thai",
+    "id": "Standard Indonesian, distinct from Malay",
+    "ms": "Standard Malay candidate; Malaysian terms, other variants pending",
+    "hi": "Standard Hindi in Devanagari",
+    "bn": "Standard Bengali script, Bangladesh and West Bengal regional review pending",
+    "ur": "Standard written Urdu in Arabic script",
+    "ta": "Standard written Tamil; regional review pending",
+    "en": "General English, regional school terminology not treated as equivalent",
+    "fr": "Standard French; Canadian and other regional review pending",
+    "de": "Standard German; regional school terminology pending",
+    "nl": "General written Dutch; Belgian regional review pending",
+    "it": "Standard Italian",
+    "el": "Standard Modern Greek",
+    "sv": "Standard Swedish",
+    "da": "Standard Danish",
+    "fi": "Standard Finnish",
+    "pl": "Standard Polish",
+    "cs": "Standard Czech",
+    "ru": "Standard written Russian",
+    "uk": "Standard written Ukrainian",
+    "he": "Modern Hebrew, accessible plural or impersonal instructions",
+    "tr": "Standard Turkish"
   },
   "history": [
     {
       "change": "Localization Quality 01",
       "scope": "90 core labels, level names, navigation and user-facing status messages across all 33 locale candidates",
       "review": "AI editorial pass; independent review pending"
+    },
+    {
+      "change": "Localization Quality 02",
+      "scope": "All eight section dictionaries, account and sync actions, experiment controls, shared concept-map label, and 44 common navigation and settings keys per locale",
+      "review": "AI editorial candidate; independent review pending"
     }
   ],
   "avoid": [
@@ -3733,6 +3932,37 @@
     {
       "id": "practice",
       "reason": "Distinguish exercising with questions from practical activities and experiments."
+    },
+    {
+      "id": "accountSignOutDevice",
+      "reason": "Signing out on the current device retains device-local records. Do not present it as account deletion.",
+      "examples": {
+        "ja": "アカウント削除",
+        "en": "Delete account",
+        "ko": "계정 삭제"
+      }
+    },
+    {
+      "id": "accountSync",
+      "reason": "Explicit account synchronization differs from local saving and transferring selected records.",
+      "examples": {
+        "ja": "端末に保存",
+        "en": "Save locally",
+        "ko": "기기에 저장"
+      }
+    },
+    {
+      "id": "labRunExperiment",
+      "reason": "Experiment execution is distinct from starting a question session.",
+      "examples": {
+        "ja": "練習を開始",
+        "en": "Start new practice",
+        "ko": "연습 시작"
+      }
+    },
+    {
+      "id": "labObservations",
+      "reason": "Observations are displayed model outputs. Do not imply that simulated results are independently verified measurements."
     }
   ]
 }

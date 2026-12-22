@@ -105,8 +105,9 @@ test("keeps keyboard controls and reading order through RTL, narrow screens and 
 }) => {
   await page.goto(`/ar/curricula/?${japan}&${nz}`);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("[data-education]")).toHaveAttribute("lang", "ar");
   await expect(
-    page.getByRole("heading", { name: "Compare concepts and units" }),
+    page.getByRole("heading", { name: "مقارنة المفاهيم والوحدات" }),
   ).toBeVisible();
   for (const [width, height] of [
     [320, 640],

@@ -232,7 +232,7 @@ test("cross-tab edits update the legacy view without overriding an explicit lang
   await expect(third).toHaveURL(/\/zh-hant\/$/);
 });
 
-test("Japanese and Arabic search dictionaries and remaining RTL fallback expose the interface language", async ({
+test("Japanese and Arabic search and account dictionaries expose the interface language", async ({
   page,
 }) => {
   await page.goto("/ja/login/");
@@ -259,7 +259,12 @@ test("Japanese and Arabic search dictionaries and remaining RTL fallback expose 
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(321);
   await page.goto("/ar/login/");
-  await expect(page.locator(".account-page")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".account-page")).toHaveAttribute("lang", "ar");
+  await expect(
+    page
+      .locator(".account-page")
+      .getByRole("heading", { name: "تسجيل الدخول أو إنشاء حساب" }),
+  ).toBeVisible();
 });
 
 for (const [locale, language] of Object.entries(languageRegistry)) {
@@ -296,6 +301,27 @@ for (const [locale, language] of Object.entries(languageRegistry)) {
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(321);
     await expect(search.locator("[name=sq]")).toBeVisible();
+    await page.goto(prefix + "/login/");
+    const account = page.locator(".account-page");
+    await expect(account).toHaveAttribute("lang", locale);
+    await expect(account.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(
+      account.getByRole("heading", { level: 2 }).first(),
+    ).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute(
+      "dir",
+      language.direction,
+    );
+    for (const theme of ["light", "dark"]) {
+      await page.locator("[data-theme-picker]").selectOption(theme);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      for (const width of [320, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(
+          await page.evaluate(() => document.documentElement.scrollWidth),
+        ).toBeLessThanOrEqual(width + 1);
+      }
+    }
   });
 }
 

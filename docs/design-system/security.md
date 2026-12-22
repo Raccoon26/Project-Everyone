@@ -57,3 +57,7 @@
 ### DEV-32 보안 재검토
 
 2026-12-22 npm high/critical 0, moderate 3. Astro 최신 7.5.3의 SVGO ^4.1.0 경로에도 css-select ^6.0.0 및 css-what ^7.0.0이 남으며 별도 css-select 7.0.0 / css-what 8.1.0이 존재한다. 호환 가능한 상위 수정 경로를 확인하지 못했다. 현재 외부/사용자 SVG 입력·최적화 경로 비활성, 승인 디자인 원본 불변. 미확인 HTML/임의 코드 및 보호 정답은 공개 빌드에서 제외한다. [DEV-32 보고서](../dev-32-report.md).
+
+### LQ-02 재검토
+
+2026-12-23 JST GitHub 공개 보안 공지에서 세 건의 중간 등급 및 수정판 css-what 8.1.0을 다시 확인했다. 구조 구분자 처리 오류로 인한 CSS 주입 위험, 중첩 선택자 파싱 및 직렬화 과정에서의 호출 스택 소진이 각각 해당한다. 잠금 파일의 css-what 7.0.0은 영향을 받는다. npm 최신 Astro 7.5.3은 SVGO ^4.1.0을, 최신 SVGO 4.1.0은 css-what ^7.0.0과 css-select ^6.0.0을 요구하며 css-select 7.0.0은 css-what ^8.0.0을 사용한다. 현재 선언된 범위에서 호환 수정 조합을 확인하지 못했다. 외부·사용자 SVG와 임의 CSS 입력 및 SVG 최적화 경로 비활성을 유지하고 강제 의존성 변경을 적용하지 않았다. UI 사전은 검증된 텍스트로 처리한다. [CSS 주입 공지](https://github.com/advisories/GHSA-4x64-245j-54h4) · [파싱 공지](https://github.com/advisories/GHSA-2xp8-p559-r942) · [직렬화 공지](https://github.com/advisories/GHSA-9j36-46c5-8qff) · [SVGO](https://registry.npmjs.org/svgo/latest).

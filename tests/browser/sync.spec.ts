@@ -28,8 +28,14 @@ async function signIn(page: Page, locale = "en") {
   });
   expect(result.ok()).toBe(true);
   await page.goto(path);
+  await expect(page.locator("[data-sync-panel]")).toHaveAttribute(
+    "lang",
+    locale,
+  );
   await expect(
-    page.getByRole("heading", { name: "Account sync" }),
+    page.getByRole("heading", {
+      name: locale === "ar" ? "مزامنة الحساب" : "Account sync",
+    }),
   ).toBeVisible();
 }
 
@@ -283,7 +289,9 @@ test("keeps the sync controls usable for RTL, dark mode, keyboard and 200% text"
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
-  const permit = page.getByRole("checkbox", { name: consent });
+  const permit = page.getByRole("checkbox", {
+    name: "أوافق على مزامنة سجلات التعلّم لهذا الجهاز مع الحساب المعروض أعلاه.",
+  });
   await permit.focus();
   await page.keyboard.press("Space");
   await expect(permit).toBeChecked();

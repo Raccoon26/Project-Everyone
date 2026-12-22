@@ -257,3 +257,8 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 실제 콘텐츠 개정·학문·정답·해설·번역의 승인 및 권리 상태, 비공개 갱신·철회·롤백은 [정확 후보 대장](content/dev-32-candidate-ledger.json) 및 [결과](dev-32-report.md)로 추적한다. 1,000문제 보존, 실제 승인과 공개 0, 독립 검토 및 권리 게이트 유지.
 - 무료 비회원 정적 배포 후보, 로그인 Free 및 Paid 운영 비용, 실제 CPU·D1·요청량은 [운영 프로필](operations-profiles.md)과 [출시 차단 대장](release-readiness-ledger.md)에 기록했다. 전용 계정 시험 자원만 삭제 확인, 정식 배포·광고·유료 전환 없음.
 - 공개 정책, 일본 우선·실제 주소, 기기·접근성 검토 및 실제 공개 승인 조건은 [정책](release-policy.md), [RELEASE-01 계획](release-01-deployment-plan.md), [체크리스트](release-checklist.md)에 연결한다.
+
+## RELEASE-01A 추적
+
+- 실제 교육 자료 1,000문제·92개 과정/단원 보존, 일반 후보 909개 배치, 우선 단원 20문항, 일본어 62개 정확 초안 등록은 [선정 대장](content/release-01a-candidate-ledger.json)과 [보고서](release-01a-report.md)에서 추적한다. 권리·독립 검토·정식 공개 승인 게이트를 그대로 적용한다.
+- 비회원 게스트 학습의 실제/검토 텍스트 구분, Profile A 정적 후보 및 일본어 정책, 실제 기기 절차, Free 주소 후보는 [정책](release-policy.md), [배포계획](release-01-deployment-plan.md), [체크리스트](release-checklist.md)에서 추적한다.

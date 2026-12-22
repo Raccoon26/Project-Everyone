@@ -102,3 +102,7 @@ DEV-21 초기 제작 목표인 독립 문제 1,000개를 달성했다. 배치 01
 ## DEV-32 최종 출시 준비
 
 [DEV-32 보고서](dev-32-report.md), [출시 차단 대장](release-readiness-ledger.md), [초기 공개 후보](release-initial-manifest.json) 및 [RELEASE-01 계획](release-01-deployment-plan.md)을 기준으로 한다. 사용자 결정은 전 세계 대상·일본 우선, 도메인 이후 구매다. 정확 승인 공개 빌드와 비회원 정적 프로필, 실제 Free 격리 시험 및 정리를 완료했다. 실제 승인된 독립 문제·과정·단원은 각각 0개이며 정책·독립 검토·주소·실제 배포 승인이 남아 있다. DEV-32 개발 검증 완료와 실제 서비스 공개는 별도 판정한다. 이후 신규 DEV를 자동 생성하지 않으며 필요한 조건을 해결한 뒤 명시적 RELEASE-01을 수행한다.
+
+## RELEASE-01A 최초 공개 준비
+
+[보고서](release-01a-report.md), [최초 공개 선정 대장](content/release-01a-candidate-ledger.json), [배포 후보](release-initial-manifest.json), [검토 체크리스트](release-checklist.md). 초기 세계 대상·일본 우선·비회원 무료 Profile A를 계속 준비한다. 기존 1,000 문제 및 플랫폼, 장기 실제 독립 문제 2,000,000개·단원 100,000개·풀이 500,000개·생성 규칙 10,000개·실습 1,000개 목표를 유지한다. RELEASE-01B는 독립 승인을 받은 실제 자료, 정책, 주소, 실기기 및 명시적 배포 승인 후의 실제 운영 구성 단계다. 이후 CONTENT-01부터 기존 정확 개정·공개 manifest·부분 색인·갱신 감지·철회/롤백 구조를 활용해 지속 제작한다.

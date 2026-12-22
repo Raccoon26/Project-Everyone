@@ -95,7 +95,7 @@ const filters: [string, string][] = [
     </div>
     <p role="status" class="ds-meta" data-pg-practice-status></p>
     {
-      __GRADING_ENABLED__ && (
+      __QUESTION_REVIEW__ && __GRADING_ENABLED__ && (
         <p>
           <bdi>{t("grNotice")}</bdi>
         </p>

@@ -145,7 +145,8 @@ test("shares filters and matches RTL, narrow text, keyboard and accessibility re
     colorScheme: "dark",
     ...(browserName !== "webkit" ? { forcedColors: "active" as const } : {}),
   });
-  const query = area.getByLabel("Search terms");
+  await expect(area).toHaveAttribute("lang", "ar");
+  const query = area.getByLabel("عبارات البحث");
   await query.fill("two fractions");
   await query.press("Enter");
   await expect(page).toHaveURL(/sq=two\+fractions/u);

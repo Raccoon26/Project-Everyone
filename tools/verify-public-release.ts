@@ -126,6 +126,16 @@ try {
     await readFile(join(dist, "robots.txt"), "utf8"),
     /Disallow:\s*\//u,
   );
+  // A public-shaped release must present its approved content as ordinary
+  // practice. The synthetic warning belongs to the separate review route.
+  assert.doesNotMatch(
+    await readFile(join(dist, "en/practice/index.html"), "utf8"),
+    /Local practice uses synthetic questions/u,
+  );
+  assert.doesNotMatch(
+    await readFile(join(dist, "ko/practice/index.html"), "utf8"),
+    /이 로컬 연습에는 합성 문제가 사용됩니다/u,
+  );
   console.log(
     `Public release rehearsal verified: ${metadata.files} files, ${metadata.questions} synthetic question`,
   );

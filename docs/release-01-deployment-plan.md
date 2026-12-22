@@ -42,3 +42,14 @@ A의 예시 설정은 템플릿이며 실제 식별자·책임자·origin이 결
 6. 오류·철회·비정상 자원 소모 시 계정 API를 중지하고 로컬 기록을 보호한다. 승인된 이전 정상 버전과 해시를 대조한 후 활성 포인터와 배포 버전을 되돌린다. 현재 철회 목록에 해당하는 파일은 복원하지 않는다. Service Worker와 CDN에서 철회 자산과 새 manifest를 확인하며, 이전에 오프라인 저장된 자료는 재접속까지 철회 전파가 지연될 수 있음을 알린다. 서버 계정 DB 롤백은 [삭제 원장 복원 계약](release-recovery.md)을 적용한다.
 
 [출시 체크리스트](release-checklist.md) · [DEV-32 보고서](dev-32-report.md) · [비용 모형](operations-profiles.md).
+
+## RELEASE-01B 승인 및 실제 배포 순서
+
+2026-12-22 지정 계정 읽기 조회에서 `project-everyone-963` workers.dev 하위 도메인이 유지되고 Worker 목록이 비어 있음을 재확인했다. 현재 이름 충돌이 관측되지 않은 후보는 `https://project-everyone.project-everyone-963.workers.dev`다. 이름 및 주소를 실제로 예약하거나 자원을 생성하지 않았으며 URL 확정과 배포는 사용자 승인 이후에만 진행한다. [workers.dev 공식 문서](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/). 기본 도메인은 초기 소규모 검증에 적합하며 장기 공개 주소·이전 및 데이터 origin 문제는 앞의 계획을 적용한다.
+
+1. [최초 공개 대장](content/release-01a-candidate-ledger.json)의 우선 두 단원(20개 최신 독립 문제)부터 비공개 읽기 자료에서 독립 전문·언어·권리·발행 승인 증거를 확보한다. 필요하면 다른 검증된 완전 단원을 선택할 수 있다. 후보 목록의 정확 키·지문과 검토 상태가 일치해야 한다. 과거 참조 개정도 발행 종료 전 권리 및 참조를 재검증한다. 최신 20개 문제와 정확 과거 개정 수를 구분한다.
+2. 일본 우선 Profile A의 정책·언어 및 실기기 검증, 서비스 주소, 운영자 정보, 공개 안에 대한 사용자의 명시적 승인을 확보한다. 계정(로그인·Passkey·동기화·개인정보 API), 외부 진단 전송, 광고는 비활성 상태로 시작한다.
+3. 실제 편집실 권한 제공자와 독립된 발행자가 정확 키 목록을 승인·stage·activate한다. `content:build-public`의 실제 승인 안 및 권한 파일을 사용하고 정식 승인 origin을 명시한다. 권리·독립 검토 실패, 테스트 채널 및 권한 증거 미확인, 철회 또는 참조 누락은 발행 차단. 현재 [초기 구조 manifest](release-initial-manifest.json)의 공개 자료는 0이며 실제 공개용 배포물은 생성되지 않았다.
+4. 지정 계정 `9632c3fc47f622a31e7f55f0a76bd788`, 실제 인증 권한·Free 구독과 비용 상태, 실제 이름 충돌·소유 및 원격 한도를 다시 확인한다. Workers Free 20,000 자산 파일, 개별 25 MiB, 정적 파일 제공 자체는 무료이며 스크립트를 호출하는 동적 경로는 별도 제한을 적용한다. [Static Assets 요금](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) · [제한](https://developers.cloudflare.com/workers/platform/limits/). 게스트 정적 프로필의 예상 운영비는 월 0엔, 실제 과금·고객 설정은 공개 직전 재확인한다.
+5. 사용자 승인된 정확 리소스와 배포 후보의 SHA-256으로 제한된 새 운영 Worker 및 자산을 배포한다. 신규 D1·R2·통계/광고 SDK는 초기 정적 프로필의 필수 조건이 아니다. 실제 리소스 생성, DNS/도메인, 유료 전환, Google 공개는 각각 별도 승인 범위만 허용한다.
+6. 실제 HTTPS에서 경로·검색·교재·채점·로컬 기록·다운로드·Service Worker·정책·언어 설정·키보드·모바일을 확인하고 외부 요청 및 account API 요청이 발생하는지 확인한다. 배포 ID·정확 해시·필요 지표 및 롤백 결정 기록을 남기며 실패 시 공개를 중지하고 사용자 기록·철회 정책을 보호한다. 운영 상태 검증 후 공개 완료를 기록한다.

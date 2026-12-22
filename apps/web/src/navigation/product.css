@@ -84,6 +84,14 @@
 .portal-footer {
   justify-content: space-between;
 }
+.portal-footer > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.portal-footer [data-theme-picker] {
+  max-inline-size: 100%;
+}
 .portal-settings dd {
   margin-block-end: var(--space-2);
 }

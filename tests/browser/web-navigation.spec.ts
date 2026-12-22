@@ -182,9 +182,9 @@ test("pending product routes and optional accounts preserve navigation", async (
   await page.goto("/");
   for (const title of [
     "문제 풀이",
-    "가상 실험실",
+    "실습·실험",
     "시험 대비",
-    "나의 학습방",
+    "나의 학습",
     "교사·교육기관",
   ]) {
     await page
@@ -192,7 +192,7 @@ test("pending product routes and optional accounts preserve navigation", async (
       .getByRole("link", { name: title })
       .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-    if (title === "나의 학습방") {
+    if (title === "나의 학습") {
       await expect(page.locator("[data-pg-interactive]")).toBeVisible();
       await expect(page.locator(".pg-list").first()).toContainText(
         "학습 기록이 아직 없습니다.",

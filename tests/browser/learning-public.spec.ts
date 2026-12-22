@@ -9,7 +9,7 @@ test("product has an unavailable textbook state and exposes no internal learning
     page.getByRole("heading", { name: "Textbooks", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText("No textbooks are available yet.", { exact: true }),
+    page.getByText("No public textbooks are available yet.", { exact: true }),
   ).toBeVisible();
   await expect(page.getByText(/Synthetic review material/)).toHaveCount(0);
   await page.getByRole("link", { name: "Browse course outlines" }).click();

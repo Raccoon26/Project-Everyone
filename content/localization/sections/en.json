@@ -401,7 +401,7 @@
   },
   "search": {
     "title": "Search learning materials",
-    "prompt": "Search approved titles and study text",
+    "prompt": "Search approved material titles and study text",
     "query": "Search terms",
     "submit": "Search materials",
     "reset": "Clear material filters",
@@ -410,7 +410,7 @@
     "scope": "Search scope",
     "online": "All approved materials",
     "saved": "Downloaded materials",
-    "sort": "Result order",
+    "sort": "Sort results",
     "asc": "Collection order",
     "desc": "Reverse collection order",
     "loading": "Searching learning materials",
@@ -501,7 +501,17 @@
     "rights": "Rights IDs (comma separated)",
     "expires": "Approval expires before",
     "retirement": "Retirement state",
+    "retirementStates": {
+      "DEPRECATED": "Deprecated",
+      "ARCHIVED": "Archived"
+    },
     "category": "Withdrawal category",
+    "withdrawalCategories": {
+      "rights": "Rights",
+      "safety": "Safety",
+      "legal": "Legal",
+      "retired": "Retired"
+    },
     "replaceId": "Replacement ID (optional)",
     "replaceRev": "Replacement revision",
     "release": "Release ID",

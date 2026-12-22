@@ -400,11 +400,11 @@
     "searchSaved": "ダウンロード済みの教材を検索"
   },
   "search": {
-    "title": "教材・問題検索",
+    "title": "学習教材を検索",
     "prompt": "承認済み教材の題名と学習内容を検索します。",
     "query": "検索語",
     "submit": "教材を検索",
-    "reset": "検索条件をクリア",
+    "reset": "検索条件を解除",
     "advanced": "詳しい条件",
     "all": "すべて",
     "scope": "検索対象",
@@ -417,7 +417,7 @@
     "cancel": "検索を中止",
     "cancelled": "検索を中止しました。",
     "empty": "条件に合う教材がありません。",
-    "unavailable": "検索用の索引を検証できませんでした。再試行してください。",
+    "unavailable": "検索索引を確認できませんでした。もう一度お試しください。",
     "offline": "この端末にダウンロードした教材を検索しています。",
     "partial": "ダウンロードした索引の一部を利用できないため、検証済みの結果を表示します。",
     "older": "以前の版のダウンロード教材が含まれています。",
@@ -436,7 +436,7 @@
     "fields": {
       "discipline": "分野",
       "topic": "下位分野",
-      "course": "課程",
+      "course": "コース",
       "unit": "単元",
       "language": "教材の言語",
       "country": "国",
@@ -455,7 +455,7 @@
     "kinds": {
       "discipline": "分野",
       "topic": "下位分野",
-      "course": "課程",
+      "course": "コース",
       "textbook": "教科書",
       "unit": "単元",
       "concept": "概念",
@@ -501,7 +501,17 @@
     "rights": "権利 ID（カンマ区切り）",
     "expires": "承認の有効期限（当日を含まない）",
     "retirement": "終了状態",
+    "retirementStates": {
+      "DEPRECATED": "非推奨",
+      "ARCHIVED": "アーカイブ済み"
+    },
     "category": "取り下げの理由の種類",
+    "withdrawalCategories": {
+      "rights": "利用権利",
+      "safety": "安全上の問題",
+      "legal": "法的理由",
+      "retired": "提供終了"
+    },
     "replaceId": "差し替え先 ID（任意）",
     "replaceRev": "差し替え先の改訂",
     "release": "リリース ID",

@@ -133,7 +133,7 @@ test("handles weighted partial answers and independently selects a regional poli
   await expect(page.locator("[data-gr-detail]")).toContainText(
     "Missing expected selection or entry",
   );
-  await page.getByRole("button", { name: "New practice session" }).click();
+  await page.getByRole("button", { name: "Start new practice" }).click();
   await start(page, { type: "multiple", level: "5" });
   await page
     .getByRole("checkbox", { name: "Three positions are recorded" })
@@ -165,7 +165,7 @@ test("checks converted units immediately and opens synthetic proof review withou
   );
   await submit(page);
   await expect(page.locator("[data-gr-summary]")).not.toContainText("4 / 4");
-  await page.getByRole("button", { name: "New practice session" }).click();
+  await page.getByRole("button", { name: "Start new practice" }).click();
   await start(page, { type: "proof", level: "" });
   await page
     .locator("[data-bank-fields] textarea")
@@ -202,7 +202,7 @@ test("rejects corrupted answer assets and recovers from a failed feedback reques
     page.getByRole("button", { name: "View answer and explanation" }),
   ).toBeHidden();
   await page.unroute("**/grading-bank/models/*.json");
-  await page.getByRole("button", { name: "New practice session" }).click();
+  await page.getByRole("button", { name: "Start new practice" }).click();
   await start(page, { type: "choice", level: "1" });
   await page.getByRole("radio", { name: "One half" }).check();
   await submit(page);
@@ -364,7 +364,7 @@ test("evaluates an exact generated replay and reports an unsupported symbolic re
   await expect(page.locator("[data-gr-detail]")).toContainText(
     "common denominator",
   );
-  await page.getByRole("button", { name: "New practice session" }).click();
+  await page.getByRole("button", { name: "Start new practice" }).click();
   await start(page, { type: "symbolic", mode: "fixed", level: "" });
   await page.locator("[data-bank-fields] input").fill("2q*q/q");
   await submit(page);

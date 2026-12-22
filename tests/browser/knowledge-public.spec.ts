@@ -6,7 +6,7 @@ test("shows the approved empty state and keeps synthetic records off the product
 }) => {
   await page.goto("/en/knowledge/");
   await expect(
-    page.getByRole("heading", { name: "Knowledge map" }),
+    page.getByRole("heading", { name: "Concept map" }),
   ).toBeVisible();
   await expect(
     page.getByText("No approved learning relationships are available yet."),

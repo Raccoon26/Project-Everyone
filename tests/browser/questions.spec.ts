@@ -135,7 +135,7 @@ test("supports structured and multiple inputs, retains drafts, and isolates regi
   await expect(page.locator("[data-bank-progress]")).toHaveText("2 of 2");
   await page.getByRole("button", { name: "Previous page" }).click();
   await expect(first).toBeChecked();
-  await page.getByRole("button", { name: "New practice session" }).click();
+  await page.getByRole("button", { name: "Start new practice" }).click();
   await choose(page, "type", "matrix");
   await start(page);
   await page.getByLabel("First cell").fill("4");
@@ -144,7 +144,7 @@ test("supports structured and multiple inputs, retains drafts, and isolates regi
   );
   await page.getByLabel("Second cell").fill("7");
   await expect(page.locator("[data-bank-response]")).toHaveText("Answered");
-  await page.getByRole("button", { name: "New practice session" }).click();
+  await page.getByRole("button", { name: "Start new practice" }).click();
   await choose(page, "type", "");
   await choose(page, "country", "JP");
   await choose(page, "subdivision", "JP-13");
@@ -174,7 +174,7 @@ test("exercises input controls in all registered disciplines and the additional 
     await expect(
       page.locator("[data-bank-fields] :is(input,textarea,select)").first(),
     ).toBeEnabled();
-    await page.getByRole("button", { name: "New practice session" }).click();
+    await page.getByRole("button", { name: "Start new practice" }).click();
   }
 });
 

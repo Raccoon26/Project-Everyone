@@ -262,3 +262,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 
 - 실제 교육 자료 1,000문제·92개 과정/단원 보존, 일반 후보 909개 배치, 우선 단원 20문항, 일본어 62개 정확 초안 등록은 [선정 대장](content/release-01a-candidate-ledger.json)과 [보고서](release-01a-report.md)에서 추적한다. 권리·독립 검토·정식 공개 승인 게이트를 그대로 적용한다.
 - 비회원 게스트 학습의 실제/검토 텍스트 구분, Profile A 정적 후보 및 일본어 정책, 실제 기기 절차, Free 주소 후보는 [정책](release-policy.md), [배포계획](release-01-deployment-plan.md), [체크리스트](release-checklist.md)에서 추적한다.
+
+## LOCALIZATION-QUALITY-01 추적
+
+- 전체 33개 언어 후보와 지역 변형, UI 문맥·교육 표현 및 기존 승인 조건은 [현지화 품질 기준](localization/quality-standard.md), [용어 대장](../content/localization/terminology.json), [검토 및 미검증 범위 대장](localization/quality-01-audit.json)에 연결한다.
+- 번역 키/변수/문자 및 용어 정합성, 화면 표시·RTL·확대·테마 검증은 [검증 도구](../tools/check-localization.ts), [문구 조사](../tools/audit-ui-localization.mjs), [다국어 렌더링](../tools/measure-localization-quality.mjs), [브라우저 검사](../tests/browser/localization.spec.ts)에 연결한다.
+- 22개 학문과 LEVEL 0–9, 실제 콘텐츠 원전 대조 및 새 번역 개정 두 건, 출처·권리·공개 보존, 기존 출시 제한은 [보고서](localization-quality-01-report.md)에서 확인한다.

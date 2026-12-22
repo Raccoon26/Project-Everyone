@@ -67,7 +67,7 @@ const labels = sectionLabels(locale, "editorial");
             <input
               name="territory"
               class="ds-control"
-              placeholder="JP or JP-13"
+              placeholder="JP / JP-13"
             /></label
           >
           <label
@@ -158,15 +158,24 @@ const labels = sectionLabels(locale, "editorial");
           <label data-for="retire" hidden
             >{labels.retirement}
             <select class="ds-control" name="state"
-              ><option>DEPRECATED</option><option>ARCHIVED</option></select
+              ><option value="DEPRECATED"
+                >{labels.retirementStates.DEPRECATED}</option
+              ><option value="ARCHIVED"
+                >{labels.retirementStates.ARCHIVED}</option
+              ></select
             ></label
           >
           <label data-for="withdraw" hidden
             >{labels.category}
             <select class="ds-control" name="category"
-              ><option>rights</option><option>safety</option><option
-                >legal</option
-              ><option>retired</option></select
+              ><option value="rights"
+                >{labels.withdrawalCategories.rights}</option
+              ><option value="safety"
+                >{labels.withdrawalCategories.safety}</option
+              ><option value="legal">{labels.withdrawalCategories.legal}</option
+              ><option value="retired"
+                >{labels.withdrawalCategories.retired}</option
+              ></select
             ></label
           >
           <label data-for="withdraw" hidden

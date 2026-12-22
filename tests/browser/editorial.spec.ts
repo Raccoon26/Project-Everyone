@@ -68,6 +68,18 @@ test("staff can filter, review requests and inspect private details with DESIGN-
     window.dispatchEvent(new Event("focus"));
   });
   await expect(status(page)).toContainText("writer");
+  await expect(
+    page.locator('[data-for="retire"] option[value="DEPRECATED"]'),
+  ).toHaveText("Deprecated");
+  await expect(
+    page.locator('[data-for="retire"] option[value="ARCHIVED"]'),
+  ).toHaveText("Archived");
+  await expect(
+    page.locator('[data-for="withdraw"] option[value="rights"]'),
+  ).toHaveText("Rights");
+  await expect(
+    page.locator('[data-for="withdraw"] option[value="safety"]'),
+  ).toHaveText("Safety");
   await page.getByLabel("Title or ID").fill("editorial-draft");
   await page.getByRole("button", { name: "Find content" }).click();
   const item = page.getByRole("button", { name: /Editorial draft example/u });

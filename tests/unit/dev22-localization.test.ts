@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   addRevision,
   record,
@@ -21,6 +22,7 @@ import {
   regions,
 } from "../../packages/localization/src/preferences.ts";
 import { languageRegistry } from "../../packages/localization/src/routes.ts";
+import englishSections from "../../content/localization/sections/en.json" with { type: "json" };
 
 const answer = record("answer:dev22-choice", "answer", {
   response: "Half",
@@ -273,6 +275,24 @@ it("detects duplicate JSON keys, including escaped and nested spellings, and val
     ),
   ).toThrow(/parameters/u);
   expect(translator("ja", {})("home")).toBe("Home");
+});
+
+it("preserves complete authored section dictionaries for every registered preview locale", () => {
+  for (const locale of Object.keys(languageRegistry)) {
+    const catalog = parseCatalog(
+      readFileSync(
+        new URL(
+          `../../content/localization/sections/${locale}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    expect(Object.keys(catalog).sort()).toEqual(
+      Object.keys(englishSections).sort(),
+    );
+    checkSectionMessages(englishSections, catalog);
+  }
 });
 
 it.each([

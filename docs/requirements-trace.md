@@ -268,3 +268,9 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 전체 33개 언어 후보와 지역 변형, UI 문맥·교육 표현 및 기존 승인 조건은 [현지화 품질 기준](localization/quality-standard.md), [용어 대장](../content/localization/terminology.json), [검토 및 미검증 범위 대장](localization/quality-01-audit.json)에 연결한다.
 - 번역 키/변수/문자 및 용어 정합성, 화면 표시·RTL·확대·테마 검증은 [검증 도구](../tools/check-localization.ts), [문구 조사](../tools/audit-ui-localization.mjs), [다국어 렌더링](../tools/measure-localization-quality.mjs), [브라우저 검사](../tests/browser/localization.spec.ts)에 연결한다.
 - 22개 학문과 LEVEL 0–9, 실제 콘텐츠 원전 대조 및 새 번역 개정 다섯 건, 출처·권리·공개 보존, 기존 출시 제한은 [보고서](localization-quality-01-report.md)에서 확인한다.
+
+## LQ-02 UI 현지화 추적
+
+- 33개 언어 전체의 완전한 8개 섹션 사전, 검토 범위 및 잔여 공통 키는 [진행 대장](../content/localization/quality-progress.json)과 [수량 대장](localization/quality-02-audit.json)에 유지한다. 모든 사전 키 및 저장·복원, 인쇄, 교육과정·계정·동기화 동작의 의미와 상태를 검토 후보로 기록했다.
+- 문맥별 권장 용어·사용 제한·지역 차이, 자리표시자·기능 리터럴 보존, 체크포인트 해시, RTL·밝은/어두운 테마·확대는 [품질 기준](localization/quality-standard.md), [자동 검사](../tools/check-localization.ts), [정확한 검토 감사](../tools/audit-localization-progress.mjs)와 [보고서](localization-quality-02-report.md)에 연결한다.
+- DESIGN-01C 및 기존 콘텐츠·개정·공개 경계, `RELEASE_BLOCKED`와 월 0엔 운영 원칙은 이전 승인 조건과 함께 유지한다.

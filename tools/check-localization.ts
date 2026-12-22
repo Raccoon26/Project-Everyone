@@ -99,6 +99,30 @@ const sectionDirectory = new URL(
 const englishSections = parseCatalog(
   readFileSync(new URL("en.json", sectionDirectory), "utf8"),
 );
+function sectionValue(catalog: Record<string, unknown>, key: string): unknown {
+  return key
+    .split(".")
+    .reduce<unknown>(
+      (value, part) =>
+        value && typeof value === "object" && Object.hasOwn(value, part)
+          ? (value as Record<string, unknown>)[part]
+          : undefined,
+      catalog,
+    );
+}
+const governedSectionKeys = new Set<string>();
+for (const term of terminology.terms) {
+  if (!("sectionKeys" in term) || !term.sectionKeys) continue;
+  for (const key of term.sectionKeys) {
+    assert.equal(
+      typeof sectionValue(englishSections, key),
+      "string",
+      `Unknown section term: ${key}`,
+    );
+    assert(!governedSectionKeys.has(key), `Overlapping section term: ${key}`);
+    governedSectionKeys.add(key);
+  }
+}
 const sectionCount = (section: Record<string, unknown>): number =>
   Object.values(section).reduce<number>(
     (sum, value) =>
@@ -119,6 +143,17 @@ for (const file of readdirSync(sectionDirectory)) {
     readFileSync(new URL(file, sectionDirectory), "utf8"),
   );
   assert(Object.hasOwn(sections, "search"), `Missing search section: ${tag}`);
+  for (const term of terminology.terms) {
+    if (!("sectionKeys" in term) || !term.sectionKeys) continue;
+    for (const key of term.sectionKeys) {
+      if (!Object.hasOwn(sections, key.split(".")[0]!)) continue;
+      assert.equal(
+        sectionValue(sections, key),
+        (term.preferred as Record<string, string>)[tag],
+        `Section terminology drift: ${tag}/${key}`,
+      );
+    }
+  }
   for (const [name, copy] of Object.entries(sections)) {
     const original = englishSections[name];
     assert(
@@ -134,6 +169,22 @@ for (const file of readdirSync(sectionDirectory)) {
       name + ".",
     );
   }
+  // Field identifiers in the registration JSON and the blank print fields are
+  // functional literals, not translatable keys or actual student data.
+  const batch = sectionValue(sections, "editorial.batch");
+  assert(typeof batch === "string");
+  for (const member of ["records", "sources", "licenses", "rights"])
+    assert(
+      batch.includes(member),
+      `Missing registration field ${tag}/${member}`,
+    );
+  const nameLine = sectionValue(sections, "printing.nameLine");
+  assert(typeof nameLine === "string");
+  assert.deepEqual(
+    nameLine.match(/_+/gu),
+    ["____________________", "____________________"],
+    `Blank print fields changed: ${tag}`,
+  );
   coverage.set(tag, sectionCount(sections));
 }
 assert.equal(
@@ -141,11 +192,11 @@ assert.equal(
   tags.length,
   "Every candidate has a search dictionary",
 );
-for (const tag of publishedLanguages)
+for (const tag of tags)
   assert.equal(
     coverage.get(tag),
     sectionCount(englishSections),
-    "Every released UI language has the full section dictionaries",
+    `Every UI language candidate has the full section dictionaries: ${tag}`,
   );
 for (const tag of tags) {
   assert.equal(direction(tag), languageRegistry[tag]?.direction);
@@ -195,8 +246,8 @@ console.log(
   `Localization: ${tags.length} complete dictionaries x ${messageKeys.length} message keys, ${publishedLanguages.length} product UI languages, ${Object.keys(countryLanguages).length} country mappings, ${regions.countries.length} selectable countries`,
 );
 console.log(
-  `Section localization: ${sectionCount(englishSections)} keys in ${Object.keys(englishSections).length} sections; ${[...coverage].map(([tag, count]) => `${tag}=${count}`).join(", ")}; other sections use English fallback.`,
+  `Section localization: ${sectionCount(englishSections)} keys in ${Object.keys(englishSections).length} sections; ${[...coverage].map(([tag, count]) => `${tag}=${count}`).join(", ")}; no missing section keys.`,
 );
 console.log(
-  `Terminology: ${terminology.terms.length} contextual entries, ${governedKeys.size} UI keys across ${tags.length} language candidates`,
+  `Terminology: ${terminology.terms.length} contextual entries, ${governedKeys.size} common and ${governedSectionKeys.size} section UI keys across ${tags.length} language candidates`,
 );

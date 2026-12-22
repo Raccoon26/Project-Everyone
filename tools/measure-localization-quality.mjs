@@ -43,6 +43,15 @@ const origin = await new Promise((resolve) =>
 const browser = await chromium.launch();
 const results = [];
 const widths = [320, 768, 1440];
+const themes = ["light", "dark"];
+const sections = {
+  "login/": ".account-page",
+  "offline/": "[data-offline-view]",
+  "search/?library=1": "[data-library]",
+  "curricula/": "[data-education]",
+  "exams/": "[data-education]",
+  "teachers/print/": "[data-print-studio]",
+};
 try {
   const queue = Object.entries(registry);
   await Promise.all(
@@ -78,13 +87,46 @@ try {
               !actual.heading
             )
               failures.push({ route, actual });
-            for (const width of widths) {
-              await page.setViewportSize({ width, height: 850 });
-              const scroll = await page.evaluate(
-                () => document.documentElement.scrollWidth,
-              );
-              checks++;
-              if (scroll > width + 1) failures.push({ route, width, scroll });
+            if (sections[route]) {
+              const language = await page
+                .locator(sections[route])
+                .getAttribute("lang");
+              if (language !== locale)
+                failures.push({ route, sectionLanguage: language });
+            }
+            for (const theme of themes) {
+              await page.locator("[data-theme-picker]").selectOption(theme);
+              for (const width of widths) {
+                await page.setViewportSize({ width, height: 850 });
+                const layout = await page.evaluate(() => ({
+                  scroll: document.documentElement.scrollWidth,
+                  theme: document.documentElement.dataset.theme,
+                  clippedControls: [
+                    ...document.querySelectorAll("button, summary"),
+                  ]
+                    .filter((element) => {
+                      const rect = element.getBoundingClientRect();
+                      return (
+                        rect.width > 0 &&
+                        rect.height > 0 &&
+                        element.clientWidth > 0 &&
+                        element.scrollWidth > element.clientWidth + 2
+                      );
+                    })
+                    .map(
+                      (element) =>
+                        element.textContent?.trim() ||
+                        element.getAttribute("aria-label"),
+                    ),
+                }));
+                checks++;
+                if (
+                  layout.scroll > width + 1 ||
+                  layout.theme !== theme ||
+                  layout.clippedControls.length
+                )
+                  failures.push({ route, width, ...layout });
+              }
             }
           }
           results.push({ locale, routes: routes.length, checks, failures });
@@ -99,6 +141,7 @@ try {
       {
         browser: browser.version(),
         widths,
+        themes,
         routes,
         results: results.sort((a, b) => a.locale.localeCompare(b.locale)),
       },

@@ -121,6 +121,7 @@ test("lazily opens a rotatable orbit and keeps accessible observations after con
   await page.goto(orbit.replace("/en/", "/ar/"));
   const area = page.locator("[data-laboratory]");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(area).toHaveAttribute("lang", "ar");
   await page.addStyleTag({ content: "html {font-size: 200%}" });
   for (const width of [320, 390, 600, 601, 736, 768, 850, 1280, 1920]) {
     await page.setViewportSize({ width, height: width === 736 ? 360 : 700 });
@@ -137,19 +138,15 @@ test("lazily opens a rotatable orbit and keeps accessible observations after con
   const run = page.locator("[data-lab-run]");
   await run.focus();
   await run.press("Enter");
-  await expect(page.locator("[data-lab-status]")).toHaveText(
-    "Observations ready",
-  );
+  await expect(page.locator("[data-lab-status]")).toHaveText("الملاحظات جاهزة");
   expect(modules).toHaveLength(0);
   await page.locator("[data-lab-open3d]").click();
   await expect(page.locator("[data-lab-space]")).toBeVisible();
   expect(modules).toHaveLength(1);
-  await area.getByRole("button", { name: "Rotate right" }).click();
-  await area
-    .getByRole("combobox", { name: "Structure" })
-    .selectOption("center");
+  await area.getByRole("button", { name: "تدوير إلى اليمين" }).click();
+  await area.getByRole("combobox", { name: "البنية" }).selectOption("center");
   await expect(page.locator("[data-lab-structure-text]")).toContainText(
-    "origin",
+    "نقطة أصل إحداثيات النموذج",
   );
   await page.locator("[data-lab-space]").dispatchEvent("contextlost");
   await expect(page.locator("[data-lab-space]")).toBeHidden();

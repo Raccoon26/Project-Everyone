@@ -206,7 +206,7 @@ test("keeps account review keyboard accessible at 320–1920px, in dark mode and
 }) => {
   await page.goto("/ar/login/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("[data-account]")).toHaveAttribute("lang", "en");
+  await expect(page.locator("[data-account]")).toHaveAttribute("lang", "ar");
   for (const width of [320, 390, 600, 768, 850, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     expect(
@@ -222,7 +222,7 @@ test("keeps account review keyboard accessible at 320–1920px, in dark mode and
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
   await expect(
-    page.getByRole("heading", { name: "Connect your learning records" }),
+    page.getByRole("heading", { name: "اربط سجلات تعلّمك بحسابك" }),
   ).toHaveCSS("color", "rgb(230, 237, 244)");
   expect(
     (
@@ -233,13 +233,13 @@ test("keeps account review keyboard accessible at 320–1920px, in dark mode and
     ).violations,
   ).toEqual([]);
   await page
-    .getByRole("button", { name: "Continue with a review account" })
+    .getByRole("button", { name: "المتابعة باستخدام حساب اختبار" })
     .focus();
   await page.keyboard.press("Enter");
   await choose(page);
   await expect(page).toHaveURL(/\/ar\/login\/$/u);
   await expect(
-    page.getByRole("heading", { name: "Your account" }),
+    page.getByRole("heading", { name: "حسابك", exact: true }),
   ).toBeFocused();
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "200%";

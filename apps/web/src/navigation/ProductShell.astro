@@ -242,12 +242,7 @@ const publicPage =
     preview && languageRegistry[locale]?.status === "UI_REVIEW_PENDING" && (
       <p class="ds-meta">
         {t("draftPreview")}
-        {englishTextKeys > 0 && (
-          <span lang="en">
-            {" "}
-            · English text may appear where a translation is unavailable.
-          </span>
-        )}
+        {englishTextKeys > 0 && <span> · {t("previewFallback")}</span>}
       </p>
     )
   }

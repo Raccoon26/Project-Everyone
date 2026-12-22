@@ -6,7 +6,7 @@ test("only publishes the laboratory status until authorizations are connected", 
 }) => {
   await page.goto("/en/laboratory/");
   await expect(page.locator("[data-lab-empty]")).toContainText(
-    "No approved experiments",
+    "No approved practical activities or experiments",
   );
   await expect(page.locator("[data-laboratory]")).toHaveCount(0);
   expect((await request.get("/en/laboratory/lab-quadratic/2/")).status()).toBe(

@@ -17,10 +17,25 @@ import {
 } from "../packages/localization/src/routes.ts";
 import legacy from "../content/foundation/registry.json" with { type: "json" };
 import contract from "../infrastructure/locale-bootstrap/contract.json" with { type: "json" };
+import terminology from "../content/localization/terminology.json" with { type: "json" };
 import { projectCloudflareAccountId } from "./cloudflare-account.ts";
 import assert from "node:assert/strict";
 const urls = new URL("../content/localization/messages/", import.meta.url);
 const tags = Object.keys(languageRegistry);
+const governedKeys = new Set<string>();
+assert.equal(terminology.schemaVersion, 1);
+for (const term of terminology.terms) {
+  assert.deepEqual(Object.keys(term.preferred).sort(), [...tags].sort());
+  assert(term.context.trim(), `Missing context: ${term.id}`);
+  for (const key of term.messageKeys) {
+    assert(
+      messageKeys.some((message) => message === key),
+      key,
+    );
+    assert(!governedKeys.has(key), `Overlapping terminology: ${key}`);
+    governedKeys.add(key);
+  }
+}
 checkCountryLanguages(countryLanguages, tags);
 assert(
   legacy.locales.every((tag) => Object.hasOwn(languageRegistry, tag)),
@@ -39,10 +54,43 @@ assert.deepEqual(
 );
 for (const locale of tags) {
   assert.equal(new Intl.Locale(locale).baseName, locale);
-  checkMessages(
-    parseCatalog(readFileSync(new URL(locale + ".json", urls), "utf8")),
-    true,
+  const catalog = parseCatalog(
+    readFileSync(new URL(locale + ".json", urls), "utf8"),
   );
+  checkMessages(catalog, true);
+  const pluralCategories = new Intl.PluralRules(locale).resolvedOptions()
+    .pluralCategories;
+  if (
+    pluralCategories.some(
+      (category) => category !== "one" && category !== "other",
+    )
+  ) {
+    // The current catalog pager has two forms. Use neutral quantity phrasing for
+    // locales with additional plural categories until they have richer forms.
+    assert.equal(
+      catalog.courseTotal,
+      catalog.courseTotalOne,
+      `Course count needs neutral phrasing: ${locale}`,
+    );
+    assert.equal(
+      catalog.resultTotal,
+      catalog.resultTotalOne,
+      `Result count needs neutral phrasing: ${locale}`,
+    );
+  }
+  for (const term of terminology.terms) {
+    const preferred = (term.preferred as Record<string, string>)[locale];
+    assert(
+      preferred?.trim(),
+      `Missing preferred wording: ${term.id}/${locale}`,
+    );
+    for (const key of term.messageKeys)
+      assert.equal(
+        catalog[key],
+        preferred,
+        `Terminology drift: ${locale}/${key}`,
+      );
+  }
 }
 const sectionDirectory = new URL(
   "../content/localization/sections/",
@@ -70,6 +118,7 @@ for (const file of readdirSync(sectionDirectory)) {
   const sections = parseCatalog(
     readFileSync(new URL(file, sectionDirectory), "utf8"),
   );
+  assert(Object.hasOwn(sections, "search"), `Missing search section: ${tag}`);
   for (const [name, copy] of Object.entries(sections)) {
     const original = englishSections[name];
     assert(
@@ -87,6 +136,11 @@ for (const file of readdirSync(sectionDirectory)) {
   }
   coverage.set(tag, sectionCount(sections));
 }
+assert.equal(
+  coverage.size,
+  tags.length,
+  "Every candidate has a search dictionary",
+);
 for (const tag of publishedLanguages)
   assert.equal(
     coverage.get(tag),
@@ -100,18 +154,8 @@ for (const tag of tags) {
 }
 const usages = new URL("../apps/web/src/", import.meta.url);
 const source =
-  [
-    "pages/",
-    "navigation/",
-    "learning/",
-    "assessment/",
-    "progress/",
-    "knowledge/",
-    "laboratory/",
-    "education/",
-  ]
-    .flatMap((folder) => {
-      const root = new URL(folder, usages);
+  [usages, new URL("../packages/design-system/src/", import.meta.url)]
+    .flatMap((root) => {
       return readdirSync(root, { recursive: true, withFileTypes: true })
         .filter((entry) => entry.isFile() && /\.(ts|astro)$/u.test(entry.name))
         .map((entry) =>
@@ -152,4 +196,7 @@ console.log(
 );
 console.log(
   `Section localization: ${sectionCount(englishSections)} keys in ${Object.keys(englishSections).length} sections; ${[...coverage].map(([tag, count]) => `${tag}=${count}`).join(", ")}; other sections use English fallback.`,
+);
+console.log(
+  `Terminology: ${terminology.terms.length} contextual entries, ${governedKeys.size} UI keys across ${tags.length} language candidates`,
 );

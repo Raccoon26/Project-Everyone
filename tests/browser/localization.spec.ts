@@ -232,7 +232,7 @@ test("cross-tab edits update the legacy view without overriding an explicit lang
   await expect(third).toHaveURL(/\/zh-hant\/$/);
 });
 
-test("Japanese section dictionaries and RTL fallback expose the actual interface language", async ({
+test("Japanese and Arabic search dictionaries and remaining RTL fallback expose the interface language", async ({
   page,
 }) => {
   await page.goto("/ja/login/");
@@ -245,11 +245,11 @@ test("Japanese section dictionaries and RTL fallback expose the actual interface
   ).toBeVisible();
   await page.goto("/ar/search/?library=1");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("[data-library]")).toHaveAttribute("lang", "en");
+  await expect(page.locator("[data-library]")).toHaveAttribute("lang", "ar");
   await expect(
     page
       .locator("[data-library]")
-      .getByRole("button", { name: "Search materials" }),
+      .getByRole("button", { name: "البحث عن مواد" }),
   ).toBeVisible();
   await page.setViewportSize({ width: 320, height: 800 });
   await page.evaluate(() => {
@@ -258,7 +258,46 @@ test("Japanese section dictionaries and RTL fallback expose the actual interface
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(321);
+  await page.goto("/ar/login/");
+  await expect(page.locator(".account-page")).toHaveAttribute("lang", "en");
 });
+
+for (const [locale, language] of Object.entries(languageRegistry)) {
+  test(`localized materials search reflows and works in ${locale}`, async ({
+    page,
+  }) => {
+    const prefix = "/" + locale.toLowerCase();
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(prefix + "/search/?library=1");
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.locator("html")).toHaveAttribute(
+      "dir",
+      language.direction,
+    );
+    const search = page.locator("[data-library]");
+    await expect(search).toHaveAttribute("lang", locale);
+    await expect(search.locator("[name=sq]")).toBeVisible();
+    await expect(
+      search.getByRole("button", { name: /.+/ }).first(),
+    ).toBeVisible();
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width + 1);
+    }
+    await page.locator("[data-theme-picker]").selectOption("dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+    await expect(search.locator("[name=sq]")).toBeVisible();
+  });
+}
 
 test("Japanese preview covers primary learning, review, account, search and institution routes", async ({
   page,
@@ -266,20 +305,20 @@ test("Japanese preview covers primary learning, review, account, search and inst
   const screens = [
     ["", "学習コース"],
     ["subjects/", "すべての分野"],
-    ["courses/", "すべての学習コース"],
+    ["courses/", "すべてのコース"],
     ["learn/", "教科書"],
     ["practice/", "問題演習"],
-    ["my-learning/", "マイ学習"],
+    ["my-learning/", "自分の学習"],
     ["my-learning/history/", "学習履歴"],
     ["my-learning/mistakes/", "間違いノート"],
     ["my-learning/review/", "復習センター"],
     ["my-learning/review/cards/", "暗記カード"],
     ["my-learning/planning/", "学習計画"],
-    ["knowledge/", "知識マップ"],
+    ["knowledge/", "概念の関係図"],
     ["login/", "ログイン・アカウント作成"],
     ["offline/", "オフライン学習"],
     ["search/", "検索"],
-    ["laboratory/", "仮想実験室"],
+    ["laboratory/", "実習・実験"],
     ["curricula/", "教育課程を調べる"],
     ["exams/", "試験対策"],
     ["teachers/print/", "教材・試験用紙の作成"],

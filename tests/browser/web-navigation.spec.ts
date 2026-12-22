@@ -113,7 +113,7 @@ test("search handles CJK, case, whitespace, symbols, long input and hostile text
     ["수학", "수학"],
   ]) {
     await form.getByRole("searchbox").fill(query!);
-    await form.getByRole("button", { name: "결과 검색" }).click();
+    await form.getByRole("button", { name: "검색", exact: true }).click();
     await expect(
       rows.getByRole("link", { name: result!, exact: true }),
     ).toBeVisible();
@@ -182,9 +182,9 @@ test("pending product routes and optional accounts preserve navigation", async (
   await page.goto("/");
   for (const title of [
     "문제 풀이",
-    "가상 실험실",
+    "실습·실험",
     "시험 대비",
-    "나의 학습방",
+    "나의 학습",
     "교사·교육기관",
   ]) {
     await page
@@ -192,7 +192,7 @@ test("pending product routes and optional accounts preserve navigation", async (
       .getByRole("link", { name: title })
       .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
-    if (title === "나의 학습방") {
+    if (title === "나의 학습") {
       await expect(page.locator("[data-pg-interactive]")).toBeVisible();
       await expect(page.locator(".pg-list").first()).toContainText(
         "학습 기록이 아직 없습니다.",
@@ -288,7 +288,7 @@ test("no JS retains the browsable catalog, pagination and recovery guidance", as
     await page.goto("/search/");
     await expect(page.getByText(/JavaScript가 꺼져 있습니다/)).toBeVisible();
     await page
-      .getByRole("link", { name: "검색 없이 전체 학문 분야 둘러보기" })
+      .getByRole("link", { name: "검색하지 않고 전체 학문 분야 보기" })
       .click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "전체 학문 분야",
@@ -380,7 +380,9 @@ test("invalid navigation data leaves the static list and its links available", a
   });
   await page.goto("/courses/");
   await expect(
-    page.getByText(/현재 탐색 데이터를 확인할 수 없습니다/),
+    page.getByText(
+      "목록을 불러올 수 없습니다. 페이지를 새로 고치거나 전체 학문 분야를 살펴보세요.",
+    ),
   ).toBeVisible();
   await expect(page.locator("[data-catalog-form]")).toHaveAttribute(
     "inert",

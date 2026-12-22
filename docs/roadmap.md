@@ -106,3 +106,7 @@ DEV-21 초기 제작 목표인 독립 문제 1,000개를 달성했다. 배치 01
 ## RELEASE-01A 최초 공개 준비
 
 [보고서](release-01a-report.md), [최초 공개 선정 대장](content/release-01a-candidate-ledger.json), [배포 후보](release-initial-manifest.json), [검토 체크리스트](release-checklist.md). 초기 세계 대상·일본 우선·비회원 무료 Profile A를 계속 준비한다. 기존 1,000 문제 및 플랫폼, 장기 실제 독립 문제 2,000,000개·단원 100,000개·풀이 500,000개·생성 규칙 10,000개·실습 1,000개 목표를 유지한다. RELEASE-01B는 독립 승인을 받은 실제 자료, 정책, 주소, 실기기 및 명시적 배포 승인 후의 실제 운영 구성 단계다. 이후 CONTENT-01부터 기존 정확 개정·공개 manifest·부분 색인·갱신 감지·철회/롤백 구조를 활용해 지속 제작한다.
+
+## LOCALIZATION-QUALITY-01
+
+별도 현지화 및 교육 품질 개선 작업. 33개 언어의 공통 핵심 문구·자료 검색 및 용어 관리, 22개 학문 편집실 구조 검사와 실제 번역 5개 개정, 반응형 검증을 진행했다. 세부 수량과 남은 직접 검토 범위, 영어 대체 섹션, 미번역 교육 자료와 다음 우선순위는 [보고서](localization-quality-01-report.md), [수량 대장](localization/quality-01-audit.json)에 기록한다. 독립 언어·전문·권리 검토 및 RELEASE-01B의 기존 출시 차단을 유지한다.

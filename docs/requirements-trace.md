@@ -267,4 +267,4 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 
 - 전체 33개 언어 후보와 지역 변형, UI 문맥·교육 표현 및 기존 승인 조건은 [현지화 품질 기준](localization/quality-standard.md), [용어 대장](../content/localization/terminology.json), [검토 및 미검증 범위 대장](localization/quality-01-audit.json)에 연결한다.
 - 번역 키/변수/문자 및 용어 정합성, 화면 표시·RTL·확대·테마 검증은 [검증 도구](../tools/check-localization.ts), [문구 조사](../tools/audit-ui-localization.mjs), [다국어 렌더링](../tools/measure-localization-quality.mjs), [브라우저 검사](../tests/browser/localization.spec.ts)에 연결한다.
-- 22개 학문과 LEVEL 0–9, 실제 콘텐츠 원전 대조 및 새 번역 개정 두 건, 출처·권리·공개 보존, 기존 출시 제한은 [보고서](localization-quality-01-report.md)에서 확인한다.
+- 22개 학문과 LEVEL 0–9, 실제 콘텐츠 원전 대조 및 새 번역 개정 다섯 건, 출처·권리·공개 보존, 기존 출시 제한은 [보고서](localization-quality-01-report.md)에서 확인한다.

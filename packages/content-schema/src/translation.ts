@@ -88,7 +88,7 @@ function numericalFacts(value: unknown, locale: string) {
   return facts;
 }
 
-function preservesNumericalFacts(
+export function preservesNumericalFacts(
   source: unknown,
   translated: unknown,
   sourceLocale: string,

@@ -280,6 +280,9 @@ test("keeps RTL controls visible at mobile width and in dark mode", async ({
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.goto("/ar/my-learning/planning/exams/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "التقييمات على الجهاز" }),
+  ).toBeVisible();
   const builder = page.locator(form);
   await expect(builder).toBeVisible();
   await builder

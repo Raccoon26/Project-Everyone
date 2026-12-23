@@ -9,7 +9,9 @@ const path = "content/localization/";
 const read = (file) => JSON.parse(readFileSync(new URL(file, root), "utf8"));
 const progress = read(path + "quality-progress.json");
 const baselineReport = read(progress.baselineReport);
-const previousReport = read("docs/localization/quality-02-audit.json");
+const previousReport = read(
+  progress.previousReport ?? "docs/localization/quality-02-audit.json",
+);
 const locales = read(path + "locales.json");
 const englishCommon = read(path + "messages/en.json");
 const englishSections = read(path + "sections/en.json");
@@ -196,14 +198,19 @@ for (const [locale, metadata] of Object.entries(locales)) {
       Object.keys(sections).filter(
         (k) => Object.hasOwn(oldSections, k) && sections[k] !== oldSections[k],
       ).length;
-    // en and ko were already authored in the previous TypeScript dictionaries.
+    // Before the supplemental dictionaries were centralized, en and ko had
+    // authored TypeScript copies. Since that migration compare exact keys.
     supplementalNewlyWritten = ["ko", "en"].includes(locale)
       ? 0
-      : supplementalKeys - supplementalMissingKeys.length;
+      : Object.keys(sections).filter(
+          (k) => isSupplemental(k) && !Object.hasOwn(oldSections, k),
+        ).length;
   }
-  const previousReviewed =
-    previousReport.locales.find((row) => row.locale === locale)?.totals
-      .cumulativeReviewed ?? 0;
+  const previousTotals = previousReport.locales.find(
+    (row) => row.locale === locale,
+  )?.totals;
+  const previousReviewed = previousTotals?.cumulativeReviewed ?? 0;
+  const previousAllReviewed = previousTotals?.allReviewed ?? previousReviewed;
   rows.push({
     locale,
     status: metadata.status,
@@ -214,6 +221,8 @@ for (const [locale, metadata] of Object.entries(locales)) {
       thisReviewed: coreReviewed - prior.size,
       previousReviewed,
       phaseReviewed: coreReviewed - previousReviewed,
+      previousAllReviewed,
+      phaseAllReviewed: reviewed.size - previousAllReviewed,
       cumulativeReviewed: coreReviewed,
       coveragePercent:
         Math.round((coreReviewed / allKeys.length) * 10000) / 100,
@@ -269,6 +278,8 @@ const totals = Object.fromEntries(
     "thisReviewed",
     "previousReviewed",
     "phaseReviewed",
+    "previousAllReviewed",
+    "phaseAllReviewed",
     "cumulativeReviewed",
     "missing",
     "remainingReview",

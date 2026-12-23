@@ -279,3 +279,8 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 
 - 33개 언어의 추가 Passkey·개인정보 요청·베타 섹션과 문제 풀이, 채점, 교재, 학습 기록, 과정 탐색 및 지역 적용 문구는 [검토 보고서](localization-quality-02e-report.md), [이전 기준 및 전체 범위 감사](localization/quality-02e-audit.json), [진행 대장](../content/localization/quality-progress.json)에 연결한다.
 - 100개 문맥별 용어, 실제 언어 속성, 키·변수 검증 및 반복 가능한 렌더링 검증은 [용어 대장](../content/localization/terminology.json), [브라우저 테스트](../tests/browser/localization.spec.ts), [자동 검증](../tools/check-localization.ts)에 연결한다. 독립 언어 검토·법률 및 공개 승인과 미검토 키는 실제 기록에 맞게 대기 상태로 유지한다.
+
+## LQ-02F UI 현지화 추적
+
+- 복습·암기 카드, 학습 계획·평가, 개념 관계도의 289개 공통 키 × 33언어 직접 대조와 이전 검토 35,046개 슬롯의 보존은 [보고서](localization-quality-02f-report.md), [언어별 감사](localization/quality-02f-audit.json), [키별 진행 대장](../content/localization/quality-progress.json)에 기록한다.
+- 112개 문맥별 용어, 날짜/시험 분야 입력 구분자, UI 제목·실제 클라이언트 사전·RTL·확대 및 기능 동작은 [용어 대장](../content/localization/terminology.json), [자동 검증](../tools/check-localization.ts), [브라우저 테스트](../tests/browser/localization.spec.ts), [화면 결과](localization/quality-02f-render.json)에 연결한다. 전체 식별 사전의 내부 직접 검토 완료와 독립 언어 검토, 실제 콘텐츠 발행 및 운영 승인 상태는 별개다.

@@ -58,6 +58,21 @@ for (const locale of tags) {
     readFileSync(new URL(locale + ".json", urls), "utf8"),
   );
   checkMessages(catalog, true);
+  // These authored instructions describe a machine-parsed input format.
+  // Localize the explanation but retain the ASCII separators, date and zero.
+  assert(
+    String(catalog.plExceptions).includes("YYYY-MM-DD="),
+    `Date exception format changed: ${locale}`,
+  );
+  assert(
+    (String(catalog.plSection).match(/,/gu) ?? []).length >= 5 &&
+      String(catalog.plSection).includes("="),
+    `Assessment section format changed: ${locale}`,
+  );
+  assert(
+    String(catalog.plTime).includes("0"),
+    `Unlimited time value changed: ${locale}`,
+  );
   const pluralCategories = new Intl.PluralRules(locale).resolvedOptions()
     .pluralCategories;
   if (

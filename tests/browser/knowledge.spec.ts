@@ -63,6 +63,12 @@ test("opens the data-driven map, retains the node on locale change, and works wi
   await page.goto(goal.replace("/en/", "/ar/"));
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(
+    page.getByRole("heading", { name: "معارف مسبقة إلزامية", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "تكبير", exact: true }),
+  ).toBeVisible();
+  await expect(
     page.getByRole("heading", { name: "DEV12_SYNTHETIC Level 9", exact: true }),
   ).toBeVisible();
 });

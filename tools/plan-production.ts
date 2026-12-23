@@ -10,6 +10,7 @@ import {
 } from "../packages/content-schema/src/canonical.ts";
 import { change } from "../packages/content-schema/src/editorial.ts";
 import {
+  identity,
   recordSchema,
   type ContentRecord,
 } from "../packages/content-schema/src/model.ts";
@@ -55,6 +56,12 @@ type Ledger = {
     rows: { discipline: string; records: number }[];
   }[];
   localizationBatches?: {
+    id: string;
+    path: string;
+    sha256: string;
+    records: number;
+  }[];
+  qualityBatches?: {
     id: string;
     path: string;
     sha256: string;
@@ -212,18 +219,37 @@ const registeredBatches = [
     };
   }),
   ...(ledger.localizationBatches ?? []).map((entry) => {
-    assert.match(entry.id, /^dev22-localization-\d+$/u);
+    if (/^dev22-localization-\d+$/u.test(entry.id)) {
+      assert.match(
+        entry.path,
+        /^\.content-store\/dev22\/(?:[a-z0-9-]+\/)*registration\.json$/u,
+      );
+    } else {
+      const match = /^lq03[a-z]+-(\d{2,})$/u.exec(entry.id);
+      assert(match, "Unknown localization batch identity");
+      assert.equal(
+        entry.path,
+        `.content-store/lq-03/batch-${match[1]}/registration.json`,
+      );
+    }
+    return { ...entry, translationsOnly: true };
+  }),
+  ...(ledger.qualityBatches ?? []).map((entry) => {
     assert.match(
       entry.path,
-      /^\.content-store\/dev22\/(?:[a-z0-9-]+\/)*registration\.json$/u,
+      /^\.content-store\/(?:dev30\/(?:math-corrections|corrections-[a-z0-9-]+)|release01a\/japanese-registration|localization-quality-01\/registration(?:-[a-z0-9-]+)?)\.json$/u,
     );
-    return { ...entry, translationsOnly: true };
+    return {
+      ...entry,
+      translationsOnly: !entry.path.startsWith(".content-store/dev30/"),
+    };
   }),
 ];
 try {
   const stored = db.prepare(
     "SELECT body FROM records WHERE id=? AND revision=?",
   );
+  const seenRegistered = new Set<string>();
   for (const entry of registeredBatches) {
     const file = entry.path;
     assert.ok((await lstat(file)).size <= 4 * 1024 * 1024);
@@ -239,6 +265,12 @@ try {
     assert.equal(batch.records.length, entry.records);
     for (const input of batch.records) {
       const raw = recordSchema.parse(input);
+      const registeredKey = identity(raw);
+      assert(
+        !seenRegistered.has(registeredKey),
+        "Duplicate ledger revision " + registeredKey,
+      );
+      seenRegistered.add(registeredKey);
       if (entry.translationsOnly) assert.equal(raw.kind, "translation");
       const found = stored.get(raw.id, raw.revision);
       assert.ok(found, "Missing registered " + raw.id);

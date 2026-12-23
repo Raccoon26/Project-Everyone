@@ -284,3 +284,8 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 
 - 복습·암기 카드, 학습 계획·평가, 개념 관계도의 289개 공통 키 × 33언어 직접 대조와 이전 검토 35,046개 슬롯의 보존은 [보고서](localization-quality-02f-report.md), [언어별 감사](localization/quality-02f-audit.json), [키별 진행 대장](../content/localization/quality-progress.json)에 기록한다.
 - 112개 문맥별 용어, 날짜/시험 분야 입력 구분자, UI 제목·실제 클라이언트 사전·RTL·확대 및 기능 동작은 [용어 대장](../content/localization/terminology.json), [자동 검증](../tools/check-localization.ts), [브라우저 테스트](../tests/browser/localization.spec.ts), [화면 결과](localization/quality-02f-render.json)에 연결한다. 전체 식별 사전의 내부 직접 검토 완료와 독립 언어 검토, 실제 콘텐츠 발행 및 운영 승인 상태는 별개다.
+
+## LQ-03A 교육 콘텐츠 현지화 추적
+
+- 정확 원본 개정·대상 언어·등록 후보·누락·원본 재검토 및 구조화 계약 공백은 [교육 현지화 대장](localization/quality-03a-audit.json)과 [재현 가능한 조사](../tools/audit-education-localization.ts)에 기록한다. 기존 내용, 독립 문제 ID와 개정 및 승인 절차를 보존한다.
+- [신규 후보 검증](../packages/content-schema/src/education-localization.ts), [회귀 테스트](../tests/unit/education-localization.test.ts), [실제 비공개 문제·해설 렌더링 및 채점 비교](../tools/measure-education-localization.ts), [완료 보고서](localization-quality-03a-report.md)를 연결한다. 학문·언어별 후보 보유율, AI 직접 편집 범위, 독립 검토와 공개 승인 상태를 각각 관리한다.

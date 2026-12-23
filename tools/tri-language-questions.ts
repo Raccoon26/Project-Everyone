@@ -688,7 +688,7 @@ function run() {
 
     const path = resolve(process.argv[3] ?? "");
     if (
-      !["stage", "complete", "complete-revise"].includes(
+      !["stage", "stage-revise", "complete", "complete-revise"].includes(
         process.argv[2] ?? "",
       ) ||
       !relative(root, path).startsWith(
@@ -712,12 +712,53 @@ function run() {
       statSync(path).size > 4 * 1024 * 1024
     )
       throw new Error("Use a bounded and regular private authoring file");
-    const drafts = process.argv[2] === "stage" ? batches(path) : [];
+    const drafts = ["stage", "stage-revise"].includes(process.argv[2] ?? "")
+      ? batches(path)
+      : [];
     let added = 0;
     let reused = 0;
     let maxClosure = 0;
     let maxHeap = 0;
     const batch = relative(root, path).replaceAll("\\", "/");
+    function reuseOrArchiveDraft(
+      id: string,
+      sourceDigest: string,
+      origin: "completion" | "new",
+      revise: boolean,
+    ) {
+      const previous = stage
+        .prepare("SELECT * FROM bundles WHERE id=?")
+        .get(id);
+      if (!previous) return false;
+      if (previous.source_digest === sourceDigest) return true;
+      if (
+        !revise ||
+        previous.origin !== origin ||
+        stage.prepare("SELECT id FROM exclusions WHERE id=?").get(id)
+      )
+        throw new Error(
+          "Do not replace an existing draft without an explicit authoring correction: " +
+            id,
+        );
+      const priorVersions = stage
+        .prepare("SELECT * FROM versions WHERE id=? ORDER BY locale")
+        .all(id);
+      stage
+        .prepare("INSERT INTO draft_history VALUES (?,?,?)")
+        .run(
+          id,
+          String(previous.source_digest),
+          JSON.stringify({ bundle: previous, versions: priorVersions }),
+        );
+      stage.prepare("DELETE FROM versions WHERE id=?").run(id);
+      stage
+        .prepare(
+          "DELETE FROM unit_questions WHERE question_id=? AND category='staged'",
+        )
+        .run(id);
+      stage.prepare("DELETE FROM bundles WHERE id=?").run(id);
+      return false;
+    }
     stage.exec("BEGIN IMMEDIATE");
     try {
       if (
@@ -735,34 +776,16 @@ function run() {
           const sourceDigest = digest(
             JSON.stringify([q, ...lines.slice(i, i + 3)]),
           );
-          const previous = stage
-            .prepare("SELECT * FROM bundles WHERE id=?")
-            .get(q.id);
-          if (previous) {
-            if (previous.source_digest === sourceDigest) {
-              reused++;
-              continue;
-            }
-            if (
-              process.argv[2] !== "complete-revise" ||
-              previous.origin !== "completion" ||
-              stage.prepare("SELECT id FROM exclusions WHERE id=?").get(q.id)
+          if (
+            reuseOrArchiveDraft(
+              q.id,
+              sourceDigest,
+              "completion",
+              process.argv[2] === "complete-revise",
             )
-              throw new Error("Do not replace existing completion " + q.id);
-            // This is an unregistered authoring correction. Keep the full old
-            // candidate and fingerprints; roll back both changes on failure.
-            const priorVersions = stage
-              .prepare("SELECT * FROM versions WHERE id=? ORDER BY locale")
-              .all(q.id);
-            stage
-              .prepare("INSERT INTO draft_history VALUES (?,?,?)")
-              .run(
-                q.id,
-                String(previous.source_digest),
-                JSON.stringify({ bundle: previous, versions: priorVersions }),
-              );
-            stage.prepare("DELETE FROM versions WHERE id=?").run(q.id);
-            stage.prepare("DELETE FROM bundles WHERE id=?").run(q.id);
+          ) {
+            reused++;
+            continue;
           }
           const refs = q.links
             .filter((link) =>
@@ -1065,12 +1088,14 @@ function run() {
       for (const draft of drafts) {
         const id = "question:tri-" + draft.slug;
         const sourceDigest = digest(JSON.stringify(draft));
-        const previous = stage
-          .prepare("SELECT source_digest FROM bundles WHERE id=?")
-          .get(id);
-        if (previous) {
-          if (previous.source_digest !== sourceDigest)
-            throw new Error("Do not overwrite a saved revision: " + id);
+        if (
+          reuseOrArchiveDraft(
+            id,
+            sourceDigest,
+            "new",
+            process.argv[2] === "stage-revise",
+          )
+        ) {
           reused++;
           continue;
         }

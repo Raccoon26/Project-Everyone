@@ -126,3 +126,9 @@ DEV-21 초기 제작 목표인 독립 문제 1,000개를 달성했다. 배치 01
 ## LQ-03A 교육 현지화 초기 두 배치
 
 [보고서](localization-quality-03a-report.md), [수량 대장](localization/quality-03a-audit.json), [제작 대장](content/production-ledger.json). 최신 4,392개 기존 계약 원문에 필요한 140,544개 타 언어 슬롯에서 이전 163개 후보와 신규 190개를 합해 353개 후보를 등록했다. 33개 언어 문제·해설의 비공개 렌더링 및 채점 검증을 수행했으며 기존 25개 후보를 직접 재확인했다. 다음 배치는 로컬 체크포인트의 기존 후보 138개, 미번역 140,191개 슬롯, 추가 구조화 계약 570개와 준비 목록 53개의 현지화 범위를 따른다. 독립 검토 및 `RELEASE_BLOCKED`를 유지한다.
+
+## 현재 우선 제작 — 한국어·일본어·영어
+
+사용자 변경으로 LQ-03B의 전체 언어 콘텐츠 번역을 보류하고 독립 문제 500,000개, 각 ko·ja·en 버전 500,000개(총 1,500,000개) 제작을 진행한다. 기존 33언어 자원·개정·검토 대장 및 장기 200만 독립 문제 목표는 보존한다. 초기 정식 서비스 목표 언어는 ko, ja, en이며 일본어 UI는 독립 검토 후 활성화 대상이다. 정식 출시 RELEASE_BLOCKED 및 모든 정확 개정 전문·언어·권리·발행 승인 게이트를 유지한다.
+
+[3언어 문제 제작 계약](content/tri-language-production.md) · [체크포인트](content/tri-language-production-progress.json) · [언어 정책](../content/localization/release-policy.json).

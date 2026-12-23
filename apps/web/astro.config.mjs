@@ -2,6 +2,7 @@ import { copyFile, cp, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { defineConfig } from "astro/config";
 import languages from "../../content/localization/locales.json" with { type: "json" };
+import { publishedLanguages } from "../../packages/localization/src/routes.ts";
 import { buildKnowledge } from "../../packages/knowledge-engine/src/build.ts";
 import {
   canonical,
@@ -111,7 +112,7 @@ export const productConfig = ({
   const active = Object.keys(languages).filter((tag) =>
     localizationPreview
       ? localeFilter.includes(tag) || tag === "en" || tag === "ko"
-      : languages[tag].status === "UI_AVAILABLE",
+      : publishedLanguages.includes(tag),
   );
   const publicOffline =
     !learningReviewStore &&

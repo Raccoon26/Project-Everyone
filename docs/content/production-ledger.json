@@ -1,5 +1,11 @@
 {
   "schemaVersion": 1,
+  "activeTriLanguageProduction": {
+    "progress": "docs/content/tri-language-production-progress.json",
+    "scope": "private staging, separate from editorial registrations",
+    "languages": ["ko", "ja", "en"],
+    "targetDistinctQuestions": 500000
+  },
   "batches": [
     {
       "id": "dev21-batch-01",

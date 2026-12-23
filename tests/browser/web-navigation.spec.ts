@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { languageRegistry } from "../../packages/localization/src/routes.ts";
 
 async function noOverflow(page: Page) {
   expect(
@@ -10,6 +11,31 @@ async function noOverflow(page: Page) {
     ),
   ).toBeLessThanOrEqual(1);
 }
+
+test("initial release language targets keep unavailable UI options clearly marked", async ({
+  page,
+}) => {
+  await page.goto("/en/settings/");
+  const display = page.locator('[name="displayLocale"]');
+  await expect(display.locator('option[value="ko"]')).toBeEnabled();
+  await expect(display.locator('option[value="en"]')).toBeEnabled();
+  if (languageRegistry.ja?.status === "UI_AVAILABLE") {
+    await expect(display.locator('option[value="ja"]')).toBeEnabled();
+  } else {
+    await expect(display.locator('option[value="ja"]')).toBeDisabled();
+    await expect(display.locator('option[value="ja"]')).toContainText(
+      "Translation review pending",
+    );
+  }
+  await expect(display.locator('option[value="fr"]')).toBeDisabled();
+  await expect(page.locator('[data-language-tier="initial"]')).toHaveCount(3);
+  await expect(page.locator('[data-language-tier="expansion"]')).toHaveCount(
+    Object.keys(languageRegistry).length - 3,
+  );
+  await expect(
+    page.locator('[name="targetLocale"] option[value="fr"]'),
+  ).toBeEnabled();
+});
 
 test("all 22 registered subjects and a Unicode subtopic are linked as static documents", async ({
   page,

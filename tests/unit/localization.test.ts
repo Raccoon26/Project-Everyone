@@ -18,6 +18,7 @@ import {
   translator,
 } from "../../packages/localization/src/messages.ts";
 import {
+  initialReleaseLanguages,
   languageRegistry,
   localePath,
   publishedLanguages,
@@ -27,12 +28,23 @@ import {
   learningView,
   regionalView,
 } from "../../packages/localization/src/content.ts";
+
 import worker from "../../infrastructure/locale-bootstrap/worker.ts";
 import contract from "../../infrastructure/locale-bootstrap/contract.json" with { type: "json" };
 import { projectCloudflareAccountId } from "../../tools/cloudflare-account.ts";
 import { type PublicRecord } from "../../packages/content-schema/src/publication.ts";
 const supported = Object.keys(languageRegistry);
 const choices = { setting: defaults(), supported };
+it("keeps the initial three-language target separate from UI availability and expansion", () => {
+  expect(initialReleaseLanguages).toEqual(["ko", "ja", "en"]);
+  expect(supported.length).toBeGreaterThanOrEqual(33);
+  expect(publishedLanguages).toEqual(
+    initialReleaseLanguages.filter(
+      (tag) => languageRegistry[tag]?.status === "UI_AVAILABLE",
+    ),
+  );
+  expect(publishedLanguages).not.toContain("fr");
+});
 describe("initial language and preferences", () => {
   it.each([
     ["JP", "ja"],

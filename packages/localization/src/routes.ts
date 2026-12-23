@@ -1,4 +1,5 @@
 import metadata from "../../../content/localization/locales.json" with { type: "json" };
+import releasePolicy from "../../../content/localization/release-policy.json" with { type: "json" };
 
 export type Language = {
   status: "UI_AVAILABLE" | "UI_REVIEW_PENDING";
@@ -9,7 +10,8 @@ export const languageRegistry: Record<string, Language> = metadata as Record<
   string,
   Language
 >;
-export const publishedLanguages = Object.keys(languageRegistry).filter(
+export const initialReleaseLanguages = releasePolicy.initialLanguages;
+export const publishedLanguages = initialReleaseLanguages.filter(
   (tag) => languageRegistry[tag]?.status === "UI_AVAILABLE",
 );
 

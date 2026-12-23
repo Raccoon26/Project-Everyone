@@ -264,9 +264,7 @@ test("preserves RTL, text enlargement, responsive layout, keyboard focus, and re
     colorScheme: "dark",
     reducedMotion: "reduce",
   });
-  await page
-    .getByRole("button", { name: "View answer and explanation" })
-    .click();
+  await page.getByRole("button", { name: "عرض الإجابة والشرح" }).click();
   await expect(page.locator("[data-gr-feedback]")).toHaveAttribute(
     "dir",
     "ltr",

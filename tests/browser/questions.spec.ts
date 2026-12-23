@@ -17,8 +17,13 @@ async function choose(page: Page, name: string, value: string) {
   await page.locator(`[data-bank-form] [name=${name}]`).selectOption(value);
 }
 async function start(page: Page, count = "1") {
-  await page.getByLabel("Questions to select").fill(count);
-  await page.getByRole("button", { name: "Start practice" }).click();
+  const arabic = (await page.locator("html").getAttribute("lang")) === "ar";
+  await page
+    .getByLabel(arabic ? "عدد الأسئلة المطلوب اختيارها" : "Questions to select")
+    .fill(count);
+  await page
+    .getByRole("button", { name: arabic ? "بدء التدريب" : "Start practice" })
+    .click();
   await expect(page.locator("[data-bank-heading]")).toBeFocused();
 }
 
@@ -192,7 +197,7 @@ test("renders a translated question and audio alternative and survives narrow RT
   await start(page);
   await expect(page.locator("[data-bank-progress]")).toHaveCSS(
     "direction",
-    "ltr",
+    "rtl",
   );
   await expect(page.locator("audio")).toHaveAttribute("preload", "none");
   const audio = page.locator("audio");

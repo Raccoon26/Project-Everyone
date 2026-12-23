@@ -248,8 +248,14 @@ test("keeps account review keyboard accessible at 320–1920px, in dark mode and
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(320);
   await expect(
-    page.getByRole("heading", { name: "Passkeys and sensitive actions" }),
+    page.getByRole("heading", {
+      name: "مفاتيح المرور وإجراءات الحساب الحساسة",
+    }),
   ).toBeVisible();
+  await expect(page.locator("[data-passkey-panel]")).toHaveAttribute(
+    "lang",
+    "ar",
+  );
   expect(
     (
       await new AxeBuilder({ page })

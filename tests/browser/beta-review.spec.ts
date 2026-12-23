@@ -86,16 +86,18 @@ test("guest selects a discipline, solves a question and retains its result when 
   await expect(page.locator(".pg-list")).toContainText("0 /");
 });
 
-test("beta controls preserve English fallback in RTL, high contrast and dark review", async ({
+test("beta controls use the authored RTL labels in high contrast and dark review", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/ar/settings/");
   const panel = page.locator("[data-beta-panel]");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(panel).toHaveAttribute("lang", "en");
+  await expect(panel).toHaveAttribute("lang", "ar");
   await expect(
-    panel.getByRole("heading", { name: "Beta participation and diagnostics" }),
+    panel.getByRole("heading", {
+      name: "المشاركة في النسخة التجريبية والتشخيص",
+    }),
   ).toBeVisible();
   for (const theme of ["dark", "contrast"]) {
     await page.evaluate(

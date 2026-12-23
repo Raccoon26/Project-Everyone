@@ -17,7 +17,7 @@ const { locale, guest, data, pending } = Astro.props as {
 };
 const labels = accountLabels(locale);
 const passkey = passkeyLabels(locale);
-const passkeyLang = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+const passkeyLang = sectionLocale(locale, "passkey");
 const enabled = __ACCOUNT_REVIEW__ || __ACCOUNT_ENABLED__;
 ---
 

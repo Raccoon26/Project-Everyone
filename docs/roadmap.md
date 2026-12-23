@@ -114,3 +114,7 @@ DEV-21 초기 제작 목표인 독립 문제 1,000개를 달성했다. 배치 01
 ## LQ-02 전체 UI 현지화
 
 [보고서](localization-quality-02-report.md), [수량 대장](localization/quality-02-audit.json), [키별 진행 대장](../content/localization/quality-progress.json). 기존 누락 섹션 13,590개를 작성하고 전체 33개 언어의 공통 탐색·설정 44개를 추가로 검토했다. LQ-01 비교 직접 범위 21,735/41,811(51.98%), 남은 공통 검토 20,076개. 추가 Passkey·개인정보·베타 문자열 및 소스 리터럴 후보도 계속 조사한다. LQ-03의 교육 원문 4,242개와 기존 번역 후보의 품질 개선을 [인수인계](localization-quality-02-report.md#lq-03-교육-자료-인수인계)에 기록한다. 출시 차단 및 독립 검토 조건 유지.
+
+## LQ-02E UI 현지화 후속 체크포인트
+
+[보고서](localization-quality-02e-report.md), [수량 대장](localization/quality-02e-audit.json), [키별 진행 대장](../content/localization/quality-progress.json). 공통 10,539개 슬롯을 추가 검토하고 추가 섹션 2,772개 슬롯을 검토했다. 전체 44,583개 슬롯 중 35,046개(78.61%)에 직접 편집·대조 근거가 있으며 복습·학습 계획·개념 관계도 공통 키 9,537개 슬롯은 미검토다. LQ-03 교육 자료 작업은 이전과 동일한 정확 개정과 검토 경계를 사용하며 출시 차단을 유지한다.

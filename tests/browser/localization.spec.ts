@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { storageKey } from "../../packages/localization/src/preferences.ts";
 import { languageRegistry } from "../../packages/localization/src/routes.ts";
+import { readFileSync } from "node:fs";
 
 test("first visit uses one local country lookup and preserves a manual choice through country changes", async ({
   page,
@@ -146,6 +147,20 @@ test("CJK and RTL plus all registered languages preserve reflow, native controls
       language.direction,
     );
     await expect(page.locator("[name=displayLocale]")).toBeVisible();
+    const sections = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../content/localization/sections/${locale}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    const beta = page.locator("[data-beta-panel]");
+    await expect(beta).toHaveAttribute("lang", locale);
+    await expect(
+      beta.getByRole("heading", { name: sections.beta.title, exact: true }),
+    ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(321);

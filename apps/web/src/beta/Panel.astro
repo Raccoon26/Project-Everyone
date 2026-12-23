@@ -1,5 +1,6 @@
 ---
 import { betaLabels } from "./labels.ts";
+import { sectionLocale } from "../navigation/section-labels.ts";
 import { betaVersion } from "./state.ts";
 const { locale, accountHref } = Astro.props;
 const l = betaLabels(locale);
@@ -9,7 +10,7 @@ const l = betaLabels(locale);
   class="ds-stack"
   data-beta-panel
   data-labels={JSON.stringify(l)}
-  lang={locale === "ko" ? "ko" : "en"}
+  lang={sectionLocale(locale, "beta")}
   aria-labelledby="beta-title"
 >
   <h2 id="beta-title">{l.title}</h2>

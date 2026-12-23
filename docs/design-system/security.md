@@ -61,3 +61,7 @@
 ### LQ-02 재검토
 
 2026-12-23 JST GitHub 공개 보안 공지에서 세 건의 중간 등급 및 수정판 css-what 8.1.0을 다시 확인했다. 구조 구분자 처리 오류로 인한 CSS 주입 위험, 중첩 선택자 파싱 및 직렬화 과정에서의 호출 스택 소진이 각각 해당한다. 잠금 파일의 css-what 7.0.0은 영향을 받는다. npm 최신 Astro 7.5.3은 SVGO ^4.1.0을, 최신 SVGO 4.1.0은 css-what ^7.0.0과 css-select ^6.0.0을 요구하며 css-select 7.0.0은 css-what ^8.0.0을 사용한다. 현재 선언된 범위에서 호환 수정 조합을 확인하지 못했다. 외부·사용자 SVG와 임의 CSS 입력 및 SVG 최적화 경로 비활성을 유지하고 강제 의존성 변경을 적용하지 않았다. UI 사전은 검증된 텍스트로 처리한다. [CSS 주입 공지](https://github.com/advisories/GHSA-4x64-245j-54h4) · [파싱 공지](https://github.com/advisories/GHSA-2xp8-p559-r942) · [직렬화 공지](https://github.com/advisories/GHSA-9j36-46c5-8qff) · [SVGO](https://registry.npmjs.org/svgo/latest).
+
+### LQ-02E 재검토
+
+2026-12-23 JST에 GitHub의 세 공지 및 npm 공식 메타데이터를 다시 조사했다. css-what 8.1.0이 수정판이고, 잠금 7.0.0은 세 공지의 영향 범위에 속한다. Astro 최신 7.5.3, SVGO 4.1.0, css-select 7.0.0 및 css-what 8.1.0을 확인했다. SVGO의 css-what `^7.0.0` 및 css-select `^6.0.0` 요구 조건에서 호환 경로를 찾지 못했다. 외부·사용자 SVG와 SVG 최적화 경로를 활성화하지 않으며 강제 잠금 변경을 적용하지 않았다. 독립 보안 작업으로 호환되는 상위 수정판과 회귀 검증을 지속한다. [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff) · [SVGO 메타데이터](https://registry.npmjs.org/svgo/latest).

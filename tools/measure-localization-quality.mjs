@@ -51,6 +51,7 @@ const sections = {
   "curricula/": "[data-education]",
   "exams/": "[data-education]",
   "teachers/print/": "[data-print-studio]",
+  "settings/": "[data-beta-panel]",
 };
 try {
   const queue = Object.entries(registry);

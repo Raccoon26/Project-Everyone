@@ -73,3 +73,7 @@ PR #51의 최초 Foundation CI [실행 51325486128](https://github.com/Raccoon26
 상위 패키지의 호환 업데이트가 아직 없으므로 Project Everyone의 Node 24 환경에서 제한된 호환성 검증을 시행했다. 격리 npm 설치에서 SVGO ESM의 css-select 7.0.0, css-what 8.1.0, domutils 4.1.2 조합을 시험했고 기존 SVGO ESM과 신뢰된 합성 SVG의 속성·클래스·자손·형제·순서·의사 클래스 선택자 12개 결과의 정확 일치를 확인했다. [css-select 7 변경 사항](https://github.com/fb55/css-select/releases/tag/v7.0.0) · [css-what 8 변경 사항](https://github.com/fb55/css-what/releases/tag/v8.0.0). Astro의 실제 최적화 함수는 ESM `import("svgo")`를 사용한다. `pnpm-workspace.yaml`에서 해당 버전과 경로에만 override를 적용하고 pinned pnpm으로 잠금 파일을 재생성했다. 로컬 잠금 공급망 정책, frozen lockfile 검사 및 전체 잠금 그래프 감사에서 중간·높음·치명적 모두 0건을 확인했다. 실제 Astro ESM 합성 회귀 12개를 테스트에 추가하여 새 잠금으로 CI에서 실행한다.
 
 SVGO 배포물 자체의 사전 번들된 CommonJS 및 브라우저 코드까지 재빌드하거나 취약성 제거를 확인한 범위는 아니다. 실제 프로젝트는 해당 CJS/브라우저 옵티마이저를 호출하지 않고 외부·사용자 SVG 입력 및 최적화를 활성화하지 않는다. 감사 결과는 설치 의존성 그래프에 대한 현 시점 판정이다. 상위 SVGO 공식 호환 릴리스가 나오면 override 제거와 추가 회귀를 검토한다.
+
+### LQ-02F 재확인
+
+2026-12-23 JST 기존 잠금의 `pnpm audit --audit-level high --json` 결과 알려진 권고 전체 0건(정보·낮음·중간·높음·치명적 각각 0, 전체 종속성 610개). npm 공식 메타데이터는 SVGO 4.1.0, css-select 7.0.0, css-what 8.1.0, domutils 4.1.2를 반환했으며 기존 override와 잠금 파일을 유지한다. [SVGO 공식 릴리스](https://github.com/svg/svgo/releases) · [css-what 공지](https://github.com/advisories/GHSA-4x64-245j-54h4) · [domutils 공지](https://github.com/advisories/GHSA-42h4-gpjh-8xhf). 실제 최적화 경로는 새로 활성화하지 않았고 프로젝트 소스에서 SVGO CJS/브라우저 옵티마이저 직접 호출을 찾지 못했다. 사전 번들의 전수 보안 검증과 외부·사용자 SVG 지원은 범위 밖에 남겨 둔다. 공식 상위 패키지 수정 및 전체 검증 이후에만 기존 예외를 재검토한다.

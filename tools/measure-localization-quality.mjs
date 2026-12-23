@@ -22,8 +22,18 @@ const routes = [
   "my-learning/mistakes/",
   "my-learning/review/",
   "my-learning/review/cards/",
+  "my-learning/review/decks/",
+  "my-learning/review/calendar/",
+  "my-learning/review/statistics/",
+  "my-learning/review/evidence/",
   "my-learning/planning/",
+  "my-learning/planning/today/",
+  "my-learning/planning/calendar/",
+  "my-learning/planning/diagnostic/",
+  "my-learning/planning/session/",
+  "my-learning/planning/results/",
   "knowledge/",
+  "my-learning/pathways/",
   "login/",
   "offline/",
   "search/?library=1",
@@ -53,6 +63,24 @@ const sections = {
   "teachers/print/": "[data-print-studio]",
   "settings/": "[data-beta-panel]",
 };
+const expectedHeading = {
+  "my-learning/mistakes/": "rvMistakes",
+  "my-learning/review/": "rvCenter",
+  "my-learning/review/cards/": "rvCards",
+  "my-learning/review/decks/": "rvDecks",
+  "my-learning/review/calendar/": "rvCalendar",
+  "my-learning/review/statistics/": "rvStats",
+  "my-learning/review/evidence/": "rvWeakness",
+  "my-learning/planning/": "plHome",
+  "my-learning/planning/today/": "plToday",
+  "my-learning/planning/calendar/": "plCalendar",
+  "my-learning/planning/diagnostic/": "plDiagnostics",
+  "my-learning/planning/exams/": "plExams",
+  "my-learning/planning/session/": "plSitting",
+  "my-learning/planning/results/": "plResults",
+  "knowledge/": "knMap",
+  "my-learning/pathways/": "knPath",
+};
 try {
   const queue = Object.entries(registry);
   await Promise.all(
@@ -68,6 +96,15 @@ try {
       try {
         for (let item = queue.shift(); item; item = queue.shift()) {
           const [locale, metadata] = item;
+          const messages = JSON.parse(
+            readFileSync(
+              new URL(
+                `../content/localization/messages/${locale}.json`,
+                import.meta.url,
+              ),
+              "utf8",
+            ),
+          );
           const failures = [];
           let checks = 0;
           for (const route of routes) {
@@ -88,6 +125,15 @@ try {
               !actual.heading
             )
               failures.push({ route, actual });
+            if (
+              expectedHeading[route] &&
+              actual.heading !== messages[expectedHeading[route]]
+            )
+              failures.push({
+                route,
+                expectedHeading: messages[expectedHeading[route]],
+                actualHeading: actual.heading,
+              });
             if (sections[route]) {
               const language = await page
                 .locator(sections[route])

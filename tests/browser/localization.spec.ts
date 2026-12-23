@@ -283,7 +283,7 @@ test("Japanese and Arabic search and account dictionaries expose the interface l
 });
 
 for (const [locale, language] of Object.entries(languageRegistry)) {
-  test(`localized materials search reflows and works in ${locale}`, async ({
+  test(`localized materials search and personal learning screens reflow in ${locale}`, async ({
     page,
   }) => {
     const prefix = "/" + locale.toLowerCase();
@@ -336,6 +336,95 @@ for (const [locale, language] of Object.entries(languageRegistry)) {
           await page.evaluate(() => document.documentElement.scrollWidth),
         ).toBeLessThanOrEqual(width + 1);
       }
+    }
+
+    const messages = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../content/localization/messages/${locale}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    await page.setViewportSize({ width: 320, height: 850 });
+    await page.goto(prefix + "/my-learning/review/cards/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      messages.rvCards,
+    );
+    const review = page.locator("[data-review]");
+    const reviewCopy = JSON.parse(
+      (await review.getAttribute("data-messages"))!,
+    );
+    for (const key of Object.keys(reviewCopy))
+      expect(reviewCopy[key]).toBe(messages[key]);
+    await page.locator("[data-card-editor] summary").click();
+    await expect(
+      page.getByLabel(messages.rvFront, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByLabel(messages.rvBack, { exact: true }),
+    ).toBeVisible();
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+
+    await page.goto(prefix + "/my-learning/review/evidence/");
+    const evidence = page.getByRole("region", { name: messages.rvWeakness });
+    await expect(evidence.getByRole("table")).toBeVisible();
+    await evidence.focus();
+    await expect(evidence).toBeFocused();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+
+    await page.goto(prefix + "/my-learning/planning/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      messages.plHome,
+    );
+    const planning = page.locator("[data-planning]");
+    const planningCopy = JSON.parse(
+      (await planning.getAttribute("data-planning-labels"))!,
+    );
+    for (const key of Object.keys(planningCopy))
+      expect(planningCopy[key]).toBe(messages[key]);
+    await expect(
+      planning.locator("[name=goalDescription]"),
+    ).toHaveAccessibleName(messages.plGoalDescription);
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(321);
+
+    for (const [route, label] of [
+      ["/knowledge/", "knMap"],
+      ["/my-learning/pathways/", "knPath"],
+    ]) {
+      await page.goto(prefix + route);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        messages[label!],
+      );
+      await expect(
+        page.getByText(messages.knIntro, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByText(messages.knEmpty, { exact: true }),
+      ).toBeVisible();
+      await expect(page.locator("html")).toHaveAttribute(
+        "dir",
+        language.direction,
+      );
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = "200%";
+      });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(321);
     }
   });
 }

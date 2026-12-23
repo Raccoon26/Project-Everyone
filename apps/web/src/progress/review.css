@@ -43,6 +43,10 @@
 .rv-content summary {
   overflow-wrap: anywhere;
 }
+.rv-content .ds-table-wrap {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
 .rv-rating button {
   min-block-size: 2.75rem;
 }

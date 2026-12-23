@@ -272,6 +272,9 @@ test("upgrades the DEV-09 stores without replacing records and keeps review rout
   }, database);
   await open(page, "/ar/my-learning/review/cards/");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "بطاقات الاستذكار" }),
+  ).toBeVisible();
   for (const width of [320, 399, 599, 600, 601, 849, 850, 851, 1920]) {
     await page.setViewportSize({ width, height: 900 });
     expect(

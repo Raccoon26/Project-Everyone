@@ -1,0 +1,3115 @@
+{
+  "schemaVersion": 1,
+  "base": "a507ad5b87312e8efcd3de986537cdf0a1314ce7",
+  "reviewLevel": "AI_EDITORIAL_CANDIDATE",
+  "totals": {
+    "expected": 41811,
+    "present": 41811,
+    "priorReviewed": 5352,
+    "thisReviewed": 36459,
+    "previousReviewed": 32274,
+    "phaseReviewed": 9537,
+    "previousAllReviewed": 35046,
+    "phaseAllReviewed": 9537,
+    "cumulativeReviewed": 41811,
+    "missing": 0,
+    "remainingReview": 0,
+    "englishIdenticalCandidates": 190,
+    "reviewedEnglishIdentical": 190,
+    "unreviewedEnglishIdentical": 0,
+    "unreviewedCurrentEnglishIdentical": 0,
+    "intentionalShared": 253,
+    "mixedScriptCandidates": 381,
+    "supplementalExpected": 2772,
+    "supplementalAuthored": 2772,
+    "supplementalFallback": 0,
+    "supplementalReviewed": 2772,
+    "allExpected": 44583,
+    "allReviewed": 44583,
+    "allRemainingReview": 0,
+    "newlyWritten": 0,
+    "modified": 8693,
+    "supplementalNewlyWritten": 0,
+    "coveragePercent": 100,
+    "allCoveragePercent": 100
+  },
+  "supplemental": {
+    "passkey": {
+      "keys": [
+        "setup",
+        "title",
+        "introduction",
+        "first",
+        "noSetup",
+        "purpose",
+        "delete",
+        "revoke",
+        "add",
+        "remove",
+        "verify",
+        "confirm",
+        "execute",
+        "keys",
+        "recoveryTitle",
+        "recoveryHint",
+        "recoveryInput",
+        "recover",
+        "code",
+        "hide",
+        "review",
+        "reviewHint",
+        "requested",
+        "deletion",
+        "revocation",
+        "addition",
+        "removal",
+        "verified",
+        "expired",
+        "failed",
+        "cancelled",
+        "unsupported",
+        "working",
+        "registered",
+        "removed",
+        "closed"
+      ],
+      "authoredLocales": [
+        "ko",
+        "ja",
+        "zh-Hans",
+        "zh-Hant",
+        "vi",
+        "th",
+        "id",
+        "ms",
+        "fil",
+        "hi",
+        "bn",
+        "ur",
+        "ta",
+        "en",
+        "fr",
+        "de",
+        "nl",
+        "it",
+        "es",
+        "pt",
+        "el",
+        "sv",
+        "no",
+        "da",
+        "fi",
+        "pl",
+        "cs",
+        "ru",
+        "uk",
+        "ar",
+        "he",
+        "fa",
+        "tr"
+      ],
+      "review": "included in allExpected, tracked separately from the original comparison denominator"
+    },
+    "privacy": {
+      "keys": [
+        "title",
+        "introduction",
+        "kind",
+        "recover",
+        "delete",
+        "submit",
+        "key",
+        "keyHint",
+        "contact",
+        "check",
+        "appeal",
+        "unavailable",
+        "invalid",
+        "received",
+        "pending",
+        "approved",
+        "rejected",
+        "executing",
+        "completed",
+        "insufficient-evidence",
+        "identity-mismatch",
+        "google-access-required",
+        "duplicate",
+        "outside-scope"
+      ],
+      "authoredLocales": [
+        "ko",
+        "ja",
+        "zh-Hans",
+        "zh-Hant",
+        "vi",
+        "th",
+        "id",
+        "ms",
+        "fil",
+        "hi",
+        "bn",
+        "ur",
+        "ta",
+        "en",
+        "fr",
+        "de",
+        "nl",
+        "it",
+        "es",
+        "pt",
+        "el",
+        "sv",
+        "no",
+        "da",
+        "fi",
+        "pl",
+        "cs",
+        "ru",
+        "uk",
+        "ar",
+        "he",
+        "fa",
+        "tr"
+      ],
+      "review": "included in allExpected, tracked separately from the original comparison denominator"
+    },
+    "beta": {
+      "keys": [
+        "title",
+        "intro",
+        "pending",
+        "participate",
+        "report",
+        "help",
+        "separate",
+        "account",
+        "save",
+        "withdraw",
+        "clear",
+        "export",
+        "access",
+        "status",
+        "active",
+        "inactive",
+        "enabled",
+        "disabled",
+        "saved",
+        "failed",
+        "removed",
+        "count",
+        "date",
+        "noScript"
+      ],
+      "authoredLocales": [
+        "ko",
+        "ja",
+        "zh-Hans",
+        "zh-Hant",
+        "vi",
+        "th",
+        "id",
+        "ms",
+        "fil",
+        "hi",
+        "bn",
+        "ur",
+        "ta",
+        "en",
+        "fr",
+        "de",
+        "nl",
+        "it",
+        "es",
+        "pt",
+        "el",
+        "sv",
+        "no",
+        "da",
+        "fi",
+        "pl",
+        "cs",
+        "ru",
+        "uk",
+        "ar",
+        "he",
+        "fa",
+        "tr"
+      ],
+      "review": "included in allExpected, tracked separately from the original comparison denominator"
+    }
+  },
+  "locales": [
+    {
+      "locale": "ko",
+      "status": "UI_AVAILABLE",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 164,
+        "thisReviewed": 1103,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 30,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 1,
+        "mixedScriptCandidates": 24,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 133
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 38
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "26c9f595aa34af8cc557fb786fb3e755233d9042fe3173c70b6b368199d03619",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "ja",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 164,
+        "thisReviewed": 1103,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 10,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 133
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 38
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "82aedca55f9011d884a76d1a36fbedf3226e8fac14a16f4eaa34451ba2493b3b",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "zh-Hans",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "21077c0434c3a097ab2cfd54ec4b5acca7a9320af963c886b519f04ecd18ca0b",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "zh-Hant",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "900ba48b90223bc73d0cfb980f5570cc9669400fafa8339094b89842619584f6",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "vi",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "92fd3056de9788f8df4c34b57e8e3428dabd39e0c97fb9fe45dcaba555ba9b43",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "th",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "9a8aa7fbd34c97ade6f2b78e87829428d5415029ae3413eacb11381315f9f7c2",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "id",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 13,
+        "reviewedEnglishIdentical": 13,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 15,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "6472c1eb735f21c81296fad87bda97f89ce7dd4ef2cdd5c05fddf8d0710c8312",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "ms",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 12,
+        "reviewedEnglishIdentical": 12,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 14,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "629c1a8704c75184edee75f30f000a6cf09f8fa844c57ac929db4f4b7c066822",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "fil",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 13,
+        "reviewedEnglishIdentical": 13,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 15,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "aadc98d3a6b76f5d8b067e5150baf6a1c9ff3ff65153ab6b6b9213b753e496af",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "hi",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "e1edff72c9cca7d0300882d1c9c41f1e8d73b9addb744345486041b8c9305bc8",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "bn",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "04238a00c1258aebeafdce37563f522696fa2aa054fef789b792c202979fc886",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "ur",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "cc76f214eda02459b5a4e638fd52d2f99e05888e4be718d7ac66a0d54033c795",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "ta",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "92105675bba7f927ac7c7a5c807bb14c77587a3c8425cb1ce507c4d2a7c045e1",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "en",
+      "status": "UI_AVAILABLE",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 164,
+        "thisReviewed": 1103,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 1,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 0,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 133
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 38
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "fc5528758916ad2447381d572a0c697dffe456c90ac3253d3bc5cc1c54606cba",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "fr",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 282,
+        "englishIdenticalCandidates": 40,
+        "reviewedEnglishIdentical": 40,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 42,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "345983b505808d49568ce58dade8e298a45de652670cdf9dd5e909c2de05e5b6",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "de",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 287,
+        "englishIdenticalCandidates": 23,
+        "reviewedEnglishIdentical": 23,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 25,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "cd3e23dafacf0e6ad4e48bc45e62944730002444138f7a9accc858fc8c9add1c",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "nl",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 286,
+        "englishIdenticalCandidates": 17,
+        "reviewedEnglishIdentical": 17,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 19,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "3bba6c4d9f95dfe848ce2afd6427e32de3ab2f84fad5b30aa541f8a2fdd71527",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "it",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 4,
+        "reviewedEnglishIdentical": 4,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 6,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "f248595d900ef40f0e00a1e61750634f532d59c4e079563e0d10e11e3d3d5aaa",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "es",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 288,
+        "englishIdenticalCandidates": 5,
+        "reviewedEnglishIdentical": 5,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 7,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "289b2875ed7a97c483bd30d8722d1705e54ceeb82eca0c7dd4904b7e0f0ac823",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "pt",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 3,
+        "reviewedEnglishIdentical": 3,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 5,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "10efb6f5e390275fb05da029f6a42fc714956417975da45ca73840d316b789cc",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "el",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 32,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "9f36a769c0f9e7a7aa1fbfc99938bc757ee03a56af8fe9abff4bb640feef4caa",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "sv",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 288,
+        "englishIdenticalCandidates": 19,
+        "reviewedEnglishIdentical": 19,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 21,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "63169718c172ef3f1c8d4b9968038b197c926f4cfa90b463ab386aa65a5d58ce",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "no",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 288,
+        "englishIdenticalCandidates": 11,
+        "reviewedEnglishIdentical": 11,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 13,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "ebf57932a39620dae5c2f550e9fa2c67c378742bba0ff8e69913ce814d2b2096",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "da",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 288,
+        "englishIdenticalCandidates": 21,
+        "reviewedEnglishIdentical": 21,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 23,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "139c8f324c4f9ce9fb9626e79a6a62c2856596c155ea1d62ffd238c9b041b550",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "fi",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "f9aab6834b14c77982cdab6e23ec52f15a90c301f99c7300ac77b5357ecb8188",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "pl",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 288,
+        "englishIdenticalCandidates": 5,
+        "reviewedEnglishIdentical": 5,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 7,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "d69ec7fa5a4912ae2a7f8310535e9e45692a3e4288fd807ec9509b33a6f3fdc8",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "cs",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 3,
+        "reviewedEnglishIdentical": 3,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 5,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "c41cc7fc16f97a2f2e8eea3ed547d9dda2dd039058886068f73ebe918756ee4b",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "ru",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "f75035edce7e1677fe992c6cae54697dbe3175e49f92c7677388a08508cba563",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "uk",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "0f611b8609858cbfe5f69bfd4bd611d544859bc6f5454e1e029410ad49286d5a",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "ar",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "cb659f41b6a05cfad564de7ad9d41865089e9f06532e2e5a4d3d23eb1ead4e71",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "he",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "930fe4d7fd3d8ed0a1e00309840ea37e3f38193c35ec6452e3e4de80a351dc4d",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "fa",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 289,
+        "englishIdenticalCandidates": 0,
+        "reviewedEnglishIdentical": 0,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 2,
+        "mixedScriptCandidates": 25,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "69d9ecc44119b8b684e20e2260a5244b8966754b9cce59c1ce7b414f1f154ab4",
+      "independentReview": "PENDING"
+    },
+    {
+      "locale": "tr",
+      "status": "UI_REVIEW_PENDING",
+      "totals": {
+        "expected": 1267,
+        "present": 1267,
+        "priorReviewed": 162,
+        "thisReviewed": 1105,
+        "previousReviewed": 978,
+        "phaseReviewed": 289,
+        "previousAllReviewed": 1062,
+        "phaseAllReviewed": 289,
+        "cumulativeReviewed": 1267,
+        "coveragePercent": 100,
+        "missing": 0,
+        "remainingReview": 0,
+        "newlyWritten": 0,
+        "modified": 288,
+        "englishIdenticalCandidates": 1,
+        "reviewedEnglishIdentical": 1,
+        "unreviewedEnglishIdentical": 0,
+        "unreviewedCurrentEnglishIdentical": 0,
+        "intentionalShared": 3,
+        "mixedScriptCandidates": 0,
+        "supplementalExpected": 84,
+        "supplementalAuthored": 84,
+        "supplementalFallback": 0,
+        "supplementalReviewed": 84,
+        "supplementalNewlyWritten": 0,
+        "allExpected": 1351,
+        "allReviewed": 1351,
+        "allRemainingReview": 0,
+        "allCoveragePercent": 100
+      },
+      "batches": [
+        {
+          "id": "LQ-02A",
+          "reviewedNewKeys": 146
+        },
+        {
+          "id": "LQ-02B",
+          "reviewedNewKeys": 139
+        },
+        {
+          "id": "LQ-02C",
+          "reviewedNewKeys": 168
+        },
+        {
+          "id": "LQ-02D",
+          "reviewedNewKeys": 44
+        },
+        {
+          "id": "LQ-02E-1",
+          "reviewedNewKeys": 84
+        },
+        {
+          "id": "LQ-02E-2",
+          "reviewedNewKeys": 86
+        },
+        {
+          "id": "LQ-02E-3",
+          "reviewedNewKeys": 72
+        },
+        {
+          "id": "LQ-02E-4",
+          "reviewedNewKeys": 127
+        },
+        {
+          "id": "LQ-02E-5",
+          "reviewedNewKeys": 34
+        },
+        {
+          "id": "LQ-02F-1",
+          "reviewedNewKeys": 87
+        },
+        {
+          "id": "LQ-02F-2",
+          "reviewedNewKeys": 115
+        },
+        {
+          "id": "LQ-02F-3",
+          "reviewedNewKeys": 87
+        }
+      ],
+      "reviewedContentHash": "7990d42e7cac09d9012cf257e6158281ba65f95c03623abf69b1e46ced05d8d3",
+      "independentReview": "PENDING"
+    }
+  ]
+}

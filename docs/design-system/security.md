@@ -65,3 +65,11 @@
 ### LQ-02E 재검토
 
 2026-12-23 JST에 GitHub의 세 공지 및 npm 공식 메타데이터를 다시 조사했다. css-what 8.1.0이 수정판이고, 잠금 7.0.0은 세 공지의 영향 범위에 속한다. Astro 최신 7.5.3, SVGO 4.1.0, css-select 7.0.0 및 css-what 8.1.0을 확인했다. SVGO의 css-what `^7.0.0` 및 css-select `^6.0.0` 요구 조건에서 호환 경로를 찾지 못했다. 외부·사용자 SVG와 SVG 최적화 경로를 활성화하지 않으며 강제 잠금 변경을 적용하지 않았다. 독립 보안 작업으로 호환되는 상위 수정판과 회귀 검증을 지속한다. [공지 1](https://github.com/advisories/GHSA-4x64-245j-54h4) · [공지 2](https://github.com/advisories/GHSA-2xp8-p559-r942) · [공지 3](https://github.com/advisories/GHSA-9j36-46c5-8qff) · [SVGO 메타데이터](https://registry.npmjs.org/svgo/latest).
+
+#### LQ-02E Foundation CI 후속 대응
+
+PR #51의 최초 Foundation CI [실행 51325486128](https://github.com/Raccoon26/Project-Everyone/actions/runs/51325486128)에서 의존성 감사가 중간 7건, 높음 2건으로 실패했다. 새 높음 공지는 domutils의 넓거나 중첩된 문서의 CPU 소진 및 중첩 피드의 객체 증식에 관한 것으로 수정판은 4.1.0부터다. 기존 Astro 7.5.1 → SVGO 4.1.0 → css-select 6.0.0 → domutils 3.2.2 경로는 영향을 받는다. [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf) · [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr).
+
+상위 패키지의 호환 업데이트가 아직 없으므로 Project Everyone의 Node 24 환경에서 제한된 호환성 검증을 시행했다. 격리 npm 설치에서 SVGO ESM의 css-select 7.0.0, css-what 8.1.0, domutils 4.1.2 조합을 시험했고 기존 SVGO ESM과 신뢰된 합성 SVG의 속성·클래스·자손·형제·순서·의사 클래스 선택자 12개 결과의 정확 일치를 확인했다. [css-select 7 변경 사항](https://github.com/fb55/css-select/releases/tag/v7.0.0) · [css-what 8 변경 사항](https://github.com/fb55/css-what/releases/tag/v8.0.0). Astro의 실제 최적화 함수는 ESM `import("svgo")`를 사용한다. `pnpm-workspace.yaml`에서 해당 버전과 경로에만 override를 적용하고 pinned pnpm으로 잠금 파일을 재생성했다. 로컬 잠금 공급망 정책, frozen lockfile 검사 및 전체 잠금 그래프 감사에서 중간·높음·치명적 모두 0건을 확인했다. 실제 Astro ESM 합성 회귀 12개를 테스트에 추가하여 새 잠금으로 CI에서 실행한다.
+
+SVGO 배포물 자체의 사전 번들된 CommonJS 및 브라우저 코드까지 재빌드하거나 취약성 제거를 확인한 범위는 아니다. 실제 프로젝트는 해당 CJS/브라우저 옵티마이저를 호출하지 않고 외부·사용자 SVG 입력 및 최적화를 활성화하지 않는다. 감사 결과는 설치 의존성 그래프에 대한 현 시점 판정이다. 상위 SVGO 공식 호환 릴리스가 나오면 override 제거와 추가 회귀를 검토한다.

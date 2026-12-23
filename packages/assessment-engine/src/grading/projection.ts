@@ -85,7 +85,9 @@ export function gradingProjection(
       throw new Error("Grading requires one model answer revision");
     const answer = get(answerLinks[0], "answer");
     const explanation = get(
-      link(answer, "explanation")[0],
+      // Earlier authored records link their exact solution from the question.
+      // Both paths resolve only to members of the verified release.
+      link(answer, "explanation")[0] ?? link(question, "solution")[0],
       "answerExplanation",
     );
     if (

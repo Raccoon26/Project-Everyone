@@ -107,3 +107,32 @@ it("withholds missing, expired, protected, and unapproved grading assets", () =>
   );
   expect(() => publication(rights, release)).toThrow();
 });
+
+it("projects a legacy question's exact solution when its answer has no explanation link", () => {
+  const answer = exact.find(({ id }) => id === "answer:dev08-1")!;
+  const solution = answer.links.find(({ role }) => role === "explanation")!;
+  const question = exact.find(({ id }) => id === "question:dev08-1")!;
+  const legacy = exact.map((record) => {
+    if (record === answer)
+      return {
+        ...record,
+        links: record.links.filter(({ role }) => role !== "explanation"),
+      };
+    if (record === question)
+      return {
+        ...record,
+        links: [
+          ...record.links.filter(({ role }) => role !== "solution"),
+          { role: "solution", target: solution.target },
+        ],
+      };
+    return record;
+  });
+  expect(
+    project(legacy).find((view) => view?.bundle.question.id === question.id)
+      ?.feedback.explanation,
+  ).toEqual(solution.target);
+  expect(() =>
+    project(legacy.filter((record) => record.id !== solution.target.id)),
+  ).toThrow(/Missing approved grading answerExplanation/u);
+});

@@ -9,7 +9,11 @@ import {
   userFields,
 } from "../../../../packages/localization/src/preferences.ts";
 import { formats } from "../../../../packages/localization/src/messages.ts";
-import { languageRegistry } from "../../../../packages/localization/src/routes.ts";
+import {
+  initialReleaseLanguages,
+  languageRegistry,
+  publishedLanguages,
+} from "../../../../packages/localization/src/routes.ts";
 const { locale, t, href } = await localize(Astro.url.pathname);
 const { region } = formats(locale);
 const available = availableUiLanguages();
@@ -71,6 +75,9 @@ const countries = regions.countries
                         }
                       >
                         {name}
+                        {field === "displayLocale" && !available.includes(tag)
+                          ? " · " + t("languagePending")
+                          : ""}
                       </option>
                     ))}
                   {field === "country" &&
@@ -127,10 +134,14 @@ const countries = regions.countries
       <ul>
         {
           languages.map(({ tag, name }) => (
-            <li>
-              <bdi lang={tag}>{name}</bdi> ·{" "}
+            <li
+              data-language-tier={
+                initialReleaseLanguages.includes(tag) ? "initial" : "expansion"
+              }
+            >
+              <bdi lang={tag}>{name}</bdi> · {t("displayLocale")} ·{" "}
               {t(
-                languageRegistry[tag]?.status === "UI_AVAILABLE"
+                publishedLanguages.includes(tag)
                   ? "languageAvailable"
                   : "languagePending",
               )}

@@ -9,6 +9,15 @@
     "experiment": 1000,
     "questionMilestones": [500000, 1000000, 1500000, 2000000]
   },
+  "activeProduction": {
+    "goal": "tri-language-question-milestone",
+    "distinctQuestions": 500000,
+    "languages": ["ko", "ja", "en"],
+    "languageVersions": 1500000,
+    "existingQuestionCompletion": true,
+    "expansionTranslationPaused": true,
+    "completionCheckpoint": "docs/content/tri-language-production-progress.json"
+  },
   "fields": [
     {
       "discipline": "discipline:01",

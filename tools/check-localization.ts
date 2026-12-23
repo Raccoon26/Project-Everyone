@@ -12,9 +12,11 @@ import {
   regions,
 } from "../packages/localization/src/preferences.ts";
 import {
+  initialReleaseLanguages,
   languageRegistry,
   publishedLanguages,
 } from "../packages/localization/src/routes.ts";
+import releasePolicy from "../content/localization/release-policy.json" with { type: "json" };
 import legacy from "../content/foundation/registry.json" with { type: "json" };
 import contract from "../infrastructure/locale-bootstrap/contract.json" with { type: "json" };
 import terminology from "../content/localization/terminology.json" with { type: "json" };
@@ -248,6 +250,23 @@ for (const key of messageKeys) {
   );
 }
 assert(publishedLanguages.includes("en"), "English fallback must be available");
+assert.deepEqual(initialReleaseLanguages, ["ko", "ja", "en"]);
+assert.deepEqual(
+  releasePolicy.newEducationAuthoringLanguages,
+  initialReleaseLanguages,
+);
+assert(initialReleaseLanguages.every((tag) => tags.includes(tag)));
+assert(
+  publishedLanguages.every((tag) => initialReleaseLanguages.includes(tag)),
+);
+assert.equal(
+  releasePolicy.expansionContentProduction,
+  "PAUSED_UNTIL_USER_DIRECTION",
+);
+assert.equal(
+  releasePolicy.questionLanguageVersionMilestone,
+  releasePolicy.questionMilestone * initialReleaseLanguages.length,
+);
 for (const tag of publishedLanguages)
   assert.notEqual(
     languageRegistry[tag]?.review,

@@ -74,6 +74,11 @@ const { registry: baseline } = await readWorkspace();
 const ledger = (await readJson("docs/content/production-ledger.json")) as {
   schemaVersion: number;
   batches: Entry[];
+  activeTriLanguageProduction?: {
+    progress: string;
+    languages: string[];
+    targetDistinctQuestions: number;
+  };
   planning?: {
     lastCompleted: string;
     exactRecords: number;
@@ -83,6 +88,98 @@ const ledger = (await readJson("docs/content/production-ledger.json")) as {
   };
 };
 assert.equal(ledger.schemaVersion, 1);
+if (ledger.activeTriLanguageProduction) {
+  const active = ledger.activeTriLanguageProduction;
+  assert.equal(
+    active.progress,
+    "docs/content/tri-language-production-progress.json",
+  );
+  assert.deepEqual(active.languages, ["ko", "ja", "en"]);
+  const progress = (await readJson(active.progress)) as {
+    state: string;
+    release: string;
+    registeredExisting: number;
+    registeredNew: number;
+    stagedNew: number;
+    cumulativeOriginalCandidates: number;
+    remainingDistinctQuestions: number;
+    target: { distinctQuestions: number; languageVersions: number };
+    stagedExistingCompleted: number;
+    stagedAllThreeInternal: number;
+    independentReviews: number;
+    approved: number;
+    published: number;
+    byDiscipline: Record<
+      string,
+      { registered: number; stagedNew: number; cumulative: number }
+    >;
+    byLevel: Record<
+      string,
+      { registered: number; stagedNew: number; cumulative: number }
+    >;
+    byType: Record<
+      string,
+      { registered: number; stagedNew: number; cumulative: number }
+    >;
+  };
+  assert.equal(
+    progress.target.distinctQuestions,
+    active.targetDistinctQuestions,
+  );
+  assert.equal(
+    progress.target.languageVersions,
+    active.targetDistinctQuestions * active.languages.length,
+  );
+  assert.equal(
+    progress.registeredExisting + progress.registeredNew + progress.stagedNew,
+    progress.cumulativeOriginalCandidates,
+  );
+  assert.equal(
+    progress.remainingDistinctQuestions + progress.cumulativeOriginalCandidates,
+    active.targetDistinctQuestions,
+  );
+  assert.equal(
+    progress.stagedAllThreeInternal,
+    progress.stagedNew + progress.stagedExistingCompleted,
+  );
+  assert.equal(progress.release, "RELEASE_BLOCKED");
+  assert.equal(
+    progress.state,
+    progress.remainingDistinctQuestions === 0 ? "COMPLETE" : "IN_PROGRESS",
+  );
+  assert.ok(
+    [progress.independentReviews, progress.approved, progress.published].every(
+      (value) => Number.isSafeInteger(value) && value >= 0,
+    ),
+  );
+  assert.ok(
+    progress.published <= progress.approved &&
+      progress.approved <= progress.independentReviews,
+  );
+  for (const facet of [
+    progress.byDiscipline,
+    progress.byLevel,
+    progress.byType,
+  ]) {
+    let originals = 0,
+      staged = 0;
+    for (const row of Object.values(facet)) {
+      assert.equal(row.registered + row.stagedNew, row.cumulative);
+      assert.ok(
+        [row.registered, row.stagedNew].every(
+          (value) => Number.isSafeInteger(value) && value >= 0,
+        ),
+      );
+      originals += row.registered;
+      staged += row.stagedNew;
+    }
+    assert.equal(
+      originals,
+      progress.registeredExisting + progress.registeredNew,
+    );
+    assert.equal(staged, progress.stagedNew);
+  }
+}
 assert.ok(Array.isArray(ledger.batches));
 assert.equal(
   new Set(ledger.batches.map(({ id }) => id)).size,

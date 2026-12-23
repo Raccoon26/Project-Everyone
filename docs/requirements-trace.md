@@ -289,3 +289,8 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 
 - 정확 원본 개정·대상 언어·등록 후보·누락·원본 재검토 및 구조화 계약 공백은 [교육 현지화 대장](localization/quality-03a-audit.json)과 [재현 가능한 조사](../tools/audit-education-localization.ts)에 기록한다. 기존 내용, 독립 문제 ID와 개정 및 승인 절차를 보존한다.
 - [신규 후보 검증](../packages/content-schema/src/education-localization.ts), [회귀 테스트](../tests/unit/education-localization.test.ts), [실제 비공개 문제·해설 렌더링 및 채점 비교](../tools/measure-education-localization.ts), [완료 보고서](localization-quality-03a-report.md)를 연결한다. 학문·언어별 후보 보유율, AI 직접 편집 범위, 독립 검토와 공개 승인 상태를 각각 관리한다.
+
+## 초기 언어와 50만 문제 제작 정책 변경
+
+- 최초 정식 서비스 및 신규 교육 자료의 우선 범위는 ko·ja·en이며 33언어 계약과 기존 자료를 유지한다. [정책](../content/localization/release-policy.json), [현지화 기준](localization/quality-standard.md), [공개 체크리스트](release-checklist.md).
+- 누적 고유 문제·언어 버전·기존 보완·구조 검증·독립 검토 및 공개 승인 수를 별도로 기록한다. [제작 계약](content/tri-language-production.md), [진행 대장](content/tri-language-production-progress.json), [비공개 검증 도구](../tools/tri-language-questions.ts).

@@ -190,7 +190,9 @@ assert(feedback);
 assert.equal((feedback.feedbackVariants?.length ?? 0) + 1, expectedLocales);
 const { model, policies } = feedback.bundle;
 const rule = policies[0]!.policy.rule;
-assert(["choice", "multiple", "numeric", "manual"].includes(rule.kind));
+assert(
+  ["choice", "multiple", "numeric", "manual", "symbolic"].includes(rule.kind),
+);
 let gradingChecks = 0;
 for (const prompt of fixed.prompts) {
   const order = prompt.choices?.map(({ id }) => id).reverse() ?? [];
@@ -221,10 +223,15 @@ for (const prompt of fixed.prompts) {
       assert("earned" in result && result.earned === Number(correct));
       gradingChecks++;
     }
-  } else if (rule.kind === "numeric") {
+  } else if (rule.kind === "numeric" || rule.kind === "symbolic") {
     for (const [value, score] of [
       [model.response, 1],
-      [String(Number(model.response) + 1), 0],
+      [
+        rule.kind === "symbolic"
+          ? model.response + "+1"
+          : String(Number(model.response) + 1),
+        0,
+      ],
     ] as const) {
       const result = compare(
         prompt,

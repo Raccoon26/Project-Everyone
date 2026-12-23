@@ -274,3 +274,8 @@ DEV-09의 [0–41절 검증 추적표](progress/requirements-trace.json)를 [Ind
 - 33개 언어 전체의 완전한 8개 섹션 사전, 검토 범위 및 잔여 공통 키는 [진행 대장](../content/localization/quality-progress.json)과 [수량 대장](localization/quality-02-audit.json)에 유지한다. 모든 사전 키 및 저장·복원, 인쇄, 교육과정·계정·동기화 동작의 의미와 상태를 검토 후보로 기록했다.
 - 문맥별 권장 용어·사용 제한·지역 차이, 자리표시자·기능 리터럴 보존, 체크포인트 해시, RTL·밝은/어두운 테마·확대는 [품질 기준](localization/quality-standard.md), [자동 검사](../tools/check-localization.ts), [정확한 검토 감사](../tools/audit-localization-progress.mjs)와 [보고서](localization-quality-02-report.md)에 연결한다.
 - DESIGN-01C 및 기존 콘텐츠·개정·공개 경계, `RELEASE_BLOCKED`와 월 0엔 운영 원칙은 이전 승인 조건과 함께 유지한다.
+
+## LQ-02E UI 현지화 추적
+
+- 33개 언어의 추가 Passkey·개인정보 요청·베타 섹션과 문제 풀이, 채점, 교재, 학습 기록, 과정 탐색 및 지역 적용 문구는 [검토 보고서](localization-quality-02e-report.md), [이전 기준 및 전체 범위 감사](localization/quality-02e-audit.json), [진행 대장](../content/localization/quality-progress.json)에 연결한다.
+- 100개 문맥별 용어, 실제 언어 속성, 키·변수 검증 및 반복 가능한 렌더링 검증은 [용어 대장](../content/localization/terminology.json), [브라우저 테스트](../tests/browser/localization.spec.ts), [자동 검증](../tools/check-localization.ts)에 연결한다. 독립 언어 검토·법률 및 공개 승인과 미검토 키는 실제 기록에 맞게 대기 상태로 유지한다.

@@ -94,14 +94,19 @@ const languageRows = Object.entries(locales).map(([locale, metadata]) => {
 // Literal UI attribute candidates and visible text fragments are an inventory;
 // identifiers, examples, code, and accepted loanwords need contextual review.
 const candidates = [];
-const files = ["apps/web/src", "packages/design-system/src"].flatMap((folder) =>
-  readdirSync(resolve(project, folder), {
-    recursive: true,
-    withFileTypes: true,
-  })
-    .filter((entry) => entry.isFile() && /\.(astro|tsx)$/u.test(entry.name))
-    .map((entry) => resolve(entry.parentPath, entry.name)),
+const sourceFiles = ["apps/web/src", "packages/design-system/src"].flatMap(
+  (folder) =>
+    readdirSync(resolve(project, folder), {
+      recursive: true,
+      withFileTypes: true,
+    })
+      .filter(
+        (entry) =>
+          entry.isFile() && /\.(astro|tsx|ts|mjs|js)$/u.test(entry.name),
+      )
+      .map((entry) => resolve(entry.parentPath, entry.name)),
 );
+const files = sourceFiles.filter((path) => /\.(astro|tsx)$/u.test(path));
 for (const path of files) {
   const source = readFileSync(path, "utf8");
   for (const [index, line] of source.split(/\r?\n/u).entries()) {
@@ -119,15 +124,36 @@ for (const path of files) {
     }
   }
 }
+// This catches additional direct DOM assignments and accessibility attributes.
+// Indirect values, interpolated strings and complete runtime paths still need
+// inspection in their actual UI context.
+const scriptLiteralCandidates = [];
+for (const path of sourceFiles) {
+  const source = readFileSync(path, "utf8");
+  for (const match of source.matchAll(
+    /\.(textContent|innerText|placeholder|title|ariaLabel)\s*=\s*(["'])([^"'\n]+)\2|\.setAttribute\(\s*["'](aria-label|title|placeholder)["']\s*,\s*(["'])([^"'\n]+)\5|\.createTextNode\(\s*(["'])([^"'\n]+)\7/gu,
+  )) {
+    const copy = (match[3] ?? match[6] ?? match[8]).trim();
+    if (!/\p{L}/u.test(copy)) continue;
+    scriptLiteralCandidates.push({
+      file: relative(project, path).replaceAll("\\", "/"),
+      line: source.slice(0, match.index).split(/\r?\n/u).length,
+      kind: match[1] ?? match[4] ?? "createTextNode",
+      copy,
+    });
+  }
+}
 console.log(
   JSON.stringify(
     {
       sourceFiles: files.length,
+      scriptScanFiles: sourceFiles.length,
       commonKeys: Object.keys(canonical).length,
       sectionKeys: Object.keys(englishSections).length,
       glossaryKeys: governed.size,
       locales: languageRows,
       literalCandidates: candidates,
+      scriptLiteralCandidates,
     },
     null,
     2,

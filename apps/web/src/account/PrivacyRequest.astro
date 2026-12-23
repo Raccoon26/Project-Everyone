@@ -1,8 +1,9 @@
 ---
 import { privacyLabels } from "./privacy-labels.ts";
+import { sectionLocale } from "../navigation/section-labels.ts";
 const { locale } = Astro.props as { locale: string };
 const labels = privacyLabels(locale);
-const language = locale.toLowerCase().startsWith("ko") ? "ko" : "en";
+const language = sectionLocale(locale, "privacy");
 ---
 
 <section

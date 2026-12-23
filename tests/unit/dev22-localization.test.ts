@@ -295,6 +295,28 @@ it("preserves complete authored section dictionaries for every registered previe
   }
 });
 
+it("keeps passkey, privacy and beta UI fully authored without whole-section English fallback", () => {
+  for (const locale of Object.keys(languageRegistry)) {
+    const sections = JSON.parse(
+      readFileSync(
+        new URL(
+          `../../content/localization/sections/${locale}.json`,
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    for (const name of ["passkey", "privacy", "beta"] as const) {
+      const copy = sections[name];
+      expect(Object.keys(copy).sort()).toEqual(
+        Object.keys(englishSections[name]).sort(),
+      );
+      if (locale !== "en")
+        expect(copy.title).not.toBe(englishSections[name].title);
+    }
+  }
+});
+
 it.each([
   ["ko", "ja", "JP", "JP-13", "curriculum:japan", "2017"],
   ["ja", "ko", "KR", "KR-11", "curriculum:korea", "2022"],

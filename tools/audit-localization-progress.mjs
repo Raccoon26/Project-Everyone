@@ -3,15 +3,13 @@ import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { passkeyLabels } from "../apps/web/src/account/passkey-labels.ts";
-import { privacyLabels } from "../apps/web/src/account/privacy-labels.ts";
-import { betaLabels } from "../apps/web/src/beta/labels.ts";
 
 const root = new URL("../", import.meta.url);
 const path = "content/localization/";
 const read = (file) => JSON.parse(readFileSync(new URL(file, root), "utf8"));
 const progress = read(path + "quality-progress.json");
 const baselineReport = read(progress.baselineReport);
+const previousReport = read("docs/localization/quality-02-audit.json");
 const locales = read(path + "locales.json");
 const englishCommon = read(path + "messages/en.json");
 const englishSections = read(path + "sections/en.json");
@@ -23,13 +21,26 @@ const flatten = (value, prefix = "") =>
         : Object.entries(flatten(child, prefix + key + ".")),
     ),
   );
-const sectionKeys = Object.keys(flatten(englishSections));
+const supplementalNames = ["passkey", "privacy", "beta"];
+const supplemental = Object.fromEntries(
+  supplementalNames.map((name) => [name, englishSections[name]]),
+);
+const isSupplemental = (key) =>
+  supplementalNames.some((name) => key.startsWith(name + "."));
+const sectionKeys = Object.keys(flatten(englishSections)).filter(
+  (key) => !isSupplemental(key),
+);
+const supplementalSlots = Object.keys(flatten(supplemental)).map(
+  (key) => "section." + key,
+);
+const supplementalKeys = supplementalSlots.length;
+const supplementalSet = new Set(supplementalSlots);
 const commonKeys = Object.keys(englishCommon);
 const allKeys = [
   ...commonKeys.map((k) => "common." + k),
   ...sectionKeys.map((k) => "section." + k),
 ];
-const allKeySet = new Set(allKeys);
+const allKeySet = new Set([...allKeys, ...supplementalSlots]);
 const readPrior = (file, ref = progress.baseline) =>
   JSON.parse(
     execFileSync("git", ["show", `${ref}:${file}`], {
@@ -41,15 +52,6 @@ const compareBaseline = process.argv.includes("--compare-baseline");
 const priorEnglish = compareBaseline
   ? readPrior(path + "messages/en.json", baselineReport.base)
   : englishCommon;
-const supplemental = {
-  passkey: passkeyLabels,
-  privacy: privacyLabels,
-  beta: betaLabels,
-};
-const supplementalKeys = Object.values(supplemental).reduce(
-  (sum, labels) => sum + Object.keys(labels("en")).length,
-  0,
-);
 const rows = [];
 for (const [locale, metadata] of Object.entries(locales)) {
   const commonPath = path + `messages/${locale}.json`;
@@ -89,6 +91,7 @@ for (const [locale, metadata] of Object.entries(locales)) {
     const keys = [
       ...batch.reviewedSectionKeys.map((k) => "section." + k),
       ...batch.reviewedCommonKeys.map((k) => "common." + k),
+      ...(batch.reviewedSupplementalKeys ?? []).map((k) => "section." + k),
     ];
     let added = 0;
     for (const key of keys) {
@@ -111,6 +114,17 @@ for (const [locale, metadata] of Object.entries(locales)) {
   }
   const missingKeys = allKeys.filter((k) => !Object.hasOwn(present, k));
   const unreviewedKeys = allKeys.filter((k) => !reviewed.has(k));
+  const supplementalMissingKeys = supplementalSlots.filter(
+    (k) => !Object.hasOwn(present, k),
+  );
+  const supplementalUnreviewedKeys = supplementalSlots.filter(
+    (k) => !reviewed.has(k),
+  );
+  const coreReviewed = [...reviewed].filter(
+    (key) => !supplementalSet.has(key),
+  ).length;
+  const supplementalReviewed =
+    supplementalKeys - supplementalUnreviewedKeys.length;
   const identical =
     locale === "en"
       ? []
@@ -130,6 +144,32 @@ for (const [locale, metadata] of Object.entries(locales)) {
   const sameLanguageCandidates = [...identical, ...identicalSections].filter(
     (k) => !knownShared.has(k),
   );
+  const intentionalSharedKeys = [...identical, ...identicalSections].filter(
+    (k) => knownShared.has(k),
+  );
+  const reviewedIdenticalKeys = sameLanguageCandidates.filter((k) =>
+    reviewed.has(k),
+  );
+  const unreviewedIdenticalKeys = sameLanguageCandidates.filter(
+    (k) => !reviewed.has(k),
+  );
+  const currentEnglish = {
+    ...Object.fromEntries(
+      Object.entries(englishCommon).map(([key, value]) => [
+        "common." + key,
+        value,
+      ]),
+    ),
+    ...Object.fromEntries(
+      Object.entries(flatten(englishSections)).map(([key, value]) => [
+        "section." + key,
+        value,
+      ]),
+    ),
+  };
+  const unreviewedCurrentEnglishIdentical = unreviewedIdenticalKeys.filter(
+    (key) => present[key] === currentEnglish[key],
+  ).length;
   const nonLatin = new Intl.Locale(locale).maximize().script !== "Latn";
   const mixedScriptCandidates = nonLatin
     ? Object.entries(present)
@@ -142,11 +182,12 @@ for (const [locale, metadata] of Object.entries(locales)) {
     : [];
   let newlyWritten = null;
   let modified = null;
+  let supplementalNewlyWritten = null;
   if (compareBaseline && progress.prior.locales.includes(locale)) {
-    const oldCommon = readPrior(commonPath);
-    const oldSections = flatten(readPrior(sectionPath));
+    const oldCommon = readPrior(commonPath, progress.phaseBase);
+    const oldSections = flatten(readPrior(sectionPath, progress.phaseBase));
     newlyWritten = Object.keys(sections).filter(
-      (k) => !Object.hasOwn(oldSections, k),
+      (k) => !isSupplemental(k) && !Object.hasOwn(oldSections, k),
     ).length;
     modified =
       Object.keys(common).filter(
@@ -155,8 +196,14 @@ for (const [locale, metadata] of Object.entries(locales)) {
       Object.keys(sections).filter(
         (k) => Object.hasOwn(oldSections, k) && sections[k] !== oldSections[k],
       ).length;
+    // en and ko were already authored in the previous TypeScript dictionaries.
+    supplementalNewlyWritten = ["ko", "en"].includes(locale)
+      ? 0
+      : supplementalKeys - supplementalMissingKeys.length;
   }
-  const approvedSource = locale === "en" || locale === "ko";
+  const previousReviewed =
+    previousReport.locales.find((row) => row.locale === locale)?.totals
+      .cumulativeReviewed ?? 0;
   rows.push({
     locale,
     status: metadata.status,
@@ -164,25 +211,45 @@ for (const [locale, metadata] of Object.entries(locales)) {
       expected: allKeys.length,
       present: allKeys.length - missingKeys.length,
       priorReviewed: prior.size,
-      thisReviewed: reviewed.size - prior.size,
-      cumulativeReviewed: reviewed.size,
+      thisReviewed: coreReviewed - prior.size,
+      previousReviewed,
+      phaseReviewed: coreReviewed - previousReviewed,
+      cumulativeReviewed: coreReviewed,
       coveragePercent:
-        Math.round((reviewed.size / allKeys.length) * 10000) / 100,
+        Math.round((coreReviewed / allKeys.length) * 10000) / 100,
       missing: missingKeys.length,
       remainingReview: unreviewedKeys.length,
       newlyWritten,
       modified,
       englishIdenticalCandidates: sameLanguageCandidates.length,
+      reviewedEnglishIdentical: reviewedIdenticalKeys.length,
+      unreviewedEnglishIdentical: unreviewedIdenticalKeys.length,
+      unreviewedCurrentEnglishIdentical,
+      intentionalShared:
+        intentionalSharedKeys.length + reviewedIdenticalKeys.length,
       mixedScriptCandidates: mixedScriptCandidates.length,
       supplementalExpected: supplementalKeys,
-      supplementalAuthored: approvedSource ? supplementalKeys : 0,
-      supplementalFallback: approvedSource ? 0 : supplementalKeys,
+      supplementalAuthored: supplementalKeys - supplementalMissingKeys.length,
+      supplementalFallback: supplementalMissingKeys.length,
+      supplementalReviewed,
+      supplementalNewlyWritten,
+      allExpected: allKeys.length + supplementalKeys,
+      allReviewed: reviewed.size,
+      allRemainingReview:
+        unreviewedKeys.length + supplementalUnreviewedKeys.length,
+      allCoveragePercent:
+        Math.round(
+          (reviewed.size / (allKeys.length + supplementalKeys)) * 10000,
+        ) / 100,
     },
     batches: checkedBatches,
     exactReviewedKeys: [...reviewed].sort(),
-    remainingKeys: unreviewedKeys,
-    missingKeys,
+    remainingKeys: [...unreviewedKeys, ...supplementalUnreviewedKeys],
+    missingKeys: [...missingKeys, ...supplementalMissingKeys],
     englishIdenticalCandidates: sameLanguageCandidates,
+    reviewedEnglishIdenticalKeys: reviewedIdenticalKeys,
+    unreviewedEnglishIdenticalKeys: unreviewedIdenticalKeys,
+    intentionalSharedKeys: [...intentionalSharedKeys, ...reviewedIdenticalKeys],
     mixedScriptCandidates,
     reviewedContentHash: createHash("sha256")
       .update(
@@ -200,26 +267,39 @@ const totals = Object.fromEntries(
     "present",
     "priorReviewed",
     "thisReviewed",
+    "previousReviewed",
+    "phaseReviewed",
     "cumulativeReviewed",
     "missing",
     "remainingReview",
     "englishIdenticalCandidates",
+    "reviewedEnglishIdentical",
+    "unreviewedEnglishIdentical",
+    "unreviewedCurrentEnglishIdentical",
+    "intentionalShared",
     "mixedScriptCandidates",
     "supplementalExpected",
     "supplementalAuthored",
     "supplementalFallback",
+    "supplementalReviewed",
+    "allExpected",
+    "allReviewed",
+    "allRemainingReview",
   ].map((k) => [k, summation(k)]),
 );
 if (compareBaseline) {
   totals.newlyWritten = summation("newlyWritten");
   totals.modified = summation("modified");
+  totals.supplementalNewlyWritten = summation("supplementalNewlyWritten");
 }
 totals.coveragePercent =
   Math.round((totals.cumulativeReviewed / totals.expected) * 10000) / 100;
+totals.allCoveragePercent =
+  Math.round((totals.allReviewed / totals.allExpected) * 10000) / 100;
 if (process.argv.includes("--check")) {
   // A later edit to an already reviewed expression needs a new editorial
   // checkpoint. Newly added keys remain unreviewed until explicitly listed.
-  const snapshot = read("docs/localization/quality-02-audit.json");
+  const snapshot = read(progress.currentReport);
   for (const row of rows) {
     const saved = snapshot.locales.find((entry) => entry.locale === row.locale);
     assert(saved, `Update the localization checkpoint for ${row.locale}`);
@@ -234,6 +314,12 @@ if (process.argv.includes("--check")) {
       "cumulativeReviewed",
       "missing",
       "remainingReview",
+      "supplementalAuthored",
+      "supplementalReviewed",
+      "supplementalFallback",
+      "allExpected",
+      "allReviewed",
+      "allRemainingReview",
     ])
       assert.equal(
         saved.totals[key],
@@ -242,7 +328,7 @@ if (process.argv.includes("--check")) {
       );
   }
   console.log(
-    `UI review ledger: ${totals.cumulativeReviewed}/${totals.expected} directly edited candidates; ${totals.missing} section slots unwritten; ${totals.remainingReview} total slots awaiting editorial review.`,
+    `UI review ledger: ${totals.allReviewed}/${totals.allExpected} directly reviewed candidates (${totals.cumulativeReviewed}/${totals.expected} on the original comparison scope); ${totals.missing + totals.supplementalFallback} section slots unwritten; ${totals.allRemainingReview} slots awaiting editorial review.`,
   );
 } else {
   const summary = process.argv.includes("--summary");
@@ -250,16 +336,24 @@ if (process.argv.includes("--check")) {
     JSON.stringify(
       {
         schemaVersion: 1,
-        base: progress.baseline,
+        base: progress.phaseBase,
         reviewLevel: progress.reviewLevel,
         totals,
         supplemental: Object.fromEntries(
-          Object.entries(supplemental).map(([name, fn]) => [
+          Object.entries(supplemental).map(([name, labels]) => [
             name,
             {
-              keys: Object.keys(fn("en")),
-              authoredLocales: ["ko", "en"],
-              review: "not counted in comparable LQ-01 denominator",
+              keys: Object.keys(labels),
+              authoredLocales: rows
+                .filter(
+                  (row) =>
+                    !row.missingKeys.some((key) =>
+                      key.startsWith("section." + name + "."),
+                    ),
+                )
+                .map((row) => row.locale),
+              review:
+                "included in allExpected, tracked separately from the original comparison denominator",
             },
           ]),
         ),

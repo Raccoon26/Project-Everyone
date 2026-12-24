@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-fraction-join@1",
+  "activeUnit": "unit:foundation-primary-fraction-mixed@1",
   "activePhase": "primary",
-  "nextObjective": "Identify a common unit for addition and nonnegative differences. Check that each counted amount belongs to the intended whole.",
+  "nextObjective": "Name one fixed share beyond a whole. Interpret the quotient, leftover and endpoint with their respective units.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -2437,9 +2437,98 @@
         "recovery"
       ],
       "scopeNote": "Proper nonnegative shares on fixed, named wholes. Different wholes addressed explicitly."
+    },
+    {
+      "unit": "unit:foundation-primary-fraction-join@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-fraction-compare@1",
+      "objective": "learning-objective:foundation-primary-fraction-join@1",
+      "concept": "concept:foundation-primary-fraction-join@1",
+      "course": "course:foundation-primary-fraction-join@1",
+      "draftReceipts": [
+        "e2e54ee8cc26f19bb5d064c6732b7df2c76e888186596e731740f637cbcf6284",
+        "2b7c620aa35ace9595470f409765fe56e31118de76ec3c4e269ae2cd3cf07e3c"
+      ],
+      "recordsAdded": 126,
+      "newDrafts": 8,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 1,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 1
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-fraction-join.json",
+      "lesson": "math-primary-fraction-join-lesson.json",
+      "guide": "math-primary-fraction-join-guide.md",
+      "checkpoint": "authoring/207–210 including 035 before intake. Changed unit descriptions in Japanese, Korean and English options and feedback.",
+      "evidence": {
+        "independentRecount": 8,
+        "manualItems": 1,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 8,
+        "localeViews": 72,
+        "responseChecks": 102,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "sharePairsRenamed": 8100,
+        "nonnegativeSubtractions": 4266,
+        "withinWholeSums": 4266,
+        "positiveMissingAddends": 2250,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal three-language comparison of the named whole, fixed measure, overlap, motion versus location and changed reference amount. The open response requires a bound argument as well as the corrected sum. Publication is blocked.",
+      "pending": "External reviews remain pending.",
+      "recountDetail": "An exact equality assertion rejected a recurring binary approximation for the remaining water. Replaced that arithmetic in the independent checker by integer counts in thirds, compared against the restored volume, and reran every check. The manuscript used exact arithmetic throughout.",
+      "verificationNotes": [
+        "Recounted 8100 expressions on a common grid. There were 4266 nonnegative differences, 4266 sums within one whole and 2250 positive missing addends fitting the whole.",
+        "Strict floating point equality rejected the check of a changed whole. Corrected the separate check to use integer counts of thirds, checked the model directly as well, and reran the full comparison. Locked original attempt.",
+        "Unit replay added no records after 74 and 52 new private records. Changed the three localizations of overlapping and changing quantities with 035 before saving."
+      ],
+      "exerciseChecks": [
+        "For the proof require evidence that sorting alone exceeds the proposed combined total before awarding the exact sum. Accept a picture or a justified inequality.",
+        "Compare each amount against its named whole. Deduct the intersection once. Retraced distance and displacement use different operations."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Equal and unlike units with results from zero to one. Improper amounts next."
     }
   ],
-  "activeReason": "Connect equivalence and ordering to operations before introducing mixed numerals.",
+  "activeReason": "Use an intact unit share after passing a boundary to support mixed numerals and exact whole quotients.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -2474,22 +2563,23 @@
     "unit:foundation-primary-fraction-whole@1": "56508a100769dac16204f0315caf025a2672d9fb2ba5aa02a28e85b50d9e42e8",
     "unit:foundation-primary-fraction-equivalent@1": "8110ef0374f5082f07c92ff871f643f8331e93ef0a50225ec93be4b2a059c5a4",
     "unit:foundation-primary-fraction-compare@1": "17d7f71e0000a3e55af3935070fa0b6881e43c0ccbef218416a391560d10946c",
-    "unit:foundation-primary-fraction-join@1": "865f15334601db641bcd09f87890a30fb5a313cb8b1671b55c72865f40c78f13"
+    "unit:foundation-primary-fraction-join@1": "865f15334601db641bcd09f87890a30fb5a313cb8b1671b55c72865f40c78f13",
+    "unit:foundation-primary-fraction-mixed@1": "e06c185c83e35a1417be6eb9645450834b6c09125b4c6b35bd67b0e9a659eab2"
   },
-  "pendingAfter": "Mixed numbers, amounts greater than the whole and conversion using completed units.",
+  "pendingAfter": "Fractional part of a collection, then multiplying and dividing with specified units.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-fraction-join@1",
+    "unit": "unit:foundation-primary-fraction-mixed@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-fraction-compare@1",
-    "objective": "learning-objective:foundation-primary-fraction-join@1",
-    "concept": "concept:foundation-primary-fraction-join@1",
-    "course": "course:foundation-primary-fraction-join@1",
+    "prerequisite": "concept:foundation-primary-fraction-join@1",
+    "objective": "learning-objective:foundation-primary-fraction-mixed@1",
+    "concept": "concept:foundation-primary-fraction-mixed@1",
+    "course": "course:foundation-primary-fraction-mixed@1",
     "draftReceipts": [
-      "e2e54ee8cc26f19bb5d064c6732b7df2c76e888186596e731740f637cbcf6284",
-      "2b7c620aa35ace9595470f409765fe56e31118de76ec3c4e269ae2cd3cf07e3c"
+      "cc674ca7b8194acb836e26b2d64fbc566a024d1b7599e55f3dc50a75757af95a",
+      "aa7c37176efaffc6907f1bdb5bb6c91d0d72e23304e4e7d2f00f8d5f2d35abdf"
     ],
     "recordsAdded": 126,
     "newDrafts": 8,
@@ -2497,14 +2587,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 1,
-        "introductory": 1,
+        "advanced": 2,
         "standard": 6
       },
       "type": {
-        "choice": 3,
+        "choice": 4,
         "multiple": 1,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 1
       }
     },
@@ -2512,10 +2601,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-fraction-join.json",
-    "lesson": "math-primary-fraction-join-lesson.json",
-    "guide": "math-primary-fraction-join-guide.md",
-    "checkpoint": "authoring/207–210 including 035 before intake. Changed unit descriptions in Japanese, Korean and English options and feedback.",
+    "sourcePacket": "foundation-primary-fraction-mixed.json",
+    "lesson": "math-primary-fraction-mixed-lesson.json",
+    "guide": "guide-mixed-amounts-v2.md",
+    "checkpoint": "Only the second item of authoring/211 with 036 before intake. Then 212–215. Exclude the direct exchange drill because the lesson already teaches that exact operation. Active teacher edition guide-mixed-amounts-v2.md uses the volume left in a newly opened container.",
     "evidence": {
       "independentRecount": 8,
       "manualItems": 1,
@@ -2523,12 +2612,12 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 8,
       "localeViews": 72,
-      "responseChecks": 102,
+      "responseChecks": 108,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "sharePairsRenamed": 8100,
-      "nonnegativeSubtractions": 4266,
-      "withinWholeSums": 4266,
-      "positiveMissingAddends": 2250,
+      "shareGroupings": 1452,
+      "exactWholeResults": 383,
+      "nonzeroProperRemainders": 1069,
+      "unitRescalings": 7260,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -2537,8 +2626,9 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal three-language comparison of the named whole, fixed measure, overlap, motion versus location and changed reference amount. The open response requires a bound argument as well as the corrected sum. Publication is blocked.",
-    "pending": "Improper and mixed forms follow. Independent language, subject and rights approval remain pending.",
-    "recountDetail": "An exact equality assertion rejected a recurring binary approximation for the remaining water. Replaced that arithmetic in the independent checker by integer counts in thirds, compared against the restored volume, and reran every check. The manuscript used exact arithmetic throughout."
+    "review": "Internal ko, ja and en read-through. Checked identical share sizes beyond one whole, a missing divisor, valid endpoints and the difference between a correct sum and standard mixed notation. Other justified improper and reduced names accepted. Independent review still pending.",
+    "pending": "Continue with fractions of discrete collections and nested reference units. Preserve separate review gates.",
+    "practiceOnlyNotCounted": 1,
+    "recountDetail": "The first separate test stopped before writing evidence because its expected-key table had an unused local identifier. Preserved that attempt, corrected the variable reference and reran the complete division, units and response checks (74 and 52 records, replay adds zero)."
   }
 }

@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 204,
+  "stagedNew": 220,
   "stagedExistingCompleted": 92,
-  "cumulativeOriginalCandidates": 1204,
-  "remainingDistinctQuestions": 498796,
-  "distinctTargetPercent": 0.2408,
+  "cumulativeOriginalCandidates": 1220,
+  "remainingDistinctQuestions": 498780,
+  "distinctTargetPercent": 0.244,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 296,
-  "combinedAllThreeStructural": 297,
+  "stagedAllThreeInternal": 312,
+  "combinedAllThreeStructural": 313,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 204,
+      "newWrittenAndInternallyChecked": 220,
       "existingNewLanguageWritten": 89,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 304,
-      "combinedStructurallyComplete": 302
+      "combinedWritten": 320,
+      "combinedStructurallyComplete": 318
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 204,
+      "newWrittenAndInternallyChecked": 220,
       "existingNewLanguageWritten": 76,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 303,
-      "combinedStructurallyComplete": 298
+      "combinedWritten": 319,
+      "combinedStructurallyComplete": 314
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 204,
+      "newWrittenAndInternallyChecked": 220,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 1198,
-      "combinedStructurallyComplete": 1198
+      "combinedWritten": 1214,
+      "combinedStructurallyComplete": 1214
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 119,
-      "cumulative": 156
+      "stagedNew": 135,
+      "cumulative": 172
     },
     "discipline:02": {
       "registered": 61,
@@ -174,8 +174,8 @@
     },
     "1": {
       "registered": 69,
-      "stagedNew": 103,
-      "cumulative": 172
+      "stagedNew": 119,
+      "cumulative": 188
     },
     "2": {
       "registered": 116,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 128,
-      "cumulative": 714
+      "stagedNew": 136,
+      "cumulative": 722
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 17,
-      "cumulative": 110
+      "stagedNew": 19,
+      "cumulative": 112
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 35,
-      "cumulative": 179
+      "stagedNew": 38,
+      "cumulative": 182
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 20,
-      "cumulative": 160
+      "stagedNew": 23,
+      "cumulative": 163
     },
     "symbolic": {
       "registered": 0,
@@ -263,13 +263,17 @@
     {
       "id": "question:tri-star-day-night-simultaneous",
       "reason": "Direct comparison found that the existing day-facing A/B item uses the same day-side decision; withheld as pedagogically close rather than inflate unique originals."
+    },
+    {
+      "id": "question:tri-balance-pair-trader",
+      "reason": "Same mathematics and reasoning as isolating the apples by the separate basket mass. Different objects and digits alone do not justify a new original. Retain the draft for provenance only."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 8691712,
-    "activePayloadBytes": 5899208,
-    "newPayloadBytes": 4857055,
+    "bytes": 9236480,
+    "activePayloadBytes": 6293474,
+    "newPayloadBytes": 5251321,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -642,6 +646,51 @@
         "bytes": 5808
       },
       {
+        "file": "073.txt",
+        "sha256": "ca4d5b528e5094f29c83b81f581b5f1519998d16367ac427d063c09cb0ddbed6",
+        "bytes": 6417
+      },
+      {
+        "file": "074.txt",
+        "sha256": "3326e227cbe12058905806c2dadf45de7737f108148c60d68809ec56e325b3bf",
+        "bytes": 4929
+      },
+      {
+        "file": "075.txt",
+        "sha256": "9e9205b1426639b8ac04fcdf2318199864b5a356aa634967f06d53c3b93839fb",
+        "bytes": 2118
+      },
+      {
+        "file": "076.txt",
+        "sha256": "fe4fd65ccd33ae9b6ee9ee065409136451df701494b16a08019236b44eba4330",
+        "bytes": 6290
+      },
+      {
+        "file": "077.txt",
+        "sha256": "09e31d30c288936e2e1bafb4249a0517355442b6cbb3368fd487716dd21fb5ab",
+        "bytes": 6375
+      },
+      {
+        "file": "078.txt",
+        "sha256": "4604f82aca918176f538390d8636d0b5a606fe4e7986df91cb01207a2bffa547",
+        "bytes": 5948
+      },
+      {
+        "file": "079.txt",
+        "sha256": "fa72492d1686220eb1323b0a882ffe3e8ecdfc64794cb7c74cd4b671d8b698e3",
+        "bytes": 5859
+      },
+      {
+        "file": "080.txt",
+        "sha256": "604027971387f88f379109fda2ddeb82db7e60ec338911c0af5e09d25ba17903",
+        "bytes": 6004
+      },
+      {
+        "file": "081.txt",
+        "sha256": "2399b7a7ce22068bccc35aad5aee5d38bc175bf292850ade0f3e9c5eca37eac2",
+        "bytes": 7177
+      },
+      {
         "file": "completions-001.txt",
         "sha256": "99ee70351aeb90627ad3a63672f14e8fdb3f1881fcb5adb0f00324920ce72521",
         "bytes": 5584
@@ -752,6 +801,11 @@
         "bytes": 1894
       },
       {
+        "file": "foundation-balance-mass.json",
+        "sha256": "c525770605fc62d8ae94ee8e904b0a67e29739e12936bab0f17d345e9dfb108d",
+        "bytes": 10412
+      },
+      {
         "file": "foundation-compare-lengths.json",
         "sha256": "acc08c49f7ef99f247f0fc5f43503424b49d4150ce6a4a10e23b6371e9a2e953",
         "bytes": 10216
@@ -802,6 +856,21 @@
         "bytes": 4195
       },
       {
+        "file": "math-balance-mass-guide.md",
+        "sha256": "667af1027c42790dbdb45a0f9df764f0794d7f965a7d54417df12b5eaa199106",
+        "bytes": 4406
+      },
+      {
+        "file": "math-balance-mass-lesson.json",
+        "sha256": "a335940165603e74edf796c7ec2136abf2b19b344055edaf35ebe86d5fa78a8d",
+        "bytes": 4759
+      },
+      {
+        "file": "math-balance-mass-sources.md",
+        "sha256": "b1a522479cb74a1bac536e6b4ee065d8c1628df9b3116cddb197b412ffb4b56a",
+        "bytes": 1144
+      },
+      {
         "file": "math-compare-lengths-guide.md",
         "sha256": "7c0499848b65a9fdefa085ff96d32c2a8e271d5913b947e85c08dba048a8ab89",
         "bytes": 5255
@@ -810,6 +879,11 @@
         "file": "math-compare-lengths-lesson.json",
         "sha256": "45db7509533113d9671ab27aafed9c5ea50034a32b5b206065bc8016f66cc4f4",
         "bytes": 4627
+      },
+      {
+        "file": "math-compare-lengths-sources.md",
+        "sha256": "29bd4d100cc84999b354cd80b6d42c9f4d7069964db9449e7ee457b0eb1b4710",
+        "bytes": 1194
       },
       {
         "file": "math-difference-ten-guide.md",
@@ -975,31 +1049,41 @@
         "file": "quality-correction-015.txt",
         "sha256": "cb149138cf47e75c558a64d6e96d12fc68c335545693844e848e934971188491",
         "bytes": 2930
+      },
+      {
+        "file": "quality-correction-016.txt",
+        "sha256": "028fdb307839759a22615a2f2e23584a607fe42978048b76288b9b714ea673de",
+        "bytes": 6321
+      },
+      {
+        "file": "quality-correction-017.txt",
+        "sha256": "d1998e3a1b0d7aac204dad9d8d893858d4e860169f4cdeb61f0d54650d07e693",
+        "bytes": 7206
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 296,
-      "questionAndGradingProjection": 288,
+      "boundedRegistryAndPublicationRejection": 312,
+      "questionAndGradingProjection": 304,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 4763.3580999999995,
-      "verifiedRssBytes": 250335232
+      "verifiedMs": 4991.321400000001,
+      "verifiedRssBytes": 257937408
     },
-    "checkpoint": "authoring/072.txt + authoring/quality-correction-015.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/081.txt + authoring/quality-correction-017.txt + authoring/completions-019.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-compare-lengths@1",
+        "unit": "unit:foundation-balance-mass@1",
         "discipline": "discipline:01",
         "level": 1,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-sort-and-repeat@1"],
-        "disciplineCount": 156,
-        "levelCount": 172,
-        "unitCount": 15
+        "prerequisites": ["concept:foundation-compare-lengths@1"],
+        "disciplineCount": 172,
+        "levelCount": 188,
+        "unitCount": 16
       }
     ],
     "existing": [],
@@ -1007,7 +1091,7 @@
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
     ],
-    "resume": "math-compare-lengths-lesson.json check. Last 072, 014 and 015 corrected before registration. Next: comparisons on a balance."
+    "resume": "math-balance-mass-lesson.json check. Last 081, correction 017. Exclude 075 from totals. Next: capacity in common cups."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -1048,11 +1132,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 153,
+    "privateSamples": 173,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 1377,
-    "privateFeedbackLanguageRenderChecks": 1377,
-    "privateGradingResponseChecks": 1965,
+    "privateQuestionLanguageRenderChecks": 1557,
+    "privateFeedbackLanguageRenderChecks": 1557,
+    "privateGradingResponseChecks": 2211,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -1065,7 +1149,7 @@
     "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
     "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts."
   },
-  "archivedDraftCorrections": 21,
+  "archivedDraftCorrections": 24,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -1074,22 +1158,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-24T18:50:40.364Z",
+  "checkedAt": "2026-12-24T19:04:27.460Z",
   "gitCheckpoint": {
-    "commit": "f70483bf322488c964b96f0a74a3b1ab2e7d29b0",
+    "commit": "d46b1283cf59d4ff48ec8b134383a2440bdca4a6",
     "stagedNew": 65,
     "stagedExistingCompleted": 39
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 115,
+    "newOriginals": 131,
     "existingCompletions": 20,
-    "distinctQuestions": 135,
-    "lessonTranslations": 100,
+    "distinctQuestions": 151,
+    "lessonTranslations": 112,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 23,
-    "distinctTranslatedRecordIds": 1152,
+    "acceptedReceipts": 27,
+    "distinctTranslatedRecordIds": 1298,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

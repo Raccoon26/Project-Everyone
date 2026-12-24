@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-compare-lengths@1",
+  "activeUnit": "unit:foundation-balance-mass@1",
   "activePhase": "foundations",
-  "nextObjective": "Align reference points, transfer an interval, iterate one unit consistently and compare like measures.",
+  "nextObjective": "Check an unloaded balance, interpret its position at rest, use identical units and compare both sides after removing equal masses.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -619,9 +619,91 @@
         "recovery"
       ],
       "scopeNote": "Elementary classification and explicit repeating blocks. No inferred unique extrapolation of an unrestricted finite sequence. Internal draft only."
+    },
+    {
+      "unit": "unit:foundation-compare-lengths@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-sort-and-repeat@1",
+      "objective": "learning-objective:foundation-compare-lengths@1",
+      "concept": "concept:foundation-compare-lengths@1",
+      "course": "course:foundation-compare-lengths@1",
+      "draftReceipts": [
+        "650a0d7ef0088da63c0d2e04e3235658d0acf1c6530b0c9baaf3a693db2be21f",
+        "c59c9d0d7fb1e501fb276a1172cd072d2507de04c2343efdb096043e92927b35",
+        "46c581d326bfb4e2897486fc8b0b7ab1dcaa07a70e5293482dc39c79483912b3"
+      ],
+      "recordsAdded": 223,
+      "newDrafts": 15,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 9
+        },
+        "type": {
+          "choice": 7,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-compare-lengths.json",
+      "lesson": "math-compare-lengths-lesson.json",
+      "guide": "math-compare-lengths-guide.md",
+      "checkpoint": "authoring/072.txt + authoring/quality-correction-015.txt",
+      "evidence": {
+        "independentRecount": 15,
+        "manualItems": 3,
+        "objectiveItems": 12,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 15,
+        "localeViews": 135,
+        "responseChecks": 201,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "referenceIntervals": 45,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Origin shifts, transfer strips, measurement errors, path distance, unit choice, estimation, conservation and order bounds are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Independent subject, language, rights and publication checks.",
+      "exerciseChecks": [
+        "Enumerated 45 nonempty integer spans between the ten marks and tested translation of both endpoints. Checked model measures, short remainders and counterexamples with exact arithmetic.",
+        "The arbitrary-foot task requires two different valid orderings, not a unique pair. The case task additionally calls for equality. The joined rods retain their total while the join itself moves. Oral reasoning accepted.",
+        "Re-read the Japanese ruler explanation and Korean measurement origins. Removed a repeated term and an unintended suggestion of a midpoint before intake. No fractions required."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Internal comparison of lengths in familiar units under explicit conditions. Independent examination remains open."
     }
   ],
-  "activeReason": "Move from repeating a consistent rule to repeating a fixed measurement step. Reuse counting and difference without requiring a national grade.",
+  "activeReason": "Extend consistent units and one-to-one matching to mass. Reuse ordering, equal quantities and difference.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -635,36 +717,38 @@
     "unit:foundation-tens-and-ones@1": "56b359c56a94a29107b8bb21fc0949c6000922c1caa8bdba9971986a78a75b6d",
     "unit:foundation-flat-and-solid@1": "0d0b147f3a44a663dcc479347583d43edda310011d9c29ffe76ef489320deb10",
     "unit:foundation-sort-and-repeat@1": "f7d135b55880f56dc2441a1c624a7d68ea06e601db0b29fc3354d2041f5fc9c7",
-    "unit:foundation-compare-lengths@1": "acc08c49f7ef99f247f0fc5f43503424b49d4150ce6a4a10e23b6371e9a2e953"
+    "unit:foundation-compare-lengths@1": "acc08c49f7ef99f247f0fc5f43503424b49d4150ce6a4a10e23b6371e9a2e953",
+    "unit:foundation-balance-mass@1": "c525770605fc62d8ae94ee8e904b0a67e29739e12936bab0f17d345e9dfb108d"
   },
-  "pendingAfter": "Extend comparison to capacity and mass with specific observation conditions.",
+  "pendingAfter": "Follow with capacity and volume using a fixed fill line.",
   "activeDraft": {
-    "unit": "unit:foundation-compare-lengths@1",
+    "unit": "unit:foundation-balance-mass@1",
     "state": "IN_PROGRESS",
     "level": 1,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-sort-and-repeat@1",
-    "objective": "learning-objective:foundation-compare-lengths@1",
-    "concept": "concept:foundation-compare-lengths@1",
-    "course": "course:foundation-compare-lengths@1",
+    "prerequisite": "concept:foundation-compare-lengths@1",
+    "objective": "learning-objective:foundation-balance-mass@1",
+    "concept": "concept:foundation-balance-mass@1",
+    "course": "course:foundation-balance-mass@1",
     "draftReceipts": [
-      "650a0d7ef0088da63c0d2e04e3235658d0acf1c6530b0c9baaf3a693db2be21f",
-      "c59c9d0d7fb1e501fb276a1172cd072d2507de04c2343efdb096043e92927b35",
-      "46c581d326bfb4e2897486fc8b0b7ab1dcaa07a70e5293482dc39c79483912b3"
+      "482d1f970ab751568ff22b5c1799fe52dc4837e9be29e731112605a37866b400",
+      "6d008d633ecd70e82d8179ea5d6615da7b0bac9b7b06cdd35b123d333cad6b5a",
+      "07e116b7c75972825d96ab5e93949199102d7107a52bc75539c9502211004467",
+      "997c5c18b700f404bb64359bb88258e0dd6aa4c159d08614d634b432bebd2c6f"
     ],
-    "recordsAdded": 223,
-    "newDrafts": 15,
+    "recordsAdded": 236,
+    "newDrafts": 16,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
-        "standard": 9
+        "advanced": 7,
+        "introductory": 3,
+        "standard": 6
       },
       "type": {
-        "choice": 7,
+        "choice": 8,
         "multiple": 2,
         "numeric": 3,
         "proof": 3
@@ -674,20 +758,20 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-compare-lengths.json",
-    "lesson": "math-compare-lengths-lesson.json",
-    "guide": "math-compare-lengths-guide.md",
-    "checkpoint": "authoring/072.txt + authoring/quality-correction-015.txt",
+    "sourcePacket": "foundation-balance-mass.json",
+    "lesson": "math-balance-mass-lesson.json",
+    "guide": "math-balance-mass-guide.md",
+    "checkpoint": "authoring/081.txt + authoring/quality-correction-017.txt",
     "evidence": {
-      "independentRecount": 15,
+      "independentRecount": 16,
       "manualItems": 3,
-      "objectiveItems": 12,
+      "objectiveItems": 13,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 15,
-      "localeViews": 135,
-      "responseChecks": 201,
+      "distinctRendered": 16,
+      "localeViews": 144,
+      "responseChecks": 183,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "referenceIntervals": 45,
+      "orderedMassTriples": 1000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -696,7 +780,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Origin shifts, transfer strips, measurement errors, path distance, unit choice, estimation, conservation and order bounds are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Recheck common lengths, remaining partial intervals and two valid countermodels before comparing mass."
+    "review": "Internal only. Settled positions, unit calibration, tare, candidate weighing plans, order constraints, equal exchanges and insufficient information are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Revisit physical assumptions and counterexamples before capacity."
   }
 }

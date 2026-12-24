@@ -1,3 +1,4 @@
+import { foundationLookup } from "./tri-language-foundations.ts";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
@@ -79,9 +80,7 @@ try {
         "records" | "sources" | "rights"
       >;
       const records = new Map(batch.records.map((row) => [identity(row), row]));
-      const lookup = db.prepare(
-        "SELECT body FROM records WHERE id=? AND revision=?",
-      );
+      const lookup = foundationLookup(db);
       const discipline = db.prepare(
         "SELECT body FROM records WHERE id=? ORDER BY revision DESC LIMIT 1",
       );

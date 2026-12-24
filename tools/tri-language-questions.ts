@@ -1,3 +1,4 @@
+import { foundationLookup } from "./tri-language-foundations.ts";
 import {
   matchingFocus,
   localizedSteps,
@@ -263,9 +264,7 @@ function run() {
     const linkUnit = stage.prepare(
       "INSERT OR IGNORE INTO unit_questions VALUES (?,?,?)",
     );
-    const row = db.prepare(
-      "SELECT body FROM records WHERE id=? AND revision=?",
-    );
+    const row = foundationLookup(db);
     const latest = db.prepare(
       "SELECT body FROM records WHERE id=? ORDER BY revision DESC LIMIT 1",
     );
@@ -696,7 +695,7 @@ function run() {
         unitCount: number;
       };
       const unit = find(parseKey(focus.unit));
-      const newest = latest.get(unit.id);
+      const newest = row.get(unit.id);
       if (
         !newest ||
         identity(JSON.parse(String(newest.body))) !== focus.unit ||
@@ -1416,6 +1415,13 @@ function run() {
         const unit = find(draft.unit);
         if (unit.kind !== "unit" || unit.disciplines.length !== 1)
           throw new Error("Select one exact unit");
+        if (unit.id.startsWith("unit:foundation-")) {
+          const active = JSON.parse(
+            readFileSync("docs/content/production-plan.json", "utf8"),
+          ).activeProduction;
+          if (!matchingFocus(active, unit))
+            throw new Error("Use the selected private unit");
+        }
         const level = Number(unit.data.level);
         const base = {
           revision: 1,
@@ -1572,7 +1578,7 @@ function run() {
             );
           question.targetLocale = targetLocale;
         }
-        const course = latest.get(unit.id.replace("unit:", "course:"));
+        const course = row.get(unit.id.replace("unit:", "course:"));
         if (course)
           question.links.push(
             target("course", JSON.parse(String(course.body)) as ContentRecord),

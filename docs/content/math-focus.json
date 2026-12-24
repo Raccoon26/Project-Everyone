@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:addition-number-bonds@4",
+  "activeUnit": "unit:foundation-order-ten@1",
   "activePhase": "foundations",
-  "nextObjective": "Check prior knowledge of comparing and ordering quantities, then attach missing early-number teaching materials before advancing.",
+  "nextObjective": "Compare and order 0 through 10 using consecutive counts. Distinguish position and value, especially in a descending row. Continue to two-digit place value and subtraction after the review gate.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -137,46 +137,145 @@
       "wordingReceipt": "7beab5361bad36934c3740cb30361177cce43169ec0f440cf86159cd9ca2dde9",
       "additionalDrawingReceipt": "43a4c1ef2e4f9da1a3b62552a777c3f6a3f9e313fdc8830e87e740e32be57e93",
       "localizedDiagramLabels": 9
+    },
+    {
+      "unit": "unit:addition-number-bonds@4",
+      "state": "UNIT_COMPLETE",
+      "existing": 15,
+      "completions": 15,
+      "newDrafts": 17,
+      "localizedLessonRecords": 13,
+      "dependencies": 163,
+      "recordsAdded": 304,
+      "receiptCount": 4,
+      "privateDraftReceipt": "4fc5fffb6f85030fa8c333baf2a972a3a3f3f21c6c61707c64b8c68ce051cdb3",
+      "pendingMedia": [],
+      "verification": [
+        "5 + three jumps lands on 6, 7, 8. Both positive splits 4+6 and 7+3 work.",
+        "7+9 and 8+8 give 16. For 8+4 versus 7+6 the differences after the four independent edits are 0, -2, -2, 0.",
+        "Smaller share ranges from 0 through 3. Each has exactly one complement. Starting stock 7 plus 4 gives 11. The child subset belongs to the original nine. An arrival without departures yields a disjoint union.",
+        "Manual response accepts equivalent disjoint stories with an explanation. No objective points.",
+        "Three engines and three languages checked for all 14 completions and the seven new drafts authored in this checkpoint. Leading addition sign lost in a Japanese solution was fixed and retested.",
+        "9 minus either part gives the other. Reversing the parts in 5 minus 4 gives 1, not 9. The fourth option adds. All 15 nonempty choice subsets checked in three languages. A second drawing-specific review confirmed geometry, description, labels, alternative text and scale note.",
+        "For 6+3+4 only grouping 6 with 4 gives ten first and uses each colour once. The repeated addend is exactly 6 by pairing 12 marks. Minimum total with the permitted addends is 8 and a positive increment cannot decrease it.",
+        "All 26 private prompts in this unit were rendered with feedback in three locales on three browser engines. Manual items remain self-review only. Replaying both requests yields two receipts in the current snapshot. The earlier snapshot is historical and excluded.",
+        "A single ten already exceeds nine singles. The only common neighbour of 9 and 11 is 10. Tickets 8 through 12 have four gaps and five items.",
+        "Fourth from front and seventh from back imply three before and six after, leaving ten including the pivot. The towers reach 11 and 10 separately. Taking 4 then 2 or 2 then 4 leaves eight; the two distractors leave twelve and two.",
+        "All six subsequent drafts passed private render and grading checks on three engines for ko, ja and en. Sources and rights pending. Additional registration dry-run returned 0 new rows and 304 unchanged."
+      ],
+      "pending": "Confirm live reader language switching and independent reviews for exact revisions.",
+      "additionalReceipt": "42aeff097369476a879864553b357ae32489862ee5bb904d79230a851df1c18f",
+      "latestReceipts": [
+        "29d920c10c3984649af5cf2845046a8b36e571b9a934468d7ff5f99893e11b64",
+        "c5fa91a9d59e07e30effd4ece7a60570a2caf3abea31ed9e167267b490ca439b"
+      ],
+      "level": 1,
+      "scope": "international",
+      "prerequisite": "concept:addition-number-bonds-prerequisite@1",
+      "objective": "learning-objective:addition-number-bonds@1",
+      "concept": "concept:addition-number-bonds@1",
+      "course": "course:addition-number-bonds@4",
+      "basicToAdvanced": [
+        "read addition and equality symbols, zero and missing parts",
+        "make ten, use known doubles, compose and split a total",
+        "compare changes and reverse part-whole situations",
+        "justify possible decompositions and rule out impossible totals"
+      ],
+      "fulfilled": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "coveredLanguages": ["ko", "ja", "en"],
+      "scopeNote": "Private internal instructional gate only for this exact part-whole objective. Supplementary practice on early number order continues. No inference to all of arithmetic, independent review or release."
     }
   ],
-  "activeReason": "The prerequisite is counting one object at a time. Exact unit revision 4 adds part-whole strategies before percentage or algebra. No cross-subject balancing.",
+  "activeReason": "The original quantity and addition units touch on numerical order but do not supply a standalone progression for count, ordinal position and magnitude. Fill the gap before more advanced arithmetic.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
-    "Add the unregistered foundations and primary scopes in prerequisite order. The current math registry contains only four authored units. No level-to-grade equivalence is implied."
+    "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
   ],
   "handoff": "LQ-04",
   "independentApproval": false,
   "publication": false,
+  "privateUnits": {
+    "unit:foundation-order-ten@1": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7"
+  },
   "activeDraft": {
-    "unit": "unit:addition-number-bonds@4",
+    "unit": "unit:foundation-order-ten@1",
     "state": "IN_PROGRESS",
-    "existing": 15,
-    "completions": 15,
-    "newDrafts": 17,
-    "localizedLessonRecords": 13,
-    "dependencies": 163,
-    "recordsAdded": 304,
-    "receiptCount": 4,
-    "privateDraftReceipt": "4fc5fffb6f85030fa8c333baf2a972a3a3f3f21c6c61707c64b8c68ce051cdb3",
-    "pendingMedia": [],
-    "verification": [
-      "5 + three jumps lands on 6, 7, 8. Both positive splits 4+6 and 7+3 work.",
-      "7+9 and 8+8 give 16. For 8+4 versus 7+6 the differences after the four independent edits are 0, -2, -2, 0.",
-      "Smaller share ranges from 0 through 3. Each has exactly one complement. Starting stock 7 plus 4 gives 11. The child subset belongs to the original nine. An arrival without departures yields a disjoint union.",
-      "Manual response accepts equivalent disjoint stories with an explanation. No objective points.",
-      "Three engines and three languages checked for all 14 completions and the seven new drafts authored in this checkpoint. Leading addition sign lost in a Japanese solution was fixed and retested.",
-      "9 minus either part gives the other. Reversing the parts in 5 minus 4 gives 1, not 9. The fourth option adds. All 15 nonempty choice subsets checked in three languages. A second drawing-specific review confirmed geometry, description, labels, alternative text and scale note.",
-      "For 6+3+4 only grouping 6 with 4 gives ten first and uses each colour once. The repeated addend is exactly 6 by pairing 12 marks. Minimum total with the permitted addends is 8 and a positive increment cannot decrease it.",
-      "All 26 private prompts in this unit were rendered with feedback in three locales on three browser engines. Manual items remain self-review only. Replaying both requests yields two receipts in the current snapshot. The earlier snapshot is historical and excluded.",
-      "A single ten already exceeds nine singles. The only common neighbour of 9 and 11 is 10. Tickets 8 through 12 have four gaps and five items.",
-      "Fourth from front and seventh from back imply three before and six after, leaving ten including the pivot. The towers reach 11 and 10 separately. Taking 4 then 2 or 2 then 4 leaves eight; the two distractors leave twelve and two.",
-      "All six subsequent drafts passed private render and grading checks on three engines for ko, ja and en. Sources and rights pending. Additional registration dry-run returned 0 new rows and 304 unchanged."
+    "level": 0,
+    "discipline": "discipline:01",
+    "prerequisite": "concept:quantity-object-match@1",
+    "objective": "learning-objective:foundation-order-ten@1",
+    "course": "course:foundation-order-ten@1",
+    "concept": "concept:foundation-order-ten@1",
+    "scope": "international",
+    "coverage": ["ko", "ja", "en"],
+    "bridge": "Counting and correspondence before reasoning about position. Use counting back before taking away, and comparing groups before comparing piles of ten.",
+    "draftReceipts": [
+      "ca5222d712b2dd6d09e73090c65567747237f5f5932518fc118078cd4b242efc",
+      "be6ab2738c2ca7bdb379e8e6be86852798cb5125577a581593f4cf59bf0e305d"
     ],
-    "pending": "Check the counting prerequisite, lesson figure switching and unregistered place-value and subtraction coverage before advancing. Lesson objectives remain private translations in the guide.",
-    "additionalReceipt": "42aeff097369476a879864553b357ae32489862ee5bb904d79230a851df1c18f",
-    "latestReceipts": [
-      "29d920c10c3984649af5cf2845046a8b36e571b9a934468d7ff5f99893e11b64",
-      "c5fa91a9d59e07e30effd4ece7a60570a2caf3abea31ed9e167267b490ca439b"
-    ]
+    "recordsAdded": 210,
+    "newDrafts": 14,
+    "lessonKoreanOriginals": 7,
+    "lessonTranslations": 12,
+    "workedExamples": 1,
+    "guideDemonstrations": 3,
+    "checkpoint": "authoring/032.txt",
+    "evidence": {
+      "independentRecount": 14,
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "distinctRendered": 14,
+      "localeViews": 126,
+      "responseChecks": 162,
+      "objectiveItems": 11,
+      "manualItems": 3,
+      "registeredRecheckAdded": 0,
+      "boundedOrders": 322,
+      "comparisonPairs": 24,
+      "globalHandReview": "INCOMPLETE",
+      "independentLanguageReview": false,
+      "independentSubjectReview": false,
+      "rightsCleared": false,
+      "publicRecords": 0
+    },
+    "pending": "Confirm the internal instructional sequence including sequence recovery and one-to-one matching. Establish a separate (not automatically scored) review of the open rubrics. Next missing scope is a short sequence on taking away and comparing.",
+    "distribution": {
+      "difficulty": {
+        "standard": 6,
+        "advanced": 5,
+        "introductory": 3
+      },
+      "type": {
+        "multiple": 1,
+        "choice": 8,
+        "numeric": 2,
+        "proof": 3
+      }
+    },
+    "provenance": "Original trilingual private mathematics text. Exact learningObjective text repeated in the unit narrative. Explicit locale records for course, unit, concept, core explanation, example and worked response. The learning objective itself is not an eligible translation target under the current model.",
+    "scopeNote": "Depth-first supplement. Links to exact unit, course, objective, concept and counting prerequisite for the private knowledge graph and learner path. No live account or learner histories changed. Level is an instructional descriptor. Not evidence of national grade alignment.",
+    "recovery": {
+      "lesson": "math-order-ten-lesson.json",
+      "snapshot": "foundation-order-ten.json",
+      "guide": "math-order-ten-guide-r2.md",
+      "supplement": "math-order-ten-observation.md",
+      "evidence": "validation/order-independent-r2.json",
+      "examplesCountedAsQuestions": 0,
+      "duplicateHeld": 1,
+      "heldReason": "A repeated-object counting scenario overlapped an existing early counting objective and was kept outside the question index.",
+      "internationalOnly": true
+    }
   }
 }

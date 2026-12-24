@@ -1,3 +1,4 @@
+import { foundationLookup } from "./tri-language-foundations.ts";
 import { matchingFocus } from "./tri-language-focus.ts";
 import { DatabaseSync } from "node:sqlite";
 import { createHash } from "node:crypto";
@@ -81,13 +82,12 @@ const stage = new DatabaseSync(staged, { readOnly: true });
 try {
   db.exec("BEGIN");
   stage.exec("BEGIN");
-  const get = db.prepare("SELECT body FROM records WHERE id=? AND revision=?");
+  const get = foundationLookup(db);
   const latest = db.prepare(
     "SELECT body FROM records WHERE id=? ORDER BY revision DESC LIMIT 1",
   );
   const fetch = (id: string, revision?: number): ContentRecord => {
-    const result =
-      revision === undefined ? latest.get(id) : get.get(id, revision);
+    const result = get.get(id, revision);
     if (!result) throw new Error("Missing dependency " + id);
     return JSON.parse(String(result.body));
   };
@@ -125,12 +125,43 @@ try {
       throw new Error("Unavailable or oversized dependency window");
     deps.set(identity(record), record);
   }
+  const packet = get.lesson(unit.id);
+  for (const r of packet) {
+    const target = { id: r.id, revision: r.revision };
+    const suffix = hash(identity(target)).slice(0, 20);
+    const sourceId = "source:tri-foundation-" + suffix;
+    depend(r);
+    records.push(r);
+    sources.push({
+      id: sourceId,
+      target,
+      type: "original",
+      title: r.title,
+      author: actor,
+      publisher: "Project Everyone",
+      locator: "urn:project-everyone:" + r.id,
+      publishedOn: r.createdOn,
+      accessedOn: r.changedOn,
+    });
+    rights.push({
+      id: "rights:tri-foundation-" + suffix,
+      sourceId,
+      target,
+      licenseId: "license:dev21-original-pending",
+      holder: "Project Everyone",
+      attribution: "Author review pending",
+      verified: false,
+      education: false,
+      modify: false,
+      redistribute: false,
+    });
+  }
   depend(unit);
   const originalItems = unit.links.filter((link) => link.role === "question");
   const pending = new Set(input.pendingMedia ?? []);
   if (pending.size !== (input.pendingMedia?.length ?? 0))
     throw new Error("Duplicate media hold");
-  if (!originalItems.length)
+  if (!originalItems.length && !packet.length)
     throw new Error("Expected explicit baseline questions");
   // A unit index can lag an interrupted workflow. Never admit the older subset.
   const waiting = stage
@@ -501,6 +532,7 @@ try {
   )
     throw new Error("Rights pending only");
   closeReferences();
+  for (const r of packet) deps.delete(identity(r));
   const seed = validateRegistry(
     { ...header, records: [...deps.values()] },
     unit.id,

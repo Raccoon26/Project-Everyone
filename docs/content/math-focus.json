@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-written-division@1",
+  "activeUnit": "unit:foundation-primary-fraction-compare@1",
   "activePhase": "primary",
-  "nextObjective": "Track place units in a three-digit dividend with a single-digit positive divisor, including an interior zero and any final remainder.",
+  "nextObjective": "Compare and order shares using the size of a part, a benchmark, or a common subdivision; state when direct comparison is unsupported.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -1995,9 +1995,361 @@
         "recovery"
       ],
       "scopeNote": "Two-digit factors. Grouping precedes written division."
+    },
+    {
+      "unit": "unit:foundation-primary-written-division@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-partial-products@1",
+      "objective": "learning-objective:foundation-primary-written-division@1",
+      "concept": "concept:foundation-primary-written-division@1",
+      "course": "course:foundation-primary-written-division@1",
+      "draftReceipts": [
+        "06b5c11e1b0bfbb7220dd1a6531647f507f1b8b2741282853856b4e31888876d",
+        "c108ddd8f5ccb2c17cbf64e76f17349bf560b861aa76e4f13274dea0b124ff05",
+        "ed51b60a68f6a73bb731cb8c4782f7ad987976de2a1ceecb8492098bf810f9b5"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-written-division.json",
+      "lesson": "math-primary-written-division-lesson.json",
+      "guide": "math-primary-written-division-guide.md",
+      "checkpoint": "authoring/183–187 with corrections 026 and 027 applied before intake. Replay adds zero.",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 111,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "orderedDividendDivisorPairs": 8100,
+        "internalOrFinalZeroDigits": 690,
+        "placeSteps": 24300,
+        "nonzeroRemainders": 5555,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all three versions for the first nonzero quotient place, the interior placeholder, local versus final units, remainders and independent bounding. Required a justification for each partial quotient. Subject, native language, rights and publication still pending.",
+      "pending": "Independent subject, native language and rights reviews remain pending.",
+      "verificationDetail": "All 8100 dividend and divisor pairs: 24300 place steps, 690 three-digit quotients with zero tens, 5555 nonzero remainders. Compared successive removal with reconstruction and successive multiples. Ledger template initially expected seven objective items. Inspected the two manual policies and eight objective items across the private receipts, then required the exact eight in the corrected reconciliation.",
+      "verificationNotes": [
+        "Enumerated 8100 three-digit dividends with a single positive digit divisor across 24300 place steps. Confirmed every result using successive removal and reconstructed totals. Independently checked both instructional examples and the group-count bounds.",
+        "Registration receipts 74, 26 and 55 private records; 155 unchanged on replay. First local tracker expected seven objective items; the actual ten have eight objective and two formative items. Compared every policy to the intake and corrected that expectation.",
+        "Corrections 026 and 027 tightened bundle labels and required both sides of a complete quotient check before intake. Compared answer units, hints, model and near misses in all three languages."
+      ],
+      "exerciseChecks": [
+        "Accept inverse bounds, or a diagram of complete groups and a smaller remainder. For concatenation require the correct common units and a whole check.",
+        "Accept verbal or written group arguments. An initial zero can be omitted but an internal place must remain explicit."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Whole numbers. Three-digit quantities with positive one-digit divisors. Leading, internal and trailing positions were tracked."
+    },
+    {
+      "unit": "unit:foundation-primary-grouped-operations@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-written-division@1",
+      "objective": "learning-objective:foundation-primary-grouped-operations@1",
+      "concept": "concept:foundation-primary-grouped-operations@1",
+      "course": "course:foundation-primary-grouped-operations@1",
+      "draftReceipts": [
+        "a27083631f5e3865b1c43c899a0d53a8a8de80806b2fab4117a0f0ab01ed8b4c",
+        "002ae66d1282eb72ddeac7d53397f814c5a73d3dc7dd045f216ae155c2a2365e"
+      ],
+      "recordsAdded": 129,
+      "newDrafts": 8,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-grouped-operations.json",
+      "lesson": "math-primary-grouped-operations-lesson.json",
+      "guide": "math-primary-grouped-operations-guide.md",
+      "checkpoint": "authoring/188–191 with 028 to remove redundant wording. Correction 029 separated the missing number from the visible result. 030 repairs the Korean particle before intake.",
+      "evidence": {
+        "independentRecount": 8,
+        "manualItems": 2,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 8,
+        "localeViews": 72,
+        "responseChecks": 99,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "nestedSumsCompared": 900,
+        "maskedGroupingChanges": 180,
+        "exactDivisionTies": 2900,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal review across Korean, Japanese and English for grouped quantities and units, mixed priorities, consecutive products and quotients, legal zero dividend and forbidden zero divisor, and a missing component. Proofs are manual. No publication or independent signoff.",
+      "pending": "External review remains open.",
+      "recountCorrection": "First recount expected 190 masked changes. The two cases have sizes 90 and 100 with 10 in common. Count once to obtain 180; the complementary set has 720 cases. Checked set sizes, every difference and every accepted option in a second run.",
+      "verificationNotes": [
+        "Checked every displayed grouping and all admissible missing nonnegative integers using inverse multiplication. Checked the two lesson examples, teacher cases and unit labels.",
+        "Modeled 900 mixed sums and products and 2900 cases of exact division followed by multiplication. An incorrect 190 expectation double-counted ten matching inputs. Verified the union and complement separately, including the 720 mismatches.",
+        "Original records 71 and 58 replay without growth. Versions 028 to 030 applied before intake."
+      ],
+      "exerciseChecks": [
+        "Require the inverse explanation for division by zero and compare the masked and exposed counterexample. Accept other valid explanations in all three languages.",
+        "Accept independent branches in either order. The impossible divisor is a boundary exercise outside the positive-divisor computations in the lesson."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Precedence on nonnegative whole numbers. No exponent convention assumed."
+    },
+    {
+      "unit": "unit:foundation-primary-fraction-whole@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-grouped-operations@1",
+      "objective": "learning-objective:foundation-primary-fraction-whole@1",
+      "concept": "concept:foundation-primary-fraction-whole@1",
+      "course": "course:foundation-primary-fraction-whole@1",
+      "draftReceipts": [
+        "a2202d59bc2e4e8642c62b357e029b4cebcd1dba20d9f32bc69c8f2c9ae2eb91",
+        "a532b550669ab97d297ab1c7efda8779145bc61c5665651f7167b60690aa203d",
+        "3ccf7a391764c74a4534bffb976f3c1f66930288c6d5eb917479a8d7e84f94b9"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 7
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-fraction-whole.json",
+      "lesson": "math-primary-fraction-whole-lesson.json",
+      "guide": "math-primary-fraction-whole-guide.md",
+      "checkpoint": "authoring/192–197 with quality correction 031 restoring natural Japanese wording before registration.",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 123,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "equalShareCases": 900,
+        "endpointCases": 240,
+        "nonemptyReconstructions": 780,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal subject and three-language read-through. Checked reference lengths and counts, equal measure despite different shapes, disjoint patches, zero and one whole, hidden starting scale, the current remainder as a new whole, and answer units. A count can differ from a length. Independent assessment pending.",
+      "pending": "Independent subject, language and rights review remains open.",
+      "verificationNotes": [
+        "Tested 900 configurations, 240 endpoints and 780 recoveries from nonempty selected shares. Independently counted the covered grid, nonadjacent patches and both dots and intervals.",
+        "Interpreted the same rod by count and length separately. Checked the loop distance without treating the starting point as a positive interval. Confirmed group and sheet meanings of both factors in the teacher example.",
+        "Natural Japanese wording adjusted in 031 before intake. Three private receipts of 74, 55 and 58 records. Replay added none."
+      ],
+      "exerciseChecks": [
+        "Require the reference set and measure, and equal-area evidence rather than congruence. Accept model, movement or verbal alternatives.",
+        "For different original lengths, require both measurements and units. Accept valid alternative names for halves where applicable."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Counting unit fractions within a single specified whole. Equivalent names next."
+    },
+    {
+      "unit": "unit:foundation-primary-fraction-equivalent@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-fraction-whole@1",
+      "objective": "learning-objective:foundation-primary-fraction-equivalent@1",
+      "concept": "concept:foundation-primary-fraction-equivalent@1",
+      "course": "course:foundation-primary-fraction-equivalent@1",
+      "draftReceipts": [
+        "7cd43f6d3693dbb83d9ad3bdb6dcc5cf78a77ec8d86a83dcdb66a2d1d4bc3b0c",
+        "3524fd0a982040b7392d2c8862319aa4aa9556b1f2469dc99e740f2dfc63e7c0"
+      ],
+      "recordsAdded": 116,
+      "newDrafts": 7,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 1,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-fraction-equivalent.json",
+      "lesson": "math-primary-fraction-equivalent-lesson.json",
+      "guide": "guide-equivalent-revised.md",
+      "checkpoint": "authoring/198–199, gap only from 200 and 201 with 032 before intake. Excluded the inverse scale prompt. Kept the first guide and referenced guide-equivalent-revised.md for a distinct worked case.",
+      "evidence": {
+        "independentRecount": 7,
+        "manualItems": 2,
+        "objectiveItems": 5,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 7,
+        "localeViews": 63,
+        "responseChecks": 93,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "refinedShareCases": 900,
+        "bothEndsAligned": 162,
+        "interiorCutsCrossed": 137,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reviewed all three versions internally for incomplete refinement, gaps between nondivisible block boundaries and matching endpoint lengths. Read both counterexamples and marked alternate valid answers for manual assessment. No independent approval.",
+      "pending": "Third-party review remains open.",
+      "practiceOnlyNotCounted": 1,
+      "verificationNotes": [
+        "Used equal cell counts to check 900 refinements and 299 regrouping cases, 162 aligned and 137 crossing the boundary. Independently checked the partial refinements and both ways of regrouping.",
+        "Two admitted groups of 74 and 42 rows with zero replay change. One inverse scale prompt excluded as overlap before admission. Corrected 032 before intake. The single remaining item in 200 was rendered individually after the pair from 201.",
+        "Retained the first supplementary guide and used a different worked strip to avoid giving away the practice data."
+      ],
+      "exerciseChecks": [
+        "Accept different valid examples when the learner explains the unequal gaps. For two paths require both intermediate fractions and the size of the common unit.",
+        "Use tangible units and aligned endpoints. Denominator zero and independent review excluded from the success count."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Equivalent forms in one named whole. No general ordering implied."
     }
   ],
-  "activeReason": "Use partial multiplication to reconstruct the dividend. Require accurate work with the unit of each remainder.",
+  "activeReason": "Use regrouped fractions with a fixed whole before adding or subtracting counts of shares.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -2027,61 +2379,66 @@
     "unit:foundation-primary-leftovers@1": "dfcd16695c25e35f45b53485b76c9352b14e9ff6a3feebabd437003a99e5c8be",
     "unit:foundation-primary-columns@1": "309b1eea859e85451d03d89fd9fa5d99da8290e04d4776c8dce2a24cbd3c3c64",
     "unit:foundation-primary-partial-products@1": "3fdd2a4b98ffb19cff8cce30c93d281292e7bd9f9ef34b65ab1bce0436741d5c",
-    "unit:foundation-primary-written-division@1": "b5c9847dd5c65c191f7344e3103f3cd4a4fb9611fb4880e8dcfcd14aaf1b6bc9"
+    "unit:foundation-primary-written-division@1": "b5c9847dd5c65c191f7344e3103f3cd4a4fb9611fb4880e8dcfcd14aaf1b6bc9",
+    "unit:foundation-primary-grouped-operations@1": "572bd66758e3cfff90233b9ed7cec53e0d64dd363d979fbca13136d536bc92cc",
+    "unit:foundation-primary-fraction-whole@1": "56508a100769dac16204f0315caf025a2672d9fb2ba5aa02a28e85b50d9e42e8",
+    "unit:foundation-primary-fraction-equivalent@1": "8110ef0374f5082f07c92ff871f643f8331e93ef0a50225ec93be4b2a059c5a4",
+    "unit:foundation-primary-fraction-compare@1": "17d7f71e0000a3e55af3935070fa0b6881e43c0ccbef218416a391560d10946c"
   },
-  "pendingAfter": "Order of operations, inverse expressions and fractions.",
+  "pendingAfter": "Add and subtract shares with like and unlike denominators. Then distinguish mixed and improper names.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-written-division@1",
+    "unit": "unit:foundation-primary-fraction-compare@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-partial-products@1",
-    "objective": "learning-objective:foundation-primary-written-division@1",
-    "concept": "concept:foundation-primary-written-division@1",
-    "course": "course:foundation-primary-written-division@1",
+    "prerequisite": "concept:foundation-primary-fraction-equivalent@1",
+    "objective": "learning-objective:foundation-primary-fraction-compare@1",
+    "concept": "concept:foundation-primary-fraction-compare@1",
+    "course": "course:foundation-primary-fraction-compare@1",
     "draftReceipts": [
-      "06b5c11e1b0bfbb7220dd1a6531647f507f1b8b2741282853856b4e31888876d",
-      "c108ddd8f5ccb2c17cbf64e76f17349bf560b861aa76e4f13274dea0b124ff05",
-      "ed51b60a68f6a73bb731cb8c4782f7ad987976de2a1ceecb8492098bf810f9b5"
+      "b099b65c2dba13ab7e64a7c47503cb8eddf2e9c49809ee4b4681618f766c30a5",
+      "f9e5e6b58d40ebdfb552ca099b194b607f3cdc1b51b1fb070d279989fe85b1fb",
+      "1f66991033d428183721a484b7a2b09fde46322be7ee9764408d9efd8c84543c"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "standard": 6
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
-        "choice": 3,
-        "multiple": 1,
-        "numeric": 4,
-        "proof": 2
+        "choice": 4,
+        "multiple": 2,
+        "numeric": 1,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-written-division.json",
-    "lesson": "math-primary-written-division-lesson.json",
-    "guide": "math-primary-written-division-guide.md",
-    "checkpoint": "authoring/183–187 with corrections 026 and 027 applied before intake. Replay adds zero.",
+    "sourcePacket": "foundation-primary-fraction-compare.json",
+    "lesson": "math-primary-fraction-compare-lesson.json",
+    "guide": "math-primary-fraction-compare-guide.md",
+    "checkpoint": "authoring/202–206 with 033 for class names and individual strips, 034 for the two container scenarios before registration.",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 111,
+      "responseChecks": 153,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "orderedDividendDivisorPairs": 8100,
-      "internalOrFinalZeroDigits": 690,
-      "placeSteps": 24300,
-      "nonzeroRemainders": 5555,
+      "sharePairsCompared": 8100,
+      "sharedUnitPairs": 818,
+      "equalPositiveCounts": 650,
+      "oppositeHalfPairs": 3528,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -2090,8 +2447,8 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked all three versions for the first nonzero quotient place, the interior placeholder, local versus final units, remainders and independent bounding. Required a justification for each partial quotient. Subject, native language, rights and publication still pending.",
-    "pending": "Continue to operation precedence and parentheses. Keep independent assessments open.",
-    "verificationDetail": "All 8100 dividend and divisor pairs: 24300 place steps, 690 three-digit quotients with zero tens, 5555 nonzero remainders. Compared successive removal with reconstruction and successive multiples. Ledger template initially expected seven objective items. Inspected the two manual policies and eight objective items across the private receipts, then required the exact eight in the corrected reconciliation."
+    "review": "Three-language internal review for matched units and positive counts, boundary equality, shortfalls, separate denominators in different containers and a counterexample with a free denominator. Manual alternatives require valid supporting examples. No independent approval.",
+    "pending": "Composite arithmetic with a fixed reference whole follows. Independent language, subject and rights review remains open.",
+    "reviewerGuidance": "Accept every integer denominator above eight for the constructed example if both coordinates and strict direction are justified. In the capacity task require concrete examples going each way while preserving both fill fractions."
   }
 }

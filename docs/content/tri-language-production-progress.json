@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 407,
+  "stagedNew": 444,
   "stagedExistingCompleted": 92,
-  "cumulativeOriginalCandidates": 1407,
-  "remainingDistinctQuestions": 498593,
-  "distinctTargetPercent": 0.2814,
+  "cumulativeOriginalCandidates": 1444,
+  "remainingDistinctQuestions": 498556,
+  "distinctTargetPercent": 0.2888,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 499,
-  "combinedAllThreeStructural": 500,
+  "stagedAllThreeInternal": 536,
+  "combinedAllThreeStructural": 537,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 407,
+      "newWrittenAndInternallyChecked": 444,
       "existingNewLanguageWritten": 89,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 507,
-      "combinedStructurallyComplete": 505
+      "combinedWritten": 544,
+      "combinedStructurallyComplete": 542
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 407,
+      "newWrittenAndInternallyChecked": 444,
       "existingNewLanguageWritten": 76,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 506,
-      "combinedStructurallyComplete": 501
+      "combinedWritten": 543,
+      "combinedStructurallyComplete": 538
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 407,
+      "newWrittenAndInternallyChecked": 444,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 1401,
-      "combinedStructurallyComplete": 1401
+      "combinedWritten": 1438,
+      "combinedStructurallyComplete": 1438
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 322,
-      "cumulative": 359
+      "stagedNew": 359,
+      "cumulative": 396
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 142,
-      "cumulative": 258
+      "stagedNew": 179,
+      "cumulative": 295
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 210,
-      "cumulative": 796
+      "stagedNew": 224,
+      "cumulative": 810
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 48,
-      "cumulative": 141
+      "stagedNew": 53,
+      "cumulative": 146
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 87,
-      "cumulative": 231
+      "stagedNew": 94,
+      "cumulative": 238
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 58,
-      "cumulative": 198
+      "stagedNew": 69,
+      "cumulative": 209
     },
     "symbolic": {
       "registered": 0,
@@ -283,13 +283,17 @@
     {
       "id": "question:tri-columns-correct-label",
       "reason": "Overlaps add-tens-align. A magnitude check is useful feedback, but the primary task of repairing the alignment is already represented."
+    },
+    {
+      "id": "question:tri-fraction-equiv-both",
+      "reason": "Recovering a denominator uses the same scale-factor method as fraction-equiv-scale in this lesson. Keep as inverse practice and count only the first form."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 14581760,
-    "activePayloadBytes": 10743120,
-    "newPayloadBytes": 9700967,
+    "bytes": 15859712,
+    "activePayloadBytes": 11643330,
+    "newPayloadBytes": 10601177,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1237,6 +1241,101 @@
         "bytes": 4673
       },
       {
+        "file": "188.txt",
+        "sha256": "6755ca19db3a124b2909a3b2648ee05e899a58cf927d6b74d613dd2719a379f2",
+        "bytes": 3758
+      },
+      {
+        "file": "189.txt",
+        "sha256": "a4cacf549064078b011594793aa1b51c191d4de1f847eb956c6a6e039f5cf245",
+        "bytes": 4211
+      },
+      {
+        "file": "190.txt",
+        "sha256": "4b2870c79ccecb13f7e85010682f9500bcb4ac24cd6f870da40ada4e0651e2bd",
+        "bytes": 4253
+      },
+      {
+        "file": "191.txt",
+        "sha256": "60e7526c55b8aee1a1e4655bcbd4723e7f7f2bcfbfb51dd7f1ebfcd7f404ed70",
+        "bytes": 4532
+      },
+      {
+        "file": "192.txt",
+        "sha256": "2d35be023f8a8995451ba51aaa8844b40721b1a0ed3df4cdb9e9f4f41bd2bdb9",
+        "bytes": 4181
+      },
+      {
+        "file": "193.txt",
+        "sha256": "b4d35443ade8500bc69fdf62099c80c1ffeb72f1b54a46ab16f67561d7b1cd38",
+        "bytes": 5457
+      },
+      {
+        "file": "194.txt",
+        "sha256": "ddf973f97e6e579caba97d7707c6b57535f5bb2822596bb09a7e67472f6ba64a",
+        "bytes": 3734
+      },
+      {
+        "file": "195.txt",
+        "sha256": "095f1b0e7b01adba23c0cd024d1e4c3f0b353f3d9782dc5fbc30a815aeb146d2",
+        "bytes": 5024
+      },
+      {
+        "file": "196.txt",
+        "sha256": "0fcc6760b7f030c6d42d9fdcb150b4d1bfb084a4a6c2d5437789f5af4a2d6125",
+        "bytes": 4735
+      },
+      {
+        "file": "197.txt",
+        "sha256": "dfa1dfdc156fc1ec2f304bb73bdf595783a5db60dfa072d52841f5be667b64af",
+        "bytes": 4917
+      },
+      {
+        "file": "198.txt",
+        "sha256": "a75b597ed96dcfd69b0dbf884619a8ab859ae88b5f3d936dfa0f277b96a69fd0",
+        "bytes": 4918
+      },
+      {
+        "file": "199.txt",
+        "sha256": "6b8a1a75da3edb3b6a19ac9ac4955b35234452b5be9603c6ab98963048353fd2",
+        "bytes": 5069
+      },
+      {
+        "file": "200.txt",
+        "sha256": "5b71986757aa1811cc9fdca87f4e513f58de6c6709e2ada4ad0fae6d160b4e0f",
+        "bytes": 4265
+      },
+      {
+        "file": "201.txt",
+        "sha256": "4413296136505b73874962aeb46b881bf8494acb08e63c733dded31203a457d6",
+        "bytes": 5616
+      },
+      {
+        "file": "202.txt",
+        "sha256": "bd11ddbd71d14ac7bbe8cd3592cb5f6d23be480d3f3b374328498df8c581c40a",
+        "bytes": 5311
+      },
+      {
+        "file": "203.txt",
+        "sha256": "36ec47f3ec4df00ec9eedd6928ca6cc559ce32f9d87f504456c4348196a38899",
+        "bytes": 4529
+      },
+      {
+        "file": "204.txt",
+        "sha256": "9b6d13c703eeb2b60a17e35123b63b12ffd623d2cd89d7988f7b29a661ee0f3f",
+        "bytes": 4320
+      },
+      {
+        "file": "205.txt",
+        "sha256": "1aaea1a1fbb0c49b8bfcf57d88e7ffed5177837ebef3c285861a1d1a1acb62b5",
+        "bytes": 4908
+      },
+      {
+        "file": "206.txt",
+        "sha256": "bb09de15ffb68f7a0df05002a953817c86524e62f0301761e5b95bcc680f2ced",
+        "bytes": 4637
+      },
+      {
         "file": "completions-001.txt",
         "sha256": "99ee70351aeb90627ad3a63672f14e8fdb3f1881fcb5adb0f00324920ce72521",
         "bytes": 5584
@@ -1412,6 +1511,26 @@
         "bytes": 9771
       },
       {
+        "file": "foundation-primary-fraction-compare.json",
+        "sha256": "17d7f71e0000a3e55af3935070fa0b6881e43c0ccbef218416a391560d10946c",
+        "bytes": 10112
+      },
+      {
+        "file": "foundation-primary-fraction-equivalent.json",
+        "sha256": "8110ef0374f5082f07c92ff871f643f8331e93ef0a50225ec93be4b2a059c5a4",
+        "bytes": 10019
+      },
+      {
+        "file": "foundation-primary-fraction-whole.json",
+        "sha256": "56508a100769dac16204f0315caf025a2672d9fb2ba5aa02a28e85b50d9e42e8",
+        "bytes": 10043
+      },
+      {
+        "file": "foundation-primary-grouped-operations.json",
+        "sha256": "572bd66758e3cfff90233b9ed7cec53e0d64dd363d979fbca13136d536bc92cc",
+        "bytes": 10188
+      },
+      {
         "file": "foundation-primary-hundreds.json",
         "sha256": "d4e5c32ff83e9f5d1ee0ab7f67afea246255f04b39d7d92e3815f6eb41f5ec04",
         "bytes": 10618
@@ -1455,6 +1574,11 @@
         "file": "foundation-tens-and-ones.json",
         "sha256": "56b359c56a94a29107b8bb21fc0949c6000922c1caa8bdba9971986a78a75b6d",
         "bytes": 10248
+      },
+      {
+        "file": "guide-equivalent-revised.md",
+        "sha256": "9f055a4a182400a2f562b491bd5e82a165d5ad0fba4b26a04ed22af604b1fae6",
+        "bytes": 3387
       },
       {
         "file": "held-order-cardinality.txt",
@@ -1640,6 +1764,46 @@
         "file": "math-primary-equal-groups-lesson.json",
         "sha256": "d558bc996b7ed55b0375b51ce9c90697b8d41a69766468658b8d3b780163a9c5",
         "bytes": 3694
+      },
+      {
+        "file": "math-primary-fraction-compare-guide.md",
+        "sha256": "1abbf363e3e78f3f8dea7fe851cbf9d556dab36c260a1de26d3f77d04fdf08f4",
+        "bytes": 3404
+      },
+      {
+        "file": "math-primary-fraction-compare-lesson.json",
+        "sha256": "bd7c3fbeb639b2bb96fb9ef1b05cb2c2faa3993fef81ff978298958e84fca34c",
+        "bytes": 3910
+      },
+      {
+        "file": "math-primary-fraction-equivalent-guide.md",
+        "sha256": "c742afaaa5e244e0339ddbb4a02d953ab0f8e73406e0c77aec50e0dda561969a",
+        "bytes": 3388
+      },
+      {
+        "file": "math-primary-fraction-equivalent-lesson.json",
+        "sha256": "6518b59db388fc20b97d38a97417f6a74660a4e9ddf34a477891925394fb6878",
+        "bytes": 3812
+      },
+      {
+        "file": "math-primary-fraction-whole-guide.md",
+        "sha256": "71f9794ae6532712f841caab39dfa7b0d94a6dc5a7aa570dc18e1a41a2b1445b",
+        "bytes": 3605
+      },
+      {
+        "file": "math-primary-fraction-whole-lesson.json",
+        "sha256": "39ac66447f69106f960e6de0f46e796e03878748892ad755598cdb788ec99b65",
+        "bytes": 3743
+      },
+      {
+        "file": "math-primary-grouped-operations-guide.md",
+        "sha256": "e3202d32a4156907d680d34874059697294478dcaac75600bf2a0065756cb568",
+        "bytes": 3036
+      },
+      {
+        "file": "math-primary-grouped-operations-lesson.json",
+        "sha256": "638f7b9498b8953ba43d7e73abe21bc47e61ff656aefe4ec8e5cd3e277cd4f29",
+        "bytes": 4038
       },
       {
         "file": "math-primary-hundreds-edge.md",
@@ -1885,30 +2049,65 @@
         "file": "quality-correction-027.txt",
         "sha256": "815aa50835eb96a2528eefc35dc238ae363555b7b0cc37dc441af603e92635f6",
         "bytes": 2967
+      },
+      {
+        "file": "quality-correction-028.txt",
+        "sha256": "d8acfaee5834ade8533b7df6ea342bb2fe764f1f32ad41469c38137902a01ad5",
+        "bytes": 1534
+      },
+      {
+        "file": "quality-correction-029.txt",
+        "sha256": "c7c507d4c19b63fbf74f226a687738e76da5fe9f95d7ae53d4697f67ad9b620b",
+        "bytes": 1665
+      },
+      {
+        "file": "quality-correction-030.txt",
+        "sha256": "f6b649582c8f5343e43df2cc6e891050a5241b44cd5fd76e0df3fa123d177496",
+        "bytes": 1662
+      },
+      {
+        "file": "quality-correction-031.txt",
+        "sha256": "e40bf3c9ca299db8f21f769e25a3a3944581891e7f6518493259d62d362f6f7c",
+        "bytes": 2302
+      },
+      {
+        "file": "quality-correction-032.txt",
+        "sha256": "06883def7e845511dc5db5ce0e64edc28f9061d06a9dc12341e8b4b6fd9750ff",
+        "bytes": 5685
+      },
+      {
+        "file": "quality-correction-033.txt",
+        "sha256": "bdc35258e911c6c049dafb05c92553a4dfd70d76ffe1487831ec857cdf4e7697",
+        "bytes": 4416
+      },
+      {
+        "file": "quality-correction-034.txt",
+        "sha256": "a35596119759c6b21ce429067391aeb24cc4efebdc064b3edc02d57a289b46ea",
+        "bytes": 2975
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 499,
-      "questionAndGradingProjection": 491,
+      "boundedRegistryAndPublicationRejection": 536,
+      "questionAndGradingProjection": 528,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 7443.2898000000005,
-      "verifiedRssBytes": 396926976
+      "verifiedMs": 8032.8308,
+      "verifiedRssBytes": 474279936
     },
-    "checkpoint": "authoring/187.txt + authoring/quality-correction-026.txt + authoring/quality-correction-027.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/206.txt + authoring/quality-correction-034.txt + authoring/completions-019.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-written-division@1",
+        "unit": "unit:foundation-primary-fraction-compare@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-partial-products@1"],
-        "disciplineCount": 359,
-        "levelCount": 258,
+        "prerequisites": ["concept:foundation-primary-fraction-equivalent@1"],
+        "disciplineCount": 396,
+        "levelCount": 295,
         "unitCount": 10
       }
     ],
@@ -1917,7 +2116,7 @@
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
     ],
-    "resume": "math-primary-written-division-lesson.json check. Last 187. Check corrections 026 and 027. Next: order and grouping of operations."
+    "resume": "math-primary-fraction-compare-lesson.json check. Complete through 206 with quality-correction-033 and 034. Next: add and subtract parts of one named whole."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -1937,13 +2136,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 297107,
-      "bytes": 16906261025,
+      "files": 297782,
+      "bytes": 16923761572,
       "linksSkipped": 3215,
-      "eFree": 2472145498112
+      "eFree": 2472125845504
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive disk sample after written division. Links skipped to avoid duplicates. Project-local paths only. No system-wide monitoring."
+    "note": "Recursive comparison-unit sample inside the repository. Linked directories skipped. Cannot infer system-wide writes."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -1958,11 +2157,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 360,
+    "privateSamples": 397,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 3240,
-    "privateFeedbackLanguageRenderChecks": 3240,
-    "privateGradingResponseChecks": 4803,
+    "privateQuestionLanguageRenderChecks": 3573,
+    "privateFeedbackLanguageRenderChecks": 3573,
+    "privateGradingResponseChecks": 5271,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -1975,7 +2174,7 @@
     "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
     "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts."
   },
-  "archivedDraftCorrections": 35,
+  "archivedDraftCorrections": 44,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -1984,22 +2183,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-24T21:38:53.761Z",
+  "checkedAt": "2026-12-24T22:09:48.904Z",
   "gitCheckpoint": {
-    "commit": "4c9796cbe63adbbf92b65fa5a4045cb63ed6e661",
+    "commit": "7777cd98465f7ae22e09234a516f037c34cb3c85",
     "stagedNew": 65,
     "stagedExistingCompleted": 39
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 318,
+    "newOriginals": 355,
     "existingCompletions": 20,
-    "distinctQuestions": 338,
-    "lessonTranslations": 292,
+    "distinctQuestions": 375,
+    "lessonTranslations": 340,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 75,
-    "distinctTranslatedRecordIds": 3044,
+    "acceptedReceipts": 85,
+    "distinctTranslatedRecordIds": 3410,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

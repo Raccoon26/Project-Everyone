@@ -581,6 +581,17 @@ function run() {
             );
           gated++;
         } else {
+          if (
+            q.links.some(
+              (l) => l.role === "media" && find(l.target).kind === "diagram",
+            ) &&
+            selected.prompts.some(
+              (p) =>
+                p.locale !== q.locale &&
+                !selected.localizedDrawings?.[p.locale],
+            )
+          )
+            throw new Error("Missing translated drawing " + q.id);
           if (selected.prompts.length !== 3)
             throw new Error(
               "Incomplete localized question bank projection " + q.id,
@@ -886,6 +897,17 @@ function run() {
             level: number;
             choices?: { id: string; text: string }[];
           };
+          const diagram = refs.find(
+            (r) => r.kind === "diagram" && r.data.drawing && !r.data.timeline,
+          );
+          if (
+            diagram &&
+            !q.links.some(
+              (l) =>
+                l.role === "media" && identity(l.target) === identity(diagram),
+            )
+          )
+            throw new Error("Drawing must be linked directly to prompt");
           const rubricLink = grading?.links.find((l) => l.role === "rubric");
           const rubric = rubricLink ? find(rubricLink.target) : undefined;
           const isManual = q.data.type === "proof";
@@ -896,7 +918,7 @@ function run() {
             !["choice", "numeric", "proof", "multiple"].includes(
               String(q.data.type),
             ) ||
-            refs.length !== 3 ||
+            refs.length !== (diagram ? 4 : 3) ||
             !answer ||
             !feedback ||
             !grading ||
@@ -963,6 +985,9 @@ function run() {
             let rubricLabels:
               { label: string; description: string }[] | undefined;
             const reuse = rawTitle === "@preserve";
+            const questionDrawing = diagram
+              ? JSON.parse(fields.pop() ?? "")
+              : undefined;
             if (reuse) {
               const questionVariant = exactTranslation(q, locale),
                 solutionVariant = exactTranslation(feedback, locale);
@@ -1103,9 +1128,10 @@ function run() {
               answer,
               feedback,
               ...(rubric ? [rubric] : []),
+              ...(diagram ? [diagram] : []),
             ];
             for (const source of completionSources) {
-              if (reuse && source !== answer) continue;
+              if (reuse && source !== answer && source !== diagram) continue;
               if (variants.get(source.id, source.revision, locale))
                 throw new Error(
                   "Preserve existing translation of " +
@@ -1120,25 +1146,27 @@ function run() {
                       ...(questionChoices ? { questionChoices } : {}),
                       questionTranslation: questionTranslationMode(q, lookup),
                     }
-                  : source === rubric
-                    ? { body: steps.join("\n"), rubricLabels }
-                    : source === answer
-                      ? { body: answerText }
-                      : {
-                          body: steps.join("\n"),
-                          feedback: {
-                            answer: answerText,
-                            ...(review ? { review } : {}),
-                            keyIdea,
-                            steps,
-                            misconceptions: [
-                              {
-                                code: sourceFeedback.misconceptions[0]!.code,
-                                text: misconception,
-                              },
-                            ],
-                          },
-                        };
+                  : source === diagram
+                    ? { body: questionDrawing.description, questionDrawing }
+                    : source === rubric
+                      ? { body: steps.join("\n"), rubricLabels }
+                      : source === answer
+                        ? { body: answerText }
+                        : {
+                            body: steps.join("\n"),
+                            feedback: {
+                              answer: answerText,
+                              ...(review ? { review } : {}),
+                              keyIdea,
+                              steps,
+                              misconceptions: [
+                                {
+                                  code: sourceFeedback.misconceptions[0]!.code,
+                                  text: misconception,
+                                },
+                              ],
+                            },
+                          };
               const translation: ContentRecord = {
                 id:
                   "translation:tri-existing-" +

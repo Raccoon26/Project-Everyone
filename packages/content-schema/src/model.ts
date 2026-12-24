@@ -39,6 +39,15 @@ const short = text.refine(
   (value) => value.length <= 400,
   "Keep the label under 400 characters",
 );
+// Geometry, revision and rights stay with the exact linked diagram.
+export const questionDrawing = z.strictObject({
+  source: key,
+  caption: short,
+  alt: short,
+  description: text,
+  scaleNote: short,
+  labels: z.array(short).min(1).max(80),
+});
 const countryNames = new Intl.DisplayNames(["en"], {
   type: "region",
   fallback: "none",
@@ -540,6 +549,7 @@ export const models = {
       questionChoices: questionDetails.shape.choices,
       questionFields: questionDetails.shape.fields,
       questionCategories: questionDetails.shape.categories,
+      questionDrawing: questionDrawing.optional(),
       questionTranslation: z
         .enum(["equivalent", "instruction-only"])
         .optional(),
@@ -566,6 +576,7 @@ export const models = {
           "glossary",
           "learningResource",
           "question",
+          "diagram",
           "questionStimulus",
           "answer",
           "answerExplanation",

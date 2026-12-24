@@ -1,4 +1,9 @@
-import { identity, type ContentKey, type ContentRecord } from "./model.ts";
+import {
+  questionDrawing,
+  identity,
+  type ContentKey,
+  type ContentRecord,
+} from "./model.ts";
 import { gradingExplanation, gradingPolicy } from "./grading.ts";
 import { questionDetails } from "./questions.ts";
 
@@ -274,6 +279,55 @@ export function translationProblems(
       "data",
       "Question fields may only translate a question",
     );
+  }
+  if (
+    original.kind === "diagram" ||
+    translation.data.questionDrawing !== undefined
+  ) {
+    const result = questionDrawing.safeParse(translation.data.questionDrawing);
+    const asset = original;
+    const geometry = asset.data.drawing as
+      { scaleNote: string; shapes: { label: string }[] } | undefined;
+    if (
+      !result.success ||
+      asset.kind !== "diagram" ||
+      translation.data.body !== result.data.description ||
+      identity(asset) !== identity(result.data.source) ||
+      !geometry ||
+      !Array.isArray(geometry.shapes) ||
+      asset.data.timeline ||
+      geometry.shapes.length !== result.data.labels.length ||
+      [
+        [asset.data.alt, result.data.alt],
+        [asset.data.description, result.data.description],
+        [asset.data.caption, result.data.caption],
+        [geometry.scaleNote, result.data.scaleNote],
+        ...geometry.shapes.map((shape, i) => [
+          shape.label,
+          result.data.labels[i],
+        ]),
+      ].some(
+        ([before, after]) =>
+          !sameFormulas(before, after) ||
+          !preservesNumericalFacts(
+            before,
+            after,
+            asset.locale,
+            translation.locale,
+          ) ||
+          !preservesNumericalFacts(
+            after,
+            before,
+            translation.locale,
+            asset.locale,
+          ),
+      )
+    )
+      report(
+        "TRANSLATION_DRAWING",
+        "data.questionDrawing",
+        "Translate every label in order on the exact single source drawing and keep its numerical facts",
+      );
   }
   if (translation.data.feedback !== undefined) {
     const before = gradingExplanation.safeParse(original.data.feedback);

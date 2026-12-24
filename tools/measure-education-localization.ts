@@ -318,7 +318,50 @@ for (const browserType of [chromium, firefox, webkit]) {
         `[data-bank-variant][lang="${prompt.locale}"]`,
       );
       assert.equal(await section.getAttribute("dir"), direction(prompt.locale));
-      assert.equal((await section.innerText()).trim(), prompt.prompt.trim());
+      assert.equal(
+        (await section.locator("[data-question-text]").innerText()).trim(),
+        prompt.prompt.trim(),
+      );
+      if (
+        values["tri-stage"] &&
+        fixed.media.some((row) => row.kind === "diagram" && row.data.drawing)
+      )
+        assert(
+          fixed.localizedDrawings,
+          "Missing translated diagram in staged review",
+        );
+      if (fixed.localizedDrawings) {
+        const expected: PublicRecord =
+          fixed.localizedDrawings[prompt.locale] ?? fixed.media[0]!;
+        assert.equal(expected.locale, prompt.locale);
+        const figure = section.locator("figure[data-media-kind=diagram]");
+        assert.equal(await figure.getAttribute("lang"), prompt.locale);
+        const geometry = (record: PublicRecord) =>
+          (record.data.drawing as { shapes: { label: string }[] }).shapes.map(
+            (shape) => ({ ...shape, label: undefined }),
+          );
+        assert.deepEqual(geometry(expected), geometry(fixed.media[0]!));
+        assert.ok(
+          (await figure.innerText()).includes(
+            String((expected.data.drawing as { scaleNote: string }).scaleNote),
+          ),
+        );
+        assert.equal(
+          await figure.locator("svg").getAttribute("aria-label"),
+          expected.data.alt,
+        );
+        assert.deepEqual(
+          await figure.locator("svg g title").allTextContents(),
+          (expected.data.drawing as { shapes: { label: string }[] }).shapes.map(
+            (s) => s.label,
+          ),
+        );
+        assert.ok(
+          (await figure.innerText()).includes(
+            String(expected.data.description),
+          ),
+        );
+      }
       const metadata = JSON.parse(
         (await section.getAttribute("data-bank-variant"))!,
       );

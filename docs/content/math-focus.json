@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-compare-capacity@1",
+  "activeUnit": "unit:foundation-picture-data@1",
   "activePhase": "foundations",
-  "nextObjective": "Distinguish current volume from capacity, transfer contents without loss and compare using a consistent measure.",
+  "nextObjective": "Identify the counting unit, move between a list and a display, use a key and explain the limits of observations.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -784,9 +784,175 @@
         "recovery"
       ],
       "scopeNote": "Internal registration for elementary observed comparisons with an ideal balance only. Actual instrument calibration and formal review are separate."
+    },
+    {
+      "unit": "unit:foundation-compare-capacity@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-balance-mass@1",
+      "objective": "learning-objective:foundation-compare-capacity@1",
+      "concept": "concept:foundation-compare-capacity@1",
+      "course": "course:foundation-compare-capacity@1",
+      "draftReceipts": [
+        "7a8c3eb991bc60b96ecb9dd8c9ffb8914549e8abae4fe7468dcb0d1a1c5b871a",
+        "7afa4cbda76c2f9077eeca53a787ffa0535eff7a2396f80463e1ec13f6c60ab8",
+        "12f9cf354d610ec5606fe7a34d0e7afa7fe20cc6131c3fd97cea34bf8e0c2146",
+        "8c3b8e8a3e0b426e349d04aa0167bd0d943d25d94eb37796686b72e9c64fd5d2"
+      ],
+      "recordsAdded": 210,
+      "newDrafts": 14,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 3,
+          "standard": 8
+        },
+        "type": {
+          "choice": 6,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-compare-capacity.json",
+      "lesson": "math-compare-capacity-lesson.json",
+      "guide": "math-compare-capacity-guide.md",
+      "checkpoint": "authoring/089.txt + authoring/quality-correction-018.txt",
+      "evidence": {
+        "independentRecount": 14,
+        "manualItems": 3,
+        "objectiveItems": 11,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 14,
+        "localeViews": 126,
+        "responseChecks": 228,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "pourCases": 650,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Present amount, fill mark, common vessel, partial scoops, shape, equal sharing, overflow, calibration and sealed totals are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Independent subject, language, rights and publication checks remain open.",
+      "exerciseChecks": [
+        "Reconstructed 650 lossless pouring states, filled marks with partial measures, and enumerated subsets of sealed vessels. Distinguish excess beyond a mark from actual overflow at a rim.",
+        "Manual: check the two layer totals, the possibility of heavy thick walls with small interiors plus a common-unit test, and the identical-level argument under matching interiors and no loss.",
+        "Matched cup usage across locales and explained count versus height. Corrected a Korean particle and the Japanese phrasing of a deliberately short portion before registration. Count superseded texts once."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Private checkpoint for common measures and comparisons. No equivalence assigned to a grade."
+    },
+    {
+      "unit": "unit:foundation-events-and-time@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-compare-capacity@1",
+      "objective": "learning-objective:foundation-events-and-time@1",
+      "concept": "concept:foundation-events-and-time@1",
+      "course": "course:foundation-events-and-time@1",
+      "draftReceipts": [
+        "f3a8efe0c2d82ce312d135c5477868f82c9638fecc0950406059acf9dc16fc16",
+        "bf1a434e92c392a80264fdd57560e664e6b2072c2bbaee301251d11baa494b2a",
+        "2bb242a672b7252b85462f8ef58a958e0a2b7f8baa8110185139470cf566c0a8",
+        "5563d4c3d7bc32e5c477c69dc6b586b3d420f8b35ab5b40d936cfa2ccf83353d"
+      ],
+      "recordsAdded": 217,
+      "newDrafts": 15,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 10
+        },
+        "type": {
+          "choice": 8,
+          "multiple": 2,
+          "numeric": 4,
+          "proof": 1
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-events-and-time.json",
+      "lesson": "math-events-time-lesson.json",
+      "guide": "math-events-time-guide.md",
+      "checkpoint": "authoring/098.txt + authoring/quality-correction-019.txt",
+      "evidence": {
+        "independentRecount": 15,
+        "manualItems": 1,
+        "objectiveItems": 14,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 15,
+        "localeViews": 135,
+        "responseChecks": 213,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "minutePositions": 1440,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Chronology, elapsed spans, overlapping intervals, offset, stopwatch, clock consistency, midnight and exact admission boundaries are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Independent expert, language, rights and release checks outstanding.",
+      "exerciseChecks": [
+        "Enumerated every minute in an ordinary day with a continuous hour hand. Checked offset sign, timetable boundaries, start and finish, interval unions and the midnight date change independently.",
+        "Manual item accepts any two valid one-hand repairs starting from the same original, plus a correct explanation of the half step. Distinguish the unchanged hand and legitimate different half hours.",
+        "Checked 12-hour labels, clock time versus duration and morning context. Kept the corrected exact locale revision. Excluded the chime draft because its only objective repeated the calendar interval reasoning."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Early time observation with extension problems. No time-zone scheduling or civil grade equivalence."
     }
   ],
-  "activeReason": "Contrast measuring mass with how much a vessel can hold. Apply the same-unit rule to filling conditions.",
+  "activeReason": "Reuse consistent marks, categorisation and count checks to read picture records.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -802,69 +968,9 @@
     "unit:foundation-sort-and-repeat@1": "f7d135b55880f56dc2441a1c624a7d68ea06e601db0b29fc3354d2041f5fc9c7",
     "unit:foundation-compare-lengths@1": "acc08c49f7ef99f247f0fc5f43503424b49d4150ce6a4a10e23b6371e9a2e953",
     "unit:foundation-balance-mass@1": "c525770605fc62d8ae94ee8e904b0a67e29739e12936bab0f17d345e9dfb108d",
-    "unit:foundation-compare-capacity@1": "a41e58ba36cd9240c6ad2676f9afa46253d51611f467935eea63f2d92d83bca0"
+    "unit:foundation-compare-capacity@1": "a41e58ba36cd9240c6ad2676f9afa46253d51611f467935eea63f2d92d83bca0",
+    "unit:foundation-events-and-time@1": "8ebe7d76dc31bb7940120cb38ae3c5980957f773e59982bda580f4687f53757f",
+    "unit:foundation-picture-data@1": "196410aa03acf81b934b03e521d6361c46c8acecfd89fe67c60bfef4f7e6bfe2"
   },
-  "pendingAfter": "Continue with event sequence and elapsed time.",
-  "activeDraft": {
-    "unit": "unit:foundation-compare-capacity@1",
-    "state": "IN_PROGRESS",
-    "level": 1,
-    "discipline": "discipline:01",
-    "scope": "international",
-    "prerequisite": "concept:foundation-balance-mass@1",
-    "objective": "learning-objective:foundation-compare-capacity@1",
-    "concept": "concept:foundation-compare-capacity@1",
-    "course": "course:foundation-compare-capacity@1",
-    "draftReceipts": [
-      "7a8c3eb991bc60b96ecb9dd8c9ffb8914549e8abae4fe7468dcb0d1a1c5b871a",
-      "7afa4cbda76c2f9077eeca53a787ffa0535eff7a2396f80463e1ec13f6c60ab8",
-      "12f9cf354d610ec5606fe7a34d0e7afa7fe20cc6131c3fd97cea34bf8e0c2146",
-      "8c3b8e8a3e0b426e349d04aa0167bd0d943d25d94eb37796686b72e9c64fd5d2"
-    ],
-    "recordsAdded": 210,
-    "newDrafts": 14,
-    "existingCompletions": 0,
-    "locales": ["ko", "ja", "en"],
-    "distribution": {
-      "difficulty": {
-        "advanced": 3,
-        "introductory": 3,
-        "standard": 8
-      },
-      "type": {
-        "choice": 6,
-        "multiple": 3,
-        "numeric": 2,
-        "proof": 3
-      }
-    },
-    "lessonKoreanOriginals": 7,
-    "lessonTranslations": 12,
-    "workedExamples": 1,
-    "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-compare-capacity.json",
-    "lesson": "math-compare-capacity-lesson.json",
-    "guide": "math-compare-capacity-guide.md",
-    "checkpoint": "authoring/089.txt + authoring/quality-correction-018.txt",
-    "evidence": {
-      "independentRecount": 14,
-      "manualItems": 3,
-      "objectiveItems": 11,
-      "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 14,
-      "localeViews": 126,
-      "responseChecks": 228,
-      "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "pourCases": 650,
-      "automatedProofCredit": false,
-      "unitCatalogAdmitted": false,
-      "rightsCleared": false,
-      "independentSubjectReview": false,
-      "independentLanguageReview": false,
-      "publicRecords": 0,
-      "recheckAdded": 0
-    },
-    "review": "Internal only. Present amount, fill mark, common vessel, partial scoops, shape, equal sharing, overflow, calibration and sealed totals are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Compare ideal transfer assumptions and equal interiors before work on time."
-  }
+  "pendingAfter": "Use diagrams and statements to revisit elementary logical implications."
 }

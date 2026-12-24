@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-sort-and-repeat@1",
+  "activeUnit": "unit:foundation-compare-lengths@1",
   "activePhase": "foundations",
-  "nextObjective": "Classify by a consistent test, explain overlap and omission, find a repeating unit and check the limits of a prediction.",
+  "nextObjective": "Align reference points, transfer an interval, iterate one unit consistently and compare like measures.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -537,9 +537,91 @@
         "recovery"
       ],
       "scopeNote": "Observation and elementary properties only. Private internal checkpoint, independent review pending."
+    },
+    {
+      "unit": "unit:foundation-sort-and-repeat@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-flat-and-solid@1",
+      "objective": "learning-objective:foundation-sort-and-repeat@1",
+      "concept": "concept:foundation-sort-and-repeat@1",
+      "course": "course:foundation-sort-and-repeat@1",
+      "draftReceipts": [
+        "81f3f0d42442860e26194e19006944d4763da8b60c3a69b356759e0c1b091c20",
+        "fff8357e865b6ed3220b872a8afdbd8dea7af4262bea88256e3cae78b12f1b48",
+        "4ac0315bd76e5de6debde98c2bc359b7e878a3f49edadfe1e242279ad2f70b36"
+      ],
+      "recordsAdded": 207,
+      "newDrafts": 14,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 2,
+          "introductory": 1,
+          "standard": 11
+        },
+        "type": {
+          "choice": 7,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-sort-and-repeat.json",
+      "lesson": "math-sort-repeat-lesson.json",
+      "guide": "math-sort-repeat-guide.md",
+      "checkpoint": "authoring/064.txt + authoring/quality-correction-013.txt",
+      "evidence": {
+        "independentRecount": 14,
+        "manualItems": 2,
+        "objectiveItems": 12,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 14,
+        "localeViews": 126,
+        "responseChecks": 198,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "binaryBlocks": 62,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Membership tests, intersections, exclusive bins, evidence, repeat boundaries, incomplete cycles, phase and rule ambiguity are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Separate expert, language, rights and release checks.",
+      "exerciseChecks": [
+        "Enumerated 62 possible descriptions with a two-symbol alphabet, one through five positions. Four fit the shared prefix, with two possible continuations. Also checked every phase across a join.",
+        "Reconciled duplicate and omitted names against the input individually. Missing information and two valid group memberships are separate cases. Accept equivalent spoken or written reasons and all qualifying blocks.",
+        "Rechecked initial condition, smallest versus possible, repeated-word spacing and threshold language across the three drafts. The body includes the legend so no movement is required."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Elementary classification and explicit repeating blocks. No inferred unique extrapolation of an unrestricted finite sequence. Internal draft only."
     }
   ],
-  "activeReason": "Use geometry attributes for explicit grouping and apply the one-to-one count check to each member.",
+  "activeReason": "Move from repeating a consistent rule to repeating a fixed measurement step. Reuse counting and difference without requiring a national grade.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -552,59 +634,60 @@
     "unit:foundation-difference-ten@1": "8bff5fcc24e12c6933295c99359381325c0e43e01f236ac7d9d92dddb332b9a6",
     "unit:foundation-tens-and-ones@1": "56b359c56a94a29107b8bb21fc0949c6000922c1caa8bdba9971986a78a75b6d",
     "unit:foundation-flat-and-solid@1": "0d0b147f3a44a663dcc479347583d43edda310011d9c29ffe76ef489320deb10",
-    "unit:foundation-sort-and-repeat@1": "f7d135b55880f56dc2441a1c624a7d68ea06e601db0b29fc3354d2041f5fc9c7"
+    "unit:foundation-sort-and-repeat@1": "f7d135b55880f56dc2441a1c624a7d68ea06e601db0b29fc3354d2041f5fc9c7",
+    "unit:foundation-compare-lengths@1": "acc08c49f7ef99f247f0fc5f43503424b49d4150ce6a4a10e23b6371e9a2e953"
   },
-  "pendingAfter": "Compare lengths fairly and choose consistent measurement units.",
+  "pendingAfter": "Extend comparison to capacity and mass with specific observation conditions.",
   "activeDraft": {
-    "unit": "unit:foundation-sort-and-repeat@1",
+    "unit": "unit:foundation-compare-lengths@1",
     "state": "IN_PROGRESS",
     "level": 1,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-flat-and-solid@1",
-    "objective": "learning-objective:foundation-sort-and-repeat@1",
-    "concept": "concept:foundation-sort-and-repeat@1",
-    "course": "course:foundation-sort-and-repeat@1",
+    "prerequisite": "concept:foundation-sort-and-repeat@1",
+    "objective": "learning-objective:foundation-compare-lengths@1",
+    "concept": "concept:foundation-compare-lengths@1",
+    "course": "course:foundation-compare-lengths@1",
     "draftReceipts": [
-      "81f3f0d42442860e26194e19006944d4763da8b60c3a69b356759e0c1b091c20",
-      "fff8357e865b6ed3220b872a8afdbd8dea7af4262bea88256e3cae78b12f1b48",
-      "4ac0315bd76e5de6debde98c2bc359b7e878a3f49edadfe1e242279ad2f70b36"
+      "650a0d7ef0088da63c0d2e04e3235658d0acf1c6530b0c9baaf3a693db2be21f",
+      "c59c9d0d7fb1e501fb276a1172cd072d2507de04c2343efdb096043e92927b35",
+      "46c581d326bfb4e2897486fc8b0b7ab1dcaa07a70e5293482dc39c79483912b3"
     ],
-    "recordsAdded": 207,
-    "newDrafts": 14,
+    "recordsAdded": 223,
+    "newDrafts": 15,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 2,
-        "introductory": 1,
-        "standard": 11
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 9
       },
       "type": {
         "choice": 7,
         "multiple": 2,
         "numeric": 3,
-        "proof": 2
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-sort-and-repeat.json",
-    "lesson": "math-sort-repeat-lesson.json",
-    "guide": "math-sort-repeat-guide.md",
-    "checkpoint": "authoring/064.txt + authoring/quality-correction-013.txt",
+    "sourcePacket": "foundation-compare-lengths.json",
+    "lesson": "math-compare-lengths-lesson.json",
+    "guide": "math-compare-lengths-guide.md",
+    "checkpoint": "authoring/072.txt + authoring/quality-correction-015.txt",
     "evidence": {
-      "independentRecount": 14,
-      "manualItems": 2,
+      "independentRecount": 15,
+      "manualItems": 3,
       "objectiveItems": 12,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 14,
-      "localeViews": 126,
-      "responseChecks": 198,
+      "distinctRendered": 15,
+      "localeViews": 135,
+      "responseChecks": 201,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "binaryBlocks": 62,
+      "referenceIntervals": 45,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -613,7 +696,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Membership tests, intersections, exclusive bins, evidence, repeat boundaries, incomplete cycles, phase and rule ambiguity are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Review rule qualifications and rendering receipts before direct comparison."
+    "review": "Internal only. Origin shifts, transfer strips, measurement errors, path distance, unit choice, estimation, conservation and order bounds are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Recheck common lengths, remaining partial intervals and two valid countermodels before comparing mass."
   }
 }

@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 376,
+  "stagedNew": 387,
   "stagedExistingCompleted": 92,
-  "cumulativeOriginalCandidates": 1376,
-  "remainingDistinctQuestions": 498624,
-  "distinctTargetPercent": 0.2752,
+  "cumulativeOriginalCandidates": 1387,
+  "remainingDistinctQuestions": 498613,
+  "distinctTargetPercent": 0.2774,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 468,
-  "combinedAllThreeStructural": 469,
+  "stagedAllThreeInternal": 479,
+  "combinedAllThreeStructural": 480,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 376,
+      "newWrittenAndInternallyChecked": 387,
       "existingNewLanguageWritten": 89,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 476,
-      "combinedStructurallyComplete": 474
+      "combinedWritten": 487,
+      "combinedStructurallyComplete": 485
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 376,
+      "newWrittenAndInternallyChecked": 387,
       "existingNewLanguageWritten": 76,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 475,
-      "combinedStructurallyComplete": 470
+      "combinedWritten": 486,
+      "combinedStructurallyComplete": 481
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 376,
+      "newWrittenAndInternallyChecked": 387,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 1370,
-      "combinedStructurallyComplete": 1370
+      "combinedWritten": 1381,
+      "combinedStructurallyComplete": 1381
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 291,
-      "cumulative": 328
+      "stagedNew": 302,
+      "cumulative": 339
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 111,
-      "cumulative": 227
+      "stagedNew": 122,
+      "cumulative": 238
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 200,
-      "cumulative": 786
+      "stagedNew": 203,
+      "cumulative": 789
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 44,
-      "cumulative": 137
+      "stagedNew": 46,
+      "cumulative": 139
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 78,
-      "cumulative": 222
+      "stagedNew": 81,
+      "cumulative": 225
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 50,
-      "cumulative": 190
+      "stagedNew": 53,
+      "cumulative": 193
     },
     "symbolic": {
       "registered": 0,
@@ -271,13 +271,25 @@
     {
       "id": "question:tri-time-tick-spans",
       "reason": "Same endpoint-counting decision as time-calendar-repeat and flag intervals. Hour labels alone do not add a new reasoning goal. Preserve for comparison."
+    },
+    {
+      "id": "question:tri-columns-next",
+      "reason": "Same second regrouping objective and direct count as add-tens-fit-sum and add-tens-two-way-change. New digits with two trailing zeros are useful practice only."
+    },
+    {
+      "id": "question:tri-columns-between",
+      "reason": "Reuses interval bracketing as in add-tens-best-range. Giving both operands reduces its reasoning requirement. Retain only as a scaffold."
+    },
+    {
+      "id": "question:tri-columns-correct-label",
+      "reason": "Overlaps add-tens-align. A magnitude check is useful feedback, but the primary task of repairing the alignment is already represented."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 13611008,
-    "activePayloadBytes": 10000759,
-    "newPayloadBytes": 8958606,
+    "bytes": 13983744,
+    "activePayloadBytes": 10264328,
+    "newPayloadBytes": 9222175,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1125,6 +1137,46 @@
         "bytes": 4775
       },
       {
+        "file": "168.txt",
+        "sha256": "6ae0eee55ae95b042c64f4ddfe278eca65ae052d4fa749d100dbf467458da98b",
+        "bytes": 4641
+      },
+      {
+        "file": "169.txt",
+        "sha256": "060e8464fdc41ce6fb5f3bec7feec7f2ef9af506dbe114638696e8b93a04c1de",
+        "bytes": 5028
+      },
+      {
+        "file": "170.txt",
+        "sha256": "33c8e0bdfd29f5ffa2729d3fa5da4ed1ccd3a443051f81341cb324c8742ee1ad",
+        "bytes": 4332
+      },
+      {
+        "file": "171.txt",
+        "sha256": "d0453597066103b7c81ad7a42c8878713193739d4759c80b4d1fd122106b6dbb",
+        "bytes": 4796
+      },
+      {
+        "file": "172.txt",
+        "sha256": "0439f53f62b11fa9ba84b653a147baf115c4c9a1e0a6860d289df1bc57123469",
+        "bytes": 5550
+      },
+      {
+        "file": "173.txt",
+        "sha256": "d881a2cf4696a1f74ddc5515a42f7e071d64802497057b3f7c3a32ace40e93aa",
+        "bytes": 5406
+      },
+      {
+        "file": "174.txt",
+        "sha256": "5099025f04e1ffb3a3bb02388bcc1fc32bd9703ccbff5b38736e8500f2d28153",
+        "bytes": 5147
+      },
+      {
+        "file": "175.txt",
+        "sha256": "1a6dbb3d9762822970c5e0b219cf9c2d7c7222420689aab0d21a9b8ef7a9f11b",
+        "bytes": 5160
+      },
+      {
         "file": "completions-001.txt",
         "sha256": "99ee70351aeb90627ad3a63672f14e8fdb3f1881fcb5adb0f00324920ce72521",
         "bytes": 5584
@@ -1283,6 +1335,11 @@
         "file": "foundation-primary-arrays.json",
         "sha256": "00683f1100b6e0cbacd39a00011f7d60b4024e36d2add0cffe8cc2d4d17ec73a",
         "bytes": 9740
+      },
+      {
+        "file": "foundation-primary-columns.json",
+        "sha256": "309b1eea859e85451d03d89fd9fa5d99da8290e04d4776c8dce2a24cbd3c3c64",
+        "bytes": 9930
       },
       {
         "file": "foundation-primary-division-meanings.json",
@@ -1483,6 +1540,16 @@
         "file": "math-primary-arrays-lesson.json",
         "sha256": "b08f90c70b24e829fa74b1226600812b12aea9ce0daf51ddc62144e3ed393a06",
         "bytes": 3716
+      },
+      {
+        "file": "math-primary-columns-guide.md",
+        "sha256": "5b7df25ddb15ea190d01820a27772d5ec04abad05dd5d791463d03793f5ff769",
+        "bytes": 3666
+      },
+      {
+        "file": "math-primary-columns-lesson.json",
+        "sha256": "6b500addc61340b9a8fcf00f2e981c556907a28b7217c0872d27f4487e39243d",
+        "bytes": 3704
       },
       {
         "file": "math-primary-division-meanings-guide.md",
@@ -1721,28 +1788,28 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 468,
-      "questionAndGradingProjection": 460,
+      "boundedRegistryAndPublicationRejection": 479,
+      "questionAndGradingProjection": 471,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 7156.0802,
-      "verifiedRssBytes": 390385664
+      "verifiedMs": 7165.4321,
+      "verifiedRssBytes": 444456960
     },
-    "checkpoint": "authoring/167.txt + authoring/quality-correction-025.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/175.txt + authoring/quality-correction-025.txt + authoring/completions-019.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-leftovers@1",
+        "unit": "unit:foundation-primary-columns@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-division-meanings@1"],
-        "disciplineCount": 328,
-        "levelCount": 227,
-        "unitCount": 10
+        "prerequisites": ["concept:foundation-primary-leftovers@1"],
+        "disciplineCount": 339,
+        "levelCount": 238,
+        "unitCount": 11
       }
     ],
     "existing": [],
@@ -1750,7 +1817,7 @@
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
     ],
-    "resume": "math-primary-leftovers-lesson.json check. Last 167 with correction 025. Next: multi-digit written arithmetic with estimations and inverse checks."
+    "resume": "math-primary-columns-lesson.json check. 168, 170–173, 175 complete. 169 and the second item in 168 are excluded for overlap. 175 fixes the rejected 174. Next: partial products."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -1791,11 +1858,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 329,
+    "privateSamples": 340,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 2961,
-    "privateFeedbackLanguageRenderChecks": 2961,
-    "privateGradingResponseChecks": 4425,
+    "privateQuestionLanguageRenderChecks": 3060,
+    "privateFeedbackLanguageRenderChecks": 3060,
+    "privateGradingResponseChecks": 4578,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -1817,22 +1884,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-24T21:12:15.474Z",
+  "checkedAt": "2026-12-24T21:22:45.004Z",
   "gitCheckpoint": {
-    "commit": "f1c7402c69bb4fc6bbfc9c45d82829797d6f1417",
+    "commit": "2d356893f1bd2c21bb5dcbceb924584aa77f746f",
     "stagedNew": 65,
     "stagedExistingCompleted": 39
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 287,
+    "newOriginals": 298,
     "existingCompletions": 20,
-    "distinctQuestions": 307,
-    "lessonTranslations": 256,
+    "distinctQuestions": 318,
+    "lessonTranslations": 268,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 65,
-    "distinctTranslatedRecordIds": 2744,
+    "acceptedReceipts": 69,
+    "distinctTranslatedRecordIds": 2850,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

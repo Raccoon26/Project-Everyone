@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-picture-data@1",
+  "activeUnit": "unit:foundation-simple-reasons@1",
   "activePhase": "foundations",
-  "nextObjective": "Identify the counting unit, move between a list and a display, use a key and explain the limits of observations.",
+  "nextObjective": "Use joint conditions, test direction, find a valid counterexample and identify a missing clue.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -950,9 +950,91 @@
         "recovery"
       ],
       "scopeNote": "Early time observation with extension problems. No time-zone scheduling or civil grade equivalence."
+    },
+    {
+      "unit": "unit:foundation-picture-data@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-events-and-time@1",
+      "objective": "learning-objective:foundation-picture-data@1",
+      "concept": "concept:foundation-picture-data@1",
+      "course": "course:foundation-picture-data@1",
+      "draftReceipts": [
+        "06182873303b647f2063d8daa32070e67c4ed43e0d01f75616ac4c2781fca7e4",
+        "1a08c8646f0e1d4f4cad973a712b5c077dbdc343aa04a8472ff0adc94e87d642",
+        "40fa1dc3110a8f4e30d377dabaa60991f42cd53a42fa9fa093326fab1211367c"
+      ],
+      "recordsAdded": 204,
+      "newDrafts": 14,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 1,
+          "introductory": 3,
+          "standard": 10
+        },
+        "type": {
+          "choice": 6,
+          "multiple": 1,
+          "numeric": 6,
+          "proof": 1
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-picture-data.json",
+      "lesson": "math-picture-data-lesson.json",
+      "guide": "math-picture-data-guide.md",
+      "checkpoint": "authoring/105.txt + authoring/quality-correction-019.txt",
+      "evidence": {
+        "independentRecount": 14,
+        "manualItems": 1,
+        "objectiveItems": 13,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 14,
+        "localeViews": 126,
+        "responseChecks": 156,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "borrowerPartitions": 52,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Response units, counting marks, missing observations, shared modes, relabelling, changed keys, time sequence and inference limits are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Expert, independent language, rights and release gates pending.",
+      "exerciseChecks": [
+        "Reconstructed distinct votes and counts before and after relabelling. Counted all 52 partitions of five distinct records. Checked the effect of spacing and compared different frequencies of change for one pair of totals.",
+        "Accept other privately described allocations for the manual case if each item appears exactly once, borrower counts differ and a separate non-identifying distinct-person count is justified.",
+        "Checked local group names, symbol keys, a stroke across a group and spoken row descriptions without relying on colour. No official record introduced."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Elementary descriptive counts only. Formal statistical inference and release remain separate."
     }
   ],
-  "activeReason": "Reuse consistent marks, categorisation and count checks to read picture records.",
+  "activeReason": "Connect sortable attributes and the limits of a data claim to elementary justification.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -970,59 +1052,60 @@
     "unit:foundation-balance-mass@1": "c525770605fc62d8ae94ee8e904b0a67e29739e12936bab0f17d345e9dfb108d",
     "unit:foundation-compare-capacity@1": "a41e58ba36cd9240c6ad2676f9afa46253d51611f467935eea63f2d92d83bca0",
     "unit:foundation-events-and-time@1": "8ebe7d76dc31bb7940120cb38ae3c5980957f773e59982bda580f4687f53757f",
-    "unit:foundation-picture-data@1": "196410aa03acf81b934b03e521d6361c46c8acecfd89fe67c60bfef4f7e6bfe2"
+    "unit:foundation-picture-data@1": "196410aa03acf81b934b03e521d6361c46c8acecfd89fe67c60bfef4f7e6bfe2",
+    "unit:foundation-simple-reasons@1": "f40c963026a604a8e16e34e9dd3c0e029a2fb631e687e8562a9916012d6c37da"
   },
-  "pendingAfter": "Use diagrams and statements to revisit elementary logical implications.",
+  "pendingAfter": "Inspect the whole early pathway before moving to the next mathematics phase.",
   "activeDraft": {
-    "unit": "unit:foundation-picture-data@1",
+    "unit": "unit:foundation-simple-reasons@1",
     "state": "IN_PROGRESS",
     "level": 1,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-events-and-time@1",
-    "objective": "learning-objective:foundation-picture-data@1",
-    "concept": "concept:foundation-picture-data@1",
-    "course": "course:foundation-picture-data@1",
+    "prerequisite": "concept:foundation-picture-data@1",
+    "objective": "learning-objective:foundation-simple-reasons@1",
+    "concept": "concept:foundation-simple-reasons@1",
+    "course": "course:foundation-simple-reasons@1",
     "draftReceipts": [
-      "06182873303b647f2063d8daa32070e67c4ed43e0d01f75616ac4c2781fca7e4",
-      "1a08c8646f0e1d4f4cad973a712b5c077dbdc343aa04a8472ff0adc94e87d642",
-      "40fa1dc3110a8f4e30d377dabaa60991f42cd53a42fa9fa093326fab1211367c"
+      "11bb3a895d26ef76725ae4d1fb0d86490cd49db233292c4c8e9ec09457c4010b",
+      "124c0b58543f192ae9f55aa8d13a93a45f99239820a9774f75339b3d00644857",
+      "968d2c4bd3fceebff4868ec698626121147b4bf2097938a681fe6ba855b69ce9"
     ],
-    "recordsAdded": 204,
-    "newDrafts": 14,
+    "recordsAdded": 249,
+    "newDrafts": 17,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 1,
+        "advanced": 5,
         "introductory": 3,
-        "standard": 10
+        "standard": 9
       },
       "type": {
-        "choice": 6,
-        "multiple": 1,
-        "numeric": 6,
-        "proof": 1
+        "choice": 7,
+        "multiple": 5,
+        "numeric": 2,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-picture-data.json",
-    "lesson": "math-picture-data-lesson.json",
-    "guide": "math-picture-data-guide.md",
-    "checkpoint": "authoring/105.txt + authoring/quality-correction-019.txt",
+    "sourcePacket": "foundation-simple-reasons.json",
+    "lesson": "math-simple-reasons-lesson.json",
+    "guide": "math-simple-reasons-guide.md",
+    "checkpoint": "authoring/115.txt + authoring/quality-correction-020.txt",
     "evidence": {
-      "independentRecount": 14,
-      "manualItems": 1,
-      "objectiveItems": 13,
+      "independentRecount": 17,
+      "manualItems": 3,
+      "objectiveItems": 14,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 14,
-      "localeViews": 126,
-      "responseChecks": 156,
+      "distinctRendered": 17,
+      "localeViews": 153,
+      "responseChecks": 330,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "borrowerPartitions": 52,
+      "planOutcomePairs": 256,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -1031,7 +1114,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Response units, counting marks, missing observations, shared modes, relabelling, changed keys, time sequence and inference limits are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Recheck group labels, data order and legends before moving to elementary logic."
+    "review": "Internal only. Truth conditions, converse, negation, order, separating questions, universal evidence and exhaustive counting are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Check the strand ledger before starting primary mathematics."
   }
 }

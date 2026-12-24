@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-fraction-whole@1",
+  "activeUnit": "unit:foundation-primary-fraction-equivalent@1",
   "activePhase": "primary",
-  "nextObjective": "Fix a referent, justify equality of the shares for a specified measure, and count unit fractions precisely.",
+  "nextObjective": "Regroup or subdivide the same whole to justify equal fraction values with different denominators.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -2172,9 +2172,97 @@
         "recovery"
       ],
       "scopeNote": "Precedence on nonnegative whole numbers. No exponent convention assumed."
+    },
+    {
+      "unit": "unit:foundation-primary-fraction-whole@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-grouped-operations@1",
+      "objective": "learning-objective:foundation-primary-fraction-whole@1",
+      "concept": "concept:foundation-primary-fraction-whole@1",
+      "course": "course:foundation-primary-fraction-whole@1",
+      "draftReceipts": [
+        "a2202d59bc2e4e8642c62b357e029b4cebcd1dba20d9f32bc69c8f2c9ae2eb91",
+        "a532b550669ab97d297ab1c7efda8779145bc61c5665651f7167b60690aa203d",
+        "3ccf7a391764c74a4534bffb976f3c1f66930288c6d5eb917479a8d7e84f94b9"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 7
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-fraction-whole.json",
+      "lesson": "math-primary-fraction-whole-lesson.json",
+      "guide": "math-primary-fraction-whole-guide.md",
+      "checkpoint": "authoring/192–197 with quality correction 031 restoring natural Japanese wording before registration.",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 123,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "equalShareCases": 900,
+        "endpointCases": 240,
+        "nonemptyReconstructions": 780,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal subject and three-language read-through. Checked reference lengths and counts, equal measure despite different shapes, disjoint patches, zero and one whole, hidden starting scale, the current remainder as a new whole, and answer units. A count can differ from a length. Independent assessment pending.",
+      "pending": "Independent subject, language and rights review remains open.",
+      "verificationNotes": [
+        "Tested 900 configurations, 240 endpoints and 780 recoveries from nonempty selected shares. Independently counted the covered grid, nonadjacent patches and both dots and intervals.",
+        "Interpreted the same rod by count and length separately. Checked the loop distance without treating the starting point as a positive interval. Confirmed group and sheet meanings of both factors in the teacher example.",
+        "Natural Japanese wording adjusted in 031 before intake. Three private receipts of 74, 55 and 58 records. Replay added none."
+      ],
+      "exerciseChecks": [
+        "Require the reference set and measure, and equal-area evidence rather than congruence. Accept model, movement or verbal alternatives.",
+        "For different original lengths, require both measurements and units. Accept valid alternative names for halves where applicable."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Counting unit fractions within a single specified whole. Equivalent names next."
     }
   ],
-  "activeReason": "Build on sharing and lengths to connect a partition, a measure and a point on a number line.",
+  "activeReason": "Preserve size through unit changes before comparing and combining unlike shares.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -2206,61 +2294,60 @@
     "unit:foundation-primary-partial-products@1": "3fdd2a4b98ffb19cff8cce30c93d281292e7bd9f9ef34b65ab1bce0436741d5c",
     "unit:foundation-primary-written-division@1": "b5c9847dd5c65c191f7344e3103f3cd4a4fb9611fb4880e8dcfcd14aaf1b6bc9",
     "unit:foundation-primary-grouped-operations@1": "572bd66758e3cfff90233b9ed7cec53e0d64dd363d979fbca13136d536bc92cc",
-    "unit:foundation-primary-fraction-whole@1": "56508a100769dac16204f0315caf025a2672d9fb2ba5aa02a28e85b50d9e42e8"
+    "unit:foundation-primary-fraction-whole@1": "56508a100769dac16204f0315caf025a2672d9fb2ba5aa02a28e85b50d9e42e8",
+    "unit:foundation-primary-fraction-equivalent@1": "8110ef0374f5082f07c92ff871f643f8331e93ef0a50225ec93be4b2a059c5a4"
   },
-  "pendingAfter": "Fraction equivalence by refining partitions, comparisons and arithmetic with a common unit.",
+  "pendingAfter": "Compare fractions through meaningful common units, then add and subtract fractions.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-fraction-whole@1",
+    "unit": "unit:foundation-primary-fraction-equivalent@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-grouped-operations@1",
-    "objective": "learning-objective:foundation-primary-fraction-whole@1",
-    "concept": "concept:foundation-primary-fraction-whole@1",
-    "course": "course:foundation-primary-fraction-whole@1",
+    "prerequisite": "concept:foundation-primary-fraction-whole@1",
+    "objective": "learning-objective:foundation-primary-fraction-equivalent@1",
+    "concept": "concept:foundation-primary-fraction-equivalent@1",
+    "course": "course:foundation-primary-fraction-equivalent@1",
     "draftReceipts": [
-      "a2202d59bc2e4e8642c62b357e029b4cebcd1dba20d9f32bc69c8f2c9ae2eb91",
-      "a532b550669ab97d297ab1c7efda8779145bc61c5665651f7167b60690aa203d",
-      "3ccf7a391764c74a4534bffb976f3c1f66930288c6d5eb917479a8d7e84f94b9"
+      "7cd43f6d3693dbb83d9ad3bdb6dcc5cf78a77ec8d86a83dcdb66a2d1d4bc3b0c",
+      "3524fd0a982040b7392d2c8862319aa4aa9556b1f2469dc99e740f2dfc63e7c0"
     ],
-    "recordsAdded": 187,
-    "newDrafts": 12,
+    "recordsAdded": 116,
+    "newDrafts": 7,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 3,
-        "introductory": 2,
-        "standard": 7
+        "standard": 4
       },
       "type": {
-        "choice": 4,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 3,
-        "proof": 4
+        "numeric": 1,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-fraction-whole.json",
-    "lesson": "math-primary-fraction-whole-lesson.json",
-    "guide": "math-primary-fraction-whole-guide.md",
-    "checkpoint": "authoring/192–197 with quality correction 031 restoring natural Japanese wording before registration.",
+    "sourcePacket": "foundation-primary-fraction-equivalent.json",
+    "lesson": "math-primary-fraction-equivalent-lesson.json",
+    "guide": "guide-equivalent-revised.md",
+    "checkpoint": "authoring/198–199, gap only from 200 and 201 with 032 before intake. Excluded the inverse scale prompt. Kept the first guide and referenced guide-equivalent-revised.md for a distinct worked case.",
     "evidence": {
-      "independentRecount": 12,
-      "manualItems": 4,
-      "objectiveItems": 8,
+      "independentRecount": 7,
+      "manualItems": 2,
+      "objectiveItems": 5,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 12,
-      "localeViews": 108,
-      "responseChecks": 123,
+      "distinctRendered": 7,
+      "localeViews": 63,
+      "responseChecks": 93,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "equalShareCases": 900,
-      "endpointCases": 240,
-      "nonemptyReconstructions": 780,
+      "refinedShareCases": 900,
+      "bothEndsAligned": 162,
+      "interiorCutsCrossed": 137,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -2269,7 +2356,8 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal subject and three-language read-through. Checked reference lengths and counts, equal measure despite different shapes, disjoint patches, zero and one whole, hidden starting scale, the current remainder as a new whole, and answer units. A count can differ from a length. Independent assessment pending.",
-    "pending": "Next: use equal refinements and regrouping to explain equivalent fractions. Preserve independent approval gates."
+    "review": "Reviewed all three versions internally for incomplete refinement, gaps between nondivisible block boundaries and matching endpoint lengths. Read both counterexamples and marked alternate valid answers for manual assessment. No independent approval.",
+    "pending": "Next compare fractions with a shared unit and fixed whole. External reviews pending.",
+    "practiceOnlyNotCounted": 1
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-add-tens@1",
+  "activeUnit": "unit:foundation-primary-take-apart@1",
   "activePhase": "primary",
-  "nextObjective": "Explore exchanges, compare representations and check bounds for two-digit addition. Address alignment and missing entries.",
+  "nextObjective": "Represent exchange before removal and use the inverse addition fact to test a two-digit difference.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -1200,9 +1200,97 @@
         "recovery"
       ],
       "scopeNote": "Early three-digit integers and place comparison, including the lower and upper boundaries only. Private internal checkpoint."
+    },
+    {
+      "unit": "unit:foundation-primary-add-tens@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-tens-and-ones@1",
+      "objective": "learning-objective:foundation-primary-add-tens@1",
+      "concept": "concept:foundation-primary-add-tens@1",
+      "course": "course:foundation-primary-add-tens@1",
+      "draftReceipts": [
+        "92d24727de5a0c6cb48907ddc12abe21732eaf2d4f0c5abc9fe851715128ffb5",
+        "90596e04a0a0a941aa75d5062b5cf571552ac73f7bc13968d4e1c1c281d1a646",
+        "071c003a5aeb5552d52859077bbd1f370554f067d92d1b78c4693c69ca1e3223",
+        "fb9461ef894b15a055808a7face415ebdcbad1679a97777b1e433c9b04a578c9"
+      ],
+      "recordsAdded": 207,
+      "newDrafts": 14,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 3,
+          "standard": 8
+        },
+        "type": {
+          "choice": 5,
+          "multiple": 2,
+          "numeric": 5,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-add-tens.json",
+      "lesson": "math-primary-add-tens-lesson.json",
+      "guide": "math-primary-add-tens-guide.md",
+      "checkpoint": "authoring/132.txt + authoring/quality-correction-021.txt",
+      "evidence": {
+        "independentRecount": 14,
+        "manualItems": 2,
+        "objectiveItems": 12,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 14,
+        "localeViews": 126,
+        "responseChecks": 186,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "orderedAddendPairs": 8100,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Alignment, carry unit, bounds, multi-step regrouping, record identity, missing digits, packing tens and optimization are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Independent review, licensing, classroom and release gates outstanding.",
+      "verificationNotes": [
+        "Enumerated every ordered pair of two-digit numbers. Observed 3,645 ones exchanges, including 360 cases in which the new ten completed a hundred. Checked all 24 card orders and both distinct optimal pairings.",
+        "Preserved all reading evidence when a single-item preview occupied an index of a group. The retained shared output included the original first projection. Its keys and checks were matched to the exact request and recorded under another unused receipt index. The fourteen positions match fourteen distinct question keys.",
+        "Read-only receipt queries gave four additions of 97, 42, 55 and 13 records. Compared their sum, workspace count, ordered keys and recovery delta. No failed draft aggregator wrote an intake."
+      ],
+      "exerciseChecks": [
+        "Check all ordered two-digit pairs by combining separate lists of loose ones. Independently count exchange outcomes and recover maximums by full card order.",
+        "Manual reasoning requires a valid bound and a separate example from the changed condition. For the card puzzle require a reason for maximum value, both valid pairings and no change just from order.",
+        "Read regrouping, original load and the interpretation of a small digit in three locales. Natural Japanese place names and exact Korean response agreement retained."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Addition with two-digit inputs. Some sums reach a hundred. Reasoning extensions are not evidence of completing all operations."
     }
   ],
-  "activeReason": "Combine the completed part-whole objective with tens and ones. Preserve the direct link to the exact tens-and-ones concept. Apply the new hundreds position when a two-digit sum reaches a hundred.",
+  "activeReason": "Turn a ten into ones while preserving the quantity, use the additive inverse to check and compare across units.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -1223,39 +1311,39 @@
     "unit:foundation-picture-data@1": "196410aa03acf81b934b03e521d6361c46c8acecfd89fe67c60bfef4f7e6bfe2",
     "unit:foundation-simple-reasons@1": "f40c963026a604a8e16e34e9dd3c0e029a2fb631e687e8562a9916012d6c37da",
     "unit:foundation-primary-hundreds@1": "d4e5c32ff83e9f5d1ee0ab7f67afea246255f04b39d7d92e3815f6eb41f5ec04",
-    "unit:foundation-primary-add-tens@1": "394f6508626f7d5c39d5e4562b1796f21b968cd3f5d0bc5c8d6f962715b5eee6"
+    "unit:foundation-primary-add-tens@1": "394f6508626f7d5c39d5e4562b1796f21b968cd3f5d0bc5c8d6f962715b5eee6",
+    "unit:foundation-primary-take-apart@1": "f8d8b10142aa69ffa075ebfa477fccb1897bdbabb28d8efa5fe03bb77433ebf9"
   },
-  "pendingAfter": "Use inverse exchange in subtraction.",
+  "pendingAfter": "Distinguish equal groups from equal counts of objects and introduce multiplication.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-add-tens@1",
+    "unit": "unit:foundation-primary-take-apart@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
     "prerequisite": "concept:foundation-tens-and-ones@1",
-    "objective": "learning-objective:foundation-primary-add-tens@1",
-    "concept": "concept:foundation-primary-add-tens@1",
-    "course": "course:foundation-primary-add-tens@1",
+    "objective": "learning-objective:foundation-primary-take-apart@1",
+    "concept": "concept:foundation-primary-take-apart@1",
+    "course": "course:foundation-primary-take-apart@1",
     "draftReceipts": [
-      "92d24727de5a0c6cb48907ddc12abe21732eaf2d4f0c5abc9fe851715128ffb5",
-      "90596e04a0a0a941aa75d5062b5cf571552ac73f7bc13968d4e1c1c281d1a646",
-      "071c003a5aeb5552d52859077bbd1f370554f067d92d1b78c4693c69ca1e3223",
-      "fb9461ef894b15a055808a7face415ebdcbad1679a97777b1e433c9b04a578c9"
+      "f80234011ffc0fafcd6154bb61de028220b6bb55dff0f5189c939f5fa093abc3",
+      "030569a8da4b01b1b27becfac06161f4b9217160b902be7289c25a5326c20c19",
+      "ce0aca2b9125dfa1dcd763329f80e93516935b024724a4aae327b2bb1e29023c"
     ],
-    "recordsAdded": 207,
-    "newDrafts": 14,
+    "recordsAdded": 181,
+    "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
-        "introductory": 3,
-        "standard": 8
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 6
       },
       "type": {
         "choice": 5,
         "multiple": 2,
-        "numeric": 5,
+        "numeric": 3,
         "proof": 2
       }
     },
@@ -1263,20 +1351,21 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-add-tens.json",
-    "lesson": "math-primary-add-tens-lesson.json",
-    "guide": "math-primary-add-tens-guide.md",
-    "checkpoint": "authoring/132.txt + authoring/quality-correction-021.txt",
+    "sourcePacket": "foundation-primary-take-apart.json",
+    "lesson": "math-primary-take-apart-lesson.json",
+    "guide": "math-primary-take-apart-guide.md",
+    "checkpoint": "authoring/139.txt + authoring/quality-correction-021.txt",
     "evidence": {
-      "independentRecount": 14,
+      "independentRecount": 12,
       "manualItems": 2,
-      "objectiveItems": 12,
+      "objectiveItems": 10,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 14,
-      "localeViews": 126,
-      "responseChecks": 186,
+      "distinctRendered": 12,
+      "localeViews": 108,
+      "responseChecks": 174,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "orderedAddendPairs": 8100,
+      "orderedDifferencePairs": 4095,
+      "regroupedPairs": 1620,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -1285,12 +1374,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Alignment, carry unit, bounds, multi-step regrouping, record identity, missing digits, packing tens and optimization are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Verify order and bounds against both classroom methods before proceeding to subtraction. Independent review pending.",
-    "verificationNotes": [
-      "Enumerated every ordered pair of two-digit numbers. Observed 3,645 ones exchanges, including 360 cases in which the new ten completed a hundred. Checked all 24 card orders and both distinct optimal pairings.",
-      "Preserved all reading evidence when a single-item preview occupied an index of a group. The retained shared output included the original first projection. Its keys and checks were matched to the exact request and recorded under another unused receipt index. The fourteen positions match fourteen distinct question keys.",
-      "Read-only receipt queries gave four additions of 97, 42, 55 and 13 records. Compared their sum, workspace count, ordered keys and recovery delta. No failed draft aggregator wrote an intake."
-    ]
+    "review": "Internal only. Conservation, a comparison, error analysis, counter readings, missing place value, capacity, stopping points and boundary proofs checked. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Compare counting up and successive removals against learner explanations before independent review."
   }
 }

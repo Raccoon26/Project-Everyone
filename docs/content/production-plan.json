@@ -16,7 +16,21 @@
     "languageVersions": 1500000,
     "existingQuestionCompletion": true,
     "expansionTranslationPaused": true,
-    "completionCheckpoint": "docs/content/tri-language-production-progress.json"
+    "completionCheckpoint": "docs/content/tri-language-production-progress.json",
+    "strategy": "subject-depth-first",
+    "discipline": "discipline:01",
+    "unit": "unit:addition-number-bonds@4",
+    "sequence": [
+      "foundations",
+      "primary",
+      "lower-secondary",
+      "upper-secondary",
+      "undergraduate",
+      "advanced"
+    ],
+    "focusLedger": "docs/content/math-focus.json",
+    "handoff": "LQ-04",
+    "requireUnitReview": true
   },
   "fields": [
     {

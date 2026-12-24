@@ -23,6 +23,7 @@ import {
 } from "../../packages/learning-engine/src/lesson.ts";
 import {
   renderBlocks,
+  renderFeedbackStep,
   safeReference,
 } from "../../packages/learning-engine/src/blocks.ts";
 
@@ -343,4 +344,17 @@ describe("allowed learning blocks", () => {
     expect(safeReference("javascript:")).toBeUndefined();
     expect(safeReference("data:text/plain,fixture")).toBeUndefined();
   });
+});
+
+it("preserves a leading arithmetic sign in a feedback step without rewriting actual lists", () => {
+  for (const sign of ["+", "-"]) {
+    const value = sign + " は計算の記号です。";
+    expect(renderFeedbackStep(value, "test-step")).toEqual(
+      renderBlocks(value, "text", "test-step").blocks,
+    );
+  }
+  const list = "+ first\n+ second";
+  expect(renderFeedbackStep(list, "test-step")).toEqual(
+    renderBlocks(list, "markdown", "test-step").blocks,
+  );
 });

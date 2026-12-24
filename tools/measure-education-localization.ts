@@ -85,6 +85,15 @@ try {
       const discipline = db.prepare(
         "SELECT body FROM records WHERE id=? ORDER BY revision DESC LIMIT 1",
       );
+      for (const exact of (
+        batch as { retained?: { id: string; revision: number }[] }
+      ).retained ?? []) {
+        const ref = lookup.get(exact.id, exact.revision);
+        assert(ref, "Missing exact retained translation");
+        const row = JSON.parse(String(ref.body)) as ContentRecord;
+        assert(row.kind === "translation" && identity(row) === identity(exact));
+        records.set(identity(row), row);
+      }
       const queue = [...records.values()];
       const key = { id: id!, revision: Number(revision) };
       if (!records.has(identity(key))) {

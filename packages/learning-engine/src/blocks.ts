@@ -82,6 +82,13 @@ export function safeReference(value: string) {
 
 const plain = (node: Ast): string =>
   node.value ?? node.children?.map(plain).join("") ?? "";
+// A single step already lives inside an ordered list. Preserve a leading
+// arithmetic sign instead of turning it into an invisible Markdown bullet.
+export function renderFeedbackStep(value: string, prefix: string) {
+  const source =
+    /^[+-][ \t]/u.test(value) && !/[\r\n]/u.test(value) ? "\\" + value : value;
+  return renderBlocks(source, "markdown", prefix).blocks;
+}
 export function renderBlocks(source: string, format: unknown, prefix: string) {
   const toc: { id: string; title: string }[] = [];
   if (!source.trim()) return { blocks: [] as Block[], toc };

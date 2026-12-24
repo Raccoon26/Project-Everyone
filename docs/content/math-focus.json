@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-take-apart@1",
+  "activeUnit": "unit:foundation-primary-equal-groups@1",
   "activePhase": "primary",
-  "nextObjective": "Represent exchange before removal and use the inverse addition fact to test a two-digit difference.",
+  "nextObjective": "Identify group size and group count, distinguish equal groups from an incidental total, and relate repeated addition to a product.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -1288,9 +1288,96 @@
         "recovery"
       ],
       "scopeNote": "Addition with two-digit inputs. Some sums reach a hundred. Reasoning extensions are not evidence of completing all operations."
+    },
+    {
+      "unit": "unit:foundation-primary-take-apart@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-tens-and-ones@1",
+      "objective": "learning-objective:foundation-primary-take-apart@1",
+      "concept": "concept:foundation-primary-take-apart@1",
+      "course": "course:foundation-primary-take-apart@1",
+      "draftReceipts": [
+        "f80234011ffc0fafcd6154bb61de028220b6bb55dff0f5189c939f5fa093abc3",
+        "030569a8da4b01b1b27becfac06161f4b9217160b902be7289c25a5326c20c19",
+        "ce0aca2b9125dfa1dcd763329f80e93516935b024724a4aae327b2bb1e29023c"
+      ],
+      "recordsAdded": 181,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 6
+        },
+        "type": {
+          "choice": 5,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-take-apart.json",
+      "lesson": "math-primary-take-apart-lesson.json",
+      "guide": "math-primary-take-apart-guide.md",
+      "checkpoint": "authoring/139.txt + authoring/quality-correction-021.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 2,
+        "objectiveItems": 10,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 174,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "orderedDifferencePairs": 4095,
+        "regroupedPairs": 1620,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Conservation, a comparison, error analysis, counter readings, missing place value, capacity, stopping points and boundary proofs checked. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Independent subject, native language and rights reviews remain open.",
+      "verificationNotes": [
+        "All 4,095 nonnegative two-digit pairs checked by recomposing the start, including 1,620 exchanges and the full extreme range for adjacent tens.",
+        "Reconciled three draft receipts, 58, 55 and 68 additions. Replay delta zero. Rejected file 138 before intake because of a missing localized answer field. Stored corrected 139 separately.",
+        "Compared the 52 and 70 examples with inverse checks and checked both extra examples by independent addition. No individual learner trials or human review claimed."
+      ],
+      "exerciseChecks": [
+        "Require explanations of conservation and unpacking in the hundred task. For adjacent decades check the shortage bound and both extremes. Equivalent explanations are valid.",
+        "Read the three language editions for quantities, direction of the comparison, additional versus remaining stock and cumulative readings. Manual tasks get no objective credit."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Two-digit subtraction with regrouping and a boundary hundred. No broad curriculum completion."
     }
   ],
-  "activeReason": "Turn a ten into ones while preserving the quantity, use the additive inverse to check and compare across units.",
+  "activeReason": "Use addition and its inverse to check group sizes, partial groups and totals before division.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -1312,60 +1399,62 @@
     "unit:foundation-simple-reasons@1": "f40c963026a604a8e16e34e9dd3c0e029a2fb631e687e8562a9916012d6c37da",
     "unit:foundation-primary-hundreds@1": "d4e5c32ff83e9f5d1ee0ab7f67afea246255f04b39d7d92e3815f6eb41f5ec04",
     "unit:foundation-primary-add-tens@1": "394f6508626f7d5c39d5e4562b1796f21b968cd3f5d0bc5c8d6f962715b5eee6",
-    "unit:foundation-primary-take-apart@1": "f8d8b10142aa69ffa075ebfa477fccb1897bdbabb28d8efa5fe03bb77433ebf9"
+    "unit:foundation-primary-take-apart@1": "f8d8b10142aa69ffa075ebfa477fccb1897bdbabb28d8efa5fe03bb77433ebf9",
+    "unit:foundation-primary-equal-groups@1": "a3e14b6ce9bba81eaafbe2b617f4de6b0f694eb226eb89d1f5ef9a0cf6ce9754"
   },
-  "pendingAfter": "Distinguish equal groups from equal counts of objects and introduce multiplication.",
+  "pendingAfter": "Rectangular arrays and changing the grouping, then sharing and measuring division.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-take-apart@1",
+    "unit": "unit:foundation-primary-equal-groups@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-tens-and-ones@1",
-    "objective": "learning-objective:foundation-primary-take-apart@1",
-    "concept": "concept:foundation-primary-take-apart@1",
-    "course": "course:foundation-primary-take-apart@1",
+    "prerequisite": "concept:foundation-primary-take-apart@1",
+    "objective": "learning-objective:foundation-primary-equal-groups@1",
+    "concept": "concept:foundation-primary-equal-groups@1",
+    "course": "course:foundation-primary-equal-groups@1",
     "draftReceipts": [
-      "f80234011ffc0fafcd6154bb61de028220b6bb55dff0f5189c939f5fa093abc3",
-      "030569a8da4b01b1b27becfac06161f4b9217160b902be7289c25a5326c20c19",
-      "ce0aca2b9125dfa1dcd763329f80e93516935b024724a4aae327b2bb1e29023c"
+      "5192eba9ef74220356deb6ffb29dfb5da766219f31fbe7e4c45f3f8fec99aefd",
+      "220d0972cff4d5860aff93da57238a5224421c4d5969df5c0793f22a423e33e2",
+      "70f697860cdcd19a8900e7d6d374231114139018a3f8b781dca39c61aa897ad4"
     ],
-    "recordsAdded": 181,
+    "recordsAdded": 184,
     "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
-        "standard": 6
+        "advanced": 3,
+        "introductory": 4,
+        "standard": 5
       },
       "type": {
-        "choice": 5,
-        "multiple": 2,
-        "numeric": 3,
-        "proof": 2
+        "choice": 6,
+        "multiple": 1,
+        "numeric": 2,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-take-apart.json",
-    "lesson": "math-primary-take-apart-lesson.json",
-    "guide": "math-primary-take-apart-guide.md",
-    "checkpoint": "authoring/139.txt + authoring/quality-correction-021.txt",
+    "sourcePacket": "foundation-primary-equal-groups.json",
+    "lesson": "math-primary-equal-groups-lesson.json",
+    "guide": "math-primary-equal-groups-guide.md",
+    "checkpoint": "authoring/145.txt + authoring/quality-correction-022.txt",
     "evidence": {
       "independentRecount": 12,
-      "manualItems": 2,
-      "objectiveItems": 10,
+      "manualItems": 3,
+      "objectiveItems": 9,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 12,
       "localeViews": 108,
-      "responseChecks": 174,
+      "responseChecks": 138,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "orderedDifferencePairs": 4095,
-      "regroupedPairs": 1620,
+      "groupSizeCases": 90,
+      "partialGroupCases": 324,
+      "positiveAllocations": 165,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -1374,7 +1463,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Conservation, a comparison, error analysis, counter readings, missing place value, capacity, stopping points and boundary proofs checked. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Compare counting up and successive removals against learner explanations before independent review."
+    "review": "Internal only. Per-group units, object identity, nested kits, incomplete groups, sharing conditions and the empty group checked. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Contrast the single group, empty groups and disjointness before independent review."
   }
 }

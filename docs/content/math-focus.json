@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-balance-mass@1",
+  "activeUnit": "unit:foundation-compare-capacity@1",
   "activePhase": "foundations",
-  "nextObjective": "Check an unloaded balance, interpret its position at rest, use identical units and compare both sides after removing equal masses.",
+  "nextObjective": "Distinguish current volume from capacity, transfer contents without loss and compare using a consistent measure.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -701,9 +701,92 @@
         "recovery"
       ],
       "scopeNote": "Internal comparison of lengths in familiar units under explicit conditions. Independent examination remains open."
+    },
+    {
+      "unit": "unit:foundation-balance-mass@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-compare-lengths@1",
+      "objective": "learning-objective:foundation-balance-mass@1",
+      "concept": "concept:foundation-balance-mass@1",
+      "course": "course:foundation-balance-mass@1",
+      "draftReceipts": [
+        "482d1f970ab751568ff22b5c1799fe52dc4837e9be29e731112605a37866b400",
+        "6d008d633ecd70e82d8179ea5d6615da7b0bac9b7b06cdd35b123d333cad6b5a",
+        "07e116b7c75972825d96ab5e93949199102d7107a52bc75539c9502211004467",
+        "997c5c18b700f404bb64359bb88258e0dd6aa4c159d08614d634b432bebd2c6f"
+      ],
+      "recordsAdded": 236,
+      "newDrafts": 16,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 7,
+          "introductory": 3,
+          "standard": 6
+        },
+        "type": {
+          "choice": 8,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-balance-mass.json",
+      "lesson": "math-balance-mass-lesson.json",
+      "guide": "math-balance-mass-guide.md",
+      "checkpoint": "authoring/081.txt + authoring/quality-correction-017.txt",
+      "evidence": {
+        "independentRecount": 16,
+        "manualItems": 3,
+        "objectiveItems": 13,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 16,
+        "localeViews": 144,
+        "responseChecks": 183,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "orderedMassTriples": 1000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Settled positions, unit calibration, tare, candidate weighing plans, order constraints, equal exchanges and insufficient information are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Separate expert, native language, rights and publication review.",
+      "exerciseChecks": [
+        "Recalculated all keys under the equal-arm, level-empty and settled-reading assumptions. Tested integer triples over the range one through ten and checked all outcomes under four weighing plans.",
+        "Separate reasoning credit for an unequal decomposition plus the additional equality condition, the impossibility of simultaneous readings with an unbiased retest plan, and the distinction between oscillation and rest.",
+        "Reviewed the reading of Korean particle endings and Japanese observation terms, and removed the pair that repeated the tare structure under new names. No count for that candidate."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Internal registration for elementary observed comparisons with an ideal balance only. Actual instrument calibration and formal review are separate."
     }
   ],
-  "activeReason": "Extend consistent units and one-to-one matching to mass. Reuse ordering, equal quantities and difference.",
+  "activeReason": "Contrast measuring mass with how much a vessel can hold. Apply the same-unit rule to filling conditions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -718,39 +801,40 @@
     "unit:foundation-flat-and-solid@1": "0d0b147f3a44a663dcc479347583d43edda310011d9c29ffe76ef489320deb10",
     "unit:foundation-sort-and-repeat@1": "f7d135b55880f56dc2441a1c624a7d68ea06e601db0b29fc3354d2041f5fc9c7",
     "unit:foundation-compare-lengths@1": "acc08c49f7ef99f247f0fc5f43503424b49d4150ce6a4a10e23b6371e9a2e953",
-    "unit:foundation-balance-mass@1": "c525770605fc62d8ae94ee8e904b0a67e29739e12936bab0f17d345e9dfb108d"
+    "unit:foundation-balance-mass@1": "c525770605fc62d8ae94ee8e904b0a67e29739e12936bab0f17d345e9dfb108d",
+    "unit:foundation-compare-capacity@1": "a41e58ba36cd9240c6ad2676f9afa46253d51611f467935eea63f2d92d83bca0"
   },
-  "pendingAfter": "Follow with capacity and volume using a fixed fill line.",
+  "pendingAfter": "Continue with event sequence and elapsed time.",
   "activeDraft": {
-    "unit": "unit:foundation-balance-mass@1",
+    "unit": "unit:foundation-compare-capacity@1",
     "state": "IN_PROGRESS",
     "level": 1,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-compare-lengths@1",
-    "objective": "learning-objective:foundation-balance-mass@1",
-    "concept": "concept:foundation-balance-mass@1",
-    "course": "course:foundation-balance-mass@1",
+    "prerequisite": "concept:foundation-balance-mass@1",
+    "objective": "learning-objective:foundation-compare-capacity@1",
+    "concept": "concept:foundation-compare-capacity@1",
+    "course": "course:foundation-compare-capacity@1",
     "draftReceipts": [
-      "482d1f970ab751568ff22b5c1799fe52dc4837e9be29e731112605a37866b400",
-      "6d008d633ecd70e82d8179ea5d6615da7b0bac9b7b06cdd35b123d333cad6b5a",
-      "07e116b7c75972825d96ab5e93949199102d7107a52bc75539c9502211004467",
-      "997c5c18b700f404bb64359bb88258e0dd6aa4c159d08614d634b432bebd2c6f"
+      "7a8c3eb991bc60b96ecb9dd8c9ffb8914549e8abae4fe7468dcb0d1a1c5b871a",
+      "7afa4cbda76c2f9077eeca53a787ffa0535eff7a2396f80463e1ec13f6c60ab8",
+      "12f9cf354d610ec5606fe7a34d0e7afa7fe20cc6131c3fd97cea34bf8e0c2146",
+      "8c3b8e8a3e0b426e349d04aa0167bd0d943d25d94eb37796686b72e9c64fd5d2"
     ],
-    "recordsAdded": 236,
-    "newDrafts": 16,
+    "recordsAdded": 210,
+    "newDrafts": 14,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 7,
+        "advanced": 3,
         "introductory": 3,
-        "standard": 6
+        "standard": 8
       },
       "type": {
-        "choice": 8,
-        "multiple": 2,
-        "numeric": 3,
+        "choice": 6,
+        "multiple": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -758,20 +842,20 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-balance-mass.json",
-    "lesson": "math-balance-mass-lesson.json",
-    "guide": "math-balance-mass-guide.md",
-    "checkpoint": "authoring/081.txt + authoring/quality-correction-017.txt",
+    "sourcePacket": "foundation-compare-capacity.json",
+    "lesson": "math-compare-capacity-lesson.json",
+    "guide": "math-compare-capacity-guide.md",
+    "checkpoint": "authoring/089.txt + authoring/quality-correction-018.txt",
     "evidence": {
-      "independentRecount": 16,
+      "independentRecount": 14,
       "manualItems": 3,
-      "objectiveItems": 13,
+      "objectiveItems": 11,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 16,
-      "localeViews": 144,
-      "responseChecks": 183,
+      "distinctRendered": 14,
+      "localeViews": 126,
+      "responseChecks": 228,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "orderedMassTriples": 1000,
+      "pourCases": 650,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -780,7 +864,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Settled positions, unit calibration, tare, candidate weighing plans, order constraints, equal exchanges and insufficient information are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Revisit physical assumptions and counterexamples before capacity."
+    "review": "Internal only. Present amount, fill mark, common vessel, partial scoops, shape, equal sharing, overflow, calibration and sealed totals are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Compare ideal transfer assumptions and equal interiors before work on time."
   }
 }

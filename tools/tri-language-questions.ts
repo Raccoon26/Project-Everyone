@@ -257,6 +257,7 @@ function run() {
       CREATE TABLE IF NOT EXISTS metadata (name TEXT PRIMARY KEY, value TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS exclusions (id TEXT PRIMARY KEY REFERENCES bundles(id), reason TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS unit_questions (unit_id TEXT NOT NULL, question_id TEXT NOT NULL, category TEXT NOT NULL CHECK(category IN ('registered','staged')), PRIMARY KEY(unit_id,question_id,category));
+      CREATE TABLE IF NOT EXISTS verified_drafts (id TEXT PRIMARY KEY REFERENCES bundles(id) ON DELETE CASCADE, digest TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS draft_history (id TEXT NOT NULL, source_digest TEXT NOT NULL, snapshot TEXT NOT NULL, PRIMARY KEY(id,source_digest));
     `);
     const linkUnit = stage.prepare(
@@ -522,91 +523,109 @@ function run() {
         projected = 0,
         gated = 0,
         maxClosure = 0;
-      for (const row of stage
-        .prepare(
-          "SELECT id,revision,records,bytes,origin FROM bundles WHERE NOT EXISTS(SELECT 1 FROM exclusions WHERE exclusions.id=bundles.id) ORDER BY id",
-        )
-        .iterate()) {
-        const payload = String(row.records);
-        if (Buffer.byteLength(payload) !== row.bytes)
-          throw new Error("Payload size mismatch " + row.id);
-        const batch = JSON.parse(payload) as Pick<
-          Registry,
-          "records" | "sources" | "rights"
-        >;
-        const q =
-          batch.records.find((entry) => entry.id === row.id) ??
-          find({ id: String(row.id), revision: Number(row.revision) });
-        if (row.origin === "new")
-          for (const link of q.links.filter((link) => link.role === "unit"))
-            linkUnit.run(link.target.id, q.id, "staged");
-        const retained = (
-          (batch as { retained?: ContentKey[] }).retained ?? []
-        ).map((key) => find(key));
-        for (const entry of retained) {
-          const source = entry.links.find((link) => link.role === "original");
-          if (
-            !source ||
-            !languages.includes(entry.locale as Language) ||
-            identity(
-              exactTranslation(find(source.target), entry.locale as Language)!,
-            ) !== identity(entry)
+      const evidence = stage.prepare(
+        "INSERT OR REPLACE INTO verified_drafts VALUES (?,?)",
+      );
+      stage.exec("BEGIN IMMEDIATE");
+      try {
+        for (const row of stage
+          .prepare(
+            "SELECT id,revision,records,bytes,origin FROM bundles WHERE NOT EXISTS(SELECT 1 FROM exclusions WHERE exclusions.id=bundles.id) ORDER BY id",
           )
-            throw new Error("Exact language reference changed");
-        }
-        const deps = closure([q, ...batch.records, ...retained]);
-        const registry = validateRegistry(
-          {
-            ...baseHeader,
-            records: [...deps.values()],
-            sources: batch.sources,
-            rights: batch.rights,
-          },
-          String(row.id),
-        );
-        checkPrivate(registry, batch.records);
-        maxClosure = Math.max(maxClosure, deps.size);
-        const privateRecords = registry.records.map((record) => ({
-          ...record,
-          fingerprint: fingerprint(record),
-          sources: [],
-        }));
-        const selected = buildBank(privateRecords, date).fixed.find(
-          (item) => identity(item.row.key) === identity(q),
-        );
-        if (!selected) {
-          if (q.risk !== "high")
-            throw new Error(
-              "Missing ordinary question bank projection " + q.id,
-            );
-          gated++;
-        } else {
-          if (
-            q.links.some(
-              (l) => l.role === "media" && find(l.target).kind === "diagram",
-            ) &&
-            selected.prompts.some(
-              (p) =>
-                p.locale !== q.locale &&
-                !selected.localizedDrawings?.[p.locale],
+          .iterate()) {
+          const payload = String(row.records);
+          if (Buffer.byteLength(payload) !== row.bytes)
+            throw new Error("Payload size mismatch " + row.id);
+          const batch = JSON.parse(payload) as Pick<
+            Registry,
+            "records" | "sources" | "rights"
+          >;
+          const q =
+            batch.records.find((entry) => entry.id === row.id) ??
+            find({ id: String(row.id), revision: Number(row.revision) });
+          if (row.origin === "new")
+            for (const link of q.links.filter((link) => link.role === "unit"))
+              linkUnit.run(link.target.id, q.id, "staged");
+          const retained = (
+            (batch as { retained?: ContentKey[] }).retained ?? []
+          ).map((key) => find(key));
+          for (const entry of retained) {
+            const source = entry.links.find((link) => link.role === "original");
+            if (
+              !source ||
+              !languages.includes(entry.locale as Language) ||
+              identity(
+                exactTranslation(
+                  find(source.target),
+                  entry.locale as Language,
+                )!,
+              ) !== identity(entry)
             )
-          )
-            throw new Error("Missing translated drawing " + q.id);
-          if (selected.prompts.length !== 3)
-            throw new Error(
-              "Incomplete localized question bank projection " + q.id,
-            );
-          const result = gradingProjection(privateRecords, [selected], date)[0];
-          if (!result || (result.feedbackVariants?.length ?? 0) !== 2)
-            throw new Error("Incomplete localized feedback " + q.id);
-          if (
-            q.links.some((link) => link.role === "hint") &&
-            result.hints.some((hint) => hint.variants?.length !== 2)
-          )
-            throw new Error("Incomplete localized hints " + q.id);
-          projected++;
+              throw new Error("Exact language reference changed");
+          }
+          const deps = closure([q, ...batch.records, ...retained]);
+          const registry = validateRegistry(
+            {
+              ...baseHeader,
+              records: [...deps.values()],
+              sources: batch.sources,
+              rights: batch.rights,
+            },
+            String(row.id),
+          );
+          checkPrivate(registry, batch.records);
+          maxClosure = Math.max(maxClosure, deps.size);
+          const privateRecords = registry.records.map((record) => ({
+            ...record,
+            fingerprint: fingerprint(record),
+            sources: [],
+          }));
+          const selected = buildBank(privateRecords, date).fixed.find(
+            (item) => identity(item.row.key) === identity(q),
+          );
+          if (!selected) {
+            if (q.risk !== "high")
+              throw new Error(
+                "Missing ordinary question bank projection " + q.id,
+              );
+            gated++;
+          } else {
+            if (
+              q.links.some(
+                (l) => l.role === "media" && find(l.target).kind === "diagram",
+              ) &&
+              selected.prompts.some(
+                (p) =>
+                  p.locale !== q.locale &&
+                  !selected.localizedDrawings?.[p.locale],
+              )
+            )
+              throw new Error("Missing translated drawing " + q.id);
+            if (selected.prompts.length !== 3)
+              throw new Error(
+                "Incomplete localized question bank projection " + q.id,
+              );
+            const result = gradingProjection(
+              privateRecords,
+              [selected],
+              date,
+            )[0];
+            if (!result || (result.feedbackVariants?.length ?? 0) !== 2)
+              throw new Error("Incomplete localized feedback " + q.id);
+            if (
+              q.links.some((link) => link.role === "hint") &&
+              result.hints.some((hint) => hint.variants?.length !== 2)
+            )
+              throw new Error("Incomplete localized hints " + q.id);
+            projected++;
+          }
+          evidence.run(String(row.id), digest(payload));
+          validated++;
         }
-        validated++;
+        stage.exec("COMMIT");
+      } catch (error) {
+        stage.exec("ROLLBACK");
+        throw error;
       }
       console.log(
         JSON.stringify(

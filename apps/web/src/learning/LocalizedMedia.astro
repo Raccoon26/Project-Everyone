@@ -1,0 +1,32 @@
+---
+import Media from "./Media.astro";
+import type { PublicRecord } from "../../../../packages/content-schema/src/publication.ts";
+import type { Translate } from "../../../../packages/localization/src/messages.ts";
+interface Props {
+  asset: PublicRecord;
+  variants: PublicRecord[];
+  t: Translate;
+  locale: string;
+}
+const { asset, variants, t, locale } = Astro.props;
+const preferred = variants.some((v) => v.locale === locale)
+  ? locale
+  : asset.locale;
+---
+
+{
+  variants.length ? (
+    <div data-reader-drawing={asset.locale}>
+      {[asset, ...variants].map((view) => (
+        <div
+          data-drawing-language={view.locale}
+          hidden={view.locale !== preferred}
+        >
+          <Media asset={view} {t} />
+        </div>
+      ))}
+    </div>
+  ) : (
+    <Media {asset} {t} />
+  )
+}

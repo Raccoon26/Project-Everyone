@@ -100,7 +100,7 @@
       "level": 0,
       "scope": "international",
       "state": "UNIT_COMPLETE",
-      "scopeNote": "Private instructional coverage and AI internal checks for this objective only. Independent review, media localization, and public release remain separate.",
+      "scopeNote": "Private instructional coverage and AI internal checks for this objective only. Exact matching image labels supplemented subsequently. Independent review and public release remain separate.",
       "prerequisite": "concept:quantity-object-match-prerequisite@1",
       "objective": "learning-objective:quantity-object-match@1",
       "concept": "concept:quantity-object-match@1",
@@ -134,12 +134,14 @@
       ],
       "review": "AI internal only; three Japanese wording revisions in the unit workspace. No official equivalence, native review or approval.",
       "privateDraftReceipt": "407c0f9557d77c1c89d594ee06c747dcf2c9786ee04cf052bd1c7a48ae0ddad0",
-      "wordingReceipt": "7beab5361bad36934c3740cb30361177cce43169ec0f440cf86159cd9ca2dde9"
+      "wordingReceipt": "7beab5361bad36934c3740cb30361177cce43169ec0f440cf86159cd9ca2dde9",
+      "additionalDrawingReceipt": "43a4c1ef2e4f9da1a3b62552a777c3f6a3f9e313fdc8830e87e740e32be57e93",
+      "localizedDiagramLabels": 9
     }
   ],
   "activeReason": "The prerequisite is counting one object at a time. Exact unit revision 4 adds part-whole strategies before percentage or algebra. No cross-subject balancing.",
   "gaps": [
-    "Question drawing complete for the inverse facts. Extend figure review to the standalone lesson and the earlier matching diagram. Track unsupported assets separately.",
+    "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Add the unregistered foundations and primary scopes in prerequisite order. The current math registry contains only four authored units. No level-to-grade equivalence is implied."
   ],
   "handoff": "LQ-04",
@@ -150,11 +152,11 @@
     "state": "IN_PROGRESS",
     "existing": 15,
     "completions": 15,
-    "newDrafts": 11,
+    "newDrafts": 17,
     "localizedLessonRecords": 13,
     "dependencies": 163,
-    "recordsAdded": 226,
-    "receiptCount": 2,
+    "recordsAdded": 304,
+    "receiptCount": 4,
     "privateDraftReceipt": "4fc5fffb6f85030fa8c333baf2a972a3a3f3f21c6c61707c64b8c68ce051cdb3",
     "pendingMedia": [],
     "verification": [
@@ -165,9 +167,16 @@
       "Three engines and three languages checked for all 14 completions and the seven new drafts authored in this checkpoint. Leading addition sign lost in a Japanese solution was fixed and retested.",
       "9 minus either part gives the other. Reversing the parts in 5 minus 4 gives 1, not 9. The fourth option adds. All 15 nonempty choice subsets checked in three languages. A second drawing-specific review confirmed geometry, description, labels, alternative text and scale note.",
       "For 6+3+4 only grouping 6 with 4 gives ten first and uses each colour once. The repeated addend is exactly 6 by pairing 12 marks. Minimum total with the permitted addends is 8 and a positive increment cannot decrease it.",
-      "All 26 private prompts in this unit were rendered with feedback in three locales on three browser engines. Manual items remain self-review only. Replaying both requests yields two receipts in the current snapshot. The earlier snapshot is historical and excluded."
+      "All 26 private prompts in this unit were rendered with feedback in three locales on three browser engines. Manual items remain self-review only. Replaying both requests yields two receipts in the current snapshot. The earlier snapshot is historical and excluded.",
+      "A single ten already exceeds nine singles. The only common neighbour of 9 and 11 is 10. Tickets 8 through 12 have four gaps and five items.",
+      "Fourth from front and seventh from back imply three before and six after, leaving ten including the pivot. The towers reach 11 and 10 separately. Taking 4 then 2 or 2 then 4 leaves eight; the two distractors leave twelve and two.",
+      "All six subsequent drafts passed private render and grading checks on three engines for ko, ja and en. Sources and rights pending. Additional registration dry-run returned 0 new rows and 304 unchanged."
     ],
-    "pending": "Check the prerequisite bridge and lesson assets separately. The unit guide and learning objective glosses are supplemental manuscripts. No external equivalence or approval.",
-    "additionalReceipt": "42aeff097369476a879864553b357ae32489862ee5bb904d79230a851df1c18f"
+    "pending": "Check the counting prerequisite, lesson figure switching and unregistered place-value and subtraction coverage before advancing. Lesson objectives remain private translations in the guide.",
+    "additionalReceipt": "42aeff097369476a879864553b357ae32489862ee5bb904d79230a851df1c18f",
+    "latestReceipts": [
+      "29d920c10c3984649af5cf2845046a8b36e571b9a934468d7ff5f99893e11b64",
+      "c5fa91a9d59e07e30effd4ece7a60570a2caf3abea31ed9e167267b490ca439b"
+    ]
   }
 }

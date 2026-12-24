@@ -105,6 +105,19 @@ function initialize(root: HTMLElement) {
       preferences.manual.explanationLocale ||
       preferences.automatic?.locale ||
       document.documentElement.lang;
+    for (const group of root.querySelectorAll<HTMLElement>(
+      "[data-reader-drawing]",
+    )) {
+      const versions = Array.from(
+        group.querySelectorAll<HTMLElement>("[data-drawing-language]"),
+      );
+      const chosen =
+        versions.find((row) => row.dataset.drawingLanguage === mainLang) ??
+        versions.find(
+          (row) => row.dataset.drawingLanguage === group.dataset.readerDrawing,
+        );
+      for (const row of versions) row.hidden = row !== chosen;
+    }
     const supportLang = support?.value || preferences.manual.supportLocale;
     applyRecordLanguage(root, mainLang);
     document.documentElement.dataset.readerFocus = String(

@@ -1,5 +1,6 @@
 ---
-import Media from "./Media.astro";
+import LocalizedMedia from "./LocalizedMedia.astro";
+import { identity } from "../../../../packages/content-schema/src/model.ts";
 import Blocks from "./Blocks.astro";
 import SourceList from "./SourceList.astro";
 import type { LessonView } from "../../../../packages/learning-engine/src/lesson.ts";
@@ -154,7 +155,12 @@ const dates = [
           </a>
         )}
         {item.media.map((asset) => (
-          <Media {asset} {t} />
+          <LocalizedMedia
+            {asset}
+            {t}
+            {locale}
+            variants={item.drawingCopies[identity(asset)] ?? []}
+          />
         ))}
       </>
     )

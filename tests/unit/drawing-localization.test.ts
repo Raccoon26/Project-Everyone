@@ -59,3 +59,39 @@ describe("fixed drawing translation", () => {
     (fields) => expect(errors(fields)).toContain("TRANSLATION_DRAWING"),
   );
 });
+import { translatedDrawing } from "../../packages/learning-engine/src/drawing-localization.ts";
+import type { PublicRecord } from "../../packages/content-schema/src/publication.ts";
+describe("localized media in the reader and question bank", () => {
+  it("uses the linked edition, retains the original layout and combines the source credits", () => {
+    const asset = {
+      ...source,
+      sources: [{ title: "Geometry" }],
+      fingerprint: "source",
+    } as unknown as PublicRecord;
+    const variant = {
+      ...source,
+      kind: "translation",
+      locale: "en",
+      id: "translation:parts",
+      links: [{ role: "original", target: drawing.source }],
+      sources: [{ title: "Labels" }],
+      data: { body: drawing.description, questionDrawing: drawing },
+    } as unknown as PublicRecord;
+    const view = translatedDrawing(asset, variant);
+    expect(view?.locale).toBe("en");
+    expect(view?.sources.map((s) => s.title)).toEqual(["Geometry", "Labels"]);
+    expect(view?.data.drawing).toMatchObject({
+      shapes: drawing.labels.map((label) => ({ label })),
+    });
+    expect(asset.data.drawing).toMatchObject({
+      shapes: [{ label: "전체 7" }, { label: "부분 3" }, { label: "부분 4" }],
+    });
+    expect(
+      translatedDrawing({ ...asset, revision: 3 }, variant),
+    ).toBeUndefined();
+    expect(translatedDrawing(asset, { ...variant, links: [] })).toBeUndefined();
+    expect(
+      translatedDrawing(asset, { ...variant, locale: asset.locale }),
+    ).toBeUndefined();
+  });
+});

@@ -51,6 +51,7 @@ const input = JSON.parse(readFileSync(path, "utf8")) as {
   unit: string;
   authoredOn: string;
   materials: string[][];
+  drawings?: Record<string, Record<string, unknown>>;
   pendingMedia?: string[];
 };
 if (
@@ -131,9 +132,19 @@ try {
     throw new Error("Duplicate media hold");
   if (!originalItems.length)
     throw new Error("Expected explicit baseline questions");
+  // A unit index can lag an interrupted workflow. Never admit the older subset.
+  const waiting = stage
+    .prepare(
+      "SELECT b.id FROM bundles b WHERE b.discipline=? AND NOT EXISTS(SELECT 1 FROM exclusions x WHERE x.id=b.id) AND NOT EXISTS(SELECT 1 FROM verified_drafts v WHERE v.id=b.id) LIMIT 1",
+    )
+    .get(config.discipline);
+  if (waiting)
+    throw new Error(
+      "Verify the staged subject before registering " + String(waiting.id),
+    );
   const incoming = stage
     .prepare(
-      "SELECT b.id,b.origin,b.records FROM unit_questions u JOIN bundles b ON u.question_id=b.id WHERE u.unit_id=? AND NOT EXISTS(SELECT 1 FROM exclusions x WHERE x.id=b.id) ORDER BY b.id LIMIT 81",
+      "SELECT b.id,b.origin,b.records,v.digest FROM unit_questions u JOIN bundles b ON u.question_id=b.id JOIN verified_drafts v ON b.id=v.id WHERE u.unit_id=? AND NOT EXISTS(SELECT 1 FROM exclusions x WHERE x.id=b.id) ORDER BY b.id LIMIT 81",
     )
     .all(unit.id);
   if (!incoming.length || incoming.length > 80)
@@ -141,6 +152,8 @@ try {
   let originals = 0,
     completions = 0;
   for (const row of incoming) {
+    if (hash(String(row.records)) !== row.digest)
+      throw new Error("Recheck changed submission " + String(row.id));
     const batch = JSON.parse(String(row.records)) as Pick<
       Registry,
       "records" | "sources" | "rights"
@@ -277,6 +290,46 @@ try {
   const exactTranslation = db.prepare(
     "SELECT body FROM records WHERE kind='translation' AND json_extract(body,'$.links[0].target.id')=? AND json_extract(body,'$.links[0].target.revision')=? AND locale=? ORDER BY revision DESC LIMIT 1",
   );
+  const drawings = new Map(Object.entries(input.drawings ?? {}));
+  for (const [ref, variants] of drawings) {
+    const src = deps.get(ref);
+    if (
+      src?.kind !== "diagram" ||
+      !src.data.drawing ||
+      !unit.links.some(
+        (l) => l.role === "media" && identity(l.target) === ref,
+      ) ||
+      Object.keys(variants).sort().join(",") !== "en,ja"
+    )
+      throw new Error("Require both exact diagram variants");
+  }
+  for (const row of input.materials) {
+    const src = deps.get(row[0]!);
+    if (src?.kind !== "diagram") continue;
+    for (const [locale, index] of [
+      ["ja", 2],
+      ["en", 4],
+    ] as const) {
+      const existing = records.find(
+        (r) =>
+          r.kind === "translation" &&
+          r.locale === locale &&
+          r.links.some(
+            (link) =>
+              link.role === "original" &&
+              identity(link.target) === identity(src),
+          ),
+      );
+      if (!existing) continue;
+      if (
+        row[index] ||
+        row[index - 1] ||
+        JSON.stringify(existing.data.questionDrawing) !==
+          JSON.stringify(drawings.get(identity(src))?.[locale])
+      )
+        throw new Error("Retain the question drawing's exact language edition");
+    }
+  }
   const date = input.authoredOn;
   if (
     !/^\d{4}-\d{2}-\d{2}$/u.test(date) ||
@@ -300,6 +353,7 @@ try {
       !src ||
       src.changedOn > date ||
       ![
+        "diagram",
         "example",
         "explanation",
         "answerExplanation",
@@ -317,6 +371,20 @@ try {
       ["ja", jaTitle, jaBody],
       ["en", enTitle, enBody],
     ] as const) {
+      if (
+        src.kind === "diagram" &&
+        records.some(
+          (r) =>
+            r.kind === "translation" &&
+            r.locale === locale &&
+            r.links.some(
+              (link) =>
+                link.role === "original" &&
+                identity(link.target) === identity(src),
+            ),
+        )
+      )
+        continue;
       const exists = exactTranslation.get(src.id, src.revision, locale);
       if (exists) {
         if (title || body)
@@ -334,6 +402,7 @@ try {
         !title?.trim() ||
         !body?.trim() ||
         ![
+          "diagram",
           "example",
           "explanation",
           "answerExplanation",
@@ -368,6 +437,9 @@ try {
         data: {
           translatedTitle: title,
           body,
+          ...(src.kind === "diagram"
+            ? { questionDrawing: drawings.get(key!)?.[locale] }
+            : {}),
           format: src.data.format === "markdown" ? "markdown" : "text",
           terminology: [title],
         },
@@ -404,6 +476,9 @@ try {
       });
     }
   }
+  for (const key of drawings.keys())
+    if (!covered.has(key))
+      throw new Error("Missing localized text for drawing " + key);
   for (const link of unit.links.filter((l) => l.role === "material")) {
     const source = deps.get(identity(link.target))!;
     if (

@@ -1,9 +1,6 @@
+import { translatedDrawing } from "../../learning-engine/src/drawing-localization.ts";
 import { sha256 } from "../../content-schema/src/canonical.ts";
-import {
-  questionDrawing,
-  identity,
-  type ContentKey,
-} from "../../content-schema/src/model.ts";
+import { identity, type ContentKey } from "../../content-schema/src/model.ts";
 import {
   generatorDetails,
   questionDetails,
@@ -202,32 +199,8 @@ export function buildBank(records: PublicRecord[], asOf: string) {
       ) {
         const asset = media[0]!;
         const localized = translations.get(asset, variant.locale);
-        if (
-          localized &&
-          !translationProblems(localized, asset, kindOf).length
-        ) {
-          const copy = questionDrawing.parse(localized.data.questionDrawing);
-          const drawing = asset.data.drawing as { shapes: { label: string }[] };
-          localizedDrawings[variant.locale] = {
-            ...asset,
-            locale: variant.locale,
-            title: copy.caption,
-            data: {
-              ...asset.data,
-              alt: copy.alt,
-              description: copy.description,
-              caption: copy.caption,
-              drawing: {
-                ...drawing,
-                scaleNote: copy.scaleNote,
-                shapes: drawing.shapes.map((shape, i) => ({
-                  ...shape,
-                  label: copy.labels[i],
-                })),
-              },
-            },
-          };
-        }
+        const view = localized && translatedDrawing(asset, localized);
+        if (view) localizedDrawings[variant.locale] = view;
       }
       prompts.push({
         ...base,

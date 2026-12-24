@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-difference-ten@1",
+  "activeUnit": "unit:foundation-tens-and-ones@1",
   "activePhase": "foundations",
-  "nextObjective": "Subtract whole counts through ten using pictures or oral alternatives. Connect absence, equality, missing subtrahends and taking away all before composing tens.",
+  "nextObjective": "Distinguish the tens digit, the value that digit represents and the actual number of bundles. Regroup loose items before comparing. Introduce labels 10 to 99, including numbers ending in zero.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -287,9 +287,96 @@
         "Only the pairs with a strict gap contain a missing number. Exhaustion of the four-card possibilities and the anchored comparison is recorded in the current local validation evidence. Recounting and replay did not add distinct candidates.",
         "The original instructional example runs 8, 7, blank, 5. One step back from 5 gives 6. One more than 6 is 7. A decreasing path has the larger value farther left."
       ]
+    },
+    {
+      "unit": "unit:foundation-difference-ten@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-order-ten@1",
+      "objective": "learning-objective:foundation-difference-ten@1",
+      "concept": "concept:foundation-difference-ten@1",
+      "course": "course:foundation-difference-ten@1",
+      "draftReceipts": [
+        "01cbf1488141036e76ef9bfd16a872f1a51948d09b42f3ab6302450b1a65349b",
+        "26a52028e866ec8135752d37a212d5d11c6d1dcc659d3de903c0b970791d5fe9",
+        "6f011f10f9f7432270e0e686dacdf904dd1aadfc3c7dbdb5b2f5d6e7ad7bbe63"
+      ],
+      "recordsAdded": 220,
+      "newDrafts": 15,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 7
+        },
+        "type": {
+          "choice": 7,
+          "multiple": 2,
+          "numeric": 4,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 3,
+      "sourcePacket": "foundation-difference-ten.json",
+      "lesson": "math-difference-ten-lesson.json",
+      "guide": "math-difference-ten-guide.md",
+      "checkpoint": "authoring/040.txt + authoring/quality-correction-007.txt",
+      "evidence": {
+        "independentRecount": 15,
+        "manualItems": 2,
+        "objectiveItems": 13,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 15,
+        "localeViews": 135,
+        "responseChecks": 204,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "partWholeCases": 66,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0,
+        "manualCriteria": "Key ideas and per-language rubricLabels on original rubrics. Korean numeric response is a scalar and language feedback includes the unit. The first ad hoc check incorrectly demanded a text-identical unit and a feedback.review property that is not the manual rubric. The underlying grader was unchanged. Recount of all 15 items and 45 language projections passed against the actual schema. See the local evidence.",
+        "crosscheck": "validation/difference-recount-v1.json",
+        "verifiedOriginalDifference": 15,
+        "manualRecalculation": "Internal AI verification and exhaustive finite cases. Independent academic and native review pending.",
+        "assessmentGate": "Checked three-language observation: pair before comparing, identify the missing starting or returned group, challenge non-unique data with two feasible stories. Paired-case rubric and unknown-case rubric are qualitative."
+      },
+      "review": "Internal only. Subtraction actions, comparisons, expression reading, equality, inverse relations and explanation of ambiguity are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Keep separate rights and human review. Check the learner-facing lesson navigator on actual devices before release.",
+      "exerciseChecks": [
+        "Substitute possible starting, removed and returning counts separately. Test the visible complement, both endpoints, paired comparison, redistribution and sum check. Reversing take-away is limited to nonnegative counts.",
+        "Subset scoring checks cover all candidate choices. Manual assessment accepts alternate admissible stories with distinct amounts and requires explicit pairing evidence for equal growth. Do not score responses automatically.",
+        "Manual language comparison included units, numeral placement, omitted quantity, inverse direction and alternatives. Ambiguous equal returned and absent counts were changed before intake. The character review correction is a draft history, not another original."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Instructional coverage through ten only. AI review and three local projections. No equivalence to a national grade, admission to the central registry or claims of expert signoff."
     }
   ],
-  "activeReason": "Learners can now distinguish group count and ordinal position using matched objects. Preserve the whole-part prerequisite, then contrast removal, comparison and an unknown change without advancing to signed subtraction.",
+  "activeReason": "Quantity, part-whole, ordering, and contrastive subtraction through ten have internal draft evidence. The place-value objective needs a unit with complete grouping descriptions and explicit support for zero.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -299,78 +386,69 @@
   "publication": false,
   "privateUnits": {
     "unit:foundation-order-ten@1": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7",
-    "unit:foundation-difference-ten@1": "8bff5fcc24e12c6933295c99359381325c0e43e01f236ac7d9d92dddb332b9a6"
+    "unit:foundation-difference-ten@1": "8bff5fcc24e12c6933295c99359381325c0e43e01f236ac7d9d92dddb332b9a6",
+    "unit:foundation-tens-and-ones@1": "56b359c56a94a29107b8bb21fc0949c6000922c1caa8bdba9971986a78a75b6d"
   },
-  "pendingAfter": "Bundle ten ones, compare teens, use subtraction across a ten, then extend early shape, pattern, sorting, measurement and justification.",
+  "pendingAfter": "Use bundles to read change across a ten. Introduce the next instructional path separately from the projections. The initial languages remain ko, ja and en.",
   "activeDraft": {
-    "unit": "unit:foundation-difference-ten@1",
+    "unit": "unit:foundation-tens-and-ones@1",
     "state": "IN_PROGRESS",
     "level": 1,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-order-ten@1",
-    "objective": "learning-objective:foundation-difference-ten@1",
-    "concept": "concept:foundation-difference-ten@1",
-    "course": "course:foundation-difference-ten@1",
+    "prerequisite": "concept:foundation-difference-ten@1",
+    "objective": "learning-objective:foundation-tens-and-ones@1",
+    "concept": "concept:foundation-tens-and-ones@1",
+    "course": "course:foundation-tens-and-ones@1",
     "draftReceipts": [
-      "01cbf1488141036e76ef9bfd16a872f1a51948d09b42f3ab6302450b1a65349b",
-      "26a52028e866ec8135752d37a212d5d11c6d1dcc659d3de903c0b970791d5fe9",
-      "6f011f10f9f7432270e0e686dacdf904dd1aadfc3c7dbdb5b2f5d6e7ad7bbe63"
+      "cc7fa8a64110e809d89766aad007e6d8308e805e7dd28650323a62040a7a6cc5",
+      "53db22dd2af006b1272c4a01455655fcb6b515cd3280a060fd9e23929d00f294",
+      "65b8b64ce367f5bbe5aa443b13c075cb21a5c370db19a4dd82c856a9c7c213e5"
     ],
-    "recordsAdded": 220,
-    "newDrafts": 15,
+    "recordsAdded": 207,
+    "newDrafts": 14,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 3,
         "introductory": 2,
-        "standard": 7
+        "standard": 9
       },
       "type": {
-        "choice": 7,
-        "multiple": 2,
-        "numeric": 4,
+        "choice": 6,
+        "multiple": 1,
+        "numeric": 5,
         "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
-    "supplementaryWorkedExamples": 3,
-    "sourcePacket": "foundation-difference-ten.json",
-    "lesson": "math-difference-ten-lesson.json",
-    "guide": "math-difference-ten-guide.md",
-    "checkpoint": "authoring/040.txt + authoring/quality-correction-007.txt",
+    "supplementaryWorkedExamples": 2,
+    "sourcePacket": "foundation-tens-and-ones.json",
+    "lesson": "math-tens-and-ones-lesson.json",
+    "guide": "math-tens-and-ones-guide.md",
+    "checkpoint": "authoring/050.txt + authoring/quality-correction-010.txt",
     "evidence": {
-      "independentRecount": 15,
+      "independentRecount": 14,
       "manualItems": 2,
-      "objectiveItems": 13,
+      "objectiveItems": 12,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 15,
-      "localeViews": 135,
-      "responseChecks": 204,
+      "distinctRendered": 14,
+      "localeViews": 126,
+      "responseChecks": 153,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "partWholeCases": 66,
+      "groupingCases": 540,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
       "independentSubjectReview": false,
       "independentLanguageReview": false,
       "publicRecords": 0,
-      "recheckAdded": 0,
-      "manualCriteria": "Key ideas and per-language rubricLabels on original rubrics. Korean numeric response is a scalar and language feedback includes the unit. The first ad hoc check incorrectly demanded a text-identical unit and a feedback.review property that is not the manual rubric. The underlying grader was unchanged. Recount of all 15 items and 45 language projections passed against the actual schema. See the local evidence.",
-      "crosscheck": "validation/difference-recount-v1.json",
-      "verifiedOriginalDifference": 15,
-      "manualRecalculation": "Internal check, academic expert signoff pending."
+      "recheckAdded": 0
     },
-    "review": "Internal only. Subtraction actions, comparisons, expression reading, equality, inverse relations and explanation of ambiguity are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Compare the teacher feedback and assessment sequence. Continue early mathematics through tens and ones before moving beyond the foundation range.",
-    "exerciseChecks": [
-      "Substitute possible starting, removed and returning counts separately. Test the visible complement, both endpoints, paired comparison, redistribution and sum check. Reversing take-away is limited to nonnegative counts.",
-      "Subset scoring checks cover all candidate choices. Manual assessment accepts alternate admissible stories with distinct amounts and requires explicit pairing evidence for equal growth. Do not score responses automatically.",
-      "Manual language comparison included units, numeral placement, omitted quantity, inverse direction and alternatives. Ambiguous equal returned and absent counts were changed before intake. The character review correction is a draft history, not another original."
-    ],
-    "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only."
+    "review": "Internal only. Conservation, reading headings, grouping, bounds, a sealed selection constraint and the change of a single digit are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Review the contrast between a physical bundle and the numeral before moving to early geometry."
   }
 }

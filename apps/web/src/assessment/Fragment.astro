@@ -82,19 +82,32 @@ const stimulus = item.stimulus;
               lang={data.locale}
               dir={direction(data.locale)}
             >
-              <Blocks
-                nodes={
-                  renderBlocks(prompt, data.format, "question-" + data.locale)
-                    .blocks
-                }
-                {t}
-                label={data.title}
-              />
+              <div data-question-text>
+                <Blocks
+                  nodes={
+                    renderBlocks(prompt, data.format, "question-" + data.locale)
+                      .blocks
+                  }
+                  {t}
+                  label={data.title}
+                />
+              </div>
+              {item.localizedDrawings &&
+                item.media.map((asset) => (
+                  <Media
+                    asset={item.localizedDrawings?.[data.locale] ?? asset}
+                    {t}
+                  />
+                ))}
             </section>
           ))
       }
       {mode !== "stimulus" && <SourceList sources={item.sources} />}
-      {mode !== "stimulus" && item.media.map((asset) => <Media {asset} {t} />)}
+      {
+        mode !== "stimulus" &&
+          !item.localizedDrawings &&
+          item.media.map((asset) => <Media {asset} {t} />)
+      }
     </main>
   </body>
 </html>

@@ -1,5 +1,9 @@
 import { sha256 } from "../../content-schema/src/canonical.ts";
-import { identity, type ContentKey } from "../../content-schema/src/model.ts";
+import {
+  questionDrawing,
+  identity,
+  type ContentKey,
+} from "../../content-schema/src/model.ts";
 import {
   generatorDetails,
   questionDetails,
@@ -19,6 +23,7 @@ export type Fixed = {
   stimulus?: PublicRecord;
   sources: PublicRecord["sources"];
   media: PublicRecord[];
+  localizedDrawings?: Record<string, PublicRecord>;
 };
 type FacetName = "topic" | "course" | "unit" | "curriculum" | "exam";
 const link = (record: PublicRecord, role: string) =>
@@ -180,6 +185,7 @@ export function buildBank(records: PublicRecord[], asOf: string) {
     };
     const variants = translations.variants(key);
     const prompts = [base];
+    const localizedDrawings: Record<string, PublicRecord> = {};
     for (const variant of variants) {
       if (prompts.some(({ locale }) => locale === variant.locale)) continue;
       if (translationProblems(variant, record, kindOf).length) continue;
@@ -188,6 +194,41 @@ export function buildBank(records: PublicRecord[], asOf: string) {
         throw new Error(
           "Invalid translated question formula: " + identity(variant),
         );
+      if (
+        media.length === 1 &&
+        media[0]!.kind === "diagram" &&
+        media[0]!.data.drawing &&
+        !stimulus
+      ) {
+        const asset = media[0]!;
+        const localized = translations.get(asset, variant.locale);
+        if (
+          localized &&
+          !translationProblems(localized, asset, kindOf).length
+        ) {
+          const copy = questionDrawing.parse(localized.data.questionDrawing);
+          const drawing = asset.data.drawing as { shapes: { label: string }[] };
+          localizedDrawings[variant.locale] = {
+            ...asset,
+            locale: variant.locale,
+            title: copy.caption,
+            data: {
+              ...asset.data,
+              alt: copy.alt,
+              description: copy.description,
+              caption: copy.caption,
+              drawing: {
+                ...drawing,
+                scaleNote: copy.scaleNote,
+                shapes: drawing.shapes.map((shape, i) => ({
+                  ...shape,
+                  label: copy.labels[i],
+                })),
+              },
+            },
+          };
+        }
+      }
       prompts.push({
         ...base,
         translation: { id: variant.id, revision: variant.revision },
@@ -216,6 +257,7 @@ export function buildBank(records: PublicRecord[], asOf: string) {
       stimulus,
       sources: record.sources,
       media,
+      ...(Object.keys(localizedDrawings).length ? { localizedDrawings } : {}),
     });
   }
   return {

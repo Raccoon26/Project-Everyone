@@ -126,6 +126,9 @@ try {
   }
   depend(unit);
   const originalItems = unit.links.filter((link) => link.role === "question");
+  const pending = new Set(input.pendingMedia ?? []);
+  if (pending.size !== (input.pendingMedia?.length ?? 0))
+    throw new Error("Duplicate media hold");
   if (!originalItems.length)
     throw new Error("Expected explicit baseline questions");
   const incoming = stage
@@ -180,7 +183,7 @@ try {
     const source = fetch(link.target.id, link.target.revision);
     if (!deps.has(identity(source))) {
       if (
-        !input.pendingMedia?.includes(identity(source)) ||
+        !pending.delete(identity(source)) ||
         !source.links.some((l) => l.role === "media")
       )
         throw new Error("Missing exact source completion " + identity(source));
@@ -198,6 +201,7 @@ try {
     )
       throw new Error("No explicit localized question " + identity(source));
   }
+  if (pending.size) throw new Error("Stale media hold");
   if (new Set(incoming.map((row) => row.id)).size !== incoming.length)
     throw new Error("Duplicate package");
   const localizedSources = new Set(
@@ -218,7 +222,9 @@ try {
       const keys = [
         question,
         ...question.links
-          .filter((l) => ["answer", "solution", "hint"].includes(l.role))
+          .filter((l) =>
+            ["answer", "solution", "hint", "media"].includes(l.role),
+          )
           .map(
             (l) =>
               records.find((r) => identity(r) === identity(l.target)) ??

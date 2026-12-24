@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 109,
-  "stagedExistingCompleted": 91,
-  "cumulativeOriginalCandidates": 1109,
-  "remainingDistinctQuestions": 498891,
-  "distinctTargetPercent": 0.2218,
+  "stagedNew": 112,
+  "stagedExistingCompleted": 92,
+  "cumulativeOriginalCandidates": 1112,
+  "remainingDistinctQuestions": 498888,
+  "distinctTargetPercent": 0.2224,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 200,
-  "combinedAllThreeStructural": 201,
+  "stagedAllThreeInternal": 204,
+  "combinedAllThreeStructural": 205,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 109,
-      "existingNewLanguageWritten": 88,
-      "existingCompletedThreeLanguageBundles": 91,
-      "combinedWritten": 208,
-      "combinedStructurallyComplete": 206
+      "newWrittenAndInternallyChecked": 112,
+      "existingNewLanguageWritten": 89,
+      "existingCompletedThreeLanguageBundles": 92,
+      "combinedWritten": 212,
+      "combinedStructurallyComplete": 210
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 109,
+      "newWrittenAndInternallyChecked": 112,
       "existingNewLanguageWritten": 76,
-      "existingCompletedThreeLanguageBundles": 91,
-      "combinedWritten": 208,
-      "combinedStructurallyComplete": 202
+      "existingCompletedThreeLanguageBundles": 92,
+      "combinedWritten": 211,
+      "combinedStructurallyComplete": 206
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 109,
+      "newWrittenAndInternallyChecked": 112,
       "existingNewLanguageWritten": 4,
-      "existingCompletedThreeLanguageBundles": 91,
-      "combinedWritten": 1103,
-      "combinedStructurallyComplete": 1103
+      "existingCompletedThreeLanguageBundles": 92,
+      "combinedWritten": 1106,
+      "combinedStructurallyComplete": 1106
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 24,
-      "cumulative": 61
+      "stagedNew": 27,
+      "cumulative": 64
     },
     "discipline:02": {
       "registered": 61,
@@ -174,8 +174,8 @@
     },
     "1": {
       "registered": 69,
-      "stagedNew": 22,
-      "cumulative": 91
+      "stagedNew": 25,
+      "cumulative": 94
     },
     "2": {
       "registered": 116,
@@ -226,8 +226,8 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 85,
-      "cumulative": 671
+      "stagedNew": 86,
+      "cumulative": 672
     },
     "multiple": {
       "registered": 93,
@@ -236,8 +236,8 @@
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 10,
-      "cumulative": 154
+      "stagedNew": 11,
+      "cumulative": 155
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 4,
-      "cumulative": 144
+      "stagedNew": 5,
+      "cumulative": 145
     },
     "symbolic": {
       "registered": 0,
@@ -267,9 +267,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 5660672,
-    "activePayloadBytes": 3618634,
-    "newPayloadBytes": 2588080,
+    "bytes": 5783552,
+    "activePayloadBytes": 3705180,
+    "newPayloadBytes": 2663027,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -397,6 +397,11 @@
         "bytes": 7107
       },
       {
+        "file": "024.txt",
+        "sha256": "79421d5d1a596567caf9ef91c5044a9b01fe2ca18169c9cce2b0384b4467ab11",
+        "bytes": 6653
+      },
+      {
         "file": "completions-001.txt",
         "sha256": "99ee70351aeb90627ad3a63672f14e8fdb3f1881fcb5adb0f00324920ce72521",
         "bytes": 5584
@@ -502,14 +507,19 @@
         "bytes": 3394
       },
       {
+        "file": "completions-019.txt",
+        "sha256": "bfe5b3fb9a6a1db58c21ab1bc6d38f21e70fece46ef6c79d9461e8c0f06176f8",
+        "bytes": 1894
+      },
+      {
         "file": "math-addition-guide.md",
-        "sha256": "73425cc82c4312da24038baf81f96bd04eb6d30a5a43593f6bd1638cb1a3f4c3",
-        "bytes": 506
+        "sha256": "c79974b9117bb2bad0b0081e6c691593f4a55ca1d69d87d4c59b756fb59b17fc",
+        "bytes": 6504
       },
       {
         "file": "math-addition-lesson.json",
-        "sha256": "256bee5cb7dd8397911e6eb0a67f7fdee0ceb52a9f5b93c541ad5902ab57d4ca",
-        "bytes": 4273
+        "sha256": "1a19d3a8c937d2152aaf6f9ff2d565654744d8edcbe20fa30f560b9622bba55f",
+        "bytes": 4195
       },
       {
         "file": "math-quantity-guide.md",
@@ -525,18 +535,22 @@
         "file": "quality-correction-002.txt",
         "sha256": "9305495a8a25df7b321e53c5ab66b86cb611d59d0862a2f1c46e5f3062236bdf",
         "bytes": 5428
+      },
+      {
+        "file": "quality-correction-003.txt",
+        "sha256": "d8270547f705509c214fcd691b031d45b69c67e1c5cf4f459d205bf93f95019f",
+        "bytes": 1618
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 200,
-      "questionAndGradingProjection": 192,
+      "boundedRegistryAndPublicationRejection": 204,
+      "questionAndGradingProjection": 196,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 3454.3103,
-      "verifiedRssBytes": 211496960
+      "verifiedMs": 3506.9308,
+      "verifiedRssBytes": 259461120
     },
-    "checkpoint": "authoring/023.txt + authoring/completions-018.txt",
-    "limitations": "The central registry remains read-only. Isolated unit editorial DRAFT receipts below are subsets of staging. They do not increment the registered baseline or constitute independent review or release."
+    "checkpoint": "authoring/024.txt + authoring/completions-019.txt + authoring/quality-correction-003.txt"
   },
   "next": {
     "new": [
@@ -548,16 +562,15 @@
           "kind": "international"
         },
         "prerequisites": ["concept:addition-number-bonds-prerequisite@1"],
-        "disciplineCount": 61,
-        "levelCount": 91,
-        "unitCount": 23
+        "disciplineCount": 64,
+        "levelCount": 94,
+        "unitCount": 26
       }
     ],
-    "existing": ["question:addition-number-bonds-inverse-facts@2"],
-    "limitations": "Stage records are exact contract-compatible private candidates and have not been admitted to the editorial database. Source version links are retained; existing missing optional fields and source inconsistencies require separate review.",
+    "existing": [],
+    "limitations": "Central editorial DB read only. Count the unit workspace DRAFT subset once. Some prior source assets and optional fields still need separate review.",
     "sourceCorrectionPending": [
-      "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
-      "question:addition-number-bonds-inverse-facts@2 requires localizing diagram:addition-number-bonds@1"
+      "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
     ]
   },
   "scale": {
@@ -578,11 +591,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "Files": 289130,
-      "Bytes": 16677421994,
-      "EFree": 2472400875520
+      "Files": 290871,
+      "Bytes": 16733846198,
+      "linksSkipped": 3215,
+      "EFree": 2472339685376
     },
-    "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files"
+    "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
+    "measurementNote": "Non-link logical files only. The simultaneous link-following scan was 19363152303 bytes and is not comparable. Project includes Git and existing tooling."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -592,16 +607,16 @@
     "lq03CheckpointSha256": "64609f7df8a83d3f0903cf41be6366e5b819c596026077000a5263dc55c37779"
   },
   "validation": {
-    "unitPassed": 386,
+    "unitPassed": 393,
     "unitSkipped": 1,
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 56,
+    "privateSamples": 61,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 504,
-    "privateFeedbackLanguageRenderChecks": 504,
-    "privateGradingResponseChecks": 699,
+    "privateQuestionLanguageRenderChecks": 549,
+    "privateFeedbackLanguageRenderChecks": 549,
+    "privateGradingResponseChecks": 777,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -611,11 +626,12 @@
     "publicBuildHtml": 287,
     "publicBuildFiles": 343,
     "publicBuildLinks": 25366,
-    "previousMainChecks": "a60c99de9ab41cb3bbae9e8d6678c196e8836002",
-    "retry": "Default local parallelism timed out and reported cleanup contention. All unit files rerun with two workers and unchanged assertions and timeouts.",
-    "browserExistingEvidence": "Earlier baseline; full branch regression tracked in Foundation CI."
+    "priorEvidenceCommit": "c94977fe3869740717592127ed0f07049b89e511",
+    "retry": "First full default local attempt timed out and hit cleanup contention. All files rerun with two workers and unchanged timeouts.",
+    "browserExistingEvidence": "Earlier baseline. Full regression for the changed commit is tracked in Foundation CI.",
+    "drawingRepeat": "Separate exact media recheck, three engines, three locales, 45 response checks. Not added to distinct samples."
   },
-  "archivedDraftCorrections": 6,
+  "archivedDraftCorrections": 7,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -624,19 +640,20 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-24T16:28:59.980Z",
+  "checkedAt": "2026-12-24T16:44:47.615Z",
   "gitCheckpoint": {
-    "commit": "a60c99de9ab41cb3bbae9e8d6678c196e8836002",
+    "commit": "c94977fe3869740717592127ed0f07049b89e511",
     "stagedNew": 65,
     "stagedExistingCompleted": 39
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "originals": 20,
-    "completions": 19,
-    "lessons": 28,
+    "distinctNewDrafts": 23,
+    "existingCompletions": 20,
+    "localizedLessonRecords": 28,
+    "drawingTranslations": 2,
     "wordingRevisions": 3,
-    "ledger": "docs/content/math-focus.json",
-    "receipts": 3
+    "currentReceipts": 5,
+    "ledger": "docs/content/math-focus.json"
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-fraction-mixed@1",
+  "activeUnit": "unit:foundation-primary-fraction-collection@1",
   "activePhase": "primary",
-  "nextObjective": "Name one fixed share beyond a whole. Interpret the quotient, leftover and endpoint with their respective units.",
+  "nextObjective": "Calculate a share of a discrete count, reconstruct an unknown total and decide whether every item can stay intact.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -2526,9 +2526,98 @@
         "recovery"
       ],
       "scopeNote": "Equal and unlike units with results from zero to one. Improper amounts next."
+    },
+    {
+      "unit": "unit:foundation-primary-fraction-mixed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-fraction-join@1",
+      "objective": "learning-objective:foundation-primary-fraction-mixed@1",
+      "concept": "concept:foundation-primary-fraction-mixed@1",
+      "course": "course:foundation-primary-fraction-mixed@1",
+      "draftReceipts": [
+        "cc674ca7b8194acb836e26b2d64fbc566a024d1b7599e55f3dc50a75757af95a",
+        "aa7c37176efaffc6907f1bdb5bb6c91d0d72e23304e4e7d2f00f8d5f2d35abdf"
+      ],
+      "recordsAdded": 126,
+      "newDrafts": 8,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 2,
+          "standard": 6
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 1
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-fraction-mixed.json",
+      "lesson": "math-primary-fraction-mixed-lesson.json",
+      "guide": "guide-mixed-amounts-v2.md",
+      "checkpoint": "Only the second item of authoring/211 with 036 before intake. Then 212–215. Exclude the direct exchange drill because the lesson already teaches that exact operation. Active teacher edition guide-mixed-amounts-v2.md uses the volume left in a newly opened container.",
+      "evidence": {
+        "independentRecount": 8,
+        "manualItems": 1,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 8,
+        "localeViews": 72,
+        "responseChecks": 108,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "shareGroupings": 1452,
+        "exactWholeResults": 383,
+        "nonzeroProperRemainders": 1069,
+        "unitRescalings": 7260,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal ko, ja and en read-through. Checked identical share sizes beyond one whole, a missing divisor, valid endpoints and the difference between a correct sum and standard mixed notation. Other justified improper and reduced names accepted. Independent review still pending.",
+      "pending": "Independent language, content and rights assessment still required.",
+      "practiceOnlyNotCounted": 1,
+      "recountDetail": "The first separate test stopped before writing evidence because its expected-key table had an unused local identifier. Preserved that attempt, corrected the variable reference and reran the complete division, units and response checks (74 and 52 records, replay adds zero).",
+      "verificationNotes": [
+        "Checked all 1452 numerator and denominator combinations in the bounded sample including 383 exact divisions, then rescaled in 7260 ways. Check name corrected locally before evidence was written.",
+        "Excluded one inverse exercise prior to the first accepted receipt. Version 036 covered Korean grammar and a Japanese zero-remainder phrase. Intake 74 and 52 rows, no replay additions.",
+        "The second guide contrasts volume already taken and remaining volume. The earlier near-match remains available privately."
+      ],
+      "practiceChecks": [
+        "Require matching unit sizes and the distinction between one additional unit and one additional share. Accept unreduced residuals that are proper and other valid forms if justified.",
+        "For a hidden denominator require a valid remainder smaller than a whole. Distinguish dividing the collection from dividing a quotient again."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive denominators and positive quantities beyond one. Complete groups and leftover shares keep the same unit."
     }
   ],
-  "activeReason": "Use an intact unit share after passing a boundary to support mixed numerals and exact whole quotients.",
+  "activeReason": "Make the counted unit explicit before working with multiplication and division of fractional measures.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -2564,60 +2653,61 @@
     "unit:foundation-primary-fraction-equivalent@1": "8110ef0374f5082f07c92ff871f643f8331e93ef0a50225ec93be4b2a059c5a4",
     "unit:foundation-primary-fraction-compare@1": "17d7f71e0000a3e55af3935070fa0b6881e43c0ccbef218416a391560d10946c",
     "unit:foundation-primary-fraction-join@1": "865f15334601db641bcd09f87890a30fb5a313cb8b1671b55c72865f40c78f13",
-    "unit:foundation-primary-fraction-mixed@1": "e06c185c83e35a1417be6eb9645450834b6c09125b4c6b35bd67b0e9a659eab2"
+    "unit:foundation-primary-fraction-mixed@1": "e06c185c83e35a1417be6eb9645450834b6c09125b4c6b35bd67b0e9a659eab2",
+    "unit:foundation-primary-fraction-collection@1": "7c1a769b212eff4d3a9b380703f3a09ce2408fd07d9d2c3cd8f04410fc4966ec"
   },
-  "pendingAfter": "Fractional part of a collection, then multiplying and dividing with specified units.",
+  "pendingAfter": "Multiplying fractions as repeated quantities and a part of a part, then division as a measurement question.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-fraction-mixed@1",
+    "unit": "unit:foundation-primary-fraction-collection@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-fraction-join@1",
-    "objective": "learning-objective:foundation-primary-fraction-mixed@1",
-    "concept": "concept:foundation-primary-fraction-mixed@1",
-    "course": "course:foundation-primary-fraction-mixed@1",
+    "prerequisite": "concept:foundation-primary-fraction-mixed@1",
+    "objective": "learning-objective:foundation-primary-fraction-collection@1",
+    "concept": "concept:foundation-primary-fraction-collection@1",
+    "course": "course:foundation-primary-fraction-collection@1",
     "draftReceipts": [
-      "cc674ca7b8194acb836e26b2d64fbc566a024d1b7599e55f3dc50a75757af95a",
-      "aa7c37176efaffc6907f1bdb5bb6c91d0d72e23304e4e7d2f00f8d5f2d35abdf"
+      "8b83978d5af2e0b44e29bed1f8c6bf6fd1530ca51789b442eaeddf1644879d4e",
+      "f0bb99555ab2f5c0b6eaf8f82e4ec90eb31b69b7733329c3c986bf8be266d10d"
     ],
-    "recordsAdded": 126,
-    "newDrafts": 8,
+    "recordsAdded": 181,
+    "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 2,
-        "standard": 6
+        "advanced": 4,
+        "standard": 8
       },
       "type": {
         "choice": 4,
         "multiple": 1,
-        "numeric": 2,
-        "proof": 1
+        "numeric": 5,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-fraction-mixed.json",
-    "lesson": "math-primary-fraction-mixed-lesson.json",
-    "guide": "guide-mixed-amounts-v2.md",
-    "checkpoint": "Only the second item of authoring/211 with 036 before intake. Then 212–215. Exclude the direct exchange drill because the lesson already teaches that exact operation. Active teacher edition guide-mixed-amounts-v2.md uses the volume left in a newly opened container.",
+    "sourcePacket": "foundation-primary-fraction-collection.json",
+    "lesson": "math-primary-fraction-collection-lesson.json",
+    "guide": "math-primary-fraction-collection-guide.md",
+    "checkpoint": "authoring/221.txt + authoring/quality-correction-037.txt",
     "evidence": {
-      "independentRecount": 8,
-      "manualItems": 1,
-      "objectiveItems": 7,
+      "independentRecount": 12,
+      "manualItems": 2,
+      "objectiveItems": 10,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 8,
-      "localeViews": 72,
-      "responseChecks": 108,
+      "distinctRendered": 12,
+      "localeViews": 108,
+      "responseChecks": 129,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "shareGroupings": 1452,
-      "exactWholeResults": 383,
-      "nonzeroProperRemainders": 1069,
-      "unitRescalings": 7260,
+      "collectionCases": 10890,
+      "exactCounts": 4530,
+      "fractionalCounts": 6360,
+      "reductionNeeded": 2643,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -2626,9 +2716,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal ko, ja and en read-through. Checked identical share sizes beyond one whole, a missing divisor, valid endpoints and the difference between a correct sum and standard mixed notation. Other justified improper and reduced names accepted. Independent review still pending.",
-    "pending": "Continue with fractions of discrete collections and nested reference units. Preserve separate review gates.",
-    "practiceOnlyNotCounted": 1,
-    "recountDetail": "The first separate test stopped before writing evidence because its expected-key table had an unused local identifier. Preserved that attempt, corrected the variable reference and reran the complete division, units and response checks (74 and 52 records, replay adds zero)."
+    "review": "Checked counts versus points, complements, nested groups, overlap and changes of reference in three languages. Corrected the English score attribution before intake.",
+    "pending": "External subject, language, rights and publication decisions."
   }
 }

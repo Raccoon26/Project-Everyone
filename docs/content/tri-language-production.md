@@ -61,3 +61,11 @@ ko·ja·en 중 어느 언어가 원문이든, 기존 네 선택지 또는 수치
 기존 영어·일본어 원문에 대해 다른 두 언어의 완전한 번역을 보완하는 경로와 수치 정답 검증을 추가했다. 등록 전 일본어 원고의 문법 오류 한 곳과 부자연스러운 오답 선택지 두 묶음을 발견하여 기존 비공개 후보와 지문을 보관하고 수정본을 동일 트랜잭션에서 다시 검증했다. 등록된 교육 원본과 개정은 변경하지 않았다. 보존된 후보 이력은 draft_history에 있으며 정식 개정 이력과는 별개의 작성 이력이다.
 
 PR #54의 Foundation CI를 통과하여 초기 언어 정책과 검증 도구, 첫 제작 대장을 main에 정상 병합했다. 그 후 12개 신규 문제와 16개 기존 문제를 추가 검증했다. 식물 관련 번역 한 묶음의 문체를 다시 검토해 네 번째 비공개 작성 이력을 보존·수정했다. 이전 Git 체크포인트와 현재 누적 상태를 진행 대장에서 구분한다.
+
+## 수학 기초부터 이어 쓰기
+
+[활성 단원과 이전 단원 근거](math-focus.json)를 먼저 확인한다. 1단계의 물체 짝짓기와 수량 이해는 일본 문부과학성 수학과 해설 84쪽, 영국 Development Matters의 Mathematics, 한국 누리과정 자연탐구의 수량 관찰을 참고했다. 학년 등가나 국가별 공식 채택은 미확정이다. [일본](https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_004.pdf#page=84) · [영국](https://www.gov.uk/government/publications/development-matters--2/development-matters) · [한국](https://i-nuri.go.kr/board/boardFile/download/52/2022/31032.do#page=13)
+
+신규 원고 머리행의 일곱째 필드는 introductory, standard(기본), advanced다. 풀이 단계는 공백을 둔 // 로 나눈다. 기존 문제와 해설이 모두 정확한 개정으로 존재할 때만 @preserve로 두 개정을 참조하고 누락된 정답을 보완한다. 서술형은 모범 답안과 평가 요소를 비교하며 객관 점수를 부여하지 않는다.
+
+로컬 전용 authoring 아래에 unit, authoredOn, materials, pendingMedia를 담은 JSON을 둔다. materials는 원본 ID@개정, 일본어 제목과 본문, 영어 제목과 본문 순이다. 이미 존재하는 번역 쌍은 빈칸으로 두어 원본을 유지한다. 학습 목표는 현재 번역 링크 대상에서 제외되어 별도 안내서에 적는다. node tools/tri-language-unit.ts math-addition-lesson.json check 로 사전 확인하고 같은 파일에 register를 실행한다. 단원별 격리 편집실에만 DRAFT로 저장하며 동일 요청의 영수증을 재사용한다. 원본 DB와 이전 스냅숏을 유지한다. 미디어 보류 항목은 누락 사유와 정확 개정을 대조하고 다음 단원으로 넘어가기 전에 해결한다. RELEASE_BLOCKED를 유지한다.

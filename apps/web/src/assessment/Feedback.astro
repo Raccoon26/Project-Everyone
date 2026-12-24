@@ -3,7 +3,10 @@ import { readFileSync } from "node:fs";
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import type { GradingViews } from "../../../../packages/assessment-engine/src/grading/projection.ts";
 import { keyText } from "../../../../packages/assessment-engine/src/contracts.ts";
-import { renderBlocks } from "../../../../packages/learning-engine/src/blocks.ts";
+import {
+  renderFeedbackStep,
+  renderBlocks,
+} from "../../../../packages/learning-engine/src/blocks.ts";
 import { direction } from "../../../../packages/localization/src/messages.ts";
 import { localize } from "../navigation/localized.ts";
 import Blocks from "../learning/Blocks.astro";
@@ -77,7 +80,7 @@ const blocks = (value: string, id: string) =>
           content.steps.map((step, i) => (
             <li>
               <Blocks
-                nodes={blocks(step, "grade-step-" + i)}
+                nodes={renderFeedbackStep(step, "grade-step-" + i)}
                 {t}
                 label={t("grExplanation")}
               />

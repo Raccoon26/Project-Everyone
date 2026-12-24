@@ -1,3 +1,8 @@
+import {
+  matchingFocus,
+  localizedSteps,
+  completionFeedback,
+} from "./tri-language-focus.ts";
 import { DatabaseSync } from "node:sqlite";
 import { createHash } from "node:crypto";
 import {
@@ -52,6 +57,7 @@ type Draft = {
   type: "choice" | "numeric" | "multiple" | "proof" | "boolean" | "symbolic";
   correct: string;
   distinction: string;
+  difficulty: "introductory" | "standard" | "advanced";
   targetLocale?: string;
   versions: Record<Language, Version>;
 };
@@ -89,13 +95,25 @@ function batches(path: string): Draft[] {
     );
   const results: Draft[] = [];
   for (let i = 0; i < lines.length; i += 4) {
-    const [slug, unit, type, correct, distinction, targetLocale] =
-      lines[i]!.split("|");
+    const [
+      slug,
+      unit,
+      type,
+      correct,
+      distinction,
+      targetLocale,
+      difficulty = "standard",
+      ...extra
+    ] = lines[i]!.split("|");
     if (
       !slug ||
       !unit ||
       !correct ||
       !distinction ||
+      extra.length ||
+      (difficulty !== "introductory" &&
+        difficulty !== "standard" &&
+        difficulty !== "advanced") ||
       !(
         type === "choice" ||
         type === "numeric" ||
@@ -140,15 +158,24 @@ function batches(path: string): Draft[] {
         answer,
         hint,
         keyIdea,
-        explanation,
+        explanation: localizedSteps(explanation).join("\n"),
       };
     }
+    const stepCount = versions.ko.explanation.split("\n").length;
+    if (
+      languages.some((locale) => {
+        const parts = versions[locale].explanation.split("\n");
+        return parts.length !== stepCount || parts.some((step) => !step.trim());
+      })
+    )
+      throw new Error("Mismatched localized solution steps " + slug);
     results.push({
       slug,
       unit: parseKey("unit:" + unit),
       type,
       correct,
       distinction,
+      difficulty,
       ...(targetLocale ? { targetLocale } : {}),
       versions,
     });
@@ -467,6 +494,28 @@ function run() {
       console.log("Excluded from counts; original payload retained: " + id);
       return;
     }
+    function exactTranslation(source: ContentRecord, locale: Language) {
+      const indexed = variants.get(source.id, source.revision, locale);
+      if (!indexed) return undefined;
+      const cached = JSON.parse(String(indexed.body)) as ContentRecord;
+      const actual = find(exactKey(cached));
+      const current = latest.get(actual.id);
+      if (
+        !current ||
+        String(current.body) !== String(indexed.body) ||
+        actual.locale !== locale ||
+        actual.kind !== "translation" ||
+        !actual.links.some(
+          (l) =>
+            l.role === "original" && identity(l.target) === identity(source),
+        ) ||
+        ["WITHDRAWN", "ARCHIVED", "DEPRECATED"].includes(actual.state)
+      )
+        throw new Error(
+          "Recheck the exact editorial variant " + identity(actual),
+        );
+      return actual;
+    }
     if (process.argv[2] === "verify") {
       const started = performance.now();
       let validated = 0,
@@ -491,7 +540,21 @@ function run() {
         if (row.origin === "new")
           for (const link of q.links.filter((link) => link.role === "unit"))
             linkUnit.run(link.target.id, q.id, "staged");
-        const deps = closure([q, ...batch.records]);
+        const retained = (
+          (batch as { retained?: ContentKey[] }).retained ?? []
+        ).map((key) => find(key));
+        for (const entry of retained) {
+          const source = entry.links.find((link) => link.role === "original");
+          if (
+            !source ||
+            !languages.includes(entry.locale as Language) ||
+            identity(
+              exactTranslation(find(source.target), entry.locale as Language)!,
+            ) !== identity(entry)
+          )
+            throw new Error("Exact language reference changed");
+        }
+        const deps = closure([q, ...batch.records, ...retained]);
         const registry = validateRegistry(
           {
             ...baseHeader,
@@ -563,6 +626,21 @@ function run() {
       return;
     }
     if (process.argv[2] === "plan") {
+      const focus = JSON.parse(
+        readFileSync(resolve("docs/content/production-plan.json"), "utf8"),
+      ).activeProduction as {
+        discipline: string;
+        unit: string;
+        strategy: string;
+      };
+      if (
+        focus.strategy !== "subject-depth-first" ||
+        !focus.unit ||
+        !focus.discipline
+      )
+        throw new Error(
+          "Set the exact active subject and unit before planning",
+        );
       const countBy = (facet: "discipline" | "level") =>
         new Map(
           stage
@@ -587,50 +665,43 @@ function run() {
         levelCount: number;
         unitCount: number;
       };
-      const chosen = new Map<string, Candidate>();
-      const order = (a: Candidate, b: Candidate) =>
-        a.disciplineCount - b.disciplineCount ||
-        a.levelCount - b.levelCount ||
-        a.unitCount - b.unitCount ||
-        a.unit.localeCompare(b.unit);
-      for (const row of db
-        .prepare(
-          "SELECT body FROM records r WHERE kind='unit' AND state NOT IN ('WITHDRAWN','DEPRECATED','ARCHIVED') AND NOT EXISTS(SELECT 1 FROM records s WHERE s.id=r.id AND s.revision>r.revision)",
-        )
-        .iterate()) {
-        const unit = JSON.parse(String(row.body)) as ContentRecord;
-        if (
-          unit.origin !== "authored" ||
-          unit.disciplines.length !== 1 ||
-          !Number.isInteger(unit.data.level)
-        )
-          continue;
-        const discipline = unit.disciplines[0]!,
-          level = Number(unit.data.level);
-        const prerequisite = unit.links.filter(
-          (link) => link.role === "prerequisite",
+      const unit = find(parseKey(focus.unit));
+      const newest = latest.get(unit.id);
+      if (
+        !newest ||
+        identity(JSON.parse(String(newest.body))) !== focus.unit ||
+        !matchingFocus(focus, unit) ||
+        unit.origin !== "authored" ||
+        ["WITHDRAWN", "DEPRECATED", "ARCHIVED"].includes(unit.state) ||
+        !Number.isInteger(unit.data.level)
+      )
+        throw new Error(
+          "Active unit unavailable or superseded; preserve checkpoint",
         );
-        if (
-          prerequisite.some((link) =>
-            ["WITHDRAWN", "ARCHIVED"].includes(find(link.target).state),
-          )
+      const discipline = focus.discipline,
+        level = Number(unit.data.level);
+      const prerequisite = unit.links.filter(
+        (link) => link.role === "prerequisite",
+      );
+      if (
+        prerequisite.some((link) =>
+          ["WITHDRAWN", "DEPRECATED", "ARCHIVED"].includes(
+            find(link.target).state,
+          ),
         )
-          continue;
-        const candidate: Candidate = {
-          unit: identity(unit),
-          discipline,
-          level,
-          scope: unit.scope,
-          prerequisites: prerequisite.map((link) => identity(link.target)),
-          disciplineCount: disciplines.get(discipline) ?? 0,
-          levelCount: levels.get(String(level)) ?? 0,
-          unitCount: Number(unitCount.get(unit.id)?.n ?? 0),
-        };
-        const old = chosen.get(discipline);
-        if (!old || order(candidate, old) < 0)
-          chosen.set(discipline, candidate);
-      }
-      console.log(JSON.stringify([...chosen.values()].sort(order), null, 2));
+      )
+        throw new Error("Unavailable prerequisite");
+      const candidate: Candidate = {
+        unit: identity(unit),
+        discipline,
+        level,
+        scope: unit.scope,
+        prerequisites: prerequisite.map((link) => identity(link.target)),
+        disciplineCount: disciplines.get(discipline) ?? 0,
+        levelCount: levels.get(String(level)) ?? 0,
+        unitCount: Number(unitCount.get(unit.id)?.n ?? 0),
+      };
+      console.log(JSON.stringify([candidate], null, 2));
       return;
     }
     if (process.argv[2] === "stats") {
@@ -670,6 +741,11 @@ function run() {
             completionNewLanguages: stage
               .prepare(
                 "SELECT v.locale,COUNT(*) count FROM versions v JOIN bundles b ON b.id=v.id JOIN inventory i ON i.id=b.id AND i.revision=b.revision AND i.locale=v.locale WHERE b.origin='completion' AND i.written=0 AND NOT EXISTS(SELECT 1 FROM exclusions WHERE exclusions.id=b.id) GROUP BY v.locale",
+              )
+              .all(),
+            completionStructuralGains: stage
+              .prepare(
+                "SELECT i.locale,COUNT(*) count FROM inventory i JOIN bundles b ON b.id=i.id AND b.revision=i.revision WHERE b.origin='completion' AND i.complete=0 AND NOT EXISTS(SELECT 1 FROM exclusions e WHERE e.id=b.id) GROUP BY i.locale",
               )
               .all(),
             exclusions: stage.prepare("SELECT id,reason FROM exclusions").all(),
@@ -810,35 +886,59 @@ function run() {
             level: number;
             choices?: { id: string; text: string }[];
           };
+          const rubricLink = grading?.links.find((l) => l.role === "rubric");
+          const rubric = rubricLink ? find(rubricLink.target) : undefined;
+          const isManual = q.data.type === "proof";
+          const isMulti = q.data.type === "multiple";
+          const selectable = q.data.type === "choice" || isMulti;
           if (
             !languages.includes(q.locale as Language) ||
-            !["choice", "numeric"].includes(String(q.data.type)) ||
+            !["choice", "numeric", "proof", "multiple"].includes(
+              String(q.data.type),
+            ) ||
             refs.length !== 3 ||
             !answer ||
             !feedback ||
             !grading ||
-            grading.links.some((link) => link.role === "rubric") ||
-            (q.data.type === "choice" && practice.choices?.length !== 4)
+            Boolean(rubric) !== isManual ||
+            (rubric && rubric.kind !== "rubric") ||
+            (selectable && practice.choices?.length !== 4)
           )
             throw new Error(
-              "This completion batch supports exact four-choice or numeric sources without linked hints, rubric or media; other sources need their corresponding authored fields",
+              "Use four choices, exact multiple selections, numeric or a manual proof with its linked rubric; additional assets and hints need exact authored fields",
             );
           const policy = grading.data.policy as {
             rule: GradingRule;
             maximum: number;
           };
+          if (
+            (isMulti &&
+              (policy.rule.kind !== "multiple" ||
+                policy.rule.method !== "exact")) ||
+            (isManual && policy.rule.kind !== "manual")
+          )
+            throw new Error("Unsupported scoring policy " + q.id);
+          const criteria = (rubric?.data.criteria ?? []) as {
+            label: string;
+            description?: string;
+          }[];
           const sourceFeedback = feedback.data.feedback as {
+            review?: string;
             steps: string[];
             misconceptions: { code: string; text: string }[];
           };
           if (
-            sourceFeedback.steps.length !== 2 ||
+            !sourceFeedback.steps.length ||
+            isManual !== Boolean(sourceFeedback.review) ||
+            (isManual &&
+              (!criteria.length || criteria.some((c) => !c.description))) ||
             sourceFeedback.misconceptions.length !== 1
           )
             throw new Error(
               "Completion format requires matching structured feedback",
             );
           const records: ContentRecord[] = [];
+          const retained: ContentRecord[] = [];
           const chosen = (answer.data.choices ?? []) as string[];
           const checkedVersions = [
             {
@@ -855,24 +955,115 @@ function run() {
           );
           for (let n = 1; n <= 2; n++) {
             const locale = missingLanguages[n - 1]!;
-            const [tag, title, prompt, ...fields] = lines[i + n]!.split("|");
-            const choices =
-              q.data.type === "choice" ? fields.splice(0, 4) : undefined;
+            const [tag, rawTitle, rawPrompt, ...fields] =
+              lines[i + n]!.split("|");
+            let title = rawTitle,
+              prompt = rawPrompt;
+            let review: string | undefined;
+            let rubricLabels:
+              { label: string; description: string }[] | undefined;
+            const reuse = rawTitle === "@preserve";
+            if (reuse) {
+              const questionVariant = exactTranslation(q, locale),
+                solutionVariant = exactTranslation(feedback, locale);
+              if (
+                !questionVariant ||
+                !solutionVariant ||
+                !rawPrompt ||
+                !fields[0] ||
+                fields.length !== (rubric ? 3 : 2) ||
+                identity(questionVariant) !== rawPrompt ||
+                identity(solutionVariant) !== fields[0]
+              )
+                throw new Error(
+                  "Specify both exact retained translation revisions " + q.id,
+                );
+              const translated = solutionVariant.data
+                .feedback as typeof sourceFeedback & {
+                answer: string;
+                keyIdea: string;
+              };
+              const options = questionVariant.data.questionChoices as
+                { id: string; text: string }[] | undefined;
+              if (
+                !translated ||
+                translated.answer !== fields[1] ||
+                !translated.steps.length ||
+                translated.misconceptions.length !== 1 ||
+                translated.misconceptions[0]!.code !==
+                  sourceFeedback.misconceptions[0]!.code ||
+                (practice.choices &&
+                  (!options ||
+                    practice.choices.some(
+                      (choice, index) => options[index]?.id !== choice.id,
+                    )))
+              )
+                throw new Error("Incompatible prior localized model " + q.id);
+              for (const [source, target] of [
+                [q, questionVariant],
+                [feedback, solutionVariant],
+              ] as const)
+                if (translationProblems(target, source, lookup).length)
+                  throw new Error(
+                    "Prior translation needs separate review " +
+                      identity(target),
+                  );
+              if (rubric) {
+                const previous = exactTranslation(rubric, locale);
+                if (
+                  !previous ||
+                  identity(previous) !== fields[2] ||
+                  !translated.review ||
+                  translationProblems(previous, rubric, lookup).length ||
+                  !previous.data.rubricLabels
+                )
+                  throw new Error(
+                    "Missing exact retained rubric or self-check text",
+                  );
+                retained.push(previous);
+              }
+              title = questionVariant.title;
+              prompt = String(questionVariant.data.body);
+              fields.splice(
+                0,
+                fields.length,
+                ...(options?.map((opt) => opt.text) ?? ["-"]),
+                translated.answer,
+                translated.keyIdea,
+                ...translated.steps,
+                translated.misconceptions[0]!.text,
+              );
+              retained.push(questionVariant, solutionVariant);
+            }
+            if (rubric && !reuse) {
+              const tail = fields.splice(-(1 + 2 * criteria.length));
+              review = tail.shift();
+              rubricLabels = criteria.map(() => ({
+                label: tail.shift()!,
+                description: tail.shift()!,
+              }));
+              if (
+                !review?.trim() ||
+                rubricLabels.some(
+                  (c) => !c.label?.trim() || !c.description?.trim(),
+                )
+              )
+                throw new Error("Missing localized rubric");
+            }
+            const choices = selectable ? fields.splice(0, 4) : undefined;
             if (!choices && fields.shift() !== "-")
               throw new Error("Use '-' for numeric completions");
-            const [answerText, keyIdea, step1, step2, misconception, ...extra] =
-              fields;
+            const { answerText, keyIdea, steps, misconception } =
+              completionFeedback(fields, sourceFeedback.steps.length);
             if (
               tag !== locale ||
-              extra.length ||
               ![
                 title,
                 prompt,
                 ...(choices ?? []),
                 answerText,
                 keyIdea,
-                step1,
-                step2,
+                ...steps,
                 misconception,
               ].every(Boolean)
             )
@@ -885,6 +1076,7 @@ function run() {
             }));
             if (
               questionChoices &&
+              !isMulti &&
               (chosen.length !== 1 ||
                 questionChoices.find((choice) => choice.id === chosen[0])
                   ?.text !== answerText)
@@ -892,7 +1084,28 @@ function run() {
               throw new Error(
                 "Translated choice and answer disagree " + q.id + "/" + locale,
               );
-            for (const source of [q, answer, feedback]) {
+            if (
+              isMulti &&
+              (!questionChoices ||
+                !chosen.length ||
+                chosen.some(
+                  (key) =>
+                    !questionChoices.some(
+                      (c) => c.id === key && answerText!.includes(c.text),
+                    ),
+                ))
+            )
+              throw new Error(
+                "Multiple answer needs every exact localized option",
+              );
+            const completionSources: ContentRecord[] = [
+              q,
+              answer,
+              feedback,
+              ...(rubric ? [rubric] : []),
+            ];
+            for (const source of completionSources) {
+              if (reuse && source !== answer) continue;
               if (variants.get(source.id, source.revision, locale))
                 throw new Error(
                   "Preserve existing translation of " +
@@ -907,22 +1120,25 @@ function run() {
                       ...(questionChoices ? { questionChoices } : {}),
                       questionTranslation: questionTranslationMode(q, lookup),
                     }
-                  : source === answer
-                    ? { body: answerText }
-                    : {
-                        body: step1 + "\n" + step2,
-                        feedback: {
-                          answer: answerText,
-                          keyIdea,
-                          steps: [step1, step2],
-                          misconceptions: [
-                            {
-                              code: sourceFeedback.misconceptions[0]!.code,
-                              text: misconception,
-                            },
-                          ],
-                        },
-                      };
+                  : source === rubric
+                    ? { body: steps.join("\n"), rubricLabels }
+                    : source === answer
+                      ? { body: answerText }
+                      : {
+                          body: steps.join("\n"),
+                          feedback: {
+                            answer: answerText,
+                            ...(review ? { review } : {}),
+                            keyIdea,
+                            steps,
+                            misconceptions: [
+                              {
+                                code: sourceFeedback.misconceptions[0]!.code,
+                                text: misconception,
+                              },
+                            ],
+                          },
+                        };
               const translation: ContentRecord = {
                 id:
                   "translation:tri-existing-" +
@@ -967,7 +1183,7 @@ function run() {
             }
             const localized: Prompt = {
               key: exactKey(q),
-              type: q.data.type === "choice" ? "choice" : "numeric",
+              type: q.data.type as "choice" | "multiple" | "numeric" | "proof",
               locale,
               title: title!,
               prompt: prompt!,
@@ -978,7 +1194,46 @@ function run() {
               ...(questionChoices ? { choices: chosen } : {}),
             };
             validateModel(localized, model, policy.rule);
-            if (questionChoices)
+            if (isManual) {
+              for (const value of ["", answerText!]) {
+                const mark = compare(
+                  localized,
+                  { kind: "text", value },
+                  model,
+                  policy.rule,
+                  policy.maximum,
+                  [],
+                );
+                if (
+                  !("state" in mark) ||
+                  mark.state !== "MANUAL_REVIEW_REQUIRED"
+                )
+                  throw new Error("Do not auto-score a proof");
+              }
+            } else if (questionChoices && isMulti) {
+              const order = questionChoices.map((opt) => opt.id);
+              for (let mask = 1; mask < 1 << order.length; mask++) {
+                const ids = order.filter((_, index) =>
+                  Boolean(mask & (1 << index)),
+                );
+                const mark = compare(
+                  localized,
+                  { kind: "choice", ids },
+                  model,
+                  policy.rule,
+                  policy.maximum,
+                  order,
+                );
+                const expected =
+                  ids.length === chosen.length &&
+                  ids.every((x) => chosen.includes(x));
+                if (
+                  !("earned" in mark) ||
+                  mark.earned !== (expected ? policy.maximum : 0)
+                )
+                  throw new Error("Incorrect exact-set grading " + q.id);
+              }
+            } else if (questionChoices)
               for (const opt of questionChoices) {
                 const result = compare(
                   localized,
@@ -1022,7 +1277,7 @@ function run() {
               fingerprint: digest(lines[i + n]!),
             });
           }
-          const deps = closure([...records, q]);
+          const deps = closure([...records, q, ...retained]);
           maxClosure = Math.max(maxClosure, deps.size);
           const sources: Registry["sources"] = records.map((entry, index) => ({
             id:
@@ -1054,7 +1309,12 @@ function run() {
             q.id,
           );
           checkPrivate(checked, records);
-          const payload = JSON.stringify({ records, sources, rights });
+          const payload = JSON.stringify({
+            records,
+            sources,
+            rights,
+            ...(retained.length ? { retained: retained.map(exactKey) } : {}),
+          });
           stage
             .prepare("INSERT INTO bundles VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
             .run(
@@ -1066,7 +1326,7 @@ function run() {
               String(q.data.type),
               "completion",
               sourceDigest,
-              "Exact source revision; both missing languages with original full structured feedback, no linked optional hint, rubric or media",
+              "Preserved exact localized dependencies; missing authored translations and matching structured feedback, including explicit manual rubrics where supplied",
               payload,
               Buffer.byteLength(payload),
               "DRAFT",
@@ -1087,7 +1347,12 @@ function run() {
       }
       for (const draft of drafts) {
         const id = "question:tri-" + draft.slug;
-        const sourceDigest = digest(JSON.stringify(draft));
+        // Preserve pre-focus digests when the original standard difficulty is implicit.
+        const sourceDigest = digest(
+          JSON.stringify(draft, (key, value) =>
+            key === "difficulty" && value === "standard" ? undefined : value,
+          ),
+        );
         if (
           reuseOrArchiveDraft(
             id,
@@ -1150,7 +1415,7 @@ function run() {
         const solution = (v: Version) => ({
           answer: v.answer,
           keyIdea: v.keyIdea,
-          steps: [v.explanation],
+          steps: v.explanation.split("\n"),
         });
         const answer = make("answer", "answer", "ko", source.title, {
           response:
@@ -1234,7 +1499,7 @@ function run() {
             type: draft.type,
             practice: {
               level,
-              difficulty: "standard",
+              difficulty: draft.difficulty,
               mode: "practice",
               ...(source.options ? { choices: choices(source) } : {}),
             },

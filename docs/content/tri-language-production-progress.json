@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 118,
+  "stagedNew": 132,
   "stagedExistingCompleted": 92,
-  "cumulativeOriginalCandidates": 1118,
-  "remainingDistinctQuestions": 498882,
-  "distinctTargetPercent": 0.2236,
+  "cumulativeOriginalCandidates": 1132,
+  "remainingDistinctQuestions": 498868,
+  "distinctTargetPercent": 0.2264,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 210,
-  "combinedAllThreeStructural": 211,
+  "stagedAllThreeInternal": 224,
+  "combinedAllThreeStructural": 225,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 118,
+      "newWrittenAndInternallyChecked": 132,
       "existingNewLanguageWritten": 89,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 218,
-      "combinedStructurallyComplete": 216
+      "combinedWritten": 232,
+      "combinedStructurallyComplete": 230
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 118,
+      "newWrittenAndInternallyChecked": 132,
       "existingNewLanguageWritten": 76,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 217,
-      "combinedStructurallyComplete": 212
+      "combinedWritten": 231,
+      "combinedStructurallyComplete": 226
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 118,
+      "newWrittenAndInternallyChecked": 132,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 1112,
-      "combinedStructurallyComplete": 1112
+      "combinedWritten": 1126,
+      "combinedStructurallyComplete": 1126
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 33,
-      "cumulative": 70
+      "stagedNew": 47,
+      "cumulative": 84
     },
     "discipline:02": {
       "registered": 61,
@@ -169,8 +169,8 @@
   "byLevel": {
     "0": {
       "registered": 12,
-      "stagedNew": 17,
-      "cumulative": 29
+      "stagedNew": 31,
+      "cumulative": 43
     },
     "1": {
       "registered": 69,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 88,
-      "cumulative": 674
+      "stagedNew": 96,
+      "cumulative": 682
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 7,
-      "cumulative": 100
+      "stagedNew": 8,
+      "cumulative": 101
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 14,
-      "cumulative": 158
+      "stagedNew": 16,
+      "cumulative": 160
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 5,
-      "cumulative": 145
+      "stagedNew": 8,
+      "cumulative": 148
     },
     "symbolic": {
       "registered": 0,
@@ -267,9 +267,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 6049792,
-    "activePayloadBytes": 3842364,
-    "newPayloadBytes": 2800211,
+    "bytes": 6455296,
+    "activePayloadBytes": 4179995,
+    "newPayloadBytes": 3137842,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -412,6 +412,36 @@
         "bytes": 7862
       },
       {
+        "file": "027.txt",
+        "sha256": "28cf9b24ec480edc2c1b5d8886c4bb4fb9c989396ee52feb745234f7ab962d0a",
+        "bytes": 6441
+      },
+      {
+        "file": "028.txt",
+        "sha256": "b623abbbdf1f6fdb550cbf79b5341f1d01f6aca82e7d96de406d946a277eb7c6",
+        "bytes": 6750
+      },
+      {
+        "file": "029.txt",
+        "sha256": "169ab316f386c6d17a09b08ee66a41671fe01faa4e26add33b193f9ea684dc5f",
+        "bytes": 7592
+      },
+      {
+        "file": "030.txt",
+        "sha256": "be88dfcda654bf53ba8ba2d9c1d0054356b5658904fbbf4ba95bee5509fd1088",
+        "bytes": 7837
+      },
+      {
+        "file": "031.txt",
+        "sha256": "6bd172a2bb2de797bf99dd4d31d342c780e1ba7cc5a206bd57b7b5274bc4e7c4",
+        "bytes": 8863
+      },
+      {
+        "file": "032.txt",
+        "sha256": "9cbf4f8d11ad9fe6ce5a8d756751627a8d8c652fd56bc4b48397273081baafd6",
+        "bytes": 5394
+      },
+      {
         "file": "completions-001.txt",
         "sha256": "99ee70351aeb90627ad3a63672f14e8fdb3f1881fcb5adb0f00324920ce72521",
         "bytes": 5584
@@ -522,6 +552,16 @@
         "bytes": 1894
       },
       {
+        "file": "foundation-order-ten.json",
+        "sha256": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7",
+        "bytes": 9787
+      },
+      {
+        "file": "held-order-cardinality.txt",
+        "sha256": "e1d6eee783643a02d5324979113f2dae67f7d5a81ed72541d2339edd120c9225",
+        "bytes": 3541
+      },
+      {
         "file": "math-addition-guide.md",
         "sha256": "c79974b9117bb2bad0b0081e6c691593f4a55ca1d69d87d4c59b756fb59b17fc",
         "bytes": 6504
@@ -535,6 +575,36 @@
         "file": "math-addition-lesson.json",
         "sha256": "1a19d3a8c937d2152aaf6f9ff2d565654744d8edcbe20fa30f560b9622bba55f",
         "bytes": 4195
+      },
+      {
+        "file": "math-order-ten-guide-r2.md",
+        "sha256": "1c346e81befbaf5fc391d4a772f2ab12a671ff2a2be6e12a3df2f134ce8a53fc",
+        "bytes": 8517
+      },
+      {
+        "file": "math-order-ten-guide-reviewed.md",
+        "sha256": "ba9b4aedee3a2baff2e2689d2f049383212d64014e2d4294b894dfd9caf27005",
+        "bytes": 8367
+      },
+      {
+        "file": "math-order-ten-guide.md",
+        "sha256": "8f16ab613231a9ed3a610ff100845df0764d5ae0c0039c6256fe155336ef6998",
+        "bytes": 8355
+      },
+      {
+        "file": "math-order-ten-lesson.json",
+        "sha256": "687f3767c814105fc0837490fe3c88c460c94fa36895776d068c822679d56e19",
+        "bytes": 4400
+      },
+      {
+        "file": "math-order-ten-observation.md",
+        "sha256": "77e08c5d96c0574af77af66634640ea384da4e115bd4b50a2ba70dcfeb9339af",
+        "bytes": 3044
+      },
+      {
+        "file": "math-order-ten-sources.md",
+        "sha256": "2680e8e21a17a7c0050783906372c9f48e84e80e0269badc28473579ecb7432a",
+        "bytes": 2327
       },
       {
         "file": "math-quantity-drawing.json",
@@ -565,38 +635,54 @@
         "file": "quality-correction-004.txt",
         "sha256": "749d2658f9e80ead91dff1ad113333c5a8588f34f4a60061e9492c2f89b52258",
         "bytes": 7872
+      },
+      {
+        "file": "quality-correction-005.txt",
+        "sha256": "0c5c4e8aea3d19c89603b426d87c0a013192777d8d04ffa50c43ca9ea7ceea4c",
+        "bytes": 2988
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 210,
-      "questionAndGradingProjection": 202,
+      "boundedRegistryAndPublicationRejection": 224,
+      "questionAndGradingProjection": 216,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 3640.3157,
-      "verifiedRssBytes": 263004160
+      "verifiedMs": 3857.9779,
+      "verifiedRssBytes": 223805440
     },
-    "checkpoint": "authoring/quality-correction-004.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/032.txt + authoring/quality-correction-005.txt + authoring/completions-019.txt + authoring/027–030.txt (review changes 005 and 032). 031 is unregistered comparison evidence.",
+    "independentChecks": {
+      "newMathSubject": 14,
+      "openResponse": 3,
+      "objectiveProjection": 11,
+      "browserGradingActions": 162,
+      "combinationsWithGap": 322,
+      "internalAIOnly": true
+    }
   },
   "next": {
     "new": [
       {
-        "unit": "unit:addition-number-bonds@4",
+        "unit": "unit:foundation-order-ten@1",
         "discipline": "discipline:01",
-        "level": 1,
+        "level": 0,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:addition-number-bonds-prerequisite@1"],
-        "disciplineCount": 70,
-        "levelCount": 100,
-        "unitCount": 32
+        "prerequisites": ["concept:quantity-object-match@1"],
+        "disciplineCount": 84,
+        "levelCount": 43,
+        "unitCount": 14,
+        "remainingScope": "Transition check using concrete comparison before moving to subtraction. Keep the ordering objective and bilingual lesson variants linked. LQ-04 pending."
       }
     ],
     "existing": [],
-    "limitations": "Read-only baseline. Unit DRAFTs are a subset of staging. Earlier inconsistent source materials need separate review.",
+    "limitations": "Read-only central records, separate private editorial drafts, supplemental mathematics lesson closure. Private asset correctness and protected approval require their own evidence.",
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
-    ]
+    ],
+    "resume": "Verify math-order-ten-lesson.json and input 032, skip 031 for overlap, and continue writing after 032. Preserve all historic snapshots.",
+    "pendingValidation": "Hold exact release approval. Verify language, rights, knowledge links and independent reviews separately. Reader illustration switching remains a separate check."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -619,10 +705,12 @@
       "Files": 290871,
       "Bytes": 16733846198,
       "linksSkipped": 3215,
-      "EFree": 2472339685376,
-      "note": "Non-link scan before 025 and 026; 3215 links skipped. Total following links 19363152303. Shared dependency links are not additional authored payload."
+      "EFree": 2472339685376
     },
-    "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files"
+    "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
+    "note": "Project-wide non-link scan before 025 through 032. Separate traversal following links gave 19363152303 bytes. The latter includes existing linked dependencies. No external file monitor.",
+    "latestDriveSample": 2472310550528,
+    "diskNote": "Measure non-link file data separately from package-manager junctions. Previous full scan: 290871 non-link files and 16733846198 bytes. Current stage SQLite size in stage.bytes."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -632,16 +720,16 @@
     "lq03CheckpointSha256": "64609f7df8a83d3f0903cf41be6366e5b819c596026077000a5263dc55c37779"
   },
   "validation": {
-    "unitPassed": 383,
+    "unitPassed": 396,
     "unitSkipped": 1,
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 67,
+    "privateSamples": 81,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 603,
-    "privateFeedbackLanguageRenderChecks": 603,
-    "privateGradingResponseChecks": 864,
+    "privateQuestionLanguageRenderChecks": 729,
+    "privateFeedbackLanguageRenderChecks": 729,
+    "privateGradingResponseChecks": 1026,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -651,11 +739,12 @@
     "publicBuildHtml": 287,
     "publicBuildFiles": 343,
     "publicBuildLinks": 25366,
-    "evidenceBeforeBranch": "7aa02f2c81c4a659ebe33429686db0f73bef6c77",
-    "readerTargetedPasses": 19,
-    "diagramRecheck": "Separate rerender of a part-whole drawing in 3 engines × 3 locales, 45 comparison checks, excluded from distinct sample totals."
+    "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
+    "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts.",
+    "branchChecks": "Current focused local TypeScript, lint and unit suite. Browser regression, lockfile audit and UI counts from earlier work remain separate from the PR status.",
+    "independentUniversityReview": "Not performed. Do not treat registry counts or internal scoring checks as editorial approval."
   },
-  "archivedDraftCorrections": 9,
+  "archivedDraftCorrections": 10,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -664,20 +753,23 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-24T17:01:57.042Z",
+  "checkedAt": "2026-12-24T17:33:53.774Z",
   "gitCheckpoint": {
-    "commit": "7aa02f2c81c4a659ebe33429686db0f73bef6c77",
+    "commit": "022aa287f35c6d27c8cdba8be0e79624cc247198",
     "stagedNew": 65,
     "stagedExistingCompleted": 39
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "distinctNewDrafts": 29,
+    "newOriginals": 43,
     "existingCompletions": 20,
-    "lessonTranslations": 28,
+    "distinctQuestions": 63,
+    "lessonTranslations": 40,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "currentReceipts": 7,
-    "ledger": "docs/content/math-focus.json"
+    "acceptedReceipts": 9,
+    "distinctTranslatedRecordIds": 492,
+    "unitLedger": "docs/content/math-focus.json",
+    "publicApproved": 0
   }
 }

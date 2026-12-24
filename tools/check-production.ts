@@ -75,6 +75,8 @@ const ledger = (await readJson("docs/content/production-ledger.json")) as {
   schemaVersion: number;
   batches: Entry[];
   activeTriLanguageProduction?: {
+    activeUnit?: string;
+    focus?: string;
     progress: string;
     languages: string[];
     targetDistinctQuestions: number;
@@ -90,6 +92,68 @@ const ledger = (await readJson("docs/content/production-ledger.json")) as {
 assert.equal(ledger.schemaVersion, 1);
 if (ledger.activeTriLanguageProduction) {
   const active = ledger.activeTriLanguageProduction;
+  if (active.focus) {
+    assert.equal(active.focus, "docs/content/math-focus.json");
+    const track = (await readJson(active.focus)) as {
+      activeUnit: string;
+      release: string;
+      independentApproval: boolean;
+      publication: boolean;
+      privateUnits?: Record<string, string>;
+      activeDraft?: {
+        unit: string;
+        newDrafts: number;
+        distribution?: {
+          difficulty: Record<string, number>;
+          type: Record<string, number>;
+        };
+        draftReceipts?: string[];
+      };
+    };
+    const plan = (
+      (await readJson("docs/content/production-plan.json")) as {
+        activeProduction: { unit: string };
+      }
+    ).activeProduction;
+    assert.equal(track.activeUnit, active.activeUnit);
+    assert.equal(track.activeUnit, plan.unit);
+    assert.equal(track.release, "RELEASE_BLOCKED");
+    assert.equal(track.publication, false);
+    assert.equal(track.independentApproval, false);
+    const draft = track.activeDraft;
+    if (draft) assert.equal(draft.unit, track.activeUnit);
+    for (const [ref, digest] of Object.entries(track.privateUnits ?? {})) {
+      assert.match(ref, /^unit:foundation-[a-z0-9]+(?:-[a-z0-9]+)*@1$/u);
+      assert.match(digest, /^[0-9a-f]{64}$/u);
+    }
+    if (track.activeUnit.startsWith("unit:foundation-")) {
+      assert.ok(
+        track.privateUnits?.[track.activeUnit],
+        "Missing private lesson fingerprint",
+      );
+      if (draft?.distribution) {
+        for (const facet of [
+          draft.distribution.difficulty,
+          draft.distribution.type,
+        ]) {
+          const rows = Object.values(facet);
+          assert.ok(
+            rows.every((value) => Number.isSafeInteger(value) && value >= 0),
+          );
+          assert.equal(
+            rows.reduce((n, v) => n + v, 0),
+            draft.newDrafts,
+          );
+        }
+        assert.ok(
+          draft.draftReceipts?.length &&
+            new Set(draft.draftReceipts).size === draft.draftReceipts.length,
+        );
+        for (const id of draft.draftReceipts)
+          assert.match(id, /^[a-f0-9]{64}$/u);
+      }
+    }
+  }
   assert.equal(
     active.progress,
     "docs/content/tri-language-production-progress.json",

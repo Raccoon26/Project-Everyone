@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-hundreds@1",
+  "activeUnit": "unit:foundation-primary-add-tens@1",
   "activePhase": "primary",
-  "nextObjective": "Extend the exchange of ten ones for a ten to ten tens for a hundred. Read embedded zeros and regroup before comparing.",
+  "nextObjective": "Explore exchanges, compare representations and check bounds for two-digit addition. Address alignment and missing entries.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -1114,9 +1114,95 @@
         "recovery"
       ],
       "scopeNote": "Internal early reasoning objectives. No endorsement of all mathematics, external validation or formal certification."
+    },
+    {
+      "unit": "unit:foundation-primary-hundreds@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-tens-and-ones@1",
+      "objective": "learning-objective:foundation-primary-hundreds@1",
+      "concept": "concept:foundation-primary-hundreds@1",
+      "course": "course:foundation-primary-hundreds@1",
+      "draftReceipts": [
+        "d97c465404cfe895c9664aee8f7f93085238dab4f28f03370d59cbc32e26818d",
+        "42645e265ae97aa3d1ac5923b9a6179fd8f7e7e72389e39a8f4448dd40666ed9",
+        "68c2f1b53d49d26ad47eedbc8695a286c7e5db7b629d2fa91841f58482212616",
+        "152dfa804c8ebc7add1c2664c2be71e7dbe9c9a9b55659b9030c946daf768b52"
+      ],
+      "recordsAdded": 207,
+      "newDrafts": 14,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 7
+        },
+        "type": {
+          "choice": 5,
+          "multiple": 2,
+          "numeric": 5,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-hundreds.json",
+      "lesson": "math-primary-hundreds-lesson.json",
+      "guide": "math-primary-hundreds-guide.md",
+      "checkpoint": "authoring/124.txt + authoring/quality-correction-021.txt",
+      "evidence": {
+        "independentRecount": 14,
+        "manualItems": 2,
+        "objectiveItems": 12,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 14,
+        "localeViews": 126,
+        "responseChecks": 186,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "orderedNumeralPairs": 810000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Embedded zero, repeated digits, total groups, boundary change, admissible arrangement, interval size, equivalence, dominance and number line landmarks are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Expert, language, rights, classroom and release validation outstanding.",
+      "boundaryGuide": "math-primary-hundreds-edge.md",
+      "additionalBoundaryExamples": 2,
+      "recovery": "Replayed intake after 58, 26, 81 and 42 added records. The first local checkpoint aggregator expected two instead of three nonzero deltas before the final batch. Compared actual receipt rows and restored the expected count before writing any ledger. Recounted after the last intake.",
+      "exerciseChecks": [
+        "Verify the full order of 900 three-digit numerals including equality. Enumerate all arrangements, strict interval endpoints, candidate groups and all feasible packings. No extra counts from verification.",
+        "Accept an exchange argument with the limiting two lower places and an exhaustive description of the four puzzle solutions. Alternate orders and valid demonstrations accepted. Both tasks require a reason.",
+        "Reviewed zero placeholders and spoken forms separately. Preserve correct Japanese forms for number words, counters and an empty tens place. Carried units refer to groups of people rather than loose objects."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Early three-digit integers and place comparison, including the lower and upper boundaries only. Private internal checkpoint."
     }
   ],
-  "activeReason": "The seven foundation strands now have bounded private examples and question evidence. Return directly to the tens and ones concept for the first primary unit. The foundation prefix is an internal draft namespace.",
+  "activeReason": "Combine the completed part-whole objective with tens and ones. Preserve the direct link to the exact tens-and-ones concept. Apply the new hundreds position when a two-digit sum reaches a hundred.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -1136,24 +1222,25 @@
     "unit:foundation-events-and-time@1": "8ebe7d76dc31bb7940120cb38ae3c5980957f773e59982bda580f4687f53757f",
     "unit:foundation-picture-data@1": "196410aa03acf81b934b03e521d6361c46c8acecfd89fe67c60bfef4f7e6bfe2",
     "unit:foundation-simple-reasons@1": "f40c963026a604a8e16e34e9dd3c0e029a2fb631e687e8562a9916012d6c37da",
-    "unit:foundation-primary-hundreds@1": "d4e5c32ff83e9f5d1ee0ab7f67afea246255f04b39d7d92e3815f6eb41f5ec04"
+    "unit:foundation-primary-hundreds@1": "d4e5c32ff83e9f5d1ee0ab7f67afea246255f04b39d7d92e3815f6eb41f5ec04",
+    "unit:foundation-primary-add-tens@1": "394f6508626f7d5c39d5e4562b1796f21b968cd3f5d0bc5c8d6f962715b5eee6"
   },
-  "pendingAfter": "Develop crossing a ten in mental addition and subtraction, then written algorithms. Revisit early gaps independently of publishing.",
+  "pendingAfter": "Use inverse exchange in subtraction.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-hundreds@1",
+    "unit": "unit:foundation-primary-add-tens@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
     "prerequisite": "concept:foundation-tens-and-ones@1",
-    "objective": "learning-objective:foundation-primary-hundreds@1",
-    "concept": "concept:foundation-primary-hundreds@1",
-    "course": "course:foundation-primary-hundreds@1",
+    "objective": "learning-objective:foundation-primary-add-tens@1",
+    "concept": "concept:foundation-primary-add-tens@1",
+    "course": "course:foundation-primary-add-tens@1",
     "draftReceipts": [
-      "d97c465404cfe895c9664aee8f7f93085238dab4f28f03370d59cbc32e26818d",
-      "42645e265ae97aa3d1ac5923b9a6179fd8f7e7e72389e39a8f4448dd40666ed9",
-      "68c2f1b53d49d26ad47eedbc8695a286c7e5db7b629d2fa91841f58482212616",
-      "152dfa804c8ebc7add1c2664c2be71e7dbe9c9a9b55659b9030c946daf768b52"
+      "92d24727de5a0c6cb48907ddc12abe21732eaf2d4f0c5abc9fe851715128ffb5",
+      "90596e04a0a0a941aa75d5062b5cf571552ac73f7bc13968d4e1c1c281d1a646",
+      "071c003a5aeb5552d52859077bbd1f370554f067d92d1b78c4693c69ca1e3223",
+      "fb9461ef894b15a055808a7face415ebdcbad1679a97777b1e433c9b04a578c9"
     ],
     "recordsAdded": 207,
     "newDrafts": 14,
@@ -1161,9 +1248,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 1,
-        "standard": 7
+        "advanced": 3,
+        "introductory": 3,
+        "standard": 8
       },
       "type": {
         "choice": 5,
@@ -1176,10 +1263,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-hundreds.json",
-    "lesson": "math-primary-hundreds-lesson.json",
-    "guide": "math-primary-hundreds-guide.md",
-    "checkpoint": "authoring/124.txt + authoring/quality-correction-021.txt",
+    "sourcePacket": "foundation-primary-add-tens.json",
+    "lesson": "math-primary-add-tens-lesson.json",
+    "guide": "math-primary-add-tens-guide.md",
+    "checkpoint": "authoring/132.txt + authoring/quality-correction-021.txt",
     "evidence": {
       "independentRecount": 14,
       "manualItems": 2,
@@ -1189,7 +1276,7 @@
       "localeViews": 126,
       "responseChecks": 186,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "orderedNumeralPairs": 810000,
+      "orderedAddendPairs": 8100,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -1198,10 +1285,12 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Embedded zero, repeated digits, total groups, boundary change, admissible arrangement, interval size, equivalence, dominance and number line landmarks are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Check direct transfer between tens and hundreds after the final teacher review. Keep external approval separate.",
-    "boundaryGuide": "math-primary-hundreds-edge.md",
-    "additionalBoundaryExamples": 2,
-    "recovery": "Replayed intake after 58, 26, 81 and 42 added records. The first local checkpoint aggregator expected two instead of three nonzero deltas before the final batch. Compared actual receipt rows and restored the expected count before writing any ledger. Recounted after the last intake."
+    "review": "Internal only. Alignment, carry unit, bounds, multi-step regrouping, record identity, missing digits, packing tens and optimization are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Verify order and bounds against both classroom methods before proceeding to subtraction. Independent review pending.",
+    "verificationNotes": [
+      "Enumerated every ordered pair of two-digit numbers. Observed 3,645 ones exchanges, including 360 cases in which the new ten completed a hundred. Checked all 24 card orders and both distinct optimal pairings.",
+      "Preserved all reading evidence when a single-item preview occupied an index of a group. The retained shared output included the original first projection. Its keys and checks were matched to the exact request and recorded under another unused receipt index. The fourteen positions match fourteen distinct question keys.",
+      "Read-only receipt queries gave four additions of 97, 42, 55 and 13 records. Compared their sum, workspace count, ordered keys and recovery delta. No failed draft aggregator wrote an intake."
+    ]
   }
 }

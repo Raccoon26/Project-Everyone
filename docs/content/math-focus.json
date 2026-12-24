@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-flat-and-solid@1",
+  "activeUnit": "unit:foundation-sort-and-repeat@1",
   "activePhase": "foundations",
-  "nextObjective": "Relate a solid to one face and its trace, distinguish open and closed outlines and compare properties after a turn.",
+  "nextObjective": "Classify by a consistent test, explain overlap and omission, find a repeating unit and check the limits of a prediction.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -456,9 +456,90 @@
         "recovery"
       ],
       "scopeNote": "Place value through 99 only. Private internal checkpoint, independent review remains pending."
+    },
+    {
+      "unit": "unit:foundation-flat-and-solid@1",
+      "state": "UNIT_COMPLETE",
+      "level": 1,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-tens-and-ones@1",
+      "objective": "learning-objective:foundation-flat-and-solid@1",
+      "concept": "concept:foundation-flat-and-solid@1",
+      "course": "course:foundation-flat-and-solid@1",
+      "draftReceipts": [
+        "0e01a249fe41fcee0e1e94aa6d6097063bbdab8e2653b469fbfaf64555076603",
+        "d3d7076aaa9504854ee1eb0bf4919571139b749e6046904fc75c23e3e3e31d69"
+      ],
+      "recordsAdded": 210,
+      "newDrafts": 14,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 9
+        },
+        "type": {
+          "choice": 5,
+          "multiple": 2,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-flat-and-solid.json",
+      "lesson": "math-flat-solid-lesson.json",
+      "guide": "math-flat-solid-guide.md",
+      "checkpoint": "authoring/057.txt + authoring/quality-correction-013.txt",
+      "evidence": {
+        "independentRecount": 14,
+        "manualItems": 3,
+        "objectiveItems": 11,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 14,
+        "localeViews": 126,
+        "responseChecks": 183,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "cornerCuts": 64,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal only. Contact traces, shared boundaries, face counting, rotation, inclusive classification and counterexamples are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+      "pending": "Independent review, licensing and publication pending.",
+      "exerciseChecks": [
+        "Count maximal straight directions in a closed outline, ignore shared internal edges and enumerate opposing faces. Rotation preserves lengths and angles. Check 64 combinations of ordered side lengths.",
+        "Accept a constructed slant with a non-right corner, an accessible distinguishing clue, or full contact on a suitably sized flat end for the respective manual tasks. Accept oral evidence.",
+        "Reviewed Korean corners and edges and Japanese plane face terminology. The tactile guidance also has a spoken pathway. Re-rendered corrections before private intake."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Observation and elementary properties only. Private internal checkpoint, independent review pending."
     }
   ],
-  "activeReason": "Connect counting marked objects to counting straight sides exactly once. This is the next open foundation strand.",
+  "activeReason": "Use geometry attributes for explicit grouping and apply the one-to-one count check to each member.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -470,58 +551,60 @@
     "unit:foundation-order-ten@1": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7",
     "unit:foundation-difference-ten@1": "8bff5fcc24e12c6933295c99359381325c0e43e01f236ac7d9d92dddb332b9a6",
     "unit:foundation-tens-and-ones@1": "56b359c56a94a29107b8bb21fc0949c6000922c1caa8bdba9971986a78a75b6d",
-    "unit:foundation-flat-and-solid@1": "0d0b147f3a44a663dcc479347583d43edda310011d9c29ffe76ef489320deb10"
+    "unit:foundation-flat-and-solid@1": "0d0b147f3a44a663dcc479347583d43edda310011d9c29ffe76ef489320deb10",
+    "unit:foundation-sort-and-repeat@1": "f7d135b55880f56dc2441a1c624a7d68ea06e601db0b29fc3354d2041f5fc9c7"
   },
-  "pendingAfter": "Revisit counting corners while sorting by more than one property.",
+  "pendingAfter": "Compare lengths fairly and choose consistent measurement units.",
   "activeDraft": {
-    "unit": "unit:foundation-flat-and-solid@1",
+    "unit": "unit:foundation-sort-and-repeat@1",
     "state": "IN_PROGRESS",
     "level": 1,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-tens-and-ones@1",
-    "objective": "learning-objective:foundation-flat-and-solid@1",
-    "concept": "concept:foundation-flat-and-solid@1",
-    "course": "course:foundation-flat-and-solid@1",
+    "prerequisite": "concept:foundation-flat-and-solid@1",
+    "objective": "learning-objective:foundation-sort-and-repeat@1",
+    "concept": "concept:foundation-sort-and-repeat@1",
+    "course": "course:foundation-sort-and-repeat@1",
     "draftReceipts": [
-      "0e01a249fe41fcee0e1e94aa6d6097063bbdab8e2653b469fbfaf64555076603",
-      "d3d7076aaa9504854ee1eb0bf4919571139b749e6046904fc75c23e3e3e31d69"
+      "81f3f0d42442860e26194e19006944d4763da8b60c3a69b356759e0c1b091c20",
+      "fff8357e865b6ed3220b872a8afdbd8dea7af4262bea88256e3cae78b12f1b48",
+      "4ac0315bd76e5de6debde98c2bc359b7e878a3f49edadfe1e242279ad2f70b36"
     ],
-    "recordsAdded": 210,
+    "recordsAdded": 207,
     "newDrafts": 14,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
-        "introductory": 2,
-        "standard": 9
+        "advanced": 2,
+        "introductory": 1,
+        "standard": 11
       },
       "type": {
-        "choice": 5,
+        "choice": 7,
         "multiple": 2,
-        "numeric": 4,
-        "proof": 3
+        "numeric": 3,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-flat-and-solid.json",
-    "lesson": "math-flat-solid-lesson.json",
-    "guide": "math-flat-solid-guide.md",
-    "checkpoint": "authoring/057.txt + authoring/quality-correction-013.txt",
+    "sourcePacket": "foundation-sort-and-repeat.json",
+    "lesson": "math-sort-repeat-lesson.json",
+    "guide": "math-sort-repeat-guide.md",
+    "checkpoint": "authoring/064.txt + authoring/quality-correction-013.txt",
     "evidence": {
       "independentRecount": 14,
-      "manualItems": 3,
-      "objectiveItems": 11,
+      "manualItems": 2,
+      "objectiveItems": 12,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 14,
       "localeViews": 126,
-      "responseChecks": 183,
+      "responseChecks": 198,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "cornerCuts": 64,
+      "binaryBlocks": 62,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -530,7 +613,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal only. Contact traces, shared boundaries, face counting, rotation, inclusive classification and counterexamples are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
-    "pending": "Check precise shape vocabulary, tactile directions, marking, closure and equivalent observations before subsequent sorting practice."
+    "review": "Internal only. Membership tests, intersections, exclusive bins, evidence, repeat boundaries, incomplete cycles, phase and rule ambiguity are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Review rule qualifications and rendering receipts before direct comparison."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-columns@1",
+  "activeUnit": "unit:foundation-primary-partial-products@1",
   "activePhase": "primary",
-  "nextObjective": "Compute sums and differences across empty place values and identify impossible estimates using bounds and inverse operations.",
+  "nextObjective": "Explain how place value affects each partial product in two-digit multiplication. Check disjoint coverage and estimate plausibility.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -1817,9 +1817,99 @@
         "recovery"
       ],
       "scopeNote": "Whole-number remainders with a positive divisor. No fractional shares assumed."
+    },
+    {
+      "unit": "unit:foundation-primary-columns@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-leftovers@1",
+      "objective": "learning-objective:foundation-primary-columns@1",
+      "concept": "concept:foundation-primary-columns@1",
+      "course": "course:foundation-primary-columns@1",
+      "draftReceipts": [
+        "7627207c46db3cfb9a4fa11fb871dd4b03fd86fd4b1646fac1d27ff63c0577e6",
+        "103774c84d08c5a92047a0ba5be4154655e80f991de3e6e642ef57b8000e8568",
+        "ca76f23de3e984a8a5727b2ded7f460be30935e4c46b6cb43b03962d92847524",
+        "f2ea4a12a9d578e9bfc176c44f6b03a7633ad5aa9372dc0743f9f0bda1df6751"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 7,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-columns.json",
+      "lesson": "math-primary-columns-lesson.json",
+      "guide": "math-primary-columns-guide.md",
+      "checkpoint": "authoring/168.txt (first item only), 170–173 and 175. Repair of 174 in 175 restores explicit digits in the last English step. Excluded drafts retained.",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 153,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "orderedSubtractions": 495450,
+        "zeroTensCrossings": 20250,
+        "twoSuccessiveExchangesFromNonemptyTens": 91125,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Three-language internal review only. Recomputed every regrouping, checked both extremal witnesses, and separated an arithmetic inverse from input verification. Alternative valid manual explanations accepted. No formal review or public release.",
+      "pending": "Independent subject, native language, rights and public checks pending.",
+      "screenedOutBeforeRegistration": 3,
+      "exclusionBasis": "Direct regrouped sum, interval placement and left alignment repeated existing objectives. Preserved source locally as non-counted practice.",
+      "verificationNotes": [
+        "Reconstructed 495450 ordered subtraction cases independently, including 20250 crossings through an empty tens place and 91125 additional consecutive exchanges starting with nonempty tens. First test expectation missed the ten possible subtrahend tens digits. Preserved the failed attempt and verified the revised combinatorial count against the enumeration.",
+        "Checked both price records, all possibilities for the overlapping stock count and feasible versus infeasible intermediate limits. Recounted the book examples, coin jumps and labels.",
+        "Quarantined three repeated objectives before intake. English final-step check failed in 174 and was corrected explicitly in 175. Admissions 32, 55, 55 and 29 records, replay added zero."
+      ],
+      "exerciseChecks": [
+        "Require a conservation argument, an explanation of the direction of a rounding error, or the original slip comparison as appropriate. Manual evaluation allows other justified reasoning.",
+        "Accept noncanonical regroupings and require both attainable boundary digits."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Cross-place exchanges and validation in numbers up to a thousand; regrouping is distinct from a change of value."
     }
   ],
-  "activeReason": "Revisit place value beyond two-digit regrouping before deriving written multiplication and division.",
+  "activeReason": "Connect regrouping to decomposing a two-digit quantity into tens and loose ones before written division.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -1847,38 +1937,39 @@
     "unit:foundation-primary-split-products@1": "b113b375db7d46aa3fb800b287af90253939d27da81a1ff7af22241a1d7ef5bb",
     "unit:foundation-primary-division-meanings@1": "003c978d92562bc0924dcc3efcaf662f8e2172f304098585c88e90f4a7f2a081",
     "unit:foundation-primary-leftovers@1": "dfcd16695c25e35f45b53485b76c9352b14e9ff6a3feebabd437003a99e5c8be",
-    "unit:foundation-primary-columns@1": "309b1eea859e85451d03d89fd9fa5d99da8290e04d4776c8dce2a24cbd3c3c64"
+    "unit:foundation-primary-columns@1": "309b1eea859e85451d03d89fd9fa5d99da8290e04d4776c8dce2a24cbd3c3c64",
+    "unit:foundation-primary-partial-products@1": "3fdd2a4b98ffb19cff8cce30c93d281292e7bd9f9ef34b65ab1bce0436741d5c"
   },
-  "pendingAfter": "Partial products for multidigit multiplication, written division and order of operations before fractions.",
+  "pendingAfter": "Written whole-number division followed by order of operations and fractions.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-columns@1",
+    "unit": "unit:foundation-primary-partial-products@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-leftovers@1",
-    "objective": "learning-objective:foundation-primary-columns@1",
-    "concept": "concept:foundation-primary-columns@1",
-    "course": "course:foundation-primary-columns@1",
+    "prerequisite": "concept:foundation-primary-columns@1",
+    "objective": "learning-objective:foundation-primary-partial-products@1",
+    "concept": "concept:foundation-primary-partial-products@1",
+    "course": "course:foundation-primary-partial-products@1",
     "draftReceipts": [
-      "7627207c46db3cfb9a4fa11fb871dd4b03fd86fd4b1646fac1d27ff63c0577e6",
-      "103774c84d08c5a92047a0ba5be4154655e80f991de3e6e642ef57b8000e8568",
-      "ca76f23de3e984a8a5727b2ded7f460be30935e4c46b6cb43b03962d92847524",
-      "f2ea4a12a9d578e9bfc176c44f6b03a7633ad5aa9372dc0743f9f0bda1df6751"
+      "d4a53146b041ebcd009d31424691a6e2fe9c1c1b3620455552dec1da02b59db8",
+      "2b77410c3d4212a2b654f39de5310d8e8bc51a7c9d5ae43157b6ead0bad8ccde",
+      "5e72b3c87904191dd66a4dd788274cbc24aa1f7ebda1e792bba86bc060f4013d"
     ],
-    "recordsAdded": 171,
-    "newDrafts": 11,
+    "recordsAdded": 158,
+    "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 7,
-        "standard": 4
+        "advanced": 4,
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
-        "choice": 3,
-        "multiple": 2,
-        "numeric": 3,
+        "choice": 4,
+        "multiple": 1,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -1886,22 +1977,22 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-columns.json",
-    "lesson": "math-primary-columns-lesson.json",
-    "guide": "math-primary-columns-guide.md",
-    "checkpoint": "authoring/168.txt (first item only), 170–173 and 175. Repair of 174 in 175 restores explicit digits in the last English step. Excluded drafts retained.",
+    "sourcePacket": "foundation-primary-partial-products.json",
+    "lesson": "math-primary-partial-products-lesson.json",
+    "guide": "math-primary-partial-products-guide.md",
+    "checkpoint": "authoring/176–179, 181–182. Source 180 stopped at a missing numeric choice in English. Only the first question was repaired and accepted through 181. The other manuscript overlaps a factor-difference objective and was left uncounted.",
     "evidence": {
-      "independentRecount": 11,
+      "independentRecount": 10,
       "manualItems": 3,
-      "objectiveItems": 8,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 11,
-      "localeViews": 99,
-      "responseChecks": 153,
+      "distinctRendered": 10,
+      "localeViews": 90,
+      "responseChecks": 114,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "orderedSubtractions": 495450,
-      "zeroTensCrossings": 20250,
-      "twoSuccessiveExchangesFromNonemptyTens": 91125,
+      "twoDigitFactorPairs": 8100,
+      "twoLineCases": 7290,
+      "boundsChecked": 8100,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -1910,9 +2001,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Three-language internal review only. Recomputed every regrouping, checked both extremal witnesses, and separated an arithmetic inverse from input verification. Alternative valid manual explanations accepted. No formal review or public release.",
-    "pending": "Move to multidigit partial products. Independent review still pending.",
-    "screenedOutBeforeRegistration": 3,
-    "exclusionBasis": "Direct regrouped sum, interval placement and left alignment repeated existing objectives. Preserved source locally as non-counted practice."
+    "review": "Internal three-language read-through of tens, repeated carries, inferred multiplier, missing area, proving a difference by moving a strip, and changing group size versus group count. Enumerated all positive two-digit products by adding rows and tested both partitions. Manual alternatives accepted. No external approval.",
+    "pending": "Use partial products in written division. Independent review remains pending."
   }
 }

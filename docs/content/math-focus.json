@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-order-ten@1",
+  "activeUnit": "unit:foundation-difference-ten@1",
   "activePhase": "foundations",
-  "nextObjective": "Compare and order 0 through 10 using consecutive counts. Distinguish position and value, especially in a descending row. Continue to two-digit place value and subtraction after the review gate.",
+  "nextObjective": "Subtract whole counts through ten using pictures or oral alternatives. Connect absence, equality, missing subtrahends and taking away all before composing tens.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -197,9 +197,99 @@
       ],
       "coveredLanguages": ["ko", "ja", "en"],
       "scopeNote": "Private internal instructional gate only for this exact part-whole objective. Supplementary practice on early number order continues. No inference to all of arithmetic, independent review or release."
+    },
+    {
+      "unit": "unit:foundation-order-ten@1",
+      "state": "UNIT_COMPLETE",
+      "level": 0,
+      "discipline": "discipline:01",
+      "prerequisite": "concept:quantity-object-match@1",
+      "objective": "learning-objective:foundation-order-ten@1",
+      "course": "course:foundation-order-ten@1",
+      "concept": "concept:foundation-order-ten@1",
+      "scope": "international",
+      "coverage": ["ko", "ja", "en"],
+      "bridge": "Counting and correspondence before reasoning about position. Use counting back before taking away, and comparing groups before comparing piles of ten.",
+      "draftReceipts": [
+        "ca5222d712b2dd6d09e73090c65567747237f5f5932518fc118078cd4b242efc",
+        "be6ab2738c2ca7bdb379e8e6be86852798cb5125577a581593f4cf59bf0e305d"
+      ],
+      "recordsAdded": 210,
+      "newDrafts": 14,
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "guideDemonstrations": 3,
+      "checkpoint": "authoring/032.txt",
+      "evidence": {
+        "independentRecount": 14,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 14,
+        "localeViews": 126,
+        "responseChecks": 162,
+        "objectiveItems": 11,
+        "manualItems": 3,
+        "registeredRecheckAdded": 0,
+        "boundedOrders": 322,
+        "comparisonPairs": 24,
+        "globalHandReview": "INCOMPLETE",
+        "independentLanguageReview": false,
+        "independentSubjectReview": false,
+        "rightsCleared": false,
+        "publicRecords": 0
+      },
+      "pending": "Reader integration, classroom testing, country alignment, independent academic, terminology and rights review are separate.",
+      "distribution": {
+        "difficulty": {
+          "standard": 6,
+          "advanced": 5,
+          "introductory": 3
+        },
+        "type": {
+          "multiple": 1,
+          "choice": 8,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "provenance": "Original trilingual private mathematics text. Exact learningObjective text repeated in the unit narrative. Explicit locale records for course, unit, concept, core explanation, example and worked response. The learning objective itself is not an eligible translation target under the current model.",
+      "scopeNote": "Limited to private AI instructional coverage, not final acceptance or a claim of independent review. Open responses have worked exemplars and qualitative criteria.",
+      "recovery": {
+        "lesson": "math-order-ten-lesson.json",
+        "snapshot": "foundation-order-ten.json",
+        "guide": "math-order-ten-guide-r2.md",
+        "supplement": "math-order-ten-observation.md",
+        "evidence": "validation/order-independent-r2.json",
+        "examplesCountedAsQuestions": 0,
+        "duplicateHeld": 1,
+        "heldReason": "A repeated-object counting scenario overlapped an existing early counting objective and was kept outside the question index.",
+        "internationalOnly": true
+      },
+      "fulfilled": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "manual": 3,
+      "coverageByLanguage": ["ko", "ja", "en"],
+      "review": "Count zero before adding, inspect adjacent pairs and direction, distinguish rank starting at one from the number on a card, compare listed whole-number counts and exclude the endpoints. Explicitly state the allowed whole-number set and show a counterexample outside a displayed list. Independent evaluation and live course integration pending.",
+      "verification": [
+        "A fourth position among five from the right has one place on its left. From ten down to seven there are three moves, not four. The corrected increasing row swaps the second and third cards.",
+        "Only the pairs with a strict gap contain a missing number. Exhaustion of the four-card possibilities and the anchored comparison is recorded in the current local validation evidence. Recounting and replay did not add distinct candidates.",
+        "The original instructional example runs 8, 7, blank, 5. One step back from 5 gives 6. One more than 6 is 7. A decreasing path has the larger value farther left."
+      ]
     }
   ],
-  "activeReason": "The original quantity and addition units touch on numerical order but do not supply a standalone progression for count, ordinal position and magnitude. Fill the gap before more advanced arithmetic.",
+  "activeReason": "Learners can now distinguish group count and ordinal position using matched objects. Preserve the whole-part prerequisite, then contrast removal, comparison and an unknown change without advancing to signed subtraction.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -208,74 +298,79 @@
   "independentApproval": false,
   "publication": false,
   "privateUnits": {
-    "unit:foundation-order-ten@1": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7"
+    "unit:foundation-order-ten@1": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7",
+    "unit:foundation-difference-ten@1": "8bff5fcc24e12c6933295c99359381325c0e43e01f236ac7d9d92dddb332b9a6"
   },
+  "pendingAfter": "Bundle ten ones, compare teens, use subtraction across a ten, then extend early shape, pattern, sorting, measurement and justification.",
   "activeDraft": {
-    "unit": "unit:foundation-order-ten@1",
+    "unit": "unit:foundation-difference-ten@1",
     "state": "IN_PROGRESS",
-    "level": 0,
+    "level": 1,
     "discipline": "discipline:01",
-    "prerequisite": "concept:quantity-object-match@1",
-    "objective": "learning-objective:foundation-order-ten@1",
-    "course": "course:foundation-order-ten@1",
-    "concept": "concept:foundation-order-ten@1",
     "scope": "international",
-    "coverage": ["ko", "ja", "en"],
-    "bridge": "Counting and correspondence before reasoning about position. Use counting back before taking away, and comparing groups before comparing piles of ten.",
+    "prerequisite": "concept:foundation-order-ten@1",
+    "objective": "learning-objective:foundation-difference-ten@1",
+    "concept": "concept:foundation-difference-ten@1",
+    "course": "course:foundation-difference-ten@1",
     "draftReceipts": [
-      "ca5222d712b2dd6d09e73090c65567747237f5f5932518fc118078cd4b242efc",
-      "be6ab2738c2ca7bdb379e8e6be86852798cb5125577a581593f4cf59bf0e305d"
+      "01cbf1488141036e76ef9bfd16a872f1a51948d09b42f3ab6302450b1a65349b",
+      "26a52028e866ec8135752d37a212d5d11c6d1dcc659d3de903c0b970791d5fe9",
+      "6f011f10f9f7432270e0e686dacdf904dd1aadfc3c7dbdb5b2f5d6e7ad7bbe63"
     ],
-    "recordsAdded": 210,
-    "newDrafts": 14,
+    "recordsAdded": 220,
+    "newDrafts": 15,
+    "existingCompletions": 0,
+    "locales": ["ko", "ja", "en"],
+    "distribution": {
+      "difficulty": {
+        "advanced": 6,
+        "introductory": 2,
+        "standard": 7
+      },
+      "type": {
+        "choice": 7,
+        "multiple": 2,
+        "numeric": 4,
+        "proof": 2
+      }
+    },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
-    "guideDemonstrations": 3,
-    "checkpoint": "authoring/032.txt",
+    "supplementaryWorkedExamples": 3,
+    "sourcePacket": "foundation-difference-ten.json",
+    "lesson": "math-difference-ten-lesson.json",
+    "guide": "math-difference-ten-guide.md",
+    "checkpoint": "authoring/040.txt + authoring/quality-correction-007.txt",
     "evidence": {
-      "independentRecount": 14,
+      "independentRecount": 15,
+      "manualItems": 2,
+      "objectiveItems": 13,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 14,
-      "localeViews": 126,
-      "responseChecks": 162,
-      "objectiveItems": 11,
-      "manualItems": 3,
-      "registeredRecheckAdded": 0,
-      "boundedOrders": 322,
-      "comparisonPairs": 24,
-      "globalHandReview": "INCOMPLETE",
-      "independentLanguageReview": false,
-      "independentSubjectReview": false,
+      "distinctRendered": 15,
+      "localeViews": 135,
+      "responseChecks": 204,
+      "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+      "partWholeCases": 66,
+      "automatedProofCredit": false,
+      "unitCatalogAdmitted": false,
       "rightsCleared": false,
-      "publicRecords": 0
+      "independentSubjectReview": false,
+      "independentLanguageReview": false,
+      "publicRecords": 0,
+      "recheckAdded": 0,
+      "manualCriteria": "Key ideas and per-language rubricLabels on original rubrics. Korean numeric response is a scalar and language feedback includes the unit. The first ad hoc check incorrectly demanded a text-identical unit and a feedback.review property that is not the manual rubric. The underlying grader was unchanged. Recount of all 15 items and 45 language projections passed against the actual schema. See the local evidence.",
+      "crosscheck": "validation/difference-recount-v1.json",
+      "verifiedOriginalDifference": 15,
+      "manualRecalculation": "Internal check, academic expert signoff pending."
     },
-    "pending": "Confirm the internal instructional sequence including sequence recovery and one-to-one matching. Establish a separate (not automatically scored) review of the open rubrics. Next missing scope is a short sequence on taking away and comparing.",
-    "distribution": {
-      "difficulty": {
-        "standard": 6,
-        "advanced": 5,
-        "introductory": 3
-      },
-      "type": {
-        "multiple": 1,
-        "choice": 8,
-        "numeric": 2,
-        "proof": 3
-      }
-    },
-    "provenance": "Original trilingual private mathematics text. Exact learningObjective text repeated in the unit narrative. Explicit locale records for course, unit, concept, core explanation, example and worked response. The learning objective itself is not an eligible translation target under the current model.",
-    "scopeNote": "Depth-first supplement. Links to exact unit, course, objective, concept and counting prerequisite for the private knowledge graph and learner path. No live account or learner histories changed. Level is an instructional descriptor. Not evidence of national grade alignment.",
-    "recovery": {
-      "lesson": "math-order-ten-lesson.json",
-      "snapshot": "foundation-order-ten.json",
-      "guide": "math-order-ten-guide-r2.md",
-      "supplement": "math-order-ten-observation.md",
-      "evidence": "validation/order-independent-r2.json",
-      "examplesCountedAsQuestions": 0,
-      "duplicateHeld": 1,
-      "heldReason": "A repeated-object counting scenario overlapped an existing early counting objective and was kept outside the question index.",
-      "internationalOnly": true
-    }
+    "review": "Internal only. Subtraction actions, comparisons, expression reading, equality, inverse relations and explanation of ambiguity are distinct objectives. Manual responses accept valid alternate arguments. No answer or original uploaded.",
+    "pending": "Compare the teacher feedback and assessment sequence. Continue early mathematics through tens and ones before moving beyond the foundation range.",
+    "exerciseChecks": [
+      "Substitute possible starting, removed and returning counts separately. Test the visible complement, both endpoints, paired comparison, redistribution and sum check. Reversing take-away is limited to nonnegative counts.",
+      "Subset scoring checks cover all candidate choices. Manual assessment accepts alternate admissible stories with distinct amounts and requires explicit pairing evidence for equal growth. Do not score responses automatically.",
+      "Manual language comparison included units, numeral placement, omitted quantity, inverse direction and alternatives. Ambiguous equal returned and absent counts were changed before intake. The character review correction is a draft history, not another original."
+    ],
+    "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only."
   }
 }

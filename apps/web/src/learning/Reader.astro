@@ -1,5 +1,5 @@
 ---
-import Media from "./Media.astro";
+import LocalizedMedia from "./LocalizedMedia.astro";
 import ProductShell from "../navigation/ProductShell.astro";
 import Notice from "@project-everyone/design-system/components/Notice.astro";
 import { localize } from "../navigation/localized.ts";
@@ -502,7 +502,12 @@ const replacement =
           <Material {item} {t} {locale} />
         ))}
         {model.assets.map((asset) => (
-          <Media {asset} {t} />
+          <LocalizedMedia
+            {asset}
+            {t}
+            {locale}
+            variants={model.drawingCopies[identity(asset)] ?? []}
+          />
         ))}
         {model.related.length > 0 && (
           <section>

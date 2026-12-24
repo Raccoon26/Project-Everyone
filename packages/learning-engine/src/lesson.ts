@@ -1,3 +1,4 @@
+import { translatedDrawing } from "./drawing-localization.ts";
 import { identity, type ContentKey } from "../../content-schema/src/model.ts";
 import type { PublicRecord } from "../../content-schema/src/publication.ts";
 import {
@@ -194,6 +195,20 @@ export async function resolveLesson(
     ];
   }
 
+  async function drawingCopies(assets: PublicRecord[]) {
+    const localized: Record<string, PublicRecord[]> = {};
+    for (const asset of assets) {
+      if (asset.kind !== "diagram" || !asset.data.drawing) continue;
+      const copies: PublicRecord[] = [];
+      for (const version of await reader.variants(asset)) {
+        if (catalog.isWithdrawn(version)) continue;
+        const view = translatedDrawing(asset, version);
+        if (view) copies.push(view);
+      }
+      if (copies.length) localized[identity(asset)] = copies;
+    }
+    return localized;
+  }
   async function material(original: PublicRecord, materialRole?: string) {
     const id = materialAnchor(original);
     const region = regionAt(original, date);
@@ -295,6 +310,7 @@ export async function resolveLesson(
           ? safeReference(String(original.data.locator ?? ""))
           : undefined,
       media: assets,
+      drawingCopies: await drawingCopies(assets),
     };
   }
   const groupedMaterials = await Promise.all(
@@ -416,6 +432,7 @@ export async function resolveLesson(
     related,
     references,
     assets,
+    drawingCopies: await drawingCopies(assets),
     level:
       typeof base.data.level === "number"
         ? base.data.level

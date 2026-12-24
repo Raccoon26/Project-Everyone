@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-leftovers@1",
+  "activeUnit": "unit:foundation-primary-written-division@1",
   "activePhase": "primary",
-  "nextObjective": "Interpret a whole-number quotient and bounded remainder, check reconstruction and choose a useful count from the wording.",
+  "nextObjective": "Track place units in a three-digit dividend with a single-digit positive divisor, including an interior zero and any final remainder.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -1729,9 +1729,275 @@
         "recovery"
       ],
       "scopeNote": "Exact division with positive divisors only. Interpretation of leftovers follows."
+    },
+    {
+      "unit": "unit:foundation-primary-leftovers@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-division-meanings@1",
+      "objective": "learning-objective:foundation-primary-leftovers@1",
+      "concept": "concept:foundation-primary-leftovers@1",
+      "course": "course:foundation-primary-leftovers@1",
+      "draftReceipts": [
+        "e1757c5342c067d84bfbfc70cc3e73ab6c08dffb018b7e71ed3e048dc4aa9e7c",
+        "6238c3f7be54e4525afad8f2dc1c967941c0640dd1c20d12756b0d2a9fd5df91"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-leftovers.json",
+      "lesson": "math-primary-leftovers-lesson.json",
+      "guide": "math-primary-leftovers-guide.md",
+      "checkpoint": "authoring/167.txt + authoring/quality-correction-025.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 117,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "dividendDivisorPairs": 900,
+        "positiveRemainders": 614,
+        "exactDivisions": 286,
+        "zeroQuotients": 45,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal review of all three languages. Distinguished objects, completed groups, spare seats and the minimum change. Corrected seat capacity and the conditional seating example before intake. Required a maximum with a witness and a uniqueness argument for the unknown divisor. Private only.",
+      "pending": "External subject, native language and rights checks remain open.",
+      "verificationNotes": [
+        "Enumerated all 900 totals from zero to ninety-nine paired with divisors from one to nine. Compared repeated removal, reconstruction, remainder limits, the distinct valid pair and capacity. Found 286 exact cases, 614 partial ones and 45 zero quotients.",
+        "First registration was blocked by the unverified stage after another batch was staged. Rechecked the whole store and rendered the corrected car problem before registration. Two receipts of 71 and 84 rows. Replay adds zero.",
+        "Verified the 26 bars of soap example and all three versions of the grade criteria. No automated proof score."
+      ],
+      "exerciseChecks": [
+        "Require both an upper bound and a witness for the greatest possible remainder. Require a fit and a uniqueness justification for the hidden group size.",
+        "Accept arrangements that fill seats differently and preserve the count of empty seats. Do not count unoccupied places as waiting passengers."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Whole-number remainders with a positive divisor. No fractional shares assumed."
+    },
+    {
+      "unit": "unit:foundation-primary-columns@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-leftovers@1",
+      "objective": "learning-objective:foundation-primary-columns@1",
+      "concept": "concept:foundation-primary-columns@1",
+      "course": "course:foundation-primary-columns@1",
+      "draftReceipts": [
+        "7627207c46db3cfb9a4fa11fb871dd4b03fd86fd4b1646fac1d27ff63c0577e6",
+        "103774c84d08c5a92047a0ba5be4154655e80f991de3e6e642ef57b8000e8568",
+        "ca76f23de3e984a8a5727b2ded7f460be30935e4c46b6cb43b03962d92847524",
+        "f2ea4a12a9d578e9bfc176c44f6b03a7633ad5aa9372dc0743f9f0bda1df6751"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 7,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-columns.json",
+      "lesson": "math-primary-columns-lesson.json",
+      "guide": "math-primary-columns-guide.md",
+      "checkpoint": "authoring/168.txt (first item only), 170–173 and 175. Repair of 174 in 175 restores explicit digits in the last English step. Excluded drafts retained.",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 153,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "orderedSubtractions": 495450,
+        "zeroTensCrossings": 20250,
+        "twoSuccessiveExchangesFromNonemptyTens": 91125,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Three-language internal review only. Recomputed every regrouping, checked both extremal witnesses, and separated an arithmetic inverse from input verification. Alternative valid manual explanations accepted. No formal review or public release.",
+      "pending": "Independent subject, native language, rights and public checks pending.",
+      "screenedOutBeforeRegistration": 3,
+      "exclusionBasis": "Direct regrouped sum, interval placement and left alignment repeated existing objectives. Preserved source locally as non-counted practice.",
+      "verificationNotes": [
+        "Reconstructed 495450 ordered subtraction cases independently, including 20250 crossings through an empty tens place and 91125 additional consecutive exchanges starting with nonempty tens. First test expectation missed the ten possible subtrahend tens digits. Preserved the failed attempt and verified the revised combinatorial count against the enumeration.",
+        "Checked both price records, all possibilities for the overlapping stock count and feasible versus infeasible intermediate limits. Recounted the book examples, coin jumps and labels.",
+        "Quarantined three repeated objectives before intake. English final-step check failed in 174 and was corrected explicitly in 175. Admissions 32, 55, 55 and 29 records, replay added zero."
+      ],
+      "exerciseChecks": [
+        "Require a conservation argument, an explanation of the direction of a rounding error, or the original slip comparison as appropriate. Manual evaluation allows other justified reasoning.",
+        "Accept noncanonical regroupings and require both attainable boundary digits."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Cross-place exchanges and validation in numbers up to a thousand; regrouping is distinct from a change of value."
+    },
+    {
+      "unit": "unit:foundation-primary-partial-products@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-columns@1",
+      "objective": "learning-objective:foundation-primary-partial-products@1",
+      "concept": "concept:foundation-primary-partial-products@1",
+      "course": "course:foundation-primary-partial-products@1",
+      "draftReceipts": [
+        "d4a53146b041ebcd009d31424691a6e2fe9c1c1b3620455552dec1da02b59db8",
+        "2b77410c3d4212a2b654f39de5310d8e8bc51a7c9d5ae43157b6ead0bad8ccde",
+        "5e72b3c87904191dd66a4dd788274cbc24aa1f7ebda1e792bba86bc060f4013d"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-partial-products.json",
+      "lesson": "math-primary-partial-products-lesson.json",
+      "guide": "math-primary-partial-products-guide.md",
+      "checkpoint": "authoring/176–179, 181–182. Source 180 stopped at a missing numeric choice in English. Only the first question was repaired and accepted through 181. The other manuscript overlaps a factor-difference objective and was left uncounted.",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "twoDigitFactorPairs": 8100,
+        "twoLineCases": 7290,
+        "boundsChecked": 8100,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Internal three-language read-through of tens, repeated carries, inferred multiplier, missing area, proving a difference by moving a strip, and changing group size versus group count. Enumerated all positive two-digit products by adding rows and tested both partitions. Manual alternatives accepted. No external approval.",
+      "pending": "Outside checks remain open.",
+      "verificationNotes": [
+        "Internal recalculation compared 8100 pairs to sums of rows, partitions across each axis and strict upper bounds. Counts describe checks only.",
+        "Rejected 180 at first choice-number check and restored the explicit pair size with 181. Set one overlapping objective aside before staging. Intake added 74, 55 and 29 rows with no replay changes.",
+        "All three languages checked against object units, provisional carries, group-size changes and the order convention."
+      ],
+      "exerciseChecks": [
+        "Use a disjoint partition for the cross terms. For the near square require tracking the strip, not only arithmetic. Accept different ways of matching the rows.",
+        "Separate a price bound from the exact price. Use independent comparisons in both the postcard and display examples."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Two-digit factors. Grouping precedes written division."
     }
   ],
-  "activeReason": "Preserve equal-group units when a final partial group occurs and distinguish a group constraint from a total check.",
+  "activeReason": "Use partial multiplication to reconstruct the dividend. Require accurate work with the unit of each remainder.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -1758,22 +2024,26 @@
     "unit:foundation-primary-arrays@1": "00683f1100b6e0cbacd39a00011f7d60b4024e36d2add0cffe8cc2d4d17ec73a",
     "unit:foundation-primary-split-products@1": "b113b375db7d46aa3fb800b287af90253939d27da81a1ff7af22241a1d7ef5bb",
     "unit:foundation-primary-division-meanings@1": "003c978d92562bc0924dcc3efcaf662f8e2172f304098585c88e90f4a7f2a081",
-    "unit:foundation-primary-leftovers@1": "dfcd16695c25e35f45b53485b76c9352b14e9ff6a3feebabd437003a99e5c8be"
+    "unit:foundation-primary-leftovers@1": "dfcd16695c25e35f45b53485b76c9352b14e9ff6a3feebabd437003a99e5c8be",
+    "unit:foundation-primary-columns@1": "309b1eea859e85451d03d89fd9fa5d99da8290e04d4776c8dce2a24cbd3c3c64",
+    "unit:foundation-primary-partial-products@1": "3fdd2a4b98ffb19cff8cce30c93d281292e7bd9f9ef34b65ab1bce0436741d5c",
+    "unit:foundation-primary-written-division@1": "b5c9847dd5c65c191f7344e3103f3cd4a4fb9611fb4880e8dcfcd14aaf1b6bc9"
   },
-  "pendingAfter": "Written operations with larger numbers, estimation and reversal checks.",
+  "pendingAfter": "Order of operations, inverse expressions and fractions.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-leftovers@1",
+    "unit": "unit:foundation-primary-written-division@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-division-meanings@1",
-    "objective": "learning-objective:foundation-primary-leftovers@1",
-    "concept": "concept:foundation-primary-leftovers@1",
-    "course": "course:foundation-primary-leftovers@1",
+    "prerequisite": "concept:foundation-primary-partial-products@1",
+    "objective": "learning-objective:foundation-primary-written-division@1",
+    "concept": "concept:foundation-primary-written-division@1",
+    "course": "course:foundation-primary-written-division@1",
     "draftReceipts": [
-      "e1757c5342c067d84bfbfc70cc3e73ab6c08dffb018b7e71ed3e048dc4aa9e7c",
-      "6238c3f7be54e4525afad8f2dc1c967941c0640dd1c20d12756b0d2a9fd5df91"
+      "06b5c11e1b0bfbb7220dd1a6531647f507f1b8b2741282853856b4e31888876d",
+      "c108ddd8f5ccb2c17cbf64e76f17349bf560b861aa76e4f13274dea0b124ff05",
+      "ed51b60a68f6a73bb731cb8c4782f7ad987976de2a1ceecb8492098bf810f9b5"
     ],
     "recordsAdded": 155,
     "newDrafts": 10,
@@ -1781,14 +2051,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
-        "introductory": 2,
-        "standard": 5
+        "advanced": 4,
+        "standard": 6
       },
       "type": {
-        "choice": 4,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 3,
+        "numeric": 4,
         "proof": 2
       }
     },
@@ -1796,10 +2065,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-leftovers.json",
-    "lesson": "math-primary-leftovers-lesson.json",
-    "guide": "math-primary-leftovers-guide.md",
-    "checkpoint": "authoring/167.txt + authoring/quality-correction-025.txt",
+    "sourcePacket": "foundation-primary-written-division.json",
+    "lesson": "math-primary-written-division-lesson.json",
+    "guide": "math-primary-written-division-guide.md",
+    "checkpoint": "authoring/183–187 with corrections 026 and 027 applied before intake. Replay adds zero.",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 2,
@@ -1807,12 +2076,12 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 117,
+      "responseChecks": 111,
       "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "dividendDivisorPairs": 900,
-      "positiveRemainders": 614,
-      "exactDivisions": 286,
-      "zeroQuotients": 45,
+      "orderedDividendDivisorPairs": 8100,
+      "internalOrFinalZeroDigits": 690,
+      "placeSteps": 24300,
+      "nonzeroRemainders": 5555,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -1821,7 +2090,8 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Internal review of all three languages. Distinguished objects, completed groups, spare seats and the minimum change. Corrected seat capacity and the conditional seating example before intake. Required a maximum with a witness and a uniqueness argument for the unknown divisor. Private only.",
-    "pending": "Check the bridge to larger place values and request independent subject, language and rights reviews before release."
+    "review": "Checked all three versions for the first nonzero quotient place, the interior placeholder, local versus final units, remainders and independent bounding. Required a justification for each partial quotient. Subject, native language, rights and publication still pending.",
+    "pending": "Continue to operation precedence and parentheses. Keep independent assessments open.",
+    "verificationDetail": "All 8100 dividend and divisor pairs: 24300 place steps, 690 three-digit quotients with zero tens, 5555 nonzero remainders. Compared successive removal with reconstruction and successive multiples. Ledger template initially expected seven objective items. Inspected the two manual policies and eight objective items across the private receipts, then required the exact eight in the corrected reconciliation."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-decimal-product@1",
+  "activeUnit": "unit:foundation-primary-decimal-division@1",
   "activePhase": "primary",
-  "nextObjective": "Explain how the product of the two place units determines the decimal point and check scale, unit and size.",
+  "nextObjective": "Model sharing and grouping, transform an equivalent quotient, verify decimal quotients and interpret remainders in their original units.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3137,9 +3137,96 @@
         "recovery"
       ],
       "scopeNote": "Finite decimal inputs with nonnegative exact differences. No significant-figure conventions."
+    },
+    {
+      "unit": "unit:foundation-primary-decimal-product@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-decimal-sums@1",
+      "objective": "learning-objective:foundation-primary-decimal-product@1",
+      "concept": "concept:foundation-primary-decimal-product@1",
+      "course": "course:foundation-primary-decimal-product@1",
+      "draftReceipts": [
+        "d1df653d9b4591742b5b2ab4ceaf5d87ca27b67b97b39c89144d679a1b099fe3",
+        "61e0a843623306ddfd5d20000ce4372b7e9c065ac177b68b9d270b42195feb97"
+      ],
+      "recordsAdded": 203,
+      "newDrafts": 13,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 5
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-decimal-product.json",
+      "lesson": "math-primary-decimal-product-lesson.json",
+      "guide": "math-primary-decimal-product-guide.md",
+      "checkpoint": "authoring/238.txt + 237.txt + 236.txt + decimal-product-selected.txt",
+      "evidence": {
+        "independentRecount": 13,
+        "manualItems": 5,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 13,
+        "localeViews": 117,
+        "responseChecks": 165,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairs": 130726,
+        "smallerProducts": 32500,
+        "equalProducts": 325,
+        "largerProducts": 97500,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Explained the half-length reference, square units and ten-thousandths in all three languages before intake. Recomputed bounds, preserved products and total demand in integer subunits.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared each of 130,726 hundredth pairs using both an integer product and four partial areas. Recomputed all choices and manual examples including zero and a strict lower limit.",
+        "Read the half-length benchmark as half of the selected strip and supplied a place-value bridge to ten-thousandths in all three languages before intake."
+      ],
+      "practiceChecks": [
+        "Counts, square units, constant rates, compensation, successive scale factors and exact sufficiency after setting material aside.",
+        "Eight objective items and five written explanations. Recheck of the second receipt added no records."
+      ],
+      "coverage": "Scale by whole numbers and finite decimals, place the decimal point, apply bounds, track changing bases and justify decisions using exact products.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Nonnegative finite factors and uniform rates used for primary practice. Regional scope differs. Consult the guide for curriculum references."
     }
   ],
-  "activeReason": "Use decimal place, estimation and the distributive law after aligned sums. Bring back the meaning of a fractional multiplier.",
+  "activeReason": "Use multiplication to check a quotient. Reuse the exact decimal unit and place-value transformations, and distinguish remainder, rounding and extra capacity.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3182,22 +3269,23 @@
     "unit:foundation-primary-decimal-place@1": "d3359da4e515095bb03d18561d2b22ef76a2a3c3404e8026166d8e1f54cbdefb",
     "unit:foundation-primary-decimal-round@1": "943beb46760d3e2ae53cba6ed18e5e966d664aeee61aa679faa28b83c6c46471",
     "unit:foundation-primary-decimal-sums@1": "c4f1d0a4410398e519fd535cf0f4e6075870cff29222afef7fbdc2fe5a3259dc",
-    "unit:foundation-primary-decimal-product@1": "bb2d2a858870098d9282d446125dccd1727eb509c6d886721ebb79c3e606f849"
+    "unit:foundation-primary-decimal-product@1": "bb2d2a858870098d9282d446125dccd1727eb509c6d886721ebb79c3e606f849",
+    "unit:foundation-primary-decimal-division@1": "3c9f68523aae638bab3810492ddda389e1148d0dce30d76b9afc2b2738bfb5fe"
   },
-  "pendingAfter": "Decimal division with equivalent units, factors and multiples, ratios, percentages, geometry, measurement and data.",
+  "pendingAfter": "Factors and multiples, ratios, percentages with the two legacy completions, proportionality, geometry, measurement and data.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-decimal-product@1",
+    "unit": "unit:foundation-primary-decimal-division@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-decimal-sums@1",
-    "objective": "learning-objective:foundation-primary-decimal-product@1",
-    "concept": "concept:foundation-primary-decimal-product@1",
-    "course": "course:foundation-primary-decimal-product@1",
+    "prerequisite": "concept:foundation-primary-decimal-product@1",
+    "objective": "learning-objective:foundation-primary-decimal-division@1",
+    "concept": "concept:foundation-primary-decimal-division@1",
+    "course": "course:foundation-primary-decimal-division@1",
     "draftReceipts": [
-      "d1df653d9b4591742b5b2ab4ceaf5d87ca27b67b97b39c89144d679a1b099fe3",
-      "61e0a843623306ddfd5d20000ce4372b7e9c065ac177b68b9d270b42195feb97"
+      "94eeac501511a3a553b5f179e71735239beab5433c6dd32add5e67513045956d",
+      "53e18af0a97c343d44a9bba7a25e6fa6dca2c2952488e039027d2995328226f1"
     ],
     "recordsAdded": 203,
     "newDrafts": 13,
@@ -3205,9 +3293,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 2,
-        "standard": 5
+        "standard": 6
       },
       "type": {
         "choice": 4,
@@ -3220,10 +3308,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-decimal-product.json",
-    "lesson": "math-primary-decimal-product-lesson.json",
-    "guide": "math-primary-decimal-product-guide.md",
-    "checkpoint": "authoring/238.txt + 237.txt + 236.txt + decimal-product-selected.txt",
+    "sourcePacket": "foundation-primary-decimal-division.json",
+    "lesson": "math-primary-decimal-division-lesson.json",
+    "guide": "math-primary-decimal-division-guide.md",
+    "checkpoint": "authoring/241.txt + 240.txt + 239-compact.txt + decimal-division-selected.txt",
     "evidence": {
       "independentRecount": 13,
       "manualItems": 5,
@@ -3233,10 +3321,10 @@
       "localeViews": 117,
       "responseChecks": 165,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairs": 130726,
-      "smallerProducts": 32500,
-      "equalProducts": 325,
-      "largerProducts": 97500,
+      "pairs": 165275,
+      "exactWholeGroups": 3869,
+      "partialGroups": 161406,
+      "exactAtTenthsAfterRemainder": 4791,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3245,7 +3333,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Explained the half-length reference, square units and ten-thousandths in all three languages before intake. Recomputed bounds, preserved products and total demand in integer subunits.",
+    "review": "Checked whole and tenth group remainders in original units, decimal long division and rounded quantities. Condensed the English regrouping rubric after a pre-registration length failure. Rechecked the group count versus storage distinction.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

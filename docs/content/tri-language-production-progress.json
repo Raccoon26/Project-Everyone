@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 818,
+  "stagedNew": 829,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1818,
-  "remainingDistinctQuestions": 498182,
-  "distinctTargetPercent": 0.3636,
+  "cumulativeOriginalCandidates": 1829,
+  "remainingDistinctQuestions": 498171,
+  "distinctTargetPercent": 0.3658,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 911,
-  "combinedAllThreeStructural": 912,
+  "stagedAllThreeInternal": 922,
+  "combinedAllThreeStructural": 923,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 818,
+      "newWrittenAndInternallyChecked": 829,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 919,
-      "combinedStructurallyComplete": 917
+      "combinedWritten": 930,
+      "combinedStructurallyComplete": 928
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 818,
+      "newWrittenAndInternallyChecked": 829,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 918,
-      "combinedStructurallyComplete": 913
+      "combinedWritten": 929,
+      "combinedStructurallyComplete": 924
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 818,
+      "newWrittenAndInternallyChecked": 829,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1812,
-      "combinedStructurallyComplete": 1812
+      "combinedWritten": 1823,
+      "combinedStructurallyComplete": 1823
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 733,
-      "cumulative": 770
+      "stagedNew": 744,
+      "cumulative": 781
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 553,
-      "cumulative": 669
+      "stagedNew": 564,
+      "cumulative": 680
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 339,
-      "cumulative": 925
+      "stagedNew": 342,
+      "cumulative": 928
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 115,
-      "cumulative": 208
+      "stagedNew": 117,
+      "cumulative": 210
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 166,
-      "cumulative": 310
+      "stagedNew": 168,
+      "cumulative": 312
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 194,
-      "cumulative": 334
+      "stagedNew": 198,
+      "cumulative": 338
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 26841088,
-    "activePayloadBytes": 21152791,
-    "newPayloadBytes": 20099681,
+    "bytes": 27160576,
+    "activePayloadBytes": 21442736,
+    "newPayloadBytes": 20389626,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1801,6 +1801,21 @@
         "bytes": 3260
       },
       {
+        "file": "294.txt",
+        "sha256": "9cdab7d2f2f29b9c42c010a2c1231c0a2718fccd5b708d95301c00a27b3487be",
+        "bytes": 2432
+      },
+      {
+        "file": "294a.txt",
+        "sha256": "40cc6f8f1905ed81f4e6db9db25d43ad16b8820a971642c8ec36e743dc219ef9",
+        "bytes": 2486
+      },
+      {
+        "file": "295.txt",
+        "sha256": "0c4895e29c5c7d8c53ad9037de36a8ed277974bcfb2934916fe6d08aaa7ad947",
+        "bytes": 3386
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2399,6 +2414,11 @@
         "file": "foundation-primary-proportion.json",
         "sha256": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9",
         "bytes": 9923
+      },
+      {
+        "file": "foundation-primary-quadrilaterals.json",
+        "sha256": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2",
+        "bytes": 10757
       },
       {
         "file": "foundation-primary-ratio-equivalent.json",
@@ -3051,6 +3071,16 @@
         "bytes": 3959
       },
       {
+        "file": "math-primary-quadrilaterals-guide.md",
+        "sha256": "ecd772ec29f779d4477677b2d45b5a7062d1a8e386262e56208aba233eb1ff13",
+        "bytes": 4384
+      },
+      {
+        "file": "math-primary-quadrilaterals-lesson.json",
+        "sha256": "1ef89e96d65ff3c63ac911d8183b1d604b5be68e5b53efccef693427c0730866",
+        "bytes": 5438
+      },
+      {
         "file": "math-primary-ratio-equivalent-guide.md",
         "sha256": "bdd538d6fb3cb784e3fc2043efbdc8c7c0760671b5239533cfd2bb72c55af2cc",
         "bytes": 3637
@@ -3409,6 +3439,46 @@
         "file": "proportion-uses.txt",
         "sha256": "70a77fcb28c2f422144123ed7622bb799c5cc12cf8746c95c496f56dd178d5a7",
         "bytes": 9476
+      },
+      {
+        "file": "quad-diagonals-logic.txt",
+        "sha256": "f2a0aed33fb2db97b004be5f59f5db4211bc2111618135ab0a921399bb60de49",
+        "bytes": 11415
+      },
+      {
+        "file": "quad-diagonals-models.txt",
+        "sha256": "125598fb303ab1a432be2e501a189be3808c4ac538c654e1f85f69c6bac90b9d",
+        "bytes": 9392
+      },
+      {
+        "file": "quad-diagonals-uses.txt",
+        "sha256": "84fac0e0f70fc160da155efc8d40f7765b5b0b9a0b19236c0be1027766846a0b",
+        "bytes": 10134
+      },
+      {
+        "file": "quadrilaterals-logic.txt",
+        "sha256": "91c60884cf4134ec116bb0e335303cbd05526d7bee26144e085e2c6824d09442",
+        "bytes": 9958
+      },
+      {
+        "file": "quadrilaterals-models.txt",
+        "sha256": "6dd07946c990971969cede7ff434f77374f8ba7362b7d2376c08e33fa3d7c8ce",
+        "bytes": 10328
+      },
+      {
+        "file": "quadrilaterals-reason.txt",
+        "sha256": "aca96dd6cb6828ddf2f27336a1521ccdf65270669d227725cebd2fbba45c39c5",
+        "bytes": 9965
+      },
+      {
+        "file": "quadrilaterals-sides.txt",
+        "sha256": "ea41911b0a04a39db8b653a85254c0a608eac38b0b05cdd30198fe42e412d8de",
+        "bytes": 20759
+      },
+      {
+        "file": "quadrilaterals-uses.txt",
+        "sha256": "b29932246e516092f80408a09ca4513d4d784153ea62447b3f72aad13e8ec676",
+        "bytes": 10470
       },
       {
         "file": "quality-correction-002.txt",
@@ -3827,27 +3897,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 911,
-      "questionAndGradingProjection": 903,
+      "boundedRegistryAndPublicationRejection": 922,
+      "questionAndGradingProjection": 914,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 25052.0205,
-      "verifiedRssBytes": 440737792
+      "verifiedMs": 23409.3672,
+      "verifiedRssBytes": 436858880
     },
-    "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/295.txt + 294a.txt + quadrilaterals-reason.txt + quadrilaterals-sides.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-triangle-angles@1",
+        "unit": "unit:foundation-primary-quadrilaterals@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-triangle-sides@1"],
-        "disciplineCount": 770,
-        "levelCount": 669,
+        "prerequisites": ["concept:foundation-primary-triangle-angles@1"],
+        "disciplineCount": 781,
+        "levelCount": 680,
         "unitCount": 11
       }
     ],
@@ -3857,7 +3927,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-triangle-angles-lesson.json check. Use math-primary-triangle-angles-guide.md. Last 293. Next quadrilaterals."
+    "resume": "math-primary-quadrilaterals-lesson.json check. Use math-primary-quadrilaterals-guide.md. Last 295. Next quadrilateral diagonals."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -3898,11 +3968,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 775,
+    "privateSamples": 786,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 6975,
-    "privateFeedbackLanguageRenderChecks": 6975,
-    "privateGradingResponseChecks": 10317,
+    "privateQuestionLanguageRenderChecks": 7074,
+    "privateFeedbackLanguageRenderChecks": 7074,
+    "privateGradingResponseChecks": 10467,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -3945,24 +4015,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T15:44:21.675Z",
+  "checkedAt": "2026-12-25T15:49:22.549Z",
   "gitCheckpoint": {
-    "commit": "29a691c36b920ef408e021054910632e455e8850",
-    "stagedNew": 809,
+    "commit": "8106e6650c0ccbb7c74690fcdbb4a2cba40f7bb4",
+    "stagedNew": 818,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 729,
+    "newOriginals": 740,
     "existingCompletions": 20,
-    "distinctQuestions": 749,
-    "lessonTranslations": 736,
+    "distinctQuestions": 760,
+    "lessonTranslations": 748,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 152,
-    "distinctTranslatedRecordIds": 7048,
+    "acceptedReceipts": 154,
+    "distinctTranslatedRecordIds": 7156,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

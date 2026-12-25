@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-triangle-angles@1",
+  "activeUnit": "unit:foundation-primary-quadrilaterals@1",
   "activePhase": "primary",
-  "nextObjective": "Connect the interior angle sum with classification, equal base angles and adjacent exterior angles.",
+  "nextObjective": "Classify convex quadrilaterals by opposite sides, right angles and side lengths. Account for the interior angles using a diagonal.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5224,9 +5224,95 @@
         "recovery"
       ],
       "scopeNote": "Positive lengths, plane triangles with nonzero area. At least two equal sides qualify as isosceles."
+    },
+    {
+      "unit": "unit:foundation-primary-triangle-angles@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-triangle-sides@1",
+      "objective": "learning-objective:foundation-primary-triangle-angles@1",
+      "concept": "concept:foundation-primary-triangle-angles@1",
+      "course": "course:foundation-primary-triangle-angles@1",
+      "draftReceipts": [
+        "bdc7a7f5ed0536b6389060f158b0284369a66e3ced75ca7563dbfaa4d823ecaf",
+        "c06c594ddf7a91c6733795b8e023702f188569cb408586cd369f8955d45c4f3f"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-triangle-angles.json",
+      "lesson": "math-primary-triangle-angles-lesson.json",
+      "guide": "math-primary-triangle-angles-guide.md",
+      "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedAngleTriples": 15931,
+        "minimumAcute": 2,
+        "largestMinimum": 60,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified angle sums and exact endpoints over 15,931 positive integer triples. Distinguished interior from exterior angles. Cross-unit review removed two earlier polygon variants from distinct counts without deleting drafts.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified exact positive integer angle triples including limits, isosceles cases and the non-integer argument for the minimum number of acute angles.",
+        "Read interior versus exterior ray names across all three explanations and matched diagram text with the parallel line."
+      ],
+      "practiceChecks": [
+        "Classify a triangle whose largest angle is one degree past a right angle.",
+        "Bisect the unknown third angle after subtracting both known angles."
+      ],
+      "coverage": "Classify by angles, use equal base angles, identify a missing constraint and justify a largest possible minimum.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Flat triangles of positive area. Physical rearrangement motivates reasoning with parallel lines."
     }
   ],
-  "activeReason": "Build on triangles defined by sides, neighboring angles on a line, and polygon diagonals.",
+  "activeReason": "The two triangles formed by a diagonal explain why four corners have a fixed total. Use precise definitions to avoid classifying a shape by its orientation.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5293,22 +5379,23 @@
     "unit:foundation-primary-perpendicular-parallel@1": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98",
     "unit:foundation-primary-polygons@1": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab",
     "unit:foundation-primary-triangle-sides@1": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa",
-    "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d"
+    "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d",
+    "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2"
   },
-  "pendingAfter": "Use triangles to explain quadrilateral angles and classify four-sided shapes.",
+  "pendingAfter": "Use diagonal properties to compare, construct and check quadrilaterals.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-triangle-angles@1",
+    "unit": "unit:foundation-primary-quadrilaterals@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-triangle-sides@1",
-    "objective": "learning-objective:foundation-primary-triangle-angles@1",
-    "concept": "concept:foundation-primary-triangle-angles@1",
-    "course": "course:foundation-primary-triangle-angles@1",
+    "prerequisite": "concept:foundation-primary-triangle-angles@1",
+    "objective": "learning-objective:foundation-primary-quadrilaterals@1",
+    "concept": "concept:foundation-primary-quadrilaterals@1",
+    "course": "course:foundation-primary-quadrilaterals@1",
     "draftReceipts": [
-      "bdc7a7f5ed0536b6389060f158b0284369a66e3ced75ca7563dbfaa4d823ecaf",
-      "c06c594ddf7a91c6733795b8e023702f188569cb408586cd369f8955d45c4f3f"
+      "311d7ec988b5ddb79d61479436576037b1de8b29dcc195c93463e2388523262f",
+      "b525fa09940d741987549594c2011de525c804eda3e43b37753b1991d77a0fa5"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5317,13 +5404,13 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 2,
-        "standard": 5
+        "introductory": 1,
+        "standard": 6
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -5331,10 +5418,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-triangle-angles.json",
-    "lesson": "math-primary-triangle-angles-lesson.json",
-    "guide": "math-primary-triangle-angles-guide.md",
-    "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt",
+    "sourcePacket": "foundation-primary-quadrilaterals.json",
+    "lesson": "math-primary-quadrilaterals-lesson.json",
+    "guide": "math-primary-quadrilaterals-guide.md",
+    "checkpoint": "authoring/295.txt + 294a.txt + quadrilaterals-reason.txt + quadrilaterals-sides.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5342,11 +5429,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 111,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderedAngleTriples": 15931,
-      "minimumAcute": 2,
-      "largestMinimum": 60,
+      "anglePartitions": 236215,
+      "sidePairs": 10000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5355,7 +5441,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified angle sums and exact endpoints over 15,931 positive integer triples. Distinguished interior from exterior angles. Cross-unit review removed two earlier polygon variants from distinct counts without deleting drafts.",
+    "review": "Verified opposite pairs and the inclusive trapezoid convention on a grid. Reconstructed corner measures across a diagonal. Compared class membership with card counts and restored the explicit length in the English trim calculation.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

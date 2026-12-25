@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1038,
+  "stagedNew": 1049,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2038,
-  "remainingDistinctQuestions": 497962,
-  "distinctTargetPercent": 0.4076,
+  "cumulativeOriginalCandidates": 2049,
+  "remainingDistinctQuestions": 497951,
+  "distinctTargetPercent": 0.4098,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1131,
-  "combinedAllThreeStructural": 1132,
+  "stagedAllThreeInternal": 1142,
+  "combinedAllThreeStructural": 1143,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1038,
+      "newWrittenAndInternallyChecked": 1049,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1139,
-      "combinedStructurallyComplete": 1137
+      "combinedWritten": 1150,
+      "combinedStructurallyComplete": 1148
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1038,
+      "newWrittenAndInternallyChecked": 1049,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1138,
-      "combinedStructurallyComplete": 1133
+      "combinedWritten": 1149,
+      "combinedStructurallyComplete": 1144
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1038,
+      "newWrittenAndInternallyChecked": 1049,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2032,
-      "combinedStructurallyComplete": 2032
+      "combinedWritten": 2043,
+      "combinedStructurallyComplete": 2043
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 953,
-      "cumulative": 990
+      "stagedNew": 964,
+      "cumulative": 1001
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 773,
-      "cumulative": 889
+      "stagedNew": 784,
+      "cumulative": 900
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 387,
-      "cumulative": 973
+      "stagedNew": 389,
+      "cumulative": 975
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 148,
-      "cumulative": 241
+      "stagedNew": 149,
+      "cumulative": 242
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 227,
-      "cumulative": 371
+      "stagedNew": 231,
+      "cumulative": 375
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 272,
-      "cumulative": 412
+      "stagedNew": 276,
+      "cumulative": 416
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 33120256,
-    "activePayloadBytes": 26840798,
-    "newPayloadBytes": 25787688,
+    "bytes": 33447936,
+    "activePayloadBytes": 27126623,
+    "newPayloadBytes": 26073513,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2006,6 +2006,16 @@
         "bytes": 3238
       },
       {
+        "file": "334.txt",
+        "sha256": "a81fcf17e02929eb40353daa2f91131569179ccd5a806f2b837cd8116eccd9e6",
+        "bytes": 2779
+      },
+      {
+        "file": "335.txt",
+        "sha256": "64b003304ec6acae49a1a7d4de7b2d35928915428af273ce0f4359a8578ed31d",
+        "bytes": 2250
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2904,6 +2914,11 @@
         "file": "foundation-primary-take-apart.json",
         "sha256": "f8d8b10142aa69ffa075ebfa477fccb1897bdbabb28d8efa5fe03bb77433ebf9",
         "bytes": 10388
+      },
+      {
+        "file": "foundation-primary-trapezoid-area.json",
+        "sha256": "29ed4ae499324503010ec8f9c3eaee3ab3312d0ebb254cff45738ca9b5ccff20",
+        "bytes": 10023
       },
       {
         "file": "foundation-primary-triangle-angles.json",
@@ -3856,6 +3871,16 @@
         "bytes": 4562
       },
       {
+        "file": "math-primary-trapezoid-area-guide.md",
+        "sha256": "676b7dbf8e445077e5bfebc5c48ce7a58ddaeb6a061462689380eecee475ac41",
+        "bytes": 2460
+      },
+      {
+        "file": "math-primary-trapezoid-area-lesson.json",
+        "sha256": "5099e94c999b81ec82231efc6253c8c8a04d42e7cac64f07a39ea7395b69d19e",
+        "bytes": 4138
+      },
+      {
         "file": "math-primary-triangle-angles-guide.md",
         "sha256": "6b79fe6d9e41968d050257f26db6c0bf1d5fca5d4219f6a5022310b372b12167",
         "bytes": 4563
@@ -4671,6 +4696,21 @@
         "bytes": 8721
       },
       {
+        "file": "rhombus-area-logic.txt",
+        "sha256": "b592c70d835e39abc615800191a430cc7cb99d8d0bccb6f4ea9c283524a79bac",
+        "bytes": 9501
+      },
+      {
+        "file": "rhombus-area-models.txt",
+        "sha256": "b9e843057512feb8d8a5ac87aa23b025d607aaa7ad4cad214216fe1db8d3f277",
+        "bytes": 9110
+      },
+      {
+        "file": "rhombus-area-uses.txt",
+        "sha256": "e70726151a32b3019cf1e83b771cab795c61bcca3993e087915319e4c7f6e0cb",
+        "bytes": 9588
+      },
+      {
         "file": "rotation-cycles.txt",
         "sha256": "74d281d01c53211cbdc0fd2a7381f87e0e75f7fbfff004b2d52788a4b74ed5bd",
         "bytes": 20080
@@ -4759,6 +4799,16 @@
         "file": "scaling-extension-a.txt",
         "sha256": "e18c93ac3d0fb1acadb58c62347af8c7bc614bddf341fb9e709d16ddf4a3b451",
         "bytes": 6603
+      },
+      {
+        "file": "trapezoid-area-bases.txt",
+        "sha256": "83e94d59d0b3ecb69be9434e5eaf957850c1ee252fd91953583c173d9bf9e7eb",
+        "bytes": 18870
+      },
+      {
+        "file": "trapezoid-area-comparisons.txt",
+        "sha256": "c10fbd2fbc1aac582a2adddf460b9a8ffd29c5c78f111250cfa6e3cbecebbd7f",
+        "bytes": 10064
       },
       {
         "file": "trapezoid-area-logic.txt",
@@ -4852,27 +4902,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1131,
-      "questionAndGradingProjection": 1123,
+      "boundedRegistryAndPublicationRejection": 1142,
+      "questionAndGradingProjection": 1134,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 29815.7985,
-      "verifiedRssBytes": 375787520
+      "verifiedMs": 33065.2455,
+      "verifiedRssBytes": 375820288
     },
-    "checkpoint": "authoring/333.txt + 332.txt + triangle-area-comparisons.txt + triangle-area-heights.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/335.txt + 334.txt + trapezoid-area-comparisons.txt + trapezoid-area-bases.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-triangle-area@1",
+        "unit": "unit:foundation-primary-trapezoid-area@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-parallelogram-area@1"],
-        "disciplineCount": 990,
-        "levelCount": 889,
+        "prerequisites": ["concept:foundation-primary-triangle-area@1"],
+        "disciplineCount": 1001,
+        "levelCount": 900,
         "unitCount": 11
       }
     ],
@@ -4882,7 +4932,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-triangle-area-lesson.json check. Use math-primary-triangle-area-guide.md. Last 333. Next trapezoid areas."
+    "resume": "math-primary-trapezoid-area-lesson.json check. Use math-primary-trapezoid-area-guide.md. Last 335. Next rhombus diagonals."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -4923,11 +4973,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 995,
+    "privateSamples": 1006,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 8955,
-    "privateFeedbackLanguageRenderChecks": 8955,
-    "privateGradingResponseChecks": 12978,
+    "privateQuestionLanguageRenderChecks": 9054,
+    "privateFeedbackLanguageRenderChecks": 9054,
+    "privateGradingResponseChecks": 13083,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -4970,24 +5020,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T17:14:24.971Z",
+  "checkedAt": "2026-12-25T17:19:21.061Z",
   "gitCheckpoint": {
-    "commit": "f6ba441e3e8183d39e64d06dfc903996ab052db1",
-    "stagedNew": 1027,
+    "commit": "5204916c43ff1a529c8ca62754d00ab921c94956",
+    "stagedNew": 1038,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 949,
+    "newOriginals": 960,
     "existingCompletions": 20,
-    "distinctQuestions": 969,
-    "lessonTranslations": 976,
+    "distinctQuestions": 980,
+    "lessonTranslations": 988,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 192,
-    "distinctTranslatedRecordIds": 9204,
+    "acceptedReceipts": 194,
+    "distinctTranslatedRecordIds": 9312,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

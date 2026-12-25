@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-triangle-area@1",
+  "activeUnit": "unit:foundation-primary-trapezoid-area@1",
   "activePhase": "primary",
-  "nextObjective": "Use a congruent copy to find a triangle’s area and reason about different bases and heights.",
+  "nextObjective": "Find the area of a trapezoid using the two parallel bases and their perpendicular distance.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -6933,9 +6933,94 @@
         "recovery"
       ],
       "scopeNote": "The base and height have matching units. The height can lie outside the shape."
+    },
+    {
+      "unit": "unit:foundation-primary-triangle-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-parallelogram-area@1",
+      "objective": "learning-objective:foundation-primary-triangle-area@1",
+      "concept": "concept:foundation-primary-triangle-area@1",
+      "course": "course:foundation-primary-triangle-area@1",
+      "draftReceipts": [
+        "496a7b12f4ab7d377065c0d8aa8a8a95ed7c871fbe8b69e4f8a12155775b3aa3",
+        "b08fe669debbde471652181610e6aa3626b169304100c29c2e0d72bea7af580d"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-triangle-area.json",
+      "lesson": "math-primary-triangle-area-lesson.json",
+      "guide": "math-primary-triangle-area-guide.md",
+      "checkpoint": "authoring/333.txt + 332.txt + triangle-area-comparisons.txt + triangle-area-heights.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairedTriangles": 9408,
+        "interiorPoints": 14151,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked congruent half-turn pairs and exterior heights, area ratios, displaced vertices and opposite shaded parts. Reconciled the inset triangle with the complement after correcting a draft key before staging.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked rotations, exterior heights, areas with a shared vertex and inverse measurements.",
+        "Verified the complement calculation and the total of opposite areas over interior points."
+      ],
+      "practiceChecks": [
+        "Extend the base and mark a perpendicular.",
+        "Pair triangles on opposite sides of a rectangle."
+      ],
+      "coverage": "Area by halving, right and obtuse cases, inverse dimensions, ratios, bounds and complements.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The height is the distance to the line of a nonzero base. Moving a vertex along a parallel preserves area."
     }
   ],
-  "activeReason": "Pairing triangles connects a new area formula to the parallelogram area already established.",
+  "activeReason": "Pairing equal shapes and splitting a quadrilateral into triangles give independent derivations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7022,22 +7107,23 @@
     "unit:foundation-primary-area-units@1": "4689dd0b49c8f18a68b4e2f2f51b0b146ac2f8532968987c76b960ff35894879",
     "unit:foundation-primary-composite-area@1": "f93f6d75dda849f8645f286a8a7ea32164283f3948a739cd8c6b4f666858a6d4",
     "unit:foundation-primary-parallelogram-area@1": "2173108a2f0e03d5bd5dd66db1e5d8addcb763e37df0cc02b92dcc064b42abb6",
-    "unit:foundation-primary-triangle-area@1": "278efc0773ceb226904c8b3ae4bd607c5ec3c16a25cf014912e20026e819e6ef"
+    "unit:foundation-primary-triangle-area@1": "278efc0773ceb226904c8b3ae4bd607c5ec3c16a25cf014912e20026e819e6ef",
+    "unit:foundation-primary-trapezoid-area@1": "29ed4ae499324503010ec8f9c3eaee3ab3312d0ebb254cff45738ca9b5ccff20"
   },
-  "pendingAfter": "Derive the trapezoid area formula by rotating a congruent copy.",
+  "pendingAfter": "Relate perpendicular diagonals to the area of a rhombus.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-triangle-area@1",
+    "unit": "unit:foundation-primary-trapezoid-area@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-parallelogram-area@1",
-    "objective": "learning-objective:foundation-primary-triangle-area@1",
-    "concept": "concept:foundation-primary-triangle-area@1",
-    "course": "course:foundation-primary-triangle-area@1",
+    "prerequisite": "concept:foundation-primary-triangle-area@1",
+    "objective": "learning-objective:foundation-primary-trapezoid-area@1",
+    "concept": "concept:foundation-primary-trapezoid-area@1",
+    "course": "course:foundation-primary-trapezoid-area@1",
     "draftReceipts": [
-      "496a7b12f4ab7d377065c0d8aa8a8a95ed7c871fbe8b69e4f8a12155775b3aa3",
-      "b08fe669debbde471652181610e6aa3626b169304100c29c2e0d72bea7af580d"
+      "e7a7fb7fe36d3232c0c7c85b7004588a8325da3f282147848c8d55e0ed3ae533",
+      "8efff3c6c460b935ffffbdcc5ba7570411638521ddfca3f6b0860878bfb47ed1"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7060,10 +7146,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-triangle-area.json",
-    "lesson": "math-primary-triangle-area-lesson.json",
-    "guide": "math-primary-triangle-area-guide.md",
-    "checkpoint": "authoring/333.txt + 332.txt + triangle-area-comparisons.txt + triangle-area-heights.txt",
+    "sourcePacket": "foundation-primary-trapezoid-area.json",
+    "lesson": "math-primary-trapezoid-area-lesson.json",
+    "guide": "math-primary-trapezoid-area-guide.md",
+    "checkpoint": "authoring/335.txt + 334.txt + trapezoid-area-comparisons.txt + trapezoid-area-bases.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -7073,8 +7159,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairedTriangles": 9408,
-      "interiorPoints": 14151,
+      "coordinateCases": 128131,
+      "midwayPartitions": 42687,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7083,7 +7169,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked congruent half-turn pairs and exterior heights, area ratios, displaced vertices and opposite shaded parts. Reconciled the inset triangle with the complement after correcting a draft key before staging.",
+    "review": "Verified areas with a coordinate reconstruction including overhangs, half-height subdivisions and unequal base sums. Checked reversed base ratios, comparison strips and the joint courtyard boundary.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

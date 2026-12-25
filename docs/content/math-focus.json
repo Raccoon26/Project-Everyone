@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-volume-units@1",
+  "activeUnit": "unit:foundation-primary-capacity@1",
   "activePhase": "primary",
-  "nextObjective": "Convert metric volume measures and distinguish cubic factors from linear and square factors.",
+  "nextObjective": "Connect cubic units to liters and milliliters, measure containers and reason about water transfers.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7527,9 +7527,94 @@
         "recovery"
       ],
       "scopeNote": "Axis-aligned packing without overlaps. Comparing volumes alone cannot establish whether solids fit."
+    },
+    {
+      "unit": "unit:foundation-primary-volume-units@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-box-volume@1",
+      "objective": "learning-objective:foundation-primary-volume-units@1",
+      "concept": "concept:foundation-primary-volume-units@1",
+      "course": "course:foundation-primary-volume-units@1",
+      "draftReceipts": [
+        "c21a48990ce7aff4189f8eabfc0c3ec27fcd311fbe9a0e7a49344756a49a97aa",
+        "f5ea8d59b9d25b54a2c7b5c5995ef379f884c19311643e7ca4747d53b4f386ad"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-volume-units.json",
+      "lesson": "math-primary-volume-units-lesson.json",
+      "guide": "math-primary-volume-units-guide.md",
+      "checkpoint": "authoring/347.txt + 346.txt + volume-units-comparisons.txt + volume-units-cubes.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "unitCubeCases": 100,
+        "withinLimit": 51,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recounted cubic subdivisions, checked mixed lengths and area times thickness, distinguished rounding before and after addition, and checked inclusive limits in both units.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated cubic subdivisions and checked scaling in three directions.",
+        "Compared permissible loads, exact and rounded totals and thickness conversions."
+      ],
+      "practiceChecks": [
+        "Contrast one thin layer with an entire stack.",
+        "Compute a volume in two units from mixed lengths."
+      ],
+      "coverage": "Metric cubic measures, conversion, orders of magnitude, comparison and measurement limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Units describe a common volume. Convert before combining and round at the required stage."
     }
   ],
-  "activeReason": "Building cubic units from smaller cubes gives conversions a geometric meaning.",
+  "activeReason": "The previous unit measured cubic spaces. Capacity asks how much fits in the available interior.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7623,22 +7708,23 @@
     "unit:foundation-primary-circle-area@1": "c75cd5ad696a56197587f2d3f9c4604034a9c7daee25fa4f5fc5f55c13bc65a1",
     "unit:foundation-primary-box-surface@1": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
     "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
-    "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8"
+    "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8",
+    "unit:foundation-primary-capacity@1": "76c32648c24c0c550a4681edc08ad3e2764b34efada5f2b796bed25ce5b7e1a5"
   },
-  "pendingAfter": "Connect cubic units with container capacity in liters and milliliters.",
+  "pendingAfter": "Measure mass, read scales and relate grams, kilograms and metric tons.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-volume-units@1",
+    "unit": "unit:foundation-primary-capacity@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-box-volume@1",
-    "objective": "learning-objective:foundation-primary-volume-units@1",
-    "concept": "concept:foundation-primary-volume-units@1",
-    "course": "course:foundation-primary-volume-units@1",
+    "prerequisite": "concept:foundation-primary-volume-units@1",
+    "objective": "learning-objective:foundation-primary-capacity@1",
+    "concept": "concept:foundation-primary-capacity@1",
+    "course": "course:foundation-primary-capacity@1",
     "draftReceipts": [
-      "c21a48990ce7aff4189f8eabfc0c3ec27fcd311fbe9a0e7a49344756a49a97aa",
-      "f5ea8d59b9d25b54a2c7b5c5995ef379f884c19311643e7ca4747d53b4f386ad"
+      "07c51c77541edf0a741de89dc19395dcfd4facd50ff8dfd810a766493827d370",
+      "39aa8ead76fc5d48c3739236e38c868c6eb6b2e5f1be40ecb0f82dc2ccb979c4"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7646,9 +7732,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
         "choice": 2,
@@ -7661,10 +7747,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-volume-units.json",
-    "lesson": "math-primary-volume-units-lesson.json",
-    "guide": "math-primary-volume-units-guide.md",
-    "checkpoint": "authoring/347.txt + 346.txt + volume-units-comparisons.txt + volume-units-cubes.txt",
+    "sourcePacket": "foundation-primary-capacity.json",
+    "lesson": "math-primary-capacity-lesson.json",
+    "guide": "math-primary-capacity-guide.md",
+    "checkpoint": "authoring/349.txt + 348.txt + capacity-comparisons.txt + capacity-vessels.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -7674,8 +7760,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "unitCubeCases": 100,
-      "withinLimit": 51,
+      "unitCubeCases": 1000,
+      "transfers": 4,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7684,7 +7770,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recounted cubic subdivisions, checked mixed lengths and area times thickness, distinguished rounding before and after addition, and checked inclusive limits in both units.",
+    "review": "Checked water levels, graduated scales and internal dimensions against metric volume conversions. Traced pours and reversed transfers, including a fill line at fractional height.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

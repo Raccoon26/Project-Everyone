@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-angle-sums@1",
+  "activeUnit": "unit:foundation-primary-perpendicular-parallel@1",
   "activePhase": "primary",
-  "nextObjective": "Use straight and full turns and shared angular regions to calculate and justify unknown angles.",
+  "nextObjective": "Distinguish perpendicular, parallel, intersecting and coincident lines. Measure distances using perpendicular segments.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4870,9 +4870,93 @@
         "recovery"
       ],
       "scopeNote": "Classifications exclude exact boundary values from adjacent open intervals. Measurements in degrees. The tolerance in the task is explicit."
+    },
+    {
+      "unit": "unit:foundation-primary-angle-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-angle-measure@1",
+      "objective": "learning-objective:foundation-primary-angle-sums@1",
+      "concept": "concept:foundation-primary-angle-sums@1",
+      "course": "course:foundation-primary-angle-sums@1",
+      "draftReceipts": [
+        "4c6cefb00937e2de298e60e083dd988c95ae4f300678e2b57f421c52d8cf19cc",
+        "cfd835be24fea18548653504ce1b3fc224cf802345b987e570ace3b63842efff"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-angle-sums.json",
+      "lesson": "math-primary-angle-sums-lesson.json",
+      "guide": "math-primary-angle-sums-guide.md",
+      "checkpoint": "authoring/284.txt + 283.txt + angle-sums-lines.txt + angle-sums-parts.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 72,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "intersections": 179,
+        "halfAngleCases": 1799,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reassembled overlapping sectors as sets of unit intervals, checked both sides of straight lines and full turns, and tested the two bisectors at tenth-degree steps. Distinguished the proof from its finite checks.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recounted adjacent and overlapping regions, bisected parts and angles around a point.",
+        "Verified equal opposite angles for 179 integer intersections and the bisector relation over 1,799 cuts. General proof uses equality of totals."
+      ],
+      "practiceChecks": [
+        "Detect a gap when arranging corners around a point.",
+        "Find two missing angles using different decompositions of a larger opening."
+      ],
+      "coverage": "Sums, differences, overlap, opposite angles and bisectors.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Interiors must be disjoint when adding angles directly. Finite enumeration complements general arguments."
     }
   ],
-  "activeReason": "Reading a scale and distinguishing rotation from final direction support reasoning about parts and totals.",
+  "activeReason": "After reasoning about intersections and angles, extend lines and check perpendicular relationships independently of page orientation.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4935,22 +5019,23 @@
     "unit:foundation-primary-lines@1": "c259f681f0973582007236d23fe9c271ca432d7c0cae7bf65bb75a90505e0c4b",
     "unit:foundation-primary-angle-meaning@1": "b18f8501c14f3280224fff0ccd52893836e938bd2ca5a727f75a625553fffdde",
     "unit:foundation-primary-angle-measure@1": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd",
-    "unit:foundation-primary-angle-sums@1": "7a97f94f265dc342fabcabde760d44466d10b6e9e06f2c12542eab85aaf209fc"
+    "unit:foundation-primary-angle-sums@1": "7a97f94f265dc342fabcabde760d44466d10b6e9e06f2c12542eab85aaf209fc",
+    "unit:foundation-primary-perpendicular-parallel@1": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98"
   },
-  "pendingAfter": "Recognize perpendicular and parallel lines and use the perpendicular distance between parallels.",
+  "pendingAfter": "Classify polygons by edges and vertices and identify diagonals.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-angle-sums@1",
+    "unit": "unit:foundation-primary-perpendicular-parallel@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-angle-measure@1",
-    "objective": "learning-objective:foundation-primary-angle-sums@1",
-    "concept": "concept:foundation-primary-angle-sums@1",
-    "course": "course:foundation-primary-angle-sums@1",
+    "prerequisite": "concept:foundation-primary-angle-sums@1",
+    "objective": "learning-objective:foundation-primary-perpendicular-parallel@1",
+    "concept": "concept:foundation-primary-perpendicular-parallel@1",
+    "course": "course:foundation-primary-perpendicular-parallel@1",
     "draftReceipts": [
-      "4c6cefb00937e2de298e60e083dd988c95ae4f300678e2b57f421c52d8cf19cc",
-      "cfd835be24fea18548653504ce1b3fc224cf802345b987e570ace3b63842efff"
+      "c53e204e05acd65407993d74d59b1e78eb79eaae92606702f35578bfb69c47b1",
+      "b5c5d26db2de398c78d63823e05f639dae9620d30b19e1306c8f66037f70b09b"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -4958,13 +5043,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 3,
         "introductory": 2,
-        "standard": 5
+        "standard": 6
       },
       "type": {
         "choice": 3,
-        "numeric": 4,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -4972,10 +5058,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-angle-sums.json",
-    "lesson": "math-primary-angle-sums-lesson.json",
-    "guide": "math-primary-angle-sums-guide.md",
-    "checkpoint": "authoring/284.txt + 283.txt + angle-sums-lines.txt + angle-sums-parts.txt",
+    "sourcePacket": "foundation-primary-perpendicular-parallel.json",
+    "lesson": "math-primary-perpendicular-parallel-lesson.json",
+    "guide": "math-primary-perpendicular-parallel-guide.md",
+    "checkpoint": "authoring/286.txt + 285.txt + perpendicular-parallel-reason.txt + perpendicular-parallel-distance.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -4983,10 +5069,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 72,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "intersections": 179,
-      "halfAngleCases": 1799,
+      "rotatedGrids": 180,
+      "distanceCases": 3780,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4995,7 +5081,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Reassembled overlapping sectors as sets of unit intervals, checked both sides of straight lines and full turns, and tested the two bisectors at tenth-degree steps. Distinguished the proof from its finite checks.",
+    "review": "Checked extension on a square grid, which lines coincide, and which lie in a single plane. Rotated a grid and tested distances on both sides of the reference line. Kept the overhead projection separate from different heights.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

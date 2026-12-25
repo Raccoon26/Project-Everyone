@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-calendar@1",
+  "activeUnit": "unit:foundation-primary-tally@1",
   "activePhase": "primary",
-  "nextObjective": "Use a calendar to count days, dates and weekdays across months and years.",
+  "nextObjective": "Choose categories, record each observation, and check frequency totals against the original data.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7952,9 +7952,95 @@
         "recovery"
       ],
       "scopeNote": "One local time scale with no time-zone or daylight saving changes during any interval."
+    },
+    {
+      "unit": "unit:foundation-primary-calendar@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-elapsed@1",
+      "objective": "learning-objective:foundation-primary-calendar@1",
+      "concept": "concept:foundation-primary-calendar@1",
+      "course": "course:foundation-primary-calendar@1",
+      "draftReceipts": [
+        "be9f8ee6dbd4bc855bbcbfb2b3f670764169d60fec115e792b44a2b7e190818d",
+        "979659f291f6d7d3f0427bd900d780b6d1b06723e82fdfdf56d3478c991d3e43"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-calendar.json",
+      "lesson": "math-primary-calendar-lesson.json",
+      "guide": "math-primary-calendar-guide.md",
+      "checkpoint": "authoring/357.txt + 356.txt + calendar-comparisons.txt + calendar-days.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "calendarYears": 400,
+        "leaps": 97,
+        "longMonths": 2800,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Matched the Gregorian rule against 400 calendar years, enumerated Friday patterns, checked date boundaries across a new year and avoided double-counting closed days.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the leap rule over 400 years and checked weekday patterns in all 2800 long months.",
+        "Compared closed date ranges, whole weeks and intervals spanning two calendar years."
+      ],
+      "practiceChecks": [
+        "Move down columns of a calendar.",
+        "Check a century exception and a multiple of four hundred."
+      ],
+      "coverage": "Month lengths, leap years, weekday cycles, intervals and closures.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Gregorian calendar. Include the first date only when the instructions specify counting it."
     }
   ],
-  "activeReason": "Move from durations within a day to intervals whose lengths depend on the start date.",
+  "activeReason": "Counting observations once builds on avoiding repeated closure dates and leads to data interpretation.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8053,22 +8139,23 @@
     "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a",
     "unit:foundation-primary-clock@1": "6efb8a8148799f16ce6cc7608a88b6f0a1a5c813d37a49777b80e896b1682f82",
     "unit:foundation-primary-elapsed@1": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446",
-    "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28"
+    "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28",
+    "unit:foundation-primary-tally@1": "6b4ba67caf9804e7fdecebece22ce020291635cb934219f753fec993bf91d6f4"
   },
-  "pendingAfter": "Organize a collection into categories and count observations with a tally and frequency table.",
+  "pendingAfter": "Read two-way tables using two classification criteria, row totals and column totals.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-calendar@1",
+    "unit": "unit:foundation-primary-tally@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-elapsed@1",
-    "objective": "learning-objective:foundation-primary-calendar@1",
-    "concept": "concept:foundation-primary-calendar@1",
-    "course": "course:foundation-primary-calendar@1",
+    "prerequisite": "concept:foundation-primary-calendar@1",
+    "objective": "learning-objective:foundation-primary-tally@1",
+    "concept": "concept:foundation-primary-tally@1",
+    "course": "course:foundation-primary-tally@1",
     "draftReceipts": [
-      "be9f8ee6dbd4bc855bbcbfb2b3f670764169d60fec115e792b44a2b7e190818d",
-      "979659f291f6d7d3f0427bd900d780b6d1b06723e82fdfdf56d3478c991d3e43"
+      "cbb78a02477e5318c06e35e5ed10fd27300eecb63cadce51c5c9d72b08cb1d12",
+      "c3e2f1011cb3e48bfa98dc8110d33e292eaca03beafeb33cc5123b28a293bfe8"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8076,8 +8163,8 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 1,
+        "advanced": 5,
+        "introductory": 2,
         "standard": 4
       },
       "type": {
@@ -8091,10 +8178,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-calendar.json",
-    "lesson": "math-primary-calendar-lesson.json",
-    "guide": "math-primary-calendar-guide.md",
-    "checkpoint": "authoring/357.txt + 356.txt + calendar-comparisons.txt + calendar-days.txt",
+    "sourcePacket": "foundation-primary-tally.json",
+    "lesson": "math-primary-tally-lesson.json",
+    "guide": "math-primary-tally-guide.md",
+    "checkpoint": "authoring/359.txt + 358.txt + tally-comparisons.txt + tally-categories.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8104,9 +8191,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "calendarYears": 400,
-      "leaps": 97,
-      "longMonths": 2800,
+      "surveyCases": 10,
+      "groupedLists": 2430,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8115,7 +8201,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Matched the Gregorian rule against 400 calendar years, enumerated Friday patterns, checked date boundaries across a new year and avoided double-counting closed days.",
+    "review": "Checked categories, boundaries, tally conventions and missing responses. Compared distinct multi-choice counts and all possible grouped records to test what details are recoverable.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

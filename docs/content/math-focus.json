@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-elapsed@1",
+  "activeUnit": "unit:foundation-primary-calendar@1",
   "activePhase": "primary",
-  "nextObjective": "Measure elapsed durations, find a missing starting or ending time, and account for interruptions and overlaps.",
+  "nextObjective": "Use a calendar to count days, dates and weekdays across months and years.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7867,9 +7867,94 @@
         "recovery"
       ],
       "scopeNote": "Ordinary evenly marked clock with continuous movement of the hour hand and no time-zone changes."
+    },
+    {
+      "unit": "unit:foundation-primary-elapsed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-clock@1",
+      "objective": "learning-objective:foundation-primary-elapsed@1",
+      "concept": "concept:foundation-primary-elapsed@1",
+      "course": "course:foundation-primary-elapsed@1",
+      "draftReceipts": [
+        "cc81013b747419aff59fae5dd626d4e05ed84456d9249eb4f7227fab68b9d816",
+        "0e228e1ff4756bdcc106c351845028852d3c664ddb015984e129d9b89d81569b"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-elapsed.json",
+      "lesson": "math-primary-elapsed-lesson.json",
+      "guide": "math-primary-elapsed-guide.md",
+      "checkpoint": "authoring/355.txt + 354.txt + elapsed-offsets.txt + elapsed-durations.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "durationCases": 11520,
+        "unionMinutes": 110,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked durations across midnight, two clocks with different errors, overlapping sessions and gaps. Corrected inconsistent leading zero notation in a rejected draft and rechecked all three languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked missing start and finish times and overnight intervals by counting minutes.",
+        "Checked overlap, gaps between consecutive clips, two clocks with different errors and decimal hours."
+      ],
+      "practiceChecks": [
+        "Count to the next hour before continuing.",
+        "Express decimal hours in minutes."
+      ],
+      "coverage": "Duration, seconds, hours, schedules, crossing midnight, corrections, breaks and overlaps.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "One local time scale with no time-zone or daylight saving changes during any interval."
     }
   ],
-  "activeReason": "Read both endpoints before finding the length of a time interval.",
+  "activeReason": "Move from durations within a day to intervals whose lengths depend on the start date.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7967,22 +8052,23 @@
     "unit:foundation-primary-capacity@1": "76c32648c24c0c550a4681edc08ad3e2764b34efada5f2b796bed25ce5b7e1a5",
     "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a",
     "unit:foundation-primary-clock@1": "6efb8a8148799f16ce6cc7608a88b6f0a1a5c813d37a49777b80e896b1682f82",
-    "unit:foundation-primary-elapsed@1": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446"
+    "unit:foundation-primary-elapsed@1": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446",
+    "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28"
   },
-  "pendingAfter": "Read calendars and count dates and complete weeks across month boundaries.",
+  "pendingAfter": "Organize a collection into categories and count observations with a tally and frequency table.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-elapsed@1",
+    "unit": "unit:foundation-primary-calendar@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-clock@1",
-    "objective": "learning-objective:foundation-primary-elapsed@1",
-    "concept": "concept:foundation-primary-elapsed@1",
-    "course": "course:foundation-primary-elapsed@1",
+    "prerequisite": "concept:foundation-primary-elapsed@1",
+    "objective": "learning-objective:foundation-primary-calendar@1",
+    "concept": "concept:foundation-primary-calendar@1",
+    "course": "course:foundation-primary-calendar@1",
     "draftReceipts": [
-      "cc81013b747419aff59fae5dd626d4e05ed84456d9249eb4f7227fab68b9d816",
-      "0e228e1ff4756bdcc106c351845028852d3c664ddb015984e129d9b89d81569b"
+      "be9f8ee6dbd4bc855bbcbfb2b3f670764169d60fec115e792b44a2b7e190818d",
+      "979659f291f6d7d3f0427bd900d780b6d1b06723e82fdfdf56d3478c991d3e43"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7990,9 +8076,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
         "choice": 2,
@@ -8005,10 +8091,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-elapsed.json",
-    "lesson": "math-primary-elapsed-lesson.json",
-    "guide": "math-primary-elapsed-guide.md",
-    "checkpoint": "authoring/355.txt + 354.txt + elapsed-offsets.txt + elapsed-durations.txt",
+    "sourcePacket": "foundation-primary-calendar.json",
+    "lesson": "math-primary-calendar-lesson.json",
+    "guide": "math-primary-calendar-guide.md",
+    "checkpoint": "authoring/357.txt + 356.txt + calendar-comparisons.txt + calendar-days.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8018,8 +8104,9 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "durationCases": 11520,
-      "unionMinutes": 110,
+      "calendarYears": 400,
+      "leaps": 97,
+      "longMonths": 2800,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8028,7 +8115,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked durations across midnight, two clocks with different errors, overlapping sessions and gaps. Corrected inconsistent leading zero notation in a rejected draft and rechecked all three languages.",
+    "review": "Matched the Gregorian rule against 400 calendar years, enumerated Friday patterns, checked date boundaries across a new year and avoided double-counting closed days.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

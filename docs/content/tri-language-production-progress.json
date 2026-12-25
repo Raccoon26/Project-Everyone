@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1160,
+  "stagedNew": 1171,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2160,
-  "remainingDistinctQuestions": 497840,
-  "distinctTargetPercent": 0.432,
+  "cumulativeOriginalCandidates": 2171,
+  "remainingDistinctQuestions": 497829,
+  "distinctTargetPercent": 0.4342,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1253,
-  "combinedAllThreeStructural": 1254,
+  "stagedAllThreeInternal": 1264,
+  "combinedAllThreeStructural": 1265,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1160,
+      "newWrittenAndInternallyChecked": 1171,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1261,
-      "combinedStructurallyComplete": 1259
+      "combinedWritten": 1272,
+      "combinedStructurallyComplete": 1270
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1160,
+      "newWrittenAndInternallyChecked": 1171,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1260,
-      "combinedStructurallyComplete": 1255
+      "combinedWritten": 1271,
+      "combinedStructurallyComplete": 1266
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1160,
+      "newWrittenAndInternallyChecked": 1171,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2154,
-      "combinedStructurallyComplete": 2154
+      "combinedWritten": 2165,
+      "combinedStructurallyComplete": 2165
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1075,
-      "cumulative": 1112
+      "stagedNew": 1086,
+      "cumulative": 1123
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 895,
-      "cumulative": 1011
+      "stagedNew": 906,
+      "cumulative": 1022
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 411,
-      "cumulative": 997
+      "stagedNew": 413,
+      "cumulative": 999
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 158,
-      "cumulative": 251
+      "stagedNew": 159,
+      "cumulative": 252
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 272,
-      "cumulative": 416
+      "stagedNew": 276,
+      "cumulative": 420
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 315,
-      "cumulative": 455
+      "stagedNew": 319,
+      "cumulative": 459
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 36540416,
-    "activePayloadBytes": 29940715,
-    "newPayloadBytes": 28887605,
+    "bytes": 36843520,
+    "activePayloadBytes": 30217363,
+    "newPayloadBytes": 29164253,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2116,6 +2116,16 @@
         "bytes": 2828
       },
       {
+        "file": "356.txt",
+        "sha256": "d97763b0b4f182340fe1d3b6a628b97eba42fc794905644dd25c8769f36a3c50",
+        "bytes": 2422
+      },
+      {
+        "file": "357.txt",
+        "sha256": "1a6862d755cda20464405cfbc1f1f5b56ff1d1bed8baf63d931b2b29fd35f23b",
+        "bytes": 3205
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2314,6 +2324,16 @@
         "file": "box-volume-uses.txt",
         "sha256": "e3a33f9d5a158ec18dd9e03d0d468fa4f48d6592ce9a684f520ba7e82c6a04ec",
         "bytes": 9892
+      },
+      {
+        "file": "calendar-comparisons.txt",
+        "sha256": "4bc91dd30dc1a7020c40d02d569eb40db280d5bddadf583d3bed73a532ac43b4",
+        "bytes": 8404
+      },
+      {
+        "file": "calendar-days.txt",
+        "sha256": "cdce64a0a7438c175dec83bf402d2d4da249d9f93be177344573f57f508f4237",
+        "bytes": 17884
       },
       {
         "file": "calendar-logic.txt",
@@ -2944,6 +2964,11 @@
         "file": "foundation-primary-box-volume.json",
         "sha256": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
         "bytes": 10025
+      },
+      {
+        "file": "foundation-primary-calendar.json",
+        "sha256": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28",
+        "bytes": 9562
       },
       {
         "file": "foundation-primary-capacity.json",
@@ -3679,6 +3704,16 @@
         "file": "math-primary-box-volume-lesson.json",
         "sha256": "80c6f6e6aac99c765dfd4e07db746a23beaf21bd614a632d0153a4834300ef83",
         "bytes": 4112
+      },
+      {
+        "file": "math-primary-calendar-guide.md",
+        "sha256": "3397d3f2c5cdff097c87071755ce602492676014991082d7ee1e846024cb995a",
+        "bytes": 2035
+      },
+      {
+        "file": "math-primary-calendar-lesson.json",
+        "sha256": "d92096d6f52ebdc16a1818b469492034131a7b80538c6287298ff24e350a0b08",
+        "bytes": 3473
       },
       {
         "file": "math-primary-capacity-guide.md",
@@ -5401,6 +5436,21 @@
         "bytes": 8904
       },
       {
+        "file": "two-way-logic.txt",
+        "sha256": "d86f73da1702ef4734d9ed21cb0d6db6f2a699da885ee1b609d1610c7e16c8c3",
+        "bytes": 11420
+      },
+      {
+        "file": "two-way-models.txt",
+        "sha256": "226d89e9889694d9b52dd57a85bd1dbd5f07049d6f9a697ced6448826b7da325",
+        "bytes": 9848
+      },
+      {
+        "file": "two-way-uses.txt",
+        "sha256": "d5b88c2d70be669f6af3ebeaa34db49f474ca0c02cbd1c4aee64852924a32fe5",
+        "bytes": 10855
+      },
+      {
         "file": "volume-units-comparisons.txt",
         "sha256": "637e35dea9397f92fbc1f16da1a7d842786277870b292945e9b70d1c3b85f9a2",
         "bytes": 9397
@@ -5427,27 +5477,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1253,
-      "questionAndGradingProjection": 1245,
+      "boundedRegistryAndPublicationRejection": 1264,
+      "questionAndGradingProjection": 1256,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 35392.0317,
-      "verifiedRssBytes": 437018624
+      "verifiedMs": 35913.626899999996,
+      "verifiedRssBytes": 468332544
     },
-    "checkpoint": "authoring/355.txt + 354.txt + elapsed-offsets.txt + elapsed-durations.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/357.txt + 356.txt + calendar-comparisons.txt + calendar-days.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-elapsed@1",
+        "unit": "unit:foundation-primary-calendar@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-clock@1"],
-        "disciplineCount": 1112,
-        "levelCount": 1011,
+        "prerequisites": ["concept:foundation-primary-elapsed@1"],
+        "disciplineCount": 1123,
+        "levelCount": 1022,
         "unitCount": 11
       }
     ],
@@ -5457,7 +5507,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-elapsed-lesson.json check. Use math-primary-elapsed-guide.md. Last 355. Next calendar arithmetic and weekday cycles."
+    "resume": "math-primary-calendar-lesson.json check. Use math-primary-calendar-guide.md. Last 357. Next organize observations into categories, tallies and counts."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -5498,11 +5548,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1117,
+    "privateSamples": 1128,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 10053,
-    "privateFeedbackLanguageRenderChecks": 10053,
-    "privateGradingResponseChecks": 14115,
+    "privateQuestionLanguageRenderChecks": 10152,
+    "privateFeedbackLanguageRenderChecks": 10152,
+    "privateGradingResponseChecks": 14220,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -5545,24 +5595,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T18:01:11.295Z",
+  "checkedAt": "2026-12-25T18:04:52.322Z",
   "gitCheckpoint": {
-    "commit": "8e533fc3491ee3c709b3c7892787bbb817066b06",
-    "stagedNew": 1149,
+    "commit": "281b37cc5a672694cf876c952cee28150b1c25c3",
+    "stagedNew": 1160,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 1071,
+    "newOriginals": 1082,
     "existingCompletions": 20,
-    "distinctQuestions": 1091,
-    "lessonTranslations": 1108,
+    "distinctQuestions": 1102,
+    "lessonTranslations": 1120,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 214,
-    "distinctTranslatedRecordIds": 10398,
+    "acceptedReceipts": 216,
+    "distinctTranslatedRecordIds": 10506,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

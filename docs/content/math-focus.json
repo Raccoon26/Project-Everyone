@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-quadrilaterals@1",
+  "activeUnit": "unit:foundation-primary-quad-diagonals@1",
   "activePhase": "primary",
-  "nextObjective": "Classify convex quadrilaterals by opposite sides, right angles and side lengths. Account for the interior angles using a diagonal.",
+  "nextObjective": "Distinguish three tests on the diagonals of quadrilaterals. Explain the midpoint, angle and length properties using rotation and folding.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5310,9 +5310,94 @@
         "recovery"
       ],
       "scopeNote": "Flat triangles of positive area. Physical rearrangement motivates reasoning with parallel lines."
+    },
+    {
+      "unit": "unit:foundation-primary-quadrilaterals@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-triangle-angles@1",
+      "objective": "learning-objective:foundation-primary-quadrilaterals@1",
+      "concept": "concept:foundation-primary-quadrilaterals@1",
+      "course": "course:foundation-primary-quadrilaterals@1",
+      "draftReceipts": [
+        "311d7ec988b5ddb79d61479436576037b1de8b29dcc195c93463e2388523262f",
+        "b525fa09940d741987549594c2011de525c804eda3e43b37753b1991d77a0fa5"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-quadrilaterals.json",
+      "lesson": "math-primary-quadrilaterals-lesson.json",
+      "guide": "math-primary-quadrilaterals-guide.md",
+      "checkpoint": "authoring/295.txt + 294a.txt + quadrilaterals-reason.txt + quadrilaterals-sides.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "anglePartitions": 236215,
+        "sidePairs": 10000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified opposite pairs and the inclusive trapezoid convention on a grid. Reconstructed corner measures across a diagonal. Compared class membership with card counts and restored the explicit length in the English trim calculation.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the sum of interior angles across 236,215 decompositions at five-degree intervals, in addition to the general argument.",
+        "Checked opposite edges on grids, class intersections, reconstructed dimensions and all distractors."
+      ],
+      "practiceChecks": [
+        "Recover angles of a tilted frame.",
+        "Use three right angles and two unequal side lengths to identify a rectangle."
+      ],
+      "coverage": "Opposite sides, inclusive trapezoids, parallelograms, rectangles, rhombuses, squares, corner measures and overlapping classifications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ordinary convex plane quadrilaterals. State the inclusive convention explicitly and separate one verified pair from exactly one pair."
     }
   ],
-  "activeReason": "The two triangles formed by a diagonal explain why four corners have a fixed total. Use precise definitions to avoid classifying a shape by its orientation.",
+  "activeReason": "We can use known side and angle properties to compare the segments and triangles inside quadrilaterals.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5380,22 +5465,23 @@
     "unit:foundation-primary-polygons@1": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab",
     "unit:foundation-primary-triangle-sides@1": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa",
     "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d",
-    "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2"
+    "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2",
+    "unit:foundation-primary-quad-diagonals@1": "36f2316f3ff3925e55124dfcada4f277feb54894692e53d35227c8d84635dccd"
   },
-  "pendingAfter": "Use diagonal properties to compare, construct and check quadrilaterals.",
+  "pendingAfter": "Develop reflection and line symmetry on grids, including missing parts and failed axes.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-quadrilaterals@1",
+    "unit": "unit:foundation-primary-quad-diagonals@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-triangle-angles@1",
-    "objective": "learning-objective:foundation-primary-quadrilaterals@1",
-    "concept": "concept:foundation-primary-quadrilaterals@1",
-    "course": "course:foundation-primary-quadrilaterals@1",
+    "prerequisite": "concept:foundation-primary-quadrilaterals@1",
+    "objective": "learning-objective:foundation-primary-quad-diagonals@1",
+    "concept": "concept:foundation-primary-quad-diagonals@1",
+    "course": "course:foundation-primary-quad-diagonals@1",
     "draftReceipts": [
-      "311d7ec988b5ddb79d61479436576037b1de8b29dcc195c93463e2388523262f",
-      "b525fa09940d741987549594c2011de525c804eda3e43b37753b1991d77a0fa5"
+      "733ea3f7f081a635e880d1dd312e32dda9fc34227e865ced66091d7c5cbc722d",
+      "4c3b656aaeec1db6e0c0b93016fe01f290c17de864d1411eb90cd8f8f94021f6"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5403,14 +5489,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 1,
-        "standard": 6
+        "advanced": 6,
+        "standard": 5
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -5418,10 +5503,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-quadrilaterals.json",
-    "lesson": "math-primary-quadrilaterals-lesson.json",
-    "guide": "math-primary-quadrilaterals-guide.md",
-    "checkpoint": "authoring/295.txt + 294a.txt + quadrilaterals-reason.txt + quadrilaterals-sides.txt",
+    "sourcePacket": "foundation-primary-quad-diagonals.json",
+    "lesson": "math-primary-quad-diagonals-lesson.json",
+    "guide": "math-primary-quad-diagonals-guide.md",
+    "checkpoint": "authoring/297.txt + 296.txt + quad-diagonals-reason.txt + quad-diagonals-strip.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5429,10 +5514,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 144,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "anglePartitions": 236215,
-      "sidePairs": 10000,
+      "openingAngles": 179,
+      "foldPairs": 196,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5441,7 +5526,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified opposite pairs and the inclusive trapezoid convention on a grid. Reconstructed corner measures across a diagonal. Compared class membership with card counts and restored the explicit length in the English trim calculation.",
+    "review": "Checked equal diagonals about a common midpoint at 179 angles and tested two reflection axes in 196 length pairs. Distinguished bisection from length equality, perpendicularity and the absence of diagram marks.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-fraction-quotient@1",
+  "activeUnit": "unit:foundation-primary-decimal-place@1",
   "activePhase": "primary",
-  "nextObjective": "Measure a quantity in fractional units, recover one whole and justify division using common units and multiplication.",
+  "nextObjective": "Read, compose and compare exact decimal values through thousandths and use common fractional units.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -2790,9 +2790,96 @@
         "recovery"
       ],
       "scopeNote": "Nonnegative counts, positive divisors, positive scaling of lengths. Internal learning coverage only."
+    },
+    {
+      "unit": "unit:foundation-primary-fraction-quotient@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-fraction-product@1",
+      "objective": "learning-objective:foundation-primary-fraction-quotient@1",
+      "concept": "concept:foundation-primary-fraction-quotient@1",
+      "course": "course:foundation-primary-fraction-quotient@1",
+      "draftReceipts": [
+        "835c7a4c318721270319024266416c62c122da154fd132b6c25f634a91bc7883",
+        "0da6ea5173c4419a08439c4026e6662f05eae81ed82f802c5045d4b38dbdea66"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 3,
+          "standard": 4
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-fraction-quotient.json",
+      "lesson": "math-primary-fraction-quotient-lesson.json",
+      "guide": "math-primary-fraction-quotient-guide.md",
+      "checkpoint": "authoring/228.txt (splice only) + quotient-selected.txt + quotient-model.txt + quotient-reason.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 123,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "commonUnitCases": 22464,
+        "exactPositive": 2579,
+        "fractional": 18157,
+        "zeroDividend": 1728,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked common units, fixed reserves, rate recovery, joining restrictions and uniqueness under zero conditions. Bottles and recovering a tank volume duplicate worked examples and remain outside counts.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "22,464 common-unit computations. Repeated subtraction distinguished exact, partial and empty amounts. Original examples cross-checked by multiplication.",
+        "Intake 87 and 100 records. No duplicates on replay. Excluded a tank task and left the bottle variant for supplementary practice. Rechecked objective, course, concept and lesson packet links after correcting an obsolete progress reference."
+      ],
+      "practiceChecks": [
+        "Test division by recovering the total and identifying the unit. Evaluate zero cases through uniqueness.",
+        "For incomplete groups, distinguish unused space, discarded pieces and quantities that can be joined. Accept alternative arguments."
+      ],
+      "coverage": "All three unit summaries carry the learning objective. The three-language companion covers reciprocal conditions, equal shares and recovering a reference. Sequence references in the guide distinguish MEXT sixth-year material from the England key stage 3 extension.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive divisors for measurement and rates. Zero appears in checking when division is defined."
     }
   ],
-  "activeReason": "Multiplication supplies the inverse check. Interpret incomplete groups before applying a division shortcut.",
+  "activeReason": "After counting fractional units, use units of ten, a hundred and a thousand to represent the same quantity and compare magnitudes.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -2831,61 +2918,62 @@
     "unit:foundation-primary-fraction-mixed@1": "e06c185c83e35a1417be6eb9645450834b6c09125b4c6b35bd67b0e9a659eab2",
     "unit:foundation-primary-fraction-collection@1": "7c1a769b212eff4d3a9b380703f3a09ce2408fd07d9d2c3cd8f04410fc4966ec",
     "unit:foundation-primary-fraction-product@1": "5904c894c73825f45c3fc0e22d2cd1ac15eef1a5ae78d01e259a06e61397f46b",
-    "unit:foundation-primary-fraction-quotient@1": "e3a041e8a807f594b604adfcf9754c58b907359860dddb91f691d3d1ae995e3e"
+    "unit:foundation-primary-fraction-quotient@1": "e3a041e8a807f594b604adfcf9754c58b907359860dddb91f691d3d1ae995e3e",
+    "unit:foundation-primary-decimal-place@1": "d3359da4e515095bb03d18561d2b22ef76a2a3c3404e8026166d8e1f54cbdefb"
   },
-  "pendingAfter": "Finite decimals, place value, precision and rounding.",
+  "pendingAfter": "Precision, rounding and intervals before decimal arithmetic.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-fraction-quotient@1",
+    "unit": "unit:foundation-primary-decimal-place@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-fraction-product@1",
-    "objective": "learning-objective:foundation-primary-fraction-quotient@1",
-    "concept": "concept:foundation-primary-fraction-quotient@1",
-    "course": "course:foundation-primary-fraction-quotient@1",
+    "prerequisite": "concept:foundation-primary-fraction-quotient@1",
+    "objective": "learning-objective:foundation-primary-decimal-place@1",
+    "concept": "concept:foundation-primary-decimal-place@1",
+    "course": "course:foundation-primary-decimal-place@1",
     "draftReceipts": [
-      "835c7a4c318721270319024266416c62c122da154fd132b6c25f634a91bc7883",
-      "0da6ea5173c4419a08439c4026e6662f05eae81ed82f802c5045d4b38dbdea66"
+      "2632052517675e0e6ec3afd6e18dada240e924dc82f41746c0855de68f0cddf7",
+      "a9afba8f56390d87c976b27d14422d9a585236b30c398ea6f8bb81c52942d8b6"
     ],
-    "recordsAdded": 187,
+    "recordsAdded": 184,
     "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 3,
-        "standard": 4
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 6
       },
       "type": {
-        "choice": 4,
-        "multiple": 1,
-        "numeric": 3,
-        "proof": 4
+        "choice": 5,
+        "multiple": 2,
+        "numeric": 2,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-fraction-quotient.json",
-    "lesson": "math-primary-fraction-quotient-lesson.json",
-    "guide": "math-primary-fraction-quotient-guide.md",
-    "checkpoint": "authoring/228.txt (splice only) + quotient-selected.txt + quotient-model.txt + quotient-reason.txt",
+    "sourcePacket": "foundation-primary-decimal-place.json",
+    "lesson": "math-primary-decimal-place-lesson.json",
+    "guide": "math-primary-decimal-place-guide.md",
+    "checkpoint": "authoring/231.txt + decimal-context-edited.txt + decimal-reason-edited.txt",
     "evidence": {
       "independentRecount": 12,
-      "manualItems": 4,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 9,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 12,
       "localeViews": 108,
-      "responseChecks": 123,
+      "responseChecks": 171,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "commonUnitCases": 22464,
-      "exactPositive": 2579,
-      "fractional": 18157,
-      "zeroDividend": 1728,
+      "digitPatterns": 10000,
+      "trailingZeros": 1000,
+      "changedBySwap": 9000,
+      "uniqueClueSolutions": 1,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -2894,7 +2982,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked common units, fixed reserves, rate recovery, joining restrictions and uniqueness under zero conditions. Bottles and recovering a tank volume duplicate worked examples and remain outside counts.",
+    "review": "Used thousandths of a unit to cross-check digits, changes under exchange, identical decimals and exact display limits. Checked all language fields, inclusion of boundaries and alternative explanations.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

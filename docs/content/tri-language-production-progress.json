@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1082,
+  "stagedNew": 1093,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2082,
-  "remainingDistinctQuestions": 497918,
-  "distinctTargetPercent": 0.4164,
+  "cumulativeOriginalCandidates": 2093,
+  "remainingDistinctQuestions": 497907,
+  "distinctTargetPercent": 0.4186,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1175,
-  "combinedAllThreeStructural": 1176,
+  "stagedAllThreeInternal": 1186,
+  "combinedAllThreeStructural": 1187,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1082,
+      "newWrittenAndInternallyChecked": 1093,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1183,
-      "combinedStructurallyComplete": 1181
+      "combinedWritten": 1194,
+      "combinedStructurallyComplete": 1192
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1082,
+      "newWrittenAndInternallyChecked": 1093,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1182,
-      "combinedStructurallyComplete": 1177
+      "combinedWritten": 1193,
+      "combinedStructurallyComplete": 1188
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1082,
+      "newWrittenAndInternallyChecked": 1093,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2076,
-      "combinedStructurallyComplete": 2076
+      "combinedWritten": 2087,
+      "combinedStructurallyComplete": 2087
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 997,
-      "cumulative": 1034
+      "stagedNew": 1008,
+      "cumulative": 1045
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 817,
-      "cumulative": 933
+      "stagedNew": 828,
+      "cumulative": 944
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 396,
-      "cumulative": 982
+      "stagedNew": 398,
+      "cumulative": 984
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 151,
-      "cumulative": 244
+      "stagedNew": 152,
+      "cumulative": 245
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 243,
-      "cumulative": 387
+      "stagedNew": 247,
+      "cumulative": 391
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 288,
-      "cumulative": 428
+      "stagedNew": 292,
+      "cumulative": 432
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 34377728,
-    "activePayloadBytes": 27973304,
-    "newPayloadBytes": 26920194,
+    "bytes": 34705408,
+    "activePayloadBytes": 28254507,
+    "newPayloadBytes": 27201397,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2046,6 +2046,16 @@
         "bytes": 2949
       },
       {
+        "file": "342.txt",
+        "sha256": "077408234d204372a06dc61d0951de37cccf1830fe793c722971ebab62532e36",
+        "bytes": 2424
+      },
+      {
+        "file": "343.txt",
+        "sha256": "ae5a06c0367d09df4e1a0a4e95306c39b782e8d6b243c1a4186ffe759ed29d97",
+        "bytes": 2755
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2196,6 +2206,16 @@
         "bytes": 10175
       },
       {
+        "file": "box-surface-comparisons.txt",
+        "sha256": "95d1405071ed6f805d6eedb4267d340fe9461126db750a3f4ccf67cd40a4c7a5",
+        "bytes": 10284
+      },
+      {
+        "file": "box-surface-faces.txt",
+        "sha256": "419ddeec78b997d4e0686c4bf237234f016fe330bff5920a667a214361366873",
+        "bytes": 19407
+      },
+      {
         "file": "box-surface-logic.txt",
         "sha256": "aeae099b4b616e766d1a40fbb9758b87f50281313a10037eafe07f7b32a47c9e",
         "bytes": 10283
@@ -2211,9 +2231,19 @@
         "bytes": 10073
       },
       {
+        "file": "box-volume-logic.txt",
+        "sha256": "bf857b21222d9d0f3effe8177ec972ec88ab26f1703d849829a169db513d589c",
+        "bytes": 10571
+      },
+      {
         "file": "box-volume-models.txt",
         "sha256": "d63404d2bad305d2e5ffd8dc0cd9ce0a89d1259bd3524f682a42005443174911",
         "bytes": 8795
+      },
+      {
+        "file": "box-volume-uses.txt",
+        "sha256": "e3a33f9d5a158ec18dd9e03d0d468fa4f48d6592ce9a684f520ba7e82c6a04ec",
+        "bytes": 9892
       },
       {
         "file": "circle-area-comparisons.txt",
@@ -2739,6 +2769,11 @@
         "file": "foundation-primary-box-parts.json",
         "sha256": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9",
         "bytes": 10245
+      },
+      {
+        "file": "foundation-primary-box-surface.json",
+        "sha256": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
+        "bytes": 10150
       },
       {
         "file": "foundation-primary-circle-area.json",
@@ -3429,6 +3464,16 @@
         "file": "math-primary-box-parts-lesson.json",
         "sha256": "80ca06f1ea24530e440e8b57470e0856c25700da82d2e86540931091530df4ef",
         "bytes": 4185
+      },
+      {
+        "file": "math-primary-box-surface-guide.md",
+        "sha256": "11f32402c67b637c16bfa56a66563218745ce46e719473917c59a6ca09540e9a",
+        "bytes": 2237
+      },
+      {
+        "file": "math-primary-box-surface-lesson.json",
+        "sha256": "9b697d26e90729dea566a390eb018fffcc0385b6fa969216e3ddfd66f665febc",
+        "bytes": 3973
       },
       {
         "file": "math-primary-circle-area-guide.md",
@@ -5059,30 +5104,45 @@
         "file": "triangle-sides-uses.txt",
         "sha256": "404fa4c0ceedfbe3b117cac617419943030e799d0a3cc4cb644bf982ae0ff997",
         "bytes": 8904
+      },
+      {
+        "file": "volume-units-logic.txt",
+        "sha256": "8306788a8fc239a49aa2e54ecd9f91f1fcb3ddde2e587783909ca19e2a35a3c3",
+        "bytes": 9387
+      },
+      {
+        "file": "volume-units-models.txt",
+        "sha256": "650baa52eabeb47b4fc910fa7c0ac96cea894d2e565f7324f2906c618a98a8a1",
+        "bytes": 9006
+      },
+      {
+        "file": "volume-units-uses.txt",
+        "sha256": "851f5b2b8dbaaa7106a07f2c06bd6b7e984fb927312e335f93d955fc86c9c4e1",
+        "bytes": 8511
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1175,
-      "questionAndGradingProjection": 1167,
+      "boundedRegistryAndPublicationRejection": 1186,
+      "questionAndGradingProjection": 1178,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 36206.4537,
-      "verifiedRssBytes": 355917824
+      "verifiedMs": 35324.2553,
+      "verifiedRssBytes": 384761856
     },
-    "checkpoint": "authoring/341.txt + 340.txt + circle-area-comparisons.txt + circle-area-symbols.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/343.txt + 342.txt + box-surface-comparisons.txt + box-surface-faces.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-circle-area@1",
+        "unit": "unit:foundation-primary-box-surface@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-circle-length@1"],
-        "disciplineCount": 1034,
-        "levelCount": 933,
+        "prerequisites": ["concept:foundation-primary-circle-area@1"],
+        "disciplineCount": 1045,
+        "levelCount": 944,
         "unitCount": 11
       }
     ],
@@ -5092,7 +5152,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-circle-area-lesson.json check. Use math-primary-circle-area-guide.md. Last 341. Next surface area of rectangular prisms."
+    "resume": "math-primary-box-surface-lesson.json check. Use math-primary-box-surface-guide.md. Last 343. Next rectangular prism volume."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -5112,13 +5172,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 305799,
-      "bytes": 17119884230,
+      "files": 306704,
+      "bytes": 17142293735,
       "linksSkipped": 3215,
-      "eFree": 2471900049408
+      "eFree": 2471875997696
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during parallelogram-area. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during box-surface. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -5133,11 +5193,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1039,
+    "privateSamples": 1050,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 9351,
-    "privateFeedbackLanguageRenderChecks": 9351,
-    "privateGradingResponseChecks": 13365,
+    "privateQuestionLanguageRenderChecks": 9450,
+    "privateFeedbackLanguageRenderChecks": 9450,
+    "privateGradingResponseChecks": 13470,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -5180,24 +5240,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T17:33:19.673Z",
+  "checkedAt": "2026-12-25T17:37:21.134Z",
   "gitCheckpoint": {
-    "commit": "bcc11d243fe2538ec424e6909a8d344b8b2bcf68",
-    "stagedNew": 1071,
+    "commit": "2e7c99f5a37d747e70f942e37c411e9fb89b8ccf",
+    "stagedNew": 1082,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 993,
+    "newOriginals": 1004,
     "existingCompletions": 20,
-    "distinctQuestions": 1013,
-    "lessonTranslations": 1024,
+    "distinctQuestions": 1024,
+    "lessonTranslations": 1036,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 200,
-    "distinctTranslatedRecordIds": 9636,
+    "acceptedReceipts": 202,
+    "distinctTranslatedRecordIds": 9744,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

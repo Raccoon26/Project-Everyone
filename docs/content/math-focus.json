@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-volume-units@1",
+  "activeUnit": "unit:foundation-primary-calendar@1",
   "activePhase": "primary",
-  "nextObjective": "Convert metric volume measures and distinguish cubic factors from linear and square factors.",
+  "nextObjective": "Use a calendar to count days, dates and weekdays across months and years.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7527,9 +7527,434 @@
         "recovery"
       ],
       "scopeNote": "Axis-aligned packing without overlaps. Comparing volumes alone cannot establish whether solids fit."
+    },
+    {
+      "unit": "unit:foundation-primary-volume-units@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-box-volume@1",
+      "objective": "learning-objective:foundation-primary-volume-units@1",
+      "concept": "concept:foundation-primary-volume-units@1",
+      "course": "course:foundation-primary-volume-units@1",
+      "draftReceipts": [
+        "c21a48990ce7aff4189f8eabfc0c3ec27fcd311fbe9a0e7a49344756a49a97aa",
+        "f5ea8d59b9d25b54a2c7b5c5995ef379f884c19311643e7ca4747d53b4f386ad"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-volume-units.json",
+      "lesson": "math-primary-volume-units-lesson.json",
+      "guide": "math-primary-volume-units-guide.md",
+      "checkpoint": "authoring/347.txt + 346.txt + volume-units-comparisons.txt + volume-units-cubes.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "unitCubeCases": 100,
+        "withinLimit": 51,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recounted cubic subdivisions, checked mixed lengths and area times thickness, distinguished rounding before and after addition, and checked inclusive limits in both units.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated cubic subdivisions and checked scaling in three directions.",
+        "Compared permissible loads, exact and rounded totals and thickness conversions."
+      ],
+      "practiceChecks": [
+        "Contrast one thin layer with an entire stack.",
+        "Compute a volume in two units from mixed lengths."
+      ],
+      "coverage": "Metric cubic measures, conversion, orders of magnitude, comparison and measurement limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Units describe a common volume. Convert before combining and round at the required stage."
+    },
+    {
+      "unit": "unit:foundation-primary-capacity@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-volume-units@1",
+      "objective": "learning-objective:foundation-primary-capacity@1",
+      "concept": "concept:foundation-primary-capacity@1",
+      "course": "course:foundation-primary-capacity@1",
+      "draftReceipts": [
+        "07c51c77541edf0a741de89dc19395dcfd4facd50ff8dfd810a766493827d370",
+        "39aa8ead76fc5d48c3739236e38c868c6eb6b2e5f1be40ecb0f82dc2ccb979c4"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-capacity.json",
+      "lesson": "math-primary-capacity-lesson.json",
+      "guide": "math-primary-capacity-guide.md",
+      "checkpoint": "authoring/349.txt + 348.txt + capacity-comparisons.txt + capacity-vessels.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "unitCubeCases": 1000,
+        "transfers": 4,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked water levels, graduated scales and internal dimensions against metric volume conversions. Traced pours and reversed transfers, including a fill line at fractional height.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared marked volumes and capacities with interior cubic dimensions and changing cross sections.",
+        "Replayed transfers and confirmed the fractional fill line by reversing the calculation."
+      ],
+      "practiceChecks": [
+        "Locate an intermediate mark on a measuring cup.",
+        "Determine whether a second container is needed."
+      ],
+      "coverage": "Capacity, milliliters, liters, partial filling, displacement, unmarked jugs and fractional fill levels.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Assume level containers, no losses unless stated and full immersion without absorption for displacement."
+    },
+    {
+      "unit": "unit:foundation-primary-metric-mass@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-capacity@1",
+      "objective": "learning-objective:foundation-primary-metric-mass@1",
+      "concept": "concept:foundation-primary-metric-mass@1",
+      "course": "course:foundation-primary-metric-mass@1",
+      "draftReceipts": [
+        "5bb6cff432a454f8eecfc3c185f581d6bb1bdb349dcc9c8637970758647a0f27",
+        "f0bcaeda41b3101c473b7dbbf66280db24f4110bce6a300d6db0fa824c11e74e"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 5,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-metric-mass.json",
+      "lesson": "math-primary-metric-mass-lesson.json",
+      "guide": "math-primary-metric-mass-guide.md",
+      "checkpoint": "authoring/351.txt + 350.txt + metric-mass-comparisons.txt + metric-mass-readings.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "regroupCases": 10000,
+        "uniquePairSolutions": 1,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked scale intervals, zeroing, measurement offsets, quantitative counterexamples separating volume and mass, and unique reconstruction of masses from pair totals.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked zeroing, units, and readings on both sides of a marked scale.",
+        "Confirmed unique positive pair reconstruction and tested the effects of a fixed positive scale offset."
+      ],
+      "practiceChecks": [
+        "Reset a scale with a bowl already on it.",
+        "Compare two masses with a target of one metric ton."
+      ],
+      "coverage": "Grams, kilograms, metric tons, scale marks, net and gross measurements, sums, differences and mass versus volume.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Mass is measured on correctly calibrated scales unless a specific error is given."
+    },
+    {
+      "unit": "unit:foundation-primary-clock@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-metric-mass@1",
+      "objective": "learning-objective:foundation-primary-clock@1",
+      "concept": "concept:foundation-primary-clock@1",
+      "course": "course:foundation-primary-clock@1",
+      "draftReceipts": [
+        "7574a6e089f09d31f962e1a90d0740f0059b3ac89943e1d6942b36409f1ee21a",
+        "3aba75e702dafc876471e7650b6a1e3cafbf8e06d03d8253757551fd7282bacf"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-clock.json",
+      "lesson": "math-primary-clock-lesson.json",
+      "guide": "math-primary-clock-guide.md",
+      "checkpoint": "authoring/353.txt + 352.txt + clock-comparisons.txt + clock-readings.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "dailyMinutes": 1440,
+        "dialPairs": 1440,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all minutes of a day for both hand positions, distinguished midnight from noon, reconstructed a rotated face and enumerated times compatible with a hidden digit.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared dial angles against digital readings for 1440 consecutive minute marks.",
+        "Enumerated possible readings with a hidden digit and checked choice keys around midnight."
+      ],
+      "practiceChecks": [
+        "Read small steps on a clock face.",
+        "Distinguish the same hand positions near noon and midnight."
+      ],
+      "coverage": "Hour, minute and second positions, rotating a diagram, 24-hour notation, partial times and date boundaries.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ordinary evenly marked clock with continuous movement of the hour hand and no time-zone changes."
+    },
+    {
+      "unit": "unit:foundation-primary-elapsed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-clock@1",
+      "objective": "learning-objective:foundation-primary-elapsed@1",
+      "concept": "concept:foundation-primary-elapsed@1",
+      "course": "course:foundation-primary-elapsed@1",
+      "draftReceipts": [
+        "cc81013b747419aff59fae5dd626d4e05ed84456d9249eb4f7227fab68b9d816",
+        "0e228e1ff4756bdcc106c351845028852d3c664ddb015984e129d9b89d81569b"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-elapsed.json",
+      "lesson": "math-primary-elapsed-lesson.json",
+      "guide": "math-primary-elapsed-guide.md",
+      "checkpoint": "authoring/355.txt + 354.txt + elapsed-offsets.txt + elapsed-durations.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "durationCases": 11520,
+        "unionMinutes": 110,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked durations across midnight, two clocks with different errors, overlapping sessions and gaps. Corrected inconsistent leading zero notation in a rejected draft and rechecked all three languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked missing start and finish times and overnight intervals by counting minutes.",
+        "Checked overlap, gaps between consecutive clips, two clocks with different errors and decimal hours."
+      ],
+      "practiceChecks": [
+        "Count to the next hour before continuing.",
+        "Express decimal hours in minutes."
+      ],
+      "coverage": "Duration, seconds, hours, schedules, crossing midnight, corrections, breaks and overlaps.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "One local time scale with no time-zone or daylight saving changes during any interval."
     }
   ],
-  "activeReason": "Building cubic units from smaller cubes gives conversions a geometric meaning.",
+  "activeReason": "Move from durations within a day to intervals whose lengths depend on the start date.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7623,22 +8048,27 @@
     "unit:foundation-primary-circle-area@1": "c75cd5ad696a56197587f2d3f9c4604034a9c7daee25fa4f5fc5f55c13bc65a1",
     "unit:foundation-primary-box-surface@1": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
     "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
-    "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8"
+    "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8",
+    "unit:foundation-primary-capacity@1": "76c32648c24c0c550a4681edc08ad3e2764b34efada5f2b796bed25ce5b7e1a5",
+    "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a",
+    "unit:foundation-primary-clock@1": "6efb8a8148799f16ce6cc7608a88b6f0a1a5c813d37a49777b80e896b1682f82",
+    "unit:foundation-primary-elapsed@1": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446",
+    "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28"
   },
-  "pendingAfter": "Connect cubic units with container capacity in liters and milliliters.",
+  "pendingAfter": "Organize a collection into categories and count observations with a tally and frequency table.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-volume-units@1",
+    "unit": "unit:foundation-primary-calendar@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-box-volume@1",
-    "objective": "learning-objective:foundation-primary-volume-units@1",
-    "concept": "concept:foundation-primary-volume-units@1",
-    "course": "course:foundation-primary-volume-units@1",
+    "prerequisite": "concept:foundation-primary-elapsed@1",
+    "objective": "learning-objective:foundation-primary-calendar@1",
+    "concept": "concept:foundation-primary-calendar@1",
+    "course": "course:foundation-primary-calendar@1",
     "draftReceipts": [
-      "c21a48990ce7aff4189f8eabfc0c3ec27fcd311fbe9a0e7a49344756a49a97aa",
-      "f5ea8d59b9d25b54a2c7b5c5995ef379f884c19311643e7ca4747d53b4f386ad"
+      "be9f8ee6dbd4bc855bbcbfb2b3f670764169d60fec115e792b44a2b7e190818d",
+      "979659f291f6d7d3f0427bd900d780b6d1b06723e82fdfdf56d3478c991d3e43"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7661,10 +8091,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-volume-units.json",
-    "lesson": "math-primary-volume-units-lesson.json",
-    "guide": "math-primary-volume-units-guide.md",
-    "checkpoint": "authoring/347.txt + 346.txt + volume-units-comparisons.txt + volume-units-cubes.txt",
+    "sourcePacket": "foundation-primary-calendar.json",
+    "lesson": "math-primary-calendar-lesson.json",
+    "guide": "math-primary-calendar-guide.md",
+    "checkpoint": "authoring/357.txt + 356.txt + calendar-comparisons.txt + calendar-days.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -7674,8 +8104,9 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "unitCubeCases": 100,
-      "withinLimit": 51,
+      "calendarYears": 400,
+      "leaps": 97,
+      "longMonths": 2800,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7684,7 +8115,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recounted cubic subdivisions, checked mixed lengths and area times thickness, distinguished rounding before and after addition, and checked inclusive limits in both units.",
+    "review": "Matched the Gregorian rule against 400 calendar years, enumerated Friday patterns, checked date boundaries across a new year and avoided double-counting closed days.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

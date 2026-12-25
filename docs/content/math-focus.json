@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-pair-lists@1",
+  "activeUnit": "unit:foundation-primary-story-model@1",
   "activePhase": "primary",
-  "nextObjective": "List pairs once each, distinguish roles and order, and check when counting can be used to find probabilities.",
+  "nextObjective": "Represent a multi-step story, name each part and check an answer against the original facts.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9408,9 +9408,95 @@
         "recovery"
       ],
       "scopeNote": "Assume a stable mechanism when forecasting. Empty or selectively recorded trials cannot give the required frequency."
+    },
+    {
+      "unit": "unit:foundation-primary-pair-lists@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-trial-frequency@1",
+      "objective": "learning-objective:foundation-primary-pair-lists@1",
+      "concept": "concept:foundation-primary-pair-lists@1",
+      "course": "course:foundation-primary-pair-lists@1",
+      "draftReceipts": [
+        "93e3dcf56eb415534d63e9982a01be4f1e77f6ecd33be50d78f3db5190beec1b"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-pair-lists.json",
+      "lesson": "math-primary-pair-lists-lesson.json",
+      "guide": "math-primary-pair-lists-guide.md",
+      "checkpoint": "authoring/pair-lists-roles.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 102,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "outcomePairs": 16,
+        "winsByRule": [10, 8, 6, 8],
+        "validBusPairs": 8,
+        "companionLayoutChecks": 18,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Enumerated role assignments, ordered outcomes, route combinations and all twelve timetable pairs including minimum durations. Corrected two Korean particles and the preliminary bus total before staging. Checked the trilingual private chance-table companion in three engines, six layouts per engine, no remote requests.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Listed all ordered choices, distinguished identical role-free outcomes from role assignments and checked all sixteen spinner pairs.",
+        "Checked bus pairs at the inclusive time boundary and the three-language companion across 18 browser layouts."
+      ],
+      "practiceChecks": [
+        "Recount available names by animal rather than color.",
+        "Remove two choices from the original table."
+      ],
+      "coverage": "Pair listing, order, conditions and comparing fair game rules.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Pair counts alone do not guarantee equal probability."
     }
   ],
-  "activeReason": "Extend single observations to two-stage choices with explicit rules.",
+  "activeReason": "After organizing cases in tables, use drawings and tables to distinguish relevant quantities, what changes and what stays fixed.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9526,60 +9612,58 @@
     "unit:foundation-primary-chance-words@1": "7da98a92b286c245d6adb64ed63567f08d650c34b24fc9d4b6ddaac86723bf91",
     "unit:foundation-primary-equal-outcomes@1": "f8ee50af97d76737444a767d5436356707a189455c66b75c6019f024c9aec21c",
     "unit:foundation-primary-trial-frequency@1": "8cf59d0a5cbab00fb169f0fffb6e384f7ebe4d229f9ec1a2d0d028556696405c",
-    "unit:foundation-primary-pair-lists@1": "f6c917f5ecac9451a9b63d7e287e12facaa00a1eeeb17fd8b287f94ee7e97b17"
+    "unit:foundation-primary-pair-lists@1": "f6c917f5ecac9451a9b63d7e287e12facaa00a1eeeb17fd8b287f94ee7e97b17",
+    "unit:foundation-primary-story-model@1": "82bcd013f942496e2f41ccb9e23fd9dc9e922e850bfeed62e874e6e2d62fc1fa"
   },
-  "pendingAfter": "Translate multi-step written problems into representations and check the meaning of each operation.",
+  "pendingAfter": "Make decisions from estimates by testing lower and upper limits.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-pair-lists@1",
+    "unit": "unit:foundation-primary-story-model@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-trial-frequency@1",
-    "objective": "learning-objective:foundation-primary-pair-lists@1",
-    "concept": "concept:foundation-primary-pair-lists@1",
-    "course": "course:foundation-primary-pair-lists@1",
+    "prerequisite": "concept:foundation-primary-pair-lists@1",
+    "objective": "learning-objective:foundation-primary-story-model@1",
+    "concept": "concept:foundation-primary-story-model@1",
+    "course": "course:foundation-primary-story-model@1",
     "draftReceipts": [
-      "93e3dcf56eb415534d63e9982a01be4f1e77f6ecd33be50d78f3db5190beec1b"
+      "c559f1c95c6c0a543edfdf1a275bda4fba3f4566320b9779a5fa6cf887700106"
     ],
-    "recordsAdded": 158,
-    "newDrafts": 10,
+    "recordsAdded": 174,
+    "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 1,
-        "standard": 4
+        "advanced": 6,
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 4,
-        "proof": 3
+        "numeric": 3,
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-pair-lists.json",
-    "lesson": "math-primary-pair-lists-lesson.json",
-    "guide": "math-primary-pair-lists-guide.md",
-    "checkpoint": "authoring/pair-lists-roles.txt",
+    "sourcePacket": "foundation-primary-story-model.json",
+    "lesson": "math-primary-story-model-lesson.json",
+    "guide": "math-primary-story-model-guide.md",
+    "checkpoint": "authoring/story-model-models-and-claims.txt",
     "evidence": {
-      "independentRecount": 10,
-      "manualItems": 3,
+      "independentRecount": 11,
+      "manualItems": 4,
       "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 10,
-      "localeViews": 90,
-      "responseChecks": 102,
+      "distinctRendered": 11,
+      "localeViews": 99,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "outcomePairs": 16,
-      "winsByRule": [10, 8, 6, 8],
-      "validBusPairs": 8,
-      "companionLayoutChecks": 18,
+      "transferCountsChecked": 47,
+      "wheelTotals": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9588,7 +9672,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Enumerated role assignments, ordered outcomes, route combinations and all twelve timetable pairs including minimum durations. Corrected two Korean particles and the preliminary bus total before staging. Checked the trilingual private chance-table companion in three engines, six layouts per engine, no remote requests.",
+    "review": "Checked the changing totals and units in the lesson, equal shares, time and length constraints, seat-report corrections, all positive splits of the bike count and all possible transfers of marbles. Accepted multiple valid stories as formative work only.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

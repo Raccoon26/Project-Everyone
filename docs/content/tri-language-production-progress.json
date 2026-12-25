@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 484,
+  "stagedNew": 496,
   "stagedExistingCompleted": 92,
-  "cumulativeOriginalCandidates": 1484,
-  "remainingDistinctQuestions": 498516,
-  "distinctTargetPercent": 0.2968,
+  "cumulativeOriginalCandidates": 1496,
+  "remainingDistinctQuestions": 498504,
+  "distinctTargetPercent": 0.2992,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 576,
-  "combinedAllThreeStructural": 577,
+  "stagedAllThreeInternal": 588,
+  "combinedAllThreeStructural": 589,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 484,
+      "newWrittenAndInternallyChecked": 496,
       "existingNewLanguageWritten": 89,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 584,
-      "combinedStructurallyComplete": 582
+      "combinedWritten": 596,
+      "combinedStructurallyComplete": 594
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 484,
+      "newWrittenAndInternallyChecked": 496,
       "existingNewLanguageWritten": 76,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 583,
-      "combinedStructurallyComplete": 578
+      "combinedWritten": 595,
+      "combinedStructurallyComplete": 590
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 484,
+      "newWrittenAndInternallyChecked": 496,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 1478,
-      "combinedStructurallyComplete": 1478
+      "combinedWritten": 1490,
+      "combinedStructurallyComplete": 1490
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 399,
-      "cumulative": 436
+      "stagedNew": 411,
+      "cumulative": 448
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 219,
-      "cumulative": 335
+      "stagedNew": 231,
+      "cumulative": 347
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 240,
-      "cumulative": 826
+      "stagedNew": 244,
+      "cumulative": 830
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 57,
-      "cumulative": 150
+      "stagedNew": 58,
+      "cumulative": 151
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 105,
-      "cumulative": 249
+      "stagedNew": 108,
+      "cumulative": 252
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 78,
-      "cumulative": 218
+      "stagedNew": 82,
+      "cumulative": 222
     },
     "symbolic": {
       "registered": 0,
@@ -291,13 +291,17 @@
     {
       "id": "question:tri-fraction-mixed-unit",
       "reason": "This asks for exactly the whole-to-unit exchange already demonstrated by the teacher example. Keep optional practice but exclude from independent stock."
+    },
+    {
+      "id": "question:tri-measure-frac-recover",
+      "reason": "Retain privately for practice. The inverse tank problem in the teacher guide tests the same reconstruction and a fractional observed volume alone does not justify separate credit."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 17072128,
-    "activePayloadBytes": 12589650,
-    "newPayloadBytes": 11547497,
+    "bytes": 17412096,
+    "activePayloadBytes": 12889460,
+    "newPayloadBytes": 11847307,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1440,6 +1444,16 @@
         "bytes": 3193
       },
       {
+        "file": "227.txt",
+        "sha256": "9f2f260d610946606609ab0820cf39916c849797c027d0f3b8ee1587d5cef26e",
+        "bytes": 4670
+      },
+      {
+        "file": "228.txt",
+        "sha256": "2602c2cc91d537914db8e1c1821de113240d86f61e0233410880f23df6c0f4ec",
+        "bytes": 4782
+      },
+      {
         "file": "complement-only-218.txt",
         "sha256": "19d37609d04083c6feae271778375234c09c7802eddf249590965e8d3ef5a37d",
         "bytes": 1666
@@ -1648,6 +1662,11 @@
         "file": "foundation-primary-fraction-product.json",
         "sha256": "5904c894c73825f45c3fc0e22d2cd1ac15eef1a5ae78d01e259a06e61397f46b",
         "bytes": 10068
+      },
+      {
+        "file": "foundation-primary-fraction-quotient.json",
+        "sha256": "e3a041e8a807f594b604adfcf9754c58b907359860dddb91f691d3d1ae995e3e",
+        "bytes": 10270
       },
       {
         "file": "foundation-primary-fraction-whole.json",
@@ -1958,6 +1977,16 @@
         "file": "math-primary-fraction-product-lesson.json",
         "sha256": "24d9ebe953fc217922ab0f59899d8e66862149f99539f9bb33e43b41eb9c5831",
         "bytes": 4263
+      },
+      {
+        "file": "math-primary-fraction-quotient-guide.md",
+        "sha256": "23ca0bea60c95143fec45e984ea972ab5a3dc3d460f3b8fc2498473bc31fc15d",
+        "bytes": 3914
+      },
+      {
+        "file": "math-primary-fraction-quotient-lesson.json",
+        "sha256": "65a1cfa287b097a8bb4abe440db207de2dbb5706164431bbd69c3cc94e759f1a",
+        "bytes": 4250
       },
       {
         "file": "math-primary-fraction-whole-guide.md",
@@ -2280,6 +2309,31 @@
         "bytes": 2829
       },
       {
+        "file": "quotient-logic.txt",
+        "sha256": "e95464a6c12c7ae1e259b317c7b76fbe0cf1a723cd5ce7d39b4ecae65dce8760",
+        "bytes": 7128
+      },
+      {
+        "file": "quotient-measure.txt",
+        "sha256": "7e0d807a26cb24c775fba44f11ce6537811c9becf2c2b34f2f38dca678c0509c",
+        "bytes": 7683
+      },
+      {
+        "file": "quotient-model.txt",
+        "sha256": "e71e8b4a37670dde481d663c31412da4221376c46849e5c07f80d27a7eaabdb2",
+        "bytes": 4979
+      },
+      {
+        "file": "quotient-reason.txt",
+        "sha256": "24e612e6eb1ea72fb89ce748908ffd9cc5d3d65f3c7c6429ed00cc2c26b1e49b",
+        "bytes": 5684
+      },
+      {
+        "file": "quotient-selected.txt",
+        "sha256": "ad8ce0dc3d261d36c8878ad6f4b9e331d3270da2ed891bb343af04ba6bd98f9f",
+        "bytes": 11637
+      },
+      {
         "file": "scaling-explanation.md",
         "sha256": "2d16d9e656e9ff3dac5280c2f4d0f452985d29d0381620b03eef851adb7e767a",
         "bytes": 3952
@@ -2291,27 +2345,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 576,
-      "questionAndGradingProjection": 568,
+      "boundedRegistryAndPublicationRejection": 588,
+      "questionAndGradingProjection": 580,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 12112.9077,
-      "verifiedRssBytes": 498348032
+      "verifiedMs": 11808.8015,
+      "verifiedRssBytes": 447111168
     },
-    "checkpoint": "authoring/226.txt + authoring/quality-correction-038.txt + authoring/scaling-extension-a.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/228.txt (splice only) + quotient-selected.txt + quotient-model.txt + quotient-reason.txt + authoring/completions-019.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-fraction-product@1",
+        "unit": "unit:foundation-primary-fraction-quotient@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-fraction-collection@1"],
-        "disciplineCount": 436,
-        "levelCount": 335,
+        "prerequisites": ["concept:foundation-primary-fraction-product@1"],
+        "disciplineCount": 448,
+        "levelCount": 347,
         "unitCount": 12
       }
     ],
@@ -2320,7 +2374,7 @@
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
     ],
-    "resume": "math-primary-fraction-product-lesson.json check. Read scaling-explanation.md and math-primary-fraction-product-guide.md. Last 226 with 038 and scaling-extension-a. Next fraction division."
+    "resume": "math-primary-fraction-quotient-lesson.json check. Read math-primary-fraction-quotient-guide.md. Last 228. Exclude recover and the practice bottle task. Next place value and tenths."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -2346,7 +2400,7 @@
       "eFree": 2472106856448
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Project files during fractional scaling, excluding directory and file links. No system-wide monitoring."
+    "note": "Recursive project measurement during scaling. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -2361,11 +2415,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 437,
+    "privateSamples": 449,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 3933,
-    "privateFeedbackLanguageRenderChecks": 3933,
-    "privateGradingResponseChecks": 5736,
+    "privateQuestionLanguageRenderChecks": 4041,
+    "privateFeedbackLanguageRenderChecks": 4041,
+    "privateGradingResponseChecks": 5859,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -2387,22 +2441,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T12:43:02.475Z",
+  "checkedAt": "2026-12-25T12:50:03.979Z",
   "gitCheckpoint": {
-    "commit": "646853a8598dea6cdfc0b15a578ac8b00172daee",
-    "stagedNew": 472,
+    "commit": "46842c2716c0e41c08f591a895a7835832b4ab0e",
+    "stagedNew": 484,
     "stagedExistingCompleted": 92
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 395,
+    "newOriginals": 407,
     "existingCompletions": 20,
-    "distinctQuestions": 415,
-    "lessonTranslations": 388,
+    "distinctQuestions": 427,
+    "lessonTranslations": 400,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 94,
-    "distinctTranslatedRecordIds": 3796,
+    "acceptedReceipts": 96,
+    "distinctTranslatedRecordIds": 3912,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

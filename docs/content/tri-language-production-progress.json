@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 809,
+  "stagedNew": 818,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1809,
-  "remainingDistinctQuestions": 498191,
-  "distinctTargetPercent": 0.3618,
+  "cumulativeOriginalCandidates": 1818,
+  "remainingDistinctQuestions": 498182,
+  "distinctTargetPercent": 0.3636,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 902,
-  "combinedAllThreeStructural": 903,
+  "stagedAllThreeInternal": 911,
+  "combinedAllThreeStructural": 912,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 809,
+      "newWrittenAndInternallyChecked": 818,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 910,
-      "combinedStructurallyComplete": 908
+      "combinedWritten": 919,
+      "combinedStructurallyComplete": 917
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 809,
+      "newWrittenAndInternallyChecked": 818,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 909,
-      "combinedStructurallyComplete": 904
+      "combinedWritten": 918,
+      "combinedStructurallyComplete": 913
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 809,
+      "newWrittenAndInternallyChecked": 818,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1803,
-      "combinedStructurallyComplete": 1803
+      "combinedWritten": 1812,
+      "combinedStructurallyComplete": 1812
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 724,
-      "cumulative": 761
+      "stagedNew": 733,
+      "cumulative": 770
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 544,
-      "cumulative": 660
+      "stagedNew": 553,
+      "cumulative": 669
     },
     "3": {
       "registered": 147,
@@ -226,8 +226,8 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 337,
-      "cumulative": 923
+      "stagedNew": 339,
+      "cumulative": 925
     },
     "multiple": {
       "registered": 93,
@@ -236,8 +236,8 @@
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 163,
-      "cumulative": 307
+      "stagedNew": 166,
+      "cumulative": 310
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 190,
-      "cumulative": 330
+      "stagedNew": 194,
+      "cumulative": 334
     },
     "symbolic": {
       "registered": 0,
@@ -299,13 +299,21 @@
     {
       "id": "question:tri-common-factor-reduce",
       "reason": "Same core decision and equivalent intermediate distractors as an earlier fraction task. Keep this as extra practice outside distinct counts."
+    },
+    {
+      "id": "question:tri-polygons-corner",
+      "reason": "Equivalent to question:tri-shape-one-cut@1. Varying the two interior cut points preserves the same side-count argument. Retain for practice only."
+    },
+    {
+      "id": "question:tri-polygons-mark",
+      "reason": "Equivalent to question:tri-shape-collinear-bead@1. The unchanged direction at an interior mark is the same deciding test. Retain as a practice variant."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 26529792,
-    "activePayloadBytes": 20913177,
-    "newPayloadBytes": 19860067,
+    "bytes": 26841088,
+    "activePayloadBytes": 21152791,
+    "newPayloadBytes": 20099681,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1783,6 +1791,16 @@
         "bytes": 3654
       },
       {
+        "file": "292.txt",
+        "sha256": "7a3fc44e906c6edf3798f33b08c2659c53eddf01593273b56206e4421ff4b029",
+        "bytes": 2171
+      },
+      {
+        "file": "293.txt",
+        "sha256": "5a00a66877e79ac00410cfa1516d798e8b2d3eac4ab640554cbedcf3646f7073",
+        "bytes": 3260
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2411,6 +2429,11 @@
         "file": "foundation-primary-take-apart.json",
         "sha256": "f8d8b10142aa69ffa075ebfa477fccb1897bdbabb28d8efa5fe03bb77433ebf9",
         "bytes": 10388
+      },
+      {
+        "file": "foundation-primary-triangle-angles.json",
+        "sha256": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d",
+        "bytes": 10666
       },
       {
         "file": "foundation-primary-triangle-sides.json",
@@ -3088,6 +3111,16 @@
         "bytes": 4562
       },
       {
+        "file": "math-primary-triangle-angles-guide.md",
+        "sha256": "6b79fe6d9e41968d050257f26db6c0bf1d5fca5d4219f6a5022310b372b12167",
+        "bytes": 4563
+      },
+      {
+        "file": "math-primary-triangle-angles-lesson.json",
+        "sha256": "b40a6c4b63fbaa9c03a5e427b3af59dcb37436de51c98fc6de48fd8c1d1e7c74",
+        "bytes": 4845
+      },
+      {
         "file": "math-primary-triangle-sides-guide.md",
         "sha256": "4858d5ea462c7d33812003e7167fdf4a5b42c4e1bbe0693ea7c3324300d100d7",
         "bytes": 4478
@@ -3743,6 +3776,16 @@
         "bytes": 6603
       },
       {
+        "file": "triangle-angles-bases.txt",
+        "sha256": "6315e48623a62cf7466120e9a7d0f0bf222f59195eaca2f3e4182e5be341535f",
+        "bytes": 8705
+      },
+      {
+        "file": "triangle-angles-interior.txt",
+        "sha256": "5ded32e9ce97d455bab06d0ac5543dfeb96d212a9093d71e4222a2a9a5eb39b1",
+        "bytes": 18080
+      },
+      {
         "file": "triangle-angles-logic.txt",
         "sha256": "f09193a038229d6427cd17d228584e7a888ae2fae9e604bcdcd53036e6af05d9",
         "bytes": 8704
@@ -3784,27 +3827,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 902,
-      "questionAndGradingProjection": 894,
+      "boundedRegistryAndPublicationRejection": 911,
+      "questionAndGradingProjection": 903,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 22376.608600000003,
-      "verifiedRssBytes": 434790400
+      "verifiedMs": 25052.0205,
+      "verifiedRssBytes": 440737792
     },
-    "checkpoint": "authoring/291.txt + 290.txt + triangle-sides-labels.txt + triangle-sides-lengths.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-triangle-sides@1",
+        "unit": "unit:foundation-primary-triangle-angles@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-polygons@1"],
-        "disciplineCount": 761,
-        "levelCount": 660,
+        "prerequisites": ["concept:foundation-primary-triangle-sides@1"],
+        "disciplineCount": 770,
+        "levelCount": 669,
         "unitCount": 11
       }
     ],
@@ -3814,7 +3857,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-triangle-sides-lesson.json check. Use math-primary-triangle-sides-guide.md. Last 291. Next interior angles of triangles."
+    "resume": "math-primary-triangle-angles-lesson.json check. Use math-primary-triangle-angles-guide.md. Last 293. Next quadrilaterals."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -3855,11 +3898,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 764,
+    "privateSamples": 775,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 6876,
-    "privateFeedbackLanguageRenderChecks": 6876,
-    "privateGradingResponseChecks": 10206,
+    "privateQuestionLanguageRenderChecks": 6975,
+    "privateFeedbackLanguageRenderChecks": 6975,
+    "privateGradingResponseChecks": 10317,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -3869,6 +3912,13 @@
     "publicBuildHtml": 287,
     "publicBuildFiles": 343,
     "publicBuildLinks": 25366,
+    "retainedPracticeChecks": {
+      "includedInMeasurementCounts": true,
+      "excludedFromDistinct": true,
+      "questions": 2,
+      "localeViews": 18,
+      "gradingChecks": 57
+    },
     "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
     "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts.",
     "legacyPercentage": [
@@ -3895,22 +3945,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T15:36:37.997Z",
+  "checkedAt": "2026-12-25T15:44:21.675Z",
   "gitCheckpoint": {
-    "commit": "f3abb7927f70fb04de934318425c1331996f8e5c",
-    "stagedNew": 798,
+    "commit": "29a691c36b920ef408e021054910632e455e8850",
+    "stagedNew": 809,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 720,
+    "retainedPracticeVariants": 2,
+    "retainedPracticeTranslationIds": 16,
+    "newOriginals": 729,
     "existingCompletions": 20,
-    "distinctQuestions": 740,
-    "lessonTranslations": 724,
+    "distinctQuestions": 749,
+    "lessonTranslations": 736,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 150,
-    "distinctTranslatedRecordIds": 6956,
+    "acceptedReceipts": 152,
+    "distinctTranslatedRecordIds": 7048,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

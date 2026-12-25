@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-triangle-sides@1",
+  "activeUnit": "unit:foundation-primary-triangle-angles@1",
   "activePhase": "primary",
-  "nextObjective": "Test possible side lengths and use equal sides, a base and perimeter to classify or reconstruct a triangle.",
+  "nextObjective": "Connect the interior angle sum with classification, equal base angles and adjacent exterior angles.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5055,18 +5055,18 @@
         "569a59d3e8ebed11cb0b0716eee49510769e539d4b37177d43758f717482c531"
       ],
       "recordsAdded": 187,
-      "newDrafts": 12,
+      "newDrafts": 10,
       "existingCompletions": 0,
       "locales": ["ko", "ja", "en"],
       "distribution": {
         "difficulty": {
           "advanced": 3,
-          "introductory": 3,
-          "standard": 6
+          "introductory": 2,
+          "standard": 5
         },
         "type": {
-          "choice": 3,
-          "multiple": 3,
+          "choice": 2,
+          "multiple": 2,
           "numeric": 2,
           "proof": 4
         }
@@ -5080,13 +5080,13 @@
       "guide": "math-primary-polygons-guide.md",
       "checkpoint": "authoring/289.txt + 288.txt + 287.txt + polygons-diagonals.txt + polygons-outlines.txt",
       "evidence": {
-        "independentRecount": 12,
+        "independentRecount": 10,
         "manualItems": 4,
-        "objectiveItems": 8,
+        "objectiveItems": 6,
         "engines": ["Chromium", "Firefox", "WebKit"],
-        "distinctRendered": 12,
-        "localeViews": 108,
-        "responseChecks": 195,
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 138,
         "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
         "diagonalOrders": 48,
         "notchPositions": 200,
@@ -5123,10 +5123,110 @@
         "gradingAndRendering",
         "recovery"
       ],
-      "scopeNote": "No self-intersection. Collinear markings do not count as corners. Exterior diagonals remain diagonals."
+      "scopeNote": "No self-intersection. Collinear markings do not count as corners. Exterior diagonals remain diagonals.",
+      "retainedPractice": {
+        "ids": [
+          "question:tri-polygons-mark@1",
+          "question:tri-polygons-corner@1"
+        ],
+        "sourceObjectives": [
+          "question:tri-shape-collinear-bead@1",
+          "question:tri-shape-one-cut@1"
+        ],
+        "localeViews": 18,
+        "gradingChecks": 57,
+        "records": 26,
+        "partOfRecordsAdded": true,
+        "reason": "Earlier foundation tasks already cover both approaches. Keep the drafts and tests while excluding these practice variants from original counts."
+      }
+    },
+    {
+      "unit": "unit:foundation-primary-triangle-sides@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-polygons@1",
+      "objective": "learning-objective:foundation-primary-triangle-sides@1",
+      "concept": "concept:foundation-primary-triangle-sides@1",
+      "course": "course:foundation-primary-triangle-sides@1",
+      "draftReceipts": [
+        "fe2bc0df0e17196f52ade7868b3bcca5cf702d470510042e05943502b84483e4",
+        "40a263ffcb0f8b7a24b481e198ffe6be9eb26c85d1201d2b7fdf2499999aed28"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-triangle-sides.json",
+      "lesson": "math-primary-triangle-sides-lesson.json",
+      "guide": "math-primary-triangle-sides-guide.md",
+      "checkpoint": "authoring/291.txt + 290.txt + triangle-sides-labels.txt + triangle-sides-lengths.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "sideTriples": 4960,
+        "degenerateCases": 225,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared a positive-area test with strict side inequalities over all sorted integer triples through 30. Checked the equality boundary and cases where rounding erases a millimeter. Isosceles includes equilateral.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Direct checks of 4,960 length triples against a second area-based criterion included the exact straight-line boundary.",
+        "Tested inclusion conventions and unknown lengths. Compared exact millimeters with rounded centimeters."
+      ],
+      "practiceChecks": [
+        "Compare the gap between free ends of rods with both limiting positions.",
+        "Use two perimeter-matched examples to test uniqueness."
+      ],
+      "coverage": "Side conditions, perimeter, equal sides, naming, upper bounds and conversion without premature rounding.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive lengths, plane triangles with nonzero area. At least two equal sides qualify as isosceles."
     }
   ],
-  "activeReason": "Use the smallest polygon to investigate which lengths close and how classifications overlap.",
+  "activeReason": "Build on triangles defined by sides, neighboring angles on a line, and polygon diagonals.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5192,22 +5292,23 @@
     "unit:foundation-primary-angle-sums@1": "7a97f94f265dc342fabcabde760d44466d10b6e9e06f2c12542eab85aaf209fc",
     "unit:foundation-primary-perpendicular-parallel@1": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98",
     "unit:foundation-primary-polygons@1": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab",
-    "unit:foundation-primary-triangle-sides@1": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa"
+    "unit:foundation-primary-triangle-sides@1": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa",
+    "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d"
   },
-  "pendingAfter": "Classify triangles by angles and relate the angle sum to unknown measures.",
+  "pendingAfter": "Use triangles to explain quadrilateral angles and classify four-sided shapes.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-triangle-sides@1",
+    "unit": "unit:foundation-primary-triangle-angles@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-polygons@1",
-    "objective": "learning-objective:foundation-primary-triangle-sides@1",
-    "concept": "concept:foundation-primary-triangle-sides@1",
-    "course": "course:foundation-primary-triangle-sides@1",
+    "prerequisite": "concept:foundation-primary-triangle-sides@1",
+    "objective": "learning-objective:foundation-primary-triangle-angles@1",
+    "concept": "concept:foundation-primary-triangle-angles@1",
+    "course": "course:foundation-primary-triangle-angles@1",
     "draftReceipts": [
-      "fe2bc0df0e17196f52ade7868b3bcca5cf702d470510042e05943502b84483e4",
-      "40a263ffcb0f8b7a24b481e198ffe6be9eb26c85d1201d2b7fdf2499999aed28"
+      "bdc7a7f5ed0536b6389060f158b0284369a66e3ced75ca7563dbfaa4d823ecaf",
+      "c06c594ddf7a91c6733795b8e023702f188569cb408586cd369f8955d45c4f3f"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5221,8 +5322,8 @@
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
-        "numeric": 2,
+        "multiple": 1,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -5230,10 +5331,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-triangle-sides.json",
-    "lesson": "math-primary-triangle-sides-lesson.json",
-    "guide": "math-primary-triangle-sides-guide.md",
-    "checkpoint": "authoring/291.txt + 290.txt + triangle-sides-labels.txt + triangle-sides-lengths.txt",
+    "sourcePacket": "foundation-primary-triangle-angles.json",
+    "lesson": "math-primary-triangle-angles-lesson.json",
+    "guide": "math-primary-triangle-angles-guide.md",
+    "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5241,10 +5342,11 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "sideTriples": 4960,
-      "degenerateCases": 225,
+      "orderedAngleTriples": 15931,
+      "minimumAcute": 2,
+      "largestMinimum": 60,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5253,7 +5355,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared a positive-area test with strict side inequalities over all sorted integer triples through 30. Checked the equality boundary and cases where rounding erases a millimeter. Isosceles includes equilateral.",
+    "review": "Verified angle sums and exact endpoints over 15,931 positive integer triples. Distinguished interior from exterior angles. Cross-unit review removed two earlier polygon variants from distinct counts without deleting drafts.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

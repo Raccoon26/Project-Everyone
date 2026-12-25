@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-pie-chart@1",
+  "activeUnit": "unit:foundation-primary-strip-chart@1",
   "activePhase": "primary",
-  "nextObjective": "Interpret and construct circle sectors representing fractions of a single total.",
+  "nextObjective": "Represent an entire group on a percent strip, read segment boundaries and compare groups.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8468,9 +8468,103 @@
         "recovery"
       ],
       "scopeNote": "Joined observations do not establish what happened at unmeasured times or beyond the last point."
+    },
+    {
+      "unit": "unit:foundation-primary-pie-chart@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-line-graph@1",
+      "objective": "learning-objective:foundation-primary-pie-chart@1",
+      "concept": "concept:foundation-primary-pie-chart@1",
+      "course": "course:foundation-primary-pie-chart@1",
+      "draftReceipts": [
+        "04250c53bae838b10df5b80761129a75ef741da321a3668a14996878aeaa5214",
+        "9adda7a44a812ffb372711a3963896ab463197426e09f8cc9e6d3705c1a5348e"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-pie-chart.json",
+      "lesson": "math-primary-pie-chart-lesson.json",
+      "guide": "math-primary-pie-chart-guide.md",
+      "checkpoint": "authoring/369.txt + 368.txt + pie-chart-comparisons.txt + pie-chart-angles.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "possibleSplits": 16,
+        "companionChecks": {
+          "localFile": "pie-chart-graph-reading-companion-check-v1.json",
+          "sha256": "db0cb2af5d3bb328e8569eb9d39f977e9891a1f921434b93a7278a2969f7a67c",
+          "trials": 36,
+          "documents": [
+            "pie-chart-companion.html",
+            "graph-reading-companion.html"
+          ],
+          "outsideQuestionCounts": true
+        },
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked sectors, combined shares, rounding and exact vote increments. Verified two separate local chart companions across three browsers and six display settings each. No extra problem count.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked angles, whole numbers of people and rounding against exact fractions of a full turn.",
+        "Matched text tables and labels to two private chart guides across three engine families."
+      ],
+      "practiceChecks": [
+        "Combine two sector angles and times.",
+        "Reassign five minutes while preserving the whole."
+      ],
+      "coverage": "Interpreting and constructing pie charts, choosing the correct whole, redrawing when quantities change.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Each observation belongs to one category. A chart of votes can have a different base from a chart of voters."
     }
   ],
-  "activeReason": "Uses a different representation where the relationship to the whole matters more than time order.",
+  "activeReason": "Extend equivalent fractions and percentages from circle sectors to aligned straight scales.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8575,22 +8669,23 @@
     "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c",
     "unit:foundation-primary-bar-scale@1": "aee080c0c2171cb7deb4a200674be86a4d30d0f2622c07515e02b1912dd56c56",
     "unit:foundation-primary-line-graph@1": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606",
-    "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096"
+    "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096",
+    "unit:foundation-primary-strip-chart@1": "94e292dbe313f6c7df7552497bdbe2edc6a2a5aa7923a9e6098ada3df90f6191"
   },
-  "pendingAfter": "Compare relative sizes with percentage strips and identify when equal lengths represent different counts.",
+  "pendingAfter": "Read dot plots and reconstruct the distribution of numerical observations before summarizing them.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-pie-chart@1",
+    "unit": "unit:foundation-primary-strip-chart@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-line-graph@1",
-    "objective": "learning-objective:foundation-primary-pie-chart@1",
-    "concept": "concept:foundation-primary-pie-chart@1",
-    "course": "course:foundation-primary-pie-chart@1",
+    "prerequisite": "concept:foundation-primary-pie-chart@1",
+    "objective": "learning-objective:foundation-primary-strip-chart@1",
+    "concept": "concept:foundation-primary-strip-chart@1",
+    "course": "course:foundation-primary-strip-chart@1",
     "draftReceipts": [
-      "04250c53bae838b10df5b80761129a75ef741da321a3668a14996878aeaa5214",
-      "9adda7a44a812ffb372711a3963896ab463197426e09f8cc9e6d3705c1a5348e"
+      "1e8d49b203bf910360ee4a3bec657242831cb48b11a8aa344c78770d58cf0f70",
+      "6cc839ddacfb16adae11642cdac3d4133fcee8a6033ef2510b6778f91da3969e"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8598,8 +8693,8 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 2,
+        "advanced": 7,
+        "introductory": 1,
         "standard": 3
       },
       "type": {
@@ -8613,10 +8708,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-pie-chart.json",
-    "lesson": "math-primary-pie-chart-lesson.json",
-    "guide": "math-primary-pie-chart-guide.md",
-    "checkpoint": "authoring/369.txt + 368.txt + pie-chart-comparisons.txt + pie-chart-angles.txt",
+    "sourcePacket": "foundation-primary-strip-chart.json",
+    "lesson": "math-primary-strip-chart-lesson.json",
+    "guide": "math-primary-strip-chart-guide.md",
+    "checkpoint": "authoring/371.txt + 370.txt + strip-chart-comparisons.txt + strip-chart-borders.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8626,17 +8721,7 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "possibleSplits": 16,
-      "companionChecks": {
-        "localFile": "pie-chart-graph-reading-companion-check-v1.json",
-        "sha256": "db0cb2af5d3bb328e8569eb9d39f977e9891a1f921434b93a7278a2969f7a67c",
-        "trials": 36,
-        "documents": [
-          "pie-chart-companion.html",
-          "graph-reading-companion.html"
-        ],
-        "outsideQuestionCounts": true
-      },
+      "integerProfileTrials": 50,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8645,7 +8730,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked sectors, combined shares, rounding and exact vote increments. Verified two separate local chart companions across three browsers and six display settings each. No extra problem count.",
+    "review": "Compared section widths after resizing, checked possible integer participation profiles and overlap bounds. Corrected the ticket-sales key before staging by computing the revenue for each category.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

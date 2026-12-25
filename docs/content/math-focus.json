@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-composite-area@1",
+  "activeUnit": "unit:foundation-primary-parallelogram-area@1",
   "activePhase": "primary",
-  "nextObjective": "Find areas of composite rectilinear shapes using non-overlapping partitions or subtraction.",
+  "nextObjective": "Find the perpendicular height for a chosen base and derive the area of a parallelogram by dissection.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -6763,9 +6763,94 @@
         "recovery"
       ],
       "scopeNote": "The units measure planar area. The paint comparison assumes constant coverage for each paint."
+    },
+    {
+      "unit": "unit:foundation-primary-composite-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-area-units@1",
+      "objective": "learning-objective:foundation-primary-composite-area@1",
+      "concept": "concept:foundation-primary-composite-area@1",
+      "course": "course:foundation-primary-composite-area@1",
+      "draftReceipts": [
+        "d717e55bf6d663ef8a82735e2c78a632b8ff98fc9b24a7b0031b2bc3c43dc17d",
+        "fb8e2e5669c52fed167819863d968c7b6deb38eb7072aceafef24cc77f83499a"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-composite-area.json",
+      "lesson": "math-primary-composite-area-lesson.json",
+      "guide": "math-primary-composite-area-guide.md",
+      "checkpoint": "authoring/329.txt + 328.txt + composite-area-comparisons.txt + composite-area-partitions.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "stampOffsets": 54,
+        "edgeCutPositions": 9,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Rebuilt the regions on grids, including half-unit cells at the path crossing. Checked distinct partitions, insufficient data, shifted overlaps and changed perimeters for the same removed area.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked missing lengths, multiple partitions, different depths and crossing areas on cell grids.",
+        "Reconstructed translated footprints and traced equal area cuts at endpoints and internal positions."
+      ],
+      "practiceChecks": [
+        "Mark the overlap before adding two areas.",
+        "Find two legal cuts with unequal remaining areas."
+      ],
+      "coverage": "Rectilinear partitions, holes, cutouts, overlaps, reverse measurements and insufficient data.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "All dimensions refer to aligned rectangles. Shared edges have no area."
     }
   ],
-  "activeReason": "With a common area unit, sums and differences can measure regions that are not rectangles.",
+  "activeReason": "Dissection extends the rectangle area rule to sloping sides while preserving the covered region.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -6850,22 +6935,23 @@
     "unit:foundation-primary-grid-area@1": "38db8162da3c17c1234cc1de97910970b0398e0648ca7c2f5896f00511073a22",
     "unit:foundation-primary-rectangle-area@1": "d5c84c9881f93fa1368fc56ff6e6bc305d52e07ff0939841aa48f276f612aabd",
     "unit:foundation-primary-area-units@1": "4689dd0b49c8f18a68b4e2f2f51b0b146ac2f8532968987c76b960ff35894879",
-    "unit:foundation-primary-composite-area@1": "f93f6d75dda849f8645f286a8a7ea32164283f3948a739cd8c6b4f666858a6d4"
+    "unit:foundation-primary-composite-area@1": "f93f6d75dda849f8645f286a8a7ea32164283f3948a739cd8c6b4f666858a6d4",
+    "unit:foundation-primary-parallelogram-area@1": "2173108a2f0e03d5bd5dd66db1e5d8addcb763e37df0cc02b92dcc064b42abb6"
   },
-  "pendingAfter": "Connect the perpendicular height of a parallelogram to the area of a rectangle.",
+  "pendingAfter": "Pair congruent triangles to derive the triangle area rule.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-composite-area@1",
+    "unit": "unit:foundation-primary-parallelogram-area@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-area-units@1",
-    "objective": "learning-objective:foundation-primary-composite-area@1",
-    "concept": "concept:foundation-primary-composite-area@1",
-    "course": "course:foundation-primary-composite-area@1",
+    "prerequisite": "concept:foundation-primary-composite-area@1",
+    "objective": "learning-objective:foundation-primary-parallelogram-area@1",
+    "concept": "concept:foundation-primary-parallelogram-area@1",
+    "course": "course:foundation-primary-parallelogram-area@1",
     "draftReceipts": [
-      "d717e55bf6d663ef8a82735e2c78a632b8ff98fc9b24a7b0031b2bc3c43dc17d",
-      "fb8e2e5669c52fed167819863d968c7b6deb38eb7072aceafef24cc77f83499a"
+      "28ad3a8cc4aa7783f9b14e2954ac6b1b4bf638f3c4e98443a623489764718e1c",
+      "c110ec5f74560dcbe14f4d69908a590d9b78c0065399d11042d3d95f80354faf"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -6888,10 +6974,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-composite-area.json",
-    "lesson": "math-primary-composite-area-lesson.json",
-    "guide": "math-primary-composite-area-guide.md",
-    "checkpoint": "authoring/329.txt + 328.txt + composite-area-comparisons.txt + composite-area-partitions.txt",
+    "sourcePacket": "foundation-primary-parallelogram-area.json",
+    "lesson": "math-primary-parallelogram-area-lesson.json",
+    "guide": "math-primary-parallelogram-area-guide.md",
+    "checkpoint": "authoring/331.txt + 330.txt + parallelogram-area-comparisons.txt + parallelogram-area-heights.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -6901,8 +6987,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "stampOffsets": 54,
-      "edgeCutPositions": 9,
+      "coordinateCases": 15333,
+      "externalFeet": 11107,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6911,7 +6997,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Rebuilt the regions on grids, including half-unit cells at the path crossing. Checked distinct partitions, insufficient data, shifted overlaps and changed perimeters for the same removed area.",
+    "review": "Rebuilt parallelograms in coordinates and checked the product against signed polygon area, including overhangs. Verified the two base choices, hinge positions, changing height, scale drawings and unused material.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

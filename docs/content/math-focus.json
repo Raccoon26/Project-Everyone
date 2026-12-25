@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-median@1",
+  "activeUnit": "unit:foundation-primary-mode-range@1",
   "activePhase": "primary",
-  "nextObjective": "Locate the median for odd and even counts and explain the effect of extreme values and ties.",
+  "nextObjective": "Distinguish the most frequent value from its frequency and interpret the range of measurements.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8901,9 +8901,93 @@
         "recovery"
       ],
       "scopeNote": "Exact averages with each individual counted once. Overlap must be identified before pooling."
+    },
+    {
+      "unit": "unit:foundation-primary-median@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-mean-change@1",
+      "objective": "learning-objective:foundation-primary-median@1",
+      "concept": "concept:foundation-primary-median@1",
+      "course": "course:foundation-primary-median@1",
+      "draftReceipts": [
+        "94846aab419e214f5fcd2453206a5a347d33ad24a32e6fdaeca40d8503286c19"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-median.json",
+      "lesson": "math-primary-median-lesson.json",
+      "guide": "math-primary-median-guide.md",
+      "checkpoint": "authoring/median-order.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "middleTriples": 1000,
+        "pathSamples": 121,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked sorted multisets, both middle places, ties and subgroup counterexamples. Exhausted the central travel-time interval and checked a distance minimum by the two outer-pair bounds and a grid.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed all ordered lists retaining repeated values. Checked all 16 extra scores and the two group counterexamples.",
+        "Checked 1000 central interval triples and the unbroken path argument by pairing outer homes. A grid provided a separate numerical check."
+      ],
+      "practiceChecks": [
+        "Compare a median with the midpoint of the extremes.",
+        "Reverse the order without changing the median."
+      ],
+      "coverage": "Median, positions, ties, grouped data and numerical interpretation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "An even count uses the mean of the middle pair. Distance example assumes a single straight path."
     }
   ],
-  "activeReason": "Contrast ordering with equal sharing after learning about changes in the arithmetic mean.",
+  "activeReason": "Separate the questions of order, frequency and spread for the same data.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9013,21 +9097,22 @@
     "unit:foundation-primary-dot-plot@1": "97f3cf34edae5f0d4954312edda3478f00a1dcf30989d243a455adde3b2a897e",
     "unit:foundation-primary-mean@1": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b",
     "unit:foundation-primary-mean-change@1": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d",
-    "unit:foundation-primary-median@1": "574b452f94790114f525477f57886d57e0cd66c0a4c05a14cdb2658d8aa6d53a"
+    "unit:foundation-primary-median@1": "574b452f94790114f525477f57886d57e0cd66c0a4c05a14cdb2658d8aa6d53a",
+    "unit:foundation-primary-mode-range@1": "cc38a5c4586f9945c4d190bb0d708aa70d9afd83b3a7e6fce9425991aa860162"
   },
-  "pendingAfter": "Compare frequency and spread using the mode and range.",
+  "pendingAfter": "Evaluate claims, sample coverage, graph choice, and uncertainty using summaries and counts.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-median@1",
+    "unit": "unit:foundation-primary-mode-range@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-mean-change@1",
-    "objective": "learning-objective:foundation-primary-median@1",
-    "concept": "concept:foundation-primary-median@1",
-    "course": "course:foundation-primary-median@1",
+    "prerequisite": "concept:foundation-primary-median@1",
+    "objective": "learning-objective:foundation-primary-mode-range@1",
+    "concept": "concept:foundation-primary-mode-range@1",
+    "course": "course:foundation-primary-mode-range@1",
     "draftReceipts": [
-      "94846aab419e214f5fcd2453206a5a347d33ad24a32e6fdaeca40d8503286c19"
+      "7a7d37a9b361f3c2c88a233ef223b1cb7cf23aff6099518f9049eda820afc139"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -9035,9 +9120,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 1,
-        "standard": 4
+        "advanced": 7,
+        "introductory": 2,
+        "standard": 2
       },
       "type": {
         "choice": 3,
@@ -9050,10 +9135,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-median.json",
-    "lesson": "math-primary-median-lesson.json",
-    "guide": "math-primary-median-guide.md",
-    "checkpoint": "authoring/median-order.txt",
+    "sourcePacket": "foundation-primary-mode-range.json",
+    "lesson": "math-primary-mode-range-lesson.json",
+    "guide": "math-primary-mode-range-guide.md",
+    "checkpoint": "authoring/mode-range-spread.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -9063,8 +9148,8 @@
       "localeViews": 99,
       "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "middleTriples": 1000,
-      "pathSamples": 121,
+      "scorePairs": 224,
+      "uniquePairs": 1,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9073,7 +9158,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked sorted multisets, both middle places, ties and subgroup counterexamples. Exhausted the central travel-time interval and checked a distance minimum by the two outer-pair bounds and a grid.",
+    "review": "Recounted modal categories, ties, interval totals, and the pooled mode. Tested each possible removal from the strips and solved the endpoint problem using the sum and range.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

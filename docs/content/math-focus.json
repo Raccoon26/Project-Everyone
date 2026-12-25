@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-capacity@1",
+  "activeUnit": "unit:foundation-primary-metric-mass@1",
   "activePhase": "primary",
-  "nextObjective": "Connect cubic units to liters and milliliters, measure containers and reason about water transfers.",
+  "nextObjective": "Read scales, distinguish mass and volume and compare measurements in grams, kilograms and metric tons.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7612,9 +7612,94 @@
         "recovery"
       ],
       "scopeNote": "Units describe a common volume. Convert before combining and round at the required stage."
+    },
+    {
+      "unit": "unit:foundation-primary-capacity@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-volume-units@1",
+      "objective": "learning-objective:foundation-primary-capacity@1",
+      "concept": "concept:foundation-primary-capacity@1",
+      "course": "course:foundation-primary-capacity@1",
+      "draftReceipts": [
+        "07c51c77541edf0a741de89dc19395dcfd4facd50ff8dfd810a766493827d370",
+        "39aa8ead76fc5d48c3739236e38c868c6eb6b2e5f1be40ecb0f82dc2ccb979c4"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-capacity.json",
+      "lesson": "math-primary-capacity-lesson.json",
+      "guide": "math-primary-capacity-guide.md",
+      "checkpoint": "authoring/349.txt + 348.txt + capacity-comparisons.txt + capacity-vessels.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "unitCubeCases": 1000,
+        "transfers": 4,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked water levels, graduated scales and internal dimensions against metric volume conversions. Traced pours and reversed transfers, including a fill line at fractional height.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared marked volumes and capacities with interior cubic dimensions and changing cross sections.",
+        "Replayed transfers and confirmed the fractional fill line by reversing the calculation."
+      ],
+      "practiceChecks": [
+        "Locate an intermediate mark on a measuring cup.",
+        "Determine whether a second container is needed."
+      ],
+      "coverage": "Capacity, milliliters, liters, partial filling, displacement, unmarked jugs and fractional fill levels.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Assume level containers, no losses unless stated and full immersion without absorption for displacement."
     }
   ],
-  "activeReason": "The previous unit measured cubic spaces. Capacity asks how much fits in the available interior.",
+  "activeReason": "The same volume can have different masses. Move from containers to weighing their contents.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7709,37 +7794,38 @@
     "unit:foundation-primary-box-surface@1": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
     "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
     "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8",
-    "unit:foundation-primary-capacity@1": "76c32648c24c0c550a4681edc08ad3e2764b34efada5f2b796bed25ce5b7e1a5"
+    "unit:foundation-primary-capacity@1": "76c32648c24c0c550a4681edc08ad3e2764b34efada5f2b796bed25ce5b7e1a5",
+    "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a"
   },
-  "pendingAfter": "Measure mass, read scales and relate grams, kilograms and metric tons.",
+  "pendingAfter": "Distinguish clock readings and relate analog positions to digital notation.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-capacity@1",
+    "unit": "unit:foundation-primary-metric-mass@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-volume-units@1",
-    "objective": "learning-objective:foundation-primary-capacity@1",
-    "concept": "concept:foundation-primary-capacity@1",
-    "course": "course:foundation-primary-capacity@1",
+    "prerequisite": "concept:foundation-primary-capacity@1",
+    "objective": "learning-objective:foundation-primary-metric-mass@1",
+    "concept": "concept:foundation-primary-metric-mass@1",
+    "course": "course:foundation-primary-metric-mass@1",
     "draftReceipts": [
-      "07c51c77541edf0a741de89dc19395dcfd4facd50ff8dfd810a766493827d370",
-      "39aa8ead76fc5d48c3739236e38c868c6eb6b2e5f1be40ecb0f82dc2ccb979c4"
+      "5bb6cff432a454f8eecfc3c185f581d6bb1bdb349dcc9c8637970758647a0f27",
+      "f0bcaeda41b3101c473b7dbbf66280db24f4110bce6a300d6db0fa824c11e74e"
     ],
-    "recordsAdded": 174,
-    "newDrafts": 11,
+    "recordsAdded": 187,
+    "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 1,
+        "introductory": 2,
         "standard": 5
       },
       "type": {
         "choice": 2,
         "multiple": 1,
-        "numeric": 4,
+        "numeric": 5,
         "proof": 4
       }
     },
@@ -7747,21 +7833,21 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-capacity.json",
-    "lesson": "math-primary-capacity-lesson.json",
-    "guide": "math-primary-capacity-guide.md",
-    "checkpoint": "authoring/349.txt + 348.txt + capacity-comparisons.txt + capacity-vessels.txt",
+    "sourcePacket": "foundation-primary-metric-mass.json",
+    "lesson": "math-primary-metric-mass-lesson.json",
+    "guide": "math-primary-metric-mass-guide.md",
+    "checkpoint": "authoring/351.txt + 350.txt + metric-mass-comparisons.txt + metric-mass-readings.txt",
     "evidence": {
-      "independentRecount": 11,
+      "independentRecount": 12,
       "manualItems": 4,
-      "objectiveItems": 7,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 11,
-      "localeViews": 99,
-      "responseChecks": 105,
+      "distinctRendered": 12,
+      "localeViews": 108,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "unitCubeCases": 1000,
-      "transfers": 4,
+      "regroupCases": 10000,
+      "uniquePairSolutions": 1,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7770,7 +7856,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked water levels, graduated scales and internal dimensions against metric volume conversions. Traced pours and reversed transfers, including a fill line at fractional height.",
+    "review": "Checked scale intervals, zeroing, measurement offsets, quantitative counterexamples separating volume and mass, and unique reconstruction of masses from pair totals.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

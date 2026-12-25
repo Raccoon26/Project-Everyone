@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-perpendicular-parallel@1",
+  "activeUnit": "unit:foundation-primary-polygons@1",
   "activePhase": "primary",
-  "nextObjective": "Distinguish perpendicular, parallel, intersecting and coincident lines. Measure distances using perpendicular segments.",
+  "nextObjective": "Trace and classify polygons, identify corners and diagonals and reason about partitioning a convex shape.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4954,9 +4954,94 @@
         "recovery"
       ],
       "scopeNote": "Interiors must be disjoint when adding angles directly. Finite enumeration complements general arguments."
+    },
+    {
+      "unit": "unit:foundation-primary-perpendicular-parallel@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-angle-sums@1",
+      "objective": "learning-objective:foundation-primary-perpendicular-parallel@1",
+      "concept": "concept:foundation-primary-perpendicular-parallel@1",
+      "course": "course:foundation-primary-perpendicular-parallel@1",
+      "draftReceipts": [
+        "c53e204e05acd65407993d74d59b1e78eb79eaae92606702f35578bfb69c47b1",
+        "b5c5d26db2de398c78d63823e05f639dae9620d30b19e1306c8f66037f70b09b"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-perpendicular-parallel.json",
+      "lesson": "math-primary-perpendicular-parallel-lesson.json",
+      "guide": "math-primary-perpendicular-parallel-guide.md",
+      "checkpoint": "authoring/286.txt + 285.txt + perpendicular-parallel-reason.txt + perpendicular-parallel-distance.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rotatedGrids": 180,
+        "distanceCases": 3780,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked extension on a square grid, which lines coincide, and which lie in a single plane. Rotated a grid and tested distances on both sides of the reference line. Kept the overhead projection separate from different heights.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked line extension, perpendicular directions, coincidence and distinct parallel lines.",
+        "Rechecked 180 grid orientations and 3,780 position cases on both sides of the reference line."
+      ],
+      "practiceChecks": [
+        "Test whether a diagram alone suffices to establish parallel lines.",
+        "Construct the center line of a strip using two midpoints."
+      ],
+      "coverage": "Parallel and perpendicular pairs, plane versus spatial projection, fixed distances and intersections.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Euclidean plane except the explicit comparison with heights in an overhead diagram. No formal geometry proof by approximate measurement."
     }
   ],
-  "activeReason": "After reasoning about intersections and angles, extend lines and check perpendicular relationships independently of page orientation.",
+  "activeReason": "Points, straight segments and intersecting lines provide the tests for simple boundaries and nonadjacent vertices.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5020,36 +5105,37 @@
     "unit:foundation-primary-angle-meaning@1": "b18f8501c14f3280224fff0ccd52893836e938bd2ca5a727f75a625553fffdde",
     "unit:foundation-primary-angle-measure@1": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd",
     "unit:foundation-primary-angle-sums@1": "7a97f94f265dc342fabcabde760d44466d10b6e9e06f2c12542eab85aaf209fc",
-    "unit:foundation-primary-perpendicular-parallel@1": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98"
+    "unit:foundation-primary-perpendicular-parallel@1": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98",
+    "unit:foundation-primary-polygons@1": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab"
   },
-  "pendingAfter": "Classify polygons by edges and vertices and identify diagonals.",
+  "pendingAfter": "Triangles, side conditions and classification by lengths and angles.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-perpendicular-parallel@1",
+    "unit": "unit:foundation-primary-polygons@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-angle-sums@1",
-    "objective": "learning-objective:foundation-primary-perpendicular-parallel@1",
-    "concept": "concept:foundation-primary-perpendicular-parallel@1",
-    "course": "course:foundation-primary-perpendicular-parallel@1",
+    "prerequisite": "concept:foundation-primary-perpendicular-parallel@1",
+    "objective": "learning-objective:foundation-primary-polygons@1",
+    "concept": "concept:foundation-primary-polygons@1",
+    "course": "course:foundation-primary-polygons@1",
     "draftReceipts": [
-      "c53e204e05acd65407993d74d59b1e78eb79eaae92606702f35578bfb69c47b1",
-      "b5c5d26db2de398c78d63823e05f639dae9620d30b19e1306c8f66037f70b09b"
+      "f7cf8b835388a563940c736632a65335b29882284a3266fee202ca4c2cd1e872",
+      "569a59d3e8ebed11cb0b0716eee49510769e539d4b37177d43758f717482c531"
     ],
-    "recordsAdded": 174,
-    "newDrafts": 11,
+    "recordsAdded": 187,
+    "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 3,
-        "introductory": 2,
+        "introductory": 3,
         "standard": 6
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
+        "multiple": 3,
         "numeric": 2,
         "proof": 4
       }
@@ -5058,21 +5144,21 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-perpendicular-parallel.json",
-    "lesson": "math-primary-perpendicular-parallel-lesson.json",
-    "guide": "math-primary-perpendicular-parallel-guide.md",
-    "checkpoint": "authoring/286.txt + 285.txt + perpendicular-parallel-reason.txt + perpendicular-parallel-distance.txt",
+    "sourcePacket": "foundation-primary-polygons.json",
+    "lesson": "math-primary-polygons-lesson.json",
+    "guide": "math-primary-polygons-guide.md",
+    "checkpoint": "authoring/289.txt + 288.txt + 287.txt + polygons-diagonals.txt + polygons-outlines.txt",
     "evidence": {
-      "independentRecount": 11,
+      "independentRecount": 12,
       "manualItems": 4,
-      "objectiveItems": 7,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 11,
-      "localeViews": 99,
-      "responseChecks": 150,
+      "distinctRendered": 12,
+      "localeViews": 108,
+      "responseChecks": 195,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rotatedGrids": 180,
-      "distanceCases": 3780,
+      "diagonalOrders": 48,
+      "notchPositions": 200,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5081,7 +5167,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked extension on a square grid, which lines coincide, and which lie in a single plane. Rotated a grid and tested distances on both sides of the reference line. Kept the overhead projection separate from different heights.",
+    "review": "Checked simple and concave boundaries, regularity, vertex order in both directions and counting diagonals once. Verified an exterior diagonal against an L-shaped region, independent of the usual interior drawings.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

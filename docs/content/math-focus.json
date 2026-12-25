@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-circle-parts@1",
+  "activeUnit": "unit:foundation-primary-circle-construction@1",
   "activePhase": "primary",
-  "nextObjective": "Define a circle using fixed distance. Distinguish the center, radii, diameters and other chords before measuring lengths.",
+  "nextObjective": "Copy a length and combine one or two distance constraints with compass drawings, including extra restrictions and boundary cases.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5734,9 +5734,94 @@
         "recovery"
       ],
       "scopeNote": "The finite count rule applies only if a first positive angle exists. Count the final full turn but exclude the initial position."
+    },
+    {
+      "unit": "unit:foundation-primary-circle-parts@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-rotation@1",
+      "objective": "learning-objective:foundation-primary-circle-parts@1",
+      "concept": "concept:foundation-primary-circle-parts@1",
+      "course": "course:foundation-primary-circle-parts@1",
+      "draftReceipts": [
+        "4f4bc31e4b86cb6c8f66c5f65ce6a8b57d341a6ec8f7ba3f9b2ac154e2aac1e2",
+        "bfcd7ed10a1ab862aef6a8604fcb525d6ff6932700a46c5efbf50003465d2a88"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-circle-parts.json",
+      "lesson": "math-primary-circle-parts-lesson.json",
+      "guide": "math-primary-circle-parts-guide.md",
+      "checkpoint": "authoring/305.txt + 304.txt + circle-parts-chords.txt + circle-parts-measure.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diameterPairs": 17900,
+        "chordCases": 35900,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified the diameter bound using a triangle argument and checked 35,900 radius-angle combinations. Distinguished chord length from arc length and verified first return in six steps.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked diameter-to-radius conversions, rim contacts and linked isosceles triangles. Used a strict bound for a chord missing the center.",
+        "Checked all 359 whole-degree nonzero turns below a full turn for 100 radii against the diameter and one-radius chord equalities."
+      ],
+      "practiceChecks": [
+        "Compare a bent path through the center with a diameter.",
+        "Match diameter and side units to center a round button in a square."
+      ],
+      "coverage": "Circle versus interior, radius, diameter, other chords, compass geometry and applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive radius in a plane. Chord is defined locally for an extension. No distance along a curve calculated."
     }
   ],
-  "activeReason": "Rotation gives a concrete way to trace a circle and see the constant distance to the center.",
+  "activeReason": "The preceding unit established that fixing a radius describes exactly the points traced by a compass.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5809,22 +5894,23 @@
     "unit:foundation-primary-line-symmetry@1": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4",
     "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d",
     "unit:foundation-primary-rotation@1": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd",
-    "unit:foundation-primary-circle-parts@1": "e2edbd8b7507c9eec583d1a9646b6f9973250dd8f112a92e020dd74238422b8a"
+    "unit:foundation-primary-circle-parts@1": "e2edbd8b7507c9eec583d1a9646b6f9973250dd8f112a92e020dd74238422b8a",
+    "unit:foundation-primary-circle-construction@1": "69aa7f43bf9e37e3ef5600359c8b2f1553be8de34de9f5c79645eb5372e49b00"
   },
-  "pendingAfter": "Use a compass to copy lengths and combine distance constraints on a plane.",
+  "pendingAfter": "Move from plane figures to faces, edges and vertices of rectangular prisms and cubes.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-circle-parts@1",
+    "unit": "unit:foundation-primary-circle-construction@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-rotation@1",
-    "objective": "learning-objective:foundation-primary-circle-parts@1",
-    "concept": "concept:foundation-primary-circle-parts@1",
-    "course": "course:foundation-primary-circle-parts@1",
+    "prerequisite": "concept:foundation-primary-circle-parts@1",
+    "objective": "learning-objective:foundation-primary-circle-construction@1",
+    "concept": "concept:foundation-primary-circle-construction@1",
+    "course": "course:foundation-primary-circle-construction@1",
     "draftReceipts": [
-      "4f4bc31e4b86cb6c8f66c5f65ce6a8b57d341a6ec8f7ba3f9b2ac154e2aac1e2",
-      "bfcd7ed10a1ab862aef6a8604fcb525d6ff6932700a46c5efbf50003465d2a88"
+      "7723ca4376a5ea812cceca6721dfbfb47f411323a930410f5a43c76f5231b171",
+      "2e59c95e9daa387a93d59922f84757c9000c32c968946a505b9f009b85c9fdc5"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5832,14 +5918,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 6
+        "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -5847,10 +5933,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-circle-parts.json",
-    "lesson": "math-primary-circle-parts-lesson.json",
-    "guide": "math-primary-circle-parts-guide.md",
-    "checkpoint": "authoring/305.txt + 304.txt + circle-parts-chords.txt + circle-parts-measure.txt",
+    "sourcePacket": "foundation-primary-circle-construction.json",
+    "lesson": "math-primary-circle-construction-lesson.json",
+    "guide": "math-primary-circle-construction-guide.md",
+    "checkpoint": "authoring/307.txt + 306.txt + circle-construction-points.txt + circle-construction-distance.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5858,10 +5944,11 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 144,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "diameterPairs": 17900,
-      "chordCases": 35900,
+      "copyLengths": 2500,
+      "lengthDifferences": 1225,
+      "circlePairs": 3600,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5870,7 +5957,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified the diameter bound using a triangle argument and checked 35,900 radius-angle combinations. Distinguished chord length from arc length and verified first return in six steps.",
+    "review": "Checked copying and subtracting lengths, intersecting distance constraints and all boundary cases. Compared 3,600 circle pairs with the triangle conditions. Treated coincident centers separately and used a rhombus to locate a midpoint.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

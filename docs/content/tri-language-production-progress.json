@@ -12,33 +12,33 @@
   "registeredExisting": 1000,
   "registeredNew": 0,
   "stagedNew": 675,
-  "stagedExistingCompleted": 92,
+  "stagedExistingCompleted": 93,
   "cumulativeOriginalCandidates": 1675,
   "remainingDistinctQuestions": 498325,
   "distinctTargetPercent": 0.335,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 767,
-  "combinedAllThreeStructural": 768,
+  "stagedAllThreeInternal": 768,
+  "combinedAllThreeStructural": 769,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
       "newWrittenAndInternallyChecked": 675,
-      "existingNewLanguageWritten": 89,
-      "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 775,
-      "combinedStructurallyComplete": 773
+      "existingNewLanguageWritten": 90,
+      "existingCompletedThreeLanguageBundles": 93,
+      "combinedWritten": 776,
+      "combinedStructurallyComplete": 774
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
       "newWrittenAndInternallyChecked": 675,
-      "existingNewLanguageWritten": 76,
-      "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 774,
-      "combinedStructurallyComplete": 769
+      "existingNewLanguageWritten": 77,
+      "existingCompletedThreeLanguageBundles": 93,
+      "combinedWritten": 775,
+      "combinedStructurallyComplete": 770
     },
     {
       "locale": "ko",
@@ -46,7 +46,7 @@
       "baselineStructurallyComplete": 990,
       "newWrittenAndInternallyChecked": 675,
       "existingNewLanguageWritten": 4,
-      "existingCompletedThreeLanguageBundles": 92,
+      "existingCompletedThreeLanguageBundles": 93,
       "combinedWritten": 1669,
       "combinedStructurallyComplete": 1669
     }
@@ -303,8 +303,8 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 22646784,
-    "activePayloadBytes": 17430430,
+    "bytes": 22659072,
+    "activePayloadBytes": 17441387,
     "newPayloadBytes": 16388277,
     "privateAuthoring": [
       {
@@ -1808,6 +1808,16 @@
         "bytes": 1894
       },
       {
+        "file": "completions-020.txt",
+        "sha256": "3dc80d56187e39c8b27b894d85c7b0b3e9d2ec60e5551dc76be30c7c1c644619",
+        "bytes": 942
+      },
+      {
+        "file": "completions-021.txt",
+        "sha256": "8162869258f56cf2715a21a0a76cc941f43ca30a382bbddc3ce14bb4bc5ad2e1",
+        "bytes": 975
+      },
+      {
         "file": "decimal-context-edited.txt",
         "sha256": "5f6666ee1dfd0bfc03793f26004f2cea09bdca431c6187d5c7f0f8f460e10926",
         "bytes": 7060
@@ -2753,6 +2763,11 @@
         "bytes": 7773
       },
       {
+        "file": "percentage-base-compare-proposal.json",
+        "sha256": "2d01584cc80166c4dba68c8a0eeb106e27671647a6ed59914c92a92abc5863af",
+        "bytes": 3102
+      },
+      {
         "file": "preflight-foundation-primary-ratio-meaning.json",
         "sha256": "f217a104dfbab4f4da31981dde2ca253190c4dff0b89aeb34e3cce8e68b75563",
         "bytes": 9996
@@ -3149,14 +3164,14 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 767,
-      "questionAndGradingProjection": 759,
+      "boundedRegistryAndPublicationRejection": 768,
+      "questionAndGradingProjection": 760,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 21014.5386,
-      "verifiedRssBytes": 371847168
+      "verifiedMs": 21489.1819,
+      "verifiedRssBytes": 371539968
     },
-    "checkpoint": "authoring/265.txt + 264.txt + percent-meaning-reasoned.txt + percent-meaning-selected.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/265.txt + 264.txt + percent-meaning-reasoned.txt + percent-meaning-selected.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
@@ -3176,9 +3191,10 @@
     "existing": [],
     "limitations": "Read-only central records, separate private editorial drafts, supplemental mathematics lesson closure. Private asset correctness and protected approval require their own evidence.",
     "sourceCorrectionPending": [
-      "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
+      "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
+      "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-percent-meaning-lesson.json check. Use math-primary-percent-meaning-guide.md. Last 265. Check legacy percentage base then percent changes."
+    "resume": "math-primary-percent-meaning-lesson.json check. Use math-primary-percent-meaning-guide.md. Last 265. Completion 021 registered to staging, 020 rejected before admission. Resume percent change."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -3219,11 +3235,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 628,
+    "privateSamples": 630,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 5652,
-    "privateFeedbackLanguageRenderChecks": 5652,
-    "privateGradingResponseChecks": 8418,
+    "privateQuestionLanguageRenderChecks": 5670,
+    "privateFeedbackLanguageRenderChecks": 5670,
+    "privateGradingResponseChecks": 8430,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -3234,7 +3250,21 @@
     "publicBuildFiles": 343,
     "publicBuildLinks": 25366,
     "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
-    "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts."
+    "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts.",
+    "legacyPercentage": [
+      {
+        "question": "question:percentage-base-restore@1",
+        "digest": "6621c2db959560eda0e36ab61ecaa84cb39308cd298bc9676db3a05ac8fc3c66",
+        "grading": 6,
+        "views": 9
+      },
+      {
+        "question": "question:tri-percentage-changing-base@1",
+        "digest": "eabcc12b57644012b91b4e93ccc6e9c0ac5365892cb0c323e36844c5ce1b4b7b",
+        "grading": 6,
+        "views": 9
+      }
+    ]
   },
   "archivedDraftCorrections": 54,
   "priorGitCheckpoint": {
@@ -3245,10 +3275,10 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T14:28:03.100Z",
+  "checkedAt": "2026-12-25T14:31:03.670Z",
   "gitCheckpoint": {
-    "commit": "6dfcc6fad03440230175cc317255f339bcd30f8c",
-    "stagedNew": 663,
+    "commit": "cdca0ed20e03fca2b461afb53cdb3af8ebc4aafc",
+    "stagedNew": 675,
     "stagedExistingCompleted": 92
   },
   "privateUnitEditorial": {

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-cost-plans@1",
+  "activeUnit": "unit:foundation-primary-growing-patterns@1",
   "activePhase": "primary",
-  "nextObjective": "Compare plans with group costs, marginal charges, eligibility and individual payment constraints.",
+  "nextObjective": "Explain a growing pattern by how it is made, compare plausible continuations and calculate a later stage.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9825,9 +9825,93 @@
         "recovery"
       ],
       "scopeNote": "Constant speed and idealized timing are explicit assumptions. A measured average does not imply constant flow."
+    },
+    {
+      "unit": "unit:foundation-primary-cost-plans@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-rate-stories@1",
+      "objective": "learning-objective:foundation-primary-cost-plans@1",
+      "concept": "concept:foundation-primary-cost-plans@1",
+      "course": "course:foundation-primary-cost-plans@1",
+      "draftReceipts": [
+        "f7f76865f8f0447e99002f3069d45336d4cfefbdc22e4b49ea63850f82c0e054"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-cost-plans.json",
+      "lesson": "math-primary-cost-plans-lesson.json",
+      "guide": "math-primary-cost-plans-guide.md",
+      "checkpoint": "authoring/cost-plans-tickets.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 102,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "gameSubsets": 16,
+        "paymentPlans": [2, 0, 2, 0],
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked minimum packs, distinct print fees, cutoff eligibility and tiered charges. Enumerated all sixteen game selections and all payment partitions per souvenir choice. Tracked funds before and after refund separately from net cost.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared the cost of one group of five with two groups and checked whole-ticket constraints.",
+        "Tested the eligibility cutoff, all playable subsets, separate balances and the deposit needed before a refund."
+      ],
+      "practiceChecks": [
+        "Share an indivisible cost as evenly as possible.",
+        "Compute the extra cost when two groups must purchase separate supplies."
+      ],
+      "coverage": "Shared fees, conditions, time bands, budget limits, available funds and group planning.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Fictional rules and tickets only. Compare individual and group balances explicitly."
     }
   ],
-  "activeReason": "Use rate reasoning to decide which charges recur, which apply once and which combinations are possible.",
+  "activeReason": "Connect repeated charges and fixed amounts to rules involving position and the number of increases.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9948,21 +10032,22 @@
     "unit:foundation-primary-estimate-bounds@1": "9efe311d33c8e6c578a44e873d363f09499c5f778e5400a32e89a0f650619162",
     "unit:foundation-primary-work-back@1": "7fdb62a09b5ad6c91b6c8b068b25ce75bf99037817cf536816349fd395c3cbe1",
     "unit:foundation-primary-rate-stories@1": "5c2626504bdd63fbdd0171c25932ce67d0aead7d6e1476743dd4327cfee7d484",
-    "unit:foundation-primary-cost-plans@1": "3bb79e51ee4a34fc498b4fc7139505ef76bb31aa65ccf7b676c79c336555e1a3"
+    "unit:foundation-primary-cost-plans@1": "3bb79e51ee4a34fc498b4fc7139505ef76bb31aa65ccf7b676c79c336555e1a3",
+    "unit:foundation-primary-growing-patterns@1": "1077fca7d7e3a5a3ceafcfc73b0be7b92e81dd16bbd34d48bc8acad00a194d48"
   },
-  "pendingAfter": "Describe growth patterns by step number and distinguish a stated rule from a guess.",
+  "pendingAfter": "Interpret the equals sign as a claim that expressions have the same value.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-cost-plans@1",
+    "unit": "unit:foundation-primary-growing-patterns@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-rate-stories@1",
-    "objective": "learning-objective:foundation-primary-cost-plans@1",
-    "concept": "concept:foundation-primary-cost-plans@1",
-    "course": "course:foundation-primary-cost-plans@1",
+    "prerequisite": "concept:foundation-primary-cost-plans@1",
+    "objective": "learning-objective:foundation-primary-growing-patterns@1",
+    "concept": "concept:foundation-primary-growing-patterns@1",
+    "course": "course:foundation-primary-growing-patterns@1",
     "draftReceipts": [
-      "f7f76865f8f0447e99002f3069d45336d4cfefbdc22e4b49ea63850f82c0e054"
+      "2f9f2e62e99c6a95fc031d79b60224cc1491e4a72a9e6e5e56114426f4abb2cc"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -9985,10 +10070,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-cost-plans.json",
-    "lesson": "math-primary-cost-plans-lesson.json",
-    "guide": "math-primary-cost-plans-guide.md",
-    "checkpoint": "authoring/cost-plans-tickets.txt",
+    "sourcePacket": "foundation-primary-growing-patterns.json",
+    "lesson": "math-primary-growing-patterns-lesson.json",
+    "guide": "math-primary-growing-patterns-guide.md",
+    "checkpoint": "authoring/growing-patterns-steps.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -9998,8 +10083,8 @@
       "localeViews": 90,
       "responseChecks": 102,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "gameSubsets": 16,
-      "paymentPlans": [2, 0, 2, 0],
+      "stagesCompared": 100,
+      "expressionMatches": [100, 1, 0, 100],
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10008,7 +10093,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked minimum packs, distinct print fees, cutoff eligibility and tiered charges. Enumerated all sixteen game selections and all payment partitions per souvenir choice. Tracked funds before and after refund separately from net cost.",
+    "review": "Verified the growth rule by construction. Checked boundary tiles, shelves, branching tips, alternating increases, and how two different rules can fit a shared prefix. Compared four bead expressions across the first hundred stages in addition to the structural proof.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

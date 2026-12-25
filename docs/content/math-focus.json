@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-quad-diagonals@1",
+  "activeUnit": "unit:foundation-primary-line-symmetry@1",
   "activePhase": "primary",
-  "nextObjective": "Distinguish three tests on the diagonals of quadrilaterals. Explain the midpoint, angle and length properties using rotation and folding.",
+  "nextObjective": "Locate matching points across a line, reconstruct a missing part and test whether the whole design matches.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5395,9 +5395,93 @@
         "recovery"
       ],
       "scopeNote": "Ordinary convex plane quadrilaterals. State the inclusive convention explicitly and separate one verified pair from exactly one pair."
+    },
+    {
+      "unit": "unit:foundation-primary-quad-diagonals@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-quadrilaterals@1",
+      "objective": "learning-objective:foundation-primary-quad-diagonals@1",
+      "concept": "concept:foundation-primary-quad-diagonals@1",
+      "course": "course:foundation-primary-quad-diagonals@1",
+      "draftReceipts": [
+        "733ea3f7f081a635e880d1dd312e32dda9fc34227e865ced66091d7c5cbc722d",
+        "4c3b656aaeec1db6e0c0b93016fe01f290c17de864d1411eb90cd8f8f94021f6"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-quad-diagonals.json",
+      "lesson": "math-primary-quad-diagonals-lesson.json",
+      "guide": "math-primary-quad-diagonals-guide.md",
+      "checkpoint": "authoring/297.txt + 296.txt + quad-diagonals-reason.txt + quad-diagonals-strip.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "openingAngles": 179,
+        "foldPairs": 196,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked equal diagonals about a common midpoint at 179 angles and tested two reflection axes in 196 length pairs. Distinguished bisection from length equality, perpendicularity and the absence of diagram marks.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked midpoint repairs in two directions, counterexample rows, ruler offsets and how a mark moves on a square.",
+        "Checked the opening of equal strips through 179 angles and two-fold reflection of 196 rhombus models. Both converse arguments are manual."
+      ],
+      "practiceChecks": [
+        "Move one end while holding the other three fixed.",
+        "Measure the perimeter of a triangle made with the center of a rectangle."
+      ],
+      "coverage": "Diagonal marks, bisection, crossing angles, constructed rhombuses, rectangle converse, lengths and reversal of folds.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Convex shapes and internal crossings only. Rotation is a hands-on observation, with formal transformations to follow."
     }
   ],
-  "activeReason": "We can use known side and angle properties to compare the segments and triangles inside quadrilaterals.",
+  "activeReason": "Folding a rhombus or a square motivates checking all points against a possible mirror line.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5466,22 +5550,23 @@
     "unit:foundation-primary-triangle-sides@1": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa",
     "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d",
     "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2",
-    "unit:foundation-primary-quad-diagonals@1": "36f2316f3ff3925e55124dfcada4f277feb54894692e53d35227c8d84635dccd"
+    "unit:foundation-primary-quad-diagonals@1": "36f2316f3ff3925e55124dfcada4f277feb54894692e53d35227c8d84635dccd",
+    "unit:foundation-primary-line-symmetry@1": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4"
   },
-  "pendingAfter": "Develop reflection and line symmetry on grids, including missing parts and failed axes.",
+  "pendingAfter": "Distinguish half-turn symmetry from a reflection, then study other rotations.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-quad-diagonals@1",
+    "unit": "unit:foundation-primary-line-symmetry@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-quadrilaterals@1",
-    "objective": "learning-objective:foundation-primary-quad-diagonals@1",
-    "concept": "concept:foundation-primary-quad-diagonals@1",
-    "course": "course:foundation-primary-quad-diagonals@1",
+    "prerequisite": "concept:foundation-primary-quad-diagonals@1",
+    "objective": "learning-objective:foundation-primary-line-symmetry@1",
+    "concept": "concept:foundation-primary-line-symmetry@1",
+    "course": "course:foundation-primary-line-symmetry@1",
     "draftReceipts": [
-      "733ea3f7f081a635e880d1dd312e32dda9fc34227e865ced66091d7c5cbc722d",
-      "4c3b656aaeec1db6e0c0b93016fe01f290c17de864d1411eb90cd8f8f94021f6"
+      "e70606cfe90c755d1b19b0cd066e4bfc96a8a9d8515b2d14e15258efebc9a524",
+      "f97c8942f37d1dfe817ed9e9b1d6b67f05208387518583c6a9c64e5d14183124"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5490,7 +5575,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 6,
-        "standard": 5
+        "introductory": 2,
+        "standard": 3
       },
       "type": {
         "choice": 2,
@@ -5503,10 +5589,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-quad-diagonals.json",
-    "lesson": "math-primary-quad-diagonals-lesson.json",
-    "guide": "math-primary-quad-diagonals-guide.md",
-    "checkpoint": "authoring/297.txt + 296.txt + quad-diagonals-reason.txt + quad-diagonals-strip.txt",
+    "sourcePacket": "foundation-primary-line-symmetry.json",
+    "lesson": "math-primary-line-symmetry-lesson.json",
+    "guide": "math-primary-line-symmetry-guide.md",
+    "checkpoint": "authoring/299.txt + 298.txt + line-symmetry-reason.txt + line-symmetry-reflection.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5516,8 +5602,8 @@
       "localeViews": 99,
       "responseChecks": 144,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "openingAngles": 179,
-      "foldPairs": 196,
+      "pathPairs": 5112,
+      "equilateralAxes": 3,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5526,7 +5612,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked equal diagonals about a common midpoint at 179 angles and tested two reflection axes in 196 length pairs. Distinguished bisection from length equality, perpendicularity and the absence of diagram marks.",
+    "review": "Confirmed the unique missing grid position, fixed points, hole sizes, decorations and direction after a diagonal fold. Compared path lengths in 5,112 configurations and used a general triangle argument for uniqueness.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

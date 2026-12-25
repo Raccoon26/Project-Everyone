@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 840,
+  "stagedNew": 851,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1840,
-  "remainingDistinctQuestions": 498160,
-  "distinctTargetPercent": 0.368,
+  "cumulativeOriginalCandidates": 1851,
+  "remainingDistinctQuestions": 498149,
+  "distinctTargetPercent": 0.3702,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 933,
-  "combinedAllThreeStructural": 934,
+  "stagedAllThreeInternal": 944,
+  "combinedAllThreeStructural": 945,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 840,
+      "newWrittenAndInternallyChecked": 851,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 941,
-      "combinedStructurallyComplete": 939
+      "combinedWritten": 952,
+      "combinedStructurallyComplete": 950
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 840,
+      "newWrittenAndInternallyChecked": 851,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 940,
-      "combinedStructurallyComplete": 935
+      "combinedWritten": 951,
+      "combinedStructurallyComplete": 946
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 840,
+      "newWrittenAndInternallyChecked": 851,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1834,
-      "combinedStructurallyComplete": 1834
+      "combinedWritten": 1845,
+      "combinedStructurallyComplete": 1845
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 755,
-      "cumulative": 792
+      "stagedNew": 766,
+      "cumulative": 803
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 575,
-      "cumulative": 691
+      "stagedNew": 586,
+      "cumulative": 702
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 344,
-      "cumulative": 930
+      "stagedNew": 346,
+      "cumulative": 932
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 119,
-      "cumulative": 212
+      "stagedNew": 121,
+      "cumulative": 214
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 171,
-      "cumulative": 315
+      "stagedNew": 174,
+      "cumulative": 318
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 202,
-      "cumulative": 342
+      "stagedNew": 206,
+      "cumulative": 346
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 27471872,
-    "activePayloadBytes": 21733860,
-    "newPayloadBytes": 20680750,
+    "bytes": 27783168,
+    "activePayloadBytes": 22020380,
+    "newPayloadBytes": 20967270,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1826,6 +1826,16 @@
         "bytes": 3839
       },
       {
+        "file": "298.txt",
+        "sha256": "7ca7168ca2bf4c48849159397e29dca3cbe1cebe3b9882a0a93a1871d34864aa",
+        "bytes": 2875
+      },
+      {
+        "file": "299.txt",
+        "sha256": "ca326e7deda9da80f586e035b59c5892dc63c19b79b74f5368d561c4e6ac5d61",
+        "bytes": 3784
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2376,6 +2386,11 @@
         "bytes": 9782
       },
       {
+        "file": "foundation-primary-line-symmetry.json",
+        "sha256": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4",
+        "bytes": 10042
+      },
+      {
         "file": "foundation-primary-lines.json",
         "sha256": "c259f681f0973582007236d23fe9c271ca432d7c0cae7bf65bb75a90505e0c4b",
         "bytes": 10017
@@ -2506,6 +2521,21 @@
         "bytes": 3727
       },
       {
+        "file": "half-turn-logic.txt",
+        "sha256": "c90c1022b070cf6d23c8abe663b8e51b774a02e4d56a28a6d902622067231b11",
+        "bytes": 9884
+      },
+      {
+        "file": "half-turn-models.txt",
+        "sha256": "49e5f1ab9f239dd0a2ce681e012b040efdb129c21584c80732731569eb142cb4",
+        "bytes": 9859
+      },
+      {
+        "file": "half-turn-uses.txt",
+        "sha256": "1f9588dfcfe9166e2c480a184342b87429307e1291c908077edb32ba25051251",
+        "bytes": 9940
+      },
+      {
         "file": "held-order-cardinality.txt",
         "sha256": "e1d6eee783643a02d5324979113f2dae67f7d5a81ed72541d2339edd120c9225",
         "bytes": 3541
@@ -2549,6 +2579,16 @@
         "file": "line-symmetry-models.txt",
         "sha256": "85c7da8b3b45ed13e07e3d588f12958b09a7773ba5538eca1f7454fa4981ff1f",
         "bytes": 9510
+      },
+      {
+        "file": "line-symmetry-reason.txt",
+        "sha256": "d280f732819cc35d1820ff2c39ef5670518e22cdecca6f64cddbc724b1b47777",
+        "bytes": 10852
+      },
+      {
+        "file": "line-symmetry-reflection.txt",
+        "sha256": "87f9b4782274a8ff6c4f2e99115f70e039e82bcf9e1ceee8d25e0fe1e1175ae3",
+        "bytes": 19354
       },
       {
         "file": "line-symmetry-uses.txt",
@@ -2999,6 +3039,16 @@
         "file": "math-primary-leftovers-lesson.json",
         "sha256": "914389abbe69c19c6adfa633a5fb8ae4e4aa8a5b2da0a9fbdff292d0931a55b2",
         "bytes": 3433
+      },
+      {
+        "file": "math-primary-line-symmetry-guide.md",
+        "sha256": "b0cd97e642f6e1934a90564d1b2d65182ea71f5a3640fc8e3a996884bbdd4dc1",
+        "bytes": 3405
+      },
+      {
+        "file": "math-primary-line-symmetry-lesson.json",
+        "sha256": "da73707e269d6472f69c5ddae648e2356e49a5095bb3da97760687323b45663a",
+        "bytes": 4158
       },
       {
         "file": "math-primary-lines-guide.md",
@@ -3947,27 +3997,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 933,
-      "questionAndGradingProjection": 925,
+      "boundedRegistryAndPublicationRejection": 944,
+      "questionAndGradingProjection": 936,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 25675.1749,
-      "verifiedRssBytes": 453029888
+      "verifiedMs": 23419.8329,
+      "verifiedRssBytes": 454180864
     },
-    "checkpoint": "authoring/297.txt + 296.txt + quad-diagonals-reason.txt + quad-diagonals-strip.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/299.txt + 298.txt + line-symmetry-reason.txt + line-symmetry-reflection.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-quad-diagonals@1",
+        "unit": "unit:foundation-primary-line-symmetry@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-quadrilaterals@1"],
-        "disciplineCount": 792,
-        "levelCount": 691,
+        "prerequisites": ["concept:foundation-primary-quad-diagonals@1"],
+        "disciplineCount": 803,
+        "levelCount": 702,
         "unitCount": 11
       }
     ],
@@ -3977,7 +4027,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-quad-diagonals-lesson.json check. Use math-primary-quad-diagonals-guide.md. Last 297. Next line symmetry."
+    "resume": "math-primary-line-symmetry-lesson.json check. Use math-primary-line-symmetry-guide.md. Last 299. Next half-turn symmetry."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -4018,11 +4068,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 797,
+    "privateSamples": 808,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 7173,
-    "privateFeedbackLanguageRenderChecks": 7173,
-    "privateGradingResponseChecks": 10611,
+    "privateQuestionLanguageRenderChecks": 7272,
+    "privateFeedbackLanguageRenderChecks": 7272,
+    "privateGradingResponseChecks": 10755,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -4065,24 +4115,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T15:54:37.668Z",
+  "checkedAt": "2026-12-25T15:58:55.305Z",
   "gitCheckpoint": {
-    "commit": "04baeb1edf171b8500d55a52c6f393604233bb8a",
-    "stagedNew": 829,
+    "commit": "587b3d28cde992b64df7e3a260054041a0cd2d29",
+    "stagedNew": 840,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 751,
+    "newOriginals": 762,
     "existingCompletions": 20,
-    "distinctQuestions": 771,
-    "lessonTranslations": 760,
+    "distinctQuestions": 782,
+    "lessonTranslations": 772,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 156,
-    "distinctTranslatedRecordIds": 7264,
+    "acceptedReceipts": 158,
+    "distinctTranslatedRecordIds": 7372,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-fraction-collection@1",
+  "activeUnit": "unit:foundation-primary-fraction-product@1",
   "activePhase": "primary",
-  "nextObjective": "Calculate a share of a discrete count, reconstruct an unknown total and decide whether every item can stay intact.",
+  "nextObjective": "Use a strip to predict and justify how a fractional factor changes a positive quantity.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -2615,9 +2615,95 @@
         "recovery"
       ],
       "scopeNote": "Positive denominators and positive quantities beyond one. Complete groups and leftover shares keep the same unit."
+    },
+    {
+      "unit": "unit:foundation-primary-fraction-collection@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-fraction-mixed@1",
+      "objective": "learning-objective:foundation-primary-fraction-collection@1",
+      "concept": "concept:foundation-primary-fraction-collection@1",
+      "course": "course:foundation-primary-fraction-collection@1",
+      "draftReceipts": [
+        "8b83978d5af2e0b44e29bed1f8c6bf6fd1530ca51789b442eaeddf1644879d4e",
+        "f0bb99555ab2f5c0b6eaf8f82e4ec90eb31b69b7733329c3c986bf8be266d10d"
+      ],
+      "recordsAdded": 181,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "standard": 8
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 5,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-fraction-collection.json",
+      "lesson": "math-primary-fraction-collection-lesson.json",
+      "guide": "math-primary-fraction-collection-guide.md",
+      "checkpoint": "authoring/221.txt + authoring/quality-correction-037.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 2,
+        "objectiveItems": 10,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 129,
+        "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
+        "collectionCases": 10890,
+        "exactCounts": 4530,
+        "fractionalCounts": 6360,
+        "reductionNeeded": 2643,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked counts versus points, complements, nested groups, overlap and changes of reference in three languages. Corrected the English score attribution before intake.",
+      "pending": "Independent reviews and permissions outstanding.",
+      "verificationNotes": [
+        "Verified 10890 shares of collections with 4530 exact counts including 2643 needing reduction. Enumerated intact bags and all club overlaps.",
+        "74 and 107 rows added. Replay added zero. Reviewed 037 to correct attribution of the red score."
+      ],
+      "practiceChecks": [
+        "Distinguish items, scores and new wholes. A minimum needs both a bound and a feasible allocation.",
+        "Accept justified alternative arguments. Whole vouchers cannot be split."
+      ],
+      "coverage": "Three languages delivered together. Structural objective remains Korean with its exact localized statement in the unit summary. Gate active until the teacher path and comparison evidence have been checked. Baseline paperwork remains read only.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Parts of finite sets and whole counts."
     }
   ],
-  "activeReason": "Make the counted unit explicit before working with multiplication and division of fractional measures.",
+  "activeReason": "Extend the changing reference set to a continuous measure. Check limits of common cancellation shortcuts.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -2654,60 +2740,64 @@
     "unit:foundation-primary-fraction-compare@1": "17d7f71e0000a3e55af3935070fa0b6881e43c0ccbef218416a391560d10946c",
     "unit:foundation-primary-fraction-join@1": "865f15334601db641bcd09f87890a30fb5a313cb8b1671b55c72865f40c78f13",
     "unit:foundation-primary-fraction-mixed@1": "e06c185c83e35a1417be6eb9645450834b6c09125b4c6b35bd67b0e9a659eab2",
-    "unit:foundation-primary-fraction-collection@1": "7c1a769b212eff4d3a9b380703f3a09ce2408fd07d9d2c3cd8f04410fc4966ec"
+    "unit:foundation-primary-fraction-collection@1": "7c1a769b212eff4d3a9b380703f3a09ce2408fd07d9d2c3cd8f04410fc4966ec",
+    "unit:foundation-primary-fraction-product@1": "5904c894c73825f45c3fc0e22d2cd1ac15eef1a5ae78d01e259a06e61397f46b"
   },
-  "pendingAfter": "Multiplying fractions as repeated quantities and a part of a part, then division as a measurement question.",
+  "pendingAfter": "Division as measurement with fractional units.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-fraction-collection@1",
+    "unit": "unit:foundation-primary-fraction-product@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-fraction-mixed@1",
-    "objective": "learning-objective:foundation-primary-fraction-collection@1",
-    "concept": "concept:foundation-primary-fraction-collection@1",
-    "course": "course:foundation-primary-fraction-collection@1",
+    "prerequisite": "concept:foundation-primary-fraction-collection@1",
+    "objective": "learning-objective:foundation-primary-fraction-product@1",
+    "concept": "concept:foundation-primary-fraction-product@1",
+    "course": "course:foundation-primary-fraction-product@1",
     "draftReceipts": [
-      "8b83978d5af2e0b44e29bed1f8c6bf6fd1530ca51789b442eaeddf1644879d4e",
-      "f0bb99555ab2f5c0b6eaf8f82e4ec90eb31b69b7733329c3c986bf8be266d10d"
+      "d6a15099fac644ee740ee0cca7d05e5680952bd3564f796fbd7f9fd14923568d",
+      "e07a3ac43ebe36b903a48539749140d2c8f7806b15230267ce627312dea86e8b",
+      "c405a0b4a4a46b5e810f2cd68a1df2da5d3527f33d1c185bedd820d389205013"
     ],
-    "recordsAdded": 181,
+    "recordsAdded": 190,
     "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "standard": 8
+        "advanced": 5,
+        "introductory": 2,
+        "standard": 5
       },
       "type": {
-        "choice": 4,
+        "choice": 5,
         "multiple": 1,
-        "numeric": 5,
-        "proof": 2
+        "numeric": 1,
+        "proof": 5
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-fraction-collection.json",
-    "lesson": "math-primary-fraction-collection-lesson.json",
-    "guide": "math-primary-fraction-collection-guide.md",
-    "checkpoint": "authoring/221.txt + authoring/quality-correction-037.txt",
+    "sourcePacket": "foundation-primary-fraction-product.json",
+    "lesson": "math-primary-fraction-product-lesson.json",
+    "guide": "math-primary-fraction-product-guide.md",
+    "checkpoint": "authoring/226.txt + authoring/quality-correction-038.txt + authoring/scaling-extension-a.txt",
     "evidence": {
       "independentRecount": 12,
-      "manualItems": 2,
-      "objectiveItems": 10,
+      "manualItems": 5,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 12,
       "localeViews": 108,
-      "responseChecks": 129,
-      "gradeCoverage": "Model and near miss checks, manual policy, four choices and 15 non-empty subsets as appropriate",
-      "collectionCases": 10890,
-      "exactCounts": 4530,
-      "fractionalCounts": 6360,
-      "reductionNeeded": 2643,
+      "responseChecks": 126,
+      "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+      "scalingCases": 16900,
+      "strictDecrease": 5400,
+      "positiveIdentity": 1200,
+      "strictIncrease": 7800,
+      "zeroProduct": 2500,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -2716,7 +2806,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked counts versus points, complements, nested groups, overlap and changes of reference in three languages. Corrected the English score attribution before intake.",
+    "review": "Checked all three versions, common units and fixed reserves. Revised the equal-cell condition before intake. The supplemental guide records a Korean wording proposal for one earlier draft. Reviewed diagram, worked examples, positive scale conditions and a mixed-number error.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

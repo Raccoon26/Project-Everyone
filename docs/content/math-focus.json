@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-work-back@1",
+  "activeUnit": "unit:foundation-primary-rate-stories@1",
   "activePhase": "primary",
-  "nextObjective": "Recover starting values by undoing actions in reverse order and checking the story forwards.",
+  "nextObjective": "Explain rates with units and check which time intervals and quantities belong in each calculation.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9660,9 +9660,92 @@
         "recovery"
       ],
       "scopeNote": "A best guess gives no guarantee unless a range or other constraint is known."
+    },
+    {
+      "unit": "unit:foundation-primary-work-back@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-estimate-bounds@1",
+      "objective": "learning-objective:foundation-primary-work-back@1",
+      "concept": "concept:foundation-primary-work-back@1",
+      "course": "course:foundation-primary-work-back@1",
+      "draftReceipts": [
+        "64938ba4806b4d91bdac0bf4f693f359ea8c1e5ff9f5bd566775551aed4229d5"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-work-back.json",
+      "lesson": "math-primary-work-back-lesson.json",
+      "guide": "math-primary-work-back-guide.md",
+      "checkpoint": "authoring/work-back-inverse.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 102,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "badgeCountsChecked": 6,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked each inverse against the forward sequence, including coupled counts in two boxes, all starting counts with an unrecorded remainder and both possible positions on either side of a flag. Replaced a repetitive bonus example with paired transfers before staging.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified reverse order with forward calculations and restored both box counts at every transfer.",
+        "Checked all six feasible starting badge totals, missing remainders, alternative directions and rejected impossible outputs."
+      ],
+      "practiceChecks": [
+        "Bound the starting count when the remainder is lost.",
+        "Recover the starting count from the pack size."
+      ],
+      "coverage": "Inverse steps, transfer conservation, missing records and feasibility of whole-number results.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Some operations discard information. Check if several inputs could produce the same record."
     }
   ],
-  "activeReason": "Apply exact calculations and ranges to missing starts, lost remainders and ambiguous paths.",
+  "activeReason": "Extend recovering quantities to situations with rates, steady intervals and changing conditions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9781,21 +9864,22 @@
     "unit:foundation-primary-pair-lists@1": "f6c917f5ecac9451a9b63d7e287e12facaa00a1eeeb17fd8b287f94ee7e97b17",
     "unit:foundation-primary-story-model@1": "82bcd013f942496e2f41ccb9e23fd9dc9e922e850bfeed62e874e6e2d62fc1fa",
     "unit:foundation-primary-estimate-bounds@1": "9efe311d33c8e6c578a44e873d363f09499c5f778e5400a32e89a0f650619162",
-    "unit:foundation-primary-work-back@1": "7fdb62a09b5ad6c91b6c8b068b25ce75bf99037817cf536816349fd395c3cbe1"
+    "unit:foundation-primary-work-back@1": "7fdb62a09b5ad6c91b6c8b068b25ce75bf99037817cf536816349fd395c3cbe1",
+    "unit:foundation-primary-rate-stories@1": "5c2626504bdd63fbdd0171c25932ce67d0aead7d6e1476743dd4327cfee7d484"
   },
-  "pendingAfter": "Model compound units in rate stories and check whether a rate stays constant.",
+  "pendingAfter": "Compare costs from bundle rules, individual limits and fixed charges.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-work-back@1",
+    "unit": "unit:foundation-primary-rate-stories@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-estimate-bounds@1",
-    "objective": "learning-objective:foundation-primary-work-back@1",
-    "concept": "concept:foundation-primary-work-back@1",
-    "course": "course:foundation-primary-work-back@1",
+    "prerequisite": "concept:foundation-primary-work-back@1",
+    "objective": "learning-objective:foundation-primary-rate-stories@1",
+    "concept": "concept:foundation-primary-rate-stories@1",
+    "course": "course:foundation-primary-rate-stories@1",
     "draftReceipts": [
-      "64938ba4806b4d91bdac0bf4f693f359ea8c1e5ff9f5bd566775551aed4229d5"
+      "2f4ac09ded939f59dcb49c28281dc5f68749f113c4a468c28ae31df335f66e78"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -9803,14 +9887,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
-        "standard": 4
+        "advanced": 5,
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 4,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -9818,10 +9901,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-work-back.json",
-    "lesson": "math-primary-work-back-lesson.json",
-    "guide": "math-primary-work-back-guide.md",
-    "checkpoint": "authoring/work-back-inverse.txt",
+    "sourcePacket": "foundation-primary-rate-stories.json",
+    "lesson": "math-primary-rate-stories-lesson.json",
+    "guide": "math-primary-rate-stories-guide.md",
+    "checkpoint": "authoring/rate-stories-intervals-units.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -9829,9 +9912,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 102,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "badgeCountsChecked": 6,
+      "inflowSequences": 2,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9840,7 +9923,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked each inverse against the forward sequence, including coupled counts in two boxes, all starting counts with an unrecorded remainder and both possible positions on either side of a flag. Replaced a repetitive bonus example with paired transfers before staging.",
+    "review": "Recomputed rates by device and interval, distance over total time, depth changes and travel of both ends of a train. Checked contrasting inflows that produce the same readings. Harmonized explicit km/h notation in all three languages before intake.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

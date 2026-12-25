@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-mean-change@1",
+  "activeUnit": "unit:foundation-primary-median@1",
   "activePhase": "primary",
-  "nextObjective": "Predict and quantify changes when adding or removing observations and combine unequal groups.",
+  "nextObjective": "Locate the median for odd and even counts and explain the effect of extreme values and ties.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8815,9 +8815,95 @@
         "recovery"
       ],
       "scopeNote": "Give every observation equal weight. Recover totals exactly only when the reported mean is exact."
+    },
+    {
+      "unit": "unit:foundation-primary-mean-change@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-mean@1",
+      "objective": "learning-objective:foundation-primary-mean-change@1",
+      "concept": "concept:foundation-primary-mean-change@1",
+      "course": "course:foundation-primary-mean-change@1",
+      "draftReceipts": [
+        "6824278e313836a6460350778265f0f558e20871abb2a611a386039e0c48cd26",
+        "3df7aa69b619dd76bda9deab8000a07ea60fa54c6d885e0a4bf65b0f133dc263"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-mean-change.json",
+      "lesson": "math-primary-mean-change-lesson.json",
+      "guide": "math-primary-mean-change-guide.md",
+      "checkpoint": "authoring/377.txt + 376.txt + mean-change-comparisons.txt + mean-change-groups.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "unorderedPairs": 66,
+        "validPairs": 2,
+        "clubSplits": 5,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared the change in the sum with the change in the number of observations. Checked all remaining score pairs, five transfers and positive group splits, de-duplicated a shared book, and reconstructed the change in the mix of walkers.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recomputed group totals and all positive club splits, player transfers, and 66 possible unordered pairs of remaining scores.",
+        "Checked an overlapping book and a reversal of the pooled average when the group weights change."
+      ],
+      "practiceChecks": [
+        "Remove a reading below the old mean.",
+        "Distinguish one reading from no readings."
+      ],
+      "coverage": "Adding or removing observations, scaling values, pooling and interpreting group means.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact averages with each individual counted once. Overlap must be identified before pooling."
     }
   ],
-  "activeReason": "Use exact totals and counts to explain why averaging group means can give the wrong result.",
+  "activeReason": "Contrast ordering with equal sharing after learning about changes in the arithmetic mean.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8926,22 +9012,22 @@
     "unit:foundation-primary-strip-chart@1": "94e292dbe313f6c7df7552497bdbe2edc6a2a5aa7923a9e6098ada3df90f6191",
     "unit:foundation-primary-dot-plot@1": "97f3cf34edae5f0d4954312edda3478f00a1dcf30989d243a455adde3b2a897e",
     "unit:foundation-primary-mean@1": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b",
-    "unit:foundation-primary-mean-change@1": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d"
+    "unit:foundation-primary-mean-change@1": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d",
+    "unit:foundation-primary-median@1": "574b452f94790114f525477f57886d57e0cd66c0a4c05a14cdb2658d8aa6d53a"
   },
-  "pendingAfter": "Order the data and locate the median, including for even counts and repeated values.",
+  "pendingAfter": "Compare frequency and spread using the mode and range.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-mean-change@1",
+    "unit": "unit:foundation-primary-median@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-mean@1",
-    "objective": "learning-objective:foundation-primary-mean-change@1",
-    "concept": "concept:foundation-primary-mean-change@1",
-    "course": "course:foundation-primary-mean-change@1",
+    "prerequisite": "concept:foundation-primary-mean-change@1",
+    "objective": "learning-objective:foundation-primary-median@1",
+    "concept": "concept:foundation-primary-median@1",
+    "course": "course:foundation-primary-median@1",
     "draftReceipts": [
-      "6824278e313836a6460350778265f0f558e20871abb2a611a386039e0c48cd26",
-      "3df7aa69b619dd76bda9deab8000a07ea60fa54c6d885e0a4bf65b0f133dc263"
+      "94846aab419e214f5fcd2453206a5a347d33ad24a32e6fdaeca40d8503286c19"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8954,9 +9040,9 @@
         "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 4,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -8964,10 +9050,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-mean-change.json",
-    "lesson": "math-primary-mean-change-lesson.json",
-    "guide": "math-primary-mean-change-guide.md",
-    "checkpoint": "authoring/377.txt + 376.txt + mean-change-comparisons.txt + mean-change-groups.txt",
+    "sourcePacket": "foundation-primary-median.json",
+    "lesson": "math-primary-median-lesson.json",
+    "guide": "math-primary-median-guide.md",
+    "checkpoint": "authoring/median-order.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8975,11 +9061,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 105,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "unorderedPairs": 66,
-      "validPairs": 2,
-      "clubSplits": 5,
+      "middleTriples": 1000,
+      "pathSamples": 121,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8988,7 +9073,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared the change in the sum with the change in the number of observations. Checked all remaining score pairs, five transfers and positive group splits, de-duplicated a shared book, and reconstructed the change in the mix of walkers.",
+    "review": "Checked sorted multisets, both middle places, ties and subgroup counterexamples. Exhausted the central travel-time interval and checked a distance minimum by the two outer-pair bounds and a grid.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

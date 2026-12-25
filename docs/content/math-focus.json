@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-rectangle-area@1",
+  "activeUnit": "unit:foundation-primary-area-units@1",
   "activePhase": "primary",
-  "nextObjective": "Derive the area rule for rectangles, measure square regions and recover a missing dimension.",
+  "nextObjective": "Explain square-unit conversions and compare areas given in different units.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -6593,9 +6593,94 @@
         "recovery"
       ],
       "scopeNote": "Unit squares are equal. Estimates for curved outlines use strict partial areas, not necessarily halves."
+    },
+    {
+      "unit": "unit:foundation-primary-rectangle-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-grid-area@1",
+      "objective": "learning-objective:foundation-primary-rectangle-area@1",
+      "concept": "concept:foundation-primary-rectangle-area@1",
+      "course": "course:foundation-primary-rectangle-area@1",
+      "draftReceipts": [
+        "66b479104d79f95b672571a053ea56d937ae178ac6224ead259321c56c9265a6",
+        "01be1034e6c044ae9ca3e8fe367bd75491155e62ea040fd0d0de1fcf20397921"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-rectangle-area.json",
+      "lesson": "math-primary-rectangle-area-lesson.json",
+      "guide": "math-primary-rectangle-area-guide.md",
+      "checkpoint": "authoring/325.txt + 324.txt + rectangle-area-details.txt + rectangle-area-mat-units.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rectangularArrays": 10000,
+        "integerPerimeterCases": 9,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Counted cells across 10,000 rectangular arrays and checked equal perimeter alternatives. Verified length units, missing dimensions, order thresholds and tiling restrictions independently of the answer keys.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the width, height and area of arrays using repeated counts and products.",
+        "Compared perimeters, edge fits and the extra corner in two-direction growth."
+      ],
+      "practiceChecks": [
+        "Find the number of gaps on a marked edge.",
+        "Check whether whole tiles can cover the short edge."
+      ],
+      "coverage": "Area rule, squares, missing lengths, unit alignment, extrema and whole tile constraints.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive lengths in a common unit. The tiling argument uses intact, aligned squares."
     }
   ],
-  "activeReason": "A complete rectangular array lets learners use multiplication in place of counting every unit square.",
+  "activeReason": "A square unit can be partitioned into an array with a length conversion on each axis.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -6678,22 +6763,23 @@
     "unit:foundation-primary-metric-length@1": "2b89d72c09a22f4f38aec51c813382aa89bd53d7763637f17383c47978d998a1",
     "unit:foundation-primary-perimeter@1": "3d5bd562df6699f92c50482b706009af23a1fd64d968c90540960fb3bd3efddb",
     "unit:foundation-primary-grid-area@1": "38db8162da3c17c1234cc1de97910970b0398e0648ca7c2f5896f00511073a22",
-    "unit:foundation-primary-rectangle-area@1": "d5c84c9881f93fa1368fc56ff6e6bc305d52e07ff0939841aa48f276f612aabd"
+    "unit:foundation-primary-rectangle-area@1": "d5c84c9881f93fa1368fc56ff6e6bc305d52e07ff0939841aa48f276f612aabd",
+    "unit:foundation-primary-area-units@1": "4689dd0b49c8f18a68b4e2f2f51b0b146ac2f8532968987c76b960ff35894879"
   },
-  "pendingAfter": "Convert square metric units and compare areas expressed in different units.",
+  "pendingAfter": "Dissect composite rectilinear regions into rectangles, accounting for gaps and overlaps.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-rectangle-area@1",
+    "unit": "unit:foundation-primary-area-units@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-grid-area@1",
-    "objective": "learning-objective:foundation-primary-rectangle-area@1",
-    "concept": "concept:foundation-primary-rectangle-area@1",
-    "course": "course:foundation-primary-rectangle-area@1",
+    "prerequisite": "concept:foundation-primary-rectangle-area@1",
+    "objective": "learning-objective:foundation-primary-area-units@1",
+    "concept": "concept:foundation-primary-area-units@1",
+    "course": "course:foundation-primary-area-units@1",
     "draftReceipts": [
-      "66b479104d79f95b672571a053ea56d937ae178ac6224ead259321c56c9265a6",
-      "01be1034e6c044ae9ca3e8fe367bd75491155e62ea040fd0d0de1fcf20397921"
+      "d012dec8943d11fb495d7f7a2ad3125cc7279d7d37e47c2fbd9570ccb963879e",
+      "27f86c45eba06e0b34653ec6cc6c150ba3a502943b894df4baa4a59a78c5b3c2"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -6701,14 +6787,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 2,
+        "advanced": 6,
+        "introductory": 1,
         "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 4,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -6716,10 +6802,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-rectangle-area.json",
-    "lesson": "math-primary-rectangle-area-lesson.json",
-    "guide": "math-primary-rectangle-area-guide.md",
-    "checkpoint": "authoring/325.txt + 324.txt + rectangle-area-details.txt + rectangle-area-mat-units.txt",
+    "sourcePacket": "foundation-primary-area-units.json",
+    "lesson": "math-primary-area-units-lesson.json",
+    "guide": "math-primary-area-units-guide.md",
+    "checkpoint": "authoring/327.txt + 326.txt + area-units-comparisons.txt + area-units-metrics.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -6727,10 +6813,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 105,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rectangularArrays": 10000,
-      "integerPerimeterCases": 9,
+      "roundingSamples": 50001,
+      "halfwayCases": 50,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6739,7 +6825,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Counted cells across 10,000 rectangular arrays and checked equal perimeter alternatives. Verified length units, missing dimensions, order thresholds and tiling restrictions independently of the answer keys.",
+    "review": "Verified two-axis conversions, carrying, remainders, overlapping areas, rates and inverse stamp dimensions. Recounted the rounding interval with whole square centimeters and tested exact ties.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

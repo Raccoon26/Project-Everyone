@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-growing-patterns@1",
+  "activeUnit": "unit:foundation-primary-equal-values@1",
   "activePhase": "primary",
-  "nextObjective": "Explain a growing pattern by how it is made, compare plausible continuations and calculate a later stage.",
+  "nextObjective": "Read equality as sameness of value, replace equals and check each link in a calculation.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9909,9 +9909,93 @@
         "recovery"
       ],
       "scopeNote": "Fictional rules and tickets only. Compare individual and group balances explicitly."
+    },
+    {
+      "unit": "unit:foundation-primary-growing-patterns@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-cost-plans@1",
+      "objective": "learning-objective:foundation-primary-growing-patterns@1",
+      "concept": "concept:foundation-primary-growing-patterns@1",
+      "course": "course:foundation-primary-growing-patterns@1",
+      "draftReceipts": [
+        "2f9f2e62e99c6a95fc031d79b60224cc1491e4a72a9e6e5e56114426f4abb2cc"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-growing-patterns.json",
+      "lesson": "math-primary-growing-patterns-lesson.json",
+      "guide": "math-primary-growing-patterns-guide.md",
+      "checkpoint": "authoring/growing-patterns-steps.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 102,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "stagesCompared": 100,
+        "expressionMatches": [100, 1, 0, 100],
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified the growth rule by construction. Checked boundary tiles, shelves, branching tips, alternating increases, and how two different rules can fit a shared prefix. Compared four bead expressions across the first hundred stages in addition to the structural proof.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified both counting rules on the first hundred displays. The numerical checks supplement the structural proof and do not establish a general rule on their own.",
+        "Checked the private trilingual table, tile and branch companion in 18 browser layouts, including 320px at 200 percent. Verified captions and shape counts in all 21 stage diagrams. Normal vertical page scrolling is expected."
+      ],
+      "practiceChecks": [
+        "Recover the number of tables from the seat count.",
+        "Explain why a particular odd count cannot fill every seat."
+      ],
+      "coverage": "Fixed and changing increments, step number, structure, competing rules and distinguishing the increase from the total.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A finite list of observations may fit multiple rules. The construction determines the continuation."
     }
   ],
-  "activeReason": "Connect repeated charges and fixed amounts to rules involving position and the number of increases.",
+  "activeReason": "Use the equivalent ways of counting a growing pattern to introduce equality beyond a result on the right.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10033,21 +10117,22 @@
     "unit:foundation-primary-work-back@1": "7fdb62a09b5ad6c91b6c8b068b25ce75bf99037817cf536816349fd395c3cbe1",
     "unit:foundation-primary-rate-stories@1": "5c2626504bdd63fbdd0171c25932ce67d0aead7d6e1476743dd4327cfee7d484",
     "unit:foundation-primary-cost-plans@1": "3bb79e51ee4a34fc498b4fc7139505ef76bb31aa65ccf7b676c79c336555e1a3",
-    "unit:foundation-primary-growing-patterns@1": "1077fca7d7e3a5a3ceafcfc73b0be7b92e81dd16bbd34d48bc8acad00a194d48"
+    "unit:foundation-primary-growing-patterns@1": "1077fca7d7e3a5a3ceafcfc73b0be7b92e81dd16bbd34d48bc8acad00a194d48",
+    "unit:foundation-primary-equal-values@1": "89e341d255fcaf946da16f8c904fe4027fddb494b1d8d9a789b0be5286308ff8"
   },
-  "pendingAfter": "Interpret the equals sign as a claim that expressions have the same value.",
+  "pendingAfter": "Combine measurement, scaling and arithmetic in school garden design.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-growing-patterns@1",
+    "unit": "unit:foundation-primary-equal-values@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-cost-plans@1",
-    "objective": "learning-objective:foundation-primary-growing-patterns@1",
-    "concept": "concept:foundation-primary-growing-patterns@1",
-    "course": "course:foundation-primary-growing-patterns@1",
+    "prerequisite": "concept:foundation-primary-growing-patterns@1",
+    "objective": "learning-objective:foundation-primary-equal-values@1",
+    "concept": "concept:foundation-primary-equal-values@1",
+    "course": "course:foundation-primary-equal-values@1",
     "draftReceipts": [
-      "2f9f2e62e99c6a95fc031d79b60224cc1491e4a72a9e6e5e56114426f4abb2cc"
+      "ecab117e508a5f49ece8d09af5371ad35d72500124d66db9d8b7bc1515bf205b"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -10060,9 +10145,9 @@
         "standard": 4
       },
       "type": {
-        "choice": 2,
-        "multiple": 1,
-        "numeric": 4,
+        "choice": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -10070,10 +10155,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-growing-patterns.json",
-    "lesson": "math-primary-growing-patterns-lesson.json",
-    "guide": "math-primary-growing-patterns-guide.md",
-    "checkpoint": "authoring/growing-patterns-steps.txt",
+    "sourcePacket": "foundation-primary-equal-values.json",
+    "lesson": "math-primary-equal-values-lesson.json",
+    "guide": "math-primary-equal-values-guide.md",
+    "checkpoint": "authoring/equal-values-balances.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -10081,10 +10166,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 102,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "stagesCompared": 100,
-      "expressionMatches": [100, 1, 0, 100],
+      "orderedAssignmentsChecked": 81,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10093,7 +10177,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified the growth rule by construction. Checked boundary tiles, shelves, branching tips, alternating increases, and how two different rules can fit a shared prefix. Compared four bead expressions across the first hundred stages in addition to the structural proof.",
+    "review": "Checked the direction of equality, valid and invalid chains, unknown pouches, sum versus difference, all allowed digits and counterexamples to changing only part of each side. Replaced a preliminary transfer that repeated an earlier marble problem with weight substitution.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

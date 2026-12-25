@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-primes@1",
+  "activeUnit": "unit:foundation-primary-prime-factors@1",
   "activePhase": "primary",
-  "nextObjective": "Recognize prime and composite numbers by their positive factors and justify a complete search on a small interval.",
+  "nextObjective": "Build, read and compare prime factorizations with repeated factors and use them to solve grouping problems.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3659,9 +3659,96 @@
         "recovery"
       ],
       "scopeNote": "Whole-number examples with stated bounds. Zero is not eligible as a least positive common multiple."
+    },
+    {
+      "unit": "unit:foundation-primary-primes@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-common-multiples@1",
+      "objective": "learning-objective:foundation-primary-primes@1",
+      "concept": "concept:foundation-primary-primes@1",
+      "course": "course:foundation-primary-primes@1",
+      "draftReceipts": [
+        "957486b900b337ef7fdc28e60db59caf41fe6ff8e7f553bd33713d7d540df0c5",
+        "209400a1b1f92d4e6768670e8b44127f0e0f8cafa527d26359afa492be4fc34b"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 7
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-primes.json",
+      "lesson": "math-primary-primes-lesson.json",
+      "guide": "math-primary-primes-guide.md",
+      "checkpoint": "authoring/255.txt + 254-keyed.txt + primes-reasoned.txt + primes-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 156,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "classified": 101,
+        "primes": 25,
+        "composites": 74,
+        "threeFactors": 4,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared all numbers from zero to one hundred by positive factor counts, square stopping bounds and crossing out multiples. Checked every choice including two consecutive attendance totals and all three-factor numbers to fifty.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked all values from zero through one hundred with factor counts, factor-pair bounds and a sieve. The cases zero and one are outside both classes.",
+        "Verified the two successive group sizes, odd runs, sums, shared divisors, gaps and the complete list with exactly three factors."
+      ],
+      "practiceChecks": [
+        "Distinguish one rectangle from one factor, explain the even exception and identify counterexamples.",
+        "Use a square bound and reject an incomplete multiplication chart as evidence."
+      ],
+      "coverage": "Definition, array and factor pair models, sieve, counterexamples and transfer to short proofs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Small whole numbers. Check the square boundary inclusively. The runs of three refer to adjacent entries in the positive odd integers."
     }
   ],
-  "activeReason": "Connect the factor pairs and multiples already studied, including the special cases zero, one and two.",
+  "activeReason": "Move from recognizing primes to complete products. Reuse factors and multiples to check the result.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3710,22 +3797,23 @@
     "unit:foundation-primary-multiples@1": "68eb1a9780a92c0e38c3d428d80ded8b06ec72df5d61ee1d2c2e2dbba59c836f",
     "unit:foundation-primary-common-factors@1": "9ca5d6031a94ea794ed5094c89e450c303ef46dda364e15fc4f01eb3a27951c7",
     "unit:foundation-primary-common-multiples@1": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd",
-    "unit:foundation-primary-primes@1": "8611e5178cb9f030850389bdef1ee3e1d9b97cae7c50d1c95df6725e26b736be"
+    "unit:foundation-primary-primes@1": "8611e5178cb9f030850389bdef1ee3e1d9b97cae7c50d1c95df6725e26b736be",
+    "unit:foundation-primary-prime-factors@1": "ddcbbc4a85dcf3a4cd0671a59f70b6ebcccc92c8f51ffe04a9a8f8ce32c77448"
   },
-  "pendingAfter": "Use prime factors to explain divisibility and reconstruct a number.",
+  "pendingAfter": "Compare quantities as ratios, specifying order, units and the chosen whole.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-primes@1",
+    "unit": "unit:foundation-primary-prime-factors@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-common-multiples@1",
-    "objective": "learning-objective:foundation-primary-primes@1",
-    "concept": "concept:foundation-primary-primes@1",
-    "course": "course:foundation-primary-primes@1",
+    "prerequisite": "concept:foundation-primary-primes@1",
+    "objective": "learning-objective:foundation-primary-prime-factors@1",
+    "concept": "concept:foundation-primary-prime-factors@1",
+    "course": "course:foundation-primary-prime-factors@1",
     "draftReceipts": [
-      "957486b900b337ef7fdc28e60db59caf41fe6ff8e7f553bd33713d7d540df0c5",
-      "209400a1b1f92d4e6768670e8b44127f0e0f8cafa527d26359afa492be4fc34b"
+      "8b3f09adff11930aa799457748ca9d600fd77a9ca593f29ea87bdd8d208aba60",
+      "823cfe28be06069772dd2f1b9fea1c1057147578b53c2a4cb4d5035d3b9e4d72"
     ],
     "recordsAdded": 187,
     "newDrafts": 12,
@@ -3734,8 +3822,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 1,
-        "standard": 7
+        "introductory": 3,
+        "standard": 5
       },
       "type": {
         "choice": 3,
@@ -3748,10 +3836,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-primes.json",
-    "lesson": "math-primary-primes-lesson.json",
-    "guide": "math-primary-primes-guide.md",
-    "checkpoint": "authoring/255.txt + 254-keyed.txt + primes-reasoned.txt + primes-selected.txt",
+    "sourcePacket": "foundation-primary-prime-factors.json",
+    "lesson": "math-primary-prime-factors-lesson.json",
+    "guide": "math-primary-prime-factors-guide.md",
+    "checkpoint": "authoring/257.txt + 256.txt + prime-factors-shared.txt + prime-factors-selected.txt",
     "evidence": {
       "independentRecount": 12,
       "manualItems": 4,
@@ -3761,10 +3849,10 @@
       "localeViews": 108,
       "responseChecks": 156,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "classified": 101,
-      "primes": 25,
-      "composites": 74,
-      "threeFactors": 4,
+      "cardModels": 144,
+      "squareChecks": 144,
+      "orderedPairs": 20736,
+      "products": 9,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3773,7 +3861,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared all numbers from zero to one hundred by positive factor counts, square stopping bounds and crossing out multiples. Checked every choice including two consecutive attendance totals and all three-factor numbers to fifty.",
+    "review": "Checked small whole numbers by matching prime cards and listing all possible factors, and used direct multiples as a second calculation. Verified both packaging constraints, exponent readings, square arrays and the two unordered pairs meeting both extrema.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

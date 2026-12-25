@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-prime-factors@1",
+  "activeUnit": "unit:foundation-primary-ratio-meaning@1",
   "activePhase": "primary",
-  "nextObjective": "Build, read and compare prime factorizations with repeated factors and use them to solve grouping problems.",
+  "nextObjective": "Represent two quantities as an ordered ratio, distinguishing the two parts from the total and comparing like measurements in one unit.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3746,9 +3746,96 @@
         "recovery"
       ],
       "scopeNote": "Small whole numbers. Check the square boundary inclusively. The runs of three refer to adjacent entries in the positive odd integers."
+    },
+    {
+      "unit": "unit:foundation-primary-prime-factors@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-primes@1",
+      "objective": "learning-objective:foundation-primary-prime-factors@1",
+      "concept": "concept:foundation-primary-prime-factors@1",
+      "course": "course:foundation-primary-prime-factors@1",
+      "draftReceipts": [
+        "8b3f09adff11930aa799457748ca9d600fd77a9ca593f29ea87bdd8d208aba60",
+        "823cfe28be06069772dd2f1b9fea1c1057147578b53c2a4cb4d5035d3b9e4d72"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 3,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-prime-factors.json",
+      "lesson": "math-primary-prime-factors-lesson.json",
+      "guide": "math-primary-prime-factors-guide.md",
+      "checkpoint": "authoring/257.txt + 256.txt + prime-factors-shared.txt + prime-factors-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 156,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "cardModels": 144,
+        "squareChecks": 144,
+        "orderedPairs": 20736,
+        "products": 9,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked small whole numbers by matching prime cards and listing all possible factors, and used direct multiples as a second calculation. Verified both packaging constraints, exponent readings, square arrays and the two unordered pairs meeting both extrema.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed all factors of 1 through 144 from available prime cards and checked equal pairings against square arrays.",
+        "Compared shared and combined copies with greatest common factors and least common multiples for 20,736 ordered pairs."
+      ],
+      "practiceChecks": [
+        "Contrast complete and partial trees, identify a repeated factor and read exponents as multiplicities.",
+        "Explain the extra group requirement, a square array and all unordered pairs with two prescribed common extrema."
+      ],
+      "coverage": "Small positive whole numbers. Products of primes and their multiplicities, divisor counts, matching cards and inverse problems.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Uses uniqueness of prime factorization without requiring its proof. International sequence into early secondary topics."
     }
   ],
-  "activeReason": "Move from recognizing primes to complete products. Reuse factors and multiples to check the result.",
+  "activeReason": "Before simplifying ratios with common factors, identify the quantities and their order. Separate additive comparison from a multiplicative relationship.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3798,37 +3885,37 @@
     "unit:foundation-primary-common-factors@1": "9ca5d6031a94ea794ed5094c89e450c303ef46dda364e15fc4f01eb3a27951c7",
     "unit:foundation-primary-common-multiples@1": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd",
     "unit:foundation-primary-primes@1": "8611e5178cb9f030850389bdef1ee3e1d9b97cae7c50d1c95df6725e26b736be",
-    "unit:foundation-primary-prime-factors@1": "ddcbbc4a85dcf3a4cd0671a59f70b6ebcccc92c8f51ffe04a9a8f8ce32c77448"
+    "unit:foundation-primary-prime-factors@1": "ddcbbc4a85dcf3a4cd0671a59f70b6ebcccc92c8f51ffe04a9a8f8ce32c77448",
+    "unit:foundation-primary-ratio-meaning@1": "19faadb5c0de21ff8a2943956c8a925304987060c76b4b92fc1ea24eedda5dd0"
   },
-  "pendingAfter": "Compare quantities as ratios, specifying order, units and the chosen whole.",
+  "pendingAfter": "Construct and justify equivalent ratios, including simplification and scaling.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-prime-factors@1",
+    "unit": "unit:foundation-primary-ratio-meaning@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-primes@1",
-    "objective": "learning-objective:foundation-primary-prime-factors@1",
-    "concept": "concept:foundation-primary-prime-factors@1",
-    "course": "course:foundation-primary-prime-factors@1",
+    "prerequisite": "concept:foundation-primary-prime-factors@1",
+    "objective": "learning-objective:foundation-primary-ratio-meaning@1",
+    "concept": "concept:foundation-primary-ratio-meaning@1",
+    "course": "course:foundation-primary-ratio-meaning@1",
     "draftReceipts": [
-      "8b3f09adff11930aa799457748ca9d600fd77a9ca593f29ea87bdd8d208aba60",
-      "823cfe28be06069772dd2f1b9fea1c1057147578b53c2a4cb4d5035d3b9e4d72"
+      "6572bd02e5cedfd22f7c98059e68db9bbba2dbb107a30ea3346204db10a856f4",
+      "632910a3f75891edbdb7bc27a656c0c161e06b09c5d4316deb27627fa2b86488"
     ],
-    "recordsAdded": 187,
-    "newDrafts": 12,
+    "recordsAdded": 174,
+    "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 3,
         "introductory": 3,
         "standard": 5
       },
       "type": {
-        "choice": 3,
-        "multiple": 2,
-        "numeric": 3,
+        "choice": 6,
+        "multiple": 1,
         "proof": 4
       }
     },
@@ -3836,23 +3923,23 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-prime-factors.json",
-    "lesson": "math-primary-prime-factors-lesson.json",
-    "guide": "math-primary-prime-factors-guide.md",
-    "checkpoint": "authoring/257.txt + 256.txt + prime-factors-shared.txt + prime-factors-selected.txt",
+    "sourcePacket": "foundation-primary-ratio-meaning.json",
+    "lesson": "math-primary-ratio-meaning-lesson.json",
+    "guide": "math-primary-ratio-meaning-guide.md",
+    "checkpoint": "authoring/quality-correction-041.txt + 258.txt + ratio-meaning-arguments.txt + ratio-meaning-selected.txt",
     "evidence": {
-      "independentRecount": 12,
+      "independentRecount": 11,
       "manualItems": 4,
-      "objectiveItems": 8,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 12,
-      "localeViews": 108,
-      "responseChecks": 156,
+      "distinctRendered": 11,
+      "localeViews": 99,
+      "responseChecks": 129,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "cardModels": 144,
-      "squareChecks": 144,
-      "orderedPairs": 20736,
-      "products": 9,
+      "orderedPairs": 10000,
+      "directionChanges": 9900,
+      "unionChecks": 348350,
+      "conservedTotals": 515000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3861,7 +3948,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked small whole numbers by matching prime cards and listing all possible factors, and used direct multiples as a second calculation. Verified both packaging constraints, exponent readings, square arrays and the two unordered pairs meeting both extrema.",
+    "review": "Checked direction, the reference group, unit conversions, overlap and transfer between categories. Clarified the hint for individual comparison statements and marked silent beats explicitly. Compared with earlier multiplicative questions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

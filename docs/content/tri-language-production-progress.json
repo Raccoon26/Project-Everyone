@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 472,
+  "stagedNew": 508,
   "stagedExistingCompleted": 92,
-  "cumulativeOriginalCandidates": 1472,
-  "remainingDistinctQuestions": 498528,
-  "distinctTargetPercent": 0.2944,
+  "cumulativeOriginalCandidates": 1508,
+  "remainingDistinctQuestions": 498492,
+  "distinctTargetPercent": 0.3016,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 564,
-  "combinedAllThreeStructural": 565,
+  "stagedAllThreeInternal": 600,
+  "combinedAllThreeStructural": 601,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 472,
+      "newWrittenAndInternallyChecked": 508,
       "existingNewLanguageWritten": 89,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 572,
-      "combinedStructurallyComplete": 570
+      "combinedWritten": 608,
+      "combinedStructurallyComplete": 606
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 472,
+      "newWrittenAndInternallyChecked": 508,
       "existingNewLanguageWritten": 76,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 571,
-      "combinedStructurallyComplete": 566
+      "combinedWritten": 607,
+      "combinedStructurallyComplete": 602
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 472,
+      "newWrittenAndInternallyChecked": 508,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 1466,
-      "combinedStructurallyComplete": 1466
+      "combinedWritten": 1502,
+      "combinedStructurallyComplete": 1502
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 387,
-      "cumulative": 424
+      "stagedNew": 423,
+      "cumulative": 460
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 207,
-      "cumulative": 323
+      "stagedNew": 243,
+      "cumulative": 359
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 235,
-      "cumulative": 821
+      "stagedNew": 249,
+      "cumulative": 835
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 56,
-      "cumulative": 149
+      "stagedNew": 60,
+      "cumulative": 153
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 104,
-      "cumulative": 248
+      "stagedNew": 110,
+      "cumulative": 254
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 73,
-      "cumulative": 213
+      "stagedNew": 85,
+      "cumulative": 225
     },
     "symbolic": {
       "registered": 0,
@@ -291,13 +291,17 @@
     {
       "id": "question:tri-fraction-mixed-unit",
       "reason": "This asks for exactly the whole-to-unit exchange already demonstrated by the teacher example. Keep optional practice but exclude from independent stock."
+    },
+    {
+      "id": "question:tri-measure-frac-recover",
+      "reason": "Retain privately for practice. The inverse tank problem in the teacher guide tests the same reconstruction and a fractional observed volume alone does not justify separate credit."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 16707584,
-    "activePayloadBytes": 12292579,
-    "newPayloadBytes": 11250426,
+    "bytes": 17739776,
+    "activePayloadBytes": 13176587,
+    "newPayloadBytes": 12134434,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1415,6 +1419,56 @@
         "bytes": 4485
       },
       {
+        "file": "222.txt",
+        "sha256": "d87574ab6b33d61b8f1bd4a47d80f7d4bb71ac700629cf546db14f013f3f93ad",
+        "bytes": 3936
+      },
+      {
+        "file": "223.txt",
+        "sha256": "a585a504047b5f1ac64d938259b2c4b35198ea87e7c36e18328472ae4aaaf990",
+        "bytes": 4412
+      },
+      {
+        "file": "224.txt",
+        "sha256": "f0294018b04190c62da6242f8f52e9e9e5950f8745256827a10d315a6aab4c8c",
+        "bytes": 4434
+      },
+      {
+        "file": "225.txt",
+        "sha256": "c4aea4674979adfe5946079a86a9bfb1f301df0c39d505a6e28660b110b0c8be",
+        "bytes": 4624
+      },
+      {
+        "file": "226.txt",
+        "sha256": "bb4339d15c61eed31335df18f2cdfec871cafa093ce5c70fa192c219875bd933",
+        "bytes": 3193
+      },
+      {
+        "file": "227.txt",
+        "sha256": "9f2f260d610946606609ab0820cf39916c849797c027d0f3b8ee1587d5cef26e",
+        "bytes": 4670
+      },
+      {
+        "file": "228.txt",
+        "sha256": "2602c2cc91d537914db8e1c1821de113240d86f61e0233410880f23df6c0f4ec",
+        "bytes": 4782
+      },
+      {
+        "file": "229.txt",
+        "sha256": "c7ee5a3eda34620d77dccd4884f6915334f15881a6ec8f33c84b903b195d92dc",
+        "bytes": 3492
+      },
+      {
+        "file": "230.txt",
+        "sha256": "fcf5ca9a82809f56b9a5d9a0df0168cc3f4868edca9af94e57e19ad0bb7f74f8",
+        "bytes": 4753
+      },
+      {
+        "file": "231.txt",
+        "sha256": "add7f187387daf921a18bb9dd6296838002556259a63a3695c0fa7808901fb14",
+        "bytes": 4058
+      },
+      {
         "file": "complement-only-218.txt",
         "sha256": "19d37609d04083c6feae271778375234c09c7802eddf249590965e8d3ef5a37d",
         "bytes": 1666
@@ -1530,6 +1584,26 @@
         "bytes": 1894
       },
       {
+        "file": "decimal-context-edited.txt",
+        "sha256": "5f6666ee1dfd0bfc03793f26004f2cea09bdca431c6187d5c7f0f8f460e10926",
+        "bytes": 7060
+      },
+      {
+        "file": "decimal-context.txt",
+        "sha256": "510987fdd4ace8e811642f65e7a5aaad8e8ae03eb04320d237ca024b54795567",
+        "bytes": 7206
+      },
+      {
+        "file": "decimal-reason-edited.txt",
+        "sha256": "87e480df6b93376e97fad17f73308520b87720b97226ff2d53168fe97f8219c0",
+        "bytes": 7557
+      },
+      {
+        "file": "decimal-reason.txt",
+        "sha256": "212f7ef4b767b9e85c35321d18473fea7d6be202237e3df683d041637bb9d616",
+        "bytes": 7524
+      },
+      {
         "file": "foundation-balance-mass.json",
         "sha256": "c525770605fc62d8ae94ee8e904b0a67e29739e12936bab0f17d345e9dfb108d",
         "bytes": 10412
@@ -1585,6 +1659,11 @@
         "bytes": 9930
       },
       {
+        "file": "foundation-primary-decimal-place.json",
+        "sha256": "d3359da4e515095bb03d18561d2b22ef76a2a3c3404e8026166d8e1f54cbdefb",
+        "bytes": 10042
+      },
+      {
         "file": "foundation-primary-division-meanings.json",
         "sha256": "003c978d92562bc0924dcc3efcaf662f8e2172f304098585c88e90f4a7f2a081",
         "bytes": 10018
@@ -1618,6 +1697,16 @@
         "file": "foundation-primary-fraction-mixed.json",
         "sha256": "e06c185c83e35a1417be6eb9645450834b6c09125b4c6b35bd67b0e9a659eab2",
         "bytes": 10061
+      },
+      {
+        "file": "foundation-primary-fraction-product.json",
+        "sha256": "5904c894c73825f45c3fc0e22d2cd1ac15eef1a5ae78d01e259a06e61397f46b",
+        "bytes": 10068
+      },
+      {
+        "file": "foundation-primary-fraction-quotient.json",
+        "sha256": "e3a041e8a807f594b604adfcf9754c58b907359860dddb91f691d3d1ae995e3e",
+        "bytes": 10270
       },
       {
         "file": "foundation-primary-fraction-whole.json",
@@ -1850,6 +1939,16 @@
         "bytes": 3704
       },
       {
+        "file": "math-primary-decimal-place-guide.md",
+        "sha256": "d6c3e5d53cc74e8acaa530f7ce53abd35abd51bca1961d01f6b1815304019f36",
+        "bytes": 2565
+      },
+      {
+        "file": "math-primary-decimal-place-lesson.json",
+        "sha256": "b3d6488c889f5a3082d957a3332fd3303bd40d775f7cf6e0099567b0a97b450e",
+        "bytes": 4290
+      },
+      {
         "file": "math-primary-division-meanings-guide.md",
         "sha256": "01b3fc605334fcef49cfc905923231c6ec55990ea2d455e5435ea2d5ea24c7a8",
         "bytes": 3375
@@ -1918,6 +2017,26 @@
         "file": "math-primary-fraction-mixed-lesson.json",
         "sha256": "36ddac49027a5a739b4a463c2c770933a654143e3cca4b0610b320420c45945c",
         "bytes": 3686
+      },
+      {
+        "file": "math-primary-fraction-product-guide.md",
+        "sha256": "ceff89492048904f2d3ece8632b6d3c1828ee250892a7656b09b4fbc99985afd",
+        "bytes": 1886
+      },
+      {
+        "file": "math-primary-fraction-product-lesson.json",
+        "sha256": "24d9ebe953fc217922ab0f59899d8e66862149f99539f9bb33e43b41eb9c5831",
+        "bytes": 4263
+      },
+      {
+        "file": "math-primary-fraction-quotient-guide.md",
+        "sha256": "23ca0bea60c95143fec45e984ea972ab5a3dc3d460f3b8fc2498473bc31fc15d",
+        "bytes": 3914
+      },
+      {
+        "file": "math-primary-fraction-quotient-lesson.json",
+        "sha256": "65a1cfa287b097a8bb4abe440db207de2dbb5706164431bbd69c3cc94e759f1a",
+        "bytes": 4250
       },
       {
         "file": "math-primary-fraction-whole-guide.md",
@@ -2233,30 +2352,70 @@
         "file": "quality-correction-037.txt",
         "sha256": "9cfe01e96eee291c53104a06b0ac17f4e4b7942d59365c6da7c3dc723d0f3c2e",
         "bytes": 1689
+      },
+      {
+        "file": "quality-correction-038.txt",
+        "sha256": "f2618f9a86f4c0c1a63257c23506607e3dfa9d35f4ca8104b6c4604391633e5a",
+        "bytes": 2829
+      },
+      {
+        "file": "quotient-logic.txt",
+        "sha256": "e95464a6c12c7ae1e259b317c7b76fbe0cf1a723cd5ce7d39b4ecae65dce8760",
+        "bytes": 7128
+      },
+      {
+        "file": "quotient-measure.txt",
+        "sha256": "7e0d807a26cb24c775fba44f11ce6537811c9becf2c2b34f2f38dca678c0509c",
+        "bytes": 7683
+      },
+      {
+        "file": "quotient-model.txt",
+        "sha256": "e71e8b4a37670dde481d663c31412da4221376c46849e5c07f80d27a7eaabdb2",
+        "bytes": 4979
+      },
+      {
+        "file": "quotient-reason.txt",
+        "sha256": "24e612e6eb1ea72fb89ce748908ffd9cc5d3d65f3c7c6429ed00cc2c26b1e49b",
+        "bytes": 5684
+      },
+      {
+        "file": "quotient-selected.txt",
+        "sha256": "ad8ce0dc3d261d36c8878ad6f4b9e331d3270da2ed891bb343af04ba6bd98f9f",
+        "bytes": 11637
+      },
+      {
+        "file": "scaling-explanation.md",
+        "sha256": "2d16d9e656e9ff3dac5280c2f4d0f452985d29d0381620b03eef851adb7e767a",
+        "bytes": 3952
+      },
+      {
+        "file": "scaling-extension-a.txt",
+        "sha256": "e18c93ac3d0fb1acadb58c62347af8c7bc614bddf341fb9e709d16ddf4a3b451",
+        "bytes": 6603
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 564,
-      "questionAndGradingProjection": 556,
+      "boundedRegistryAndPublicationRejection": 600,
+      "questionAndGradingProjection": 592,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 8728.4264,
-      "verifiedRssBytes": 434319360
+      "verifiedMs": 12085.0125,
+      "verifiedRssBytes": 454967296
     },
-    "checkpoint": "authoring/221.txt + authoring/quality-correction-037.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/231.txt + decimal-context-edited.txt + decimal-reason-edited.txt + authoring/completions-019.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-fraction-collection@1",
+        "unit": "unit:foundation-primary-decimal-place@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-fraction-mixed@1"],
-        "disciplineCount": 424,
-        "levelCount": 323,
+        "prerequisites": ["concept:foundation-primary-fraction-quotient@1"],
+        "disciplineCount": 460,
+        "levelCount": 359,
         "unitCount": 12
       }
     ],
@@ -2265,7 +2424,7 @@
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
     ],
-    "resume": "math-primary-fraction-collection-lesson.json check. Last 221. Corrected values via 037. Next fractional measures and scale. Use math-primary-fraction-collection-guide.md."
+    "resume": "math-primary-decimal-place-lesson.json check. Read math-primary-decimal-place-guide.md. Last 231. Next exact rounding rules, accuracy and endpoints."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -2285,13 +2444,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 296375,
-      "bytes": 16886345037,
+      "files": 298448,
+      "bytes": 16940195258,
       "linksSkipped": 3215,
-      "eFree": 2472168067072
+      "eFree": 2472106856448
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement after exact division. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during scaling. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -2306,11 +2465,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 425,
+    "privateSamples": 461,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 3825,
-    "privateFeedbackLanguageRenderChecks": 3825,
-    "privateGradingResponseChecks": 5610,
+    "privateQuestionLanguageRenderChecks": 4149,
+    "privateFeedbackLanguageRenderChecks": 4149,
+    "privateGradingResponseChecks": 6030,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -2323,7 +2482,7 @@
     "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
     "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts."
   },
-  "archivedDraftCorrections": 48,
+  "archivedDraftCorrections": 49,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -2332,22 +2491,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-24T22:35:14.003Z",
+  "checkedAt": "2026-12-25T12:55:18.761Z",
   "gitCheckpoint": {
-    "commit": "7939e52380df338a7563498b08d5b79e39e48bcf",
-    "stagedNew": 65,
-    "stagedExistingCompleted": 39
+    "commit": "c3b083787961f2800a0d1a084022d02fa547ffbc",
+    "stagedNew": 496,
+    "stagedExistingCompleted": 92
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 383,
+    "newOriginals": 419,
     "existingCompletions": 20,
-    "distinctQuestions": 403,
-    "lessonTranslations": 376,
+    "distinctQuestions": 439,
+    "lessonTranslations": 412,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 91,
-    "distinctTranslatedRecordIds": 3678,
+    "acceptedReceipts": 98,
+    "distinctTranslatedRecordIds": 4026,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-decimal-sums@1",
+  "activeUnit": "unit:foundation-primary-decimal-product@1",
   "activePhase": "primary",
-  "nextObjective": "Add and subtract decimal quantities by aligning units, regrouping and testing results with inverse operations.",
+  "nextObjective": "Explain how the product of the two place units determines the decimal point and check scale, unit and size.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3050,9 +3050,96 @@
         "recovery"
       ],
       "scopeNote": "Direct rounding of nonnegative values under an explicit half-up convention."
+    },
+    {
+      "unit": "unit:foundation-primary-decimal-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-decimal-round@1",
+      "objective": "learning-objective:foundation-primary-decimal-sums@1",
+      "concept": "concept:foundation-primary-decimal-sums@1",
+      "course": "course:foundation-primary-decimal-sums@1",
+      "draftReceipts": [
+        "29dab3023896cdfa00948d3afea06908dd0f0e6854666e8a7fa6215a29b5dedb",
+        "272e352353693e56c91eef09f1b771cdcc4817c748a72572f297e6f572209ef5"
+      ],
+      "recordsAdded": 190,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 3,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 2,
+          "numeric": 1,
+          "proof": 5
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-decimal-sums.json",
+      "lesson": "math-primary-decimal-sums-lesson.json",
+      "guide": "math-primary-decimal-sums-guide.md",
+      "checkpoint": "authoring/235.txt + quality-correction-039.txt + decimal-sums-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 5,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 159,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairs": 95286,
+        "carryOperations": 137614,
+        "borrowOperations": 111301,
+        "uniqueDigitSolution": 1,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Aligned place values, grouped and regrouped across zeros, corrected decimal minute distractors in 039 before intake. Three-language review of overlapping lengths and tray corrections.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked place alignment, trailing zeros, conversions, bounds and uniqueness including 95,286 pairs by digit-wise regrouping and integer inverse.",
+        "Revised mixed decimal minutes and seconds distractors before final intake. 12 items in ko/ja/en and all three browser engines."
+      ],
+      "practiceChecks": [
+        "Nine place-value and applied decisions plus missing digits, feasible capacity pairs and corrected totals. Written arguments receive no objective credit.",
+        "Two private receipts, replay added zero. Review adjacent guide with column chart before reuse."
+      ],
+      "coverage": "Read tenths to thousandths, subtract through zeros, check sums and differences in compatible units, account for overlap and compare with a bound.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Finite decimal inputs with nonnegative exact differences. No significant-figure conventions."
     }
   ],
-  "activeReason": "Known place values and estimates provide checks for alignment and arithmetic errors.",
+  "activeReason": "Use decimal place, estimation and the distributive law after aligned sums. Bring back the meaning of a fractional multiplier.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3094,37 +3181,38 @@
     "unit:foundation-primary-fraction-quotient@1": "e3a041e8a807f594b604adfcf9754c58b907359860dddb91f691d3d1ae995e3e",
     "unit:foundation-primary-decimal-place@1": "d3359da4e515095bb03d18561d2b22ef76a2a3c3404e8026166d8e1f54cbdefb",
     "unit:foundation-primary-decimal-round@1": "943beb46760d3e2ae53cba6ed18e5e966d664aeee61aa679faa28b83c6c46471",
-    "unit:foundation-primary-decimal-sums@1": "c4f1d0a4410398e519fd535cf0f4e6075870cff29222afef7fbdc2fe5a3259dc"
+    "unit:foundation-primary-decimal-sums@1": "c4f1d0a4410398e519fd535cf0f4e6075870cff29222afef7fbdc2fe5a3259dc",
+    "unit:foundation-primary-decimal-product@1": "bb2d2a858870098d9282d446125dccd1727eb509c6d886721ebb79c3e606f849"
   },
-  "pendingAfter": "Multiplying decimal numbers, then dividing and checking the size of a quotient.",
+  "pendingAfter": "Decimal division with equivalent units, factors and multiples, ratios, percentages, geometry, measurement and data.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-decimal-sums@1",
+    "unit": "unit:foundation-primary-decimal-product@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-decimal-round@1",
-    "objective": "learning-objective:foundation-primary-decimal-sums@1",
-    "concept": "concept:foundation-primary-decimal-sums@1",
-    "course": "course:foundation-primary-decimal-sums@1",
+    "prerequisite": "concept:foundation-primary-decimal-sums@1",
+    "objective": "learning-objective:foundation-primary-decimal-product@1",
+    "concept": "concept:foundation-primary-decimal-product@1",
+    "course": "course:foundation-primary-decimal-product@1",
     "draftReceipts": [
-      "29dab3023896cdfa00948d3afea06908dd0f0e6854666e8a7fa6215a29b5dedb",
-      "272e352353693e56c91eef09f1b771cdcc4817c748a72572f297e6f572209ef5"
+      "d1df653d9b4591742b5b2ab4ceaf5d87ca27b67b97b39c89144d679a1b099fe3",
+      "61e0a843623306ddfd5d20000ce4372b7e9c065ac177b68b9d270b42195feb97"
     ],
-    "recordsAdded": 190,
-    "newDrafts": 12,
+    "recordsAdded": 203,
+    "newDrafts": 13,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 3,
+        "advanced": 6,
+        "introductory": 2,
         "standard": 5
       },
       "type": {
         "choice": 4,
         "multiple": 2,
-        "numeric": 1,
+        "numeric": 2,
         "proof": 5
       }
     },
@@ -3132,23 +3220,23 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-decimal-sums.json",
-    "lesson": "math-primary-decimal-sums-lesson.json",
-    "guide": "math-primary-decimal-sums-guide.md",
-    "checkpoint": "authoring/235.txt + quality-correction-039.txt + decimal-sums-selected.txt",
+    "sourcePacket": "foundation-primary-decimal-product.json",
+    "lesson": "math-primary-decimal-product-lesson.json",
+    "guide": "math-primary-decimal-product-guide.md",
+    "checkpoint": "authoring/238.txt + 237.txt + 236.txt + decimal-product-selected.txt",
     "evidence": {
-      "independentRecount": 12,
+      "independentRecount": 13,
       "manualItems": 5,
-      "objectiveItems": 7,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 12,
-      "localeViews": 108,
-      "responseChecks": 159,
+      "distinctRendered": 13,
+      "localeViews": 117,
+      "responseChecks": 165,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairs": 95286,
-      "carryOperations": 137614,
-      "borrowOperations": 111301,
-      "uniqueDigitSolution": 1,
+      "pairs": 130726,
+      "smallerProducts": 32500,
+      "equalProducts": 325,
+      "largerProducts": 97500,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3157,7 +3245,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Aligned place values, grouped and regrouped across zeros, corrected decimal minute distractors in 039 before intake. Three-language review of overlapping lengths and tray corrections.",
+    "review": "Explained the half-length reference, square units and ten-thousandths in all three languages before intake. Recomputed bounds, preserved products and total demand in integer subunits.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

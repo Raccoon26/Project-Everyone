@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-angle-meaning@1",
+  "activeUnit": "unit:foundation-primary-angle-measure@1",
   "activePhase": "primary",
-  "nextObjective": "Connect angles to openings and turns, name the vertex and arms, and compare by superposition.",
+  "nextObjective": "Measure and draw angles in degrees. Distinguish the angle read from a protractor from the amount and direction of a turn.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4700,9 +4700,94 @@
         "recovery"
       ],
       "scopeNote": "Euclidean plane. Diagrams indicate order, never scale. The sole cross-topic prerequisite is the completed comparison of lengths."
+    },
+    {
+      "unit": "unit:foundation-primary-angle-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-lines@1",
+      "objective": "learning-objective:foundation-primary-angle-meaning@1",
+      "concept": "concept:foundation-primary-angle-meaning@1",
+      "course": "course:foundation-primary-angle-meaning@1",
+      "draftReceipts": [
+        "702ef26a0abfa0d9a867017f647b6f7123e6078747c276af87c3c97c231585f5",
+        "75776ea1c9d1c09f5589e75c11bf2ebeb80c394e7f228e470aef80406a9c2ab4"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 7
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-angle-meaning.json",
+      "lesson": "math-primary-angle-meaning-lesson.json",
+      "guide": "math-primary-angle-meaning-guide.md",
+      "checkpoint": "authoring/280.txt + 279.txt + angle-meaning-joined.txt + angle-meaning-intro.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 189,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "partitionCases": 286,
+        "orientationCases": 2148,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked fixed pivot, arm extension, reflection, directed turns and partition of openings. English lesson solution gives quarter turn before starting mark. Verified equivalent positions and fraction across the three versions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Used ray membership to check angle names. Compared partitions, reflections and rotation paths.",
+        "Compared positions of the arms under scaling and clockwise rotation. Checked word order of the worked fraction in English."
+      ],
+      "practiceChecks": [
+        "Compare with a right angle by placing the angle against a rectangular corner.",
+        "Reverse a known turn to recover the original heading."
+      ],
+      "coverage": "Vertex and arms, right angle, orientation, folding, aligned comparisons, specified versus shorter turns.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Compare unsigned openings below a half turn and describe larger directed motion explicitly. No degrees assumed."
     }
   ],
-  "activeReason": "A pair of rays sharing an endpoint builds directly on the previous unit. Establish the meaning of a turn before introducing measurement in degrees.",
+  "activeReason": "A right angle and a whole turn now provide two known benchmarks for reading mirrored scales and distinguishing endpoints.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4763,22 +4848,23 @@
     "unit:foundation-primary-direct-proportion@1": "39860307c8ec1b864bd66863475e4f4dd6563c79229459e4e1b256b802494c32",
     "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4",
     "unit:foundation-primary-lines@1": "c259f681f0973582007236d23fe9c271ca432d7c0cae7bf65bb75a90505e0c4b",
-    "unit:foundation-primary-angle-meaning@1": "b18f8501c14f3280224fff0ccd52893836e938bd2ca5a727f75a625553fffdde"
+    "unit:foundation-primary-angle-meaning@1": "b18f8501c14f3280224fff0ccd52893836e938bd2ca5a727f75a625553fffdde",
+    "unit:foundation-primary-angle-measure@1": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd"
   },
-  "pendingAfter": "Measure angles, classify by size and read the correct protractor scale.",
+  "pendingAfter": "Use degree measures for parts of a straight or full turn, including overlaps and intersections.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-angle-meaning@1",
+    "unit": "unit:foundation-primary-angle-measure@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-lines@1",
-    "objective": "learning-objective:foundation-primary-angle-meaning@1",
-    "concept": "concept:foundation-primary-angle-meaning@1",
-    "course": "course:foundation-primary-angle-meaning@1",
+    "prerequisite": "concept:foundation-primary-angle-meaning@1",
+    "objective": "learning-objective:foundation-primary-angle-measure@1",
+    "concept": "concept:foundation-primary-angle-measure@1",
+    "course": "course:foundation-primary-angle-measure@1",
     "draftReceipts": [
-      "702ef26a0abfa0d9a867017f647b6f7123e6078747c276af87c3c97c231585f5",
-      "75776ea1c9d1c09f5589e75c11bf2ebeb80c394e7f228e470aef80406a9c2ab4"
+      "5fc52ed35586ab378203c3247be628dfab1eaba137e76721921de84cb58e4c68",
+      "ab3f6c28ebcc048147b6f7cd8c466c8c055230809bc6503f7541612d9ebaf56d"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -4786,14 +4872,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
-        "introductory": 1,
-        "standard": 7
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 5
       },
       "type": {
         "choice": 3,
-        "multiple": 3,
-        "numeric": 1,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -4801,10 +4887,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-angle-meaning.json",
-    "lesson": "math-primary-angle-meaning-lesson.json",
-    "guide": "math-primary-angle-meaning-guide.md",
-    "checkpoint": "authoring/280.txt + 279.txt + angle-meaning-joined.txt + angle-meaning-intro.txt",
+    "sourcePacket": "foundation-primary-angle-measure.json",
+    "lesson": "math-primary-angle-measure-lesson.json",
+    "guide": "math-primary-angle-measure-guide.md",
+    "checkpoint": "authoring/282.txt + 281.txt + angle-measure-scope.txt + angle-measure-scale.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -4812,10 +4898,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 189,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "partitionCases": 286,
-      "orientationCases": 2148,
+      "acutePairs": 7921,
+      "tenthDegreeCandidates": 11,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4824,7 +4910,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked fixed pivot, arm extension, reflection, directed turns and partition of openings. English lesson solution gives quarter turn before starting mark. Verified equivalent positions and fraction across the three versions.",
+    "review": "Verified dual scales, displaced centers and strict endpoints, including possible sums of acute angles and common measurement tolerances. Confirmed that a fixed ray and an unsigned opening can admit two constructions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 753,
+  "stagedNew": 764,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1753,
-  "remainingDistinctQuestions": 498247,
-  "distinctTargetPercent": 0.3506,
+  "cumulativeOriginalCandidates": 1764,
+  "remainingDistinctQuestions": 498236,
+  "distinctTargetPercent": 0.3528,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 846,
-  "combinedAllThreeStructural": 847,
+  "stagedAllThreeInternal": 857,
+  "combinedAllThreeStructural": 858,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 753,
+      "newWrittenAndInternallyChecked": 764,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 854,
-      "combinedStructurallyComplete": 852
+      "combinedWritten": 865,
+      "combinedStructurallyComplete": 863
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 753,
+      "newWrittenAndInternallyChecked": 764,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 853,
-      "combinedStructurallyComplete": 848
+      "combinedWritten": 864,
+      "combinedStructurallyComplete": 859
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 753,
+      "newWrittenAndInternallyChecked": 764,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1747,
-      "combinedStructurallyComplete": 1747
+      "combinedWritten": 1758,
+      "combinedStructurallyComplete": 1758
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 668,
-      "cumulative": 705
+      "stagedNew": 679,
+      "cumulative": 716
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 488,
-      "cumulative": 604
+      "stagedNew": 499,
+      "cumulative": 615
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 322,
-      "cumulative": 908
+      "stagedNew": 325,
+      "cumulative": 911
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 106,
-      "cumulative": 199
+      "stagedNew": 108,
+      "cumulative": 201
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 151,
-      "cumulative": 295
+      "stagedNew": 153,
+      "cumulative": 297
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 170,
-      "cumulative": 310
+      "stagedNew": 174,
+      "cumulative": 314
     },
     "symbolic": {
       "registered": 0,
@@ -303,9 +303,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 24944640,
-    "activePayloadBytes": 19464657,
-    "newPayloadBytes": 18411547,
+    "bytes": 25255936,
+    "activePayloadBytes": 19749442,
+    "newPayloadBytes": 18696332,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1728,6 +1728,16 @@
         "bytes": 3264
       },
       {
+        "file": "281.txt",
+        "sha256": "8513ff3439edadfb6e7b875f012682bce73898146709d2106291fb36932b571b",
+        "bytes": 3031
+      },
+      {
+        "file": "282.txt",
+        "sha256": "882877ddff0be93842629fe8e7002ea62e301ac18003db8f10dc02697debbc85",
+        "bytes": 2474
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -1761,6 +1771,16 @@
         "file": "angle-measure-models.txt",
         "sha256": "c3b5f4cbb23114698984c4639c33af62047b5b43b6071f58716f752276e93051",
         "bytes": 9913
+      },
+      {
+        "file": "angle-measure-scale.txt",
+        "sha256": "f3d3953c8cd72801bbc41189682875612e737678c24d0734ebd752b6d24196f8",
+        "bytes": 19750
+      },
+      {
+        "file": "angle-measure-scope.txt",
+        "sha256": "91433c8ffae2193333c315fd1ec6a04db4a8525a33a83f8e9c065c752c3de326",
+        "bytes": 8703
       },
       {
         "file": "angle-measure-uses.txt",
@@ -2121,6 +2141,11 @@
         "file": "foundation-primary-angle-meaning.json",
         "sha256": "b18f8501c14f3280224fff0ccd52893836e938bd2ca5a727f75a625553fffdde",
         "bytes": 10326
+      },
+      {
+        "file": "foundation-primary-angle-measure.json",
+        "sha256": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd",
+        "bytes": 10461
       },
       {
         "file": "foundation-primary-arrays.json",
@@ -2556,6 +2581,16 @@
         "file": "math-primary-angle-meaning-lesson.json",
         "sha256": "8cc102ded151a03a99b9dcd330897cf5fe6b1ebee0b5be4942df9b94d9097647",
         "bytes": 4573
+      },
+      {
+        "file": "math-primary-angle-measure-guide.md",
+        "sha256": "6d4c25746f3c78d334ed0ffbec6a32f93338459b607e1df6ab88e5174378f2c2",
+        "bytes": 3802
+      },
+      {
+        "file": "math-primary-angle-measure-lesson.json",
+        "sha256": "240d049cd72d41ae93cd536e413a407df6f2f9527c24581b5824dae7e89d4497",
+        "bytes": 4606
       },
       {
         "file": "math-primary-arrays-guide.md",
@@ -3544,27 +3579,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 846,
-      "questionAndGradingProjection": 838,
+      "boundedRegistryAndPublicationRejection": 857,
+      "questionAndGradingProjection": 849,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 24569.4943,
-      "verifiedRssBytes": 417574912
+      "verifiedMs": 41257.2111,
+      "verifiedRssBytes": 413081600
     },
-    "checkpoint": "authoring/280.txt + 279.txt + angle-meaning-joined.txt + angle-meaning-intro.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/282.txt + 281.txt + angle-measure-scope.txt + angle-measure-scale.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-angle-meaning@1",
+        "unit": "unit:foundation-primary-angle-measure@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-lines@1"],
-        "disciplineCount": 705,
-        "levelCount": 604,
+        "prerequisites": ["concept:foundation-primary-angle-meaning@1"],
+        "disciplineCount": 716,
+        "levelCount": 615,
         "unitCount": 11
       }
     ],
@@ -3574,7 +3609,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-angle-meaning-lesson.json check. Use math-primary-angle-meaning-guide.md. Last 280. Next measurement in degrees."
+    "resume": "math-primary-angle-measure-lesson.json check. Use math-primary-angle-measure-guide.md. Last 282. Next angular addition and subtraction."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -3594,13 +3629,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 301588,
-      "bytes": 17015358929,
+      "files": 302116,
+      "bytes": 17028332474,
       "linksSkipped": 3215,
-      "eFree": 2472021004288
+      "eFree": 2472006377472
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during direct-proportion. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during angle-meaning. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -3615,11 +3650,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 708,
+    "privateSamples": 719,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 6372,
-    "privateFeedbackLanguageRenderChecks": 6372,
-    "privateGradingResponseChecks": 9489,
+    "privateQuestionLanguageRenderChecks": 6471,
+    "privateFeedbackLanguageRenderChecks": 6471,
+    "privateGradingResponseChecks": 9639,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -3655,22 +3690,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T15:06:55.878Z",
+  "checkedAt": "2026-12-25T15:18:09.214Z",
   "gitCheckpoint": {
-    "commit": "62172b6e4ac347b11b2a2e9171fbdb99b5a425f9",
-    "stagedNew": 742,
+    "commit": "1387f2ebc1c2b19e626a25c6565a429c19762d53",
+    "stagedNew": 753,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 664,
+    "newOriginals": 675,
     "existingCompletions": 20,
-    "distinctQuestions": 684,
-    "lessonTranslations": 664,
+    "distinctQuestions": 695,
+    "lessonTranslations": 676,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 140,
-    "distinctTranslatedRecordIds": 6408,
+    "acceptedReceipts": 142,
+    "distinctTranslatedRecordIds": 6516,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

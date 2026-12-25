@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-half-turn@1",
+  "activeUnit": "unit:foundation-primary-rotation@1",
   "activePhase": "primary",
-  "nextObjective": "Compare a half turn with a reflection. Recover the center from matching points, check paired vertices and preserve direction changes.",
+  "nextObjective": "Identify the smallest nonzero rotation that preserves the entire design and count matches in one full turn.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5564,9 +5564,94 @@
         "recovery"
       ],
       "scopeNote": "Plane figures with markings as specified. Equal areas alone do not justify symmetry."
+    },
+    {
+      "unit": "unit:foundation-primary-half-turn@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-line-symmetry@1",
+      "objective": "learning-objective:foundation-primary-half-turn@1",
+      "concept": "concept:foundation-primary-half-turn@1",
+      "course": "course:foundation-primary-half-turn@1",
+      "draftReceipts": [
+        "10810742faf10a3786c428ee44f5fafaca66d503ad05966b883edaf334b164fd",
+        "4fa3af045b95265aeffb8df8cbaef2988e89ac81ced90098ff339337a0c820b5"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-half-turn.json",
+      "lesson": "math-primary-half-turn-lesson.json",
+      "guide": "math-primary-half-turn-guide.md",
+      "checkpoint": "authoring/301.txt + 300.txt + half-turn-arguments.txt + half-turn-positions.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "startingPositions": 440,
+        "orientationTests": 200,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified corner fill patterns by decoding the Korean description into four positions. Checked every allowed swap, directions and order of turns. Distinguished a shared midpoint from equal lengths.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested all legal bead swaps, arrow directions, dancer movements and the midpoint condition on a single ruler.",
+        "Separated the position and direction of the final arrow when reversing two half turns about fixed centers. Restored the exact meaning of descriptive answers to four fill positions before comparison."
+      ],
+      "practiceChecks": [
+        "Match two triangles through a half turn of a parallelogram.",
+        "Follow a segment and its direction away from the center."
+      ],
+      "coverage": "Center, paired positions, colors and arrows, corresponding sides, counterexamples and compositions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Half turns about a fixed point for symmetry. Two centers occur only in a comparison of composed motions."
     }
   ],
-  "activeReason": "A pair across a line determines a midpoint. Under a half turn every pair must share one midpoint.",
+  "activeReason": "The half turn gives one example. A shape can have further rotations or a pattern that prevents the outline from matching in full.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5637,22 +5722,23 @@
     "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2",
     "unit:foundation-primary-quad-diagonals@1": "36f2316f3ff3925e55124dfcada4f277feb54894692e53d35227c8d84635dccd",
     "unit:foundation-primary-line-symmetry@1": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4",
-    "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d"
+    "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d",
+    "unit:foundation-primary-rotation@1": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd"
   },
-  "pendingAfter": "Investigate rotations smaller than a full turn, the smallest angle of symmetry and repetition in designs.",
+  "pendingAfter": "Study circle centers, radii and diameters, then constructions and spatial shapes.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-half-turn@1",
+    "unit": "unit:foundation-primary-rotation@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-line-symmetry@1",
-    "objective": "learning-objective:foundation-primary-half-turn@1",
-    "concept": "concept:foundation-primary-half-turn@1",
-    "course": "course:foundation-primary-half-turn@1",
+    "prerequisite": "concept:foundation-primary-half-turn@1",
+    "objective": "learning-objective:foundation-primary-rotation@1",
+    "concept": "concept:foundation-primary-rotation@1",
+    "course": "course:foundation-primary-rotation@1",
     "draftReceipts": [
-      "10810742faf10a3786c428ee44f5fafaca66d503ad05966b883edaf334b164fd",
-      "4fa3af045b95265aeffb8df8cbaef2988e89ac81ced90098ff339337a0c820b5"
+      "138280107b508334fec1e4d00dfb0d2676c7711d897f789bc080156f88ecd2d1",
+      "bc3dde08d69de5570bb4de930c49ac908abab71993c79d6d6926eb9e7d5fe80e"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5665,9 +5751,9 @@
         "standard": 5
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -5675,10 +5761,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-half-turn.json",
-    "lesson": "math-primary-half-turn-lesson.json",
-    "guide": "math-primary-half-turn-guide.md",
-    "checkpoint": "authoring/301.txt + 300.txt + half-turn-arguments.txt + half-turn-positions.txt",
+    "sourcePacket": "foundation-primary-rotation.json",
+    "lesson": "math-primary-rotation-lesson.json",
+    "guide": "math-primary-rotation-guide.md",
+    "checkpoint": "authoring/303.txt + 302.txt + rotation-turns.txt + rotation-cycles.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5686,10 +5772,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 144,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "startingPositions": 440,
-      "orientationTests": 200,
+      "lampConfigurations": 120,
+      "nontrivialShifts": 1080,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5698,7 +5784,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified corner fill patterns by decoding the Korean description into four positions. Checked every allowed swap, directions and order of turns. Distinguished a shared midpoint from equal lengths.",
+    "review": "Tested finite rotation counts and continuous symmetry separately. Exhausted every placement of three lit lamps in a ring of ten and every nonidentity position shift. Confirmed the unique repair of the radial pattern.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

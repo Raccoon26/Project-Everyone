@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 862,
+  "stagedNew": 873,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1862,
-  "remainingDistinctQuestions": 498138,
-  "distinctTargetPercent": 0.3724,
+  "cumulativeOriginalCandidates": 1873,
+  "remainingDistinctQuestions": 498127,
+  "distinctTargetPercent": 0.3746,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 955,
-  "combinedAllThreeStructural": 956,
+  "stagedAllThreeInternal": 966,
+  "combinedAllThreeStructural": 967,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 862,
+      "newWrittenAndInternallyChecked": 873,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 963,
-      "combinedStructurallyComplete": 961
+      "combinedWritten": 974,
+      "combinedStructurallyComplete": 972
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 862,
+      "newWrittenAndInternallyChecked": 873,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 962,
-      "combinedStructurallyComplete": 957
+      "combinedWritten": 973,
+      "combinedStructurallyComplete": 968
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 862,
+      "newWrittenAndInternallyChecked": 873,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1856,
-      "combinedStructurallyComplete": 1856
+      "combinedWritten": 1867,
+      "combinedStructurallyComplete": 1867
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 777,
-      "cumulative": 814
+      "stagedNew": 788,
+      "cumulative": 825
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 597,
-      "cumulative": 713
+      "stagedNew": 608,
+      "cumulative": 724
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 349,
-      "cumulative": 935
+      "stagedNew": 351,
+      "cumulative": 937
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 123,
-      "cumulative": 216
+      "stagedNew": 125,
+      "cumulative": 218
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 176,
-      "cumulative": 320
+      "stagedNew": 179,
+      "cumulative": 323
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 210,
-      "cumulative": 350
+      "stagedNew": 214,
+      "cumulative": 354
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 28102656,
-    "activePayloadBytes": 22303273,
-    "newPayloadBytes": 21250163,
+    "bytes": 28409856,
+    "activePayloadBytes": 22585249,
+    "newPayloadBytes": 21532139,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1846,6 +1846,16 @@
         "bytes": 3748
       },
       {
+        "file": "302.txt",
+        "sha256": "986f20a1d0f91fc34f9460a39bf98bf95e8950eb85fe3a478b2688c4610ec58c",
+        "bytes": 3546
+      },
+      {
+        "file": "303.txt",
+        "sha256": "a853899118535ce8991c2d8de3b50af353026120789d508ea2f63952e0cce970",
+        "bytes": 4070
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -1919,6 +1929,21 @@
         "file": "angle-sums-uses.txt",
         "sha256": "fbaf9c1e51e6a9a08ff7e2f1fdcfd9ec12cb335664f38ee62adb02ebaff2e783",
         "bytes": 8778
+      },
+      {
+        "file": "circle-parts-logic.txt",
+        "sha256": "4b18224353c72af0eb1e86e23e475d33bf9f957a77cb12a66a9f64db31df48a8",
+        "bytes": 9701
+      },
+      {
+        "file": "circle-parts-models.txt",
+        "sha256": "48f53d29cb5b4bd65dad72361771c8ad6ead0ac3ddd28e179149a390bc1bc1f0",
+        "bytes": 8608
+      },
+      {
+        "file": "circle-parts-uses.txt",
+        "sha256": "c8f7e4794a086cafc73761ef98fbcf84c8ad7484b35bc639240811612fe02e7f",
+        "bytes": 10101
       },
       {
         "file": "common-factors-logic.txt",
@@ -2484,6 +2509,11 @@
         "file": "foundation-primary-ratio-value.json",
         "sha256": "17b9fa3317c63fa7bcf4e2615e88ca7f47e67fe07eca315a9651ec1af4f80add",
         "bytes": 9889
+      },
+      {
+        "file": "foundation-primary-rotation.json",
+        "sha256": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd",
+        "bytes": 10398
       },
       {
         "file": "foundation-primary-split-products.json",
@@ -3246,6 +3276,16 @@
         "bytes": 4156
       },
       {
+        "file": "math-primary-rotation-guide.md",
+        "sha256": "518c56dd7caccb5a4e63f0b94d7b4a859b1b5b26490317d0f94f19850810984a",
+        "bytes": 3929
+      },
+      {
+        "file": "math-primary-rotation-lesson.json",
+        "sha256": "e8d65da6f3e12d87ea4fe057dd57a0871f5a01421c7621ab1180a08e3e6229db",
+        "bytes": 5107
+      },
+      {
         "file": "math-primary-split-products-guide.md",
         "sha256": "4bc24a331e881e6e456ac9a59edc8c83e3bd35b06c205fe8eeb2404649aefef3",
         "bytes": 3389
@@ -3941,6 +3981,11 @@
         "bytes": 9749
       },
       {
+        "file": "rotation-cycles.txt",
+        "sha256": "74d281d01c53211cbdc0fd2a7381f87e0e75f7fbfff004b2d52788a4b74ed5bd",
+        "bytes": 20080
+      },
+      {
         "file": "rotation-logic.txt",
         "sha256": "f15907735626f6860ad3ec4e46800c64e6e4f623a082049482ecb78b39208ca7",
         "bytes": 8995
@@ -3949,6 +3994,11 @@
         "file": "rotation-models.txt",
         "sha256": "069e7a5bab196e8fd7298ab0133379084b7172962029470f92dc4679e6b8304c",
         "bytes": 9407
+      },
+      {
+        "file": "rotation-turns.txt",
+        "sha256": "24f43af2f4edfacd1e8984c2311e89a497834acdd81b3f6121fff536c999629c",
+        "bytes": 8979
       },
       {
         "file": "rotation-uses.txt",
@@ -4047,27 +4097,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 955,
-      "questionAndGradingProjection": 947,
+      "boundedRegistryAndPublicationRejection": 966,
+      "questionAndGradingProjection": 958,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 26239.923799999997,
-      "verifiedRssBytes": 457670656
+      "verifiedMs": 26386.9719,
+      "verifiedRssBytes": 463380480
     },
-    "checkpoint": "authoring/301.txt + 300.txt + half-turn-arguments.txt + half-turn-positions.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/303.txt + 302.txt + rotation-turns.txt + rotation-cycles.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-half-turn@1",
+        "unit": "unit:foundation-primary-rotation@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-line-symmetry@1"],
-        "disciplineCount": 814,
-        "levelCount": 713,
+        "prerequisites": ["concept:foundation-primary-half-turn@1"],
+        "disciplineCount": 825,
+        "levelCount": 724,
         "unitCount": 11
       }
     ],
@@ -4077,7 +4127,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-half-turn-lesson.json check. Use math-primary-half-turn-guide.md. Last 301. Next rotational symmetry."
+    "resume": "math-primary-rotation-lesson.json check. Use math-primary-rotation-guide.md. Last 303. Next circle parts."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -4118,11 +4168,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 819,
+    "privateSamples": 830,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 7371,
-    "privateFeedbackLanguageRenderChecks": 7371,
-    "privateGradingResponseChecks": 10905,
+    "privateQuestionLanguageRenderChecks": 7470,
+    "privateFeedbackLanguageRenderChecks": 7470,
+    "privateGradingResponseChecks": 11049,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -4165,24 +4215,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T16:03:39.637Z",
+  "checkedAt": "2026-12-25T16:08:39.976Z",
   "gitCheckpoint": {
-    "commit": "ed597c82462d9f3ec10ab3c0cde8186f63213f97",
-    "stagedNew": 851,
+    "commit": "bd7a5324d50a2036b971f479397e9ce8a26db3fd",
+    "stagedNew": 862,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 773,
+    "newOriginals": 784,
     "existingCompletions": 20,
-    "distinctQuestions": 793,
-    "lessonTranslations": 784,
+    "distinctQuestions": 804,
+    "lessonTranslations": 796,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 160,
-    "distinctTranslatedRecordIds": 7480,
+    "acceptedReceipts": 162,
+    "distinctTranslatedRecordIds": 7588,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

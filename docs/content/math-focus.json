@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-rhombus-area@1",
+  "activeUnit": "unit:foundation-primary-volume-units@1",
   "activePhase": "primary",
-  "nextObjective": "Use perpendicular diagonals to measure a rhombus and identify when a shortcut applies.",
+  "nextObjective": "Convert metric volume measures and distinguish cubic factors from linear and square factors.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7103,9 +7103,433 @@
         "recovery"
       ],
       "scopeNote": "Examples use two different parallel base lengths. Moving the top horizontally keeps height unchanged."
+    },
+    {
+      "unit": "unit:foundation-primary-rhombus-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-trapezoid-area@1",
+      "objective": "learning-objective:foundation-primary-rhombus-area@1",
+      "concept": "concept:foundation-primary-rhombus-area@1",
+      "course": "course:foundation-primary-rhombus-area@1",
+      "draftReceipts": [
+        "64d38b8e42ef3ed0e77c5677b4ab84720c476e3a1b6f6fe275826b5f4c7f2568",
+        "fd42a5f34411ec97c840eee8a072110b7d9a29fed0da739b92f3bc36fd7e9aa0"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-rhombus-area.json",
+      "lesson": "math-primary-rhombus-area-lesson.json",
+      "guide": "math-primary-rhombus-area-guide.md",
+      "checkpoint": "authoring/337.txt + 336.txt + rhombus-area-comparisons.txt + rhombus-area-diagonals.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "centeredCases": 4815,
+        "offCenter": 31201,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified perpendicular diagonal products by coordinates and compared with side times height. Tested equal sums with different areas, a square bound, nested rhombi and unequal heights about the crossing.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed the four right triangles and checked area with side times height.",
+        "Distinguished perpendicularity from bisection using off-center diagonal crossings."
+      ],
+      "practiceChecks": [
+        "Compare two rhombi with equal diagonal sums.",
+        "Halve each diagonal and compare the remaining area."
+      ],
+      "coverage": "Rhombus diagonals, equal halves, square case, comparison, material and transfer to other perpendicular diagonals.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Diagonals must be perpendicular for this area shortcut. Non-rhombus extension uses a convex quadrilateral."
+    },
+    {
+      "unit": "unit:foundation-primary-circle-length@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-rhombus-area@1",
+      "objective": "learning-objective:foundation-primary-circle-length@1",
+      "concept": "concept:foundation-primary-circle-length@1",
+      "course": "course:foundation-primary-circle-length@1",
+      "draftReceipts": [
+        "6b5515d04fc53ce43df75745ede05269ae30cb1d2cad72f744294689ce0f7a65",
+        "f66f3ffcba76f62625b5765e26897d7520bbecbc1269e5fb5de87a2c0e0f9033"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-circle-length.json",
+      "lesson": "math-primary-circle-length-lesson.json",
+      "guide": "math-primary-circle-length-guide.md",
+      "checkpoint": "authoring/339.txt + 338.txt + circle-length-comparisons.txt + circle-length-curves.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diameters": 10000,
+        "diameterPairs": 576,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked forward and inverse calculations with rational approximations, diameter sums, measurements, upper and lower bounds. Distinguished exact ratios from estimates and accounted for straight portions of paths.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified rational estimates and their differences from the circumference using a higher precision value.",
+        "Checked rolling without slipping, curved and straight lengths, radius changes and equal circumference sums."
+      ],
+      "practiceChecks": [
+        "Relate a diameter to a no-slip turn.",
+        "Explain a discrepancy in string measurements."
+      ],
+      "coverage": "Radius, diameter, circumference, proportional reasoning, precision, bounds and paths.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A value of 3.14 is an estimate only. Approximate lengths cannot guarantee a close fit."
+    },
+    {
+      "unit": "unit:foundation-primary-circle-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-circle-length@1",
+      "objective": "learning-objective:foundation-primary-circle-area@1",
+      "concept": "concept:foundation-primary-circle-area@1",
+      "course": "course:foundation-primary-circle-area@1",
+      "draftReceipts": [
+        "a508e71ce784962c47850b1a1540cbf7e91061f0d8ed20881db9e68726c80dd8",
+        "c6fa9de2f70ac12e718f785c76824cb57b8c8a549b9d95e4e68fa861975a3027"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-circle-area.json",
+      "lesson": "math-primary-circle-area-lesson.json",
+      "guide": "math-primary-circle-area-guide.md",
+      "checkpoint": "authoring/341.txt + 340.txt + circle-area-comparisons.txt + circle-area-symbols.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 72,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "radiusCases": 1000,
+        "sectorPartitions": 14,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked sector convergence, radius scaling, estimates, holes, face areas and length versus area. Confirmed that a diameter cut leaves the total area unchanged but increases total perimeter.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified sector arrangements as approximations and area scaling by two radius factors.",
+        "Checked semicircle joins, gaps, ring areas, coverage rates and exact edge changes."
+      ],
+      "practiceChecks": [
+        "Compare a circular area with a containing square.",
+        "Cut a circle in half and trace each new edge."
+      ],
+      "coverage": "Circle formula, units, area ratios, composites, inverse radius measurements and estimates.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A finite sector arrangement only approximates a rectangle. All uses of 3.14 for pi are estimates."
+    },
+    {
+      "unit": "unit:foundation-primary-box-surface@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-circle-area@1",
+      "objective": "learning-objective:foundation-primary-box-surface@1",
+      "concept": "concept:foundation-primary-box-surface@1",
+      "course": "course:foundation-primary-box-surface@1",
+      "draftReceipts": [
+        "f0a6ddc1958b89b0552e238ba6be8e74bd7bbe9e8965c72d4acdef0e3c9d5f7f",
+        "6fa1b38b437afd1f9b1e855726a4aa24cbfa34997e29599f113529fbf6fe87da"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-box-surface.json",
+      "lesson": "math-primary-box-surface-lesson.json",
+      "guide": "math-primary-box-surface-guide.md",
+      "checkpoint": "authoring/343.txt + 342.txt + box-surface-comparisons.txt + box-surface-faces.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "surfaceCases": 1000,
+        "cutPositions": 8,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recounted exposed square faces with voxel neighbors. Compared joints, recesses, extra cut surfaces and distinct completions of a pair of known face areas.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Counted exposed unit squares on 1000 solids and checked all eight parallel cut positions.",
+        "Checked folded nets, seams, indentations and differing completions for the same pair of known face areas."
+      ],
+      "practiceChecks": [
+        "Trace opposite faces in a cube net.",
+        "Join two cubes and reconcile the hidden faces."
+      ],
+      "coverage": "Surface area of rectangular prisms, open boxes, partial coverings, dimension recovery and composite solids.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ideal surfaces with negligible thickness. Count only the specified exposed areas."
+    },
+    {
+      "unit": "unit:foundation-primary-box-volume@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-box-surface@1",
+      "objective": "learning-objective:foundation-primary-box-volume@1",
+      "concept": "concept:foundation-primary-box-volume@1",
+      "course": "course:foundation-primary-box-volume@1",
+      "draftReceipts": [
+        "49aa4423bc09cf35e5aa1b8377a0683f7dbdea48ab9b79e0d54f6bb47aacd96c",
+        "418e20ca900a12561179c02dbf7a6d5fba1767b6e64afb01329c9cacfe515b1d"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-box-volume.json",
+      "lesson": "math-primary-box-volume-lesson.json",
+      "guide": "math-primary-box-volume-guide.md",
+      "checkpoint": "authoring/345.txt + 344.txt + box-volume-comparisons.txt + box-volume-layers-set.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "layerCases": 1000,
+        "blockOffsets": 101,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Counted interior cells, steps, fractional blocks and intersecting tunnels. Checked the middle slice packing bound and a counterexample with equal paper area and different volumes.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recounted volumes by individual cells and horizontal layers, including intersecting holes and half-centimeter blocks.",
+        "Verified equal area counterexamples and the mid-height cross section for axis-aligned packing."
+      ],
+      "practiceChecks": [
+        "Count all cubes in separate layer views.",
+        "Subtract one corner from a solid."
+      ],
+      "coverage": "Cubic units, base times height, composite solids, inverse height and fit constraints.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Axis-aligned packing without overlaps. Comparing volumes alone cannot establish whether solids fit."
     }
   ],
-  "activeReason": "Equal triangles and perpendicular height connect earlier area methods to diagonal lengths.",
+  "activeReason": "Building cubic units from smaller cubes gives conversions a geometric meaning.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7194,22 +7618,27 @@
     "unit:foundation-primary-parallelogram-area@1": "2173108a2f0e03d5bd5dd66db1e5d8addcb763e37df0cc02b92dcc064b42abb6",
     "unit:foundation-primary-triangle-area@1": "278efc0773ceb226904c8b3ae4bd607c5ec3c16a25cf014912e20026e819e6ef",
     "unit:foundation-primary-trapezoid-area@1": "29ed4ae499324503010ec8f9c3eaee3ab3312d0ebb254cff45738ca9b5ccff20",
-    "unit:foundation-primary-rhombus-area@1": "8b204de9951f3836f46bf6343902f2bbe6163bca926b141b73356cc4c8134d67"
+    "unit:foundation-primary-rhombus-area@1": "8b204de9951f3836f46bf6343902f2bbe6163bca926b141b73356cc4c8134d67",
+    "unit:foundation-primary-circle-length@1": "84be2a918e47dfb01d87cb47b7222031d6d58e8d1ef3588b25dbf2abd11660cd",
+    "unit:foundation-primary-circle-area@1": "c75cd5ad696a56197587f2d3f9c4604034a9c7daee25fa4f5fc5f55c13bc65a1",
+    "unit:foundation-primary-box-surface@1": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
+    "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
+    "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8"
   },
-  "pendingAfter": "Measure circle boundaries and distinguish radius, diameter and circumference.",
+  "pendingAfter": "Connect cubic units with container capacity in liters and milliliters.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-rhombus-area@1",
+    "unit": "unit:foundation-primary-volume-units@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-trapezoid-area@1",
-    "objective": "learning-objective:foundation-primary-rhombus-area@1",
-    "concept": "concept:foundation-primary-rhombus-area@1",
-    "course": "course:foundation-primary-rhombus-area@1",
+    "prerequisite": "concept:foundation-primary-box-volume@1",
+    "objective": "learning-objective:foundation-primary-volume-units@1",
+    "concept": "concept:foundation-primary-volume-units@1",
+    "course": "course:foundation-primary-volume-units@1",
     "draftReceipts": [
-      "64d38b8e42ef3ed0e77c5677b4ab84720c476e3a1b6f6fe275826b5f4c7f2568",
-      "fd42a5f34411ec97c840eee8a072110b7d9a29fed0da739b92f3bc36fd7e9aa0"
+      "c21a48990ce7aff4189f8eabfc0c3ec27fcd311fbe9a0e7a49344756a49a97aa",
+      "f5ea8d59b9d25b54a2c7b5c5995ef379f884c19311643e7ca4747d53b4f386ad"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7232,10 +7661,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-rhombus-area.json",
-    "lesson": "math-primary-rhombus-area-lesson.json",
-    "guide": "math-primary-rhombus-area-guide.md",
-    "checkpoint": "authoring/337.txt + 336.txt + rhombus-area-comparisons.txt + rhombus-area-diagonals.txt",
+    "sourcePacket": "foundation-primary-volume-units.json",
+    "lesson": "math-primary-volume-units-lesson.json",
+    "guide": "math-primary-volume-units-guide.md",
+    "checkpoint": "authoring/347.txt + 346.txt + volume-units-comparisons.txt + volume-units-cubes.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -7245,8 +7674,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "centeredCases": 4815,
-      "offCenter": 31201,
+      "unitCubeCases": 100,
+      "withinLimit": 51,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7255,7 +7684,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified perpendicular diagonal products by coordinates and compared with side times height. Tested equal sums with different areas, a square bound, nested rhombi and unequal heights about the crossing.",
+    "review": "Recounted cubic subdivisions, checked mixed lengths and area times thickness, distinguished rounding before and after addition, and checked inclusive limits in both units.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-ratio-equivalent@1",
+  "activeUnit": "unit:foundation-primary-ratio-value@1",
   "activePhase": "primary",
-  "nextObjective": "Make equivalent ratios using positive scale factors and explain simplest whole-number form.",
+  "nextObjective": "Choose a nonzero reference, interpret comparisons as quotients and recover an unknown quantity before using percentages.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3919,9 +3919,96 @@
         "recovery"
       ],
       "scopeNote": "Positive counts and like measurements. The two quantities need not form a partition. State when actual counts are requested."
+    },
+    {
+      "unit": "unit:foundation-primary-ratio-equivalent@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-ratio-meaning@1",
+      "objective": "learning-objective:foundation-primary-ratio-equivalent@1",
+      "concept": "concept:foundation-primary-ratio-equivalent@1",
+      "course": "course:foundation-primary-ratio-equivalent@1",
+      "draftReceipts": [
+        "fee2bd38a1857950afaeaba6d6778b9560b885765fe069e1be16834861d1babf",
+        "bb0dacae597d426b3bac76ad5893df5221e631b6c42909d362ae7a41108936af"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-ratio-equivalent.json",
+      "lesson": "math-primary-ratio-equivalent-lesson.json",
+      "guide": "math-primary-ratio-equivalent-guide.md",
+      "checkpoint": "authoring/260.txt + 259.txt + ratio-equivalent-reasoned.txt + ratio-equivalent-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 201,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairs": 6400,
+        "scaleTests": 96000,
+        "reducible": 2469,
+        "zeroChecks": 6320,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested positive scaling and reduction, zero, rounding, finite counts, decimal units and exact fractional lengths. Distinguished original examples from assessment prompts and verified the unique tile exchange and bounds on flag counts.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified reduction, scaling and loss of information at zero. Checked exact comparisons when rounded quotients agree.",
+        "Compared measurements in common units and enumerated bounded choices and tile replacements."
+      ],
+      "practiceChecks": [
+        "Explain what unchanged proportions mean across component mixtures and identify incomplete reduction.",
+        "Repair an inconsistent scale and align two records by the shared category."
+      ],
+      "coverage": "Equivalent positive ratios of whole numbers, fractions and decimals, including constraints on actual counts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ratios in simplest whole-number form are distinguished from observations recorded as actual counts."
     }
   ],
-  "activeReason": "The meaning of each term is now explicit. Common factors and multiples allow choices of a common unit and complete reduction.",
+  "activeReason": "Relate the ordered terms already studied to a unit reference. Explain what a quotient above one, zero or no observations means.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3973,61 +4060,62 @@
     "unit:foundation-primary-primes@1": "8611e5178cb9f030850389bdef1ee3e1d9b97cae7c50d1c95df6725e26b736be",
     "unit:foundation-primary-prime-factors@1": "ddcbbc4a85dcf3a4cd0671a59f70b6ebcccc92c8f51ffe04a9a8f8ce32c77448",
     "unit:foundation-primary-ratio-meaning@1": "19faadb5c0de21ff8a2943956c8a925304987060c76b4b92fc1ea24eedda5dd0",
-    "unit:foundation-primary-ratio-equivalent@1": "bcee7e12285e457b41196ef51f971bfb389742d3f3ad518396564a9a5a402369"
+    "unit:foundation-primary-ratio-equivalent@1": "bcee7e12285e457b41196ef51f971bfb389742d3f3ad518396564a9a5a402369",
+    "unit:foundation-primary-ratio-value@1": "17b9fa3317c63fa7bcf4e2615e88ca7f47e67fe07eca315a9651ec1af4f80add"
   },
-  "pendingAfter": "Use a specified reference quantity to express a rate as a fraction or decimal before percent work.",
+  "pendingAfter": "Represent a quotient with a reference of 100, check the two earlier percentage items and keep the original revisions.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-ratio-equivalent@1",
+    "unit": "unit:foundation-primary-ratio-value@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-ratio-meaning@1",
-    "objective": "learning-objective:foundation-primary-ratio-equivalent@1",
-    "concept": "concept:foundation-primary-ratio-equivalent@1",
-    "course": "course:foundation-primary-ratio-equivalent@1",
+    "prerequisite": "concept:foundation-primary-ratio-equivalent@1",
+    "objective": "learning-objective:foundation-primary-ratio-value@1",
+    "concept": "concept:foundation-primary-ratio-value@1",
+    "course": "course:foundation-primary-ratio-value@1",
     "draftReceipts": [
-      "fee2bd38a1857950afaeaba6d6778b9560b885765fe069e1be16834861d1babf",
-      "bb0dacae597d426b3bac76ad5893df5221e631b6c42909d362ae7a41108936af"
+      "783103cb7ec76271655d453880da0be783844818a93483942ef85816024017ea",
+      "a309e0e3cf6b9d8d14218b7ed16d145a04760a3aea7ce49988585954dbb164d5"
     ],
-    "recordsAdded": 187,
-    "newDrafts": 12,
+    "recordsAdded": 171,
+    "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 1,
-        "standard": 5
+        "advanced": 5,
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
-        "choice": 4,
+        "choice": 2,
         "multiple": 3,
-        "numeric": 1,
-        "proof": 4
+        "numeric": 3,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-ratio-equivalent.json",
-    "lesson": "math-primary-ratio-equivalent-lesson.json",
-    "guide": "math-primary-ratio-equivalent-guide.md",
-    "checkpoint": "authoring/260.txt + 259.txt + ratio-equivalent-reasoned.txt + ratio-equivalent-selected.txt",
+    "sourcePacket": "foundation-primary-ratio-value.json",
+    "lesson": "math-primary-ratio-value-lesson.json",
+    "guide": "math-primary-ratio-value-guide.md",
+    "checkpoint": "authoring/263.txt + 262.txt + 261.txt + quality-correction-042.txt + ratio-value-selected.txt",
     "evidence": {
-      "independentRecount": 12,
-      "manualItems": 4,
+      "independentRecount": 11,
+      "manualItems": 3,
       "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 12,
-      "localeViews": 108,
-      "responseChecks": 201,
+      "distinctRendered": 11,
+      "localeViews": 99,
+      "responseChecks": 186,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairs": 6400,
-      "scaleTests": 96000,
-      "reducible": 2469,
-      "zeroChecks": 6320,
+      "shareCases": 10100,
+      "nonzeroInverses": 520,
+      "integerCounts": 620,
+      "zeroShares": 100,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4036,7 +4124,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested positive scaling and reduction, zero, rounding, finite counts, decimal units and exact fractional lengths. Distinguished original examples from assessment prompts and verified the unique tile exchange and bounds on flag counts.",
+    "review": "Recalculated attempted and made shots before and after an additional success, changes in reference and a combined class share. Used integer counts to test whether reported shares are attainable and separated capacity from usable seats.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-percent-change@1",
+  "activeUnit": "unit:foundation-primary-inverse-proportion@1",
   "activePhase": "primary",
-  "nextObjective": "Compute an increase or decrease relative to the original amount. Reconstruct a starting amount and explain when successive changes can be combined.",
+  "nextObjective": "Recognize a constant positive product, compare reciprocal factors and distinguish inverse proportion from a general decrease.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4180,9 +4180,357 @@
         "recovery"
       ],
       "scopeNote": "International mathematics. Legacy completion and old changing-base exercise tested separately. A legacy finishing-rate ambiguity is held for source correction."
+    },
+    {
+      "unit": "unit:foundation-primary-percent-change@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-percent-meaning@1",
+      "objective": "learning-objective:foundation-primary-percent-change@1",
+      "concept": "concept:foundation-primary-percent-change@1",
+      "course": "course:foundation-primary-percent-change@1",
+      "draftReceipts": [
+        "4cfed4fcaef8c009395fb2877e6fe497565209016a7e3e898b58a4388318dd5e",
+        "e3ee84014e0a4e30a3b85899ca354d42d3f764b47283fe008cd2afa3ff52f5ac"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 7
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-percent-change.json",
+      "lesson": "math-primary-percent-change-lesson.json",
+      "guide": "math-primary-percent-change-guide.md",
+      "checkpoint": "authoring/267.txt + 266.txt + percent-change-reasoned.txt + percent-change-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 156,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "roundTripCases": 16160,
+        "strictLosses": 16000,
+        "zeroTotals": 160,
+        "discountOrders": 10201,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked gains and losses against the starting amount, a zero start, exact successive changes, partial fees and a transfer. The ribbon example names the remaining length before the multiplier in Korean and reverses their order in English and Japanese. All use the same equation and result.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Rechecked both directions of a change using the correct earlier quantity, including full loss and the undefined rate from a zero start.",
+        "Tested 16160 equal-rate round trips and 10201 discount order pairs without intermediate rounding. No test cases counted as original questions."
+      ],
+      "practiceChecks": [
+        "Relate an extended bar and a shortened film to the original amount.",
+        "Interpret an advertised limit and a discount affecting one part of a total. Explain a transfer without losing track of either initial group."
+      ],
+      "coverage": "Change as a share of the original quantity, final and reverse calculations, fixed versus proportional savings, compounded changes and limitations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "International primary mathematics, exact rates for positive bases unless the exercise specifically tests an undefined rate."
+    },
+    {
+      "unit": "unit:foundation-primary-proportion@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-percent-change@1",
+      "objective": "learning-objective:foundation-primary-proportion@1",
+      "concept": "concept:foundation-primary-proportion@1",
+      "course": "course:foundation-primary-proportion@1",
+      "draftReceipts": [
+        "e3616ee7456814bcf0837e46d3405592f7c2b82d23c9d24b861e19042dfe268b",
+        "d761321d797068593605e800bbd4076b40eacd0a8372f93a09ec087166a0e9a1"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-proportion.json",
+      "lesson": "math-primary-proportion-lesson.json",
+      "guide": "math-primary-proportion-guide.md",
+      "checkpoint": "authoring/270.txt + 269.txt + quality-correction-043.txt + proportion-reasoned.txt + 268.txt + proportion-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedTuples": 390625,
+        "validEqualities": 2672,
+        "invalidDenominatorMatches": 1825,
+        "reversible": 2096,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared cross products with reduced fractions, excluded zero reference amounts, and checked a rotated image, a fixed setup fee and a common intermediate count. Omitted a second enlargement draft because its method overlapped with the selected applications.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 390625 ordered tuples with fraction simplification, including 1825 equal-product cases rejected for zero denominators.",
+        "After all verified digests were available, repeated the independent validation for all eleven questions. A second enlargement draft was not staged."
+      ],
+      "practiceChecks": [
+        "Identify the outer and inner pairs, replace a missing term, and repair a false proportion.",
+        "Align units and orientation, identify a fixed charge, and connect two ratios with a shared quantity."
+      ],
+      "coverage": "Positive reference terms, equal fractions, cross products, zeros and solution sets, whole counts, decimal scaling and multistep correspondence.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "International equations with nonnegative numerators and positive denominators. Optional reasoning tasks do not assume formal algebra."
+    },
+    {
+      "unit": "unit:foundation-primary-ratio-share@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-proportion@1",
+      "objective": "learning-objective:foundation-primary-ratio-share@1",
+      "concept": "concept:foundation-primary-ratio-share@1",
+      "course": "course:foundation-primary-ratio-share@1",
+      "draftReceipts": [
+        "f1946423e4393dbdbe9dad9cee32e9063c53eae41f5f3bf8a37626cb0f139a9d",
+        "6956b482d4ad00f867c56f86197b8454cb0e1742455ab743c7e0be5324092d3a"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-ratio-share.json",
+      "lesson": "math-primary-ratio-share-lesson.json",
+      "guide": "math-primary-ratio-share-guide.md",
+      "checkpoint": "authoring/272.txt + 271.txt + ratio-share-reasoned.txt + ratio-share-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "allocations": 27000,
+        "feasible": 3764,
+        "nontrivialReductions": 1712,
+        "caseConstraints": 868,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Enumerated integer allocations using the sum and ordered ratio as separate constraints. Rechecked a reserve, mixed units, two-stage sharing, fractional weights and the maximum under simultaneous capacity limits.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated 27000 integer split problems. Verified divisibility after simplification and distinguished whole counts from continuous measures.",
+        "Checked 868 pairs against both display case limits and stock. Tested sums, ordering, two stages and different allocations."
+      ],
+      "practiceChecks": [
+        "Identify the relevant total in pictures, measurements and reserves.",
+        "Explain a divisibility claim, compare different schemes and maximize an exact allocation within constraints."
+      ],
+      "coverage": "Whole divided by a ratio, fractional weights, sums and differences, ordered shares, unit conversion, indivisibility and capacity.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "International proportional allocation. Exact division without arbitrary rounding. No claim that a chosen ratio alone implies a fair outcome."
+    },
+    {
+      "unit": "unit:foundation-primary-direct-proportion@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-ratio-share@1",
+      "objective": "learning-objective:foundation-primary-direct-proportion@1",
+      "concept": "concept:foundation-primary-direct-proportion@1",
+      "course": "course:foundation-primary-direct-proportion@1",
+      "draftReceipts": [
+        "3d4b4e7a1ca4a9453f43a43e34f0717b846fe430466804a206d2df28a260ed99",
+        "0cacdee6718a52ddfd5566f6599149f449a1e7fb9d83fde7b304cf2d3769a5b7"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-direct-proportion.json",
+      "lesson": "math-primary-direct-proportion-lesson.json",
+      "guide": "math-primary-direct-proportion-guide.md",
+      "checkpoint": "authoring/274.txt + 273.txt + direct-proportion-reasoned.txt + direct-proportion-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 192,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "tableCases": 369660,
+        "exactRule": 20,
+        "inconsistent": 369640,
+        "partialMatches": 6040,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed rates from graph intervals, checked positive-input quotients and origin conditions separately. Restricted the model to possible packet counts and times before overflow. Compared a square's side with perimeter and area.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified all eleven answers and recalculated positive rates, a time unit conversion, chart intervals, time to capacity and admissible packet counts.",
+        "Checked 369660 possible rows on an uneven input grid. No extrapolation from finite matches without an explicit model."
+      ],
+      "practiceChecks": [
+        "Connect a common multiplier to the origin, table and graph, distinguishing continuous and discrete inputs.",
+        "Compare graph scales, separate total flow from retained volume, and identify a single recording error under a stated guarantee."
+      ],
+      "coverage": "Direct proportionality, constant factors smaller than one, units and scales, straight lines through the origin, counterexamples, discrete points, assumptions and limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Nonnegative inputs, positive rates, no division at zero. The paper mass estimate in the guide relies on an explicit sampling assumption."
     }
   ],
-  "activeReason": "First establish the whole, then contrast a change with the total after the change. Avoid duplicating the existing repeated reading example.",
+  "activeReason": "Contrast the constant quotient in direct proportion with a fixed product. Check discrete restrictions and distinguish total time from time that can scale.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4237,37 +4585,41 @@
     "unit:foundation-primary-ratio-equivalent@1": "bcee7e12285e457b41196ef51f971bfb389742d3f3ad518396564a9a5a402369",
     "unit:foundation-primary-ratio-value@1": "17b9fa3317c63fa7bcf4e2615e88ca7f47e67fe07eca315a9651ec1af4f80add",
     "unit:foundation-primary-percent-meaning@1": "c689b7a51aa4eabb69c5d8d554edc0088e47e6ffb7750e77568b362870c96263",
-    "unit:foundation-primary-percent-change@1": "e32bd17e7cc06a835c8dd7bf93aa95a53cef2d6a10211ca5927c6feba003865d"
+    "unit:foundation-primary-percent-change@1": "e32bd17e7cc06a835c8dd7bf93aa95a53cef2d6a10211ca5927c6feba003865d",
+    "unit:foundation-primary-proportion@1": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9",
+    "unit:foundation-primary-ratio-share@1": "de4879be6b8bbac94ee4134316c8cbe7b60ae506dd07c3563d6506ef945428d7",
+    "unit:foundation-primary-direct-proportion@1": "39860307c8ec1b864bd66863475e4f4dd6563c79229459e4e1b256b802494c32",
+    "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4"
   },
-  "pendingAfter": "Use equivalent ratios to find a missing term in a proportion, then share a total by ratio.",
+  "pendingAfter": "Begin plane geometry with points, segments, rays and lines. Link back to the introductory shape and length concepts.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-percent-change@1",
+    "unit": "unit:foundation-primary-inverse-proportion@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-percent-meaning@1",
-    "objective": "learning-objective:foundation-primary-percent-change@1",
-    "concept": "concept:foundation-primary-percent-change@1",
-    "course": "course:foundation-primary-percent-change@1",
+    "prerequisite": "concept:foundation-primary-direct-proportion@1",
+    "objective": "learning-objective:foundation-primary-inverse-proportion@1",
+    "concept": "concept:foundation-primary-inverse-proportion@1",
+    "course": "course:foundation-primary-inverse-proportion@1",
     "draftReceipts": [
-      "4cfed4fcaef8c009395fb2877e6fe497565209016a7e3e898b58a4388318dd5e",
-      "e3ee84014e0a4e30a3b85899ca354d42d3f764b47283fe008cd2afa3ff52f5ac"
+      "9e8a1f66d11ba90e5fcf9af80632c6d1c1ee2ed8f278d4f9d8723fea7f14566b",
+      "77853b1a2d9e177f55b287192bf3eff1525cb313cd3b677d121657c664471ac9"
     ],
-    "recordsAdded": 187,
-    "newDrafts": 12,
+    "recordsAdded": 174,
+    "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 1,
-        "standard": 7
+        "introductory": 2,
+        "standard": 5
       },
       "type": {
         "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -4275,23 +4627,23 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-percent-change.json",
-    "lesson": "math-primary-percent-change-lesson.json",
-    "guide": "math-primary-percent-change-guide.md",
-    "checkpoint": "authoring/267.txt + 266.txt + percent-change-reasoned.txt + percent-change-selected.txt",
+    "sourcePacket": "foundation-primary-inverse-proportion.json",
+    "lesson": "math-primary-inverse-proportion-lesson.json",
+    "guide": "math-primary-inverse-proportion-guide.md",
+    "checkpoint": "authoring/276.txt + 275.txt + inverse-proportion-reasoned.txt + inverse-proportion-units.txt",
     "evidence": {
-      "independentRecount": 12,
+      "independentRecount": 11,
       "manualItems": 4,
-      "objectiveItems": 8,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 12,
-      "localeViews": 108,
-      "responseChecks": 156,
+      "distinctRendered": 11,
+      "localeViews": 99,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "roundTripCases": 16160,
-      "strictLosses": 16000,
-      "zeroTotals": 160,
-      "discountOrders": 10201,
+      "intervals": 31320,
+      "feasible": 28512,
+      "multipleSolutions": 25355,
+      "singleSolution": 3157,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4300,7 +4652,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked gains and losses against the starting amount, a zero start, exact successive changes, partial fees and a transfer. The ribbon example names the remaining length before the multiplier in Korean and reverses their order in English and Japanese. All use the same equation and result.",
+    "review": "Recomputed constant products and tested endpoints of allowable times without rounding. Assigned distinct keys to reading speed from a graph and calculating elapsed minutes. Unified the speed symbols across locales after the initial validation rejected a unit mismatch.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

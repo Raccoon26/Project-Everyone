@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-trial-frequency@1",
+  "activeUnit": "unit:foundation-primary-pair-lists@1",
   "activePhase": "primary",
-  "nextObjective": "Compute observed relative frequency and use it to estimate future counts with limits.",
+  "nextObjective": "List pairs once each, distinguish roles and order, and check when counting can be used to find probabilities.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9322,9 +9322,95 @@
         "recovery"
       ],
       "scopeNote": "Count each distinct outcome once. The denominator must match the selection process."
+    },
+    {
+      "unit": "unit:foundation-primary-trial-frequency@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-equal-outcomes@1",
+      "objective": "learning-objective:foundation-primary-trial-frequency@1",
+      "concept": "concept:foundation-primary-trial-frequency@1",
+      "course": "course:foundation-primary-trial-frequency@1",
+      "draftReceipts": [
+        "87e45b1bdd51249e819b2a7338a9f46a019855f686d5c0e3935dae834facf504"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-trial-frequency.json",
+      "lesson": "math-primary-trial-frequency-lesson.json",
+      "guide": "math-primary-trial-frequency-guide-v2.md",
+      "checkpoint": "authoring/trial-frequency-records.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "sixTossSequences": 64,
+        "extraHeadCounts": 11,
+        "verifiedHeadCounts": [2, 3, 3, 5, 5],
+        "guideV2Digest": "93492d2419eab494b5090912a398a541c19e1d2faa813275d48fad4199879430",
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Corrected the fourth-toss running total in the supplementary table from two to three. Use guide v2 only. Reconstructed all cumulative fractions from the three original language sequences. Tested the trial versus round denominator, independent tosses, estimates and selection bias.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the recording unit for retries and compared attempted throws with completed rounds. Verified six-toss outcomes, estimates and conditional draws.",
+        "Corrected a running total in a private guide. Verified the v2 table and worked examples from the literal Korean, Japanese and English toss sequences. Retain the initial draft only for history."
+      ],
+      "practiceChecks": [
+        "Subtract cumulative counts to count new heads.",
+        "Locate an interval that does not identify the order of the outcomes."
+      ],
+      "coverage": "Observation, relative frequency, independence, experiment design and estimation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Assume a stable mechanism when forecasting. Empty or selectively recorded trials cannot give the required frequency."
     }
   ],
-  "activeReason": "Compare actual trials with the preceding equal-chance model without promising exact short-run balance.",
+  "activeReason": "Extend single observations to two-stage choices with explicit rules.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9439,23 +9525,24 @@
     "unit:foundation-primary-data-decisions@1": "b5ddaf98a0765ab960ebea729457ed028f3ce618b778fe9cb324ab97b52fb24c",
     "unit:foundation-primary-chance-words@1": "7da98a92b286c245d6adb64ed63567f08d650c34b24fc9d4b6ddaac86723bf91",
     "unit:foundation-primary-equal-outcomes@1": "f8ee50af97d76737444a767d5436356707a189455c66b75c6019f024c9aec21c",
-    "unit:foundation-primary-trial-frequency@1": "8cf59d0a5cbab00fb169f0fffb6e384f7ebe4d229f9ec1a2d0d028556696405c"
+    "unit:foundation-primary-trial-frequency@1": "8cf59d0a5cbab00fb169f0fffb6e384f7ebe4d229f9ec1a2d0d028556696405c",
+    "unit:foundation-primary-pair-lists@1": "f6c917f5ecac9451a9b63d7e287e12facaa00a1eeeb17fd8b287f94ee7e97b17"
   },
-  "pendingAfter": "Organize systematic lists of possible pairs and compare different counting rules before solving multi-step problems.",
+  "pendingAfter": "Translate multi-step written problems into representations and check the meaning of each operation.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-trial-frequency@1",
+    "unit": "unit:foundation-primary-pair-lists@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-equal-outcomes@1",
-    "objective": "learning-objective:foundation-primary-trial-frequency@1",
-    "concept": "concept:foundation-primary-trial-frequency@1",
-    "course": "course:foundation-primary-trial-frequency@1",
+    "prerequisite": "concept:foundation-primary-trial-frequency@1",
+    "objective": "learning-objective:foundation-primary-pair-lists@1",
+    "concept": "concept:foundation-primary-pair-lists@1",
+    "course": "course:foundation-primary-pair-lists@1",
     "draftReceipts": [
-      "87e45b1bdd51249e819b2a7338a9f46a019855f686d5c0e3935dae834facf504"
+      "93e3dcf56eb415534d63e9982a01be4f1e77f6ecd33be50d78f3db5190beec1b"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -9466,33 +9553,33 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
-        "numeric": 2,
-        "proof": 4
+        "numeric": 4,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-trial-frequency.json",
-    "lesson": "math-primary-trial-frequency-lesson.json",
-    "guide": "math-primary-trial-frequency-guide-v2.md",
-    "checkpoint": "authoring/trial-frequency-records.txt",
+    "sourcePacket": "foundation-primary-pair-lists.json",
+    "lesson": "math-primary-pair-lists-lesson.json",
+    "guide": "math-primary-pair-lists-guide.md",
+    "checkpoint": "authoring/pair-lists-roles.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 105,
+      "responseChecks": 102,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "sixTossSequences": 64,
-      "extraHeadCounts": 11,
-      "verifiedHeadCounts": [2, 3, 3, 5, 5],
-      "guideV2Digest": "93492d2419eab494b5090912a398a541c19e1d2faa813275d48fad4199879430",
+      "outcomePairs": 16,
+      "winsByRule": [10, 8, 6, 8],
+      "validBusPairs": 8,
+      "companionLayoutChecks": 18,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9501,7 +9588,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Corrected the fourth-toss running total in the supplementary table from two to three. Use guide v2 only. Reconstructed all cumulative fractions from the three original language sequences. Tested the trial versus round denominator, independent tosses, estimates and selection bias.",
+    "review": "Enumerated role assignments, ordered outcomes, route combinations and all twelve timetable pairs including minimum durations. Corrected two Korean particles and the preliminary bus total before staging. Checked the trilingual private chance-table companion in three engines, six layouts per engine, no remote requests.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

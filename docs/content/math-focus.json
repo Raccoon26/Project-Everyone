@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-circle-construction@1",
+  "activeUnit": "unit:foundation-primary-box-parts@1",
   "activePhase": "primary",
-  "nextObjective": "Copy a length and combine one or two distance constraints with compass drawings, including extra restrictions and boundary cases.",
+  "nextObjective": "Identify faces, edges and vertices in a rectangular prism and distinguish three directions in space.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5819,9 +5819,95 @@
         "recovery"
       ],
       "scopeNote": "Positive radius in a plane. Chord is defined locally for an extension. No distance along a curve calculated."
+    },
+    {
+      "unit": "unit:foundation-primary-circle-construction@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-circle-parts@1",
+      "objective": "learning-objective:foundation-primary-circle-construction@1",
+      "concept": "concept:foundation-primary-circle-construction@1",
+      "course": "course:foundation-primary-circle-construction@1",
+      "draftReceipts": [
+        "7723ca4376a5ea812cceca6721dfbfb47f411323a930410f5a43c76f5231b171",
+        "2e59c95e9daa387a93d59922f84757c9000c32c968946a505b9f009b85c9fdc5"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-circle-construction.json",
+      "lesson": "math-primary-circle-construction-lesson.json",
+      "guide": "math-primary-circle-construction-guide.md",
+      "checkpoint": "authoring/307.txt + 306.txt + circle-construction-points.txt + circle-construction-distance.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "copyLengths": 2500,
+        "lengthDifferences": 1225,
+        "circlePairs": 3600,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked copying and subtracting lengths, intersecting distance constraints and all boundary cases. Compared 3,600 circle pairs with the triangle conditions. Treated coincident centers separately and used a rhombus to locate a midpoint.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked exact distances, compass openings and the direction of copying.",
+        "Counted both assignments of unlabeled radii, verified one-point contacts and accounted for coincident centers."
+      ],
+      "practiceChecks": [
+        "Restrict a radius to a finite footpath.",
+        "Compare a pair of disjoint circles with the sum of their radii."
+      ],
+      "coverage": "Compass arcs, sums and differences, scale plans, distance constraints and midpoint construction.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Plane geometry with positive radii. Concentric cases require a separate check."
     }
   ],
-  "activeReason": "The preceding unit established that fixing a radius describes exactly the points traced by a compass.",
+  "activeReason": "Moving from rectangles on paper to a solid requires tracking shared boundaries, incidence and parallel edges.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5895,22 +5981,23 @@
     "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d",
     "unit:foundation-primary-rotation@1": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd",
     "unit:foundation-primary-circle-parts@1": "e2edbd8b7507c9eec583d1a9646b6f9973250dd8f112a92e020dd74238422b8a",
-    "unit:foundation-primary-circle-construction@1": "69aa7f43bf9e37e3ef5600359c8b2f1553be8de34de9f5c79645eb5372e49b00"
+    "unit:foundation-primary-circle-construction@1": "69aa7f43bf9e37e3ef5600359c8b2f1553be8de34de9f5c79645eb5372e49b00",
+    "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9"
   },
-  "pendingAfter": "Move from plane figures to faces, edges and vertices of rectangular prisms and cubes.",
+  "pendingAfter": "Trace the faces of a cube through folding a net and verify which layouts can close.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-circle-construction@1",
+    "unit": "unit:foundation-primary-box-parts@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-circle-parts@1",
-    "objective": "learning-objective:foundation-primary-circle-construction@1",
-    "concept": "concept:foundation-primary-circle-construction@1",
-    "course": "course:foundation-primary-circle-construction@1",
+    "prerequisite": "concept:foundation-primary-circle-construction@1",
+    "objective": "learning-objective:foundation-primary-box-parts@1",
+    "concept": "concept:foundation-primary-box-parts@1",
+    "course": "course:foundation-primary-box-parts@1",
     "draftReceipts": [
-      "7723ca4376a5ea812cceca6721dfbfb47f411323a930410f5a43c76f5231b171",
-      "2e59c95e9daa387a93d59922f84757c9000c32c968946a505b9f009b85c9fdc5"
+      "d486e0c4d8ce40174212d0e4af4afac92d62dd42d698045982fa429d6618c9a9",
+      "762c52212881af1423075e64a65c172a5ebe3286661e5a1a85f29a8e5c278a5e"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5923,9 +6010,9 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -5933,10 +6020,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-circle-construction.json",
-    "lesson": "math-primary-circle-construction-lesson.json",
-    "guide": "math-primary-circle-construction-guide.md",
-    "checkpoint": "authoring/307.txt + 306.txt + circle-construction-points.txt + circle-construction-distance.txt",
+    "sourcePacket": "foundation-primary-box-parts.json",
+    "lesson": "math-primary-box-parts-lesson.json",
+    "guide": "math-primary-box-parts-guide.md",
+    "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5944,11 +6031,12 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 144,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "copyLengths": 2500,
-      "lengthDifferences": 1225,
-      "circlePairs": 3600,
+      "rodSelections": 4096,
+      "validSelections": 9,
+      "parallelPairs": 18,
+      "dimensionTriples": 8000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5957,7 +6045,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked copying and subtracting lengths, intersecting distance constraints and all boundary cases. Compared 3,600 circle pairs with the triangle conditions. Treated coincident centers separately and used a rhombus to locate a midpoint.",
+    "review": "Rebuilt the cube from its vertices. Checked marked faces, shortest routes, exposed stamps and equal sides. Of 4,096 rod selections, nine meet each corner exactly once. Checked the two-square argument on 8,000 triples and by equalities.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

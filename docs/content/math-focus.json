@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-block-views@1",
+  "activeUnit": "unit:foundation-primary-metric-length@1",
   "activePhase": "primary",
-  "nextObjective": "Read stacks from multiple directions, check projections and test whether reconstruction is unique.",
+  "nextObjective": "Select, read, convert and compare metric lengths and test measurement claims.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -6249,9 +6249,95 @@
         "recovery"
       ],
       "scopeNote": "Rigid models with no slipping during rolling. A ball includes its interior and a sphere is its surface."
+    },
+    {
+      "unit": "unit:foundation-primary-block-views@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-round-solids@1",
+      "objective": "learning-objective:foundation-primary-block-views@1",
+      "concept": "concept:foundation-primary-block-views@1",
+      "course": "course:foundation-primary-block-views@1",
+      "draftReceipts": [
+        "7cc0559f7d1870c57a40557f3299f2813c53890fbe88ab6e67371e7e289a47e8",
+        "7785f91e011ac1ae4729e76fbc2b1b39e275a7ed81679b8b919376d5a9fa65bc"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-block-views.json",
+      "lesson": "math-primary-block-views-lesson.json",
+      "guide": "math-primary-block-views-guide.md",
+      "checkpoint": "authoring/317.txt + 316.txt + block-views-tables.txt + block-views-limits.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "heightAssignments": 826,
+        "feasibleLayouts": 5,
+        "exposedSquares": 15,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked projections by coordinates, 826 height combinations, a quarter turn and support under each block. Resolved an ID collision before staging and corrected an initial face count by independently testing all six neighbors.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked all permitted positive heights on three grids and projected the occupied cubes.",
+        "The exposed-face key was corrected from fourteen to fifteen in the working text before saving. The two layouts with the same views remain distinct with the front fixed."
+      ],
+      "practiceChecks": [
+        "Count a plan by rows and then by layers.",
+        "Change a single empty cell and determine which projections change."
+      ],
+      "coverage": "Top, right and front views, rotations, reconstruction, visibility, support, and exposed unit faces.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Fixed views along the grid axes. Each column is supported from the base, with no overhangs or perspective distortion."
     }
   ],
-  "activeReason": "After sections, distinguish the external view of an arrangement from a slice through the solids.",
+  "activeReason": "Quantifying the dimensions of plane and solid shapes requires consistent units and awareness of precision.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -6330,22 +6416,23 @@
     "unit:foundation-primary-cube-nets@1": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9",
     "unit:foundation-primary-prisms-pyramids@1": "388ed601b0a2a82a7422f02321f54b6b57c49605e191e56ad967812f2fe26262",
     "unit:foundation-primary-round-solids@1": "679784eeda77faf0527c20d81b123443e3b02c7950a5642ebf998fd62bd280a4",
-    "unit:foundation-primary-block-views@1": "73a15bb89610d0811c1c9d4c201ce9aeae07ab600219d8de4ae9f48478fde8f9"
+    "unit:foundation-primary-block-views@1": "73a15bb89610d0811c1c9d4c201ce9aeae07ab600219d8de4ae9f48478fde8f9",
+    "unit:foundation-primary-metric-length@1": "2b89d72c09a22f4f38aec51c813382aa89bd53d7763637f17383c47978d998a1"
   },
-  "pendingAfter": "Connect measurement markings with metric lengths and compare values written in different units.",
+  "pendingAfter": "Use lengths to measure a closed perimeter, including composite and indented shapes.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-block-views@1",
+    "unit": "unit:foundation-primary-metric-length@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-round-solids@1",
-    "objective": "learning-objective:foundation-primary-block-views@1",
-    "concept": "concept:foundation-primary-block-views@1",
-    "course": "course:foundation-primary-block-views@1",
+    "prerequisite": "concept:foundation-primary-block-views@1",
+    "objective": "learning-objective:foundation-primary-metric-length@1",
+    "concept": "concept:foundation-primary-metric-length@1",
+    "course": "course:foundation-primary-metric-length@1",
     "draftReceipts": [
-      "7cc0559f7d1870c57a40557f3299f2813c53890fbe88ab6e67371e7e289a47e8",
-      "7785f91e011ac1ae4729e76fbc2b1b39e275a7ed81679b8b919376d5a9fa65bc"
+      "3db601b51e92748631f8b1134308553e833658d040139f5dcbe1188c7d509ffd",
+      "5e2a5d15738045a63c4e0caf880c2bf09f8a9c654effa16e5f19d2319b2172c4"
     ],
     "recordsAdded": 171,
     "newDrafts": 11,
@@ -6353,14 +6440,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 4,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -6368,10 +6455,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-block-views.json",
-    "lesson": "math-primary-block-views-lesson.json",
-    "guide": "math-primary-block-views-guide.md",
-    "checkpoint": "authoring/317.txt + 316.txt + block-views-tables.txt + block-views-limits.txt",
+    "sourcePacket": "foundation-primary-metric-length.json",
+    "lesson": "math-primary-metric-length-lesson.json",
+    "guide": "math-primary-metric-length-guide.md",
+    "checkpoint": "authoring/319.txt + 318.txt + metric-length-scales.txt + metric-length-units.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 3,
@@ -6379,11 +6466,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 147,
+      "responseChecks": 153,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "heightAssignments": 826,
-      "feasibleLayouts": 5,
-      "exposedSquares": 15,
+      "convertedLengths": 30001,
+      "doubleRoundingDifferences": 5,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6392,7 +6478,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked projections by coordinates, 826 height combinations, a quarter turn and support under each block. Resolved an ID collision before staging and corrected an initial face count by independently testing all six neighbors.",
+    "review": "Reconstructed 30,001 whole millimeter lengths from mixed units. Tested direct and two-step rounding at each millimeter between one and two meters. Verified the kerf, panel widths, distances, shortest sufficient roll and precision counterexample.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

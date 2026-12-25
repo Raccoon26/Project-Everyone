@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-rhombus-area@1",
+  "activeUnit": "unit:foundation-primary-circle-length@1",
   "activePhase": "primary",
-  "nextObjective": "Use perpendicular diagonals to measure a rhombus and identify when a shortcut applies.",
+  "nextObjective": "Explain circumference as a diameter ratio and apply an explicitly approximate value of pi.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7103,9 +7103,94 @@
         "recovery"
       ],
       "scopeNote": "Examples use two different parallel base lengths. Moving the top horizontally keeps height unchanged."
+    },
+    {
+      "unit": "unit:foundation-primary-rhombus-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-trapezoid-area@1",
+      "objective": "learning-objective:foundation-primary-rhombus-area@1",
+      "concept": "concept:foundation-primary-rhombus-area@1",
+      "course": "course:foundation-primary-rhombus-area@1",
+      "draftReceipts": [
+        "64d38b8e42ef3ed0e77c5677b4ab84720c476e3a1b6f6fe275826b5f4c7f2568",
+        "fd42a5f34411ec97c840eee8a072110b7d9a29fed0da739b92f3bc36fd7e9aa0"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-rhombus-area.json",
+      "lesson": "math-primary-rhombus-area-lesson.json",
+      "guide": "math-primary-rhombus-area-guide.md",
+      "checkpoint": "authoring/337.txt + 336.txt + rhombus-area-comparisons.txt + rhombus-area-diagonals.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "centeredCases": 4815,
+        "offCenter": 31201,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified perpendicular diagonal products by coordinates and compared with side times height. Tested equal sums with different areas, a square bound, nested rhombi and unequal heights about the crossing.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed the four right triangles and checked area with side times height.",
+        "Distinguished perpendicularity from bisection using off-center diagonal crossings."
+      ],
+      "practiceChecks": [
+        "Compare two rhombi with equal diagonal sums.",
+        "Halve each diagonal and compare the remaining area."
+      ],
+      "coverage": "Rhombus diagonals, equal halves, square case, comparison, material and transfer to other perpendicular diagonals.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Diagonals must be perpendicular for this area shortcut. Non-rhombus extension uses a convex quadrilateral."
     }
   ],
-  "activeReason": "Equal triangles and perpendicular height connect earlier area methods to diagonal lengths.",
+  "activeReason": "Comparing distances around circular and straight boundaries revisits perimeter, ratios and units.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7194,22 +7279,23 @@
     "unit:foundation-primary-parallelogram-area@1": "2173108a2f0e03d5bd5dd66db1e5d8addcb763e37df0cc02b92dcc064b42abb6",
     "unit:foundation-primary-triangle-area@1": "278efc0773ceb226904c8b3ae4bd607c5ec3c16a25cf014912e20026e819e6ef",
     "unit:foundation-primary-trapezoid-area@1": "29ed4ae499324503010ec8f9c3eaee3ab3312d0ebb254cff45738ca9b5ccff20",
-    "unit:foundation-primary-rhombus-area@1": "8b204de9951f3836f46bf6343902f2bbe6163bca926b141b73356cc4c8134d67"
+    "unit:foundation-primary-rhombus-area@1": "8b204de9951f3836f46bf6343902f2bbe6163bca926b141b73356cc4c8134d67",
+    "unit:foundation-primary-circle-length@1": "84be2a918e47dfb01d87cb47b7222031d6d58e8d1ef3588b25dbf2abd11660cd"
   },
-  "pendingAfter": "Measure circle boundaries and distinguish radius, diameter and circumference.",
+  "pendingAfter": "Measure the area inside a circle and compare radius changes.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-rhombus-area@1",
+    "unit": "unit:foundation-primary-circle-length@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-trapezoid-area@1",
-    "objective": "learning-objective:foundation-primary-rhombus-area@1",
-    "concept": "concept:foundation-primary-rhombus-area@1",
-    "course": "course:foundation-primary-rhombus-area@1",
+    "prerequisite": "concept:foundation-primary-rhombus-area@1",
+    "objective": "learning-objective:foundation-primary-circle-length@1",
+    "concept": "concept:foundation-primary-circle-length@1",
+    "course": "course:foundation-primary-circle-length@1",
     "draftReceipts": [
-      "64d38b8e42ef3ed0e77c5677b4ab84720c476e3a1b6f6fe275826b5f4c7f2568",
-      "fd42a5f34411ec97c840eee8a072110b7d9a29fed0da739b92f3bc36fd7e9aa0"
+      "6b5515d04fc53ce43df75745ede05269ae30cb1d2cad72f744294689ce0f7a65",
+      "f66f3ffcba76f62625b5765e26897d7520bbecbc1269e5fb5de87a2c0e0f9033"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7232,10 +7318,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-rhombus-area.json",
-    "lesson": "math-primary-rhombus-area-lesson.json",
-    "guide": "math-primary-rhombus-area-guide.md",
-    "checkpoint": "authoring/337.txt + 336.txt + rhombus-area-comparisons.txt + rhombus-area-diagonals.txt",
+    "sourcePacket": "foundation-primary-circle-length.json",
+    "lesson": "math-primary-circle-length-lesson.json",
+    "guide": "math-primary-circle-length-guide.md",
+    "checkpoint": "authoring/339.txt + 338.txt + circle-length-comparisons.txt + circle-length-curves.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -7245,8 +7331,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "centeredCases": 4815,
-      "offCenter": 31201,
+      "diameters": 10000,
+      "diameterPairs": 576,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7255,7 +7341,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified perpendicular diagonal products by coordinates and compared with side times height. Tested equal sums with different areas, a square bound, nested rhombi and unequal heights about the crossing.",
+    "review": "Checked forward and inverse calculations with rational approximations, diameter sums, measurements, upper and lower bounds. Distinguished exact ratios from estimates and accounted for straight portions of paths.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

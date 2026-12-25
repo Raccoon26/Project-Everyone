@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-common-multiples@1",
+  "activeUnit": "unit:foundation-primary-primes@1",
   "activePhase": "primary",
-  "nextObjective": "Find least positive common multiples and their successors, decide when a shared starting point is necessary, and distinguish a common factor from a common total.",
+  "nextObjective": "Recognize prime and composite numbers by their positive factors and justify a complete search on a small interval.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3572,9 +3572,96 @@
         "recovery"
       ],
       "scopeNote": "Small positive inputs, list and grouping arguments. No prime decomposition required."
+    },
+    {
+      "unit": "unit:foundation-primary-common-multiples@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-common-factors@1",
+      "objective": "learning-objective:foundation-primary-common-multiples@1",
+      "concept": "concept:foundation-primary-common-multiples@1",
+      "course": "course:foundation-primary-common-multiples@1",
+      "draftReceipts": [
+        "fb8169f9eeda906c84808760e83d181c94a6f9766d2198cb3446f78016220668",
+        "49429abd2456b755a50bd946908fe2ce1c0146d18e722fd4310484e3afecfffa"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-common-multiples.json",
+      "lesson": "math-primary-common-multiples-lesson.json",
+      "guide": "math-primary-common-multiples-guide.md",
+      "checkpoint": "authoring/253.txt + 252.txt + 251.txt + common-multiples-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 195,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairs": 25600,
+        "productMatches": 15611,
+        "smallerThanProduct": 9989,
+        "withinRange": 2210,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked smallest positive vs product, starting offsets, units, repeated group matches and remainders. Explicit nonempty condition excludes a zero-group solution.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared two positive-multiple methods on every ordered pair with entries 1 through 160 and verified the repeated matches up to 160.",
+        "Checked the units and all boundary conditions including offset starts, an impossible meeting and a shared remainder."
+      ],
+      "practiceChecks": [
+        "Separate ordinal position from multiple value and the first coincidence from the recurrence interval.",
+        "Compare a restricted list with missing constraints and find every feasible solution."
+      ],
+      "coverage": "Positive common multiples and least common multiples, packing, measurement and schedules including differing starts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Whole-number examples with stated bounds. Zero is not eligible as a least positive common multiple."
     }
   ],
-  "activeReason": "Reverse the common-unit problem. Compare two repeated lists, then constrain coincidences by elapsed time, offset and endpoints.",
+  "activeReason": "Connect the factor pairs and multiples already studied, including the special cases zero, one and two.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3622,22 +3709,23 @@
     "unit:foundation-primary-factors@1": "1acb7cc28b07ac5a0adba7c4104a85eb7688c6b1125ec3133da7dcb52be01704",
     "unit:foundation-primary-multiples@1": "68eb1a9780a92c0e38c3d428d80ded8b06ec72df5d61ee1d2c2e2dbba59c836f",
     "unit:foundation-primary-common-factors@1": "9ca5d6031a94ea794ed5094c89e450c303ef46dda364e15fc4f01eb3a27951c7",
-    "unit:foundation-primary-common-multiples@1": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd"
+    "unit:foundation-primary-common-multiples@1": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd",
+    "unit:foundation-primary-primes@1": "8611e5178cb9f030850389bdef1ee3e1d9b97cae7c50d1c95df6725e26b736be"
   },
-  "pendingAfter": "Prime and composite numbers, divisibility, ratio and percentages, including two older exact revisions.",
+  "pendingAfter": "Use prime factors to explain divisibility and reconstruct a number.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-common-multiples@1",
+    "unit": "unit:foundation-primary-primes@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-common-factors@1",
-    "objective": "learning-objective:foundation-primary-common-multiples@1",
-    "concept": "concept:foundation-primary-common-multiples@1",
-    "course": "course:foundation-primary-common-multiples@1",
+    "prerequisite": "concept:foundation-primary-common-multiples@1",
+    "objective": "learning-objective:foundation-primary-primes@1",
+    "concept": "concept:foundation-primary-primes@1",
+    "course": "course:foundation-primary-primes@1",
     "draftReceipts": [
-      "fb8169f9eeda906c84808760e83d181c94a6f9766d2198cb3446f78016220668",
-      "49429abd2456b755a50bd946908fe2ce1c0146d18e722fd4310484e3afecfffa"
+      "957486b900b337ef7fdc28e60db59caf41fe6ff8e7f553bd33713d7d540df0c5",
+      "209400a1b1f92d4e6768670e8b44127f0e0f8cafa527d26359afa492be4fc34b"
     ],
     "recordsAdded": 187,
     "newDrafts": 12,
@@ -3645,14 +3733,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 5
+        "standard": 7
       },
       "type": {
         "choice": 3,
-        "multiple": 3,
-        "numeric": 2,
+        "multiple": 2,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -3660,10 +3748,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-common-multiples.json",
-    "lesson": "math-primary-common-multiples-lesson.json",
-    "guide": "math-primary-common-multiples-guide.md",
-    "checkpoint": "authoring/253.txt + 252.txt + 251.txt + common-multiples-selected.txt",
+    "sourcePacket": "foundation-primary-primes.json",
+    "lesson": "math-primary-primes-lesson.json",
+    "guide": "math-primary-primes-guide.md",
+    "checkpoint": "authoring/255.txt + 254-keyed.txt + primes-reasoned.txt + primes-selected.txt",
     "evidence": {
       "independentRecount": 12,
       "manualItems": 4,
@@ -3671,12 +3759,12 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 12,
       "localeViews": 108,
-      "responseChecks": 195,
+      "responseChecks": 156,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairs": 25600,
-      "productMatches": 15611,
-      "smallerThanProduct": 9989,
-      "withinRange": 2210,
+      "classified": 101,
+      "primes": 25,
+      "composites": 74,
+      "threeFactors": 4,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3685,7 +3773,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked smallest positive vs product, starting offsets, units, repeated group matches and remainders. Explicit nonempty condition excludes a zero-group solution.",
+    "review": "Compared all numbers from zero to one hundred by positive factor counts, square stopping bounds and crossing out multiples. Checked every choice including two consecutive attendance totals and all three-factor numbers to fifty.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

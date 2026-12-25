@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1093,
+  "stagedNew": 1104,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2093,
-  "remainingDistinctQuestions": 497907,
-  "distinctTargetPercent": 0.4186,
+  "cumulativeOriginalCandidates": 2104,
+  "remainingDistinctQuestions": 497896,
+  "distinctTargetPercent": 0.4208,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1186,
-  "combinedAllThreeStructural": 1187,
+  "stagedAllThreeInternal": 1197,
+  "combinedAllThreeStructural": 1198,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1093,
+      "newWrittenAndInternallyChecked": 1104,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1194,
-      "combinedStructurallyComplete": 1192
+      "combinedWritten": 1205,
+      "combinedStructurallyComplete": 1203
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1093,
+      "newWrittenAndInternallyChecked": 1104,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1193,
-      "combinedStructurallyComplete": 1188
+      "combinedWritten": 1204,
+      "combinedStructurallyComplete": 1199
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1093,
+      "newWrittenAndInternallyChecked": 1104,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2087,
-      "combinedStructurallyComplete": 2087
+      "combinedWritten": 2098,
+      "combinedStructurallyComplete": 2098
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1008,
-      "cumulative": 1045
+      "stagedNew": 1019,
+      "cumulative": 1056
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 828,
-      "cumulative": 944
+      "stagedNew": 839,
+      "cumulative": 955
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 398,
-      "cumulative": 984
+      "stagedNew": 400,
+      "cumulative": 986
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 152,
-      "cumulative": 245
+      "stagedNew": 153,
+      "cumulative": 246
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 247,
-      "cumulative": 391
+      "stagedNew": 251,
+      "cumulative": 395
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 292,
-      "cumulative": 432
+      "stagedNew": 296,
+      "cumulative": 436
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 34705408,
-    "activePayloadBytes": 28254507,
-    "newPayloadBytes": 27201397,
+    "bytes": 35008512,
+    "activePayloadBytes": 28535342,
+    "newPayloadBytes": 27482232,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2056,6 +2056,16 @@
         "bytes": 2755
       },
       {
+        "file": "344.txt",
+        "sha256": "2cfb73e7a568c9a805e71214b89231286451e649e034972c5640bec9385c2f5d",
+        "bytes": 2270
+      },
+      {
+        "file": "345.txt",
+        "sha256": "41ae89a216010628a6199d0c7f7f662b6f94159f7c3d928bf4c31819122a091e",
+        "bytes": 2893
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2231,6 +2241,16 @@
         "bytes": 10073
       },
       {
+        "file": "box-volume-comparisons.txt",
+        "sha256": "853d744344644c61c310520cd6a67ad6da36119da0a62992e475b8a1ddcfc129",
+        "bytes": 10587
+      },
+      {
+        "file": "box-volume-layers-set.txt",
+        "sha256": "a19c61c2ad3429f469868a9f3f12ccc10225f2461fc85ff12578d3c5cd5940c4",
+        "bytes": 18676
+      },
+      {
         "file": "box-volume-logic.txt",
         "sha256": "bf857b21222d9d0f3effe8177ec972ec88ab26f1703d849829a169db513d589c",
         "bytes": 10571
@@ -2244,6 +2264,21 @@
         "file": "box-volume-uses.txt",
         "sha256": "e3a33f9d5a158ec18dd9e03d0d468fa4f48d6592ce9a684f520ba7e82c6a04ec",
         "bytes": 9892
+      },
+      {
+        "file": "capacity-logic.txt",
+        "sha256": "99fc2c9237b7c0fb27907638e1d6e4002341bc64976c639dee76405257e102ac",
+        "bytes": 9659
+      },
+      {
+        "file": "capacity-models.txt",
+        "sha256": "72cb0a568a86829d8dd5b76c349bdb0e43066483836b2e3973bfc8644de91852",
+        "bytes": 8587
+      },
+      {
+        "file": "capacity-uses.txt",
+        "sha256": "b1c3e97c40a27d11afad37443de38d8134e53afbb6882ef261aff168dd1192fd",
+        "bytes": 9351
       },
       {
         "file": "circle-area-comparisons.txt",
@@ -2774,6 +2809,11 @@
         "file": "foundation-primary-box-surface.json",
         "sha256": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
         "bytes": 10150
+      },
+      {
+        "file": "foundation-primary-box-volume.json",
+        "sha256": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
+        "bytes": 10025
       },
       {
         "file": "foundation-primary-circle-area.json",
@@ -3474,6 +3514,16 @@
         "file": "math-primary-box-surface-lesson.json",
         "sha256": "9b697d26e90729dea566a390eb018fffcc0385b6fa969216e3ddfd66f665febc",
         "bytes": 3973
+      },
+      {
+        "file": "math-primary-box-volume-guide.md",
+        "sha256": "56840b53003d17c704ef3683c348cea6f65fea78995efebff8ecd7f0f88156b7",
+        "bytes": 2407
+      },
+      {
+        "file": "math-primary-box-volume-lesson.json",
+        "sha256": "80c6f6e6aac99c765dfd4e07db746a23beaf21bd614a632d0153a4834300ef83",
+        "bytes": 4112
       },
       {
         "file": "math-primary-circle-area-guide.md",
@@ -5122,27 +5172,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1186,
-      "questionAndGradingProjection": 1178,
+      "boundedRegistryAndPublicationRejection": 1197,
+      "questionAndGradingProjection": 1189,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 35324.2553,
-      "verifiedRssBytes": 384761856
+      "verifiedMs": 33160.3505,
+      "verifiedRssBytes": 402092032
     },
-    "checkpoint": "authoring/343.txt + 342.txt + box-surface-comparisons.txt + box-surface-faces.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/345.txt + 344.txt + box-volume-comparisons.txt + box-volume-layers-set.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-box-surface@1",
+        "unit": "unit:foundation-primary-box-volume@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-circle-area@1"],
-        "disciplineCount": 1045,
-        "levelCount": 944,
+        "prerequisites": ["concept:foundation-primary-box-surface@1"],
+        "disciplineCount": 1056,
+        "levelCount": 955,
         "unitCount": 11
       }
     ],
@@ -5152,7 +5202,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-box-surface-lesson.json check. Use math-primary-box-surface-guide.md. Last 343. Next rectangular prism volume."
+    "resume": "math-primary-box-volume-lesson.json check. Use math-primary-box-volume-guide.md. Last 345. Next metric volume units."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -5193,11 +5243,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1050,
+    "privateSamples": 1061,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 9450,
-    "privateFeedbackLanguageRenderChecks": 9450,
-    "privateGradingResponseChecks": 13470,
+    "privateQuestionLanguageRenderChecks": 9549,
+    "privateFeedbackLanguageRenderChecks": 9549,
+    "privateGradingResponseChecks": 13575,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -5240,24 +5290,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T17:37:21.134Z",
+  "checkedAt": "2026-12-25T17:41:00.950Z",
   "gitCheckpoint": {
-    "commit": "2e7c99f5a37d747e70f942e37c411e9fb89b8ccf",
-    "stagedNew": 1082,
+    "commit": "a100647bf18f41ceb35550cb51da32c4a0380ec5",
+    "stagedNew": 1093,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 1004,
+    "newOriginals": 1015,
     "existingCompletions": 20,
-    "distinctQuestions": 1024,
-    "lessonTranslations": 1036,
+    "distinctQuestions": 1035,
+    "lessonTranslations": 1048,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 202,
-    "distinctTranslatedRecordIds": 9744,
+    "acceptedReceipts": 204,
+    "distinctTranslatedRecordIds": 9852,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

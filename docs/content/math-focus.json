@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-box-surface@1",
+  "activeUnit": "unit:foundation-primary-box-volume@1",
   "activePhase": "primary",
-  "nextObjective": "Measure the surface of a rectangular prism with a net and account for open, cut or joined faces.",
+  "nextObjective": "Count cubes by layers, derive the volume rule and use the inside dimensions when measuring available space.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7357,9 +7357,94 @@
         "recovery"
       ],
       "scopeNote": "A finite sector arrangement only approximates a rectangle. All uses of 3.14 for pi are estimates."
+    },
+    {
+      "unit": "unit:foundation-primary-box-surface@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-circle-area@1",
+      "objective": "learning-objective:foundation-primary-box-surface@1",
+      "concept": "concept:foundation-primary-box-surface@1",
+      "course": "course:foundation-primary-box-surface@1",
+      "draftReceipts": [
+        "f0a6ddc1958b89b0552e238ba6be8e74bd7bbe9e8965c72d4acdef0e3c9d5f7f",
+        "6fa1b38b437afd1f9b1e855726a4aa24cbfa34997e29599f113529fbf6fe87da"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-box-surface.json",
+      "lesson": "math-primary-box-surface-lesson.json",
+      "guide": "math-primary-box-surface-guide.md",
+      "checkpoint": "authoring/343.txt + 342.txt + box-surface-comparisons.txt + box-surface-faces.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "surfaceCases": 1000,
+        "cutPositions": 8,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recounted exposed square faces with voxel neighbors. Compared joints, recesses, extra cut surfaces and distinct completions of a pair of known face areas.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Counted exposed unit squares on 1000 solids and checked all eight parallel cut positions.",
+        "Checked folded nets, seams, indentations and differing completions for the same pair of known face areas."
+      ],
+      "practiceChecks": [
+        "Trace opposite faces in a cube net.",
+        "Join two cubes and reconcile the hidden faces."
+      ],
+      "coverage": "Surface area of rectangular prisms, open boxes, partial coverings, dimension recovery and composite solids.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ideal surfaces with negligible thickness. Count only the specified exposed areas."
     }
   ],
-  "activeReason": "Adding planar areas connects the area chapter to measuring solids without confusing surface and volume.",
+  "activeReason": "Contrast square units on faces with cubic units throughout the solid.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7451,22 +7536,23 @@
     "unit:foundation-primary-rhombus-area@1": "8b204de9951f3836f46bf6343902f2bbe6163bca926b141b73356cc4c8134d67",
     "unit:foundation-primary-circle-length@1": "84be2a918e47dfb01d87cb47b7222031d6d58e8d1ef3588b25dbf2abd11660cd",
     "unit:foundation-primary-circle-area@1": "c75cd5ad696a56197587f2d3f9c4604034a9c7daee25fa4f5fc5f55c13bc65a1",
-    "unit:foundation-primary-box-surface@1": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966"
+    "unit:foundation-primary-box-surface@1": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
+    "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32"
   },
-  "pendingAfter": "Count unit cubes in layers and measure the volume of rectangular prisms.",
+  "pendingAfter": "Convert cubic metric measures by tracking the change in all three directions.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-box-surface@1",
+    "unit": "unit:foundation-primary-box-volume@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-circle-area@1",
-    "objective": "learning-objective:foundation-primary-box-surface@1",
-    "concept": "concept:foundation-primary-box-surface@1",
-    "course": "course:foundation-primary-box-surface@1",
+    "prerequisite": "concept:foundation-primary-box-surface@1",
+    "objective": "learning-objective:foundation-primary-box-volume@1",
+    "concept": "concept:foundation-primary-box-volume@1",
+    "course": "course:foundation-primary-box-volume@1",
     "draftReceipts": [
-      "f0a6ddc1958b89b0552e238ba6be8e74bd7bbe9e8965c72d4acdef0e3c9d5f7f",
-      "6fa1b38b437afd1f9b1e855726a4aa24cbfa34997e29599f113529fbf6fe87da"
+      "49aa4423bc09cf35e5aa1b8377a0683f7dbdea48ab9b79e0d54f6bb47aacd96c",
+      "418e20ca900a12561179c02dbf7a6d5fba1767b6e64afb01329c9cacfe515b1d"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7475,8 +7561,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 6,
-        "introductory": 1,
-        "standard": 4
+        "introductory": 2,
+        "standard": 3
       },
       "type": {
         "choice": 2,
@@ -7489,10 +7575,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-box-surface.json",
-    "lesson": "math-primary-box-surface-lesson.json",
-    "guide": "math-primary-box-surface-guide.md",
-    "checkpoint": "authoring/343.txt + 342.txt + box-surface-comparisons.txt + box-surface-faces.txt",
+    "sourcePacket": "foundation-primary-box-volume.json",
+    "lesson": "math-primary-box-volume-lesson.json",
+    "guide": "math-primary-box-volume-guide.md",
+    "checkpoint": "authoring/345.txt + 344.txt + box-volume-comparisons.txt + box-volume-layers-set.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -7502,8 +7588,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "surfaceCases": 1000,
-      "cutPositions": 8,
+      "layerCases": 1000,
+      "blockOffsets": 101,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7512,7 +7598,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recounted exposed square faces with voxel neighbors. Compared joints, recesses, extra cut surfaces and distinct completions of a pair of known face areas.",
+    "review": "Counted interior cells, steps, fractional blocks and intersecting tunnels. Checked the middle slice packing bound and a counterexample with equal paper area and different volumes.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

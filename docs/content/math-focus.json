@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-box-volume@1",
+  "activeUnit": "unit:foundation-primary-volume-units@1",
   "activePhase": "primary",
-  "nextObjective": "Count cubes by layers, derive the volume rule and use the inside dimensions when measuring available space.",
+  "nextObjective": "Convert metric volume measures and distinguish cubic factors from linear and square factors.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7442,9 +7442,94 @@
         "recovery"
       ],
       "scopeNote": "Ideal surfaces with negligible thickness. Count only the specified exposed areas."
+    },
+    {
+      "unit": "unit:foundation-primary-box-volume@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-box-surface@1",
+      "objective": "learning-objective:foundation-primary-box-volume@1",
+      "concept": "concept:foundation-primary-box-volume@1",
+      "course": "course:foundation-primary-box-volume@1",
+      "draftReceipts": [
+        "49aa4423bc09cf35e5aa1b8377a0683f7dbdea48ab9b79e0d54f6bb47aacd96c",
+        "418e20ca900a12561179c02dbf7a6d5fba1767b6e64afb01329c9cacfe515b1d"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-box-volume.json",
+      "lesson": "math-primary-box-volume-lesson.json",
+      "guide": "math-primary-box-volume-guide.md",
+      "checkpoint": "authoring/345.txt + 344.txt + box-volume-comparisons.txt + box-volume-layers-set.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "layerCases": 1000,
+        "blockOffsets": 101,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Counted interior cells, steps, fractional blocks and intersecting tunnels. Checked the middle slice packing bound and a counterexample with equal paper area and different volumes.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recounted volumes by individual cells and horizontal layers, including intersecting holes and half-centimeter blocks.",
+        "Verified equal area counterexamples and the mid-height cross section for axis-aligned packing."
+      ],
+      "practiceChecks": [
+        "Count all cubes in separate layer views.",
+        "Subtract one corner from a solid."
+      ],
+      "coverage": "Cubic units, base times height, composite solids, inverse height and fit constraints.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Axis-aligned packing without overlaps. Comparing volumes alone cannot establish whether solids fit."
     }
   ],
-  "activeReason": "Contrast square units on faces with cubic units throughout the solid.",
+  "activeReason": "Building cubic units from smaller cubes gives conversions a geometric meaning.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7537,22 +7622,23 @@
     "unit:foundation-primary-circle-length@1": "84be2a918e47dfb01d87cb47b7222031d6d58e8d1ef3588b25dbf2abd11660cd",
     "unit:foundation-primary-circle-area@1": "c75cd5ad696a56197587f2d3f9c4604034a9c7daee25fa4f5fc5f55c13bc65a1",
     "unit:foundation-primary-box-surface@1": "79634d918d743069452d9855b0e93f960e8a09428f26034ba85b38a6de14c966",
-    "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32"
+    "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
+    "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8"
   },
-  "pendingAfter": "Convert cubic metric measures by tracking the change in all three directions.",
+  "pendingAfter": "Connect cubic units with container capacity in liters and milliliters.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-box-volume@1",
+    "unit": "unit:foundation-primary-volume-units@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-box-surface@1",
-    "objective": "learning-objective:foundation-primary-box-volume@1",
-    "concept": "concept:foundation-primary-box-volume@1",
-    "course": "course:foundation-primary-box-volume@1",
+    "prerequisite": "concept:foundation-primary-box-volume@1",
+    "objective": "learning-objective:foundation-primary-volume-units@1",
+    "concept": "concept:foundation-primary-volume-units@1",
+    "course": "course:foundation-primary-volume-units@1",
     "draftReceipts": [
-      "49aa4423bc09cf35e5aa1b8377a0683f7dbdea48ab9b79e0d54f6bb47aacd96c",
-      "418e20ca900a12561179c02dbf7a6d5fba1767b6e64afb01329c9cacfe515b1d"
+      "c21a48990ce7aff4189f8eabfc0c3ec27fcd311fbe9a0e7a49344756a49a97aa",
+      "f5ea8d59b9d25b54a2c7b5c5995ef379f884c19311643e7ca4747d53b4f386ad"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -7561,8 +7647,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 6,
-        "introductory": 2,
-        "standard": 3
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
         "choice": 2,
@@ -7575,10 +7661,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-box-volume.json",
-    "lesson": "math-primary-box-volume-lesson.json",
-    "guide": "math-primary-box-volume-guide.md",
-    "checkpoint": "authoring/345.txt + 344.txt + box-volume-comparisons.txt + box-volume-layers-set.txt",
+    "sourcePacket": "foundation-primary-volume-units.json",
+    "lesson": "math-primary-volume-units-lesson.json",
+    "guide": "math-primary-volume-units-guide.md",
+    "checkpoint": "authoring/347.txt + 346.txt + volume-units-comparisons.txt + volume-units-cubes.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -7588,8 +7674,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "layerCases": 1000,
-      "blockOffsets": 101,
+      "unitCubeCases": 100,
+      "withinLimit": 51,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7598,7 +7684,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Counted interior cells, steps, fractional blocks and intersecting tunnels. Checked the middle slice packing bound and a counterexample with equal paper area and different volumes.",
+    "review": "Recounted cubic subdivisions, checked mixed lengths and area times thickness, distinguished rounding before and after addition, and checked inclusive limits in both units.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

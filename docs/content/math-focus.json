@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-two-way@1",
+  "activeUnit": "unit:foundation-primary-picture-scale@1",
   "activePhase": "primary",
-  "nextObjective": "Read and build a table using two criteria, reconcile totals and reason about subgroups.",
+  "nextObjective": "Use a pictograph key to decode whole and partial symbols and choose a scale.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8054,19 +8054,19 @@
         "c3e2f1011cb3e48bfa98dc8110d33e292eaca03beafeb33cc5123b28a293bfe8"
       ],
       "recordsAdded": 174,
-      "newDrafts": 11,
+      "newDrafts": 10,
       "existingCompletions": 0,
       "locales": ["ko", "ja", "en"],
       "distribution": {
         "difficulty": {
           "advanced": 5,
-          "introductory": 2,
+          "introductory": 1,
           "standard": 4
         },
         "type": {
           "choice": 2,
           "multiple": 1,
-          "numeric": 4,
+          "numeric": 3,
           "proof": 4
         }
       },
@@ -8079,13 +8079,13 @@
       "guide": "math-primary-tally-guide.md",
       "checkpoint": "authoring/359.txt + 358.txt + tally-comparisons.txt + tally-categories.txt",
       "evidence": {
-        "independentRecount": 11,
+        "independentRecount": 10,
         "manualItems": 4,
-        "objectiveItems": 7,
+        "objectiveItems": 6,
         "engines": ["Chromium", "Firefox", "WebKit"],
-        "distinctRendered": 11,
-        "localeViews": 99,
-        "responseChecks": 105,
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
         "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
         "surveyCases": 10,
         "groupedLists": 2430,
@@ -8122,10 +8122,103 @@
         "gradingAndRendering",
         "recovery"
       ],
-      "scopeNote": "Count a response of zero as observed and keep it distinct from an unanswered question."
+      "scopeNote": "Count a response of zero as observed and keep it distinct from an unanswered question.",
+      "retainedPractice": {
+        "ids": ["question:tri-tally-bundles@1"],
+        "sourceObjectives": ["question:tri-picture-five-skip@1"],
+        "localeViews": 9,
+        "gradingChecks": 6,
+        "records": 13,
+        "partOfRecordsAdded": true,
+        "reason": "Earlier counting work already includes the diagonal fifth mark. Multiplying several tally groups adds practice. Exclude this item from unique counts and retain all evidence."
+      }
+    },
+    {
+      "unit": "unit:foundation-primary-two-way@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-tally@1",
+      "objective": "learning-objective:foundation-primary-two-way@1",
+      "concept": "concept:foundation-primary-two-way@1",
+      "course": "course:foundation-primary-two-way@1",
+      "draftReceipts": [
+        "fb642c2abdaf56afaeb28fa254217f356463323e3d48d94cf1a1f63d573876d0",
+        "dc75e0b0cfd5065769e7c8fd733fae4e795461da0a826ff8bd278e5fedf4323f"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-two-way.json",
+      "lesson": "math-primary-two-way-lesson.json",
+      "guide": "math-primary-two-way-guide.md",
+      "checkpoint": "authoring/361.txt + 360.txt + two-way-comparisons.txt + two-way-cells.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "possibleBadgeTables": 5,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared row and column totals in both directions. Enumerated compatible tables, checked the effect of moving between categories and verified a reversal between subgroup and overall success rates.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Rebuilt tables from individual counts and tested possible distributions at fixed totals.",
+        "Recomputed success rates with equal overall attempts and unequal numbers at each distance."
+      ],
+      "practiceChecks": [
+        "Count the union of location and color without overlaps.",
+        "Recalculate a fraction after moving pots between locations."
+      ],
+      "coverage": "Two-way classification, subgroups, changing membership and comparisons with different denominators.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Compare counts and rates separately. Totals alone may not identify an individual cell."
     }
   ],
-  "activeReason": "Follows recording individual observations by one attribute. A second attribute explains how counts are distributed within a group.",
+  "activeReason": "Express the same category counts in compact visual form without losing the meaning of each symbol.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8226,22 +8319,23 @@
     "unit:foundation-primary-elapsed@1": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446",
     "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28",
     "unit:foundation-primary-tally@1": "6b4ba67caf9804e7fdecebece22ce020291635cb934219f753fec993bf91d6f4",
-    "unit:foundation-primary-two-way@1": "5f8f4c8c26cdac8ce5176efda2062e9d7a80ab398bebf82e1ae91f91c3b61144"
+    "unit:foundation-primary-two-way@1": "5f8f4c8c26cdac8ce5176efda2062e9d7a80ab398bebf82e1ae91f91c3b61144",
+    "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c"
   },
-  "pendingAfter": "Read scaled pictograms, including partial symbols and different keys.",
+  "pendingAfter": "Read bar graphs using equal intervals and compare individual bars or groups.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-two-way@1",
+    "unit": "unit:foundation-primary-picture-scale@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-tally@1",
-    "objective": "learning-objective:foundation-primary-two-way@1",
-    "concept": "concept:foundation-primary-two-way@1",
-    "course": "course:foundation-primary-two-way@1",
+    "prerequisite": "concept:foundation-primary-two-way@1",
+    "objective": "learning-objective:foundation-primary-picture-scale@1",
+    "concept": "concept:foundation-primary-picture-scale@1",
+    "course": "course:foundation-primary-picture-scale@1",
     "draftReceipts": [
-      "fb642c2abdaf56afaeb28fa254217f356463323e3d48d94cf1a1f63d573876d0",
-      "dc75e0b0cfd5065769e7c8fd733fae4e795461da0a826ff8bd278e5fedf4323f"
+      "f338c1f6821aed75072405e199e2e0cf366b1f6e4f8db5fcd9271b9459a686b6",
+      "dd1ca6f17ab301de75bbaea3752cbf8026cffda0201dc4733ad6fb45300efa06"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8249,14 +8343,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 2,
-        "standard": 4
+        "standard": 3
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
+        "numeric": 4,
         "proof": 4
       }
     },
@@ -8264,10 +8357,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-two-way.json",
-    "lesson": "math-primary-two-way-lesson.json",
-    "guide": "math-primary-two-way-guide.md",
-    "checkpoint": "authoring/361.txt + 360.txt + two-way-comparisons.txt + two-way-cells.txt",
+    "sourcePacket": "foundation-primary-picture-scale.json",
+    "lesson": "math-primary-picture-scale-lesson.json",
+    "guide": "math-primary-picture-scale-guide.md",
+    "checkpoint": "authoring/363.txt + 362.txt + picture-scale-comparisons.txt + picture-scale-keys.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8275,9 +8368,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 111,
+      "responseChecks": 72,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "possibleBadgeTables": 5,
+      "keyTrials": 1000,
+      "roundingPairs": 100,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8286,7 +8380,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared row and column totals in both directions. Enumerated compatible tables, checked the effect of moving between categories and verified a reversal between subgroup and overall success rates.",
+    "review": "Checked common keys, halved symbols, missing keys, area-based encoding and the range of original counts after rounding. An earlier tally exercise was reclassified as retained practice.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

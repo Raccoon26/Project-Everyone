@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-inverse-proportion@1",
+  "activeUnit": "unit:foundation-primary-angle-sums@1",
   "activePhase": "primary",
-  "nextObjective": "Recognize a constant positive product, compare reciprocal factors and distinguish inverse proportion from a general decrease.",
+  "nextObjective": "Use straight and full turns and shared angular regions to calculate and justify unknown angles.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4528,9 +4528,351 @@
         "recovery"
       ],
       "scopeNote": "Nonnegative inputs, positive rates, no division at zero. The paper mass estimate in the guide relies on an explicit sampling assumption."
+    },
+    {
+      "unit": "unit:foundation-primary-inverse-proportion@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-direct-proportion@1",
+      "objective": "learning-objective:foundation-primary-inverse-proportion@1",
+      "concept": "concept:foundation-primary-inverse-proportion@1",
+      "course": "course:foundation-primary-inverse-proportion@1",
+      "draftReceipts": [
+        "9e8a1f66d11ba90e5fcf9af80632c6d1c1ee2ed8f278d4f9d8723fea7f14566b",
+        "77853b1a2d9e177f55b287192bf3eff1525cb313cd3b677d121657c664471ac9"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-inverse-proportion.json",
+      "lesson": "math-primary-inverse-proportion-lesson.json",
+      "guide": "math-primary-inverse-proportion-guide.md",
+      "checkpoint": "authoring/276.txt + 275.txt + inverse-proportion-reasoned.txt + inverse-proportion-units.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "intervals": 31320,
+        "feasible": 28512,
+        "multipleSolutions": 25355,
+        "singleSolution": 3157,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed constant products and tested endpoints of allowable times without rounding. Assigned distinct keys to reading speed from a graph and calculating elapsed minutes. Unified the speed symbols across locales after the initial validation rejected a unit mismatch.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested 31320 combinations of total minutes and per-team limits against all admissible team sizes, with no rounding of fractional times.",
+        "Rechecked fixed distances, graph values, conversion to minutes and the nonzero constraint. Rejected an incompatible speed notation before registration."
+      ],
+      "practiceChecks": [
+        "Separate constant sums and products in tables and rectangles.",
+        "Identify when parallel work changes only part of elapsed time and contrast continuous and discrete domains."
+      ],
+      "coverage": "Positive constant product, reciprocal changes, variable rate, nonzero axes, graph curvature, units and restricted inputs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ideal rates for stated domains. No assumption of actual equipment performance or guarantee for an unmodeled system."
+    },
+    {
+      "unit": "unit:foundation-primary-lines@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-compare-lengths@1",
+      "objective": "learning-objective:foundation-primary-lines@1",
+      "concept": "concept:foundation-primary-lines@1",
+      "course": "course:foundation-primary-lines@1",
+      "draftReceipts": [
+        "a7787ac6f5a696e9032c7b6277e8ab4aa255cfd290c151f48b9ca5aa88cdf35a",
+        "a1c3bbb8512b8e6cd252ce5a0d0d223c2199500e3a6a70c2feb7f2d97d86fef4"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 7
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-lines.json",
+      "lesson": "math-primary-lines-lesson.json",
+      "guide": "math-primary-lines-guide.md",
+      "checkpoint": "authoring/278.txt + 277.txt + lines-reasoned.txt + lines-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "gapCases": 15625,
+        "positions": 4,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked membership of points, ray direction and endpoint naming. Enumerated positive gaps, all relative placements for two fixed distances, and unordered endpoint pairs. Used length comparison from the earlier measurement sequence.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified inclusive endpoints, ray names and strict ordering with 15,625 triples of positive integer gaps.",
+        "Recovered both possible lengths without assuming a point order. Checked a distinct second location fixes a line."
+      ],
+      "practiceChecks": [
+        "Extend a segment through one end, then through both.",
+        "Find the full span by removing the shared part once and check it from the other end."
+      ],
+      "coverage": "Point, endpoint, ray, line, segment, order, overlapping lengths, midpoint and insufficient information.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Euclidean plane. Diagrams indicate order, never scale. The sole cross-topic prerequisite is the completed comparison of lengths."
+    },
+    {
+      "unit": "unit:foundation-primary-angle-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-lines@1",
+      "objective": "learning-objective:foundation-primary-angle-meaning@1",
+      "concept": "concept:foundation-primary-angle-meaning@1",
+      "course": "course:foundation-primary-angle-meaning@1",
+      "draftReceipts": [
+        "702ef26a0abfa0d9a867017f647b6f7123e6078747c276af87c3c97c231585f5",
+        "75776ea1c9d1c09f5589e75c11bf2ebeb80c394e7f228e470aef80406a9c2ab4"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 7
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-angle-meaning.json",
+      "lesson": "math-primary-angle-meaning-lesson.json",
+      "guide": "math-primary-angle-meaning-guide.md",
+      "checkpoint": "authoring/280.txt + 279.txt + angle-meaning-joined.txt + angle-meaning-intro.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 189,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "partitionCases": 286,
+        "orientationCases": 2148,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked fixed pivot, arm extension, reflection, directed turns and partition of openings. English lesson solution gives quarter turn before starting mark. Verified equivalent positions and fraction across the three versions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Used ray membership to check angle names. Compared partitions, reflections and rotation paths.",
+        "Compared positions of the arms under scaling and clockwise rotation. Checked word order of the worked fraction in English."
+      ],
+      "practiceChecks": [
+        "Compare with a right angle by placing the angle against a rectangular corner.",
+        "Reverse a known turn to recover the original heading."
+      ],
+      "coverage": "Vertex and arms, right angle, orientation, folding, aligned comparisons, specified versus shorter turns.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Compare unsigned openings below a half turn and describe larger directed motion explicitly. No degrees assumed."
+    },
+    {
+      "unit": "unit:foundation-primary-angle-measure@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-angle-meaning@1",
+      "objective": "learning-objective:foundation-primary-angle-measure@1",
+      "concept": "concept:foundation-primary-angle-measure@1",
+      "course": "course:foundation-primary-angle-measure@1",
+      "draftReceipts": [
+        "5fc52ed35586ab378203c3247be628dfab1eaba137e76721921de84cb58e4c68",
+        "ab3f6c28ebcc048147b6f7cd8c466c8c055230809bc6503f7541612d9ebaf56d"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-angle-measure.json",
+      "lesson": "math-primary-angle-measure-lesson.json",
+      "guide": "math-primary-angle-measure-guide.md",
+      "checkpoint": "authoring/282.txt + 281.txt + angle-measure-scope.txt + angle-measure-scale.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "acutePairs": 7921,
+        "tenthDegreeCandidates": 11,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified dual scales, displaced centers and strict endpoints, including possible sums of acute angles and common measurement tolerances. Confirmed that a fixed ray and an unsigned opening can admit two constructions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified readings against estimates, class boundaries and 7,921 integer pairs of acute angles.",
+        "Checked permitted errors and the two possible rays for an unsigned angle."
+      ],
+      "practiceChecks": [
+        "Infer the size of each minor interval before reading a mark.",
+        "Draw and verify an obtuse opening using complementary scale readings summing to a straight angle."
+      ],
+      "coverage": "Protractor measurement and construction, classification, repeated turns, direction and measurement error.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Classifications exclude exact boundary values from adjacent open intervals. Measurements in degrees. The tolerance in the task is explicit."
     }
   ],
-  "activeReason": "Contrast the constant quotient in direct proportion with a fixed product. Check discrete restrictions and distinguish total time from time that can scale.",
+  "activeReason": "Reading a scale and distinguishing rotation from final direction support reasoning about parts and totals.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4589,22 +4931,26 @@
     "unit:foundation-primary-proportion@1": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9",
     "unit:foundation-primary-ratio-share@1": "de4879be6b8bbac94ee4134316c8cbe7b60ae506dd07c3563d6506ef945428d7",
     "unit:foundation-primary-direct-proportion@1": "39860307c8ec1b864bd66863475e4f4dd6563c79229459e4e1b256b802494c32",
-    "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4"
+    "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4",
+    "unit:foundation-primary-lines@1": "c259f681f0973582007236d23fe9c271ca432d7c0cae7bf65bb75a90505e0c4b",
+    "unit:foundation-primary-angle-meaning@1": "b18f8501c14f3280224fff0ccd52893836e938bd2ca5a727f75a625553fffdde",
+    "unit:foundation-primary-angle-measure@1": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd",
+    "unit:foundation-primary-angle-sums@1": "7a97f94f265dc342fabcabde760d44466d10b6e9e06f2c12542eab85aaf209fc"
   },
-  "pendingAfter": "Begin plane geometry with points, segments, rays and lines. Link back to the introductory shape and length concepts.",
+  "pendingAfter": "Recognize perpendicular and parallel lines and use the perpendicular distance between parallels.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-inverse-proportion@1",
+    "unit": "unit:foundation-primary-angle-sums@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-direct-proportion@1",
-    "objective": "learning-objective:foundation-primary-inverse-proportion@1",
-    "concept": "concept:foundation-primary-inverse-proportion@1",
-    "course": "course:foundation-primary-inverse-proportion@1",
+    "prerequisite": "concept:foundation-primary-angle-measure@1",
+    "objective": "learning-objective:foundation-primary-angle-sums@1",
+    "concept": "concept:foundation-primary-angle-sums@1",
+    "course": "course:foundation-primary-angle-sums@1",
     "draftReceipts": [
-      "9e8a1f66d11ba90e5fcf9af80632c6d1c1ee2ed8f278d4f9d8723fea7f14566b",
-      "77853b1a2d9e177f55b287192bf3eff1525cb313cd3b677d121657c664471ac9"
+      "4c6cefb00937e2de298e60e083dd988c95ae4f300678e2b57f421c52d8cf19cc",
+      "cfd835be24fea18548653504ce1b3fc224cf802345b987e570ace3b63842efff"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -4618,8 +4964,7 @@
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
-        "numeric": 2,
+        "numeric": 4,
         "proof": 4
       }
     },
@@ -4627,10 +4972,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-inverse-proportion.json",
-    "lesson": "math-primary-inverse-proportion-lesson.json",
-    "guide": "math-primary-inverse-proportion-guide.md",
-    "checkpoint": "authoring/276.txt + 275.txt + inverse-proportion-reasoned.txt + inverse-proportion-units.txt",
+    "sourcePacket": "foundation-primary-angle-sums.json",
+    "lesson": "math-primary-angle-sums-lesson.json",
+    "guide": "math-primary-angle-sums-guide.md",
+    "checkpoint": "authoring/284.txt + 283.txt + angle-sums-lines.txt + angle-sums-parts.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -4638,12 +4983,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 72,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "intervals": 31320,
-      "feasible": 28512,
-      "multipleSolutions": 25355,
-      "singleSolution": 3157,
+      "intersections": 179,
+      "halfAngleCases": 1799,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4652,7 +4995,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recomputed constant products and tested endpoints of allowable times without rounding. Assigned distinct keys to reading speed from a graph and calculating elapsed minutes. Unified the speed symbols across locales after the initial validation rejected a unit mismatch.",
+    "review": "Reassembled overlapping sectors as sets of unit intervals, checked both sides of straight lines and full turns, and tested the two bisectors at tenth-degree steps. Distinguished the proof from its finite checks.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

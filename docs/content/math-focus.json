@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-ratio-equivalent@1",
+  "activeUnit": "unit:foundation-primary-percent-change@1",
   "activePhase": "primary",
-  "nextObjective": "Make equivalent ratios using positive scale factors and explain simplest whole-number form.",
+  "nextObjective": "Compute an increase or decrease relative to the original amount. Reconstruct a starting amount and explain when successive changes can be combined.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3919,9 +3919,270 @@
         "recovery"
       ],
       "scopeNote": "Positive counts and like measurements. The two quantities need not form a partition. State when actual counts are requested."
+    },
+    {
+      "unit": "unit:foundation-primary-ratio-equivalent@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-ratio-meaning@1",
+      "objective": "learning-objective:foundation-primary-ratio-equivalent@1",
+      "concept": "concept:foundation-primary-ratio-equivalent@1",
+      "course": "course:foundation-primary-ratio-equivalent@1",
+      "draftReceipts": [
+        "fee2bd38a1857950afaeaba6d6778b9560b885765fe069e1be16834861d1babf",
+        "bb0dacae597d426b3bac76ad5893df5221e631b6c42909d362ae7a41108936af"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-ratio-equivalent.json",
+      "lesson": "math-primary-ratio-equivalent-lesson.json",
+      "guide": "math-primary-ratio-equivalent-guide.md",
+      "checkpoint": "authoring/260.txt + 259.txt + ratio-equivalent-reasoned.txt + ratio-equivalent-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 201,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairs": 6400,
+        "scaleTests": 96000,
+        "reducible": 2469,
+        "zeroChecks": 6320,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested positive scaling and reduction, zero, rounding, finite counts, decimal units and exact fractional lengths. Distinguished original examples from assessment prompts and verified the unique tile exchange and bounds on flag counts.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified reduction, scaling and loss of information at zero. Checked exact comparisons when rounded quotients agree.",
+        "Compared measurements in common units and enumerated bounded choices and tile replacements."
+      ],
+      "practiceChecks": [
+        "Explain what unchanged proportions mean across component mixtures and identify incomplete reduction.",
+        "Repair an inconsistent scale and align two records by the shared category."
+      ],
+      "coverage": "Equivalent positive ratios of whole numbers, fractions and decimals, including constraints on actual counts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ratios in simplest whole-number form are distinguished from observations recorded as actual counts."
+    },
+    {
+      "unit": "unit:foundation-primary-ratio-value@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-ratio-equivalent@1",
+      "objective": "learning-objective:foundation-primary-ratio-value@1",
+      "concept": "concept:foundation-primary-ratio-value@1",
+      "course": "course:foundation-primary-ratio-value@1",
+      "draftReceipts": [
+        "783103cb7ec76271655d453880da0be783844818a93483942ef85816024017ea",
+        "a309e0e3cf6b9d8d14218b7ed16d145a04760a3aea7ce49988585954dbb164d5"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 3,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-ratio-value.json",
+      "lesson": "math-primary-ratio-value-lesson.json",
+      "guide": "math-primary-ratio-value-guide.md",
+      "checkpoint": "authoring/263.txt + 262.txt + 261.txt + quality-correction-042.txt + ratio-value-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 186,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "shareCases": 10100,
+        "nonzeroInverses": 520,
+        "integerCounts": 620,
+        "zeroShares": 100,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recalculated attempted and made shots before and after an additional success, changes in reference and a combined class share. Used integer counts to test whether reported shares are attainable and separated capacity from usable seats.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked all integer subgroup sizes for populations 1 to 100 and every exact hundredth including zero.",
+        "Verified changes in attempted and successful counts, reverse comparisons and the base of each change."
+      ],
+      "practiceChecks": [
+        "Compare aggregate and individual rates and distinguish an empty observation from a zero result.",
+        "Read a fixed base across years, recover a whole from cumulative shares and bound a claim using integer counts."
+      ],
+      "coverage": "Rate and reference as like quantities, fractions and decimals, complements, changing bases and attainable ratios.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive reference only. Separate subset shares from target comparisons. Interpret records without extrapolating from a single session."
+    },
+    {
+      "unit": "unit:foundation-primary-percent-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-ratio-value@1",
+      "objective": "learning-objective:foundation-primary-percent-meaning@1",
+      "concept": "concept:foundation-primary-percent-meaning@1",
+      "course": "course:foundation-primary-percent-meaning@1",
+      "draftReceipts": [
+        "2e46518891f32ee3160dd319c0ea45656164c0b641472b2aba32332428c5d16c",
+        "712cf9f03658d93da7a5b2e61a547657297ac01d3ce6ff6630954dff0765da56"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-percent-meaning.json",
+      "lesson": "math-primary-percent-meaning-lesson.json",
+      "guide": "math-primary-percent-meaning-guide.md",
+      "checkpoint": "authoring/265.txt + 264.txt + percent-meaning-reasoned.txt + percent-meaning-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 156,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "polls": 302620,
+        "roundedBelow": 32668,
+        "roundedExactly": 230124,
+        "roundedAbove": 39828,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared rounded single-choice totals with exact overlapping votes. Enumerated all partitions into three counts for totals up to 120 and checked an eligibility cutoff against every possible attendance count. Rechecked the reference group for nested percentages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Rechecked the number of shaded cells, actual length and mass, and every answer against the correct reference.",
+        "Verified 302620 single-choice partitions separately from overlapping responses. Read a rounded cutoff against all possible counts."
+      ],
+      "practiceChecks": [
+        "Distinguish fractions of a whole from comparisons exceeding one whole.",
+        "Explain a rounded poll and a multiple-choice poll with exact counts. Compare a change in percentage points with a relative change."
+      ],
+      "coverage": "Reference quantities, diagram labels, decimal conversions, units, complements, nested percentages, overlapping categories, rounding and decision limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "International mathematics. Legacy completion and old changing-base exercise tested separately. A legacy finishing-rate ambiguity is held for source correction."
     }
   ],
-  "activeReason": "The meaning of each term is now explicit. Common factors and multiples allow choices of a common unit and complete reduction.",
+  "activeReason": "First establish the whole, then contrast a change with the total after the change. Avoid duplicating the existing repeated reading example.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3973,22 +4234,25 @@
     "unit:foundation-primary-primes@1": "8611e5178cb9f030850389bdef1ee3e1d9b97cae7c50d1c95df6725e26b736be",
     "unit:foundation-primary-prime-factors@1": "ddcbbc4a85dcf3a4cd0671a59f70b6ebcccc92c8f51ffe04a9a8f8ce32c77448",
     "unit:foundation-primary-ratio-meaning@1": "19faadb5c0de21ff8a2943956c8a925304987060c76b4b92fc1ea24eedda5dd0",
-    "unit:foundation-primary-ratio-equivalent@1": "bcee7e12285e457b41196ef51f971bfb389742d3f3ad518396564a9a5a402369"
+    "unit:foundation-primary-ratio-equivalent@1": "bcee7e12285e457b41196ef51f971bfb389742d3f3ad518396564a9a5a402369",
+    "unit:foundation-primary-ratio-value@1": "17b9fa3317c63fa7bcf4e2615e88ca7f47e67fe07eca315a9651ec1af4f80add",
+    "unit:foundation-primary-percent-meaning@1": "c689b7a51aa4eabb69c5d8d554edc0088e47e6ffb7750e77568b362870c96263",
+    "unit:foundation-primary-percent-change@1": "e32bd17e7cc06a835c8dd7bf93aa95a53cef2d6a10211ca5927c6feba003865d"
   },
-  "pendingAfter": "Use a specified reference quantity to express a rate as a fraction or decimal before percent work.",
+  "pendingAfter": "Use equivalent ratios to find a missing term in a proportion, then share a total by ratio.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-ratio-equivalent@1",
+    "unit": "unit:foundation-primary-percent-change@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-ratio-meaning@1",
-    "objective": "learning-objective:foundation-primary-ratio-equivalent@1",
-    "concept": "concept:foundation-primary-ratio-equivalent@1",
-    "course": "course:foundation-primary-ratio-equivalent@1",
+    "prerequisite": "concept:foundation-primary-percent-meaning@1",
+    "objective": "learning-objective:foundation-primary-percent-change@1",
+    "concept": "concept:foundation-primary-percent-change@1",
+    "course": "course:foundation-primary-percent-change@1",
     "draftReceipts": [
-      "fee2bd38a1857950afaeaba6d6778b9560b885765fe069e1be16834861d1babf",
-      "bb0dacae597d426b3bac76ad5893df5221e631b6c42909d362ae7a41108936af"
+      "4cfed4fcaef8c009395fb2877e6fe497565209016a7e3e898b58a4388318dd5e",
+      "e3ee84014e0a4e30a3b85899ca354d42d3f764b47283fe008cd2afa3ff52f5ac"
     ],
     "recordsAdded": 187,
     "newDrafts": 12,
@@ -3996,14 +4260,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 5
+        "standard": 7
       },
       "type": {
-        "choice": 4,
-        "multiple": 3,
-        "numeric": 1,
+        "choice": 3,
+        "multiple": 2,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -4011,10 +4275,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-ratio-equivalent.json",
-    "lesson": "math-primary-ratio-equivalent-lesson.json",
-    "guide": "math-primary-ratio-equivalent-guide.md",
-    "checkpoint": "authoring/260.txt + 259.txt + ratio-equivalent-reasoned.txt + ratio-equivalent-selected.txt",
+    "sourcePacket": "foundation-primary-percent-change.json",
+    "lesson": "math-primary-percent-change-lesson.json",
+    "guide": "math-primary-percent-change-guide.md",
+    "checkpoint": "authoring/267.txt + 266.txt + percent-change-reasoned.txt + percent-change-selected.txt",
     "evidence": {
       "independentRecount": 12,
       "manualItems": 4,
@@ -4022,12 +4286,12 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 12,
       "localeViews": 108,
-      "responseChecks": 201,
+      "responseChecks": 156,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairs": 6400,
-      "scaleTests": 96000,
-      "reducible": 2469,
-      "zeroChecks": 6320,
+      "roundTripCases": 16160,
+      "strictLosses": 16000,
+      "zeroTotals": 160,
+      "discountOrders": 10201,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4036,7 +4300,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested positive scaling and reduction, zero, rounding, finite counts, decimal units and exact fractional lengths. Distinguished original examples from assessment prompts and verified the unique tile exchange and bounds on flag counts.",
+    "review": "Checked gains and losses against the starting amount, a zero start, exact successive changes, partial fees and a transfer. The ribbon example names the remaining length before the multiplier in Korean and reverses their order in English and Japanese. All use the same equation and result.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

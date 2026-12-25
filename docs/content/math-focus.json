@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-bar-scale@1",
+  "activeUnit": "unit:foundation-primary-line-graph@1",
   "activePhase": "primary",
-  "nextObjective": "Interpret bar graph scales and compare categories, differences and totals.",
+  "nextObjective": "Plot measured values against time, interpret changes and distinguish estimates from readings.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8300,9 +8300,93 @@
         "recovery"
       ],
       "scopeNote": "Use only the specified key. Scaling by area is valid when the key explicitly defines that convention."
+    },
+    {
+      "unit": "unit:foundation-primary-bar-scale@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-picture-scale@1",
+      "objective": "learning-objective:foundation-primary-bar-scale@1",
+      "concept": "concept:foundation-primary-bar-scale@1",
+      "course": "course:foundation-primary-bar-scale@1",
+      "draftReceipts": [
+        "7c45f8ad3f106454d2bc43dcb36282f19b41bcb59a69076785a45597eb20a1d6",
+        "5ba79d4ee2a641348aa751095b419a30b8f6be2471f9a402e269d9c4bc080019"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-bar-scale.json",
+      "lesson": "math-primary-bar-scale-lesson.json",
+      "guide": "math-primary-bar-scale-guide.md",
+      "checkpoint": "authoring/365.txt + 364.txt + bar-scale-comparisons.txt + bar-scale-bars.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "feasibleBusTrials": 20,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed horizontal and vertical scales, checked stacked and paired counts, tested peak seating needs and feasible bus assignments, and repaired a graph with inconsistent intervals.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked ordered lengths, separate axes, comparisons and changes in bar totals.",
+        "Compared minimum loading across feasible route assignments, assessed differences between rates and counts, and interpreted missing baselines."
+      ],
+      "practiceChecks": [
+        "Find the total from three bars.",
+        "Change two bars without changing the total."
+      ],
+      "coverage": "Reading bar graphs and spotting misleading scale choices.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use the axis and its unit. Equal intervals are necessary for direct comparison, and comparisons by length require a common zero."
     }
   ],
-  "activeReason": "Extends reading symbols into a graph where intervals along a common axis show the values.",
+  "activeReason": "Following scale and interval checks, make the order and spacing of observations meaningful.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8405,22 +8489,23 @@
     "unit:foundation-primary-tally@1": "6b4ba67caf9804e7fdecebece22ce020291635cb934219f753fec993bf91d6f4",
     "unit:foundation-primary-two-way@1": "5f8f4c8c26cdac8ce5176efda2062e9d7a80ab398bebf82e1ae91f91c3b61144",
     "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c",
-    "unit:foundation-primary-bar-scale@1": "aee080c0c2171cb7deb4a200674be86a4d30d0f2622c07515e02b1912dd56c56"
+    "unit:foundation-primary-bar-scale@1": "aee080c0c2171cb7deb4a200674be86a4d30d0f2622c07515e02b1912dd56c56",
+    "unit:foundation-primary-line-graph@1": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606"
   },
-  "pendingAfter": "Follow change over time with line graphs, respecting intervals and the limits of estimates.",
+  "pendingAfter": "Relate circle sectors, fractions and percentages to the same whole.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-bar-scale@1",
+    "unit": "unit:foundation-primary-line-graph@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-picture-scale@1",
-    "objective": "learning-objective:foundation-primary-bar-scale@1",
-    "concept": "concept:foundation-primary-bar-scale@1",
-    "course": "course:foundation-primary-bar-scale@1",
+    "prerequisite": "concept:foundation-primary-bar-scale@1",
+    "objective": "learning-objective:foundation-primary-line-graph@1",
+    "concept": "concept:foundation-primary-line-graph@1",
+    "course": "course:foundation-primary-line-graph@1",
     "draftReceipts": [
-      "7c45f8ad3f106454d2bc43dcb36282f19b41bcb59a69076785a45597eb20a1d6",
-      "5ba79d4ee2a641348aa751095b419a30b8f6be2471f9a402e269d9c4bc080019"
+      "e32f68dae5add84b2344e5165a06571d6a2375b2fbb1b4fd4f3d086b5ab9e8b6",
+      "e412ff18b2fe18c5b0f1e092f1b3a0994bc5dc30dee015aec0efbe5e1d978567"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8433,9 +8518,9 @@
         "standard": 3
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
-        "numeric": 3,
+        "numeric": 4,
         "proof": 4
       }
     },
@@ -8443,10 +8528,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-bar-scale.json",
-    "lesson": "math-primary-bar-scale-lesson.json",
-    "guide": "math-primary-bar-scale-guide.md",
-    "checkpoint": "authoring/365.txt + 364.txt + bar-scale-comparisons.txt + bar-scale-bars.txt",
+    "sourcePacket": "foundation-primary-line-graph.json",
+    "lesson": "math-primary-line-graph-lesson.json",
+    "guide": "math-primary-line-graph-guide.md",
+    "checkpoint": "authoring/367.txt + 366.txt + line-graph-comparisons.txt + line-graph-points.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8454,9 +8539,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 111,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "feasibleBusTrials": 20,
+      "loanAndReturnTrials": 352,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8465,7 +8550,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Reconstructed horizontal and vertical scales, checked stacked and paired counts, tested peak seating needs and feasible bus assignments, and repaired a graph with inconsistent intervals.",
+    "review": "Rebuilt points, time steps and successive changes. Tested switch conditions at equality, bounded a forecast and distinguished an estimate on the segment from a measured value.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-common-factors@1",
+  "activeUnit": "unit:foundation-primary-common-multiples@1",
   "activePhase": "primary",
-  "nextObjective": "List shared positive factors, identify the greatest and explain the meaning of the chosen quantity and units.",
+  "nextObjective": "Find least positive common multiples and their successors, decide when a shared starting point is necessary, and distinguish a common factor from a common total.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3485,9 +3485,96 @@
         "recovery"
       ],
       "scopeNote": "Positive multiples in increasing order. Where zero is allowed the domain is explicit. No formal modular notation or common-multiple algorithms."
+    },
+    {
+      "unit": "unit:foundation-primary-common-factors@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-multiples@1",
+      "objective": "learning-objective:foundation-primary-common-factors@1",
+      "concept": "concept:foundation-primary-common-factors@1",
+      "course": "course:foundation-primary-common-factors@1",
+      "draftReceipts": [
+        "ebfe85634f4daa454887a8715486c29476cd6ca10ce03bc5ab7c30411a54b241",
+        "5ed38d8e8d6f8ce845292ca8b074a23f11c85b74d74e6194a87c929424056c96"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-common-factors.json",
+      "lesson": "math-primary-common-factors-lesson.json",
+      "guide": "math-primary-common-factors-guide.md",
+      "checkpoint": "authoring/250.txt + 249.txt + 248.txt (one excluded) + common-factors-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 189,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairs": 57600,
+        "positiveDifferences": 57360,
+        "shareOnlyOne": 35087,
+        "feasibleAllocations": 11,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked complete positive factor lists, all positive differences and optimal allocations with up to two unused objects. Compared against earlier fraction practice and excluded one reduction task before admission.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared intersections with all factors of the Euclidean result for 57,600 ordered pairs and rechecked the positive difference for 57,360 distinct-value pairs.",
+        "Retained one staged reduction question outside counts for overlapping solution choices in the equivalent fraction unit."
+      ],
+      "practiceChecks": [
+        "Distinguished largest unit size and largest count. Verified three-way constraints, reversed conditions, two-direction reasoning and all allowed leftovers.",
+        "Seven objective items, four formative tasks. Receipt replay added zero."
+      ],
+      "coverage": "Find all common positive factors and the greatest, prove the upper bound, apply in a stated unit and handle constraints without assuming every common divisor qualifies.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Small positive inputs, list and grouping arguments. No prime decomposition required."
     }
   ],
-  "activeReason": "Use complete factor pairs and multiples to decide which group counts or unit sizes fit more than one quantity exactly.",
+  "activeReason": "Reverse the common-unit problem. Compare two repeated lists, then constrain coincidences by elapsed time, offset and endpoints.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3534,37 +3621,38 @@
     "unit:foundation-primary-decimal-division@1": "3c9f68523aae638bab3810492ddda389e1148d0dce30d76b9afc2b2738bfb5fe",
     "unit:foundation-primary-factors@1": "1acb7cc28b07ac5a0adba7c4104a85eb7688c6b1125ec3133da7dcb52be01704",
     "unit:foundation-primary-multiples@1": "68eb1a9780a92c0e38c3d428d80ded8b06ec72df5d61ee1d2c2e2dbba59c836f",
-    "unit:foundation-primary-common-factors@1": "9ca5d6031a94ea794ed5094c89e450c303ef46dda364e15fc4f01eb3a27951c7"
+    "unit:foundation-primary-common-factors@1": "9ca5d6031a94ea794ed5094c89e450c303ef46dda364e15fc4f01eb3a27951c7",
+    "unit:foundation-primary-common-multiples@1": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd"
   },
-  "pendingAfter": "Common multiples and least common multiple, prime and composite numbers, ratios, percentages and proportionality.",
+  "pendingAfter": "Prime and composite numbers, divisibility, ratio and percentages, including two older exact revisions.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-common-factors@1",
+    "unit": "unit:foundation-primary-common-multiples@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-multiples@1",
-    "objective": "learning-objective:foundation-primary-common-factors@1",
-    "concept": "concept:foundation-primary-common-factors@1",
-    "course": "course:foundation-primary-common-factors@1",
+    "prerequisite": "concept:foundation-primary-common-factors@1",
+    "objective": "learning-objective:foundation-primary-common-multiples@1",
+    "concept": "concept:foundation-primary-common-multiples@1",
+    "course": "course:foundation-primary-common-multiples@1",
     "draftReceipts": [
-      "ebfe85634f4daa454887a8715486c29476cd6ca10ce03bc5ab7c30411a54b241",
-      "5ed38d8e8d6f8ce845292ca8b074a23f11c85b74d74e6194a87c929424056c96"
+      "fb8169f9eeda906c84808760e83d181c94a6f9766d2198cb3446f78016220668",
+      "49429abd2456b755a50bd946908fe2ce1c0146d18e722fd4310484e3afecfffa"
     ],
-    "recordsAdded": 174,
-    "newDrafts": 11,
+    "recordsAdded": 187,
+    "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
         "standard": 5
       },
       "type": {
         "choice": 3,
         "multiple": 3,
-        "numeric": 1,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -3572,23 +3660,23 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-common-factors.json",
-    "lesson": "math-primary-common-factors-lesson.json",
-    "guide": "math-primary-common-factors-guide.md",
-    "checkpoint": "authoring/250.txt + 249.txt + 248.txt (one excluded) + common-factors-selected.txt",
+    "sourcePacket": "foundation-primary-common-multiples.json",
+    "lesson": "math-primary-common-multiples-lesson.json",
+    "guide": "math-primary-common-multiples-guide.md",
+    "checkpoint": "authoring/253.txt + 252.txt + 251.txt + common-multiples-selected.txt",
     "evidence": {
-      "independentRecount": 11,
+      "independentRecount": 12,
       "manualItems": 4,
-      "objectiveItems": 7,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 11,
-      "localeViews": 99,
-      "responseChecks": 189,
+      "distinctRendered": 12,
+      "localeViews": 108,
+      "responseChecks": 195,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairs": 57600,
-      "positiveDifferences": 57360,
-      "shareOnlyOne": 35087,
-      "feasibleAllocations": 11,
+      "pairs": 25600,
+      "productMatches": 15611,
+      "smallerThanProduct": 9989,
+      "withinRange": 2210,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3597,7 +3685,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked complete positive factor lists, all positive differences and optimal allocations with up to two unused objects. Compared against earlier fraction practice and excluded one reduction task before admission.",
+    "review": "Checked smallest positive vs product, starting offsets, units, repeated group matches and remainders. Explicit nonempty condition excludes a zero-group solution.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

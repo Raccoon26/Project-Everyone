@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 593,
+  "stagedNew": 605,
   "stagedExistingCompleted": 92,
-  "cumulativeOriginalCandidates": 1593,
-  "remainingDistinctQuestions": 498407,
-  "distinctTargetPercent": 0.3186,
+  "cumulativeOriginalCandidates": 1605,
+  "remainingDistinctQuestions": 498395,
+  "distinctTargetPercent": 0.321,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 685,
-  "combinedAllThreeStructural": 686,
+  "stagedAllThreeInternal": 697,
+  "combinedAllThreeStructural": 698,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 593,
+      "newWrittenAndInternallyChecked": 605,
       "existingNewLanguageWritten": 89,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 693,
-      "combinedStructurallyComplete": 691
+      "combinedWritten": 705,
+      "combinedStructurallyComplete": 703
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 593,
+      "newWrittenAndInternallyChecked": 605,
       "existingNewLanguageWritten": 76,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 692,
-      "combinedStructurallyComplete": 687
+      "combinedWritten": 704,
+      "combinedStructurallyComplete": 699
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 593,
+      "newWrittenAndInternallyChecked": 605,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 92,
-      "combinedWritten": 1587,
-      "combinedStructurallyComplete": 1587
+      "combinedWritten": 1599,
+      "combinedStructurallyComplete": 1599
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 508,
-      "cumulative": 545
+      "stagedNew": 520,
+      "cumulative": 557
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 328,
-      "cumulative": 444
+      "stagedNew": 340,
+      "cumulative": 456
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 277,
-      "cumulative": 863
+      "stagedNew": 280,
+      "cumulative": 866
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 76,
-      "cumulative": 169
+      "stagedNew": 79,
+      "cumulative": 172
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 120,
-      "cumulative": 264
+      "stagedNew": 122,
+      "cumulative": 266
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 116,
-      "cumulative": 256
+      "stagedNew": 120,
+      "cumulative": 260
     },
     "symbolic": {
       "registered": 0,
@@ -303,9 +303,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 20213760,
-    "activePayloadBytes": 15335608,
-    "newPayloadBytes": 14293455,
+    "bytes": 20570112,
+    "activePayloadBytes": 15650471,
+    "newPayloadBytes": 14608318,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1573,6 +1573,21 @@
         "bytes": 3492
       },
       {
+        "file": "251.txt",
+        "sha256": "9e09b8a301c2bf95f3d51c2ffa2e72529b44651b90593d4080380d27496b60fa",
+        "bytes": 9228
+      },
+      {
+        "file": "252.txt",
+        "sha256": "5698c0baf351b53048e90d6d67fbb852294441a311be92d05251ecff7d1a33ef",
+        "bytes": 6257
+      },
+      {
+        "file": "253.txt",
+        "sha256": "02b8103391ec6b9ce0d632ac45560a39639d2ef78771f0122a949958d682d077",
+        "bytes": 2661
+      },
+      {
         "file": "common-factors-logic.txt",
         "sha256": "6324cf01da4ad2197daaaa63d895ef9331ca95defdd83140a1c7350e55489c2d",
         "bytes": 10063
@@ -1591,6 +1606,26 @@
         "file": "common-factors-uses.txt",
         "sha256": "cf782f8b9d87010adad58c362d5bdce35f4aac50cb9dcac4d13303a3a083cce4",
         "bytes": 9084
+      },
+      {
+        "file": "common-multiples-logic.txt",
+        "sha256": "6149e57cb070a7f277c2724a0668a89b2edb8e5482a1154d1cc9fe40677cb126",
+        "bytes": 9260
+      },
+      {
+        "file": "common-multiples-models.txt",
+        "sha256": "3599d02e27afe2aabfc9e0869fcb73847e21247404ea01cc886e8f2204ebdbde",
+        "bytes": 8665
+      },
+      {
+        "file": "common-multiples-selected.txt",
+        "sha256": "95f58d1d1e59614d6dc1de5b4a11eb242e3d5b31ee2b5f14933b57adab68807c",
+        "bytes": 18248
+      },
+      {
+        "file": "common-multiples-uses.txt",
+        "sha256": "89a27c9c30a89eadd98c2d481ec3f546ffdc56f1481e74afad09d6ed6065db2b",
+        "bytes": 9176
       },
       {
         "file": "complement-only-218.txt",
@@ -1866,6 +1901,11 @@
         "file": "foundation-primary-common-factors.json",
         "sha256": "9ca5d6031a94ea794ed5094c89e450c303ef46dda364e15fc4f01eb3a27951c7",
         "bytes": 10521
+      },
+      {
+        "file": "foundation-primary-common-multiples.json",
+        "sha256": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd",
+        "bytes": 10658
       },
       {
         "file": "foundation-primary-decimal-division.json",
@@ -2188,6 +2228,16 @@
         "bytes": 4942
       },
       {
+        "file": "math-primary-common-multiples-guide.md",
+        "sha256": "ee64c5dd1b51af070af8bd1a9df075ad2b1de624e5410702fa6431da69958b30",
+        "bytes": 4065
+      },
+      {
+        "file": "math-primary-common-multiples-lesson.json",
+        "sha256": "131717f88bfe426c65621ce33bd207f778992cade89f0f044864a186b126d2e9",
+        "bytes": 5219
+      },
+      {
         "file": "math-primary-decimal-division-guide.md",
         "sha256": "6c5dfcefdeecd18f01e8e5c33045581b3ae08c15d4beb0d04fc4b3569182a29f",
         "bytes": 5595
@@ -2508,6 +2558,11 @@
         "bytes": 8658
       },
       {
+        "file": "primes-models.txt",
+        "sha256": "0a63f12215ca943a20c4d6d5a2a1e2ee7c724470bd846ebc5b00f5b3a884cf48",
+        "bytes": 9048
+      },
+      {
         "file": "quality-correction-002.txt",
         "sha256": "9305495a8a25df7b321e53c5ab66b86cb611d59d0862a2f1c46e5f3062236bdf",
         "bytes": 5428
@@ -2769,28 +2824,28 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 685,
-      "questionAndGradingProjection": 677,
+      "boundedRegistryAndPublicationRejection": 697,
+      "questionAndGradingProjection": 689,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 16281.9854,
-      "verifiedRssBytes": 329191424
+      "verifiedMs": 17990.9531,
+      "verifiedRssBytes": 330973184
     },
-    "checkpoint": "authoring/250.txt + 249.txt + 248.txt (one excluded) + common-factors-selected.txt + authoring/completions-019.txt"
+    "checkpoint": "authoring/253.txt + 252.txt + 251.txt + common-multiples-selected.txt + authoring/completions-019.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-common-factors@1",
+        "unit": "unit:foundation-primary-common-multiples@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-multiples@1"],
-        "disciplineCount": 545,
-        "levelCount": 444,
-        "unitCount": 11
+        "prerequisites": ["concept:foundation-primary-common-factors@1"],
+        "disciplineCount": 557,
+        "levelCount": 456,
+        "unitCount": 12
       }
     ],
     "existing": [],
@@ -2798,7 +2853,7 @@
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links"
     ],
-    "resume": "math-primary-common-factors-lesson.json check. Use math-primary-common-factors-guide.md. Last 250. Next common multiples."
+    "resume": "math-primary-common-multiples-lesson.json check. Use math-primary-common-multiples-guide.md. Last 253. Next primes and composites."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -2839,11 +2894,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 546,
+    "privateSamples": 558,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 4914,
-    "privateFeedbackLanguageRenderChecks": 4914,
-    "privateGradingResponseChecks": 7239,
+    "privateQuestionLanguageRenderChecks": 5022,
+    "privateFeedbackLanguageRenderChecks": 5022,
+    "privateGradingResponseChecks": 7434,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -2865,22 +2920,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T13:41:49.577Z",
+  "checkedAt": "2026-12-25T13:49:30.262Z",
   "gitCheckpoint": {
-    "commit": "e3cb244b7513c842707008062ad100293c7ebe1d",
-    "stagedNew": 582,
+    "commit": "ee043474dfcff3af2095e19ee370cf8a575a045e",
+    "stagedNew": 593,
     "stagedExistingCompleted": 92
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 504,
+    "newOriginals": 516,
     "existingCompletions": 20,
-    "distinctQuestions": 524,
-    "lessonTranslations": 496,
+    "distinctQuestions": 536,
+    "lessonTranslations": 508,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 112,
-    "distinctTranslatedRecordIds": 4852,
+    "acceptedReceipts": 114,
+    "distinctTranslatedRecordIds": 4968,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

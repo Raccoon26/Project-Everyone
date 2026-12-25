@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-story-model@1",
+  "activeUnit": "unit:foundation-primary-estimate-bounds@1",
   "activePhase": "primary",
-  "nextObjective": "Represent a multi-step story, name each part and check an answer against the original facts.",
+  "nextObjective": "Use estimates to check plausibility and ranges to justify whether a decision is guaranteed.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9494,9 +9494,92 @@
         "recovery"
       ],
       "scopeNote": "Pair counts alone do not guarantee equal probability."
+    },
+    {
+      "unit": "unit:foundation-primary-story-model@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-pair-lists@1",
+      "objective": "learning-objective:foundation-primary-story-model@1",
+      "concept": "concept:foundation-primary-story-model@1",
+      "course": "course:foundation-primary-story-model@1",
+      "draftReceipts": [
+        "c559f1c95c6c0a543edfdf1a275bda4fba3f4566320b9779a5fa6cf887700106"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-story-model.json",
+      "lesson": "math-primary-story-model-lesson.json",
+      "guide": "math-primary-story-model-guide.md",
+      "checkpoint": "authoring/story-model-models-and-claims.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "transferCountsChecked": 47,
+        "wheelTotals": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked the changing totals and units in the lesson, equal shares, time and length constraints, seat-report corrections, all positive splits of the bike count and all possible transfers of marbles. Accepted multiple valid stories as formative work only.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified all nonempty bicycle and tricycle splits, every possible transfer between bins and consistency of totals for the seating report.",
+        "Checked direction of comparisons and units in division stories. Alternative correct contexts receive feedback without an automatic score."
+      ],
+      "practiceChecks": [
+        "Track just the cart using a single expression.",
+        "Explain a change in the total when a reader borrows books."
+      ],
+      "coverage": "Representing the unknown, relevance, model selection, checking constraints, unit interpretation and constructing examples.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A possible answer need not be the only answer. Clarify what the count includes."
     }
   ],
-  "activeReason": "After organizing cases in tables, use drawings and tables to distinguish relevant quantities, what changes and what stays fixed.",
+  "activeReason": "Move from exact models to decisions where quantities are only partly known.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9613,33 +9696,35 @@
     "unit:foundation-primary-equal-outcomes@1": "f8ee50af97d76737444a767d5436356707a189455c66b75c6019f024c9aec21c",
     "unit:foundation-primary-trial-frequency@1": "8cf59d0a5cbab00fb169f0fffb6e384f7ebe4d229f9ec1a2d0d028556696405c",
     "unit:foundation-primary-pair-lists@1": "f6c917f5ecac9451a9b63d7e287e12facaa00a1eeeb17fd8b287f94ee7e97b17",
-    "unit:foundation-primary-story-model@1": "82bcd013f942496e2f41ccb9e23fd9dc9e922e850bfeed62e874e6e2d62fc1fa"
+    "unit:foundation-primary-story-model@1": "82bcd013f942496e2f41ccb9e23fd9dc9e922e850bfeed62e874e6e2d62fc1fa",
+    "unit:foundation-primary-estimate-bounds@1": "9efe311d33c8e6c578a44e873d363f09499c5f778e5400a32e89a0f650619162"
   },
-  "pendingAfter": "Make decisions from estimates by testing lower and upper limits.",
+  "pendingAfter": "Work backwards through changes and check the original conditions.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-story-model@1",
+    "unit": "unit:foundation-primary-estimate-bounds@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-pair-lists@1",
-    "objective": "learning-objective:foundation-primary-story-model@1",
-    "concept": "concept:foundation-primary-story-model@1",
-    "course": "course:foundation-primary-story-model@1",
+    "prerequisite": "concept:foundation-primary-story-model@1",
+    "objective": "learning-objective:foundation-primary-estimate-bounds@1",
+    "concept": "concept:foundation-primary-estimate-bounds@1",
+    "course": "course:foundation-primary-estimate-bounds@1",
     "draftReceipts": [
-      "c559f1c95c6c0a543edfdf1a275bda4fba3f4566320b9779a5fa6cf887700106"
+      "767c012297f9a169b324758c14f4fdfc99dd1b0c71cae1523d21d7ef5ee6119a"
     ],
-    "recordsAdded": 174,
-    "newDrafts": 11,
+    "recordsAdded": 161,
+    "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 6,
-        "standard": 5
+        "introductory": 1,
+        "standard": 3
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
         "numeric": 3,
         "proof": 4
@@ -9649,21 +9734,20 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-story-model.json",
-    "lesson": "math-primary-story-model-lesson.json",
-    "guide": "math-primary-story-model-guide.md",
-    "checkpoint": "authoring/story-model-models-and-claims.txt",
+    "sourcePacket": "foundation-primary-estimate-bounds.json",
+    "lesson": "math-primary-estimate-bounds-lesson.json",
+    "guide": "math-primary-estimate-bounds-guide.md",
+    "checkpoint": "authoring/estimate-bounds-limits-revised.txt",
     "evidence": {
-      "independentRecount": 11,
+      "independentRecount": 10,
       "manualItems": 4,
-      "objectiveItems": 7,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 11,
-      "localeViews": 99,
-      "responseChecks": 111,
+      "distinctRendered": 10,
+      "localeViews": 90,
+      "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "transferCountsChecked": 47,
-      "wheelTotals": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
+      "errorCombinations": 125,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9672,7 +9756,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked the changing totals and units in the lesson, equal shares, time and length constraints, seat-report corrections, all positive splits of the bike count and all possible transfers of marbles. Accepted multiple valid stories as formative work only.",
+    "review": "Checked 42 seat cases, 125 sums with bounded errors, rounding endpoints, joint feasibility, linked print counts and extreme areas. Replaced a preliminary stock problem that repeated the seat strategy. Restored missing localized answer fields before staging.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

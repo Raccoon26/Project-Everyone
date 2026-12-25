@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-percent-meaning@1",
+  "activeUnit": "unit:foundation-primary-percent-change@1",
   "activePhase": "primary",
-  "nextObjective": "Read a percentage as a comparison with one hundred. Move among fractions, decimals and percentages and check which totals and units are meaningful.",
+  "nextObjective": "Compute an increase or decrease relative to the original amount. Reconstruct a starting amount and explain when successive changes can be combined.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4093,9 +4093,96 @@
         "recovery"
       ],
       "scopeNote": "Positive reference only. Separate subset shares from target comparisons. Interpret records without extrapolating from a single session."
+    },
+    {
+      "unit": "unit:foundation-primary-percent-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-ratio-value@1",
+      "objective": "learning-objective:foundation-primary-percent-meaning@1",
+      "concept": "concept:foundation-primary-percent-meaning@1",
+      "course": "course:foundation-primary-percent-meaning@1",
+      "draftReceipts": [
+        "2e46518891f32ee3160dd319c0ea45656164c0b641472b2aba32332428c5d16c",
+        "712cf9f03658d93da7a5b2e61a547657297ac01d3ce6ff6630954dff0765da56"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-percent-meaning.json",
+      "lesson": "math-primary-percent-meaning-lesson.json",
+      "guide": "math-primary-percent-meaning-guide.md",
+      "checkpoint": "authoring/265.txt + 264.txt + percent-meaning-reasoned.txt + percent-meaning-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 156,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "polls": 302620,
+        "roundedBelow": 32668,
+        "roundedExactly": 230124,
+        "roundedAbove": 39828,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared rounded single-choice totals with exact overlapping votes. Enumerated all partitions into three counts for totals up to 120 and checked an eligibility cutoff against every possible attendance count. Rechecked the reference group for nested percentages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Rechecked the number of shaded cells, actual length and mass, and every answer against the correct reference.",
+        "Verified 302620 single-choice partitions separately from overlapping responses. Read a rounded cutoff against all possible counts."
+      ],
+      "practiceChecks": [
+        "Distinguish fractions of a whole from comparisons exceeding one whole.",
+        "Explain a rounded poll and a multiple-choice poll with exact counts. Compare a change in percentage points with a relative change."
+      ],
+      "coverage": "Reference quantities, diagram labels, decimal conversions, units, complements, nested percentages, overlapping categories, rounding and decision limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "International mathematics. Legacy completion and old changing-base exercise tested separately. A legacy finishing-rate ambiguity is held for source correction."
     }
   ],
-  "activeReason": "Follow quotient comparisons with a standard reference. Audit the two legacy percent questions separately without counting their variants as new originals.",
+  "activeReason": "First establish the whole, then contrast a change with the total after the change. Avoid duplicating the existing repeated reading example.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4149,22 +4236,23 @@
     "unit:foundation-primary-ratio-meaning@1": "19faadb5c0de21ff8a2943956c8a925304987060c76b4b92fc1ea24eedda5dd0",
     "unit:foundation-primary-ratio-equivalent@1": "bcee7e12285e457b41196ef51f971bfb389742d3f3ad518396564a9a5a402369",
     "unit:foundation-primary-ratio-value@1": "17b9fa3317c63fa7bcf4e2615e88ca7f47e67fe07eca315a9651ec1af4f80add",
-    "unit:foundation-primary-percent-meaning@1": "c689b7a51aa4eabb69c5d8d554edc0088e47e6ffb7750e77568b362870c96263"
+    "unit:foundation-primary-percent-meaning@1": "c689b7a51aa4eabb69c5d8d554edc0088e47e6ffb7750e77568b362870c96263",
+    "unit:foundation-primary-percent-change@1": "e32bd17e7cc06a835c8dd7bf93aa95a53cef2d6a10211ca5927c6feba003865d"
   },
-  "pendingAfter": "Check legacy percentage-base questions against their exact revisions and translate missing fields. Then address change relative to the original quantity.",
+  "pendingAfter": "Use equivalent ratios to find a missing term in a proportion, then share a total by ratio.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-percent-meaning@1",
+    "unit": "unit:foundation-primary-percent-change@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-ratio-value@1",
-    "objective": "learning-objective:foundation-primary-percent-meaning@1",
-    "concept": "concept:foundation-primary-percent-meaning@1",
-    "course": "course:foundation-primary-percent-meaning@1",
+    "prerequisite": "concept:foundation-primary-percent-meaning@1",
+    "objective": "learning-objective:foundation-primary-percent-change@1",
+    "concept": "concept:foundation-primary-percent-change@1",
+    "course": "course:foundation-primary-percent-change@1",
     "draftReceipts": [
-      "2e46518891f32ee3160dd319c0ea45656164c0b641472b2aba32332428c5d16c",
-      "712cf9f03658d93da7a5b2e61a547657297ac01d3ce6ff6630954dff0765da56"
+      "4cfed4fcaef8c009395fb2877e6fe497565209016a7e3e898b58a4388318dd5e",
+      "e3ee84014e0a4e30a3b85899ca354d42d3f764b47283fe008cd2afa3ff52f5ac"
     ],
     "recordsAdded": 187,
     "newDrafts": 12,
@@ -4172,9 +4260,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 2,
-        "standard": 4
+        "advanced": 4,
+        "introductory": 1,
+        "standard": 7
       },
       "type": {
         "choice": 3,
@@ -4187,10 +4275,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-percent-meaning.json",
-    "lesson": "math-primary-percent-meaning-lesson.json",
-    "guide": "math-primary-percent-meaning-guide.md",
-    "checkpoint": "authoring/265.txt + 264.txt + percent-meaning-reasoned.txt + percent-meaning-selected.txt",
+    "sourcePacket": "foundation-primary-percent-change.json",
+    "lesson": "math-primary-percent-change-lesson.json",
+    "guide": "math-primary-percent-change-guide.md",
+    "checkpoint": "authoring/267.txt + 266.txt + percent-change-reasoned.txt + percent-change-selected.txt",
     "evidence": {
       "independentRecount": 12,
       "manualItems": 4,
@@ -4200,10 +4288,10 @@
       "localeViews": 108,
       "responseChecks": 156,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "polls": 302620,
-      "roundedBelow": 32668,
-      "roundedExactly": 230124,
-      "roundedAbove": 39828,
+      "roundTripCases": 16160,
+      "strictLosses": 16000,
+      "zeroTotals": 160,
+      "discountOrders": 10201,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4212,7 +4300,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared rounded single-choice totals with exact overlapping votes. Enumerated all partitions into three counts for totals up to 120 and checked an eligibility cutoff against every possible attendance count. Rechecked the reference group for nested percentages.",
+    "review": "Checked gains and losses against the starting amount, a zero start, exact successive changes, partial fees and a transfer. The ribbon example names the remaining length before the multiplier in Korean and reverses their order in English and Japanese. All use the same equation and result.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

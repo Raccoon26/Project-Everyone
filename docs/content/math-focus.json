@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-metric-mass@1",
+  "activeUnit": "unit:foundation-primary-clock@1",
   "activePhase": "primary",
-  "nextObjective": "Read scales, distinguish mass and volume and compare measurements in grams, kilograms and metric tons.",
+  "nextObjective": "Read analog clocks and distinguish 12-hour, 24-hour and date-boundary readings.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7697,9 +7697,94 @@
         "recovery"
       ],
       "scopeNote": "Assume level containers, no losses unless stated and full immersion without absorption for displacement."
+    },
+    {
+      "unit": "unit:foundation-primary-metric-mass@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-capacity@1",
+      "objective": "learning-objective:foundation-primary-metric-mass@1",
+      "concept": "concept:foundation-primary-metric-mass@1",
+      "course": "course:foundation-primary-metric-mass@1",
+      "draftReceipts": [
+        "5bb6cff432a454f8eecfc3c185f581d6bb1bdb349dcc9c8637970758647a0f27",
+        "f0bcaeda41b3101c473b7dbbf66280db24f4110bce6a300d6db0fa824c11e74e"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 5,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-metric-mass.json",
+      "lesson": "math-primary-metric-mass-lesson.json",
+      "guide": "math-primary-metric-mass-guide.md",
+      "checkpoint": "authoring/351.txt + 350.txt + metric-mass-comparisons.txt + metric-mass-readings.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "regroupCases": 10000,
+        "uniquePairSolutions": 1,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked scale intervals, zeroing, measurement offsets, quantitative counterexamples separating volume and mass, and unique reconstruction of masses from pair totals.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked zeroing, units, and readings on both sides of a marked scale.",
+        "Confirmed unique positive pair reconstruction and tested the effects of a fixed positive scale offset."
+      ],
+      "practiceChecks": [
+        "Reset a scale with a bowl already on it.",
+        "Compare two masses with a target of one metric ton."
+      ],
+      "coverage": "Grams, kilograms, metric tons, scale marks, net and gross measurements, sums, differences and mass versus volume.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Mass is measured on correctly calibrated scales unless a specific error is given."
     }
   ],
-  "activeReason": "The same volume can have different masses. Move from containers to weighing their contents.",
+  "activeReason": "After reading marked scales, relate cyclic scales to the digital notation of a time of day.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7795,59 +7880,60 @@
     "unit:foundation-primary-box-volume@1": "cb4777adb242c2c5b4a06c902546551b837285567e4563ac9342da483290fc32",
     "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8",
     "unit:foundation-primary-capacity@1": "76c32648c24c0c550a4681edc08ad3e2764b34efada5f2b796bed25ce5b7e1a5",
-    "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a"
+    "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a",
+    "unit:foundation-primary-clock@1": "6efb8a8148799f16ce6cc7608a88b6f0a1a5c813d37a49777b80e896b1682f82"
   },
-  "pendingAfter": "Distinguish clock readings and relate analog positions to digital notation.",
+  "pendingAfter": "Find elapsed time and reconstruct start or end readings.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-metric-mass@1",
+    "unit": "unit:foundation-primary-clock@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-capacity@1",
-    "objective": "learning-objective:foundation-primary-metric-mass@1",
-    "concept": "concept:foundation-primary-metric-mass@1",
-    "course": "course:foundation-primary-metric-mass@1",
+    "prerequisite": "concept:foundation-primary-metric-mass@1",
+    "objective": "learning-objective:foundation-primary-clock@1",
+    "concept": "concept:foundation-primary-clock@1",
+    "course": "course:foundation-primary-clock@1",
     "draftReceipts": [
-      "5bb6cff432a454f8eecfc3c185f581d6bb1bdb349dcc9c8637970758647a0f27",
-      "f0bcaeda41b3101c473b7dbbf66280db24f4110bce6a300d6db0fa824c11e74e"
+      "7574a6e089f09d31f962e1a90d0740f0059b3ac89943e1d6942b36409f1ee21a",
+      "3aba75e702dafc876471e7650b6a1e3cafbf8e06d03d8253757551fd7282bacf"
     ],
-    "recordsAdded": 187,
-    "newDrafts": 12,
+    "recordsAdded": 171,
+    "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 2,
-        "standard": 5
+        "standard": 3
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 5,
-        "proof": 4
+        "numeric": 4,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-metric-mass.json",
-    "lesson": "math-primary-metric-mass-lesson.json",
-    "guide": "math-primary-metric-mass-guide.md",
-    "checkpoint": "authoring/351.txt + 350.txt + metric-mass-comparisons.txt + metric-mass-readings.txt",
+    "sourcePacket": "foundation-primary-clock.json",
+    "lesson": "math-primary-clock-lesson.json",
+    "guide": "math-primary-clock-guide.md",
+    "checkpoint": "authoring/353.txt + 352.txt + clock-comparisons.txt + clock-readings.txt",
     "evidence": {
-      "independentRecount": 12,
-      "manualItems": 4,
+      "independentRecount": 11,
+      "manualItems": 3,
       "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 12,
-      "localeViews": 108,
-      "responseChecks": 111,
+      "distinctRendered": 11,
+      "localeViews": 99,
+      "responseChecks": 114,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "regroupCases": 10000,
-      "uniquePairSolutions": 1,
+      "dailyMinutes": 1440,
+      "dialPairs": 1440,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7856,7 +7942,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked scale intervals, zeroing, measurement offsets, quantitative counterexamples separating volume and mass, and unique reconstruction of masses from pair totals.",
+    "review": "Checked all minutes of a day for both hand positions, distinguished midnight from noon, reconstructed a rotated face and enumerated times compatible with a hidden digit.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

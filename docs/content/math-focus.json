@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-picture-scale@1",
+  "activeUnit": "unit:foundation-primary-bar-scale@1",
   "activePhase": "primary",
-  "nextObjective": "Use a pictograph key to decode whole and partial symbols and choose a scale.",
+  "nextObjective": "Interpret bar graph scales and compare categories, differences and totals.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8216,9 +8216,93 @@
         "recovery"
       ],
       "scopeNote": "Compare counts and rates separately. Totals alone may not identify an individual cell."
+    },
+    {
+      "unit": "unit:foundation-primary-picture-scale@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-two-way@1",
+      "objective": "learning-objective:foundation-primary-picture-scale@1",
+      "concept": "concept:foundation-primary-picture-scale@1",
+      "course": "course:foundation-primary-picture-scale@1",
+      "draftReceipts": [
+        "f338c1f6821aed75072405e199e2e0cf366b1f6e4f8db5fcd9271b9459a686b6",
+        "dd1ca6f17ab301de75bbaea3752cbf8026cffda0201dc4733ad6fb45300efa06"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-picture-scale.json",
+      "lesson": "math-primary-picture-scale-lesson.json",
+      "guide": "math-primary-picture-scale-guide.md",
+      "checkpoint": "authoring/363.txt + 362.txt + picture-scale-comparisons.txt + picture-scale-keys.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 72,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "keyTrials": 1000,
+        "roundingPairs": 100,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked common keys, halved symbols, missing keys, area-based encoding and the range of original counts after rounding. An earlier tally exercise was reclassified as retained practice.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested possible integer keys and recording space. Compared 100 rounded count pairs.",
+        "Checked a percentage against 1000 possible common key values and compared area with side length."
+      ],
+      "practiceChecks": [
+        "Combine full and half symbols from two rows.",
+        "Show a leftover count with an explicit quarter symbol."
+      ],
+      "coverage": "Pictograms with scaled keys, grouping, partial symbols, comparisons and information loss.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use only the specified key. Scaling by area is valid when the key explicitly defines that convention."
     }
   ],
-  "activeReason": "Express the same category counts in compact visual form without losing the meaning of each symbol.",
+  "activeReason": "Extends reading symbols into a graph where intervals along a common axis show the values.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8320,22 +8404,23 @@
     "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28",
     "unit:foundation-primary-tally@1": "6b4ba67caf9804e7fdecebece22ce020291635cb934219f753fec993bf91d6f4",
     "unit:foundation-primary-two-way@1": "5f8f4c8c26cdac8ce5176efda2062e9d7a80ab398bebf82e1ae91f91c3b61144",
-    "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c"
+    "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c",
+    "unit:foundation-primary-bar-scale@1": "aee080c0c2171cb7deb4a200674be86a4d30d0f2622c07515e02b1912dd56c56"
   },
-  "pendingAfter": "Read bar graphs using equal intervals and compare individual bars or groups.",
+  "pendingAfter": "Follow change over time with line graphs, respecting intervals and the limits of estimates.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-picture-scale@1",
+    "unit": "unit:foundation-primary-bar-scale@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-two-way@1",
-    "objective": "learning-objective:foundation-primary-picture-scale@1",
-    "concept": "concept:foundation-primary-picture-scale@1",
-    "course": "course:foundation-primary-picture-scale@1",
+    "prerequisite": "concept:foundation-primary-picture-scale@1",
+    "objective": "learning-objective:foundation-primary-bar-scale@1",
+    "concept": "concept:foundation-primary-bar-scale@1",
+    "course": "course:foundation-primary-bar-scale@1",
     "draftReceipts": [
-      "f338c1f6821aed75072405e199e2e0cf366b1f6e4f8db5fcd9271b9459a686b6",
-      "dd1ca6f17ab301de75bbaea3752cbf8026cffda0201dc4733ad6fb45300efa06"
+      "7c45f8ad3f106454d2bc43dcb36282f19b41bcb59a69076785a45597eb20a1d6",
+      "5ba79d4ee2a641348aa751095b419a30b8f6be2471f9a402e269d9c4bc080019"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8349,7 +8434,8 @@
       },
       "type": {
         "choice": 3,
-        "numeric": 4,
+        "multiple": 1,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -8357,10 +8443,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-picture-scale.json",
-    "lesson": "math-primary-picture-scale-lesson.json",
-    "guide": "math-primary-picture-scale-guide.md",
-    "checkpoint": "authoring/363.txt + 362.txt + picture-scale-comparisons.txt + picture-scale-keys.txt",
+    "sourcePacket": "foundation-primary-bar-scale.json",
+    "lesson": "math-primary-bar-scale-lesson.json",
+    "guide": "math-primary-bar-scale-guide.md",
+    "checkpoint": "authoring/365.txt + 364.txt + bar-scale-comparisons.txt + bar-scale-bars.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8368,10 +8454,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 72,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "keyTrials": 1000,
-      "roundingPairs": 100,
+      "feasibleBusTrials": 20,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8380,7 +8465,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked common keys, halved symbols, missing keys, area-based encoding and the range of original counts after rounding. An earlier tally exercise was reclassified as retained practice.",
+    "review": "Reconstructed horizontal and vertical scales, checked stacked and paired counts, tested peak seating needs and feasible bus assignments, and repaired a graph with inconsistent intervals.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

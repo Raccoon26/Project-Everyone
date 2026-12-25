@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-line-graph@1",
+  "activeUnit": "unit:foundation-primary-pie-chart@1",
   "activePhase": "primary",
-  "nextObjective": "Plot measured values against time, interpret changes and distinguish estimates from readings.",
+  "nextObjective": "Interpret and construct circle sectors representing fractions of a single total.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8384,9 +8384,93 @@
         "recovery"
       ],
       "scopeNote": "Use the axis and its unit. Equal intervals are necessary for direct comparison, and comparisons by length require a common zero."
+    },
+    {
+      "unit": "unit:foundation-primary-line-graph@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-bar-scale@1",
+      "objective": "learning-objective:foundation-primary-line-graph@1",
+      "concept": "concept:foundation-primary-line-graph@1",
+      "course": "course:foundation-primary-line-graph@1",
+      "draftReceipts": [
+        "e32f68dae5add84b2344e5165a06571d6a2375b2fbb1b4fd4f3d086b5ab9e8b6",
+        "e412ff18b2fe18c5b0f1e092f1b3a0994bc5dc30dee015aec0efbe5e1d978567"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-line-graph.json",
+      "lesson": "math-primary-line-graph-lesson.json",
+      "guide": "math-primary-line-graph-guide.md",
+      "checkpoint": "authoring/367.txt + 366.txt + line-graph-comparisons.txt + line-graph-points.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "loanAndReturnTrials": 352,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Rebuilt points, time steps and successive changes. Tested switch conditions at equality, bounded a forecast and distinguished an estimate on the segment from a measured value.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed readings, cumulative changes and differences over unequal intervals.",
+        "Compared observed and estimated values and checked a projection against capacity."
+      ],
+      "practiceChecks": [
+        "Check what is hidden by a comparison of endpoints.",
+        "Estimate the measurement halfway between observations."
+      ],
+      "coverage": "Time series, limits of joining points, and interpretation of accumulated amounts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Joined observations do not establish what happened at unmeasured times or beyond the last point."
     }
   ],
-  "activeReason": "Following scale and interval checks, make the order and spacing of observations meaningful.",
+  "activeReason": "Uses a different representation where the relationship to the whole matters more than time order.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8490,22 +8574,23 @@
     "unit:foundation-primary-two-way@1": "5f8f4c8c26cdac8ce5176efda2062e9d7a80ab398bebf82e1ae91f91c3b61144",
     "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c",
     "unit:foundation-primary-bar-scale@1": "aee080c0c2171cb7deb4a200674be86a4d30d0f2622c07515e02b1912dd56c56",
-    "unit:foundation-primary-line-graph@1": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606"
+    "unit:foundation-primary-line-graph@1": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606",
+    "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096"
   },
-  "pendingAfter": "Relate circle sectors, fractions and percentages to the same whole.",
+  "pendingAfter": "Compare relative sizes with percentage strips and identify when equal lengths represent different counts.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-line-graph@1",
+    "unit": "unit:foundation-primary-pie-chart@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-bar-scale@1",
-    "objective": "learning-objective:foundation-primary-line-graph@1",
-    "concept": "concept:foundation-primary-line-graph@1",
-    "course": "course:foundation-primary-line-graph@1",
+    "prerequisite": "concept:foundation-primary-line-graph@1",
+    "objective": "learning-objective:foundation-primary-pie-chart@1",
+    "concept": "concept:foundation-primary-pie-chart@1",
+    "course": "course:foundation-primary-pie-chart@1",
     "draftReceipts": [
-      "e32f68dae5add84b2344e5165a06571d6a2375b2fbb1b4fd4f3d086b5ab9e8b6",
-      "e412ff18b2fe18c5b0f1e092f1b3a0994bc5dc30dee015aec0efbe5e1d978567"
+      "04250c53bae838b10df5b80761129a75ef741da321a3668a14996878aeaa5214",
+      "9adda7a44a812ffb372711a3963896ab463197426e09f8cc9e6d3705c1a5348e"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8528,10 +8613,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-line-graph.json",
-    "lesson": "math-primary-line-graph-lesson.json",
-    "guide": "math-primary-line-graph-guide.md",
-    "checkpoint": "authoring/367.txt + 366.txt + line-graph-comparisons.txt + line-graph-points.txt",
+    "sourcePacket": "foundation-primary-pie-chart.json",
+    "lesson": "math-primary-pie-chart-lesson.json",
+    "guide": "math-primary-pie-chart-guide.md",
+    "checkpoint": "authoring/369.txt + 368.txt + pie-chart-comparisons.txt + pie-chart-angles.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8541,7 +8626,17 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "loanAndReturnTrials": 352,
+      "possibleSplits": 16,
+      "companionChecks": {
+        "localFile": "pie-chart-graph-reading-companion-check-v1.json",
+        "sha256": "db0cb2af5d3bb328e8569eb9d39f977e9891a1f921434b93a7278a2969f7a67c",
+        "trials": 36,
+        "documents": [
+          "pie-chart-companion.html",
+          "graph-reading-companion.html"
+        ],
+        "outsideQuestionCounts": true
+      },
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8550,7 +8645,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Rebuilt points, time steps and successive changes. Tested switch conditions at equality, bounded a forecast and distinguished an estimate on the segment from a measured value.",
+    "review": "Checked sectors, combined shares, rounding and exact vote increments. Verified two separate local chart companions across three browsers and six display settings each. No extra problem count.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

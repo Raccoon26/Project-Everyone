@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-round-solids@1",
+  "activeUnit": "unit:foundation-primary-block-views@1",
   "activePhase": "primary",
-  "nextObjective": "Distinguish a flat base from its rim, compare curved surfaces and investigate slices and motion.",
+  "nextObjective": "Read stacks from multiple directions, check projections and test whether reconstruction is unique.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -6163,9 +6163,95 @@
         "recovery"
       ],
       "scopeNote": "Convex bases, right prisms and pyramids of positive height. No assumption that every prism is right."
+    },
+    {
+      "unit": "unit:foundation-primary-round-solids@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-prisms-pyramids@1",
+      "objective": "learning-objective:foundation-primary-round-solids@1",
+      "concept": "concept:foundation-primary-round-solids@1",
+      "course": "course:foundation-primary-round-solids@1",
+      "draftReceipts": [
+        "e212d6398cabe06ab807fd1f7858e75a05d47c53e37db37f7d88f94aaeeb4c2e",
+        "b19a1adfe7fdc8388f7bc9d7b3383c2ea906d9be543a493eeca8a610dc1b7cad"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-round-solids.json",
+      "lesson": "math-primary-round-solids-lesson.json",
+      "guide": "math-primary-round-solids-guide.md",
+      "checkpoint": "authoring/315.txt + 314.txt + round-solids-surfaces.txt + round-solids-cuts.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "ballSections": 2500,
+        "symmetricPairs": 1225,
+        "trackSamples": 360,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Distinguished a disk from its rim, a ball from its surface and a section from an outline. Checked equal spherical sections, rolling distances, sector radius and arc length, stack clearance and a degenerate cone.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked equal horizontal slices and compared their sizes with a central disk.",
+        "Tested ball spacing, sector dimensions, the inked starting mark and the limit of a collapsing cone."
+      ],
+      "practiceChecks": [
+        "Spin a filled rectangle about a side.",
+        "Predict how a band fits when moved down a cone."
+      ],
+      "coverage": "Right cylinders, right circular cones, balls and their surfaces, sections, nets, rolling and rotation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Rigid models with no slipping during rolling. A ball includes its interior and a sphere is its surface."
     }
   ],
-  "activeReason": "Extend the distinction between a boundary and a face to round solids, using earlier circle terminology.",
+  "activeReason": "After sections, distinguish the external view of an arrangement from a slice through the solids.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -6243,60 +6329,61 @@
     "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9",
     "unit:foundation-primary-cube-nets@1": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9",
     "unit:foundation-primary-prisms-pyramids@1": "388ed601b0a2a82a7422f02321f54b6b57c49605e191e56ad967812f2fe26262",
-    "unit:foundation-primary-round-solids@1": "679784eeda77faf0527c20d81b123443e3b02c7950a5642ebf998fd62bd280a4"
+    "unit:foundation-primary-round-solids@1": "679784eeda77faf0527c20d81b123443e3b02c7950a5642ebf998fd62bd280a4",
+    "unit:foundation-primary-block-views@1": "73a15bb89610d0811c1c9d4c201ce9aeae07ab600219d8de4ae9f48478fde8f9"
   },
-  "pendingAfter": "Interpret views and heights of stacked cubes and reconstruct arrangements from sufficient information.",
+  "pendingAfter": "Connect measurement markings with metric lengths and compare values written in different units.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-round-solids@1",
+    "unit": "unit:foundation-primary-block-views@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-prisms-pyramids@1",
-    "objective": "learning-objective:foundation-primary-round-solids@1",
-    "concept": "concept:foundation-primary-round-solids@1",
-    "course": "course:foundation-primary-round-solids@1",
+    "prerequisite": "concept:foundation-primary-round-solids@1",
+    "objective": "learning-objective:foundation-primary-block-views@1",
+    "concept": "concept:foundation-primary-block-views@1",
+    "course": "course:foundation-primary-block-views@1",
     "draftReceipts": [
-      "e212d6398cabe06ab807fd1f7858e75a05d47c53e37db37f7d88f94aaeeb4c2e",
-      "b19a1adfe7fdc8388f7bc9d7b3383c2ea906d9be543a493eeca8a610dc1b7cad"
+      "7cc0559f7d1870c57a40557f3299f2813c53890fbe88ab6e67371e7e289a47e8",
+      "7785f91e011ac1ae4729e76fbc2b1b39e275a7ed81679b8b919376d5a9fa65bc"
     ],
-    "recordsAdded": 174,
+    "recordsAdded": 171,
     "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
-        "proof": 4
+        "numeric": 4,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-round-solids.json",
-    "lesson": "math-primary-round-solids-lesson.json",
-    "guide": "math-primary-round-solids-guide.md",
-    "checkpoint": "authoring/315.txt + 314.txt + round-solids-surfaces.txt + round-solids-cuts.txt",
+    "sourcePacket": "foundation-primary-block-views.json",
+    "lesson": "math-primary-block-views-lesson.json",
+    "guide": "math-primary-block-views-guide.md",
+    "checkpoint": "authoring/317.txt + 316.txt + block-views-tables.txt + block-views-limits.txt",
     "evidence": {
       "independentRecount": 11,
-      "manualItems": 4,
-      "objectiveItems": 7,
+      "manualItems": 3,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "ballSections": 2500,
-      "symmetricPairs": 1225,
-      "trackSamples": 360,
+      "heightAssignments": 826,
+      "feasibleLayouts": 5,
+      "exposedSquares": 15,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6305,7 +6392,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Distinguished a disk from its rim, a ball from its surface and a section from an outline. Checked equal spherical sections, rolling distances, sector radius and arc length, stack clearance and a degenerate cone.",
+    "review": "Checked projections by coordinates, 826 height combinations, a quarter turn and support under each block. Resolved an ID collision before staging and corrected an initial face count by independently testing all six neighbors.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 775,
+  "stagedNew": 818,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1775,
-  "remainingDistinctQuestions": 498225,
-  "distinctTargetPercent": 0.355,
+  "cumulativeOriginalCandidates": 1818,
+  "remainingDistinctQuestions": 498182,
+  "distinctTargetPercent": 0.3636,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 868,
-  "combinedAllThreeStructural": 869,
+  "stagedAllThreeInternal": 911,
+  "combinedAllThreeStructural": 912,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 775,
+      "newWrittenAndInternallyChecked": 818,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 876,
-      "combinedStructurallyComplete": 874
+      "combinedWritten": 919,
+      "combinedStructurallyComplete": 917
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 775,
+      "newWrittenAndInternallyChecked": 818,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 875,
-      "combinedStructurallyComplete": 870
+      "combinedWritten": 918,
+      "combinedStructurallyComplete": 913
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 775,
+      "newWrittenAndInternallyChecked": 818,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1769,
-      "combinedStructurallyComplete": 1769
+      "combinedWritten": 1812,
+      "combinedStructurallyComplete": 1812
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 690,
-      "cumulative": 727
+      "stagedNew": 733,
+      "cumulative": 770
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 510,
-      "cumulative": 626
+      "stagedNew": 553,
+      "cumulative": 669
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 328,
-      "cumulative": 914
+      "stagedNew": 339,
+      "cumulative": 925
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 108,
-      "cumulative": 201
+      "stagedNew": 115,
+      "cumulative": 208
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 157,
-      "cumulative": 301
+      "stagedNew": 166,
+      "cumulative": 310
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 178,
-      "cumulative": 318
+      "stagedNew": 194,
+      "cumulative": 334
     },
     "symbolic": {
       "registered": 0,
@@ -299,13 +299,21 @@
     {
       "id": "question:tri-common-factor-reduce",
       "reason": "Same core decision and equivalent intermediate distractors as an earlier fraction task. Keep this as extra practice outside distinct counts."
+    },
+    {
+      "id": "question:tri-polygons-corner",
+      "reason": "Equivalent to question:tri-shape-one-cut@1. Varying the two interior cut points preserves the same side-count argument. Retain for practice only."
+    },
+    {
+      "id": "question:tri-polygons-mark",
+      "reason": "Equivalent to question:tri-shape-collinear-bead@1. The unchanged direction at an interior mark is the same deciding test. Retain as a practice variant."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 25559040,
-    "activePayloadBytes": 20028520,
-    "newPayloadBytes": 18975410,
+    "bytes": 26841088,
+    "activePayloadBytes": 21152791,
+    "newPayloadBytes": 20099681,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1748,6 +1756,51 @@
         "bytes": 3359
       },
       {
+        "file": "285.txt",
+        "sha256": "cc98551640c14f44be0af3bf1d40e267bf77443b5a9dcbd616e2fdfff24560c3",
+        "bytes": 3184
+      },
+      {
+        "file": "286.txt",
+        "sha256": "ba4308dd0debf2c63dc046e16dcad3b36639f682cde899e7901c0e0668e6c4b9",
+        "bytes": 2816
+      },
+      {
+        "file": "287.txt",
+        "sha256": "847887aa466b6330a88636d8c748bcfc3d715bb8eafa54b2a70e631f7c78a36e",
+        "bytes": 2919
+      },
+      {
+        "file": "288.txt",
+        "sha256": "71031fce192e4a4c4cacba3cee248e444c791f886a98903af4d65f5fb8bebf9b",
+        "bytes": 2905
+      },
+      {
+        "file": "289.txt",
+        "sha256": "5a33932f306fd0ef7fdf968442efcd33b4c1c8737493cc2f565b9c178297961b",
+        "bytes": 3560
+      },
+      {
+        "file": "290.txt",
+        "sha256": "8728440f54c93689fe418fd849905a63abc757f9b94acc893a9abd908485b5f9",
+        "bytes": 3267
+      },
+      {
+        "file": "291.txt",
+        "sha256": "24ea0a79a237e5a908dc524f5ef61acecc0b92c7be88b8fca3392446668bd452",
+        "bytes": 3654
+      },
+      {
+        "file": "292.txt",
+        "sha256": "7a3fc44e906c6edf3798f33b08c2659c53eddf01593273b56206e4421ff4b029",
+        "bytes": 2171
+      },
+      {
+        "file": "293.txt",
+        "sha256": "5a00a66877e79ac00410cfa1516d798e8b2d3eac4ab640554cbedcf3646f7073",
+        "bytes": 3260
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2323,6 +2376,16 @@
         "bytes": 10135
       },
       {
+        "file": "foundation-primary-perpendicular-parallel.json",
+        "sha256": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98",
+        "bytes": 10500
+      },
+      {
+        "file": "foundation-primary-polygons.json",
+        "sha256": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab",
+        "bytes": 10291
+      },
+      {
         "file": "foundation-primary-prime-factors.json",
         "sha256": "ddcbbc4a85dcf3a4cd0671a59f70b6ebcccc92c8f51ffe04a9a8f8ce32c77448",
         "bytes": 10233
@@ -2366,6 +2429,16 @@
         "file": "foundation-primary-take-apart.json",
         "sha256": "f8d8b10142aa69ffa075ebfa477fccb1897bdbabb28d8efa5fe03bb77433ebf9",
         "bytes": 10388
+      },
+      {
+        "file": "foundation-primary-triangle-angles.json",
+        "sha256": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d",
+        "bytes": 10666
+      },
+      {
+        "file": "foundation-primary-triangle-sides.json",
+        "sha256": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa",
+        "bytes": 10426
       },
       {
         "file": "foundation-primary-written-division.json",
@@ -2928,6 +3001,26 @@
         "bytes": 3990
       },
       {
+        "file": "math-primary-perpendicular-parallel-guide.md",
+        "sha256": "914c7066fc629cf5d91c4e64a232e7c425a6cf597e955a2e4cccea957fe6521f",
+        "bytes": 4238
+      },
+      {
+        "file": "math-primary-perpendicular-parallel-lesson.json",
+        "sha256": "5eae924e1e4a27a9fd35c63a91a492f784c51727ded187541d7dcbf0155f02c3",
+        "bytes": 4392
+      },
+      {
+        "file": "math-primary-polygons-guide.md",
+        "sha256": "5a2498743659e77aa0119bd351e42165e4d3016232d5df60687250628aca118d",
+        "bytes": 3690
+      },
+      {
+        "file": "math-primary-polygons-lesson.json",
+        "sha256": "9ff32c75281c34ccb5833406fd67199d79bad1bb3b2f403196a183498149592e",
+        "bytes": 4411
+      },
+      {
         "file": "math-primary-prime-factors-guide.md",
         "sha256": "18cadf8831c3ba3e4fe5f0d81a9b875f862ebdfe28ae5330f3a1493a747f5540",
         "bytes": 3906
@@ -3016,6 +3109,26 @@
         "file": "math-primary-take-apart-lesson.json",
         "sha256": "ab3d2080b318e6b305fd383cd5dd22a6045ab4805cd46818b27d7f684ed2ac1f",
         "bytes": 4562
+      },
+      {
+        "file": "math-primary-triangle-angles-guide.md",
+        "sha256": "6b79fe6d9e41968d050257f26db6c0bf1d5fca5d4219f6a5022310b372b12167",
+        "bytes": 4563
+      },
+      {
+        "file": "math-primary-triangle-angles-lesson.json",
+        "sha256": "b40a6c4b63fbaa9c03a5e427b3af59dcb37436de51c98fc6de48fd8c1d1e7c74",
+        "bytes": 4845
+      },
+      {
+        "file": "math-primary-triangle-sides-guide.md",
+        "sha256": "4858d5ea462c7d33812003e7167fdf4a5b42c4e1bbe0693ea7c3324300d100d7",
+        "bytes": 4478
+      },
+      {
+        "file": "math-primary-triangle-sides-lesson.json",
+        "sha256": "3cf27f5130cf1b4ae9d7cd60b9b688043aec6d77a56dda62f7f39c33ea1b7b9e",
+        "bytes": 4669
       },
       {
         "file": "math-primary-written-division-guide.md",
@@ -3163,6 +3276,11 @@
         "bytes": 3102
       },
       {
+        "file": "perpendicular-parallel-distance.txt",
+        "sha256": "55893826b5321878f46def0c76ef0bc9bb381cc211e968a7a9ce49aab641e494",
+        "bytes": 21864
+      },
+      {
         "file": "perpendicular-parallel-logic.txt",
         "sha256": "3042217b9c070b6f55db35e4deb94b0e2355456922a9e0b206449da62078066d",
         "bytes": 8643
@@ -3173,9 +3291,39 @@
         "bytes": 11658
       },
       {
+        "file": "perpendicular-parallel-reason.txt",
+        "sha256": "ccf133b0454afaacfe0092d07a6e53e07b33a5bdbffafa3547a753b0177ed077",
+        "bytes": 8644
+      },
+      {
         "file": "perpendicular-parallel-uses.txt",
         "sha256": "ca2c6a070cb24b75decedaacb8828a56ce6c07a665ba39a6c54ceefdf72b6778",
         "bytes": 10099
+      },
+      {
+        "file": "polygons-diagonals.txt",
+        "sha256": "16bd15fb2f47635c96affebd2cabe0c83d8e3aa40ea117a0d04296090b7f48be",
+        "bytes": 8655
+      },
+      {
+        "file": "polygons-logic.txt",
+        "sha256": "95cf9c76fbfe6275dc8f24ed9c6c8afe47bc62aa351153934b595929cb5f796d",
+        "bytes": 8654
+      },
+      {
+        "file": "polygons-models.txt",
+        "sha256": "a0071140e50be2006254e00bdeac1f8a6d9cb43020185e34ff696113b6862bf5",
+        "bytes": 10286
+      },
+      {
+        "file": "polygons-outlines.txt",
+        "sha256": "f9f9703c6c9329ddb5acba7d3762d0df3ecafe1520c852193a8ddfeb5bde01d8",
+        "bytes": 20062
+      },
+      {
+        "file": "polygons-uses.txt",
+        "sha256": "a6808d046db2c933d82cbbff40d98d2482e1f9a380e1d22f59928164329d07a5",
+        "bytes": 9742
       },
       {
         "file": "preflight-foundation-primary-ratio-meaning.json",
@@ -3626,30 +3774,80 @@
         "file": "scaling-extension-a.txt",
         "sha256": "e18c93ac3d0fb1acadb58c62347af8c7bc614bddf341fb9e709d16ddf4a3b451",
         "bytes": 6603
+      },
+      {
+        "file": "triangle-angles-bases.txt",
+        "sha256": "6315e48623a62cf7466120e9a7d0f0bf222f59195eaca2f3e4182e5be341535f",
+        "bytes": 8705
+      },
+      {
+        "file": "triangle-angles-interior.txt",
+        "sha256": "5ded32e9ce97d455bab06d0ac5543dfeb96d212a9093d71e4222a2a9a5eb39b1",
+        "bytes": 18080
+      },
+      {
+        "file": "triangle-angles-logic.txt",
+        "sha256": "f09193a038229d6427cd17d228584e7a888ae2fae9e604bcdcd53036e6af05d9",
+        "bytes": 8704
+      },
+      {
+        "file": "triangle-angles-models.txt",
+        "sha256": "ae5f06b59e2cf31147ef3cb24b2ce787cbc7a4221606c8732f35dd87720e365e",
+        "bytes": 9827
+      },
+      {
+        "file": "triangle-angles-uses.txt",
+        "sha256": "e053af801ada112c938d63e5eb0ce0969da005a3b7dea1cca8fd59d0c59b5430",
+        "bytes": 8255
+      },
+      {
+        "file": "triangle-sides-labels.txt",
+        "sha256": "e1b40e96914187456fece34eba997a49478f6942ac2e5af0447b7190636f078e",
+        "bytes": 9781
+      },
+      {
+        "file": "triangle-sides-lengths.txt",
+        "sha256": "2e7c34a48acfd2555d6c6b6816a93f002e5d55ec7b959b22b796a3781d82f185",
+        "bytes": 17742
+      },
+      {
+        "file": "triangle-sides-logic.txt",
+        "sha256": "5d0d9c9fda5d0856fb88ca427332f434ab7fe1f73b2fcce52b442b162d86f6e0",
+        "bytes": 9780
+      },
+      {
+        "file": "triangle-sides-models.txt",
+        "sha256": "f8088a1f074fbe937f9f909b370b870e0b4015de97e9d275d927b4e2901fce82",
+        "bytes": 8838
+      },
+      {
+        "file": "triangle-sides-uses.txt",
+        "sha256": "404fa4c0ceedfbe3b117cac617419943030e799d0a3cc4cb644bf982ae0ff997",
+        "bytes": 8904
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 868,
-      "questionAndGradingProjection": 860,
+      "boundedRegistryAndPublicationRejection": 911,
+      "questionAndGradingProjection": 903,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 23981.8066,
-      "verifiedRssBytes": 410591232
+      "verifiedMs": 25052.0205,
+      "verifiedRssBytes": 440737792
     },
-    "checkpoint": "authoring/284.txt + 283.txt + angle-sums-lines.txt + angle-sums-parts.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-angle-sums@1",
+        "unit": "unit:foundation-primary-triangle-angles@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-angle-measure@1"],
-        "disciplineCount": 727,
-        "levelCount": 626,
+        "prerequisites": ["concept:foundation-primary-triangle-sides@1"],
+        "disciplineCount": 770,
+        "levelCount": 669,
         "unitCount": 11
       }
     ],
@@ -3659,7 +3857,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-angle-sums-lesson.json check. Use math-primary-angle-sums-guide.md. Last 284. Next perpendicular and parallel lines."
+    "resume": "math-primary-triangle-angles-lesson.json check. Use math-primary-triangle-angles-guide.md. Last 293. Next quadrilaterals."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -3700,11 +3898,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 730,
+    "privateSamples": 775,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 6570,
-    "privateFeedbackLanguageRenderChecks": 6570,
-    "privateGradingResponseChecks": 9711,
+    "privateQuestionLanguageRenderChecks": 6975,
+    "privateFeedbackLanguageRenderChecks": 6975,
+    "privateGradingResponseChecks": 10317,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -3714,6 +3912,13 @@
     "publicBuildHtml": 287,
     "publicBuildFiles": 343,
     "publicBuildLinks": 25366,
+    "retainedPracticeChecks": {
+      "includedInMeasurementCounts": true,
+      "excludedFromDistinct": true,
+      "questions": 2,
+      "localeViews": 18,
+      "gradingChecks": 57
+    },
     "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
     "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts.",
     "legacyPercentage": [
@@ -3740,22 +3945,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T15:23:28.306Z",
+  "checkedAt": "2026-12-25T15:44:21.675Z",
   "gitCheckpoint": {
-    "commit": "2259f4c51984f0ac9c549cca36b3a49a14e6443f",
-    "stagedNew": 764,
+    "commit": "29a691c36b920ef408e021054910632e455e8850",
+    "stagedNew": 809,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 686,
+    "retainedPracticeVariants": 2,
+    "retainedPracticeTranslationIds": 16,
+    "newOriginals": 729,
     "existingCompletions": 20,
-    "distinctQuestions": 706,
-    "lessonTranslations": 688,
+    "distinctQuestions": 749,
+    "lessonTranslations": 736,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 144,
-    "distinctTranslatedRecordIds": 6624,
+    "acceptedReceipts": 152,
+    "distinctTranslatedRecordIds": 7048,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

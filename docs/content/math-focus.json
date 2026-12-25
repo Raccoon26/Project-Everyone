@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-decimal-round@1",
+  "activeUnit": "unit:foundation-primary-decimal-sums@1",
   "activePhase": "primary",
-  "nextObjective": "Round nonnegative measurements to a specified place, account for ties and intervals and distinguish a value from recording precision.",
+  "nextObjective": "Add and subtract decimal quantities by aligning units, regrouping and testing results with inverse operations.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -2964,9 +2964,95 @@
         "recovery"
       ],
       "scopeNote": "Values through thousandths and exact comparisons. Precision of recorded measurements follows."
+    },
+    {
+      "unit": "unit:foundation-primary-decimal-round@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-decimal-place@1",
+      "objective": "learning-objective:foundation-primary-decimal-round@1",
+      "concept": "concept:foundation-primary-decimal-round@1",
+      "course": "course:foundation-primary-decimal-round@1",
+      "draftReceipts": [
+        "93303b09b386a94b64d86b254f15f26075027dbc6e9d41f8b47ddc3f79e46188",
+        "3cb5b13281266413fe1ae05578c8d3ec54fb368cef73738c335db89bc5895535"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 6,
+          "multiple": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-decimal-round.json",
+      "lesson": "math-primary-decimal-round-lesson.json",
+      "guide": "math-primary-decimal-round-guide.md",
+      "checkpoint": "authoring/232.txt + round-initial.txt + round-applications.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 174,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "roundedPairs": 250005,
+        "exactMidpoints": 5755,
+        "increasedIntegerPart": 59000,
+        "doubleRoundingDifferences": 2500,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Distance to adjacent marks versus an integer formula, ties upward, direct versus successive rounding. Reviewed all languages for record precision, estimates and lower limits.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 250,005 thousandth/step pairs against adjacent marks and exact thresholds. Cases include 5,755 ties and 2,500 changes from rounding to hundredths before tenths.",
+        "Localized projection and feedback, all multiple-selection subsets and 174 checks. 103 and 84 records added, replay added zero."
+      ],
+      "practiceChecks": [
+        "Place two possible measurements around a threshold. Decline to infer instrument accuracy from recorded precision.",
+        "Accept a number line, corrected estimate or proof via intervals. Numerical boundary checks use the stated convention."
+      ],
+      "coverage": "Three-language lesson and teacher examples cover nearest marks, upper ties, carry, precision and range of possible observations. Extended to a nondecimal step and accumulated rounding errors.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Direct rounding of nonnegative values under an explicit half-up convention."
     }
   ],
-  "activeReason": "The decimal position and size of a unit are established. Use those units to estimate and to reason about information lost in rounding.",
+  "activeReason": "Known place values and estimates provide checks for alignment and arithmetic errors.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3007,60 +3093,62 @@
     "unit:foundation-primary-fraction-product@1": "5904c894c73825f45c3fc0e22d2cd1ac15eef1a5ae78d01e259a06e61397f46b",
     "unit:foundation-primary-fraction-quotient@1": "e3a041e8a807f594b604adfcf9754c58b907359860dddb91f691d3d1ae995e3e",
     "unit:foundation-primary-decimal-place@1": "d3359da4e515095bb03d18561d2b22ef76a2a3c3404e8026166d8e1f54cbdefb",
-    "unit:foundation-primary-decimal-round@1": "943beb46760d3e2ae53cba6ed18e5e966d664aeee61aa679faa28b83c6c46471"
+    "unit:foundation-primary-decimal-round@1": "943beb46760d3e2ae53cba6ed18e5e966d664aeee61aa679faa28b83c6c46471",
+    "unit:foundation-primary-decimal-sums@1": "c4f1d0a4410398e519fd535cf0f4e6075870cff29222afef7fbdc2fe5a3259dc"
   },
-  "pendingAfter": "Decimal addition and subtraction, alignment, regrouping and checking estimates.",
+  "pendingAfter": "Multiplying decimal numbers, then dividing and checking the size of a quotient.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-decimal-round@1",
+    "unit": "unit:foundation-primary-decimal-sums@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-decimal-place@1",
-    "objective": "learning-objective:foundation-primary-decimal-round@1",
-    "concept": "concept:foundation-primary-decimal-round@1",
-    "course": "course:foundation-primary-decimal-round@1",
+    "prerequisite": "concept:foundation-primary-decimal-round@1",
+    "objective": "learning-objective:foundation-primary-decimal-sums@1",
+    "concept": "concept:foundation-primary-decimal-sums@1",
+    "course": "course:foundation-primary-decimal-sums@1",
     "draftReceipts": [
-      "93303b09b386a94b64d86b254f15f26075027dbc6e9d41f8b47ddc3f79e46188",
-      "3cb5b13281266413fe1ae05578c8d3ec54fb368cef73738c335db89bc5895535"
+      "29dab3023896cdfa00948d3afea06908dd0f0e6854666e8a7fa6215a29b5dedb",
+      "272e352353693e56c91eef09f1b771cdcc4817c748a72572f297e6f572209ef5"
     ],
-    "recordsAdded": 187,
+    "recordsAdded": 190,
     "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 2,
+        "advanced": 4,
+        "introductory": 3,
         "standard": 5
       },
       "type": {
-        "choice": 6,
+        "choice": 4,
         "multiple": 2,
-        "proof": 4
+        "numeric": 1,
+        "proof": 5
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-decimal-round.json",
-    "lesson": "math-primary-decimal-round-lesson.json",
-    "guide": "math-primary-decimal-round-guide.md",
-    "checkpoint": "authoring/232.txt + round-initial.txt + round-applications.txt",
+    "sourcePacket": "foundation-primary-decimal-sums.json",
+    "lesson": "math-primary-decimal-sums-lesson.json",
+    "guide": "math-primary-decimal-sums-guide.md",
+    "checkpoint": "authoring/235.txt + quality-correction-039.txt + decimal-sums-selected.txt",
     "evidence": {
       "independentRecount": 12,
-      "manualItems": 4,
-      "objectiveItems": 8,
+      "manualItems": 5,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 12,
       "localeViews": 108,
-      "responseChecks": 174,
+      "responseChecks": 159,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "roundedPairs": 250005,
-      "exactMidpoints": 5755,
-      "increasedIntegerPart": 59000,
-      "doubleRoundingDifferences": 2500,
+      "pairs": 95286,
+      "carryOperations": 137614,
+      "borrowOperations": 111301,
+      "uniqueDigitSolution": 1,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3069,7 +3157,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Distance to adjacent marks versus an integer formula, ties upward, direct versus successive rounding. Reviewed all languages for record precision, estimates and lower limits.",
+    "review": "Aligned place values, grouped and regrouped across zeros, corrected decimal minute distractors in 039 before intake. Three-language review of overlapping lengths and tray corrections.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

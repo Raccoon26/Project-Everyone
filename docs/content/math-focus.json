@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-half-turn@1",
+  "activeUnit": "unit:foundation-primary-box-parts@1",
   "activePhase": "primary",
-  "nextObjective": "Compare a half turn with a reflection. Recover the center from matching points, check paired vertices and preserve direction changes.",
+  "nextObjective": "Identify faces, edges and vertices in a rectangular prism and distinguish three directions in space.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5564,9 +5564,350 @@
         "recovery"
       ],
       "scopeNote": "Plane figures with markings as specified. Equal areas alone do not justify symmetry."
+    },
+    {
+      "unit": "unit:foundation-primary-half-turn@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-line-symmetry@1",
+      "objective": "learning-objective:foundation-primary-half-turn@1",
+      "concept": "concept:foundation-primary-half-turn@1",
+      "course": "course:foundation-primary-half-turn@1",
+      "draftReceipts": [
+        "10810742faf10a3786c428ee44f5fafaca66d503ad05966b883edaf334b164fd",
+        "4fa3af045b95265aeffb8df8cbaef2988e89ac81ced90098ff339337a0c820b5"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-half-turn.json",
+      "lesson": "math-primary-half-turn-lesson.json",
+      "guide": "math-primary-half-turn-guide.md",
+      "checkpoint": "authoring/301.txt + 300.txt + half-turn-arguments.txt + half-turn-positions.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "startingPositions": 440,
+        "orientationTests": 200,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified corner fill patterns by decoding the Korean description into four positions. Checked every allowed swap, directions and order of turns. Distinguished a shared midpoint from equal lengths.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested all legal bead swaps, arrow directions, dancer movements and the midpoint condition on a single ruler.",
+        "Separated the position and direction of the final arrow when reversing two half turns about fixed centers. Restored the exact meaning of descriptive answers to four fill positions before comparison."
+      ],
+      "practiceChecks": [
+        "Match two triangles through a half turn of a parallelogram.",
+        "Follow a segment and its direction away from the center."
+      ],
+      "coverage": "Center, paired positions, colors and arrows, corresponding sides, counterexamples and compositions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Half turns about a fixed point for symmetry. Two centers occur only in a comparison of composed motions."
+    },
+    {
+      "unit": "unit:foundation-primary-rotation@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-half-turn@1",
+      "objective": "learning-objective:foundation-primary-rotation@1",
+      "concept": "concept:foundation-primary-rotation@1",
+      "course": "course:foundation-primary-rotation@1",
+      "draftReceipts": [
+        "138280107b508334fec1e4d00dfb0d2676c7711d897f789bc080156f88ecd2d1",
+        "bc3dde08d69de5570bb4de930c49ac908abab71993c79d6d6926eb9e7d5fe80e"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-rotation.json",
+      "lesson": "math-primary-rotation-lesson.json",
+      "guide": "math-primary-rotation-guide.md",
+      "checkpoint": "authoring/303.txt + 302.txt + rotation-turns.txt + rotation-cycles.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "lampConfigurations": 120,
+        "nontrivialShifts": 1080,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested finite rotation counts and continuous symmetry separately. Exhausted every placement of three lit lamps in a ring of ten and every nonidentity position shift. Confirmed the unique repair of the radial pattern.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the counting interval and the location of the pivot. Separated a continuous circle from a design with one match.",
+        "Enumerated every arrangement of three lit lamps among ten and every legal single-arrow correction."
+      ],
+      "practiceChecks": [
+        "Compare clockwise and counterclockwise turns of a radial pattern.",
+        "Find which turns work for two concentric designs at the same time."
+      ],
+      "coverage": "Order, direction, smallest angle, colored and directed markings, constraints on rotational patterns.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The finite count rule applies only if a first positive angle exists. Count the final full turn but exclude the initial position."
+    },
+    {
+      "unit": "unit:foundation-primary-circle-parts@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-rotation@1",
+      "objective": "learning-objective:foundation-primary-circle-parts@1",
+      "concept": "concept:foundation-primary-circle-parts@1",
+      "course": "course:foundation-primary-circle-parts@1",
+      "draftReceipts": [
+        "4f4bc31e4b86cb6c8f66c5f65ce6a8b57d341a6ec8f7ba3f9b2ac154e2aac1e2",
+        "bfcd7ed10a1ab862aef6a8604fcb525d6ff6932700a46c5efbf50003465d2a88"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-circle-parts.json",
+      "lesson": "math-primary-circle-parts-lesson.json",
+      "guide": "math-primary-circle-parts-guide.md",
+      "checkpoint": "authoring/305.txt + 304.txt + circle-parts-chords.txt + circle-parts-measure.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diameterPairs": 17900,
+        "chordCases": 35900,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified the diameter bound using a triangle argument and checked 35,900 radius-angle combinations. Distinguished chord length from arc length and verified first return in six steps.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked diameter-to-radius conversions, rim contacts and linked isosceles triangles. Used a strict bound for a chord missing the center.",
+        "Checked all 359 whole-degree nonzero turns below a full turn for 100 radii against the diameter and one-radius chord equalities."
+      ],
+      "practiceChecks": [
+        "Compare a bent path through the center with a diameter.",
+        "Match diameter and side units to center a round button in a square."
+      ],
+      "coverage": "Circle versus interior, radius, diameter, other chords, compass geometry and applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive radius in a plane. Chord is defined locally for an extension. No distance along a curve calculated."
+    },
+    {
+      "unit": "unit:foundation-primary-circle-construction@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-circle-parts@1",
+      "objective": "learning-objective:foundation-primary-circle-construction@1",
+      "concept": "concept:foundation-primary-circle-construction@1",
+      "course": "course:foundation-primary-circle-construction@1",
+      "draftReceipts": [
+        "7723ca4376a5ea812cceca6721dfbfb47f411323a930410f5a43c76f5231b171",
+        "2e59c95e9daa387a93d59922f84757c9000c32c968946a505b9f009b85c9fdc5"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-circle-construction.json",
+      "lesson": "math-primary-circle-construction-lesson.json",
+      "guide": "math-primary-circle-construction-guide.md",
+      "checkpoint": "authoring/307.txt + 306.txt + circle-construction-points.txt + circle-construction-distance.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "copyLengths": 2500,
+        "lengthDifferences": 1225,
+        "circlePairs": 3600,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked copying and subtracting lengths, intersecting distance constraints and all boundary cases. Compared 3,600 circle pairs with the triangle conditions. Treated coincident centers separately and used a rhombus to locate a midpoint.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked exact distances, compass openings and the direction of copying.",
+        "Counted both assignments of unlabeled radii, verified one-point contacts and accounted for coincident centers."
+      ],
+      "practiceChecks": [
+        "Restrict a radius to a finite footpath.",
+        "Compare a pair of disjoint circles with the sum of their radii."
+      ],
+      "coverage": "Compass arcs, sums and differences, scale plans, distance constraints and midpoint construction.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Plane geometry with positive radii. Concentric cases require a separate check."
     }
   ],
-  "activeReason": "A pair across a line determines a midpoint. Under a half turn every pair must share one midpoint.",
+  "activeReason": "Moving from rectangles on paper to a solid requires tracking shared boundaries, incidence and parallel edges.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5637,22 +5978,26 @@
     "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2",
     "unit:foundation-primary-quad-diagonals@1": "36f2316f3ff3925e55124dfcada4f277feb54894692e53d35227c8d84635dccd",
     "unit:foundation-primary-line-symmetry@1": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4",
-    "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d"
+    "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d",
+    "unit:foundation-primary-rotation@1": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd",
+    "unit:foundation-primary-circle-parts@1": "e2edbd8b7507c9eec583d1a9646b6f9973250dd8f112a92e020dd74238422b8a",
+    "unit:foundation-primary-circle-construction@1": "69aa7f43bf9e37e3ef5600359c8b2f1553be8de34de9f5c79645eb5372e49b00",
+    "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9"
   },
-  "pendingAfter": "Investigate rotations smaller than a full turn, the smallest angle of symmetry and repetition in designs.",
+  "pendingAfter": "Trace the faces of a cube through folding a net and verify which layouts can close.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-half-turn@1",
+    "unit": "unit:foundation-primary-box-parts@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-line-symmetry@1",
-    "objective": "learning-objective:foundation-primary-half-turn@1",
-    "concept": "concept:foundation-primary-half-turn@1",
-    "course": "course:foundation-primary-half-turn@1",
+    "prerequisite": "concept:foundation-primary-circle-construction@1",
+    "objective": "learning-objective:foundation-primary-box-parts@1",
+    "concept": "concept:foundation-primary-box-parts@1",
+    "course": "course:foundation-primary-box-parts@1",
     "draftReceipts": [
-      "10810742faf10a3786c428ee44f5fafaca66d503ad05966b883edaf334b164fd",
-      "4fa3af045b95265aeffb8df8cbaef2988e89ac81ced90098ff339337a0c820b5"
+      "d486e0c4d8ce40174212d0e4af4afac92d62dd42d698045982fa429d6618c9a9",
+      "762c52212881af1423075e64a65c172a5ebe3286661e5a1a85f29a8e5c278a5e"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5660,14 +6005,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -5675,10 +6020,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-half-turn.json",
-    "lesson": "math-primary-half-turn-lesson.json",
-    "guide": "math-primary-half-turn-guide.md",
-    "checkpoint": "authoring/301.txt + 300.txt + half-turn-arguments.txt + half-turn-positions.txt",
+    "sourcePacket": "foundation-primary-box-parts.json",
+    "lesson": "math-primary-box-parts-lesson.json",
+    "guide": "math-primary-box-parts-guide.md",
+    "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5686,10 +6031,12 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 144,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "startingPositions": 440,
-      "orientationTests": 200,
+      "rodSelections": 4096,
+      "validSelections": 9,
+      "parallelPairs": 18,
+      "dimensionTriples": 8000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5698,7 +6045,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified corner fill patterns by decoding the Korean description into four positions. Checked every allowed swap, directions and order of turns. Distinguished a shared midpoint from equal lengths.",
+    "review": "Rebuilt the cube from its vertices. Checked marked faces, shortest routes, exposed stamps and equal sides. Of 4,096 rod selections, nine meet each corner exactly once. Checked the two-square argument on 8,000 triples and by equalities.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

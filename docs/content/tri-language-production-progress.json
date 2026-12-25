@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1236,
+  "stagedNew": 1302,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2236,
-  "remainingDistinctQuestions": 497764,
-  "distinctTargetPercent": 0.4472,
+  "cumulativeOriginalCandidates": 2302,
+  "remainingDistinctQuestions": 497698,
+  "distinctTargetPercent": 0.4604,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1329,
-  "combinedAllThreeStructural": 1330,
+  "stagedAllThreeInternal": 1395,
+  "combinedAllThreeStructural": 1396,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1236,
+      "newWrittenAndInternallyChecked": 1302,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1337,
-      "combinedStructurallyComplete": 1335
+      "combinedWritten": 1403,
+      "combinedStructurallyComplete": 1401
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1236,
+      "newWrittenAndInternallyChecked": 1302,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1336,
-      "combinedStructurallyComplete": 1331
+      "combinedWritten": 1402,
+      "combinedStructurallyComplete": 1397
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1236,
+      "newWrittenAndInternallyChecked": 1302,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2230,
-      "combinedStructurallyComplete": 2230
+      "combinedWritten": 2296,
+      "combinedStructurallyComplete": 2296
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1151,
-      "cumulative": 1188
+      "stagedNew": 1217,
+      "cumulative": 1254
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 971,
-      "cumulative": 1087
+      "stagedNew": 1037,
+      "cumulative": 1153
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 428,
-      "cumulative": 1014
+      "stagedNew": 442,
+      "cumulative": 1028
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 164,
-      "cumulative": 257
+      "stagedNew": 170,
+      "cumulative": 263
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 297,
-      "cumulative": 441
+      "stagedNew": 319,
+      "cumulative": 463
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 343,
-      "cumulative": 483
+      "stagedNew": 367,
+      "cumulative": 507
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 38723584,
-    "activePayloadBytes": 31888611,
-    "newPayloadBytes": 30835501,
+    "bytes": 40595456,
+    "activePayloadBytes": 33594791,
+    "newPayloadBytes": 32541681,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2190,6 +2190,46 @@
         "bytes": 3225
       },
       {
+        "file": "370.txt",
+        "sha256": "fd6fee710dbac710235d1c28f24d18483043ee61fa5ee3ae43c8f64b93885bbd",
+        "bytes": 2735
+      },
+      {
+        "file": "371.txt",
+        "sha256": "6fcd26e3bc3729dd01dbb66140e0a04f90fb95f4992fdd73b314a46ee06656f0",
+        "bytes": 3901
+      },
+      {
+        "file": "372.txt",
+        "sha256": "46169930c4ee97a2135fd336b0b7be5cce1f04c4412488bba93785601999c621",
+        "bytes": 2819
+      },
+      {
+        "file": "373.txt",
+        "sha256": "49158a33b9d0afd59ceeee682990bf90375e6cf68ef38d766468c45c51c07c05",
+        "bytes": 3543
+      },
+      {
+        "file": "374.txt",
+        "sha256": "bb5dc0bac409713258c8db237b74c45e8381c8d665e0cbcf0b3eb3133e18428e",
+        "bytes": 2248
+      },
+      {
+        "file": "375.txt",
+        "sha256": "ddfbb741ccec5074f0619ccb3c3915908a9627297a30617baed89b10c6f3b55b",
+        "bytes": 3163
+      },
+      {
+        "file": "376.txt",
+        "sha256": "abfee9d2d4046f0e5713a58b9cce860977022a5436e1b034d1212edba802aa67",
+        "bytes": 2844
+      },
+      {
+        "file": "377.txt",
+        "sha256": "29624f13ac1ee0559f9ac5f9db55558793e4f49607867f21ea0675b9142e159b",
+        "bytes": 3557
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2810,6 +2850,21 @@
         "bytes": 9794
       },
       {
+        "file": "data-decisions-logic.txt",
+        "sha256": "5c6f71c32e709d486e2fa3b063a39afad145a01952bbe00d0459c4d9c4f51498",
+        "bytes": 13265
+      },
+      {
+        "file": "data-decisions-models.txt",
+        "sha256": "0a0c1e7dc3770fd2f4f6c40171a7ed98ab5f4e489cb4af3e3a51ccfb26124ccd",
+        "bytes": 10930
+      },
+      {
+        "file": "data-decisions-uses.txt",
+        "sha256": "4835c460d4c19ebc6bb7b7847b2346a862590fde2863ef0ed637a62d60b8b2ea",
+        "bytes": 11792
+      },
+      {
         "file": "decimal-context-edited.txt",
         "sha256": "5f6666ee1dfd0bfc03793f26004f2cea09bdca431c6187d5c7f0f8f460e10926",
         "bytes": 7060
@@ -2913,6 +2968,31 @@
         "file": "direct-proportion-uses.txt",
         "sha256": "414eef78507494064327205acb902e60abd1eb43e0cd1f74ffe7d76b78aa7cab",
         "bytes": 10686
+      },
+      {
+        "file": "dot-plot-comparisons.txt",
+        "sha256": "3b232f5338c93f1868322994adbfb2e27e1e25ac287bc9f37c63f331cc636ee2",
+        "bytes": 11351
+      },
+      {
+        "file": "dot-plot-logic.txt",
+        "sha256": "eeb568c3746f3679d1b544bad6a11acd39b6b4a0b7602a756d8203faf6b9846b",
+        "bytes": 11346
+      },
+      {
+        "file": "dot-plot-models.txt",
+        "sha256": "c9516f8f2c9d1ea417ad857791db82dd20f98adf4e5d2261ddbe5c35cc5ea244",
+        "bytes": 10975
+      },
+      {
+        "file": "dot-plot-stacks.txt",
+        "sha256": "a44dcb4c41a3c2789efa8835a9ee82983e24363963d0059ed8afc338d9fb4211",
+        "bytes": 20431
+      },
+      {
+        "file": "dot-plot-uses.txt",
+        "sha256": "f1394fb41a85811c400a7d7213436fcc3c4c812cf25ea99dd05e2666135121ed",
+        "bytes": 10091
       },
       {
         "file": "elapsed-comparisons.txt",
@@ -3155,6 +3235,11 @@
         "bytes": 10018
       },
       {
+        "file": "foundation-primary-dot-plot.json",
+        "sha256": "97f3cf34edae5f0d4954312edda3478f00a1dcf30989d243a455adde3b2a897e",
+        "bytes": 9450
+      },
+      {
         "file": "foundation-primary-elapsed.json",
         "sha256": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446",
         "bytes": 9262
@@ -3255,6 +3340,21 @@
         "bytes": 10017
       },
       {
+        "file": "foundation-primary-mean-change.json",
+        "sha256": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d",
+        "bytes": 9460
+      },
+      {
+        "file": "foundation-primary-mean.json",
+        "sha256": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b",
+        "bytes": 9557
+      },
+      {
+        "file": "foundation-primary-median.json",
+        "sha256": "574b452f94790114f525477f57886d57e0cd66c0a4c05a14cdb2658d8aa6d53a",
+        "bytes": 9230
+      },
+      {
         "file": "foundation-primary-metric-length.json",
         "sha256": "2b89d72c09a22f4f38aec51c813382aa89bd53d7763637f17383c47978d998a1",
         "bytes": 10348
@@ -3263,6 +3363,11 @@
         "file": "foundation-primary-metric-mass.json",
         "sha256": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a",
         "bytes": 9439
+      },
+      {
+        "file": "foundation-primary-mode-range.json",
+        "sha256": "cc38a5c4586f9945c4d190bb0d708aa70d9afd83b3a7e6fce9425991aa860162",
+        "bytes": 9588
       },
       {
         "file": "foundation-primary-multiples.json",
@@ -3388,6 +3493,11 @@
         "file": "foundation-primary-split-products.json",
         "sha256": "b113b375db7d46aa3fb800b287af90253939d27da81a1ff7af22241a1d7ef5bb",
         "bytes": 9756
+      },
+      {
+        "file": "foundation-primary-strip-chart.json",
+        "sha256": "94e292dbe313f6c7df7552497bdbe2edc6a2a5aa7923a9e6098ada3df90f6191",
+        "bytes": 9636
       },
       {
         "file": "foundation-primary-take-apart.json",
@@ -4055,6 +4165,16 @@
         "bytes": 3666
       },
       {
+        "file": "math-primary-dot-plot-guide.md",
+        "sha256": "ab737600037bde8c25351b9666c5748c8c999aca90c430d417a2f91c499efa59",
+        "bytes": 1810
+      },
+      {
+        "file": "math-primary-dot-plot-lesson.json",
+        "sha256": "f3dbdf6ed7651476a3eb2df7355821ca9d23b008f76332e9d1bcde54c8e98800",
+        "bytes": 3655
+      },
+      {
         "file": "math-primary-elapsed-guide.md",
         "sha256": "c519cf522394a42850fcbe9126072c335777e238876d8d83ab57be521abd340e",
         "bytes": 2209
@@ -4255,6 +4375,36 @@
         "bytes": 4000
       },
       {
+        "file": "math-primary-mean-change-guide.md",
+        "sha256": "6c96e24fd3b3388ba5fe942819041aa1eb8083667f5c81ff9823412f60481628",
+        "bytes": 2347
+      },
+      {
+        "file": "math-primary-mean-change-lesson.json",
+        "sha256": "98a5aa15684bbdfe17ced82c0f6f78ab87e63e53627009f812145301ef0e560f",
+        "bytes": 3334
+      },
+      {
+        "file": "math-primary-mean-guide.md",
+        "sha256": "bc5ba633a4a83f57d3ea3516540e8ce4bae03c48549c5ca0ade4aa7854a13c0c",
+        "bytes": 2552
+      },
+      {
+        "file": "math-primary-mean-lesson.json",
+        "sha256": "fa519f913d6c01b816dee74866b242476645b9eb83988e06254bc882b193888d",
+        "bytes": 3521
+      },
+      {
+        "file": "math-primary-median-guide.md",
+        "sha256": "d35fd6cc91f3600698f33bfa068ec623ed5ff576cad50e666b7f2472f3b615bb",
+        "bytes": 2212
+      },
+      {
+        "file": "math-primary-median-lesson.json",
+        "sha256": "7969f709191cc53f35605d9c438072de6c6a99ce0ee51493c20c4ac3ccb7b6d5",
+        "bytes": 3052
+      },
+      {
         "file": "math-primary-metric-length-guide.md",
         "sha256": "f83f0577fcea404aa7d6a6902870c4d149c14c8ff614ef3951cf4088793e6045",
         "bytes": 2448
@@ -4273,6 +4423,16 @@
         "file": "math-primary-metric-mass-lesson.json",
         "sha256": "e8163ae641977f2af48816aaf46a1d89815e76a85a4352c84aa01165692b63d5",
         "bytes": 3357
+      },
+      {
+        "file": "math-primary-mode-range-guide.md",
+        "sha256": "fd09fb379efbda45097ff03d1b9451d846288545d36ead176d8320ae1c5ff078",
+        "bytes": 2200
+      },
+      {
+        "file": "math-primary-mode-range-lesson.json",
+        "sha256": "d0b7c761a1d2a36923c85e70027b577845e731f8a9a061ab8ea9f9fb1ea77686",
+        "bytes": 3594
       },
       {
         "file": "math-primary-multiples-guide.md",
@@ -4525,6 +4685,16 @@
         "bytes": 3309
       },
       {
+        "file": "math-primary-strip-chart-guide.md",
+        "sha256": "84ce46e25ebab82219b1d070c3220ed38939d7482efa54405677754bc64f586d",
+        "bytes": 1820
+      },
+      {
+        "file": "math-primary-strip-chart-lesson.json",
+        "sha256": "8b2da4b36e4432ad361a5f0d51a33c984f44793ce94cce46266809c835db007a",
+        "bytes": 3758
+      },
+      {
         "file": "math-primary-take-apart-guide.md",
         "sha256": "0d572a0b2710b09bd4e6e443af5a385d66fc1df3eaae5c0c5320966d52c08005",
         "bytes": 4018
@@ -4670,6 +4840,76 @@
         "bytes": 4708
       },
       {
+        "file": "mean-change-comparisons.txt",
+        "sha256": "3bf37af9a30a8dee2f49df8804d3faa09612f549d7e30765f9ad0708b691b94c",
+        "bytes": 10377
+      },
+      {
+        "file": "mean-change-groups.txt",
+        "sha256": "93c609f8e4bbe62498b4ffddd1639bdb610ce75996a7596bd527d2eaa07cb4f8",
+        "bytes": 18439
+      },
+      {
+        "file": "mean-change-logic.txt",
+        "sha256": "49cb90bba0a74065b4f07dee8148a8685a1841fa06593eb9c5a44b132b899759",
+        "bytes": 10355
+      },
+      {
+        "file": "mean-change-models.txt",
+        "sha256": "4ee421c074c9fc133f63bdf987cff442995b9f191a52da01687a7b2f95d5ed5c",
+        "bytes": 9012
+      },
+      {
+        "file": "mean-change-uses.txt",
+        "sha256": "dd08326cc57edf4eda0fcc42bfb825fd8d6df7524bc2457be2aeae3a558f9aac",
+        "bytes": 9428
+      },
+      {
+        "file": "mean-comparisons.txt",
+        "sha256": "b1f1ca512eaee2ebc329f4579e877c1d18b86df4c1069cbefcc37bd33e42e6b0",
+        "bytes": 10087
+      },
+      {
+        "file": "mean-logic.txt",
+        "sha256": "1d773b732491bb39f9571d08831725f152fc1c38775bd982a99713e77a02966c",
+        "bytes": 10057
+      },
+      {
+        "file": "mean-models.txt",
+        "sha256": "93446e1b225a88e18eb12669802d330be2fb661676102b1d9da71a32eca0a2c9",
+        "bytes": 8866
+      },
+      {
+        "file": "mean-shares.txt",
+        "sha256": "43fb30723635a529fa54539553fd28163c29c415678bad51d672b133405af512",
+        "bytes": 18152
+      },
+      {
+        "file": "mean-uses.txt",
+        "sha256": "b2ff43bc028b6beeb774287d4e17a6ef3f8149205eb68117cea43e3d2aadcabd",
+        "bytes": 9323
+      },
+      {
+        "file": "median-logic.txt",
+        "sha256": "f871e64eed9ebba1c4d251936dccabf261a038b213aa870d2069fec719ce71b7",
+        "bytes": 12357
+      },
+      {
+        "file": "median-models.txt",
+        "sha256": "cc0f660e2be415312fca16120a369bf6626898b1de6fd150cada49df70b4bced",
+        "bytes": 8132
+      },
+      {
+        "file": "median-order.txt",
+        "sha256": "4ad8b43ca7be5201b5c797c12abd520e476b5128f58121db431c2b6f266d2142",
+        "bytes": 35927
+      },
+      {
+        "file": "median-uses.txt",
+        "sha256": "20c84f3da5d0c21aeb9a6ae61c5f5fc9ade07065c94b0eb90115408f190b42ac",
+        "bytes": 9253
+      },
+      {
         "file": "metric-length-logic.txt",
         "sha256": "d66c0b983ad4205f32e7258906056a5733aaa066fc33baad1935b1fe62f2cad5",
         "bytes": 8564
@@ -4718,6 +4958,26 @@
         "file": "metric-mass-uses.txt",
         "sha256": "01cb0e64c61ed24de366d706132bc0863d0bfa7c4615cd343bfaff9142eb0424",
         "bytes": 9302
+      },
+      {
+        "file": "mode-range-logic.txt",
+        "sha256": "e55b35fbc5e6fe0f29b31b89e468e17121a6cafe97c979e077356ba8d1c5b807",
+        "bytes": 10703
+      },
+      {
+        "file": "mode-range-models.txt",
+        "sha256": "02bc786767fb9a91f6c0b18b3132783026cbb50e2d6a1b78032898408efc2bd8",
+        "bytes": 8343
+      },
+      {
+        "file": "mode-range-spread.txt",
+        "sha256": "23b756d97f1530ea64d842ca97f094d0aaee56f755b543b0d75b1ecef0c885ec",
+        "bytes": 35084
+      },
+      {
+        "file": "mode-range-uses.txt",
+        "sha256": "83df6a74323fc9dca5f021cf6b397af030803febfde78a2967d4da70619701dd",
+        "bytes": 10150
       },
       {
         "file": "multiples-logic.txt",
@@ -5585,6 +5845,31 @@
         "bytes": 6603
       },
       {
+        "file": "strip-chart-borders.txt",
+        "sha256": "8975197ff36b1baf264f8975902ecd2788d960720326469b2ec32cc333611a9b",
+        "bytes": 20191
+      },
+      {
+        "file": "strip-chart-comparisons.txt",
+        "sha256": "3b15f9acc3c564a86b9d4a6100fb22aac2051fcfe25d0294bc1d8d32a80f0748",
+        "bytes": 11382
+      },
+      {
+        "file": "strip-chart-logic.txt",
+        "sha256": "ab739dced204326e44000888dbd856850628168bdab9660d21a9f85897e4a9fa",
+        "bytes": 11379
+      },
+      {
+        "file": "strip-chart-models.txt",
+        "sha256": "f6fa3365dedbfa828ec46a603c9f50d1d094e41d0854271f46d85875770e8e85",
+        "bytes": 9650
+      },
+      {
+        "file": "strip-chart-uses.txt",
+        "sha256": "d6e7fb5c8d4ba4069d3a866108c60eba08832635fde31ddd15d5061ab168a03a",
+        "bytes": 10498
+      },
+      {
         "file": "tally-categories.txt",
         "sha256": "904e081aae45dde1647ce03bde971754a198943af746db590d5402d6f8288906",
         "bytes": 18751
@@ -5761,27 +6046,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1329,
-      "questionAndGradingProjection": 1321,
+      "boundedRegistryAndPublicationRejection": 1395,
+      "questionAndGradingProjection": 1387,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 43936.756199999996,
-      "verifiedRssBytes": 334295040
+      "verifiedMs": 48341.4473,
+      "verifiedRssBytes": 473026560
     },
-    "checkpoint": "authoring/369.txt + 368.txt + pie-chart-comparisons.txt + pie-chart-angles.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/mode-range-spread.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-pie-chart@1",
+        "unit": "unit:foundation-primary-mode-range@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-line-graph@1"],
-        "disciplineCount": 1188,
-        "levelCount": 1087,
+        "prerequisites": ["concept:foundation-primary-median@1"],
+        "disciplineCount": 1254,
+        "levelCount": 1153,
         "unitCount": 11
       }
     ],
@@ -5791,7 +6076,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-pie-chart-lesson.json check. Use math-primary-pie-chart-guide.md. Last 369. Next percentage strip charts."
+    "resume": "math-primary-mode-range-lesson.json check. Use math-primary-mode-range-guide.md. Last mode-range-spread. Next statistical decisions."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -5811,13 +6096,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 308285,
-      "bytes": 17181574739,
+      "files": 309059,
+      "bytes": 17200698037,
       "linksSkipped": 3215,
-      "eFree": 2471831928832
+      "eFree": 2471809888256
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during bar-scale. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during mean. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -5832,11 +6117,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1194,
+    "privateSamples": 1260,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 10746,
-    "privateFeedbackLanguageRenderChecks": 10746,
-    "privateGradingResponseChecks": 14829,
+    "privateQuestionLanguageRenderChecks": 11340,
+    "privateFeedbackLanguageRenderChecks": 11340,
+    "privateGradingResponseChecks": 15471,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -5879,24 +6164,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T18:29:58.787Z",
+  "checkedAt": "2026-12-25T18:53:33.060Z",
   "gitCheckpoint": {
-    "commit": "b1adfd6719609f5de1a8984d20a2dc2d5a5bfb2c",
-    "stagedNew": 1225,
+    "commit": "d6cc9da9754448d748046dbf24f39a679c954f67",
+    "stagedNew": 1291,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1147,
+    "newOriginals": 1213,
     "existingCompletions": 20,
-    "distinctQuestions": 1167,
-    "lessonTranslations": 1192,
+    "distinctQuestions": 1233,
+    "lessonTranslations": 1264,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 228,
-    "distinctTranslatedRecordIds": 11146,
+    "acceptedReceipts": 238,
+    "distinctTranslatedRecordIds": 11794,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

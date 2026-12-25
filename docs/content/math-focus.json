@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-pie-chart@1",
+  "activeUnit": "unit:foundation-primary-mode-range@1",
   "activePhase": "primary",
-  "nextObjective": "Interpret and construct circle sectors representing fractions of a single total.",
+  "nextObjective": "Distinguish the most frequent value from its frequency and interpret the range of measurements.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8468,9 +8468,526 @@
         "recovery"
       ],
       "scopeNote": "Joined observations do not establish what happened at unmeasured times or beyond the last point."
+    },
+    {
+      "unit": "unit:foundation-primary-pie-chart@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-line-graph@1",
+      "objective": "learning-objective:foundation-primary-pie-chart@1",
+      "concept": "concept:foundation-primary-pie-chart@1",
+      "course": "course:foundation-primary-pie-chart@1",
+      "draftReceipts": [
+        "04250c53bae838b10df5b80761129a75ef741da321a3668a14996878aeaa5214",
+        "9adda7a44a812ffb372711a3963896ab463197426e09f8cc9e6d3705c1a5348e"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-pie-chart.json",
+      "lesson": "math-primary-pie-chart-lesson.json",
+      "guide": "math-primary-pie-chart-guide.md",
+      "checkpoint": "authoring/369.txt + 368.txt + pie-chart-comparisons.txt + pie-chart-angles.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "possibleSplits": 16,
+        "companionChecks": {
+          "localFile": "pie-chart-graph-reading-companion-check-v1.json",
+          "sha256": "db0cb2af5d3bb328e8569eb9d39f977e9891a1f921434b93a7278a2969f7a67c",
+          "trials": 36,
+          "documents": [
+            "pie-chart-companion.html",
+            "graph-reading-companion.html"
+          ],
+          "outsideQuestionCounts": true
+        },
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked sectors, combined shares, rounding and exact vote increments. Verified two separate local chart companions across three browsers and six display settings each. No extra problem count.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked angles, whole numbers of people and rounding against exact fractions of a full turn.",
+        "Matched text tables and labels to two private chart guides across three engine families."
+      ],
+      "practiceChecks": [
+        "Combine two sector angles and times.",
+        "Reassign five minutes while preserving the whole."
+      ],
+      "coverage": "Interpreting and constructing pie charts, choosing the correct whole, redrawing when quantities change.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Each observation belongs to one category. A chart of votes can have a different base from a chart of voters."
+    },
+    {
+      "unit": "unit:foundation-primary-strip-chart@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-pie-chart@1",
+      "objective": "learning-objective:foundation-primary-strip-chart@1",
+      "concept": "concept:foundation-primary-strip-chart@1",
+      "course": "course:foundation-primary-strip-chart@1",
+      "draftReceipts": [
+        "1e8d49b203bf910360ee4a3bec657242831cb48b11a8aa344c78770d58cf0f70",
+        "6cc839ddacfb16adae11642cdac3d4133fcee8a6033ef2510b6778f91da3969e"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 7,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-strip-chart.json",
+      "lesson": "math-primary-strip-chart-lesson.json",
+      "guide": "math-primary-strip-chart-guide.md",
+      "checkpoint": "authoring/371.txt + 370.txt + strip-chart-comparisons.txt + strip-chart-borders.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "integerProfileTrials": 50,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared section widths after resizing, checked possible integer participation profiles and overlap bounds. Corrected the ticket-sales key before staging by computing the revenue for each category.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked equal-width comparisons and valid group counts against the strip boundaries.",
+        "Enumerated all eight feasible overlap counts and recomputed support with nonrespondents included."
+      ],
+      "practiceChecks": [
+        "Read a count from a percentage marker.",
+        "Recognize a half-length section that begins partway along a strip."
+      ],
+      "coverage": "Relative frequency, comparing strips, rates within subgroups and changing the base.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use a common scale for lengths and recover counts from each group's own total."
+    },
+    {
+      "unit": "unit:foundation-primary-dot-plot@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-strip-chart@1",
+      "objective": "learning-objective:foundation-primary-dot-plot@1",
+      "concept": "concept:foundation-primary-dot-plot@1",
+      "course": "course:foundation-primary-dot-plot@1",
+      "draftReceipts": [
+        "1c755527c96e9cd81a3fa1768cd09c9f119f9c1a2e7165445e9af388c1a76e1b",
+        "81c43abef43c00d8dd4c2cfd60ae140127e82bba97f4e085cc19664b45ce7d46"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-dot-plot.json",
+      "lesson": "math-primary-dot-plot-lesson.json",
+      "guide": "math-primary-dot-plot-guide.md",
+      "checkpoint": "authoring/373.txt + 372.txt + dot-plot-comparisons.txt + dot-plot-stacks.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "possibleOrders": 30,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Expanded individual stacks, checked matching lengths, compared clusters and enumerated all observation orders. Compared empty positions with intervals and tested the invariance of all pairwise differences under a shift.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed individual values and checked matching lengths and gaps across empty ticks.",
+        "All thirty compatible sequences support the time-order counterexamples. Checked all pairwise differences for a common shift."
+      ],
+      "practiceChecks": [
+        "Count observations rather than numeric labels.",
+        "Move one dot when one observation changes."
+      ],
+      "coverage": "Dot plots, frequencies, gaps, clusters and changes in recorded values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A dot represents one observation. Order of measurement is not encoded."
+    },
+    {
+      "unit": "unit:foundation-primary-mean@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-dot-plot@1",
+      "objective": "learning-objective:foundation-primary-mean@1",
+      "concept": "concept:foundation-primary-mean@1",
+      "course": "course:foundation-primary-mean@1",
+      "draftReceipts": [
+        "88ce90fc947f09be7a1748e00d4acc3c2959337f4acf307359de5da5779abac8",
+        "5c2c4ed1f7dd96229723a615e45e84006aa6385b886b9289e3571ec50eeef987"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-mean.json",
+      "lesson": "math-primary-mean-lesson.json",
+      "guide": "math-primary-mean-guide.md",
+      "checkpoint": "authoring/375.txt + 374.txt + mean-comparisons.txt + mean-shares.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "boxTuples": 770,
+        "possibleTotals": 4,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed equal shares, recorded zeros, weighted readings, endpoints for rounded means and all four-box counts with the given minimum and maximum. Compared inclusive puzzle deadlines and rubric examples.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the three-language arithmetic and reasons for including zeros, preserving repeated measurements and interpreting rounded means.",
+        "Checked every ordered four-box configuration with both extrema and compared counts at inclusive time limits."
+      ],
+      "practiceChecks": [
+        "Find the smallest number of books to transfer between boxes.",
+        "Recover a subtotal without assigning invented individual counts."
+      ],
+      "coverage": "Arithmetic mean as equal sharing, frequencies, totals, bounds and interpretation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Give every observation equal weight. Recover totals exactly only when the reported mean is exact."
+    },
+    {
+      "unit": "unit:foundation-primary-mean-change@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-mean@1",
+      "objective": "learning-objective:foundation-primary-mean-change@1",
+      "concept": "concept:foundation-primary-mean-change@1",
+      "course": "course:foundation-primary-mean-change@1",
+      "draftReceipts": [
+        "6824278e313836a6460350778265f0f558e20871abb2a611a386039e0c48cd26",
+        "3df7aa69b619dd76bda9deab8000a07ea60fa54c6d885e0a4bf65b0f133dc263"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-mean-change.json",
+      "lesson": "math-primary-mean-change-lesson.json",
+      "guide": "math-primary-mean-change-guide.md",
+      "checkpoint": "authoring/377.txt + 376.txt + mean-change-comparisons.txt + mean-change-groups.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "unorderedPairs": 66,
+        "validPairs": 2,
+        "clubSplits": 5,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared the change in the sum with the change in the number of observations. Checked all remaining score pairs, five transfers and positive group splits, de-duplicated a shared book, and reconstructed the change in the mix of walkers.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recomputed group totals and all positive club splits, player transfers, and 66 possible unordered pairs of remaining scores.",
+        "Checked an overlapping book and a reversal of the pooled average when the group weights change."
+      ],
+      "practiceChecks": [
+        "Remove a reading below the old mean.",
+        "Distinguish one reading from no readings."
+      ],
+      "coverage": "Adding or removing observations, scaling values, pooling and interpreting group means.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact averages with each individual counted once. Overlap must be identified before pooling."
+    },
+    {
+      "unit": "unit:foundation-primary-median@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-mean-change@1",
+      "objective": "learning-objective:foundation-primary-median@1",
+      "concept": "concept:foundation-primary-median@1",
+      "course": "course:foundation-primary-median@1",
+      "draftReceipts": [
+        "94846aab419e214f5fcd2453206a5a347d33ad24a32e6fdaeca40d8503286c19"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-median.json",
+      "lesson": "math-primary-median-lesson.json",
+      "guide": "math-primary-median-guide.md",
+      "checkpoint": "authoring/median-order.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "middleTriples": 1000,
+        "pathSamples": 121,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked sorted multisets, both middle places, ties and subgroup counterexamples. Exhausted the central travel-time interval and checked a distance minimum by the two outer-pair bounds and a grid.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed all ordered lists retaining repeated values. Checked all 16 extra scores and the two group counterexamples.",
+        "Checked 1000 central interval triples and the unbroken path argument by pairing outer homes. A grid provided a separate numerical check."
+      ],
+      "practiceChecks": [
+        "Compare a median with the midpoint of the extremes.",
+        "Reverse the order without changing the median."
+      ],
+      "coverage": "Median, positions, ties, grouped data and numerical interpretation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "An even count uses the mean of the middle pair. Distance example assumes a single straight path."
     }
   ],
-  "activeReason": "Uses a different representation where the relationship to the whole matters more than time order.",
+  "activeReason": "Separate the questions of order, frequency and spread for the same data.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8575,22 +9092,27 @@
     "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c",
     "unit:foundation-primary-bar-scale@1": "aee080c0c2171cb7deb4a200674be86a4d30d0f2622c07515e02b1912dd56c56",
     "unit:foundation-primary-line-graph@1": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606",
-    "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096"
+    "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096",
+    "unit:foundation-primary-strip-chart@1": "94e292dbe313f6c7df7552497bdbe2edc6a2a5aa7923a9e6098ada3df90f6191",
+    "unit:foundation-primary-dot-plot@1": "97f3cf34edae5f0d4954312edda3478f00a1dcf30989d243a455adde3b2a897e",
+    "unit:foundation-primary-mean@1": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b",
+    "unit:foundation-primary-mean-change@1": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d",
+    "unit:foundation-primary-median@1": "574b452f94790114f525477f57886d57e0cd66c0a4c05a14cdb2658d8aa6d53a",
+    "unit:foundation-primary-mode-range@1": "cc38a5c4586f9945c4d190bb0d708aa70d9afd83b3a7e6fce9425991aa860162"
   },
-  "pendingAfter": "Compare relative sizes with percentage strips and identify when equal lengths represent different counts.",
+  "pendingAfter": "Evaluate claims, sample coverage, graph choice, and uncertainty using summaries and counts.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-pie-chart@1",
+    "unit": "unit:foundation-primary-mode-range@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-line-graph@1",
-    "objective": "learning-objective:foundation-primary-pie-chart@1",
-    "concept": "concept:foundation-primary-pie-chart@1",
-    "course": "course:foundation-primary-pie-chart@1",
+    "prerequisite": "concept:foundation-primary-median@1",
+    "objective": "learning-objective:foundation-primary-mode-range@1",
+    "concept": "concept:foundation-primary-mode-range@1",
+    "course": "course:foundation-primary-mode-range@1",
     "draftReceipts": [
-      "04250c53bae838b10df5b80761129a75ef741da321a3668a14996878aeaa5214",
-      "9adda7a44a812ffb372711a3963896ab463197426e09f8cc9e6d3705c1a5348e"
+      "7a7d37a9b361f3c2c88a233ef223b1cb7cf23aff6099518f9049eda820afc139"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8598,14 +9120,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 7,
         "introductory": 2,
-        "standard": 3
+        "standard": 2
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 4,
+        "numeric": 3,
         "proof": 4
       }
     },
@@ -8613,10 +9135,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-pie-chart.json",
-    "lesson": "math-primary-pie-chart-lesson.json",
-    "guide": "math-primary-pie-chart-guide.md",
-    "checkpoint": "authoring/369.txt + 368.txt + pie-chart-comparisons.txt + pie-chart-angles.txt",
+    "sourcePacket": "foundation-primary-mode-range.json",
+    "lesson": "math-primary-mode-range-lesson.json",
+    "guide": "math-primary-mode-range-guide.md",
+    "checkpoint": "authoring/mode-range-spread.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8624,19 +9146,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 105,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "possibleSplits": 16,
-      "companionChecks": {
-        "localFile": "pie-chart-graph-reading-companion-check-v1.json",
-        "sha256": "db0cb2af5d3bb328e8569eb9d39f977e9891a1f921434b93a7278a2969f7a67c",
-        "trials": 36,
-        "documents": [
-          "pie-chart-companion.html",
-          "graph-reading-companion.html"
-        ],
-        "outsideQuestionCounts": true
-      },
+      "scorePairs": 224,
+      "uniquePairs": 1,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8645,7 +9158,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked sectors, combined shares, rounding and exact vote increments. Verified two separate local chart companions across three browsers and six display settings each. No extra problem count.",
+    "review": "Recounted modal categories, ties, interval totals, and the pooled mode. Tested each possible removal from the strips and solved the endpoint problem using the sum and range.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

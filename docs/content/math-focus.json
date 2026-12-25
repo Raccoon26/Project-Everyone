@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-calendar@1",
+  "activeUnit": "unit:foundation-primary-pie-chart@1",
   "activePhase": "primary",
-  "nextObjective": "Use a calendar to count days, dates and weekdays across months and years.",
+  "nextObjective": "Interpret and construct circle sectors representing fractions of a single total.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7952,9 +7952,525 @@
         "recovery"
       ],
       "scopeNote": "One local time scale with no time-zone or daylight saving changes during any interval."
+    },
+    {
+      "unit": "unit:foundation-primary-calendar@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-elapsed@1",
+      "objective": "learning-objective:foundation-primary-calendar@1",
+      "concept": "concept:foundation-primary-calendar@1",
+      "course": "course:foundation-primary-calendar@1",
+      "draftReceipts": [
+        "be9f8ee6dbd4bc855bbcbfb2b3f670764169d60fec115e792b44a2b7e190818d",
+        "979659f291f6d7d3f0427bd900d780b6d1b06723e82fdfdf56d3478c991d3e43"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-calendar.json",
+      "lesson": "math-primary-calendar-lesson.json",
+      "guide": "math-primary-calendar-guide.md",
+      "checkpoint": "authoring/357.txt + 356.txt + calendar-comparisons.txt + calendar-days.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "calendarYears": 400,
+        "leaps": 97,
+        "longMonths": 2800,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Matched the Gregorian rule against 400 calendar years, enumerated Friday patterns, checked date boundaries across a new year and avoided double-counting closed days.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the leap rule over 400 years and checked weekday patterns in all 2800 long months.",
+        "Compared closed date ranges, whole weeks and intervals spanning two calendar years."
+      ],
+      "practiceChecks": [
+        "Move down columns of a calendar.",
+        "Check a century exception and a multiple of four hundred."
+      ],
+      "coverage": "Month lengths, leap years, weekday cycles, intervals and closures.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Gregorian calendar. Include the first date only when the instructions specify counting it."
+    },
+    {
+      "unit": "unit:foundation-primary-tally@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-calendar@1",
+      "objective": "learning-objective:foundation-primary-tally@1",
+      "concept": "concept:foundation-primary-tally@1",
+      "course": "course:foundation-primary-tally@1",
+      "draftReceipts": [
+        "cbb78a02477e5318c06e35e5ed10fd27300eecb63cadce51c5c9d72b08cb1d12",
+        "c3e2f1011cb3e48bfa98dc8110d33e292eaca03beafeb33cc5123b28a293bfe8"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-tally.json",
+      "lesson": "math-primary-tally-lesson.json",
+      "guide": "math-primary-tally-guide.md",
+      "checkpoint": "authoring/359.txt + 358.txt + tally-comparisons.txt + tally-categories.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "surveyCases": 10,
+        "groupedLists": 2430,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked categories, boundaries, tally conventions and missing responses. Compared distinct multi-choice counts and all possible grouped records to test what details are recoverable.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Counted all 2430 daily lists that fit the grouped table and compared the number of days with the exact count.",
+        "Checked all ten possible participation profiles and verified coverage at each class boundary."
+      ],
+      "practiceChecks": [
+        "Check a frequency table against the original cards.",
+        "Count votes separately from respondents."
+      ],
+      "coverage": "Tally marks, categories, frequencies, missing data and grouped observations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Count a response of zero as observed and keep it distinct from an unanswered question.",
+      "retainedPractice": {
+        "ids": ["question:tri-tally-bundles@1"],
+        "sourceObjectives": ["question:tri-picture-five-skip@1"],
+        "localeViews": 9,
+        "gradingChecks": 6,
+        "records": 13,
+        "partOfRecordsAdded": true,
+        "reason": "Earlier counting work already includes the diagonal fifth mark. Multiplying several tally groups adds practice. Exclude this item from unique counts and retain all evidence."
+      }
+    },
+    {
+      "unit": "unit:foundation-primary-two-way@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-tally@1",
+      "objective": "learning-objective:foundation-primary-two-way@1",
+      "concept": "concept:foundation-primary-two-way@1",
+      "course": "course:foundation-primary-two-way@1",
+      "draftReceipts": [
+        "fb642c2abdaf56afaeb28fa254217f356463323e3d48d94cf1a1f63d573876d0",
+        "dc75e0b0cfd5065769e7c8fd733fae4e795461da0a826ff8bd278e5fedf4323f"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-two-way.json",
+      "lesson": "math-primary-two-way-lesson.json",
+      "guide": "math-primary-two-way-guide.md",
+      "checkpoint": "authoring/361.txt + 360.txt + two-way-comparisons.txt + two-way-cells.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "possibleBadgeTables": 5,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared row and column totals in both directions. Enumerated compatible tables, checked the effect of moving between categories and verified a reversal between subgroup and overall success rates.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Rebuilt tables from individual counts and tested possible distributions at fixed totals.",
+        "Recomputed success rates with equal overall attempts and unequal numbers at each distance."
+      ],
+      "practiceChecks": [
+        "Count the union of location and color without overlaps.",
+        "Recalculate a fraction after moving pots between locations."
+      ],
+      "coverage": "Two-way classification, subgroups, changing membership and comparisons with different denominators.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Compare counts and rates separately. Totals alone may not identify an individual cell."
+    },
+    {
+      "unit": "unit:foundation-primary-picture-scale@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-two-way@1",
+      "objective": "learning-objective:foundation-primary-picture-scale@1",
+      "concept": "concept:foundation-primary-picture-scale@1",
+      "course": "course:foundation-primary-picture-scale@1",
+      "draftReceipts": [
+        "f338c1f6821aed75072405e199e2e0cf366b1f6e4f8db5fcd9271b9459a686b6",
+        "dd1ca6f17ab301de75bbaea3752cbf8026cffda0201dc4733ad6fb45300efa06"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-picture-scale.json",
+      "lesson": "math-primary-picture-scale-lesson.json",
+      "guide": "math-primary-picture-scale-guide.md",
+      "checkpoint": "authoring/363.txt + 362.txt + picture-scale-comparisons.txt + picture-scale-keys.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 72,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "keyTrials": 1000,
+        "roundingPairs": 100,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked common keys, halved symbols, missing keys, area-based encoding and the range of original counts after rounding. An earlier tally exercise was reclassified as retained practice.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested possible integer keys and recording space. Compared 100 rounded count pairs.",
+        "Checked a percentage against 1000 possible common key values and compared area with side length."
+      ],
+      "practiceChecks": [
+        "Combine full and half symbols from two rows.",
+        "Show a leftover count with an explicit quarter symbol."
+      ],
+      "coverage": "Pictograms with scaled keys, grouping, partial symbols, comparisons and information loss.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use only the specified key. Scaling by area is valid when the key explicitly defines that convention."
+    },
+    {
+      "unit": "unit:foundation-primary-bar-scale@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-picture-scale@1",
+      "objective": "learning-objective:foundation-primary-bar-scale@1",
+      "concept": "concept:foundation-primary-bar-scale@1",
+      "course": "course:foundation-primary-bar-scale@1",
+      "draftReceipts": [
+        "7c45f8ad3f106454d2bc43dcb36282f19b41bcb59a69076785a45597eb20a1d6",
+        "5ba79d4ee2a641348aa751095b419a30b8f6be2471f9a402e269d9c4bc080019"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-bar-scale.json",
+      "lesson": "math-primary-bar-scale-lesson.json",
+      "guide": "math-primary-bar-scale-guide.md",
+      "checkpoint": "authoring/365.txt + 364.txt + bar-scale-comparisons.txt + bar-scale-bars.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "feasibleBusTrials": 20,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed horizontal and vertical scales, checked stacked and paired counts, tested peak seating needs and feasible bus assignments, and repaired a graph with inconsistent intervals.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked ordered lengths, separate axes, comparisons and changes in bar totals.",
+        "Compared minimum loading across feasible route assignments, assessed differences between rates and counts, and interpreted missing baselines."
+      ],
+      "practiceChecks": [
+        "Find the total from three bars.",
+        "Change two bars without changing the total."
+      ],
+      "coverage": "Reading bar graphs and spotting misleading scale choices.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use the axis and its unit. Equal intervals are necessary for direct comparison, and comparisons by length require a common zero."
+    },
+    {
+      "unit": "unit:foundation-primary-line-graph@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-bar-scale@1",
+      "objective": "learning-objective:foundation-primary-line-graph@1",
+      "concept": "concept:foundation-primary-line-graph@1",
+      "course": "course:foundation-primary-line-graph@1",
+      "draftReceipts": [
+        "e32f68dae5add84b2344e5165a06571d6a2375b2fbb1b4fd4f3d086b5ab9e8b6",
+        "e412ff18b2fe18c5b0f1e092f1b3a0994bc5dc30dee015aec0efbe5e1d978567"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-line-graph.json",
+      "lesson": "math-primary-line-graph-lesson.json",
+      "guide": "math-primary-line-graph-guide.md",
+      "checkpoint": "authoring/367.txt + 366.txt + line-graph-comparisons.txt + line-graph-points.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "loanAndReturnTrials": 352,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Rebuilt points, time steps and successive changes. Tested switch conditions at equality, bounded a forecast and distinguished an estimate on the segment from a measured value.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed readings, cumulative changes and differences over unequal intervals.",
+        "Compared observed and estimated values and checked a projection against capacity."
+      ],
+      "practiceChecks": [
+        "Check what is hidden by a comparison of endpoints.",
+        "Estimate the measurement halfway between observations."
+      ],
+      "coverage": "Time series, limits of joining points, and interpretation of accumulated amounts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Joined observations do not establish what happened at unmeasured times or beyond the last point."
     }
   ],
-  "activeReason": "Move from durations within a day to intervals whose lengths depend on the start date.",
+  "activeReason": "Uses a different representation where the relationship to the whole matters more than time order.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8053,22 +8569,28 @@
     "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a",
     "unit:foundation-primary-clock@1": "6efb8a8148799f16ce6cc7608a88b6f0a1a5c813d37a49777b80e896b1682f82",
     "unit:foundation-primary-elapsed@1": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446",
-    "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28"
+    "unit:foundation-primary-calendar@1": "a6afd1931b65cca1a1ebc96cc11ce30d30d3cb857bb91db246ad8db355e70e28",
+    "unit:foundation-primary-tally@1": "6b4ba67caf9804e7fdecebece22ce020291635cb934219f753fec993bf91d6f4",
+    "unit:foundation-primary-two-way@1": "5f8f4c8c26cdac8ce5176efda2062e9d7a80ab398bebf82e1ae91f91c3b61144",
+    "unit:foundation-primary-picture-scale@1": "99fdf8efd7210edbc18ca01dc169efcd18e2e0e77cb6ade391a4e9cc64c6137c",
+    "unit:foundation-primary-bar-scale@1": "aee080c0c2171cb7deb4a200674be86a4d30d0f2622c07515e02b1912dd56c56",
+    "unit:foundation-primary-line-graph@1": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606",
+    "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096"
   },
-  "pendingAfter": "Organize a collection into categories and count observations with a tally and frequency table.",
+  "pendingAfter": "Compare relative sizes with percentage strips and identify when equal lengths represent different counts.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-calendar@1",
+    "unit": "unit:foundation-primary-pie-chart@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-elapsed@1",
-    "objective": "learning-objective:foundation-primary-calendar@1",
-    "concept": "concept:foundation-primary-calendar@1",
-    "course": "course:foundation-primary-calendar@1",
+    "prerequisite": "concept:foundation-primary-line-graph@1",
+    "objective": "learning-objective:foundation-primary-pie-chart@1",
+    "concept": "concept:foundation-primary-pie-chart@1",
+    "course": "course:foundation-primary-pie-chart@1",
     "draftReceipts": [
-      "be9f8ee6dbd4bc855bbcbfb2b3f670764169d60fec115e792b44a2b7e190818d",
-      "979659f291f6d7d3f0427bd900d780b6d1b06723e82fdfdf56d3478c991d3e43"
+      "04250c53bae838b10df5b80761129a75ef741da321a3668a14996878aeaa5214",
+      "9adda7a44a812ffb372711a3963896ab463197426e09f8cc9e6d3705c1a5348e"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8077,8 +8599,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 6,
-        "introductory": 1,
-        "standard": 4
+        "introductory": 2,
+        "standard": 3
       },
       "type": {
         "choice": 2,
@@ -8091,10 +8613,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-calendar.json",
-    "lesson": "math-primary-calendar-lesson.json",
-    "guide": "math-primary-calendar-guide.md",
-    "checkpoint": "authoring/357.txt + 356.txt + calendar-comparisons.txt + calendar-days.txt",
+    "sourcePacket": "foundation-primary-pie-chart.json",
+    "lesson": "math-primary-pie-chart-lesson.json",
+    "guide": "math-primary-pie-chart-guide.md",
+    "checkpoint": "authoring/369.txt + 368.txt + pie-chart-comparisons.txt + pie-chart-angles.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8104,9 +8626,17 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "calendarYears": 400,
-      "leaps": 97,
-      "longMonths": 2800,
+      "possibleSplits": 16,
+      "companionChecks": {
+        "localFile": "pie-chart-graph-reading-companion-check-v1.json",
+        "sha256": "db0cb2af5d3bb328e8569eb9d39f977e9891a1f921434b93a7278a2969f7a67c",
+        "trials": 36,
+        "documents": [
+          "pie-chart-companion.html",
+          "graph-reading-companion.html"
+        ],
+        "outsideQuestionCounts": true
+      },
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8115,7 +8645,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Matched the Gregorian rule against 400 calendar years, enumerated Friday patterns, checked date boundaries across a new year and avoided double-counting closed days.",
+    "review": "Checked sectors, combined shares, rounding and exact vote increments. Verified two separate local chart companions across three browsers and six display settings each. No extra problem count.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

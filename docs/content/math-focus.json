@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-equal-outcomes@1",
+  "activeUnit": "unit:foundation-primary-trial-frequency@1",
   "activePhase": "primary",
-  "nextObjective": "Use fractions of equally likely outcomes to express probability and compare rules.",
+  "nextObjective": "Compute observed relative frequency and use it to estimate future counts with limits.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9239,9 +9239,92 @@
         "recovery"
       ],
       "scopeNote": "Card counts support likelihood comparisons when the individual cards are equally likely."
+    },
+    {
+      "unit": "unit:foundation-primary-equal-outcomes@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-chance-words@1",
+      "objective": "learning-objective:foundation-primary-equal-outcomes@1",
+      "concept": "concept:foundation-primary-equal-outcomes@1",
+      "course": "course:foundation-primary-equal-outcomes@1",
+      "draftReceipts": [
+        "3af6fccb07eb9ad207a547437b5593310a39c09bce88e0ff3c8b2b4fe799dd0c"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-equal-outcomes.json",
+      "lesson": "math-primary-equal-outcomes-lesson.json",
+      "guide": "math-primary-equal-outcomes-guide.md",
+      "checkpoint": "authoring/equal-outcomes-counts.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedDiePairs": 36,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified equal-outcome assumptions, angle weights, reduced fractions, overlapping events, exact feasible ticket counts, all pairs of colored dice, the two envelope rules and a fair spinner with ties.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recounted all ordered pairs of red and blue dice and checked winning-ticket totals using whole numbers.",
+        "Checked denominators after removal, overlap in qualifying tickets, spinner angles, tie sections and the two envelope rules."
+      ],
+      "practiceChecks": [
+        "Find an even sun section in a table.",
+        "Compare one spin and a rule that keeps only even sections."
+      ],
+      "coverage": "Numerical chance with equally likely outcomes, complements, common denominators, overlapping conditions and fairness.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Count each distinct outcome once. The denominator must match the selection process."
     }
   ],
-  "activeReason": "Build numerical reasoning on qualitative distinctions between certain, possible and impossible events.",
+  "activeReason": "Compare actual trials with the preceding equal-chance model without promising exact short-run balance.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9355,36 +9438,37 @@
     "unit:foundation-primary-mode-range@1": "cc38a5c4586f9945c4d190bb0d708aa70d9afd83b3a7e6fce9425991aa860162",
     "unit:foundation-primary-data-decisions@1": "b5ddaf98a0765ab960ebea729457ed028f3ce618b778fe9cb324ab97b52fb24c",
     "unit:foundation-primary-chance-words@1": "7da98a92b286c245d6adb64ed63567f08d650c34b24fc9d4b6ddaac86723bf91",
-    "unit:foundation-primary-equal-outcomes@1": "f8ee50af97d76737444a767d5436356707a189455c66b75c6019f024c9aec21c"
+    "unit:foundation-primary-equal-outcomes@1": "f8ee50af97d76737444a767d5436356707a189455c66b75c6019f024c9aec21c",
+    "unit:foundation-primary-trial-frequency@1": "8cf59d0a5cbab00fb169f0fffb6e384f7ebe4d229f9ec1a2d0d028556696405c"
   },
-  "pendingAfter": "Contrast observed frequency with theoretical probability and communicate uncertainty.",
+  "pendingAfter": "Organize systematic lists of possible pairs and compare different counting rules before solving multi-step problems.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-equal-outcomes@1",
+    "unit": "unit:foundation-primary-trial-frequency@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-chance-words@1",
-    "objective": "learning-objective:foundation-primary-equal-outcomes@1",
-    "concept": "concept:foundation-primary-equal-outcomes@1",
-    "course": "course:foundation-primary-equal-outcomes@1",
+    "prerequisite": "concept:foundation-primary-equal-outcomes@1",
+    "objective": "learning-objective:foundation-primary-trial-frequency@1",
+    "concept": "concept:foundation-primary-trial-frequency@1",
+    "course": "course:foundation-primary-trial-frequency@1",
     "draftReceipts": [
-      "3af6fccb07eb9ad207a547437b5593310a39c09bce88e0ff3c8b2b4fe799dd0c"
+      "87e45b1bdd51249e819b2a7338a9f46a019855f686d5c0e3935dae834facf504"
     ],
-    "recordsAdded": 174,
-    "newDrafts": 11,
+    "recordsAdded": 161,
+    "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 1,
         "standard": 4
       },
       "type": {
         "choice": 3,
         "multiple": 1,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -9392,20 +9476,23 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-equal-outcomes.json",
-    "lesson": "math-primary-equal-outcomes-lesson.json",
-    "guide": "math-primary-equal-outcomes-guide.md",
-    "checkpoint": "authoring/equal-outcomes-counts.txt",
+    "sourcePacket": "foundation-primary-trial-frequency.json",
+    "lesson": "math-primary-trial-frequency-lesson.json",
+    "guide": "math-primary-trial-frequency-guide-v2.md",
+    "checkpoint": "authoring/trial-frequency-records.txt",
     "evidence": {
-      "independentRecount": 11,
+      "independentRecount": 10,
       "manualItems": 4,
-      "objectiveItems": 7,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 11,
-      "localeViews": 99,
-      "responseChecks": 111,
+      "distinctRendered": 10,
+      "localeViews": 90,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderedDiePairs": 36,
+      "sixTossSequences": 64,
+      "extraHeadCounts": 11,
+      "verifiedHeadCounts": [2, 3, 3, 5, 5],
+      "guideV2Digest": "93492d2419eab494b5090912a398a541c19e1d2faa813275d48fad4199879430",
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9414,7 +9501,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified equal-outcome assumptions, angle weights, reduced fractions, overlapping events, exact feasible ticket counts, all pairs of colored dice, the two envelope rules and a fair spinner with ties.",
+    "review": "Corrected the fourth-toss running total in the supplementary table from two to three. Use guide v2 only. Reconstructed all cumulative fractions from the three original language sequences. Tested the trial versus round denominator, independent tosses, estimates and selection bias.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

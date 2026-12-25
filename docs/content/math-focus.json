@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-triangle-angles@1",
+  "activeUnit": "unit:foundation-primary-half-turn@1",
   "activePhase": "primary",
-  "nextObjective": "Connect the interior angle sum with classification, equal base angles and adjacent exterior angles.",
+  "nextObjective": "Compare a half turn with a reflection. Recover the center from matching points, check paired vertices and preserve direction changes.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5224,9 +5224,349 @@
         "recovery"
       ],
       "scopeNote": "Positive lengths, plane triangles with nonzero area. At least two equal sides qualify as isosceles."
+    },
+    {
+      "unit": "unit:foundation-primary-triangle-angles@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-triangle-sides@1",
+      "objective": "learning-objective:foundation-primary-triangle-angles@1",
+      "concept": "concept:foundation-primary-triangle-angles@1",
+      "course": "course:foundation-primary-triangle-angles@1",
+      "draftReceipts": [
+        "bdc7a7f5ed0536b6389060f158b0284369a66e3ced75ca7563dbfaa4d823ecaf",
+        "c06c594ddf7a91c6733795b8e023702f188569cb408586cd369f8955d45c4f3f"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-triangle-angles.json",
+      "lesson": "math-primary-triangle-angles-lesson.json",
+      "guide": "math-primary-triangle-angles-guide.md",
+      "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedAngleTriples": 15931,
+        "minimumAcute": 2,
+        "largestMinimum": 60,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified angle sums and exact endpoints over 15,931 positive integer triples. Distinguished interior from exterior angles. Cross-unit review removed two earlier polygon variants from distinct counts without deleting drafts.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified exact positive integer angle triples including limits, isosceles cases and the non-integer argument for the minimum number of acute angles.",
+        "Read interior versus exterior ray names across all three explanations and matched diagram text with the parallel line."
+      ],
+      "practiceChecks": [
+        "Classify a triangle whose largest angle is one degree past a right angle.",
+        "Bisect the unknown third angle after subtracting both known angles."
+      ],
+      "coverage": "Classify by angles, use equal base angles, identify a missing constraint and justify a largest possible minimum.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Flat triangles of positive area. Physical rearrangement motivates reasoning with parallel lines."
+    },
+    {
+      "unit": "unit:foundation-primary-quadrilaterals@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-triangle-angles@1",
+      "objective": "learning-objective:foundation-primary-quadrilaterals@1",
+      "concept": "concept:foundation-primary-quadrilaterals@1",
+      "course": "course:foundation-primary-quadrilaterals@1",
+      "draftReceipts": [
+        "311d7ec988b5ddb79d61479436576037b1de8b29dcc195c93463e2388523262f",
+        "b525fa09940d741987549594c2011de525c804eda3e43b37753b1991d77a0fa5"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-quadrilaterals.json",
+      "lesson": "math-primary-quadrilaterals-lesson.json",
+      "guide": "math-primary-quadrilaterals-guide.md",
+      "checkpoint": "authoring/295.txt + 294a.txt + quadrilaterals-reason.txt + quadrilaterals-sides.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "anglePartitions": 236215,
+        "sidePairs": 10000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified opposite pairs and the inclusive trapezoid convention on a grid. Reconstructed corner measures across a diagonal. Compared class membership with card counts and restored the explicit length in the English trim calculation.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the sum of interior angles across 236,215 decompositions at five-degree intervals, in addition to the general argument.",
+        "Checked opposite edges on grids, class intersections, reconstructed dimensions and all distractors."
+      ],
+      "practiceChecks": [
+        "Recover angles of a tilted frame.",
+        "Use three right angles and two unequal side lengths to identify a rectangle."
+      ],
+      "coverage": "Opposite sides, inclusive trapezoids, parallelograms, rectangles, rhombuses, squares, corner measures and overlapping classifications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ordinary convex plane quadrilaterals. State the inclusive convention explicitly and separate one verified pair from exactly one pair."
+    },
+    {
+      "unit": "unit:foundation-primary-quad-diagonals@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-quadrilaterals@1",
+      "objective": "learning-objective:foundation-primary-quad-diagonals@1",
+      "concept": "concept:foundation-primary-quad-diagonals@1",
+      "course": "course:foundation-primary-quad-diagonals@1",
+      "draftReceipts": [
+        "733ea3f7f081a635e880d1dd312e32dda9fc34227e865ced66091d7c5cbc722d",
+        "4c3b656aaeec1db6e0c0b93016fe01f290c17de864d1411eb90cd8f8f94021f6"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-quad-diagonals.json",
+      "lesson": "math-primary-quad-diagonals-lesson.json",
+      "guide": "math-primary-quad-diagonals-guide.md",
+      "checkpoint": "authoring/297.txt + 296.txt + quad-diagonals-reason.txt + quad-diagonals-strip.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "openingAngles": 179,
+        "foldPairs": 196,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked equal diagonals about a common midpoint at 179 angles and tested two reflection axes in 196 length pairs. Distinguished bisection from length equality, perpendicularity and the absence of diagram marks.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked midpoint repairs in two directions, counterexample rows, ruler offsets and how a mark moves on a square.",
+        "Checked the opening of equal strips through 179 angles and two-fold reflection of 196 rhombus models. Both converse arguments are manual."
+      ],
+      "practiceChecks": [
+        "Move one end while holding the other three fixed.",
+        "Measure the perimeter of a triangle made with the center of a rectangle."
+      ],
+      "coverage": "Diagonal marks, bisection, crossing angles, constructed rhombuses, rectangle converse, lengths and reversal of folds.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Convex shapes and internal crossings only. Rotation is a hands-on observation, with formal transformations to follow."
+    },
+    {
+      "unit": "unit:foundation-primary-line-symmetry@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-quad-diagonals@1",
+      "objective": "learning-objective:foundation-primary-line-symmetry@1",
+      "concept": "concept:foundation-primary-line-symmetry@1",
+      "course": "course:foundation-primary-line-symmetry@1",
+      "draftReceipts": [
+        "e70606cfe90c755d1b19b0cd066e4bfc96a8a9d8515b2d14e15258efebc9a524",
+        "f97c8942f37d1dfe817ed9e9b1d6b67f05208387518583c6a9c64e5d14183124"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-line-symmetry.json",
+      "lesson": "math-primary-line-symmetry-lesson.json",
+      "guide": "math-primary-line-symmetry-guide.md",
+      "checkpoint": "authoring/299.txt + 298.txt + line-symmetry-reason.txt + line-symmetry-reflection.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pathPairs": 5112,
+        "equilateralAxes": 3,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Confirmed the unique missing grid position, fixed points, hole sizes, decorations and direction after a diagonal fold. Compared path lengths in 5,112 configurations and used a general triangle argument for uniqueness.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested the equilateral triangle axes, a decorated rectangle, dots on the fold, and diagonal reflection of both endpoints.",
+        "Verified the unique missing point, unequal hole boundaries and a shortest-path argument using reflection and strict triangle inequality."
+      ],
+      "practiceChecks": [
+        "Rotate the drawing with the fold and find each perpendicular distance.",
+        "Unfold a hole away from both creases."
+      ],
+      "coverage": "Axis, fixed points, perpendicularity, missing parts, outlines versus details, reflection in applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Plane figures with markings as specified. Equal areas alone do not justify symmetry."
     }
   ],
-  "activeReason": "Build on triangles defined by sides, neighboring angles on a line, and polygon diagonals.",
+  "activeReason": "A pair across a line determines a midpoint. Under a half turn every pair must share one midpoint.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5293,22 +5633,26 @@
     "unit:foundation-primary-perpendicular-parallel@1": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98",
     "unit:foundation-primary-polygons@1": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab",
     "unit:foundation-primary-triangle-sides@1": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa",
-    "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d"
+    "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d",
+    "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2",
+    "unit:foundation-primary-quad-diagonals@1": "36f2316f3ff3925e55124dfcada4f277feb54894692e53d35227c8d84635dccd",
+    "unit:foundation-primary-line-symmetry@1": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4",
+    "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d"
   },
-  "pendingAfter": "Use triangles to explain quadrilateral angles and classify four-sided shapes.",
+  "pendingAfter": "Investigate rotations smaller than a full turn, the smallest angle of symmetry and repetition in designs.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-triangle-angles@1",
+    "unit": "unit:foundation-primary-half-turn@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-triangle-sides@1",
-    "objective": "learning-objective:foundation-primary-triangle-angles@1",
-    "concept": "concept:foundation-primary-triangle-angles@1",
-    "course": "course:foundation-primary-triangle-angles@1",
+    "prerequisite": "concept:foundation-primary-line-symmetry@1",
+    "objective": "learning-objective:foundation-primary-half-turn@1",
+    "concept": "concept:foundation-primary-half-turn@1",
+    "course": "course:foundation-primary-half-turn@1",
     "draftReceipts": [
-      "bdc7a7f5ed0536b6389060f158b0284369a66e3ced75ca7563dbfaa4d823ecaf",
-      "c06c594ddf7a91c6733795b8e023702f188569cb408586cd369f8955d45c4f3f"
+      "10810742faf10a3786c428ee44f5fafaca66d503ad05966b883edaf334b164fd",
+      "4fa3af045b95265aeffb8df8cbaef2988e89ac81ced90098ff339337a0c820b5"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5316,14 +5660,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
+        "advanced": 5,
+        "introductory": 1,
         "standard": 5
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -5331,10 +5675,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-triangle-angles.json",
-    "lesson": "math-primary-triangle-angles-lesson.json",
-    "guide": "math-primary-triangle-angles-guide.md",
-    "checkpoint": "authoring/293.txt + 292.txt + triangle-angles-bases.txt + triangle-angles-interior.txt",
+    "sourcePacket": "foundation-primary-half-turn.json",
+    "lesson": "math-primary-half-turn-lesson.json",
+    "guide": "math-primary-half-turn-guide.md",
+    "checkpoint": "authoring/301.txt + 300.txt + half-turn-arguments.txt + half-turn-positions.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5342,11 +5686,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 111,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderedAngleTriples": 15931,
-      "minimumAcute": 2,
-      "largestMinimum": 60,
+      "startingPositions": 440,
+      "orientationTests": 200,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5355,7 +5698,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified angle sums and exact endpoints over 15,931 positive integer triples. Distinguished interior from exterior angles. Cross-unit review removed two earlier polygon variants from distinct counts without deleting drafts.",
+    "review": "Verified corner fill patterns by decoding the Korean description into four positions. Checked every allowed swap, directions and order of turns. Distinguished a shared midpoint from equal lengths.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

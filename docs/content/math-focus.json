@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-rate-stories@1",
+  "activeUnit": "unit:foundation-primary-cost-plans@1",
   "activePhase": "primary",
-  "nextObjective": "Explain rates with units and check which time intervals and quantities belong in each calculation.",
+  "nextObjective": "Compare plans with group costs, marginal charges, eligibility and individual payment constraints.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9743,9 +9743,91 @@
         "recovery"
       ],
       "scopeNote": "Some operations discard information. Check if several inputs could produce the same record."
+    },
+    {
+      "unit": "unit:foundation-primary-rate-stories@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-work-back@1",
+      "objective": "learning-objective:foundation-primary-rate-stories@1",
+      "concept": "concept:foundation-primary-rate-stories@1",
+      "course": "course:foundation-primary-rate-stories@1",
+      "draftReceipts": [
+        "2f4ac09ded939f59dcb49c28281dc5f68749f113c4a468c28ae31df335f66e78"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-rate-stories.json",
+      "lesson": "math-primary-rate-stories-lesson.json",
+      "guide": "math-primary-rate-stories-guide.md",
+      "checkpoint": "authoring/rate-stories-intervals-units.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "inflowSequences": 2,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed rates by device and interval, distance over total time, depth changes and travel of both ends of a train. Checked contrasting inflows that produce the same readings. Harmonized explicit km/h notation in all three languages before intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified compound units, non-overlapping processing times and round-trip speed using total distance and time.",
+        "Tested distinct flow sequences against the same readings and harmonized explicit speed units across three languages."
+      ],
+      "practiceChecks": [
+        "Compare the time to a common finish line.",
+        "Distinguish moving time from total time after a pause."
+      ],
+      "coverage": "Unit rates, reciprocal units, active intervals, averages, change in rate and limits of sampled totals.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Constant speed and idealized timing are explicit assumptions. A measured average does not imply constant flow."
     }
   ],
-  "activeReason": "Extend recovering quantities to situations with rates, steady intervals and changing conditions.",
+  "activeReason": "Use rate reasoning to decide which charges recur, which apply once and which combinations are possible.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9865,21 +9947,22 @@
     "unit:foundation-primary-story-model@1": "82bcd013f942496e2f41ccb9e23fd9dc9e922e850bfeed62e874e6e2d62fc1fa",
     "unit:foundation-primary-estimate-bounds@1": "9efe311d33c8e6c578a44e873d363f09499c5f778e5400a32e89a0f650619162",
     "unit:foundation-primary-work-back@1": "7fdb62a09b5ad6c91b6c8b068b25ce75bf99037817cf536816349fd395c3cbe1",
-    "unit:foundation-primary-rate-stories@1": "5c2626504bdd63fbdd0171c25932ce67d0aead7d6e1476743dd4327cfee7d484"
+    "unit:foundation-primary-rate-stories@1": "5c2626504bdd63fbdd0171c25932ce67d0aead7d6e1476743dd4327cfee7d484",
+    "unit:foundation-primary-cost-plans@1": "3bb79e51ee4a34fc498b4fc7139505ef76bb31aa65ccf7b676c79c336555e1a3"
   },
-  "pendingAfter": "Compare costs from bundle rules, individual limits and fixed charges.",
+  "pendingAfter": "Describe growth patterns by step number and distinguish a stated rule from a guess.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-rate-stories@1",
+    "unit": "unit:foundation-primary-cost-plans@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-work-back@1",
-    "objective": "learning-objective:foundation-primary-rate-stories@1",
-    "concept": "concept:foundation-primary-rate-stories@1",
-    "course": "course:foundation-primary-rate-stories@1",
+    "prerequisite": "concept:foundation-primary-rate-stories@1",
+    "objective": "learning-objective:foundation-primary-cost-plans@1",
+    "concept": "concept:foundation-primary-cost-plans@1",
+    "course": "course:foundation-primary-cost-plans@1",
     "draftReceipts": [
-      "2f4ac09ded939f59dcb49c28281dc5f68749f113c4a468c28ae31df335f66e78"
+      "f7f76865f8f0447e99002f3069d45336d4cfefbdc22e4b49ea63850f82c0e054"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -9888,12 +9971,13 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "standard": 5
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
-        "numeric": 3,
+        "numeric": 4,
         "proof": 3
       }
     },
@@ -9901,10 +9985,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-rate-stories.json",
-    "lesson": "math-primary-rate-stories-lesson.json",
-    "guide": "math-primary-rate-stories-guide.md",
-    "checkpoint": "authoring/rate-stories-intervals-units.txt",
+    "sourcePacket": "foundation-primary-cost-plans.json",
+    "lesson": "math-primary-cost-plans-lesson.json",
+    "guide": "math-primary-cost-plans-guide.md",
+    "checkpoint": "authoring/cost-plans-tickets.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -9912,9 +9996,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 102,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "inflowSequences": 2,
+      "gameSubsets": 16,
+      "paymentPlans": [2, 0, 2, 0],
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9923,7 +10008,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recomputed rates by device and interval, distance over total time, depth changes and travel of both ends of a train. Checked contrasting inflows that produce the same readings. Harmonized explicit km/h notation in all three languages before intake.",
+    "review": "Checked minimum packs, distinct print fees, cutoff eligibility and tiered charges. Enumerated all sixteen game selections and all payment partitions per souvenir choice. Tracked funds before and after refund separately from net cost.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

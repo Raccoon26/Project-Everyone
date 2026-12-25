@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-clock@1",
+  "activeUnit": "unit:foundation-primary-elapsed@1",
   "activePhase": "primary",
-  "nextObjective": "Read analog clocks and distinguish 12-hour, 24-hour and date-boundary readings.",
+  "nextObjective": "Measure elapsed durations, find a missing starting or ending time, and account for interruptions and overlaps.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -7782,9 +7782,94 @@
         "recovery"
       ],
       "scopeNote": "Mass is measured on correctly calibrated scales unless a specific error is given."
+    },
+    {
+      "unit": "unit:foundation-primary-clock@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-metric-mass@1",
+      "objective": "learning-objective:foundation-primary-clock@1",
+      "concept": "concept:foundation-primary-clock@1",
+      "course": "course:foundation-primary-clock@1",
+      "draftReceipts": [
+        "7574a6e089f09d31f962e1a90d0740f0059b3ac89943e1d6942b36409f1ee21a",
+        "3aba75e702dafc876471e7650b6a1e3cafbf8e06d03d8253757551fd7282bacf"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-clock.json",
+      "lesson": "math-primary-clock-lesson.json",
+      "guide": "math-primary-clock-guide.md",
+      "checkpoint": "authoring/353.txt + 352.txt + clock-comparisons.txt + clock-readings.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "dailyMinutes": 1440,
+        "dialPairs": 1440,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all minutes of a day for both hand positions, distinguished midnight from noon, reconstructed a rotated face and enumerated times compatible with a hidden digit.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared dial angles against digital readings for 1440 consecutive minute marks.",
+        "Enumerated possible readings with a hidden digit and checked choice keys around midnight."
+      ],
+      "practiceChecks": [
+        "Read small steps on a clock face.",
+        "Distinguish the same hand positions near noon and midnight."
+      ],
+      "coverage": "Hour, minute and second positions, rotating a diagram, 24-hour notation, partial times and date boundaries.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ordinary evenly marked clock with continuous movement of the hour hand and no time-zone changes."
     }
   ],
-  "activeReason": "After reading marked scales, relate cyclic scales to the digital notation of a time of day.",
+  "activeReason": "Read both endpoints before finding the length of a time interval.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -7881,59 +7966,60 @@
     "unit:foundation-primary-volume-units@1": "54acbba53550a977dbaccbf1a7bfa011c5e7cf1a39cd3c7edbddcb733ca2ecc8",
     "unit:foundation-primary-capacity@1": "76c32648c24c0c550a4681edc08ad3e2764b34efada5f2b796bed25ce5b7e1a5",
     "unit:foundation-primary-metric-mass@1": "fe88f8cb1c12f914b55db9caffcae620fd87df6c23bf46dd3691d1c72373f93a",
-    "unit:foundation-primary-clock@1": "6efb8a8148799f16ce6cc7608a88b6f0a1a5c813d37a49777b80e896b1682f82"
+    "unit:foundation-primary-clock@1": "6efb8a8148799f16ce6cc7608a88b6f0a1a5c813d37a49777b80e896b1682f82",
+    "unit:foundation-primary-elapsed@1": "b25b39844c5fb370a82cbf9e0b5a1c0ea17308fcf06b06864e366a22eaa13446"
   },
-  "pendingAfter": "Find elapsed time and reconstruct start or end readings.",
+  "pendingAfter": "Read calendars and count dates and complete weeks across month boundaries.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-clock@1",
+    "unit": "unit:foundation-primary-elapsed@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-metric-mass@1",
-    "objective": "learning-objective:foundation-primary-clock@1",
-    "concept": "concept:foundation-primary-clock@1",
-    "course": "course:foundation-primary-clock@1",
+    "prerequisite": "concept:foundation-primary-clock@1",
+    "objective": "learning-objective:foundation-primary-elapsed@1",
+    "concept": "concept:foundation-primary-elapsed@1",
+    "course": "course:foundation-primary-elapsed@1",
     "draftReceipts": [
-      "7574a6e089f09d31f962e1a90d0740f0059b3ac89943e1d6942b36409f1ee21a",
-      "3aba75e702dafc876471e7650b6a1e3cafbf8e06d03d8253757551fd7282bacf"
+      "cc81013b747419aff59fae5dd626d4e05ed84456d9249eb4f7227fab68b9d816",
+      "0e228e1ff4756bdcc106c351845028852d3c664ddb015984e129d9b89d81569b"
     ],
-    "recordsAdded": 171,
+    "recordsAdded": 174,
     "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 2,
-        "standard": 3
+        "advanced": 5,
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
         "numeric": 4,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-clock.json",
-    "lesson": "math-primary-clock-lesson.json",
-    "guide": "math-primary-clock-guide.md",
-    "checkpoint": "authoring/353.txt + 352.txt + clock-comparisons.txt + clock-readings.txt",
+    "sourcePacket": "foundation-primary-elapsed.json",
+    "lesson": "math-primary-elapsed-lesson.json",
+    "guide": "math-primary-elapsed-guide.md",
+    "checkpoint": "authoring/355.txt + 354.txt + elapsed-offsets.txt + elapsed-durations.txt",
     "evidence": {
       "independentRecount": 11,
-      "manualItems": 3,
-      "objectiveItems": 8,
+      "manualItems": 4,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 114,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "dailyMinutes": 1440,
-      "dialPairs": 1440,
+      "durationCases": 11520,
+      "unionMinutes": 110,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -7942,7 +8028,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked all minutes of a day for both hand positions, distinguished midnight from noon, reconstructed a rotated face and enumerated times compatible with a hidden digit.",
+    "review": "Checked durations across midnight, two clocks with different errors, overlapping sessions and gaps. Corrected inconsistent leading zero notation in a rejected draft and rechecked all three languages.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

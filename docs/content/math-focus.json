@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-polygons@1",
+  "activeUnit": "unit:foundation-primary-triangle-sides@1",
   "activePhase": "primary",
-  "nextObjective": "Trace and classify polygons, identify corners and diagonals and reason about partitioning a convex shape.",
+  "nextObjective": "Test possible side lengths and use equal sides, a base and perimeter to classify or reconstruct a triangle.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5039,9 +5039,94 @@
         "recovery"
       ],
       "scopeNote": "Euclidean plane except the explicit comparison with heights in an overhead diagram. No formal geometry proof by approximate measurement."
+    },
+    {
+      "unit": "unit:foundation-primary-polygons@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-perpendicular-parallel@1",
+      "objective": "learning-objective:foundation-primary-polygons@1",
+      "concept": "concept:foundation-primary-polygons@1",
+      "course": "course:foundation-primary-polygons@1",
+      "draftReceipts": [
+        "f7cf8b835388a563940c736632a65335b29882284a3266fee202ca4c2cd1e872",
+        "569a59d3e8ebed11cb0b0716eee49510769e539d4b37177d43758f717482c531"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 3,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-polygons.json",
+      "lesson": "math-primary-polygons-lesson.json",
+      "guide": "math-primary-polygons-guide.md",
+      "checkpoint": "authoring/289.txt + 288.txt + 287.txt + polygons-diagonals.txt + polygons-outlines.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 195,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diagonalOrders": 48,
+        "notchPositions": 200,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked simple and concave boundaries, regularity, vertex order in both directions and counting diagonals once. Verified an exterior diagonal against an L-shaped region, independent of the usual interior drawings.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated vertex pairs for polygons from 3 to 50 sides, and tested 200 notch and corner configurations.",
+        "Checked outline tours in both directions and tested why an exterior diagonal does not cut the region."
+      ],
+      "practiceChecks": [
+        "Recover the missing closing edge and distinguish a non-neighbor.",
+        "Trace the two pieces of a hexagon after joining opposite vertices."
+      ],
+      "coverage": "Closed simple polygons, counts of sides, corners and diagonals, regularity, convexity, shared edges and triangulation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "No self-intersection. Collinear markings do not count as corners. Exterior diagonals remain diagonals."
     }
   ],
-  "activeReason": "Points, straight segments and intersecting lines provide the tests for simple boundaries and nonadjacent vertices.",
+  "activeReason": "Use the smallest polygon to investigate which lengths close and how classifications overlap.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5106,36 +5191,37 @@
     "unit:foundation-primary-angle-measure@1": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd",
     "unit:foundation-primary-angle-sums@1": "7a97f94f265dc342fabcabde760d44466d10b6e9e06f2c12542eab85aaf209fc",
     "unit:foundation-primary-perpendicular-parallel@1": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98",
-    "unit:foundation-primary-polygons@1": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab"
+    "unit:foundation-primary-polygons@1": "ec0297bf1b7bdfd758675e73314fd5b1fa65a18b77086e22dd5e741e46864fab",
+    "unit:foundation-primary-triangle-sides@1": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa"
   },
-  "pendingAfter": "Triangles, side conditions and classification by lengths and angles.",
+  "pendingAfter": "Classify triangles by angles and relate the angle sum to unknown measures.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-polygons@1",
+    "unit": "unit:foundation-primary-triangle-sides@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-perpendicular-parallel@1",
-    "objective": "learning-objective:foundation-primary-polygons@1",
-    "concept": "concept:foundation-primary-polygons@1",
-    "course": "course:foundation-primary-polygons@1",
+    "prerequisite": "concept:foundation-primary-polygons@1",
+    "objective": "learning-objective:foundation-primary-triangle-sides@1",
+    "concept": "concept:foundation-primary-triangle-sides@1",
+    "course": "course:foundation-primary-triangle-sides@1",
     "draftReceipts": [
-      "f7cf8b835388a563940c736632a65335b29882284a3266fee202ca4c2cd1e872",
-      "569a59d3e8ebed11cb0b0716eee49510769e539d4b37177d43758f717482c531"
+      "fe2bc0df0e17196f52ade7868b3bcca5cf702d470510042e05943502b84483e4",
+      "40a263ffcb0f8b7a24b481e198ffe6be9eb26c85d1201d2b7fdf2499999aed28"
     ],
-    "recordsAdded": 187,
-    "newDrafts": 12,
+    "recordsAdded": 174,
+    "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
-        "introductory": 3,
-        "standard": 6
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 5
       },
       "type": {
         "choice": 3,
-        "multiple": 3,
+        "multiple": 2,
         "numeric": 2,
         "proof": 4
       }
@@ -5144,21 +5230,21 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-polygons.json",
-    "lesson": "math-primary-polygons-lesson.json",
-    "guide": "math-primary-polygons-guide.md",
-    "checkpoint": "authoring/289.txt + 288.txt + 287.txt + polygons-diagonals.txt + polygons-outlines.txt",
+    "sourcePacket": "foundation-primary-triangle-sides.json",
+    "lesson": "math-primary-triangle-sides-lesson.json",
+    "guide": "math-primary-triangle-sides-guide.md",
+    "checkpoint": "authoring/291.txt + 290.txt + triangle-sides-labels.txt + triangle-sides-lengths.txt",
     "evidence": {
-      "independentRecount": 12,
+      "independentRecount": 11,
       "manualItems": 4,
-      "objectiveItems": 8,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 12,
-      "localeViews": 108,
-      "responseChecks": 195,
+      "distinctRendered": 11,
+      "localeViews": 99,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "diagonalOrders": 48,
-      "notchPositions": 200,
+      "sideTriples": 4960,
+      "degenerateCases": 225,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5167,7 +5253,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked simple and concave boundaries, regularity, vertex order in both directions and counting diagonals once. Verified an exterior diagonal against an L-shaped region, independent of the usual interior drawings.",
+    "review": "Compared a positive-area test with strict side inequalities over all sorted integer triples through 30. Checked the equality boundary and cases where rounding erases a millimeter. Isosceles includes equilateral.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

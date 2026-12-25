@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 798,
+  "stagedNew": 809,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1798,
-  "remainingDistinctQuestions": 498202,
-  "distinctTargetPercent": 0.3596,
+  "cumulativeOriginalCandidates": 1809,
+  "remainingDistinctQuestions": 498191,
+  "distinctTargetPercent": 0.3618,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 891,
-  "combinedAllThreeStructural": 892,
+  "stagedAllThreeInternal": 902,
+  "combinedAllThreeStructural": 903,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 798,
+      "newWrittenAndInternallyChecked": 809,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 899,
-      "combinedStructurallyComplete": 897
+      "combinedWritten": 910,
+      "combinedStructurallyComplete": 908
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 798,
+      "newWrittenAndInternallyChecked": 809,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 898,
-      "combinedStructurallyComplete": 893
+      "combinedWritten": 909,
+      "combinedStructurallyComplete": 904
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 798,
+      "newWrittenAndInternallyChecked": 809,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1792,
-      "combinedStructurallyComplete": 1792
+      "combinedWritten": 1803,
+      "combinedStructurallyComplete": 1803
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 713,
-      "cumulative": 750
+      "stagedNew": 724,
+      "cumulative": 761
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 533,
-      "cumulative": 649
+      "stagedNew": 544,
+      "cumulative": 660
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 334,
-      "cumulative": 920
+      "stagedNew": 337,
+      "cumulative": 923
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 113,
-      "cumulative": 206
+      "stagedNew": 115,
+      "cumulative": 208
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 161,
-      "cumulative": 305
+      "stagedNew": 163,
+      "cumulative": 307
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 186,
-      "cumulative": 326
+      "stagedNew": 190,
+      "cumulative": 330
     },
     "symbolic": {
       "registered": 0,
@@ -303,9 +303,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 26222592,
-    "activePayloadBytes": 20628625,
-    "newPayloadBytes": 19575515,
+    "bytes": 26529792,
+    "activePayloadBytes": 20913177,
+    "newPayloadBytes": 19860067,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1773,6 +1773,16 @@
         "bytes": 3560
       },
       {
+        "file": "290.txt",
+        "sha256": "8728440f54c93689fe418fd849905a63abc757f9b94acc893a9abd908485b5f9",
+        "bytes": 3267
+      },
+      {
+        "file": "291.txt",
+        "sha256": "24ea0a79a237e5a908dc524f5ef61acecc0b92c7be88b8fca3392446668bd452",
+        "bytes": 3654
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2401,6 +2411,11 @@
         "file": "foundation-primary-take-apart.json",
         "sha256": "f8d8b10142aa69ffa075ebfa477fccb1897bdbabb28d8efa5fe03bb77433ebf9",
         "bytes": 10388
+      },
+      {
+        "file": "foundation-primary-triangle-sides.json",
+        "sha256": "c935d3a5ec7b7376149f9b305689c797a7d4651e6e134d8888673ac12e90bafa",
+        "bytes": 10426
       },
       {
         "file": "foundation-primary-written-division.json",
@@ -3073,6 +3088,16 @@
         "bytes": 4562
       },
       {
+        "file": "math-primary-triangle-sides-guide.md",
+        "sha256": "4858d5ea462c7d33812003e7167fdf4a5b42c4e1bbe0693ea7c3324300d100d7",
+        "bytes": 4478
+      },
+      {
+        "file": "math-primary-triangle-sides-lesson.json",
+        "sha256": "3cf27f5130cf1b4ae9d7cd60b9b688043aec6d77a56dda62f7f39c33ea1b7b9e",
+        "bytes": 4669
+      },
+      {
         "file": "math-primary-written-division-guide.md",
         "sha256": "932161ff17b45532c503c7fab679ff9775aa3a3e11d9c22a8c2bf869eb8efa78",
         "bytes": 3295
@@ -3718,6 +3743,31 @@
         "bytes": 6603
       },
       {
+        "file": "triangle-angles-logic.txt",
+        "sha256": "f09193a038229d6427cd17d228584e7a888ae2fae9e604bcdcd53036e6af05d9",
+        "bytes": 8704
+      },
+      {
+        "file": "triangle-angles-models.txt",
+        "sha256": "ae5f06b59e2cf31147ef3cb24b2ce787cbc7a4221606c8732f35dd87720e365e",
+        "bytes": 9827
+      },
+      {
+        "file": "triangle-angles-uses.txt",
+        "sha256": "e053af801ada112c938d63e5eb0ce0969da005a3b7dea1cca8fd59d0c59b5430",
+        "bytes": 8255
+      },
+      {
+        "file": "triangle-sides-labels.txt",
+        "sha256": "e1b40e96914187456fece34eba997a49478f6942ac2e5af0447b7190636f078e",
+        "bytes": 9781
+      },
+      {
+        "file": "triangle-sides-lengths.txt",
+        "sha256": "2e7c34a48acfd2555d6c6b6816a93f002e5d55ec7b959b22b796a3781d82f185",
+        "bytes": 17742
+      },
+      {
         "file": "triangle-sides-logic.txt",
         "sha256": "5d0d9c9fda5d0856fb88ca427332f434ab7fe1f73b2fcce52b442b162d86f6e0",
         "bytes": 9780
@@ -3734,30 +3784,28 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 891,
-      "questionAndGradingProjection": 883,
+      "boundedRegistryAndPublicationRejection": 902,
+      "questionAndGradingProjection": 894,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 25231.1188,
-      "verifiedRssBytes": 421822464
+      "verifiedMs": 22376.608600000003,
+      "verifiedRssBytes": 434790400
     },
-    "checkpoint": "authoring/289.txt + 288.txt + 287.txt + polygons-diagonals.txt + polygons-outlines.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/291.txt + 290.txt + triangle-sides-labels.txt + triangle-sides-lengths.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-polygons@1",
+        "unit": "unit:foundation-primary-triangle-sides@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": [
-          "concept:foundation-primary-perpendicular-parallel@1"
-        ],
-        "disciplineCount": 750,
-        "levelCount": 649,
-        "unitCount": 12
+        "prerequisites": ["concept:foundation-primary-polygons@1"],
+        "disciplineCount": 761,
+        "levelCount": 660,
+        "unitCount": 11
       }
     ],
     "existing": [],
@@ -3766,7 +3814,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-polygons-lesson.json check. Use math-primary-polygons-guide.md. Last 289. Next triangle sides."
+    "resume": "math-primary-triangle-sides-lesson.json check. Use math-primary-triangle-sides-guide.md. Last 291. Next interior angles of triangles."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -3807,11 +3855,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 753,
+    "privateSamples": 764,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 6777,
-    "privateFeedbackLanguageRenderChecks": 6777,
-    "privateGradingResponseChecks": 10056,
+    "privateQuestionLanguageRenderChecks": 6876,
+    "privateFeedbackLanguageRenderChecks": 6876,
+    "privateGradingResponseChecks": 10206,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -3847,22 +3895,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T15:32:35.854Z",
+  "checkedAt": "2026-12-25T15:36:37.997Z",
   "gitCheckpoint": {
-    "commit": "87fb2768e2f2a2bb915c51c50d6b458edc9b88f0",
-    "stagedNew": 786,
+    "commit": "f3abb7927f70fb04de934318425c1331996f8e5c",
+    "stagedNew": 798,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 709,
+    "newOriginals": 720,
     "existingCompletions": 20,
-    "distinctQuestions": 729,
-    "lessonTranslations": 712,
+    "distinctQuestions": 740,
+    "lessonTranslations": 724,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 148,
-    "distinctTranslatedRecordIds": 6848,
+    "acceptedReceipts": 150,
+    "distinctTranslatedRecordIds": 6956,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-dot-plot@1",
+  "activeUnit": "unit:foundation-primary-mean@1",
   "activePhase": "primary",
-  "nextObjective": "Display one observation per dot and reconstruct the observed values and their distribution.",
+  "nextObjective": "Find the arithmetic mean as an equal share and as a balance of differences.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8646,9 +8646,93 @@
         "recovery"
       ],
       "scopeNote": "Use a common scale for lengths and recover counts from each group's own total."
+    },
+    {
+      "unit": "unit:foundation-primary-dot-plot@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-strip-chart@1",
+      "objective": "learning-objective:foundation-primary-dot-plot@1",
+      "concept": "concept:foundation-primary-dot-plot@1",
+      "course": "course:foundation-primary-dot-plot@1",
+      "draftReceipts": [
+        "1c755527c96e9cd81a3fa1768cd09c9f119f9c1a2e7165445e9af388c1a76e1b",
+        "81c43abef43c00d8dd4c2cfd60ae140127e82bba97f4e085cc19664b45ce7d46"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-dot-plot.json",
+      "lesson": "math-primary-dot-plot-lesson.json",
+      "guide": "math-primary-dot-plot-guide.md",
+      "checkpoint": "authoring/373.txt + 372.txt + dot-plot-comparisons.txt + dot-plot-stacks.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "possibleOrders": 30,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Expanded individual stacks, checked matching lengths, compared clusters and enumerated all observation orders. Compared empty positions with intervals and tested the invariance of all pairwise differences under a shift.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed individual values and checked matching lengths and gaps across empty ticks.",
+        "All thirty compatible sequences support the time-order counterexamples. Checked all pairwise differences for a common shift."
+      ],
+      "practiceChecks": [
+        "Count observations rather than numeric labels.",
+        "Move one dot when one observation changes."
+      ],
+      "coverage": "Dot plots, frequencies, gaps, clusters and changes in recorded values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A dot represents one observation. Order of measurement is not encoded."
     }
   ],
-  "activeReason": "After reading shares, return to the individual observations to examine how data cluster on a number line.",
+  "activeReason": "Combine observed numerical values after studying how individual values are distributed.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8755,22 +8839,23 @@
     "unit:foundation-primary-line-graph@1": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606",
     "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096",
     "unit:foundation-primary-strip-chart@1": "94e292dbe313f6c7df7552497bdbe2edc6a2a5aa7923a9e6098ada3df90f6191",
-    "unit:foundation-primary-dot-plot@1": "97f3cf34edae5f0d4954312edda3478f00a1dcf30989d243a455adde3b2a897e"
+    "unit:foundation-primary-dot-plot@1": "97f3cf34edae5f0d4954312edda3478f00a1dcf30989d243a455adde3b2a897e",
+    "unit:foundation-primary-mean@1": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b"
   },
-  "pendingAfter": "Find the arithmetic mean as an equal share and check it by balancing differences.",
+  "pendingAfter": "Combine group means by weighting the groups and examine the effects of adding and removing observations.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-dot-plot@1",
+    "unit": "unit:foundation-primary-mean@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-strip-chart@1",
-    "objective": "learning-objective:foundation-primary-dot-plot@1",
-    "concept": "concept:foundation-primary-dot-plot@1",
-    "course": "course:foundation-primary-dot-plot@1",
+    "prerequisite": "concept:foundation-primary-dot-plot@1",
+    "objective": "learning-objective:foundation-primary-mean@1",
+    "concept": "concept:foundation-primary-mean@1",
+    "course": "course:foundation-primary-mean@1",
     "draftReceipts": [
-      "1c755527c96e9cd81a3fa1768cd09c9f119f9c1a2e7165445e9af388c1a76e1b",
-      "81c43abef43c00d8dd4c2cfd60ae140127e82bba97f4e085cc19664b45ce7d46"
+      "88ce90fc947f09be7a1748e00d4acc3c2959337f4acf307359de5da5779abac8",
+      "5c2c4ed1f7dd96229723a615e45e84006aa6385b886b9289e3571ec50eeef987"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8793,10 +8878,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-dot-plot.json",
-    "lesson": "math-primary-dot-plot-lesson.json",
-    "guide": "math-primary-dot-plot-guide.md",
-    "checkpoint": "authoring/373.txt + 372.txt + dot-plot-comparisons.txt + dot-plot-stacks.txt",
+    "sourcePacket": "foundation-primary-mean.json",
+    "lesson": "math-primary-mean-lesson.json",
+    "guide": "math-primary-mean-guide.md",
+    "checkpoint": "authoring/375.txt + 374.txt + mean-comparisons.txt + mean-shares.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8806,7 +8891,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "possibleOrders": 30,
+      "boxTuples": 770,
+      "possibleTotals": 4,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8815,7 +8901,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Expanded individual stacks, checked matching lengths, compared clusters and enumerated all observation orders. Compared empty positions with intervals and tested the invariance of all pairwise differences under a shift.",
+    "review": "Recomputed equal shares, recorded zeros, weighted readings, endpoints for rounded means and all four-box counts with the given minimum and maximum. Compared inclusive puzzle deadlines and rubric examples.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

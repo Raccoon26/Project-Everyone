@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-metric-length@1",
+  "activeUnit": "unit:foundation-primary-perimeter@1",
   "activePhase": "primary",
-  "nextObjective": "Select, read, convert and compare metric lengths and test measurement claims.",
+  "nextObjective": "Measure a complete closed boundary and account for any sections added or lost.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -6335,9 +6335,94 @@
         "recovery"
       ],
       "scopeNote": "Fixed views along the grid axes. Each column is supported from the base, with no overhangs or perspective distortion."
+    },
+    {
+      "unit": "unit:foundation-primary-metric-length@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-block-views@1",
+      "objective": "learning-objective:foundation-primary-metric-length@1",
+      "concept": "concept:foundation-primary-metric-length@1",
+      "course": "course:foundation-primary-metric-length@1",
+      "draftReceipts": [
+        "3db601b51e92748631f8b1134308553e833658d040139f5dcbe1188c7d509ffd",
+        "5e2a5d15738045a63c4e0caf880c2bf09f8a9c654effa16e5f19d2319b2172c4"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-metric-length.json",
+      "lesson": "math-primary-metric-length-lesson.json",
+      "guide": "math-primary-metric-length-guide.md",
+      "checkpoint": "authoring/319.txt + 318.txt + metric-length-scales.txt + metric-length-units.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 153,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "convertedLengths": 30001,
+        "doubleRoundingDifferences": 5,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed 30,001 whole millimeter lengths from mixed units. Tested direct and two-step rounding at each millimeter between one and two meters. Verified the kerf, panel widths, distances, shortest sufficient roll and precision counterexample.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared each precision counterexample in millimeters and distinguished two-step rounding from direct rounding.",
+        "Converted the stock lengths, detour and cabinet dimensions and checked feasible lengths."
+      ],
+      "practiceChecks": [
+        "Read the spaces between ruler marks.",
+        "Estimate distance from average step length."
+      ],
+      "coverage": "Metric length units, rounding, significant measurement differences, useful length and waste.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Conversions are exact. Rounded measurements do not gain precision when rewritten in smaller units."
     }
   ],
-  "activeReason": "Quantifying the dimensions of plane and solid shapes requires consistent units and awareness of precision.",
+  "activeReason": "A boundary combines measured lengths with the earlier properties of polygons.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -6417,59 +6502,61 @@
     "unit:foundation-primary-prisms-pyramids@1": "388ed601b0a2a82a7422f02321f54b6b57c49605e191e56ad967812f2fe26262",
     "unit:foundation-primary-round-solids@1": "679784eeda77faf0527c20d81b123443e3b02c7950a5642ebf998fd62bd280a4",
     "unit:foundation-primary-block-views@1": "73a15bb89610d0811c1c9d4c201ce9aeae07ab600219d8de4ae9f48478fde8f9",
-    "unit:foundation-primary-metric-length@1": "2b89d72c09a22f4f38aec51c813382aa89bd53d7763637f17383c47978d998a1"
+    "unit:foundation-primary-metric-length@1": "2b89d72c09a22f4f38aec51c813382aa89bd53d7763637f17383c47978d998a1",
+    "unit:foundation-primary-perimeter@1": "3d5bd562df6699f92c50482b706009af23a1fd64d968c90540960fb3bd3efddb"
   },
-  "pendingAfter": "Use lengths to measure a closed perimeter, including composite and indented shapes.",
+  "pendingAfter": "Compare regions using equal unit squares, including nonrectangular figures.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-metric-length@1",
+    "unit": "unit:foundation-primary-perimeter@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-block-views@1",
-    "objective": "learning-objective:foundation-primary-metric-length@1",
-    "concept": "concept:foundation-primary-metric-length@1",
-    "course": "course:foundation-primary-metric-length@1",
+    "prerequisite": "concept:foundation-primary-metric-length@1",
+    "objective": "learning-objective:foundation-primary-perimeter@1",
+    "concept": "concept:foundation-primary-perimeter@1",
+    "course": "course:foundation-primary-perimeter@1",
     "draftReceipts": [
-      "3db601b51e92748631f8b1134308553e833658d040139f5dcbe1188c7d509ffd",
-      "5e2a5d15738045a63c4e0caf880c2bf09f8a9c654effa16e5f19d2319b2172c4"
+      "9e9aa864f9fa74db63c3684edb6c8006d754168c19ad64ebf2b6b3a580fee538",
+      "9112b6e0185fd4ca1bc104af82e23e47255630b01f82f446df464b385797d230"
     ],
-    "recordsAdded": 171,
+    "recordsAdded": 174,
     "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
-        "choice": 3,
-        "multiple": 2,
-        "numeric": 3,
-        "proof": 3
+        "choice": 2,
+        "multiple": 1,
+        "numeric": 4,
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-metric-length.json",
-    "lesson": "math-primary-metric-length-lesson.json",
-    "guide": "math-primary-metric-length-guide.md",
-    "checkpoint": "authoring/319.txt + 318.txt + metric-length-scales.txt + metric-length-units.txt",
+    "sourcePacket": "foundation-primary-perimeter.json",
+    "lesson": "math-primary-perimeter-lesson.json",
+    "guide": "math-primary-perimeter-guide.md",
+    "checkpoint": "authoring/321.txt + 320.txt + perimeter-boundary.txt + perimeter-combined.txt",
     "evidence": {
       "independentRecount": 11,
-      "manualItems": 3,
-      "objectiveItems": 8,
+      "manualItems": 4,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 153,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "convertedLengths": 30001,
-      "doubleRoundingDifferences": 5,
+      "borderComparisons": 400,
+      "stepShapes": 104,
+      "gatePlacements": 20,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6478,7 +6565,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Reconstructed 30,001 whole millimeter lengths from mixed units. Tested direct and two-step rounding at each millimeter between one and two meters. Verified the kerf, panel widths, distances, shortest sufficient roll and precision counterexample.",
+    "review": "Traced every segment in the proposed paths. Counted boundary edges after cutting, joining, extending and making staircases. Checked the enumeration of bounded rectangles, the loop intervals, the gate openings and the string estimate.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

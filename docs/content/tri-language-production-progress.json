@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 961,
+  "stagedNew": 972,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1961,
-  "remainingDistinctQuestions": 498039,
-  "distinctTargetPercent": 0.3922,
+  "cumulativeOriginalCandidates": 1972,
+  "remainingDistinctQuestions": 498028,
+  "distinctTargetPercent": 0.3944,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1054,
-  "combinedAllThreeStructural": 1055,
+  "stagedAllThreeInternal": 1065,
+  "combinedAllThreeStructural": 1066,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 961,
+      "newWrittenAndInternallyChecked": 972,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1062,
-      "combinedStructurallyComplete": 1060
+      "combinedWritten": 1073,
+      "combinedStructurallyComplete": 1071
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 961,
+      "newWrittenAndInternallyChecked": 972,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1061,
-      "combinedStructurallyComplete": 1056
+      "combinedWritten": 1072,
+      "combinedStructurallyComplete": 1067
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 961,
+      "newWrittenAndInternallyChecked": 972,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1955,
-      "combinedStructurallyComplete": 1955
+      "combinedWritten": 1966,
+      "combinedStructurallyComplete": 1966
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 876,
-      "cumulative": 913
+      "stagedNew": 887,
+      "cumulative": 924
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 696,
-      "cumulative": 812
+      "stagedNew": 707,
+      "cumulative": 823
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 372,
-      "cumulative": 958
+      "stagedNew": 374,
+      "cumulative": 960
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 141,
-      "cumulative": 234
+      "stagedNew": 142,
+      "cumulative": 235
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 200,
-      "cumulative": 344
+      "stagedNew": 204,
+      "cumulative": 348
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 244,
-      "cumulative": 384
+      "stagedNew": 248,
+      "cumulative": 388
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 30937088,
-    "activePayloadBytes": 24869607,
-    "newPayloadBytes": 23816497,
+    "bytes": 31240192,
+    "activePayloadBytes": 25148127,
+    "newPayloadBytes": 24095017,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1936,6 +1936,16 @@
         "bytes": 3596
       },
       {
+        "file": "320.txt",
+        "sha256": "58140228e6af2b2c91050d8b60de984026f950004016376a07d3b9661bebb567",
+        "bytes": 2808
+      },
+      {
+        "file": "321.txt",
+        "sha256": "7b40355aaaee574981bf3b149d92649ed9df52b57abb9dc74e220003af35470a",
+        "bytes": 3409
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2676,6 +2686,11 @@
         "bytes": 10135
       },
       {
+        "file": "foundation-primary-perimeter.json",
+        "sha256": "3d5bd562df6699f92c50482b706009af23a1fd64d968c90540960fb3bd3efddb",
+        "bytes": 10238
+      },
+      {
         "file": "foundation-primary-perpendicular-parallel.json",
         "sha256": "68fb64ac5712deae1f3cd3d6c873684d676fb3fff2123ee0a1d1034d29986f98",
         "bytes": 10500
@@ -2784,6 +2799,21 @@
         "file": "foundation-tens-and-ones.json",
         "sha256": "56b359c56a94a29107b8bb21fc0949c6000922c1caa8bdba9971986a78a75b6d",
         "bytes": 10248
+      },
+      {
+        "file": "grid-area-logic.txt",
+        "sha256": "7c48e6d9e780e8b240544ba4be7691ee3ab261eb802b511a177fe2be584e50e2",
+        "bytes": 10389
+      },
+      {
+        "file": "grid-area-models.txt",
+        "sha256": "e5c82c0e7652cef5409eeb039073818bb25280ea1a3d4836f48d892403e3ce97",
+        "bytes": 9237
+      },
+      {
+        "file": "grid-area-uses.txt",
+        "sha256": "5c4a7f39eff570b1ff25cd9b856ec962b77cca9d232496b85931360792ec2f03",
+        "bytes": 9589
       },
       {
         "file": "guide-equivalent-revised.md",
@@ -3456,6 +3486,16 @@
         "bytes": 3990
       },
       {
+        "file": "math-primary-perimeter-guide.md",
+        "sha256": "e8e17f0b772341e5dabdd4539e1453abdb2897b8c91231858a776ee868fe5afd",
+        "bytes": 2634
+      },
+      {
+        "file": "math-primary-perimeter-lesson.json",
+        "sha256": "c438484f30514b19960774de2370bd27c5b6fd970eaa457a22d6560c331ca857",
+        "bytes": 4370
+      },
+      {
         "file": "math-primary-perpendicular-parallel-guide.md",
         "sha256": "914c7066fc629cf5d91c4e64a232e7c425a6cf597e955a2e4cccea957fe6521f",
         "bytes": 4238
@@ -3804,6 +3844,16 @@
         "file": "percentage-base-compare-proposal.json",
         "sha256": "2d01584cc80166c4dba68c8a0eeb106e27671647a6ed59914c92a92abc5863af",
         "bytes": 3102
+      },
+      {
+        "file": "perimeter-boundary.txt",
+        "sha256": "a229e9ccace7b124d4929bf24192ff73fb2d2e9cd7eff25c2a387a5137e72085",
+        "bytes": 18184
+      },
+      {
+        "file": "perimeter-combined.txt",
+        "sha256": "ebc560c95065bb6fe3a22db0d2c61643712ec6e9191fb70021fb23a7659a0e82",
+        "bytes": 10187
       },
       {
         "file": "perimeter-logic.txt",
@@ -4497,27 +4547,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1054,
-      "questionAndGradingProjection": 1046,
+      "boundedRegistryAndPublicationRejection": 1065,
+      "questionAndGradingProjection": 1057,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 29799.4705,
-      "verifiedRssBytes": 545615872
+      "verifiedMs": 27193.9332,
+      "verifiedRssBytes": 572780544
     },
-    "checkpoint": "authoring/319.txt + 318.txt + metric-length-scales.txt + metric-length-units.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/321.txt + 320.txt + perimeter-boundary.txt + perimeter-combined.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-metric-length@1",
+        "unit": "unit:foundation-primary-perimeter@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-block-views@1"],
-        "disciplineCount": 913,
-        "levelCount": 812,
+        "prerequisites": ["concept:foundation-primary-metric-length@1"],
+        "disciplineCount": 924,
+        "levelCount": 823,
         "unitCount": 11
       }
     ],
@@ -4527,7 +4577,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-metric-length-lesson.json check. Use math-primary-metric-length-guide.md. Last 319. Next perimeter."
+    "resume": "math-primary-perimeter-lesson.json check. Use math-primary-perimeter-guide.md. Last 321. Next area by counting squares."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -4547,13 +4597,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 304214,
-      "bytes": 17080397234,
+      "files": 305045,
+      "bytes": 17101227881,
       "linksSkipped": 3215,
-      "eFree": 2471946948608
+      "eFree": 2471923539968
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during cube-nets. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during grid-area. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -4568,11 +4618,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 918,
+    "privateSamples": 929,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 8262,
-    "privateFeedbackLanguageRenderChecks": 8262,
-    "privateGradingResponseChecks": 12237,
+    "privateQuestionLanguageRenderChecks": 8361,
+    "privateFeedbackLanguageRenderChecks": 8361,
+    "privateGradingResponseChecks": 12342,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -4615,24 +4665,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T16:45:17.267Z",
+  "checkedAt": "2026-12-25T16:49:31.045Z",
   "gitCheckpoint": {
-    "commit": "0fe3c5286d2f7480ab25252136033b3e2fe0817c",
-    "stagedNew": 950,
+    "commit": "2c4ef7e4795d1dd417ced5571e1267d44b94d40b",
+    "stagedNew": 961,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 872,
+    "newOriginals": 883,
     "existingCompletions": 20,
-    "distinctQuestions": 892,
-    "lessonTranslations": 892,
+    "distinctQuestions": 903,
+    "lessonTranslations": 904,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 178,
-    "distinctTranslatedRecordIds": 8448,
+    "acceptedReceipts": 180,
+    "distinctTranslatedRecordIds": 8556,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

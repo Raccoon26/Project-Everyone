@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-cube-nets@1",
+  "activeUnit": "unit:foundation-primary-prisms-pyramids@1",
   "activePhase": "primary",
-  "nextObjective": "Test whether six joined squares fold into a cube, and track faces, corners and edges.",
+  "nextObjective": "Differentiate prisms and pyramids, locate their bases and use the base polygon to count parts.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5992,9 +5992,95 @@
         "recovery"
       ],
       "scopeNote": "Rectangular prisms with positive lengths. The inclusive convention counts squares as rectangles."
+    },
+    {
+      "unit": "unit:foundation-primary-cube-nets@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-box-parts@1",
+      "objective": "learning-objective:foundation-primary-cube-nets@1",
+      "concept": "concept:foundation-primary-cube-nets@1",
+      "course": "course:foundation-primary-cube-nets@1",
+      "draftReceipts": [
+        "f057c7689bad0128946196744f0bffa2ea4298b22b46afa263037b855a36cc14",
+        "20460506e679d30a93962c0a4b2ac8b8f5d6015e7fbc08146f717778f555b420"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-cube-nets.json",
+      "lesson": "math-primary-cube-nets-lesson.json",
+      "guide": "math-primary-cube-nets-guide.md",
+      "checkpoint": "authoring/311.txt + 310.txt + cube-nets-faces.txt + cube-nets-joins.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "freeHexominoes": 35,
+        "cubeNets": 11,
+        "cubeOrientations": 24,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Folded each labeled arrangement by propagation of face axes. Enumerated all free six-square patterns and found eleven nets. Tested the reflected labeling against all twenty-four cube orientations and counted intact edges on each valid net.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tracked a face frame at every fold and checked for both inconsistent folds and repeated faces.",
+        "Checked all free hexominoes, the orientation of arrows and every rigid orientation of the labeled cube."
+      ],
+      "practiceChecks": [
+        "Determine which free edges meet at one base corner.",
+        "Compare different orders of lifting the walls."
+      ],
+      "coverage": "Cube nets, neighboring and opposite faces, orientation, cuts, overlaps and handedness.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Equal paper squares joined edge to edge. Glue tabs and thickness are excluded."
     }
   ],
-  "activeReason": "Folding uses shared edges, equal squares and the distinction between opposite and adjacent faces.",
+  "activeReason": "Extending cube faces and nets to other polygons requires recognizing what changes and what stays fixed.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -6070,22 +6156,23 @@
     "unit:foundation-primary-circle-parts@1": "e2edbd8b7507c9eec583d1a9646b6f9973250dd8f112a92e020dd74238422b8a",
     "unit:foundation-primary-circle-construction@1": "69aa7f43bf9e37e3ef5600359c8b2f1553be8de34de9f5c79645eb5372e49b00",
     "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9",
-    "unit:foundation-primary-cube-nets@1": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9"
+    "unit:foundation-primary-cube-nets@1": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9",
+    "unit:foundation-primary-prisms-pyramids@1": "388ed601b0a2a82a7422f02321f54b6b57c49605e191e56ad967812f2fe26262"
   },
-  "pendingAfter": "Compare prisms and pyramids by tracking base shapes, side faces, edges and vertices.",
+  "pendingAfter": "Compare cylinders, cones and spheres and interpret flat and curved parts.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-cube-nets@1",
+    "unit": "unit:foundation-primary-prisms-pyramids@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-box-parts@1",
-    "objective": "learning-objective:foundation-primary-cube-nets@1",
-    "concept": "concept:foundation-primary-cube-nets@1",
-    "course": "course:foundation-primary-cube-nets@1",
+    "prerequisite": "concept:foundation-primary-cube-nets@1",
+    "objective": "learning-objective:foundation-primary-prisms-pyramids@1",
+    "concept": "concept:foundation-primary-prisms-pyramids@1",
+    "course": "course:foundation-primary-prisms-pyramids@1",
     "draftReceipts": [
-      "f057c7689bad0128946196744f0bffa2ea4298b22b46afa263037b855a36cc14",
-      "20460506e679d30a93962c0a4b2ac8b8f5d6015e7fbc08146f717778f555b420"
+      "557efd64fc06e35c6cd08bd79b08d411a4d184aeb969e5db5009c87f906526e7",
+      "667dd97606a720d286603023d4a25ab4287b651db47cc4a7c3430b353d6a3ae3"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -6093,9 +6180,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
         "choice": 3,
@@ -6108,10 +6195,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-cube-nets.json",
-    "lesson": "math-primary-cube-nets-lesson.json",
-    "guide": "math-primary-cube-nets-guide.md",
-    "checkpoint": "authoring/311.txt + 310.txt + cube-nets-faces.txt + cube-nets-joins.txt",
+    "sourcePacket": "foundation-primary-prisms-pyramids.json",
+    "lesson": "math-primary-prisms-pyramids-lesson.json",
+    "guide": "math-primary-prisms-pyramids-guide.md",
+    "checkpoint": "authoring/313.txt + 312.txt + prisms-pyramids-bases.txt + prisms-pyramids-parts.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -6121,9 +6208,8 @@
       "localeViews": 99,
       "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "freeHexominoes": 35,
-      "cubeNets": 11,
-      "cubeOrientations": 24,
+      "polyhedra": 116,
+      "edgesEnumerated": 9135,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6132,7 +6218,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Folded each labeled arrangement by propagation of face axes. Enumerated all free six-square patterns and found eleven nets. Tested the reflected labeling against all twenty-four cube orientations and counted intact edges on each valid net.",
+    "review": "Reconstructed faces and counted distinct edges and vertex degrees of 116 solids. Checked the cutting plan, exact overlap, end of the seam and the difference between an altitude and a slant height. A premature recount saw the first six rows only. The unchanged script passed on the full set after verification.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

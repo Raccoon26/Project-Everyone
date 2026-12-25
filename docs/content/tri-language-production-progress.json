@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 917,
+  "stagedNew": 928,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1917,
-  "remainingDistinctQuestions": 498083,
-  "distinctTargetPercent": 0.3834,
+  "cumulativeOriginalCandidates": 1928,
+  "remainingDistinctQuestions": 498072,
+  "distinctTargetPercent": 0.3856,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1010,
-  "combinedAllThreeStructural": 1011,
+  "stagedAllThreeInternal": 1021,
+  "combinedAllThreeStructural": 1022,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 917,
+      "newWrittenAndInternallyChecked": 928,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1018,
-      "combinedStructurallyComplete": 1016
+      "combinedWritten": 1029,
+      "combinedStructurallyComplete": 1027
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 917,
+      "newWrittenAndInternallyChecked": 928,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1017,
-      "combinedStructurallyComplete": 1012
+      "combinedWritten": 1028,
+      "combinedStructurallyComplete": 1023
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 917,
+      "newWrittenAndInternallyChecked": 928,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1911,
-      "combinedStructurallyComplete": 1911
+      "combinedWritten": 1922,
+      "combinedStructurallyComplete": 1922
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 832,
-      "cumulative": 869
+      "stagedNew": 843,
+      "cumulative": 880
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 652,
-      "cumulative": 768
+      "stagedNew": 663,
+      "cumulative": 779
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 361,
-      "cumulative": 947
+      "stagedNew": 364,
+      "cumulative": 950
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 133,
-      "cumulative": 226
+      "stagedNew": 135,
+      "cumulative": 228
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 189,
-      "cumulative": 333
+      "stagedNew": 191,
+      "cumulative": 335
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 230,
-      "cumulative": 370
+      "stagedNew": 234,
+      "cumulative": 374
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 29671424,
-    "activePayloadBytes": 23732396,
-    "newPayloadBytes": 22679286,
+    "bytes": 29990912,
+    "activePayloadBytes": 24020990,
+    "newPayloadBytes": 22967880,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1896,6 +1896,16 @@
         "bytes": 3701
       },
       {
+        "file": "312.txt",
+        "sha256": "fbcfbf3842e4cb618eaa6ba99d609dab20a0288f63e1e1cf414844c05eb820f3",
+        "bytes": 2955
+      },
+      {
+        "file": "313.txt",
+        "sha256": "d5c274a6d6cf43235d9f258250245f5898aaf55875f59cc9593e4c1bc315c8c8",
+        "bytes": 3245
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2619,6 +2629,11 @@
         "file": "foundation-primary-primes.json",
         "sha256": "8611e5178cb9f030850389bdef1ee3e1d9b97cae7c50d1c95df6725e26b736be",
         "bytes": 10079
+      },
+      {
+        "file": "foundation-primary-prisms-pyramids.json",
+        "sha256": "388ed601b0a2a82a7422f02321f54b6b57c49605e191e56ad967812f2fe26262",
+        "bytes": 10520
       },
       {
         "file": "foundation-primary-proportion.json",
@@ -3391,6 +3406,16 @@
         "bytes": 4329
       },
       {
+        "file": "math-primary-prisms-pyramids-guide.md",
+        "sha256": "f63fb8666148ce0c4ca3524c8678542e90cb4d4cc08b274484bcb230c0cf07c0",
+        "bytes": 3160
+      },
+      {
+        "file": "math-primary-prisms-pyramids-lesson.json",
+        "sha256": "504da9e9266aab1e67ece18dc26ea41a6761c3272966ff2883ffddd546e2d28f",
+        "bytes": 4997
+      },
+      {
         "file": "math-primary-proportion-guide.md",
         "sha256": "212e42aaab45451b30cf19ccde64a2d798fa15713225deca9fe719ab0449cd3d",
         "bytes": 3744
@@ -3766,6 +3791,11 @@
         "bytes": 8581
       },
       {
+        "file": "prisms-pyramids-bases.txt",
+        "sha256": "59c2ef502efa3a446980c1199880f013dc54b77ebbee768fc2e78243f0908b14",
+        "bytes": 20740
+      },
+      {
         "file": "prisms-pyramids-logic.txt",
         "sha256": "d1fb23c1f2f004382e43e9854a2f6e91d0c69b1eec52923cd9074de44ef4124e",
         "bytes": 9223
@@ -3774,6 +3804,11 @@
         "file": "prisms-pyramids-models.txt",
         "sha256": "02e4812bde65f6aabe5a1563d63397d8b4f9c8cc0153638c9ef00611208f1c98",
         "bytes": 9938
+      },
+      {
+        "file": "prisms-pyramids-parts.txt",
+        "sha256": "2ae7352bc5a3235a8a20bb5d2e0ad972e93db13604b28f3f29a4e21bb5cc55a7",
+        "bytes": 9257
       },
       {
         "file": "prisms-pyramids-uses.txt",
@@ -4236,6 +4271,21 @@
         "bytes": 9371
       },
       {
+        "file": "round-solids-logic.txt",
+        "sha256": "a2db15f8b013c2c17aefbfe5871609ae876c2661a70d552676b98e2c41ca0094",
+        "bytes": 11823
+      },
+      {
+        "file": "round-solids-models.txt",
+        "sha256": "b01e484ca82c4c6452c4f77268a46426e154ce4258ae07001bc1a2747ad37c7d",
+        "bytes": 11321
+      },
+      {
+        "file": "round-solids-uses.txt",
+        "sha256": "b832d535119e4e2b29b0dfd095436f3a985c268a773e56c4e4e29c2ec44e94dc",
+        "bytes": 11843
+      },
+      {
         "file": "scaling-explanation.md",
         "sha256": "2d16d9e656e9ff3dac5280c2f4d0f452985d29d0381620b03eef851adb7e767a",
         "bytes": 3952
@@ -4297,27 +4347,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1010,
-      "questionAndGradingProjection": 1002,
+      "boundedRegistryAndPublicationRejection": 1021,
+      "questionAndGradingProjection": 1013,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 26058.8521,
-      "verifiedRssBytes": 516145152
+      "verifiedMs": 28703.4071,
+      "verifiedRssBytes": 527400960
     },
-    "checkpoint": "authoring/311.txt + 310.txt + cube-nets-faces.txt + cube-nets-joins.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/313.txt + 312.txt + prisms-pyramids-bases.txt + prisms-pyramids-parts.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-cube-nets@1",
+        "unit": "unit:foundation-primary-prisms-pyramids@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-box-parts@1"],
-        "disciplineCount": 869,
-        "levelCount": 768,
+        "prerequisites": ["concept:foundation-primary-cube-nets@1"],
+        "disciplineCount": 880,
+        "levelCount": 779,
         "unitCount": 11
       }
     ],
@@ -4327,7 +4377,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-cube-nets-lesson.json check. Use math-primary-cube-nets-guide.md. Last 311. Next prisms and pyramids."
+    "resume": "math-primary-prisms-pyramids-lesson.json check. Use math-primary-prisms-pyramids-guide.md. Last 313. Next cylinders, cones and spheres."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -4368,11 +4418,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 874,
+    "privateSamples": 885,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 7866,
-    "privateFeedbackLanguageRenderChecks": 7866,
-    "privateGradingResponseChecks": 11637,
+    "privateQuestionLanguageRenderChecks": 7965,
+    "privateFeedbackLanguageRenderChecks": 7965,
+    "privateGradingResponseChecks": 11787,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -4415,24 +4465,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T16:28:27.325Z",
+  "checkedAt": "2026-12-25T16:32:33.586Z",
   "gitCheckpoint": {
-    "commit": "593e4ce947d25e2db42ce052dbf1b796bc0e7a3d",
-    "stagedNew": 906,
+    "commit": "3983305406beaca5d761d3643946e071be398b72",
+    "stagedNew": 917,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 828,
+    "newOriginals": 839,
     "existingCompletions": 20,
-    "distinctQuestions": 848,
-    "lessonTranslations": 844,
+    "distinctQuestions": 859,
+    "lessonTranslations": 856,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 170,
-    "distinctTranslatedRecordIds": 8020,
+    "acceptedReceipts": 172,
+    "distinctTranslatedRecordIds": 8128,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

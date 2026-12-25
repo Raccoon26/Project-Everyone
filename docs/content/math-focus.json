@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-factors@1",
+  "activeUnit": "unit:foundation-primary-multiples@1",
   "activePhase": "primary",
-  "nextObjective": "Determine all positive factors, pair them and justify whether a division leaves no remainder.",
+  "nextObjective": "List positive multiples, recover indices, distinguish a multiple from a term with an offset and justify general claims about multiples.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3311,9 +3311,96 @@
         "recovery"
       ],
       "scopeNote": "Nonnegative terminating inputs with strictly positive divisors. Fractional group counts and a first look at recurring quotients. No recurring-decimal algebra."
+    },
+    {
+      "unit": "unit:foundation-primary-factors@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-decimal-division@1",
+      "objective": "learning-objective:foundation-primary-factors@1",
+      "concept": "concept:foundation-primary-factors@1",
+      "course": "course:foundation-primary-factors@1",
+      "draftReceipts": [
+        "6c3f231591cad61b0f7e804441632d46d7bd24a5023da37e25e524aa6e22cf36",
+        "ef4ca0e3e828d27020ce9813eeb4b7a78dda42fc13e49e87326a693c4ff04658"
+      ],
+      "recordsAdded": 187,
+      "newDrafts": 12,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 3,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-factors.json",
+      "lesson": "math-primary-factors-lesson.json",
+      "guide": "math-primary-factors-guide.md",
+      "checkpoint": "authoring/quality-correction-040.txt + 244.txt (archived) + 243.txt + 242.txt + factors-selected.txt",
+      "evidence": {
+        "independentRecount": 12,
+        "manualItems": 4,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 12,
+        "localeViews": 108,
+        "responseChecks": 195,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "integers": 3000,
+        "factorPairs": 12275,
+        "squares": 54,
+        "chains": 115307,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified complete lists by testing divisors and pairing from opposite ends. Switched the final task to a nonsquare so an earlier model answer no longer supplied its list. Checked counterexamples and equal partners.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated all positive factors of the first 3,000 positive integers. Compared lists with 12,275 unordered factor pairs, 54 squares and 115,307 factor-chain tests.",
+        "Changed the reconstruction task before intake to avoid leaking a complete list from another item. Replayed 187 private records without additions."
+      ],
+      "practiceChecks": [
+        "Verified unit factor, equal partners, exact divisibility, counterexamples and reconstruction of a damaged ordered list.",
+        "Addressed both orientations of a tile array, team size versus count and invariant leftovers."
+      ],
+      "coverage": "Detect factors, find and justify a complete list, handle one and squares, apply transitivity and reject a false rule.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Positive integers. No prime decomposition or assumed grade equivalence."
     }
   ],
-  "activeReason": "Revisit whole-number quotients and remainders to build exact divisibility, before multiples and common factors.",
+  "activeReason": "Reverse the factor relationship to compare divisibility and position. Use a clear convention about zero before common multiples.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3358,22 +3445,23 @@
     "unit:foundation-primary-decimal-sums@1": "c4f1d0a4410398e519fd535cf0f4e6075870cff29222afef7fbdc2fe5a3259dc",
     "unit:foundation-primary-decimal-product@1": "bb2d2a858870098d9282d446125dccd1727eb509c6d886721ebb79c3e606f849",
     "unit:foundation-primary-decimal-division@1": "3c9f68523aae638bab3810492ddda389e1148d0dce30d76b9afc2b2738bfb5fe",
-    "unit:foundation-primary-factors@1": "1acb7cc28b07ac5a0adba7c4104a85eb7688c6b1125ec3133da7dcb52be01704"
+    "unit:foundation-primary-factors@1": "1acb7cc28b07ac5a0adba7c4104a85eb7688c6b1125ec3133da7dcb52be01704",
+    "unit:foundation-primary-multiples@1": "68eb1a9780a92c0e38c3d428d80ded8b06ec72df5d61ee1d2c2e2dbba59c836f"
   },
-  "pendingAfter": "Multiples, common factors and multiples, primes and composite numbers, ratios, percentages, geometry, measurement and data.",
+  "pendingAfter": "Common factors, greatest common factor, common multiples, least common multiple, prime and composite numbers, ratios and percentages.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-factors@1",
+    "unit": "unit:foundation-primary-multiples@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-decimal-division@1",
-    "objective": "learning-objective:foundation-primary-factors@1",
-    "concept": "concept:foundation-primary-factors@1",
-    "course": "course:foundation-primary-factors@1",
+    "prerequisite": "concept:foundation-primary-factors@1",
+    "objective": "learning-objective:foundation-primary-multiples@1",
+    "concept": "concept:foundation-primary-multiples@1",
+    "course": "course:foundation-primary-multiples@1",
     "draftReceipts": [
-      "6c3f231591cad61b0f7e804441632d46d7bd24a5023da37e25e524aa6e22cf36",
-      "ef4ca0e3e828d27020ce9813eeb4b7a78dda42fc13e49e87326a693c4ff04658"
+      "aac8498adfff533f67bf4853e14a80c5169c860d97533bea1b235694ba73aba3",
+      "dbbaedaa551ece09d252cbaf3b1ca1b74d7b0a87205610edf1024831d27b9868"
     ],
     "recordsAdded": 187,
     "newDrafts": 12,
@@ -3382,12 +3470,12 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 3,
-        "standard": 5
+        "introductory": 1,
+        "standard": 7
       },
       "type": {
-        "choice": 3,
-        "multiple": 3,
+        "choice": 4,
+        "multiple": 2,
         "numeric": 2,
         "proof": 4
       }
@@ -3396,10 +3484,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-factors.json",
-    "lesson": "math-primary-factors-lesson.json",
-    "guide": "math-primary-factors-guide.md",
-    "checkpoint": "authoring/quality-correction-040.txt + 244.txt (archived) + 243.txt + 242.txt + factors-selected.txt",
+    "sourcePacket": "foundation-primary-multiples.json",
+    "lesson": "math-primary-multiples-lesson.json",
+    "guide": "math-primary-multiples-guide.md",
+    "checkpoint": "authoring/247.txt + 246.txt + 245.txt + multiples-selected.txt",
     "evidence": {
       "independentRecount": 12,
       "manualItems": 4,
@@ -3407,12 +3495,12 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 12,
       "localeViews": 108,
-      "responseChecks": 195,
+      "responseChecks": 162,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "integers": 3000,
-      "factorPairs": 12275,
-      "squares": 54,
-      "chains": 115307,
+      "inclusionCases": 833,
+      "endingCases": 9999,
+      "cycleCases": 9999,
+      "intervals": 147600,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3421,7 +3509,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified complete lists by testing divisors and pairing from opposite ends. Switched the final task to a nonsquare so an earlier model answer no longer supplied its list. Checked counterexamples and equal partners.",
+    "review": "Distinguished a positive list from multiplication by zero. Replaced the single offset exercise with two starts before staging. Rechecked boundaries, overshoot, repeating digits, set inclusion and a balanced three-box allocation.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

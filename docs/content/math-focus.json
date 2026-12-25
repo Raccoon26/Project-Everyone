@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-box-parts@1",
+  "activeUnit": "unit:foundation-primary-cube-nets@1",
   "activePhase": "primary",
-  "nextObjective": "Identify faces, edges and vertices in a rectangular prism and distinguish three directions in space.",
+  "nextObjective": "Test whether six joined squares fold into a cube, and track faces, corners and edges.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5905,9 +5905,96 @@
         "recovery"
       ],
       "scopeNote": "Plane geometry with positive radii. Concentric cases require a separate check."
+    },
+    {
+      "unit": "unit:foundation-primary-box-parts@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-circle-construction@1",
+      "objective": "learning-objective:foundation-primary-box-parts@1",
+      "concept": "concept:foundation-primary-box-parts@1",
+      "course": "course:foundation-primary-box-parts@1",
+      "draftReceipts": [
+        "d486e0c4d8ce40174212d0e4af4afac92d62dd42d698045982fa429d6618c9a9",
+        "762c52212881af1423075e64a65c172a5ebe3286661e5a1a85f29a8e5c278a5e"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-box-parts.json",
+      "lesson": "math-primary-box-parts-lesson.json",
+      "guide": "math-primary-box-parts-guide.md",
+      "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rodSelections": 4096,
+        "validSelections": 9,
+        "parallelPairs": 18,
+        "dimensionTriples": 8000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Rebuilt the cube from its vertices. Checked marked faces, shortest routes, exposed stamps and equal sides. Of 4,096 rod selections, nine meet each corner exactly once. Checked the two-square argument on 8,000 triples and by equalities.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated all 4,096 selections of cube edges and checked vertex coverage.",
+        "Recounted shortest paths and tested the two-square condition for adjacent and opposite faces."
+      ],
+      "practiceChecks": [
+        "Decide which rods remain when the top and front outlines are removed.",
+        "Locate hidden stamps when boxes are joined."
+      ],
+      "coverage": "Incidence, directions, measurements, double counting and recognizing cubes.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Rectangular prisms with positive lengths. The inclusive convention counts squares as rectangles."
     }
   ],
-  "activeReason": "Moving from rectangles on paper to a solid requires tracking shared boundaries, incidence and parallel edges.",
+  "activeReason": "Folding uses shared edges, equal squares and the distinction between opposite and adjacent faces.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5982,22 +6069,23 @@
     "unit:foundation-primary-rotation@1": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd",
     "unit:foundation-primary-circle-parts@1": "e2edbd8b7507c9eec583d1a9646b6f9973250dd8f112a92e020dd74238422b8a",
     "unit:foundation-primary-circle-construction@1": "69aa7f43bf9e37e3ef5600359c8b2f1553be8de34de9f5c79645eb5372e49b00",
-    "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9"
+    "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9",
+    "unit:foundation-primary-cube-nets@1": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9"
   },
-  "pendingAfter": "Trace the faces of a cube through folding a net and verify which layouts can close.",
+  "pendingAfter": "Compare prisms and pyramids by tracking base shapes, side faces, edges and vertices.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-box-parts@1",
+    "unit": "unit:foundation-primary-cube-nets@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-circle-construction@1",
-    "objective": "learning-objective:foundation-primary-box-parts@1",
-    "concept": "concept:foundation-primary-box-parts@1",
-    "course": "course:foundation-primary-box-parts@1",
+    "prerequisite": "concept:foundation-primary-box-parts@1",
+    "objective": "learning-objective:foundation-primary-cube-nets@1",
+    "concept": "concept:foundation-primary-cube-nets@1",
+    "course": "course:foundation-primary-cube-nets@1",
     "draftReceipts": [
-      "d486e0c4d8ce40174212d0e4af4afac92d62dd42d698045982fa429d6618c9a9",
-      "762c52212881af1423075e64a65c172a5ebe3286661e5a1a85f29a8e5c278a5e"
+      "f057c7689bad0128946196744f0bffa2ea4298b22b46afa263037b855a36cc14",
+      "20460506e679d30a93962c0a4b2ac8b8f5d6015e7fbc08146f717778f555b420"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -6005,14 +6093,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -6020,10 +6108,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-box-parts.json",
-    "lesson": "math-primary-box-parts-lesson.json",
-    "guide": "math-primary-box-parts-guide.md",
-    "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt",
+    "sourcePacket": "foundation-primary-cube-nets.json",
+    "lesson": "math-primary-cube-nets-lesson.json",
+    "guide": "math-primary-cube-nets-guide.md",
+    "checkpoint": "authoring/311.txt + 310.txt + cube-nets-faces.txt + cube-nets-joins.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -6031,12 +6119,11 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 144,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rodSelections": 4096,
-      "validSelections": 9,
-      "parallelPairs": 18,
-      "dimensionTriples": 8000,
+      "freeHexominoes": 35,
+      "cubeNets": 11,
+      "cubeOrientations": 24,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6045,7 +6132,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Rebuilt the cube from its vertices. Checked marked faces, shortest routes, exposed stamps and equal sides. Of 4,096 rod selections, nine meet each corner exactly once. Checked the two-square argument on 8,000 triples and by equalities.",
+    "review": "Folded each labeled arrangement by propagation of face axes. Enumerated all free six-square patterns and found eleven nets. Tested the reflected labeling against all twenty-four cube orientations and counted intact edges on each valid net.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

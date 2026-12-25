@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 906,
+  "stagedNew": 917,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1906,
-  "remainingDistinctQuestions": 498094,
-  "distinctTargetPercent": 0.3812,
+  "cumulativeOriginalCandidates": 1917,
+  "remainingDistinctQuestions": 498083,
+  "distinctTargetPercent": 0.3834,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 999,
-  "combinedAllThreeStructural": 1000,
+  "stagedAllThreeInternal": 1010,
+  "combinedAllThreeStructural": 1011,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 906,
+      "newWrittenAndInternallyChecked": 917,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1007,
-      "combinedStructurallyComplete": 1005
+      "combinedWritten": 1018,
+      "combinedStructurallyComplete": 1016
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 906,
+      "newWrittenAndInternallyChecked": 917,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1006,
-      "combinedStructurallyComplete": 1001
+      "combinedWritten": 1017,
+      "combinedStructurallyComplete": 1012
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 906,
+      "newWrittenAndInternallyChecked": 917,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1900,
-      "combinedStructurallyComplete": 1900
+      "combinedWritten": 1911,
+      "combinedStructurallyComplete": 1911
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 821,
-      "cumulative": 858
+      "stagedNew": 832,
+      "cumulative": 869
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 641,
-      "cumulative": 757
+      "stagedNew": 652,
+      "cumulative": 768
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 358,
-      "cumulative": 944
+      "stagedNew": 361,
+      "cumulative": 947
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 131,
-      "cumulative": 224
+      "stagedNew": 133,
+      "cumulative": 226
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 187,
-      "cumulative": 331
+      "stagedNew": 189,
+      "cumulative": 333
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 226,
-      "cumulative": 366
+      "stagedNew": 230,
+      "cumulative": 370
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 29364224,
-    "activePayloadBytes": 23452205,
-    "newPayloadBytes": 22399095,
+    "bytes": 29671424,
+    "activePayloadBytes": 23732396,
+    "newPayloadBytes": 22679286,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1886,6 +1886,16 @@
         "bytes": 3857
       },
       {
+        "file": "310.txt",
+        "sha256": "bc39aee19b109c616384e96aa75a2fcdf12296f1d182dbc9f447fb586d30bae1",
+        "bytes": 2542
+      },
+      {
+        "file": "311.txt",
+        "sha256": "bc2622ff9a2f02e70a8e27bb577c8127cfa397d61e8f769f7e682681f10f8a10",
+        "bytes": 3701
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -2201,6 +2211,16 @@
         "bytes": 975
       },
       {
+        "file": "cube-nets-faces.txt",
+        "sha256": "550f37b409306cb63775ce0f4bcd3e7ef0c0c84ba889d57643a0cd4bbe0da9ab",
+        "bytes": 20014
+      },
+      {
+        "file": "cube-nets-joins.txt",
+        "sha256": "fb0a11f6f33c2a1faad6b55d936b5a3fbbe1ec50acef6c3d60a0268cec3fb195",
+        "bytes": 9615
+      },
+      {
         "file": "cube-nets-logic.txt",
         "sha256": "a3026bef14fdf88631093afed0d4a339c07ee4daeee3abdbf8d5713a3df75cab",
         "bytes": 9529
@@ -2434,6 +2454,11 @@
         "file": "foundation-primary-common-multiples.json",
         "sha256": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd",
         "bytes": 10658
+      },
+      {
+        "file": "foundation-primary-cube-nets.json",
+        "sha256": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9",
+        "bytes": 10151
       },
       {
         "file": "foundation-primary-decimal-division.json",
@@ -3034,6 +3059,16 @@
         "file": "math-primary-common-multiples-lesson.json",
         "sha256": "131717f88bfe426c65621ce33bd207f778992cade89f0f044864a186b126d2e9",
         "bytes": 5219
+      },
+      {
+        "file": "math-primary-cube-nets-guide.md",
+        "sha256": "42dc62d8b8075d867e2759cdc7693d763a68ebdba9a60a854e971e0faea3dfb0",
+        "bytes": 3197
+      },
+      {
+        "file": "math-primary-cube-nets-lesson.json",
+        "sha256": "a24c1eec076a429dff912f9be23f6bd76ff5776adad97dfafd106efb4b312ccd",
+        "bytes": 4600
       },
       {
         "file": "math-primary-decimal-division-guide.md",
@@ -3731,6 +3766,21 @@
         "bytes": 8581
       },
       {
+        "file": "prisms-pyramids-logic.txt",
+        "sha256": "d1fb23c1f2f004382e43e9854a2f6e91d0c69b1eec52923cd9074de44ef4124e",
+        "bytes": 9223
+      },
+      {
+        "file": "prisms-pyramids-models.txt",
+        "sha256": "02e4812bde65f6aabe5a1563d63397d8b4f9c8cc0153638c9ef00611208f1c98",
+        "bytes": 9938
+      },
+      {
+        "file": "prisms-pyramids-uses.txt",
+        "sha256": "076eb71df53ea5ae219e0fc155d05be4288ef7b99861e39ae5d798d1122247ed",
+        "bytes": 10860
+      },
+      {
         "file": "proportion-logic.txt",
         "sha256": "9b84fbf768a13f0c06e6b5e04a18ecef7c4119c36e7b4acfca59d9a8c9377eb9",
         "bytes": 8976
@@ -4247,27 +4297,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 999,
-      "questionAndGradingProjection": 991,
+      "boundedRegistryAndPublicationRejection": 1010,
+      "questionAndGradingProjection": 1002,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 25550.0194,
-      "verifiedRssBytes": 562290688
+      "verifiedMs": 26058.8521,
+      "verifiedRssBytes": 516145152
     },
-    "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/311.txt + 310.txt + cube-nets-faces.txt + cube-nets-joins.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-box-parts@1",
+        "unit": "unit:foundation-primary-cube-nets@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-circle-construction@1"],
-        "disciplineCount": 858,
-        "levelCount": 757,
+        "prerequisites": ["concept:foundation-primary-box-parts@1"],
+        "disciplineCount": 869,
+        "levelCount": 768,
         "unitCount": 11
       }
     ],
@@ -4277,7 +4327,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-box-parts-lesson.json check. Use math-primary-box-parts-guide.md. Last 309. Next cube nets."
+    "resume": "math-primary-cube-nets-lesson.json check. Use math-primary-cube-nets-guide.md. Last 311. Next prisms and pyramids."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -4297,13 +4347,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 303181,
-      "bytes": 17054255735,
+      "files": 304214,
+      "bytes": 17080397234,
       "linksSkipped": 3215,
-      "eFree": 2471974617088
+      "eFree": 2471946948608
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during quadrilaterals. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during cube-nets. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -4318,11 +4368,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 863,
+    "privateSamples": 874,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 7767,
-    "privateFeedbackLanguageRenderChecks": 7767,
-    "privateGradingResponseChecks": 11487,
+    "privateQuestionLanguageRenderChecks": 7866,
+    "privateFeedbackLanguageRenderChecks": 7866,
+    "privateGradingResponseChecks": 11637,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -4365,24 +4415,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T16:23:58.467Z",
+  "checkedAt": "2026-12-25T16:28:27.325Z",
   "gitCheckpoint": {
-    "commit": "df351c8a1791f6f3808cffda4ac3324eb0c46d67",
-    "stagedNew": 895,
+    "commit": "593e4ce947d25e2db42ce052dbf1b796bc0e7a3d",
+    "stagedNew": 906,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 817,
+    "newOriginals": 828,
     "existingCompletions": 20,
-    "distinctQuestions": 837,
-    "lessonTranslations": 832,
+    "distinctQuestions": 848,
+    "lessonTranslations": 844,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 168,
-    "distinctTranslatedRecordIds": 7912,
+    "acceptedReceipts": 170,
+    "distinctTranslatedRecordIds": 8020,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

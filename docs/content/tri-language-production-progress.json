@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 720,
+  "stagedNew": 731,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1720,
-  "remainingDistinctQuestions": 498280,
-  "distinctTargetPercent": 0.344,
+  "cumulativeOriginalCandidates": 1731,
+  "remainingDistinctQuestions": 498269,
+  "distinctTargetPercent": 0.3462,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 813,
-  "combinedAllThreeStructural": 814,
+  "stagedAllThreeInternal": 824,
+  "combinedAllThreeStructural": 825,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 720,
+      "newWrittenAndInternallyChecked": 731,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 821,
-      "combinedStructurallyComplete": 819
+      "combinedWritten": 832,
+      "combinedStructurallyComplete": 830
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 720,
+      "newWrittenAndInternallyChecked": 731,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 820,
-      "combinedStructurallyComplete": 815
+      "combinedWritten": 831,
+      "combinedStructurallyComplete": 826
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 720,
+      "newWrittenAndInternallyChecked": 731,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1714,
-      "combinedStructurallyComplete": 1714
+      "combinedWritten": 1725,
+      "combinedStructurallyComplete": 1725
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 635,
-      "cumulative": 672
+      "stagedNew": 646,
+      "cumulative": 683
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 455,
-      "cumulative": 571
+      "stagedNew": 466,
+      "cumulative": 582
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 313,
-      "cumulative": 899
+      "stagedNew": 316,
+      "cumulative": 902
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 99,
-      "cumulative": 192
+      "stagedNew": 101,
+      "cumulative": 194
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 146,
-      "cumulative": 290
+      "stagedNew": 148,
+      "cumulative": 292
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 158,
-      "cumulative": 298
+      "stagedNew": 162,
+      "cumulative": 302
     },
     "symbolic": {
       "registered": 0,
@@ -303,9 +303,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 23977984,
-    "activePayloadBytes": 18603868,
-    "newPayloadBytes": 17550758,
+    "bytes": 24317952,
+    "activePayloadBytes": 18897664,
+    "newPayloadBytes": 17844554,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1698,6 +1698,16 @@
         "bytes": 2485
       },
       {
+        "file": "275.txt",
+        "sha256": "fe9c004b7b79b0dc87d1dbecc3f78545ee4d377cac537c0b5fb447c47b28623a",
+        "bytes": 2195
+      },
+      {
+        "file": "276.txt",
+        "sha256": "4ed5b3707566b502f7f929a859c16872d2546d6052d966efab03b1591096f2c9",
+        "bytes": 3743
+      },
+      {
         "file": "common-factors-logic.txt",
         "sha256": "6324cf01da4ad2197daaaa63d895ef9331ca95defdd83140a1c7350e55489c2d",
         "bytes": 10063
@@ -2148,6 +2158,11 @@
         "bytes": 10618
       },
       {
+        "file": "foundation-primary-inverse-proportion.json",
+        "sha256": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4",
+        "bytes": 10123
+      },
+      {
         "file": "foundation-primary-leftovers.json",
         "sha256": "dfcd16695c25e35f45b53485b76c9352b14e9ff6a3feebabd437003a99e5c8be",
         "bytes": 9782
@@ -2263,9 +2278,39 @@
         "bytes": 10033
       },
       {
+        "file": "inverse-proportion-reasoned.txt",
+        "sha256": "caf260b734695e7b46469517f746126b1c5917047a1e2e74dc5e8d0baa90b995",
+        "bytes": 11223
+      },
+      {
+        "file": "inverse-proportion-selected.txt",
+        "sha256": "0aa983b3a9035d0818a3dbb3e8293545c95e6305c7fda1c944633876629c703a",
+        "bytes": 19088
+      },
+      {
+        "file": "inverse-proportion-units.txt",
+        "sha256": "335c759b499afc46f68f3a9ebc342a7ede1869a654034ae4868b5562894bc64c",
+        "bytes": 19061
+      },
+      {
         "file": "inverse-proportion-uses.txt",
         "sha256": "e25a8a4417d1df66aea7240906e33ac752823819ecb30803b7859678beb3dd29",
         "bytes": 8930
+      },
+      {
+        "file": "lines-logic.txt",
+        "sha256": "04637147a8f24ec625872486061df4662e4619faa30349ce865d48801bffac60",
+        "bytes": 8926
+      },
+      {
+        "file": "lines-models.txt",
+        "sha256": "2e8bcfd8ec0a1d05417c9de57eaf51f98c79fa08c3f83e49426fd83365ee840a",
+        "bytes": 9626
+      },
+      {
+        "file": "lines-uses.txt",
+        "sha256": "3fa4cf0309488cc05aef1a267000db70ad783cabd6659cedb8b0a6348e19b57b",
+        "bytes": 9582
       },
       {
         "file": "math-addition-guide.md",
@@ -2641,6 +2686,16 @@
         "file": "math-primary-hundreds-lesson.json",
         "sha256": "1b89468a80cd64f3920294c7d40a68c8da21fadf824e124513a3ec8e20df3b61",
         "bytes": 4501
+      },
+      {
+        "file": "math-primary-inverse-proportion-guide.md",
+        "sha256": "16cc43394adc2e8ccdecbfc122e06f2269d79e9728a89c8e9c634635f08f8704",
+        "bytes": 3758
+      },
+      {
+        "file": "math-primary-inverse-proportion-lesson.json",
+        "sha256": "fc63a08811c3d08e23ab942017955758ddbd500b02d50d986b6eccd3f56b89e9",
+        "bytes": 4225
       },
       {
         "file": "math-primary-leftovers-lesson.json",
@@ -3374,27 +3429,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 813,
-      "questionAndGradingProjection": 805,
+      "boundedRegistryAndPublicationRejection": 824,
+      "questionAndGradingProjection": 816,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 23163.7527,
-      "verifiedRssBytes": 397709312
+      "verifiedMs": 23746.520800000002,
+      "verifiedRssBytes": 405528576
     },
-    "checkpoint": "authoring/274.txt + 273.txt + direct-proportion-reasoned.txt + direct-proportion-selected.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/276.txt + 275.txt + inverse-proportion-reasoned.txt + inverse-proportion-units.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-direct-proportion@1",
+        "unit": "unit:foundation-primary-inverse-proportion@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-ratio-share@1"],
-        "disciplineCount": 672,
-        "levelCount": 571,
+        "prerequisites": ["concept:foundation-primary-direct-proportion@1"],
+        "disciplineCount": 683,
+        "levelCount": 582,
         "unitCount": 11
       }
     ],
@@ -3404,7 +3459,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-direct-proportion-lesson.json check. Use math-primary-direct-proportion-guide.md. Last 274. Next inverse proportionality."
+    "resume": "math-primary-inverse-proportion-lesson.json check. Use math-primary-inverse-proportion-guide.md. Last 276. Next geometry, points and lines."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -3445,11 +3500,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 675,
+    "privateSamples": 686,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 6075,
-    "privateFeedbackLanguageRenderChecks": 6075,
-    "privateGradingResponseChecks": 9000,
+    "privateQuestionLanguageRenderChecks": 6174,
+    "privateFeedbackLanguageRenderChecks": 6174,
+    "privateGradingResponseChecks": 9150,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -3485,22 +3540,22 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T14:50:36.106Z",
+  "checkedAt": "2026-12-25T14:56:01.053Z",
   "gitCheckpoint": {
-    "commit": "8a409417f2237309a22f52c23980f278d2c41455",
-    "stagedNew": 709,
+    "commit": "bd0315319229386f654908c7e5e1a19c6babcca1",
+    "stagedNew": 720,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "newOriginals": 631,
+    "newOriginals": 642,
     "existingCompletions": 20,
-    "distinctQuestions": 651,
-    "lessonTranslations": 628,
+    "distinctQuestions": 662,
+    "lessonTranslations": 640,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 134,
-    "distinctTranslatedRecordIds": 6084,
+    "acceptedReceipts": 136,
+    "distinctTranslatedRecordIds": 6192,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-direct-proportion@1",
+  "activeUnit": "unit:foundation-primary-inverse-proportion@1",
   "activePhase": "primary",
-  "nextObjective": "Recognize a constant quotient on positive inputs and check the zero case separately, with table, formula, graph and model limitations.",
+  "nextObjective": "Recognize a constant positive product, compare reciprocal factors and distinguish inverse proportion from a general decrease.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4441,9 +4441,96 @@
         "recovery"
       ],
       "scopeNote": "International proportional allocation. Exact division without arbitrary rounding. No claim that a chosen ratio alone implies a fair outcome."
+    },
+    {
+      "unit": "unit:foundation-primary-direct-proportion@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-ratio-share@1",
+      "objective": "learning-objective:foundation-primary-direct-proportion@1",
+      "concept": "concept:foundation-primary-direct-proportion@1",
+      "course": "course:foundation-primary-direct-proportion@1",
+      "draftReceipts": [
+        "3d4b4e7a1ca4a9453f43a43e34f0717b846fe430466804a206d2df28a260ed99",
+        "0cacdee6718a52ddfd5566f6599149f449a1e7fb9d83fde7b304cf2d3769a5b7"
+      ],
+      "recordsAdded": 171,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-direct-proportion.json",
+      "lesson": "math-primary-direct-proportion-lesson.json",
+      "guide": "math-primary-direct-proportion-guide.md",
+      "checkpoint": "authoring/274.txt + 273.txt + direct-proportion-reasoned.txt + direct-proportion-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 3,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 192,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "tableCases": 369660,
+        "exactRule": 20,
+        "inconsistent": 369640,
+        "partialMatches": 6040,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed rates from graph intervals, checked positive-input quotients and origin conditions separately. Restricted the model to possible packet counts and times before overflow. Compared a square's side with perimeter and area.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified all eleven answers and recalculated positive rates, a time unit conversion, chart intervals, time to capacity and admissible packet counts.",
+        "Checked 369660 possible rows on an uneven input grid. No extrapolation from finite matches without an explicit model."
+      ],
+      "practiceChecks": [
+        "Connect a common multiplier to the origin, table and graph, distinguishing continuous and discrete inputs.",
+        "Compare graph scales, separate total flow from retained volume, and identify a single recording error under a stated guarantee."
+      ],
+      "coverage": "Direct proportionality, constant factors smaller than one, units and scales, straight lines through the origin, counterexamples, discrete points, assumptions and limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Nonnegative inputs, positive rates, no division at zero. The paper mass estimate in the guide relies on an explicit sampling assumption."
     }
   ],
-  "activeReason": "Vary the input after studying fixed pairs. Distinguish a constant multiplier from any increasing pattern or an isolated doubling.",
+  "activeReason": "Contrast the constant quotient in direct proportion with a fixed product. Check discrete restrictions and distinguish total time from time that can scale.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4501,24 +4588,25 @@
     "unit:foundation-primary-percent-change@1": "e32bd17e7cc06a835c8dd7bf93aa95a53cef2d6a10211ca5927c6feba003865d",
     "unit:foundation-primary-proportion@1": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9",
     "unit:foundation-primary-ratio-share@1": "de4879be6b8bbac94ee4134316c8cbe7b60ae506dd07c3563d6506ef945428d7",
-    "unit:foundation-primary-direct-proportion@1": "39860307c8ec1b864bd66863475e4f4dd6563c79229459e4e1b256b802494c32"
+    "unit:foundation-primary-direct-proportion@1": "39860307c8ec1b864bd66863475e4f4dd6563c79229459e4e1b256b802494c32",
+    "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4"
   },
-  "pendingAfter": "Contrast inverse proportionality using a constant product and positive inputs.",
+  "pendingAfter": "Begin plane geometry with points, segments, rays and lines. Link back to the introductory shape and length concepts.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-direct-proportion@1",
+    "unit": "unit:foundation-primary-inverse-proportion@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-ratio-share@1",
-    "objective": "learning-objective:foundation-primary-direct-proportion@1",
-    "concept": "concept:foundation-primary-direct-proportion@1",
-    "course": "course:foundation-primary-direct-proportion@1",
+    "prerequisite": "concept:foundation-primary-direct-proportion@1",
+    "objective": "learning-objective:foundation-primary-inverse-proportion@1",
+    "concept": "concept:foundation-primary-inverse-proportion@1",
+    "course": "course:foundation-primary-inverse-proportion@1",
     "draftReceipts": [
-      "3d4b4e7a1ca4a9453f43a43e34f0717b846fe430466804a206d2df28a260ed99",
-      "0cacdee6718a52ddfd5566f6599149f449a1e7fb9d83fde7b304cf2d3769a5b7"
+      "9e8a1f66d11ba90e5fcf9af80632c6d1c1ee2ed8f278d4f9d8723fea7f14566b",
+      "77853b1a2d9e177f55b287192bf3eff1525cb313cd3b677d121657c664471ac9"
     ],
-    "recordsAdded": 171,
+    "recordsAdded": 174,
     "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -4530,32 +4618,32 @@
       },
       "type": {
         "choice": 3,
-        "multiple": 3,
+        "multiple": 2,
         "numeric": 2,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-direct-proportion.json",
-    "lesson": "math-primary-direct-proportion-lesson.json",
-    "guide": "math-primary-direct-proportion-guide.md",
-    "checkpoint": "authoring/274.txt + 273.txt + direct-proportion-reasoned.txt + direct-proportion-selected.txt",
+    "sourcePacket": "foundation-primary-inverse-proportion.json",
+    "lesson": "math-primary-inverse-proportion-lesson.json",
+    "guide": "math-primary-inverse-proportion-guide.md",
+    "checkpoint": "authoring/276.txt + 275.txt + inverse-proportion-reasoned.txt + inverse-proportion-units.txt",
     "evidence": {
       "independentRecount": 11,
-      "manualItems": 3,
-      "objectiveItems": 8,
+      "manualItems": 4,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 192,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "tableCases": 369660,
-      "exactRule": 20,
-      "inconsistent": 369640,
-      "partialMatches": 6040,
+      "intervals": 31320,
+      "feasible": 28512,
+      "multipleSolutions": 25355,
+      "singleSolution": 3157,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4564,7 +4652,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recomputed rates from graph intervals, checked positive-input quotients and origin conditions separately. Restricted the model to possible packet counts and times before overflow. Compared a square's side with perimeter and area.",
+    "review": "Recomputed constant products and tested endpoints of allowable times without rounding. Assigned distinct keys to reading speed from a graph and calculating elapsed minutes. Unified the speed symbols across locales after the initial validation rejected a unit mismatch.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

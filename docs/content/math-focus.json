@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-mean@1",
+  "activeUnit": "unit:foundation-primary-mean-change@1",
   "activePhase": "primary",
-  "nextObjective": "Find the arithmetic mean as an equal share and as a balance of differences.",
+  "nextObjective": "Predict and quantify changes when adding or removing observations and combine unequal groups.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8730,9 +8730,94 @@
         "recovery"
       ],
       "scopeNote": "A dot represents one observation. Order of measurement is not encoded."
+    },
+    {
+      "unit": "unit:foundation-primary-mean@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-dot-plot@1",
+      "objective": "learning-objective:foundation-primary-mean@1",
+      "concept": "concept:foundation-primary-mean@1",
+      "course": "course:foundation-primary-mean@1",
+      "draftReceipts": [
+        "88ce90fc947f09be7a1748e00d4acc3c2959337f4acf307359de5da5779abac8",
+        "5c2c4ed1f7dd96229723a615e45e84006aa6385b886b9289e3571ec50eeef987"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-mean.json",
+      "lesson": "math-primary-mean-lesson.json",
+      "guide": "math-primary-mean-guide.md",
+      "checkpoint": "authoring/375.txt + 374.txt + mean-comparisons.txt + mean-shares.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "boxTuples": 770,
+        "possibleTotals": 4,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed equal shares, recorded zeros, weighted readings, endpoints for rounded means and all four-box counts with the given minimum and maximum. Compared inclusive puzzle deadlines and rubric examples.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the three-language arithmetic and reasons for including zeros, preserving repeated measurements and interpreting rounded means.",
+        "Checked every ordered four-box configuration with both extrema and compared counts at inclusive time limits."
+      ],
+      "practiceChecks": [
+        "Find the smallest number of books to transfer between boxes.",
+        "Recover a subtotal without assigning invented individual counts."
+      ],
+      "coverage": "Arithmetic mean as equal sharing, frequencies, totals, bounds and interpretation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Give every observation equal weight. Recover totals exactly only when the reported mean is exact."
     }
   ],
-  "activeReason": "Combine observed numerical values after studying how individual values are distributed.",
+  "activeReason": "Use exact totals and counts to explain why averaging group means can give the wrong result.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -8840,22 +8925,23 @@
     "unit:foundation-primary-pie-chart@1": "b7ce5f81d9e90a4b0618489dcea1d61cc4d3d4bb2b7ea5d4442295f779a58096",
     "unit:foundation-primary-strip-chart@1": "94e292dbe313f6c7df7552497bdbe2edc6a2a5aa7923a9e6098ada3df90f6191",
     "unit:foundation-primary-dot-plot@1": "97f3cf34edae5f0d4954312edda3478f00a1dcf30989d243a455adde3b2a897e",
-    "unit:foundation-primary-mean@1": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b"
+    "unit:foundation-primary-mean@1": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b",
+    "unit:foundation-primary-mean-change@1": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d"
   },
-  "pendingAfter": "Combine group means by weighting the groups and examine the effects of adding and removing observations.",
+  "pendingAfter": "Order the data and locate the median, including for even counts and repeated values.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-mean@1",
+    "unit": "unit:foundation-primary-mean-change@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-dot-plot@1",
-    "objective": "learning-objective:foundation-primary-mean@1",
-    "concept": "concept:foundation-primary-mean@1",
-    "course": "course:foundation-primary-mean@1",
+    "prerequisite": "concept:foundation-primary-mean@1",
+    "objective": "learning-objective:foundation-primary-mean-change@1",
+    "concept": "concept:foundation-primary-mean-change@1",
+    "course": "course:foundation-primary-mean-change@1",
     "draftReceipts": [
-      "88ce90fc947f09be7a1748e00d4acc3c2959337f4acf307359de5da5779abac8",
-      "5c2c4ed1f7dd96229723a615e45e84006aa6385b886b9289e3571ec50eeef987"
+      "6824278e313836a6460350778265f0f558e20871abb2a611a386039e0c48cd26",
+      "3df7aa69b619dd76bda9deab8000a07ea60fa54c6d885e0a4bf65b0f133dc263"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -8878,10 +8964,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-mean.json",
-    "lesson": "math-primary-mean-lesson.json",
-    "guide": "math-primary-mean-guide.md",
-    "checkpoint": "authoring/375.txt + 374.txt + mean-comparisons.txt + mean-shares.txt",
+    "sourcePacket": "foundation-primary-mean-change.json",
+    "lesson": "math-primary-mean-change-lesson.json",
+    "guide": "math-primary-mean-change-guide.md",
+    "checkpoint": "authoring/377.txt + 376.txt + mean-change-comparisons.txt + mean-change-groups.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -8891,8 +8977,9 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "boxTuples": 770,
-      "possibleTotals": 4,
+      "unorderedPairs": 66,
+      "validPairs": 2,
+      "clubSplits": 5,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -8901,7 +8988,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recomputed equal shares, recorded zeros, weighted readings, endpoints for rounded means and all four-box counts with the given minimum and maximum. Compared inclusive puzzle deadlines and rubric examples.",
+    "review": "Compared the change in the sum with the change in the number of observations. Checked all remaining score pairs, five transfers and positive group splits, de-duplicated a shared book, and reconstructed the change in the mix of walkers.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

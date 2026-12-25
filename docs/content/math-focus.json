@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-parallelogram-area@1",
+  "activeUnit": "unit:foundation-primary-triangle-area@1",
   "activePhase": "primary",
-  "nextObjective": "Find the perpendicular height for a chosen base and derive the area of a parallelogram by dissection.",
+  "nextObjective": "Use a congruent copy to find a triangle’s area and reason about different bases and heights.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -6848,9 +6848,94 @@
         "recovery"
       ],
       "scopeNote": "All dimensions refer to aligned rectangles. Shared edges have no area."
+    },
+    {
+      "unit": "unit:foundation-primary-parallelogram-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-composite-area@1",
+      "objective": "learning-objective:foundation-primary-parallelogram-area@1",
+      "concept": "concept:foundation-primary-parallelogram-area@1",
+      "course": "course:foundation-primary-parallelogram-area@1",
+      "draftReceipts": [
+        "28ad3a8cc4aa7783f9b14e2954ac6b1b4bf638f3c4e98443a623489764718e1c",
+        "c110ec5f74560dcbe14f4d69908a590d9b78c0065399d11042d3d95f80354faf"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-parallelogram-area.json",
+      "lesson": "math-primary-parallelogram-area-lesson.json",
+      "guide": "math-primary-parallelogram-area-guide.md",
+      "checkpoint": "authoring/331.txt + 330.txt + parallelogram-area-comparisons.txt + parallelogram-area-heights.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "coordinateCases": 15333,
+        "externalFeet": 11107,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Rebuilt parallelograms in coordinates and checked the product against signed polygon area, including overhangs. Verified the two base choices, hinge positions, changing height, scale drawings and unused material.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified base and perpendicular height pairs using polygon areas and distances.",
+        "Moved the upper edge past both endpoints and checked cuts, fixed bars and scaling."
+      ],
+      "practiceChecks": [
+        "Draw the height to an extended base.",
+        "Find the new height after a change of base."
+      ],
+      "coverage": "Perpendicular height, dissection, overhangs, alternative bases, area and perimeter invariance.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The base and height have matching units. The height can lie outside the shape."
     }
   ],
-  "activeReason": "Dissection extends the rectangle area rule to sloping sides while preserving the covered region.",
+  "activeReason": "Pairing triangles connects a new area formula to the parallelogram area already established.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -6936,22 +7021,23 @@
     "unit:foundation-primary-rectangle-area@1": "d5c84c9881f93fa1368fc56ff6e6bc305d52e07ff0939841aa48f276f612aabd",
     "unit:foundation-primary-area-units@1": "4689dd0b49c8f18a68b4e2f2f51b0b146ac2f8532968987c76b960ff35894879",
     "unit:foundation-primary-composite-area@1": "f93f6d75dda849f8645f286a8a7ea32164283f3948a739cd8c6b4f666858a6d4",
-    "unit:foundation-primary-parallelogram-area@1": "2173108a2f0e03d5bd5dd66db1e5d8addcb763e37df0cc02b92dcc064b42abb6"
+    "unit:foundation-primary-parallelogram-area@1": "2173108a2f0e03d5bd5dd66db1e5d8addcb763e37df0cc02b92dcc064b42abb6",
+    "unit:foundation-primary-triangle-area@1": "278efc0773ceb226904c8b3ae4bd607c5ec3c16a25cf014912e20026e819e6ef"
   },
-  "pendingAfter": "Pair congruent triangles to derive the triangle area rule.",
+  "pendingAfter": "Derive the trapezoid area formula by rotating a congruent copy.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-parallelogram-area@1",
+    "unit": "unit:foundation-primary-triangle-area@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-composite-area@1",
-    "objective": "learning-objective:foundation-primary-parallelogram-area@1",
-    "concept": "concept:foundation-primary-parallelogram-area@1",
-    "course": "course:foundation-primary-parallelogram-area@1",
+    "prerequisite": "concept:foundation-primary-parallelogram-area@1",
+    "objective": "learning-objective:foundation-primary-triangle-area@1",
+    "concept": "concept:foundation-primary-triangle-area@1",
+    "course": "course:foundation-primary-triangle-area@1",
     "draftReceipts": [
-      "28ad3a8cc4aa7783f9b14e2954ac6b1b4bf638f3c4e98443a623489764718e1c",
-      "c110ec5f74560dcbe14f4d69908a590d9b78c0065399d11042d3d95f80354faf"
+      "496a7b12f4ab7d377065c0d8aa8a8a95ed7c871fbe8b69e4f8a12155775b3aa3",
+      "b08fe669debbde471652181610e6aa3626b169304100c29c2e0d72bea7af580d"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -6974,10 +7060,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-parallelogram-area.json",
-    "lesson": "math-primary-parallelogram-area-lesson.json",
-    "guide": "math-primary-parallelogram-area-guide.md",
-    "checkpoint": "authoring/331.txt + 330.txt + parallelogram-area-comparisons.txt + parallelogram-area-heights.txt",
+    "sourcePacket": "foundation-primary-triangle-area.json",
+    "lesson": "math-primary-triangle-area-lesson.json",
+    "guide": "math-primary-triangle-area-guide.md",
+    "checkpoint": "authoring/333.txt + 332.txt + triangle-area-comparisons.txt + triangle-area-heights.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -6987,8 +7073,8 @@
       "localeViews": 99,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "coordinateCases": 15333,
-      "externalFeet": 11107,
+      "pairedTriangles": 9408,
+      "interiorPoints": 14151,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6997,7 +7083,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Rebuilt parallelograms in coordinates and checked the product against signed polygon area, including overhangs. Verified the two base choices, hinge positions, changing height, scale drawings and unused material.",
+    "review": "Checked congruent half-turn pairs and exterior heights, area ratios, displaced vertices and opposite shaded parts. Reconciled the inset triangle with the complement after correcting a draft key before staging.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

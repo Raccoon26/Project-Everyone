@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-inverse-proportion@1",
+  "activeUnit": "unit:foundation-primary-lines@1",
   "activePhase": "primary",
-  "nextObjective": "Recognize a constant positive product, compare reciprocal factors and distinguish inverse proportion from a general decrease.",
+  "nextObjective": "Distinguish points, lines, segments and rays by their endpoints, direction and extent. Use betweenness and midpoint constraints.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4528,9 +4528,96 @@
         "recovery"
       ],
       "scopeNote": "Nonnegative inputs, positive rates, no division at zero. The paper mass estimate in the guide relies on an explicit sampling assumption."
+    },
+    {
+      "unit": "unit:foundation-primary-inverse-proportion@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-direct-proportion@1",
+      "objective": "learning-objective:foundation-primary-inverse-proportion@1",
+      "concept": "concept:foundation-primary-inverse-proportion@1",
+      "course": "course:foundation-primary-inverse-proportion@1",
+      "draftReceipts": [
+        "9e8a1f66d11ba90e5fcf9af80632c6d1c1ee2ed8f278d4f9d8723fea7f14566b",
+        "77853b1a2d9e177f55b287192bf3eff1525cb313cd3b677d121657c664471ac9"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-inverse-proportion.json",
+      "lesson": "math-primary-inverse-proportion-lesson.json",
+      "guide": "math-primary-inverse-proportion-guide.md",
+      "checkpoint": "authoring/276.txt + 275.txt + inverse-proportion-reasoned.txt + inverse-proportion-units.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "intervals": 31320,
+        "feasible": 28512,
+        "multipleSolutions": 25355,
+        "singleSolution": 3157,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed constant products and tested endpoints of allowable times without rounding. Assigned distinct keys to reading speed from a graph and calculating elapsed minutes. Unified the speed symbols across locales after the initial validation rejected a unit mismatch.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested 31320 combinations of total minutes and per-team limits against all admissible team sizes, with no rounding of fractional times.",
+        "Rechecked fixed distances, graph values, conversion to minutes and the nonzero constraint. Rejected an incompatible speed notation before registration."
+      ],
+      "practiceChecks": [
+        "Separate constant sums and products in tables and rectangles.",
+        "Identify when parallel work changes only part of elapsed time and contrast continuous and discrete domains."
+      ],
+      "coverage": "Positive constant product, reciprocal changes, variable rate, nonzero axes, graph curvature, units and restricted inputs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ideal rates for stated domains. No assumption of actual equipment performance or guarantee for an unmodeled system."
     }
   ],
-  "activeReason": "Contrast the constant quotient in direct proportion with a fixed product. Check discrete restrictions and distinguish total time from time that can scale.",
+  "activeReason": "Begin plane geometry from previously verified length comparisons and observed shapes. The preceding inverse proportion work is not a prerequisite for this topic.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4589,22 +4676,23 @@
     "unit:foundation-primary-proportion@1": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9",
     "unit:foundation-primary-ratio-share@1": "de4879be6b8bbac94ee4134316c8cbe7b60ae506dd07c3563d6506ef945428d7",
     "unit:foundation-primary-direct-proportion@1": "39860307c8ec1b864bd66863475e4f4dd6563c79229459e4e1b256b802494c32",
-    "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4"
+    "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4",
+    "unit:foundation-primary-lines@1": "c259f681f0973582007236d23fe9c271ca432d7c0cae7bf65bb75a90505e0c4b"
   },
-  "pendingAfter": "Begin plane geometry with points, segments, rays and lines. Link back to the introductory shape and length concepts.",
+  "pendingAfter": "Angles and turns, then classification, measurement, perpendicular and parallel lines.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-inverse-proportion@1",
+    "unit": "unit:foundation-primary-lines@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-direct-proportion@1",
-    "objective": "learning-objective:foundation-primary-inverse-proportion@1",
-    "concept": "concept:foundation-primary-inverse-proportion@1",
-    "course": "course:foundation-primary-inverse-proportion@1",
+    "prerequisite": "concept:foundation-compare-lengths@1",
+    "objective": "learning-objective:foundation-primary-lines@1",
+    "concept": "concept:foundation-primary-lines@1",
+    "course": "course:foundation-primary-lines@1",
     "draftReceipts": [
-      "9e8a1f66d11ba90e5fcf9af80632c6d1c1ee2ed8f278d4f9d8723fea7f14566b",
-      "77853b1a2d9e177f55b287192bf3eff1525cb313cd3b677d121657c664471ac9"
+      "a7787ac6f5a696e9032c7b6277e8ab4aa255cfd290c151f48b9ca5aa88cdf35a",
+      "a1c3bbb8512b8e6cd252ce5a0d0d223c2199500e3a6a70c2feb7f2d97d86fef4"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -4612,9 +4700,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
-        "standard": 5
+        "advanced": 3,
+        "introductory": 1,
+        "standard": 7
       },
       "type": {
         "choice": 3,
@@ -4627,10 +4715,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-inverse-proportion.json",
-    "lesson": "math-primary-inverse-proportion-lesson.json",
-    "guide": "math-primary-inverse-proportion-guide.md",
-    "checkpoint": "authoring/276.txt + 275.txt + inverse-proportion-reasoned.txt + inverse-proportion-units.txt",
+    "sourcePacket": "foundation-primary-lines.json",
+    "lesson": "math-primary-lines-lesson.json",
+    "guide": "math-primary-lines-guide.md",
+    "checkpoint": "authoring/278.txt + 277.txt + lines-reasoned.txt + lines-selected.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -4640,10 +4728,8 @@
       "localeViews": 99,
       "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "intervals": 31320,
-      "feasible": 28512,
-      "multipleSolutions": 25355,
-      "singleSolution": 3157,
+      "gapCases": 15625,
+      "positions": 4,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4652,7 +4738,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recomputed constant products and tested endpoints of allowable times without rounding. Assigned distinct keys to reading speed from a graph and calculating elapsed minutes. Unified the speed symbols across locales after the initial validation rejected a unit mismatch.",
+    "review": "Checked membership of points, ray direction and endpoint naming. Enumerated positive gaps, all relative placements for two fixed distances, and unordered endpoint pairs. Used length comparison from the earlier measurement sequence.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

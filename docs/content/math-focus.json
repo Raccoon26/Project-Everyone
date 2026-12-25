@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-decimal-division@1",
+  "activeUnit": "unit:foundation-primary-factors@1",
   "activePhase": "primary",
-  "nextObjective": "Model sharing and grouping, transform an equivalent quotient, verify decimal quotients and interpret remainders in their original units.",
+  "nextObjective": "Determine all positive factors, pair them and justify whether a division leaves no remainder.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -3224,9 +3224,96 @@
         "recovery"
       ],
       "scopeNote": "Nonnegative finite factors and uniform rates used for primary practice. Regional scope differs. Consult the guide for curriculum references."
+    },
+    {
+      "unit": "unit:foundation-primary-decimal-division@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-decimal-product@1",
+      "objective": "learning-objective:foundation-primary-decimal-division@1",
+      "concept": "concept:foundation-primary-decimal-division@1",
+      "course": "course:foundation-primary-decimal-division@1",
+      "draftReceipts": [
+        "94eeac501511a3a553b5f179e71735239beab5433c6dd32add5e67513045956d",
+        "53e18af0a97c343d44a9bba7a25e6fa6dca2c2952488e039027d2995328226f1"
+      ],
+      "recordsAdded": 203,
+      "newDrafts": 13,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 6
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 5
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-decimal-division.json",
+      "lesson": "math-primary-decimal-division-lesson.json",
+      "guide": "math-primary-decimal-division-guide.md",
+      "checkpoint": "authoring/241.txt + 240.txt + 239-compact.txt + decimal-division-selected.txt",
+      "evidence": {
+        "independentRecount": 13,
+        "manualItems": 5,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 13,
+        "localeViews": 117,
+        "responseChecks": 165,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairs": 165275,
+        "exactWholeGroups": 3869,
+        "partialGroups": 161406,
+        "exactAtTenthsAfterRemainder": 4791,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked whole and tenth group remainders in original units, decimal long division and rounded quantities. Condensed the English regrouping rubric after a pre-registration length failure. Rechecked the group count versus storage distinction.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 165,275 positive-divisor cases in integer units, including equivalent division and original remainders at whole and tenths precision.",
+        "A long English rubric failed preflight. Tightened the explanation while retaining successive exchanges and exact multiplication, then reran all gates."
+      ],
+      "practiceChecks": [
+        "Pairs of sharing and grouping, missing zero in the quotient, continuing long division and rejecting division by zero after display rounding.",
+        "Applied to unit price, elapsed time, full versus required containers and rounded length. Added steps on recurring units to the lesson guide."
+      ],
+      "coverage": "Both meanings of division, conversion, exact multiplication check, inverse units, nonterminating results, bounds and rounding under a stated precision.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Nonnegative terminating inputs with strictly positive divisors. Fractional group counts and a first look at recurring quotients. No recurring-decimal algebra."
     }
   ],
-  "activeReason": "Use multiplication to check a quotient. Reuse the exact decimal unit and place-value transformations, and distinguish remainder, rounding and extra capacity.",
+  "activeReason": "Revisit whole-number quotients and remainders to build exact divisibility, before multiples and common factors.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -3270,61 +3357,62 @@
     "unit:foundation-primary-decimal-round@1": "943beb46760d3e2ae53cba6ed18e5e966d664aeee61aa679faa28b83c6c46471",
     "unit:foundation-primary-decimal-sums@1": "c4f1d0a4410398e519fd535cf0f4e6075870cff29222afef7fbdc2fe5a3259dc",
     "unit:foundation-primary-decimal-product@1": "bb2d2a858870098d9282d446125dccd1727eb509c6d886721ebb79c3e606f849",
-    "unit:foundation-primary-decimal-division@1": "3c9f68523aae638bab3810492ddda389e1148d0dce30d76b9afc2b2738bfb5fe"
+    "unit:foundation-primary-decimal-division@1": "3c9f68523aae638bab3810492ddda389e1148d0dce30d76b9afc2b2738bfb5fe",
+    "unit:foundation-primary-factors@1": "1acb7cc28b07ac5a0adba7c4104a85eb7688c6b1125ec3133da7dcb52be01704"
   },
-  "pendingAfter": "Factors and multiples, ratios, percentages with the two legacy completions, proportionality, geometry, measurement and data.",
+  "pendingAfter": "Multiples, common factors and multiples, primes and composite numbers, ratios, percentages, geometry, measurement and data.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-decimal-division@1",
+    "unit": "unit:foundation-primary-factors@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-decimal-product@1",
-    "objective": "learning-objective:foundation-primary-decimal-division@1",
-    "concept": "concept:foundation-primary-decimal-division@1",
-    "course": "course:foundation-primary-decimal-division@1",
+    "prerequisite": "concept:foundation-primary-decimal-division@1",
+    "objective": "learning-objective:foundation-primary-factors@1",
+    "concept": "concept:foundation-primary-factors@1",
+    "course": "course:foundation-primary-factors@1",
     "draftReceipts": [
-      "94eeac501511a3a553b5f179e71735239beab5433c6dd32add5e67513045956d",
-      "53e18af0a97c343d44a9bba7a25e6fa6dca2c2952488e039027d2995328226f1"
+      "6c3f231591cad61b0f7e804441632d46d7bd24a5023da37e25e524aa6e22cf36",
+      "ef4ca0e3e828d27020ce9813eeb4b7a78dda42fc13e49e87326a693c4ff04658"
     ],
-    "recordsAdded": 203,
-    "newDrafts": 13,
+    "recordsAdded": 187,
+    "newDrafts": 12,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 2,
-        "standard": 6
+        "advanced": 4,
+        "introductory": 3,
+        "standard": 5
       },
       "type": {
-        "choice": 4,
-        "multiple": 2,
+        "choice": 3,
+        "multiple": 3,
         "numeric": 2,
-        "proof": 5
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-decimal-division.json",
-    "lesson": "math-primary-decimal-division-lesson.json",
-    "guide": "math-primary-decimal-division-guide.md",
-    "checkpoint": "authoring/241.txt + 240.txt + 239-compact.txt + decimal-division-selected.txt",
+    "sourcePacket": "foundation-primary-factors.json",
+    "lesson": "math-primary-factors-lesson.json",
+    "guide": "math-primary-factors-guide.md",
+    "checkpoint": "authoring/quality-correction-040.txt + 244.txt (archived) + 243.txt + 242.txt + factors-selected.txt",
     "evidence": {
-      "independentRecount": 13,
-      "manualItems": 5,
+      "independentRecount": 12,
+      "manualItems": 4,
       "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 13,
-      "localeViews": 117,
-      "responseChecks": 165,
+      "distinctRendered": 12,
+      "localeViews": 108,
+      "responseChecks": 195,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pairs": 165275,
-      "exactWholeGroups": 3869,
-      "partialGroups": 161406,
-      "exactAtTenthsAfterRemainder": 4791,
+      "integers": 3000,
+      "factorPairs": 12275,
+      "squares": 54,
+      "chains": 115307,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -3333,7 +3421,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked whole and tenth group remainders in original units, decimal long division and rounded quantities. Condensed the English regrouping rubric after a pre-registration length failure. Rechecked the group count versus storage distinction.",
+    "review": "Verified complete lists by testing divisors and pairing from opposite ends. Switched the final task to a nonsquare so an earlier model answer no longer supplied its list. Checked counterexamples and equal partners.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

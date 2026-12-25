@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-proportion@1",
+  "activeUnit": "unit:foundation-primary-ratio-share@1",
   "activePhase": "primary",
-  "nextObjective": "Recognize and solve a proportion using equivalent ratios and equality of cross products. Align corresponding quantities and enforce valid reference amounts.",
+  "nextObjective": "Divide a specified total into ratio shares, verify both sum and order, and decide when whole objects can be allocated exactly.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4267,9 +4267,96 @@
         "recovery"
       ],
       "scopeNote": "International primary mathematics, exact rates for positive bases unless the exercise specifically tests an undefined rate."
+    },
+    {
+      "unit": "unit:foundation-primary-proportion@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-percent-change@1",
+      "objective": "learning-objective:foundation-primary-proportion@1",
+      "concept": "concept:foundation-primary-proportion@1",
+      "course": "course:foundation-primary-proportion@1",
+      "draftReceipts": [
+        "e3616ee7456814bcf0837e46d3405592f7c2b82d23c9d24b861e19042dfe268b",
+        "d761321d797068593605e800bbd4076b40eacd0a8372f93a09ec087166a0e9a1"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-proportion.json",
+      "lesson": "math-primary-proportion-lesson.json",
+      "guide": "math-primary-proportion-guide.md",
+      "checkpoint": "authoring/270.txt + 269.txt + quality-correction-043.txt + proportion-reasoned.txt + 268.txt + proportion-selected.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedTuples": 390625,
+        "validEqualities": 2672,
+        "invalidDenominatorMatches": 1825,
+        "reversible": 2096,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared cross products with reduced fractions, excluded zero reference amounts, and checked a rotated image, a fixed setup fee and a common intermediate count. Omitted a second enlargement draft because its method overlapped with the selected applications.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 390625 ordered tuples with fraction simplification, including 1825 equal-product cases rejected for zero denominators.",
+        "After all verified digests were available, repeated the independent validation for all eleven questions. A second enlargement draft was not staged."
+      ],
+      "practiceChecks": [
+        "Identify the outer and inner pairs, replace a missing term, and repair a false proportion.",
+        "Align units and orientation, identify a fixed charge, and connect two ratios with a shared quantity."
+      ],
+      "coverage": "Positive reference terms, equal fractions, cross products, zeros and solution sets, whole counts, decimal scaling and multistep correspondence.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "International equations with nonnegative numerators and positive denominators. Optional reasoning tasks do not assume formal algebra."
     }
   ],
-  "activeReason": "Connect known equivalent ratios and percentage relationships to equations with unknown terms before dividing totals into shares.",
+  "activeReason": "Apply equal ratios to the relationship between a part and the total before varying the total in direct proportion.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4325,22 +4412,23 @@
     "unit:foundation-primary-ratio-value@1": "17b9fa3317c63fa7bcf4e2615e88ca7f47e67fe07eca315a9651ec1af4f80add",
     "unit:foundation-primary-percent-meaning@1": "c689b7a51aa4eabb69c5d8d554edc0088e47e6ffb7750e77568b362870c96263",
     "unit:foundation-primary-percent-change@1": "e32bd17e7cc06a835c8dd7bf93aa95a53cef2d6a10211ca5927c6feba003865d",
-    "unit:foundation-primary-proportion@1": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9"
+    "unit:foundation-primary-proportion@1": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9",
+    "unit:foundation-primary-ratio-share@1": "de4879be6b8bbac94ee4134316c8cbe7b60ae506dd07c3563d6506ef945428d7"
   },
-  "pendingAfter": "Divide a whole into specified ratio shares, then investigate direct and inverse relationships.",
+  "pendingAfter": "Direct proportionality in tables, descriptions and graphs. Then investigate inverse proportionality.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-proportion@1",
+    "unit": "unit:foundation-primary-ratio-share@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-percent-change@1",
-    "objective": "learning-objective:foundation-primary-proportion@1",
-    "concept": "concept:foundation-primary-proportion@1",
-    "course": "course:foundation-primary-proportion@1",
+    "prerequisite": "concept:foundation-primary-proportion@1",
+    "objective": "learning-objective:foundation-primary-ratio-share@1",
+    "concept": "concept:foundation-primary-ratio-share@1",
+    "course": "course:foundation-primary-ratio-share@1",
     "draftReceipts": [
-      "e3616ee7456814bcf0837e46d3405592f7c2b82d23c9d24b861e19042dfe268b",
-      "d761321d797068593605e800bbd4076b40eacd0a8372f93a09ec087166a0e9a1"
+      "f1946423e4393dbdbe9dad9cee32e9063c53eae41f5f3bf8a37626cb0f139a9d",
+      "6956b482d4ad00f867c56f86197b8454cb0e1742455ab743c7e0be5324092d3a"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -4363,10 +4451,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-proportion.json",
-    "lesson": "math-primary-proportion-lesson.json",
-    "guide": "math-primary-proportion-guide.md",
-    "checkpoint": "authoring/270.txt + 269.txt + quality-correction-043.txt + proportion-reasoned.txt + 268.txt + proportion-selected.txt",
+    "sourcePacket": "foundation-primary-ratio-share.json",
+    "lesson": "math-primary-ratio-share-lesson.json",
+    "guide": "math-primary-ratio-share-guide.md",
+    "checkpoint": "authoring/272.txt + 271.txt + ratio-share-reasoned.txt + ratio-share-selected.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -4376,10 +4464,10 @@
       "localeViews": 99,
       "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderedTuples": 390625,
-      "validEqualities": 2672,
-      "invalidDenominatorMatches": 1825,
-      "reversible": 2096,
+      "allocations": 27000,
+      "feasible": 3764,
+      "nontrivialReductions": 1712,
+      "caseConstraints": 868,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4388,7 +4476,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared cross products with reduced fractions, excluded zero reference amounts, and checked a rotated image, a fixed setup fee and a common intermediate count. Omitted a second enlargement draft because its method overlapped with the selected applications.",
+    "review": "Enumerated integer allocations using the sum and ordered ratio as separate constraints. Rechecked a reserve, mixed units, two-stage sharing, fractional weights and the maximum under simultaneous capacity limits.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

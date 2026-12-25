@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-data-decisions@1",
+  "activeUnit": "unit:foundation-primary-chance-words@1",
   "activePhase": "primary",
-  "nextObjective": "Judge how data collection, the denominator and the choice of summary affect what can be claimed.",
+  "nextObjective": "Distinguish impossible, uncertain and certain events and compare chances under explicit rules.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -9069,9 +9069,94 @@
         "recovery"
       ],
       "scopeNote": "Use a numerical range only for quantities with comparable units. Report all equal frequencies explicitly."
+    },
+    {
+      "unit": "unit:foundation-primary-data-decisions@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-mode-range@1",
+      "objective": "learning-objective:foundation-primary-data-decisions@1",
+      "concept": "concept:foundation-primary-data-decisions@1",
+      "course": "course:foundation-primary-data-decisions@1",
+      "draftReceipts": [
+        "266635722c876e00305bfb8b67a212f4f4745e4697c31cbfc86dc759e23f4472"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 2
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-data-decisions.json",
+      "lesson": "math-primary-data-decisions-lesson.json",
+      "guide": "math-primary-data-decisions-guide.md",
+      "checkpoint": "authoring/data-decisions-claims.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "selectionProfiles": 161,
+        "matchingCounts": [[22], [33], [], [55]],
+        "participationProfiles": 9,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked time windows and respondents, blank versus zero, causal alternatives, all feasible multi-choice profiles, whole-person percentages, vote bounds and paired changes. Replaced two preliminary problems with distinct goals after comparison to earlier percent work. Unstaged drafts do not count.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked all feasible multiple-response profiles against the category totals and the number of respondents. Distinguished an unanswered question from a recorded zero.",
+        "Reconstructed feasible rounded reports, possible outcomes of each vote and different accounts for the same paired survey totals."
+      ],
+      "practiceChecks": [
+        "Keep missing responses separate from the other preferences.",
+        "Improve coverage beyond the same visitors at the same time."
+      ],
+      "coverage": "Survey populations, interpretation of percentages, comparisons, evidence and limits of inference.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Describe observed groups precisely. Larger counts alone do not establish cause or coverage."
     }
   ],
-  "activeReason": "Apply displays, measures of center and counts together before introducing uncertainty.",
+  "activeReason": "Build on the distinction between an observation and a claim by examining possible outcomes.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9183,21 +9268,22 @@
     "unit:foundation-primary-mean-change@1": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d",
     "unit:foundation-primary-median@1": "574b452f94790114f525477f57886d57e0cd66c0a4c05a14cdb2658d8aa6d53a",
     "unit:foundation-primary-mode-range@1": "cc38a5c4586f9945c4d190bb0d708aa70d9afd83b3a7e6fce9425991aa860162",
-    "unit:foundation-primary-data-decisions@1": "b5ddaf98a0765ab960ebea729457ed028f3ce618b778fe9cb324ab97b52fb24c"
+    "unit:foundation-primary-data-decisions@1": "b5ddaf98a0765ab960ebea729457ed028f3ce618b778fe9cb324ab97b52fb24c",
+    "unit:foundation-primary-chance-words@1": "7da98a92b286c245d6adb64ed63567f08d650c34b24fc9d4b6ddaac86723bf91"
   },
-  "pendingAfter": "Describe impossible, possible and certain events and compare chances qualitatively.",
+  "pendingAfter": "Compute chances by counting distinct equally likely outcomes and handling overlap.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-data-decisions@1",
+    "unit": "unit:foundation-primary-chance-words@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-mode-range@1",
-    "objective": "learning-objective:foundation-primary-data-decisions@1",
-    "concept": "concept:foundation-primary-data-decisions@1",
-    "course": "course:foundation-primary-data-decisions@1",
+    "prerequisite": "concept:foundation-primary-data-decisions@1",
+    "objective": "learning-objective:foundation-primary-chance-words@1",
+    "concept": "concept:foundation-primary-chance-words@1",
+    "course": "course:foundation-primary-chance-words@1",
     "draftReceipts": [
-      "266635722c876e00305bfb8b67a212f4f4745e4697c31cbfc86dc759e23f4472"
+      "e6f66a0e17f56bfcdc928b79982607204558f51f844b6f1038d0e4e7e0e5ccc7"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -9205,14 +9291,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 2,
-        "standard": 2
+        "advanced": 5,
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 4,
         "multiple": 1,
-        "numeric": 2,
+        "numeric": 1,
         "proof": 4
       }
     },
@@ -9220,10 +9306,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-data-decisions.json",
-    "lesson": "math-primary-data-decisions-lesson.json",
-    "guide": "math-primary-data-decisions-guide.md",
-    "checkpoint": "authoring/data-decisions-claims.txt",
+    "sourcePacket": "foundation-primary-chance-words.json",
+    "lesson": "math-primary-chance-words-lesson.json",
+    "guide": "math-primary-chance-words-guide.md",
+    "checkpoint": "authoring/chance-words-events.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -9231,11 +9317,11 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 105,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "selectionProfiles": 161,
-      "matchingCounts": [[22], [33], [], [55]],
-      "participationProfiles": 9,
+      "threeTicketSets": 10,
+      "consistentSpinners": 15,
+      "optionWitnessCounts": [9, 10, 9, 10],
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9244,7 +9330,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked time windows and respondents, blank versus zero, causal alternatives, all feasible multi-choice profiles, whole-person percentages, vote bounds and paired changes. Replaced two preliminary problems with distinct goals after comparison to earlier percent work. Unstaged drafts do not count.",
+    "review": "Distinguished certain, possible, rare and impossible events. Checked all three-ticket selections, spinner arrangements consistent with the observations, replacement rules, time boundaries and unequal reach.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

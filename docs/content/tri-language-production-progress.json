@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 906,
+  "stagedNew": 950,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 1906,
-  "remainingDistinctQuestions": 498094,
-  "distinctTargetPercent": 0.3812,
+  "cumulativeOriginalCandidates": 1950,
+  "remainingDistinctQuestions": 498050,
+  "distinctTargetPercent": 0.39,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 999,
-  "combinedAllThreeStructural": 1000,
+  "stagedAllThreeInternal": 1043,
+  "combinedAllThreeStructural": 1044,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 906,
+      "newWrittenAndInternallyChecked": 950,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1007,
-      "combinedStructurallyComplete": 1005
+      "combinedWritten": 1051,
+      "combinedStructurallyComplete": 1049
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 906,
+      "newWrittenAndInternallyChecked": 950,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1006,
-      "combinedStructurallyComplete": 1001
+      "combinedWritten": 1050,
+      "combinedStructurallyComplete": 1045
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 906,
+      "newWrittenAndInternallyChecked": 950,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1900,
-      "combinedStructurallyComplete": 1900
+      "combinedWritten": 1944,
+      "combinedStructurallyComplete": 1944
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 821,
-      "cumulative": 858
+      "stagedNew": 865,
+      "cumulative": 902
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 641,
-      "cumulative": 757
+      "stagedNew": 685,
+      "cumulative": 801
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 358,
-      "cumulative": 944
+      "stagedNew": 369,
+      "cumulative": 955
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 131,
-      "cumulative": 224
+      "stagedNew": 139,
+      "cumulative": 232
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 187,
-      "cumulative": 331
+      "stagedNew": 197,
+      "cumulative": 341
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 226,
-      "cumulative": 366
+      "stagedNew": 241,
+      "cumulative": 381
     },
     "symbolic": {
       "registered": 0,
@@ -311,9 +311,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 29364224,
-    "activePayloadBytes": 23452205,
-    "newPayloadBytes": 22399095,
+    "bytes": 30621696,
+    "activePayloadBytes": 24594221,
+    "newPayloadBytes": 23541111,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -1886,6 +1886,46 @@
         "bytes": 3857
       },
       {
+        "file": "310.txt",
+        "sha256": "bc39aee19b109c616384e96aa75a2fcdf12296f1d182dbc9f447fb586d30bae1",
+        "bytes": 2542
+      },
+      {
+        "file": "311.txt",
+        "sha256": "bc2622ff9a2f02e70a8e27bb577c8127cfa397d61e8f769f7e682681f10f8a10",
+        "bytes": 3701
+      },
+      {
+        "file": "312.txt",
+        "sha256": "fbcfbf3842e4cb618eaa6ba99d609dab20a0288f63e1e1cf414844c05eb820f3",
+        "bytes": 2955
+      },
+      {
+        "file": "313.txt",
+        "sha256": "d5c274a6d6cf43235d9f258250245f5898aaf55875f59cc9593e4c1bc315c8c8",
+        "bytes": 3245
+      },
+      {
+        "file": "314.txt",
+        "sha256": "c1fc99282f47e05bfaa6df1bc02852eebedfb394862068de3dede85d6c3ec57a",
+        "bytes": 2695
+      },
+      {
+        "file": "315.txt",
+        "sha256": "0b6ea0e94ad5e0e3659fe07e2d292cfe26aecd3a94fd08a3d8914d034b50665a",
+        "bytes": 3435
+      },
+      {
+        "file": "316.txt",
+        "sha256": "f408d356d86672c902024deaccc001299928ba7cb7695476ef18dac4d125cc87",
+        "bytes": 3080
+      },
+      {
+        "file": "317.txt",
+        "sha256": "9c359fee1a03b51fd5836e642bbd0b5ff1f6144f353a6b98efa008008b40d2d3",
+        "bytes": 3590
+      },
+      {
         "file": "angle-meaning-intro.txt",
         "sha256": "1a22891dea86f26c5e4fd8b2bfd85684ec4163d09297175a0e395bd6656e5e41",
         "bytes": 20079
@@ -1959,6 +1999,31 @@
         "file": "angle-sums-uses.txt",
         "sha256": "fbaf9c1e51e6a9a08ff7e2f1fdcfd9ec12cb335664f38ee62adb02ebaff2e783",
         "bytes": 8778
+      },
+      {
+        "file": "block-views-limits.txt",
+        "sha256": "71e60bb18651d6529453bbf4f1e0b5cd7fa4f97b5a84d3f633fd808fa0fbad90",
+        "bytes": 10294
+      },
+      {
+        "file": "block-views-logic.txt",
+        "sha256": "0816e730a7c6e5fd03dcd393ab5a805cbcae8634ad6553a3e9a75c1954d86bbe",
+        "bytes": 10288
+      },
+      {
+        "file": "block-views-models.txt",
+        "sha256": "f5f8247cf36b481d8c56eb6d526050a24b34442e400810c7634e7f4094f4b351",
+        "bytes": 9368
+      },
+      {
+        "file": "block-views-tables.txt",
+        "sha256": "5c37cb34df0d163f24a0ccf5968643523991e6b09c599efefb69c3428248cb0a",
+        "bytes": 19849
+      },
+      {
+        "file": "block-views-uses.txt",
+        "sha256": "230464d1cdcb620ba251de9b5a680cd63da46830edbc71b05ee3d17ef4d5d3ef",
+        "bytes": 10433
       },
       {
         "file": "box-parts-edges.txt",
@@ -2201,6 +2266,16 @@
         "bytes": 975
       },
       {
+        "file": "cube-nets-faces.txt",
+        "sha256": "550f37b409306cb63775ce0f4bcd3e7ef0c0c84ba889d57643a0cd4bbe0da9ab",
+        "bytes": 20014
+      },
+      {
+        "file": "cube-nets-joins.txt",
+        "sha256": "fb0a11f6f33c2a1faad6b55d936b5a3fbbe1ec50acef6c3d60a0268cec3fb195",
+        "bytes": 9615
+      },
+      {
         "file": "cube-nets-logic.txt",
         "sha256": "a3026bef14fdf88631093afed0d4a339c07ee4daeee3abdbf8d5713a3df75cab",
         "bytes": 9529
@@ -2406,6 +2481,11 @@
         "bytes": 9740
       },
       {
+        "file": "foundation-primary-block-views.json",
+        "sha256": "73a15bb89610d0811c1c9d4c201ce9aeae07ab600219d8de4ae9f48478fde8f9",
+        "bytes": 10336
+      },
+      {
         "file": "foundation-primary-box-parts.json",
         "sha256": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9",
         "bytes": 10245
@@ -2434,6 +2514,11 @@
         "file": "foundation-primary-common-multiples.json",
         "sha256": "bdd909f5788f19c7db066d28a5747af05a0e6ad02dcf2c2da4ad7ac59daceebd",
         "bytes": 10658
+      },
+      {
+        "file": "foundation-primary-cube-nets.json",
+        "sha256": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9",
+        "bytes": 10151
       },
       {
         "file": "foundation-primary-decimal-division.json",
@@ -2596,6 +2681,11 @@
         "bytes": 10079
       },
       {
+        "file": "foundation-primary-prisms-pyramids.json",
+        "sha256": "388ed601b0a2a82a7422f02321f54b6b57c49605e191e56ad967812f2fe26262",
+        "bytes": 10520
+      },
+      {
         "file": "foundation-primary-proportion.json",
         "sha256": "8dd82a0fdf05c04dbdc606c6035d0fc6bbdc134b624ae5b14af18f5a78ba01a9",
         "bytes": 9923
@@ -2634,6 +2724,11 @@
         "file": "foundation-primary-rotation.json",
         "sha256": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd",
         "bytes": 10398
+      },
+      {
+        "file": "foundation-primary-round-solids.json",
+        "sha256": "679784eeda77faf0527c20d81b123443e3b02c7950a5642ebf998fd62bd280a4",
+        "bytes": 10423
       },
       {
         "file": "foundation-primary-split-products.json",
@@ -2976,6 +3071,16 @@
         "bytes": 3716
       },
       {
+        "file": "math-primary-block-views-guide.md",
+        "sha256": "d840e27fad7c284e98ed34a60d37c481cc4ed0e6a9df5625f23c0b9c23c44b9d",
+        "bytes": 2867
+      },
+      {
+        "file": "math-primary-block-views-lesson.json",
+        "sha256": "6c2ec3fe4000c2c638009616c19b8a50a98adbb11c91476f4cee39ce8ae9849c",
+        "bytes": 4687
+      },
+      {
         "file": "math-primary-box-parts-guide.md",
         "sha256": "150b55f87bb218162af9389191f3cfce0a3a90077f7154a861decf9de2743ed6",
         "bytes": 3442
@@ -3034,6 +3139,16 @@
         "file": "math-primary-common-multiples-lesson.json",
         "sha256": "131717f88bfe426c65621ce33bd207f778992cade89f0f044864a186b126d2e9",
         "bytes": 5219
+      },
+      {
+        "file": "math-primary-cube-nets-guide.md",
+        "sha256": "42dc62d8b8075d867e2759cdc7693d763a68ebdba9a60a854e971e0faea3dfb0",
+        "bytes": 3197
+      },
+      {
+        "file": "math-primary-cube-nets-lesson.json",
+        "sha256": "a24c1eec076a429dff912f9be23f6bd76ff5776adad97dfafd106efb4b312ccd",
+        "bytes": 4600
       },
       {
         "file": "math-primary-decimal-division-guide.md",
@@ -3356,6 +3471,16 @@
         "bytes": 4329
       },
       {
+        "file": "math-primary-prisms-pyramids-guide.md",
+        "sha256": "f63fb8666148ce0c4ca3524c8678542e90cb4d4cc08b274484bcb230c0cf07c0",
+        "bytes": 3160
+      },
+      {
+        "file": "math-primary-prisms-pyramids-lesson.json",
+        "sha256": "504da9e9266aab1e67ece18dc26ea41a6761c3272966ff2883ffddd546e2d28f",
+        "bytes": 4997
+      },
+      {
         "file": "math-primary-proportion-guide.md",
         "sha256": "212e42aaab45451b30cf19ccde64a2d798fa15713225deca9fe719ab0449cd3d",
         "bytes": 3744
@@ -3434,6 +3559,16 @@
         "file": "math-primary-rotation-lesson.json",
         "sha256": "e8d65da6f3e12d87ea4fe057dd57a0871f5a01421c7621ab1180a08e3e6229db",
         "bytes": 5107
+      },
+      {
+        "file": "math-primary-round-solids-guide.md",
+        "sha256": "a5ff629a676b571e7a3a10dd28d677e03f5bd8050554d0acd951328131b133ee",
+        "bytes": 3222
+      },
+      {
+        "file": "math-primary-round-solids-lesson.json",
+        "sha256": "bf299f1da9f8c2a2ef6d45d319d0bb9f010b3081e804799e40917f31a8230e84",
+        "bytes": 4962
       },
       {
         "file": "math-primary-split-products-guide.md",
@@ -3539,6 +3674,21 @@
         "file": "math-tens-ones-lesson.json",
         "sha256": "0e77bf97cd131c6250f5ffbd42a3dc11aefc487f400e78a9bceb4343ec21efea",
         "bytes": 4708
+      },
+      {
+        "file": "metric-length-logic.txt",
+        "sha256": "d66c0b983ad4205f32e7258906056a5733aaa066fc33baad1935b1fe62f2cad5",
+        "bytes": 8564
+      },
+      {
+        "file": "metric-length-models.txt",
+        "sha256": "8017410b871a9b21fcd90076486c5cb50c9ff1281b389f57f8757011770f5e93",
+        "bytes": 7943
+      },
+      {
+        "file": "metric-length-uses.txt",
+        "sha256": "f6c1a90c0bc70579a1d7ca53bde9af2dc3ea5295d7d009c472ae6b14cd13c8be",
+        "bytes": 9074
       },
       {
         "file": "multiples-logic.txt",
@@ -3729,6 +3879,31 @@
         "file": "primes-uses.txt",
         "sha256": "d32660600cad744c87992ddf5231c6d56213951bdc2bbc5e99a1c98e97b689c4",
         "bytes": 8581
+      },
+      {
+        "file": "prisms-pyramids-bases.txt",
+        "sha256": "59c2ef502efa3a446980c1199880f013dc54b77ebbee768fc2e78243f0908b14",
+        "bytes": 20740
+      },
+      {
+        "file": "prisms-pyramids-logic.txt",
+        "sha256": "d1fb23c1f2f004382e43e9854a2f6e91d0c69b1eec52923cd9074de44ef4124e",
+        "bytes": 9223
+      },
+      {
+        "file": "prisms-pyramids-models.txt",
+        "sha256": "02e4812bde65f6aabe5a1563d63397d8b4f9c8cc0153638c9ef00611208f1c98",
+        "bytes": 9938
+      },
+      {
+        "file": "prisms-pyramids-parts.txt",
+        "sha256": "2ae7352bc5a3235a8a20bb5d2e0ad972e93db13604b28f3f29a4e21bb5cc55a7",
+        "bytes": 9257
+      },
+      {
+        "file": "prisms-pyramids-uses.txt",
+        "sha256": "076eb71df53ea5ae219e0fc155d05be4288ef7b99861e39ae5d798d1122247ed",
+        "bytes": 10860
       },
       {
         "file": "proportion-logic.txt",
@@ -4186,6 +4361,31 @@
         "bytes": 9371
       },
       {
+        "file": "round-solids-cuts.txt",
+        "sha256": "3e4cd9e464b53d35fc32556832f5b6237b7afcceaf5b40aabd904e500d6e67bb",
+        "bytes": 11857
+      },
+      {
+        "file": "round-solids-logic.txt",
+        "sha256": "a2db15f8b013c2c17aefbfe5871609ae876c2661a70d552676b98e2c41ca0094",
+        "bytes": 11823
+      },
+      {
+        "file": "round-solids-models.txt",
+        "sha256": "b01e484ca82c4c6452c4f77268a46426e154ce4258ae07001bc1a2747ad37c7d",
+        "bytes": 11321
+      },
+      {
+        "file": "round-solids-surfaces.txt",
+        "sha256": "7e2eedc93dc4639bc4d6499048a1a60709eabaee6fb3f8b4f3d2de2dc10e26df",
+        "bytes": 23162
+      },
+      {
+        "file": "round-solids-uses.txt",
+        "sha256": "b832d535119e4e2b29b0dfd095436f3a985c268a773e56c4e4e29c2ec44e94dc",
+        "bytes": 11843
+      },
+      {
         "file": "scaling-explanation.md",
         "sha256": "2d16d9e656e9ff3dac5280c2f4d0f452985d29d0381620b03eef851adb7e767a",
         "bytes": 3952
@@ -4247,27 +4447,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 999,
-      "questionAndGradingProjection": 991,
+      "boundedRegistryAndPublicationRejection": 1043,
+      "questionAndGradingProjection": 1035,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 25550.0194,
-      "verifiedRssBytes": 562290688
+      "verifiedMs": 27166.7851,
+      "verifiedRssBytes": 536412160
     },
-    "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/317.txt + 316.txt + block-views-tables.txt + block-views-limits.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-box-parts@1",
+        "unit": "unit:foundation-primary-block-views@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-circle-construction@1"],
-        "disciplineCount": 858,
-        "levelCount": 757,
+        "prerequisites": ["concept:foundation-primary-round-solids@1"],
+        "disciplineCount": 902,
+        "levelCount": 801,
         "unitCount": 11
       }
     ],
@@ -4277,7 +4477,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-box-parts-lesson.json check. Use math-primary-box-parts-guide.md. Last 309. Next cube nets."
+    "resume": "math-primary-block-views-lesson.json check. Use math-primary-block-views-guide.md. Last 317. Next metric length."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -4297,13 +4497,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 303181,
-      "bytes": 17054255735,
+      "files": 304214,
+      "bytes": 17080397234,
       "linksSkipped": 3215,
-      "eFree": 2471974617088
+      "eFree": 2471946948608
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during quadrilaterals. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during cube-nets. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -4318,11 +4518,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 863,
+    "privateSamples": 907,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 7767,
-    "privateFeedbackLanguageRenderChecks": 7767,
-    "privateGradingResponseChecks": 11487,
+    "privateQuestionLanguageRenderChecks": 8163,
+    "privateFeedbackLanguageRenderChecks": 8163,
+    "privateGradingResponseChecks": 12084,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -4365,24 +4565,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T16:23:58.467Z",
+  "checkedAt": "2026-12-25T16:40:50.413Z",
   "gitCheckpoint": {
-    "commit": "df351c8a1791f6f3808cffda4ac3324eb0c46d67",
-    "stagedNew": 895,
+    "commit": "f1c5e2ba2471ed2fd44a0f279fd7f363a7cf188d",
+    "stagedNew": 939,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 2,
     "retainedPracticeTranslationIds": 16,
-    "newOriginals": 817,
+    "newOriginals": 861,
     "existingCompletions": 20,
-    "distinctQuestions": 837,
-    "lessonTranslations": 832,
+    "distinctQuestions": 881,
+    "lessonTranslations": 880,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 168,
-    "distinctTranslatedRecordIds": 7912,
+    "acceptedReceipts": 176,
+    "distinctTranslatedRecordIds": 8342,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

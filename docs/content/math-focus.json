@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-box-parts@1",
+  "activeUnit": "unit:foundation-primary-block-views@1",
   "activePhase": "primary",
-  "nextObjective": "Identify faces, edges and vertices in a rectangular prism and distinguish three directions in space.",
+  "nextObjective": "Read stacks from multiple directions, check projections and test whether reconstruction is unique.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5905,9 +5905,353 @@
         "recovery"
       ],
       "scopeNote": "Plane geometry with positive radii. Concentric cases require a separate check."
+    },
+    {
+      "unit": "unit:foundation-primary-box-parts@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-circle-construction@1",
+      "objective": "learning-objective:foundation-primary-box-parts@1",
+      "concept": "concept:foundation-primary-box-parts@1",
+      "course": "course:foundation-primary-box-parts@1",
+      "draftReceipts": [
+        "d486e0c4d8ce40174212d0e4af4afac92d62dd42d698045982fa429d6618c9a9",
+        "762c52212881af1423075e64a65c172a5ebe3286661e5a1a85f29a8e5c278a5e"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-box-parts.json",
+      "lesson": "math-primary-box-parts-lesson.json",
+      "guide": "math-primary-box-parts-guide.md",
+      "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rodSelections": 4096,
+        "validSelections": 9,
+        "parallelPairs": 18,
+        "dimensionTriples": 8000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Rebuilt the cube from its vertices. Checked marked faces, shortest routes, exposed stamps and equal sides. Of 4,096 rod selections, nine meet each corner exactly once. Checked the two-square argument on 8,000 triples and by equalities.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated all 4,096 selections of cube edges and checked vertex coverage.",
+        "Recounted shortest paths and tested the two-square condition for adjacent and opposite faces."
+      ],
+      "practiceChecks": [
+        "Decide which rods remain when the top and front outlines are removed.",
+        "Locate hidden stamps when boxes are joined."
+      ],
+      "coverage": "Incidence, directions, measurements, double counting and recognizing cubes.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Rectangular prisms with positive lengths. The inclusive convention counts squares as rectangles."
+    },
+    {
+      "unit": "unit:foundation-primary-cube-nets@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-box-parts@1",
+      "objective": "learning-objective:foundation-primary-cube-nets@1",
+      "concept": "concept:foundation-primary-cube-nets@1",
+      "course": "course:foundation-primary-cube-nets@1",
+      "draftReceipts": [
+        "f057c7689bad0128946196744f0bffa2ea4298b22b46afa263037b855a36cc14",
+        "20460506e679d30a93962c0a4b2ac8b8f5d6015e7fbc08146f717778f555b420"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-cube-nets.json",
+      "lesson": "math-primary-cube-nets-lesson.json",
+      "guide": "math-primary-cube-nets-guide.md",
+      "checkpoint": "authoring/311.txt + 310.txt + cube-nets-faces.txt + cube-nets-joins.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "freeHexominoes": 35,
+        "cubeNets": 11,
+        "cubeOrientations": 24,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Folded each labeled arrangement by propagation of face axes. Enumerated all free six-square patterns and found eleven nets. Tested the reflected labeling against all twenty-four cube orientations and counted intact edges on each valid net.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tracked a face frame at every fold and checked for both inconsistent folds and repeated faces.",
+        "Checked all free hexominoes, the orientation of arrows and every rigid orientation of the labeled cube."
+      ],
+      "practiceChecks": [
+        "Determine which free edges meet at one base corner.",
+        "Compare different orders of lifting the walls."
+      ],
+      "coverage": "Cube nets, neighboring and opposite faces, orientation, cuts, overlaps and handedness.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Equal paper squares joined edge to edge. Glue tabs and thickness are excluded."
+    },
+    {
+      "unit": "unit:foundation-primary-prisms-pyramids@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-cube-nets@1",
+      "objective": "learning-objective:foundation-primary-prisms-pyramids@1",
+      "concept": "concept:foundation-primary-prisms-pyramids@1",
+      "course": "course:foundation-primary-prisms-pyramids@1",
+      "draftReceipts": [
+        "557efd64fc06e35c6cd08bd79b08d411a4d184aeb969e5db5009c87f906526e7",
+        "667dd97606a720d286603023d4a25ab4287b651db47cc4a7c3430b353d6a3ae3"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-prisms-pyramids.json",
+      "lesson": "math-primary-prisms-pyramids-lesson.json",
+      "guide": "math-primary-prisms-pyramids-guide.md",
+      "checkpoint": "authoring/313.txt + 312.txt + prisms-pyramids-bases.txt + prisms-pyramids-parts.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "polyhedra": 116,
+        "edgesEnumerated": 9135,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed faces and counted distinct edges and vertex degrees of 116 solids. Checked the cutting plan, exact overlap, end of the seam and the difference between an altitude and a slant height. A premature recount saw the first six rows only. The unchanged script passed on the full set after verification.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked degrees, edges and faces against their actual incidences for bases with 3 to 60 sides.",
+        "Reconstructed both alternative base assignments, paired seams and the cuts needed to supply every rod."
+      ],
+      "practiceChecks": [
+        "Hold a pyramid upside down to identify its base.",
+        "Clip a corner and determine which walls the new prism needs."
+      ],
+      "coverage": "Bases, side faces, classification and counting in prisms and pyramids, perpendicular height and folding.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Convex bases, right prisms and pyramids of positive height. No assumption that every prism is right."
+    },
+    {
+      "unit": "unit:foundation-primary-round-solids@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-prisms-pyramids@1",
+      "objective": "learning-objective:foundation-primary-round-solids@1",
+      "concept": "concept:foundation-primary-round-solids@1",
+      "course": "course:foundation-primary-round-solids@1",
+      "draftReceipts": [
+        "e212d6398cabe06ab807fd1f7858e75a05d47c53e37db37f7d88f94aaeeb4c2e",
+        "b19a1adfe7fdc8388f7bc9d7b3383c2ea906d9be543a493eeca8a610dc1b7cad"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-round-solids.json",
+      "lesson": "math-primary-round-solids-lesson.json",
+      "guide": "math-primary-round-solids-guide.md",
+      "checkpoint": "authoring/315.txt + 314.txt + round-solids-surfaces.txt + round-solids-cuts.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "ballSections": 2500,
+        "symmetricPairs": 1225,
+        "trackSamples": 360,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Distinguished a disk from its rim, a ball from its surface and a section from an outline. Checked equal spherical sections, rolling distances, sector radius and arc length, stack clearance and a degenerate cone.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked equal horizontal slices and compared their sizes with a central disk.",
+        "Tested ball spacing, sector dimensions, the inked starting mark and the limit of a collapsing cone."
+      ],
+      "practiceChecks": [
+        "Spin a filled rectangle about a side.",
+        "Predict how a band fits when moved down a cone."
+      ],
+      "coverage": "Right cylinders, right circular cones, balls and their surfaces, sections, nets, rolling and rotation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Rigid models with no slipping during rolling. A ball includes its interior and a sphere is its surface."
     }
   ],
-  "activeReason": "Moving from rectangles on paper to a solid requires tracking shared boundaries, incidence and parallel edges.",
+  "activeReason": "After sections, distinguish the external view of an arrangement from a slice through the solids.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5982,24 +6326,28 @@
     "unit:foundation-primary-rotation@1": "e9e7a81c4583d9f894b27c73ff68bd6695439e9405d3f115968c3951e7c3ebcd",
     "unit:foundation-primary-circle-parts@1": "e2edbd8b7507c9eec583d1a9646b6f9973250dd8f112a92e020dd74238422b8a",
     "unit:foundation-primary-circle-construction@1": "69aa7f43bf9e37e3ef5600359c8b2f1553be8de34de9f5c79645eb5372e49b00",
-    "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9"
+    "unit:foundation-primary-box-parts@1": "1c867a93bfc08502de4183b6fe2e28733340232838dd6a26702c25e7145ad5d9",
+    "unit:foundation-primary-cube-nets@1": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9",
+    "unit:foundation-primary-prisms-pyramids@1": "388ed601b0a2a82a7422f02321f54b6b57c49605e191e56ad967812f2fe26262",
+    "unit:foundation-primary-round-solids@1": "679784eeda77faf0527c20d81b123443e3b02c7950a5642ebf998fd62bd280a4",
+    "unit:foundation-primary-block-views@1": "73a15bb89610d0811c1c9d4c201ce9aeae07ab600219d8de4ae9f48478fde8f9"
   },
-  "pendingAfter": "Trace the faces of a cube through folding a net and verify which layouts can close.",
+  "pendingAfter": "Connect measurement markings with metric lengths and compare values written in different units.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-box-parts@1",
+    "unit": "unit:foundation-primary-block-views@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-circle-construction@1",
-    "objective": "learning-objective:foundation-primary-box-parts@1",
-    "concept": "concept:foundation-primary-box-parts@1",
-    "course": "course:foundation-primary-box-parts@1",
+    "prerequisite": "concept:foundation-primary-round-solids@1",
+    "objective": "learning-objective:foundation-primary-block-views@1",
+    "concept": "concept:foundation-primary-block-views@1",
+    "course": "course:foundation-primary-block-views@1",
     "draftReceipts": [
-      "d486e0c4d8ce40174212d0e4af4afac92d62dd42d698045982fa429d6618c9a9",
-      "762c52212881af1423075e64a65c172a5ebe3286661e5a1a85f29a8e5c278a5e"
+      "7cc0559f7d1870c57a40557f3299f2813c53890fbe88ab6e67371e7e289a47e8",
+      "7785f91e011ac1ae4729e76fbc2b1b39e275a7ed81679b8b919376d5a9fa65bc"
     ],
-    "recordsAdded": 174,
+    "recordsAdded": 171,
     "newDrafts": 11,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -6012,31 +6360,30 @@
       "type": {
         "choice": 2,
         "multiple": 2,
-        "numeric": 3,
-        "proof": 4
+        "numeric": 4,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-box-parts.json",
-    "lesson": "math-primary-box-parts-lesson.json",
-    "guide": "math-primary-box-parts-guide.md",
-    "checkpoint": "authoring/309.txt + 308.txt + box-parts-edges.txt + box-parts-reason.txt",
+    "sourcePacket": "foundation-primary-block-views.json",
+    "lesson": "math-primary-block-views-lesson.json",
+    "guide": "math-primary-block-views-guide.md",
+    "checkpoint": "authoring/317.txt + 316.txt + block-views-tables.txt + block-views-limits.txt",
     "evidence": {
       "independentRecount": 11,
-      "manualItems": 4,
-      "objectiveItems": 7,
+      "manualItems": 3,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 144,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rodSelections": 4096,
-      "validSelections": 9,
-      "parallelPairs": 18,
-      "dimensionTriples": 8000,
+      "heightAssignments": 826,
+      "feasibleLayouts": 5,
+      "exposedSquares": 15,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -6045,7 +6392,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Rebuilt the cube from its vertices. Checked marked faces, shortest routes, exposed stamps and equal sides. Of 4,096 rod selections, nine meet each corner exactly once. Checked the two-square argument on 8,000 triples and by equalities.",
+    "review": "Checked projections by coordinates, 826 height combinations, a quarter turn and support under each block. Resolved an ID collision before staging and corrected an initial face count by independently testing all six neighbors.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

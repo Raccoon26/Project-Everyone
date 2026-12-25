@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-line-symmetry@1",
+  "activeUnit": "unit:foundation-primary-half-turn@1",
   "activePhase": "primary",
-  "nextObjective": "Locate matching points across a line, reconstruct a missing part and test whether the whole design matches.",
+  "nextObjective": "Compare a half turn with a reflection. Recover the center from matching points, check paired vertices and preserve direction changes.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -5479,9 +5479,94 @@
         "recovery"
       ],
       "scopeNote": "Convex shapes and internal crossings only. Rotation is a hands-on observation, with formal transformations to follow."
+    },
+    {
+      "unit": "unit:foundation-primary-line-symmetry@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-quad-diagonals@1",
+      "objective": "learning-objective:foundation-primary-line-symmetry@1",
+      "concept": "concept:foundation-primary-line-symmetry@1",
+      "course": "course:foundation-primary-line-symmetry@1",
+      "draftReceipts": [
+        "e70606cfe90c755d1b19b0cd066e4bfc96a8a9d8515b2d14e15258efebc9a524",
+        "f97c8942f37d1dfe817ed9e9b1d6b67f05208387518583c6a9c64e5d14183124"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-line-symmetry.json",
+      "lesson": "math-primary-line-symmetry-lesson.json",
+      "guide": "math-primary-line-symmetry-guide.md",
+      "checkpoint": "authoring/299.txt + 298.txt + line-symmetry-reason.txt + line-symmetry-reflection.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pathPairs": 5112,
+        "equilateralAxes": 3,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Confirmed the unique missing grid position, fixed points, hole sizes, decorations and direction after a diagonal fold. Compared path lengths in 5,112 configurations and used a general triangle argument for uniqueness.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested the equilateral triangle axes, a decorated rectangle, dots on the fold, and diagonal reflection of both endpoints.",
+        "Verified the unique missing point, unequal hole boundaries and a shortest-path argument using reflection and strict triangle inequality."
+      ],
+      "practiceChecks": [
+        "Rotate the drawing with the fold and find each perpendicular distance.",
+        "Unfold a hole away from both creases."
+      ],
+      "coverage": "Axis, fixed points, perpendicularity, missing parts, outlines versus details, reflection in applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Plane figures with markings as specified. Equal areas alone do not justify symmetry."
     }
   ],
-  "activeReason": "Folding a rhombus or a square motivates checking all points against a possible mirror line.",
+  "activeReason": "A pair across a line determines a midpoint. Under a half turn every pair must share one midpoint.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -5551,22 +5636,23 @@
     "unit:foundation-primary-triangle-angles@1": "52821c8be5479f51f3a30685d702e8f6f0ebb07fa067756a0ea0d1e341b0e46d",
     "unit:foundation-primary-quadrilaterals@1": "3d9c80a2e1975d8184d13fff66c8b7fc5c4bb86f72a74d58c48b9001e3cbcbc2",
     "unit:foundation-primary-quad-diagonals@1": "36f2316f3ff3925e55124dfcada4f277feb54894692e53d35227c8d84635dccd",
-    "unit:foundation-primary-line-symmetry@1": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4"
+    "unit:foundation-primary-line-symmetry@1": "32f3fc497b47b50a657812b02fe3233c6fd6b8485acffdf35380db22e5fddbe4",
+    "unit:foundation-primary-half-turn@1": "6ed5d9eb5ebbab5bc81f1c5df2a870b5d3539fac2efbe4b21018309cf5413c9d"
   },
-  "pendingAfter": "Distinguish half-turn symmetry from a reflection, then study other rotations.",
+  "pendingAfter": "Investigate rotations smaller than a full turn, the smallest angle of symmetry and repetition in designs.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-line-symmetry@1",
+    "unit": "unit:foundation-primary-half-turn@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-quad-diagonals@1",
-    "objective": "learning-objective:foundation-primary-line-symmetry@1",
-    "concept": "concept:foundation-primary-line-symmetry@1",
-    "course": "course:foundation-primary-line-symmetry@1",
+    "prerequisite": "concept:foundation-primary-line-symmetry@1",
+    "objective": "learning-objective:foundation-primary-half-turn@1",
+    "concept": "concept:foundation-primary-half-turn@1",
+    "course": "course:foundation-primary-half-turn@1",
     "draftReceipts": [
-      "e70606cfe90c755d1b19b0cd066e4bfc96a8a9d8515b2d14e15258efebc9a524",
-      "f97c8942f37d1dfe817ed9e9b1d6b67f05208387518583c6a9c64e5d14183124"
+      "10810742faf10a3786c428ee44f5fafaca66d503ad05966b883edaf334b164fd",
+      "4fa3af045b95265aeffb8df8cbaef2988e89ac81ced90098ff339337a0c820b5"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -5574,14 +5660,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 2,
-        "standard": 3
+        "advanced": 5,
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -5589,10 +5675,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-line-symmetry.json",
-    "lesson": "math-primary-line-symmetry-lesson.json",
-    "guide": "math-primary-line-symmetry-guide.md",
-    "checkpoint": "authoring/299.txt + 298.txt + line-symmetry-reason.txt + line-symmetry-reflection.txt",
+    "sourcePacket": "foundation-primary-half-turn.json",
+    "lesson": "math-primary-half-turn-lesson.json",
+    "guide": "math-primary-half-turn-guide.md",
+    "checkpoint": "authoring/301.txt + 300.txt + half-turn-arguments.txt + half-turn-positions.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -5600,10 +5686,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 144,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "pathPairs": 5112,
-      "equilateralAxes": 3,
+      "startingPositions": 440,
+      "orientationTests": 200,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -5612,7 +5698,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Confirmed the unique missing grid position, fixed points, hole sizes, decorations and direction after a diagonal fold. Compared path lengths in 5,112 configurations and used a general triangle argument for uniqueness.",
+    "review": "Verified corner fill patterns by decoding the Korean description into four positions. Checked every allowed swap, directions and order of turns. Distinguished a shared midpoint from equal lengths.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

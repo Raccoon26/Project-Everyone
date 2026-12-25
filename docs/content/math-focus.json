@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-angle-measure@1",
+  "activeUnit": "unit:foundation-primary-angle-sums@1",
   "activePhase": "primary",
-  "nextObjective": "Measure and draw angles in degrees. Distinguish the angle read from a protractor from the amount and direction of a turn.",
+  "nextObjective": "Use straight and full turns and shared angular regions to calculate and justify unknown angles.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -4785,9 +4785,94 @@
         "recovery"
       ],
       "scopeNote": "Compare unsigned openings below a half turn and describe larger directed motion explicitly. No degrees assumed."
+    },
+    {
+      "unit": "unit:foundation-primary-angle-measure@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-angle-meaning@1",
+      "objective": "learning-objective:foundation-primary-angle-measure@1",
+      "concept": "concept:foundation-primary-angle-measure@1",
+      "course": "course:foundation-primary-angle-measure@1",
+      "draftReceipts": [
+        "5fc52ed35586ab378203c3247be628dfab1eaba137e76721921de84cb58e4c68",
+        "ab3f6c28ebcc048147b6f7cd8c466c8c055230809bc6503f7541612d9ebaf56d"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-angle-measure.json",
+      "lesson": "math-primary-angle-measure-lesson.json",
+      "guide": "math-primary-angle-measure-guide.md",
+      "checkpoint": "authoring/282.txt + 281.txt + angle-measure-scope.txt + angle-measure-scale.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "acutePairs": 7921,
+        "tenthDegreeCandidates": 11,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified dual scales, displaced centers and strict endpoints, including possible sums of acute angles and common measurement tolerances. Confirmed that a fixed ray and an unsigned opening can admit two constructions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified readings against estimates, class boundaries and 7,921 integer pairs of acute angles.",
+        "Checked permitted errors and the two possible rays for an unsigned angle."
+      ],
+      "practiceChecks": [
+        "Infer the size of each minor interval before reading a mark.",
+        "Draw and verify an obtuse opening using complementary scale readings summing to a straight angle."
+      ],
+      "coverage": "Protractor measurement and construction, classification, repeated turns, direction and measurement error.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Classifications exclude exact boundary values from adjacent open intervals. Measurements in degrees. The tolerance in the task is explicit."
     }
   ],
-  "activeReason": "A right angle and a whole turn now provide two known benchmarks for reading mirrored scales and distinguishing endpoints.",
+  "activeReason": "Reading a scale and distinguishing rotation from final direction support reasoning about parts and totals.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -4849,22 +4934,23 @@
     "unit:foundation-primary-inverse-proportion@1": "b9ac33192d61eac44fa81d429573dab33420e4a14e7327b6c18814cc6da6e3f4",
     "unit:foundation-primary-lines@1": "c259f681f0973582007236d23fe9c271ca432d7c0cae7bf65bb75a90505e0c4b",
     "unit:foundation-primary-angle-meaning@1": "b18f8501c14f3280224fff0ccd52893836e938bd2ca5a727f75a625553fffdde",
-    "unit:foundation-primary-angle-measure@1": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd"
+    "unit:foundation-primary-angle-measure@1": "d6f6a6aa9f5f03dad89bc75ef846ac100236183fed979f21f40ece25f1a938dd",
+    "unit:foundation-primary-angle-sums@1": "7a97f94f265dc342fabcabde760d44466d10b6e9e06f2c12542eab85aaf209fc"
   },
-  "pendingAfter": "Use degree measures for parts of a straight or full turn, including overlaps and intersections.",
+  "pendingAfter": "Recognize perpendicular and parallel lines and use the perpendicular distance between parallels.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-angle-measure@1",
+    "unit": "unit:foundation-primary-angle-sums@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-angle-meaning@1",
-    "objective": "learning-objective:foundation-primary-angle-measure@1",
-    "concept": "concept:foundation-primary-angle-measure@1",
-    "course": "course:foundation-primary-angle-measure@1",
+    "prerequisite": "concept:foundation-primary-angle-measure@1",
+    "objective": "learning-objective:foundation-primary-angle-sums@1",
+    "concept": "concept:foundation-primary-angle-sums@1",
+    "course": "course:foundation-primary-angle-sums@1",
     "draftReceipts": [
-      "5fc52ed35586ab378203c3247be628dfab1eaba137e76721921de84cb58e4c68",
-      "ab3f6c28ebcc048147b6f7cd8c466c8c055230809bc6503f7541612d9ebaf56d"
+      "4c6cefb00937e2de298e60e083dd988c95ae4f300678e2b57f421c52d8cf19cc",
+      "cfd835be24fea18548653504ce1b3fc224cf802345b987e570ace3b63842efff"
     ],
     "recordsAdded": 174,
     "newDrafts": 11,
@@ -4878,8 +4964,7 @@
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
-        "numeric": 2,
+        "numeric": 4,
         "proof": 4
       }
     },
@@ -4887,10 +4972,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-angle-measure.json",
-    "lesson": "math-primary-angle-measure-lesson.json",
-    "guide": "math-primary-angle-measure-guide.md",
-    "checkpoint": "authoring/282.txt + 281.txt + angle-measure-scope.txt + angle-measure-scale.txt",
+    "sourcePacket": "foundation-primary-angle-sums.json",
+    "lesson": "math-primary-angle-sums-lesson.json",
+    "guide": "math-primary-angle-sums-guide.md",
+    "checkpoint": "authoring/284.txt + 283.txt + angle-sums-lines.txt + angle-sums-parts.txt",
     "evidence": {
       "independentRecount": 11,
       "manualItems": 4,
@@ -4898,10 +4983,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 11,
       "localeViews": 99,
-      "responseChecks": 150,
+      "responseChecks": 72,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "acutePairs": 7921,
-      "tenthDegreeCandidates": 11,
+      "intersections": 179,
+      "halfAngleCases": 1799,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -4910,7 +4995,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified dual scales, displaced centers and strict endpoints, including possible sums of acute angles and common measurement tolerances. Confirmed that a fixed ray and an unsigned opening can admit two constructions.",
+    "review": "Reassembled overlapping sectors as sets of unit intervals, checked both sides of straight lines and full turns, and tested the two bisectors at tenth-degree steps. Distinguished the proof from its finite checks.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-mode-range@1",
+  "activeUnit": "unit:foundation-primary-pair-lists@1",
   "activePhase": "primary",
-  "nextObjective": "Distinguish the most frequent value from its frequency and interpret the range of measurements.",
+  "nextObjective": "List pairs once each, distinguish roles and order, and check when counting can be used to find probabilities.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -8985,9 +8985,432 @@
         "recovery"
       ],
       "scopeNote": "An even count uses the mean of the middle pair. Distance example assumes a single straight path."
+    },
+    {
+      "unit": "unit:foundation-primary-mode-range@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-median@1",
+      "objective": "learning-objective:foundation-primary-mode-range@1",
+      "concept": "concept:foundation-primary-mode-range@1",
+      "course": "course:foundation-primary-mode-range@1",
+      "draftReceipts": [
+        "7a7d37a9b361f3c2c88a233ef223b1cb7cf23aff6099518f9049eda820afc139"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 7,
+          "introductory": 2,
+          "standard": 2
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-mode-range.json",
+      "lesson": "math-primary-mode-range-lesson.json",
+      "guide": "math-primary-mode-range-guide.md",
+      "checkpoint": "authoring/mode-range-spread.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "scorePairs": 224,
+        "uniquePairs": 1,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recounted modal categories, ties, interval totals, and the pooled mode. Tested each possible removal from the strips and solved the endpoint problem using the sum and range.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked frequencies and ties separately from the values. Recomputed all ranges after removing each individual record.",
+        "Verified 224 pairs of endpoint scores against a total, repeated mode and exact range."
+      ],
+      "practiceChecks": [
+        "Contrast the range of measurements with the range of counts.",
+        "Compute a zero range from repeated equal lengths."
+      ],
+      "coverage": "Modes of numerical and categorical records, ranges, ties, intervals and reporting.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use a numerical range only for quantities with comparable units. Report all equal frequencies explicitly."
+    },
+    {
+      "unit": "unit:foundation-primary-data-decisions@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-mode-range@1",
+      "objective": "learning-objective:foundation-primary-data-decisions@1",
+      "concept": "concept:foundation-primary-data-decisions@1",
+      "course": "course:foundation-primary-data-decisions@1",
+      "draftReceipts": [
+        "266635722c876e00305bfb8b67a212f4f4745e4697c31cbfc86dc759e23f4472"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 2,
+          "standard": 2
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-data-decisions.json",
+      "lesson": "math-primary-data-decisions-lesson.json",
+      "guide": "math-primary-data-decisions-guide.md",
+      "checkpoint": "authoring/data-decisions-claims.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "selectionProfiles": 161,
+        "matchingCounts": [[22], [33], [], [55]],
+        "participationProfiles": 9,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked time windows and respondents, blank versus zero, causal alternatives, all feasible multi-choice profiles, whole-person percentages, vote bounds and paired changes. Replaced two preliminary problems with distinct goals after comparison to earlier percent work. Unstaged drafts do not count.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked all feasible multiple-response profiles against the category totals and the number of respondents. Distinguished an unanswered question from a recorded zero.",
+        "Reconstructed feasible rounded reports, possible outcomes of each vote and different accounts for the same paired survey totals."
+      ],
+      "practiceChecks": [
+        "Keep missing responses separate from the other preferences.",
+        "Improve coverage beyond the same visitors at the same time."
+      ],
+      "coverage": "Survey populations, interpretation of percentages, comparisons, evidence and limits of inference.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Describe observed groups precisely. Larger counts alone do not establish cause or coverage."
+    },
+    {
+      "unit": "unit:foundation-primary-chance-words@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-data-decisions@1",
+      "objective": "learning-objective:foundation-primary-chance-words@1",
+      "concept": "concept:foundation-primary-chance-words@1",
+      "course": "course:foundation-primary-chance-words@1",
+      "draftReceipts": [
+        "e6f66a0e17f56bfcdc928b79982607204558f51f844b6f1038d0e4e7e0e5ccc7"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 1,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-chance-words.json",
+      "lesson": "math-primary-chance-words-lesson.json",
+      "guide": "math-primary-chance-words-guide.md",
+      "checkpoint": "authoring/chance-words-events.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "threeTicketSets": 10,
+        "consistentSpinners": 15,
+        "optionWitnessCounts": [9, 10, 9, 10],
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Distinguished certain, possible, rare and impossible events. Checked all three-ticket selections, spinner arrangements consistent with the observations, replacement rules, time boundaries and unequal reach.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked possible color sequences, time boundaries and the distinction between a rare event and an impossible one.",
+        "Enumerated all ten ticket sets, the fifteen compatible spinner layouts and the two replacement rules."
+      ],
+      "practiceChecks": [
+        "Compare choosing a card with choosing a picture name.",
+        "Hide a label without removing the card."
+      ],
+      "coverage": "Impossible and certain outcomes, conditional possibilities, equal chances and biased mechanisms.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Card counts support likelihood comparisons when the individual cards are equally likely."
+    },
+    {
+      "unit": "unit:foundation-primary-equal-outcomes@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-chance-words@1",
+      "objective": "learning-objective:foundation-primary-equal-outcomes@1",
+      "concept": "concept:foundation-primary-equal-outcomes@1",
+      "course": "course:foundation-primary-equal-outcomes@1",
+      "draftReceipts": [
+        "3af6fccb07eb9ad207a547437b5593310a39c09bce88e0ff3c8b2b4fe799dd0c"
+      ],
+      "recordsAdded": 174,
+      "newDrafts": 11,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-equal-outcomes.json",
+      "lesson": "math-primary-equal-outcomes-lesson.json",
+      "guide": "math-primary-equal-outcomes-guide.md",
+      "checkpoint": "authoring/equal-outcomes-counts.txt",
+      "evidence": {
+        "independentRecount": 11,
+        "manualItems": 4,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 11,
+        "localeViews": 99,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedDiePairs": 36,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified equal-outcome assumptions, angle weights, reduced fractions, overlapping events, exact feasible ticket counts, all pairs of colored dice, the two envelope rules and a fair spinner with ties.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recounted all ordered pairs of red and blue dice and checked winning-ticket totals using whole numbers.",
+        "Checked denominators after removal, overlap in qualifying tickets, spinner angles, tie sections and the two envelope rules."
+      ],
+      "practiceChecks": [
+        "Find an even sun section in a table.",
+        "Compare one spin and a rule that keeps only even sections."
+      ],
+      "coverage": "Numerical chance with equally likely outcomes, complements, common denominators, overlapping conditions and fairness.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Count each distinct outcome once. The denominator must match the selection process."
+    },
+    {
+      "unit": "unit:foundation-primary-trial-frequency@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-equal-outcomes@1",
+      "objective": "learning-objective:foundation-primary-trial-frequency@1",
+      "concept": "concept:foundation-primary-trial-frequency@1",
+      "course": "course:foundation-primary-trial-frequency@1",
+      "draftReceipts": [
+        "87e45b1bdd51249e819b2a7338a9f46a019855f686d5c0e3935dae834facf504"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-trial-frequency.json",
+      "lesson": "math-primary-trial-frequency-lesson.json",
+      "guide": "math-primary-trial-frequency-guide-v2.md",
+      "checkpoint": "authoring/trial-frequency-records.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "sixTossSequences": 64,
+        "extraHeadCounts": 11,
+        "verifiedHeadCounts": [2, 3, 3, 5, 5],
+        "guideV2Digest": "93492d2419eab494b5090912a398a541c19e1d2faa813275d48fad4199879430",
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Corrected the fourth-toss running total in the supplementary table from two to three. Use guide v2 only. Reconstructed all cumulative fractions from the three original language sequences. Tested the trial versus round denominator, independent tosses, estimates and selection bias.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the recording unit for retries and compared attempted throws with completed rounds. Verified six-toss outcomes, estimates and conditional draws.",
+        "Corrected a running total in a private guide. Verified the v2 table and worked examples from the literal Korean, Japanese and English toss sequences. Retain the initial draft only for history."
+      ],
+      "practiceChecks": [
+        "Subtract cumulative counts to count new heads.",
+        "Locate an interval that does not identify the order of the outcomes."
+      ],
+      "coverage": "Observation, relative frequency, independence, experiment design and estimation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Assume a stable mechanism when forecasting. Empty or selectively recorded trials cannot give the required frequency."
     }
   ],
-  "activeReason": "Separate the questions of order, frequency and spread for the same data.",
+  "activeReason": "Extend single observations to two-stage choices with explicit rules.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -9098,58 +9521,65 @@
     "unit:foundation-primary-mean@1": "0e1f63015d4eb7d0f2cadf1ecf462cffc40a4515f62326f88c058cbb0600512b",
     "unit:foundation-primary-mean-change@1": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d",
     "unit:foundation-primary-median@1": "574b452f94790114f525477f57886d57e0cd66c0a4c05a14cdb2658d8aa6d53a",
-    "unit:foundation-primary-mode-range@1": "cc38a5c4586f9945c4d190bb0d708aa70d9afd83b3a7e6fce9425991aa860162"
+    "unit:foundation-primary-mode-range@1": "cc38a5c4586f9945c4d190bb0d708aa70d9afd83b3a7e6fce9425991aa860162",
+    "unit:foundation-primary-data-decisions@1": "b5ddaf98a0765ab960ebea729457ed028f3ce618b778fe9cb324ab97b52fb24c",
+    "unit:foundation-primary-chance-words@1": "7da98a92b286c245d6adb64ed63567f08d650c34b24fc9d4b6ddaac86723bf91",
+    "unit:foundation-primary-equal-outcomes@1": "f8ee50af97d76737444a767d5436356707a189455c66b75c6019f024c9aec21c",
+    "unit:foundation-primary-trial-frequency@1": "8cf59d0a5cbab00fb169f0fffb6e384f7ebe4d229f9ec1a2d0d028556696405c",
+    "unit:foundation-primary-pair-lists@1": "f6c917f5ecac9451a9b63d7e287e12facaa00a1eeeb17fd8b287f94ee7e97b17"
   },
-  "pendingAfter": "Evaluate claims, sample coverage, graph choice, and uncertainty using summaries and counts.",
+  "pendingAfter": "Translate multi-step written problems into representations and check the meaning of each operation.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-mode-range@1",
+    "unit": "unit:foundation-primary-pair-lists@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-median@1",
-    "objective": "learning-objective:foundation-primary-mode-range@1",
-    "concept": "concept:foundation-primary-mode-range@1",
-    "course": "course:foundation-primary-mode-range@1",
+    "prerequisite": "concept:foundation-primary-trial-frequency@1",
+    "objective": "learning-objective:foundation-primary-pair-lists@1",
+    "concept": "concept:foundation-primary-pair-lists@1",
+    "course": "course:foundation-primary-pair-lists@1",
     "draftReceipts": [
-      "7a7d37a9b361f3c2c88a233ef223b1cb7cf23aff6099518f9049eda820afc139"
+      "93e3dcf56eb415534d63e9982a01be4f1e77f6ecd33be50d78f3db5190beec1b"
     ],
-    "recordsAdded": 174,
-    "newDrafts": 11,
+    "recordsAdded": 158,
+    "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 7,
-        "introductory": 2,
-        "standard": 2
+        "advanced": 5,
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
-        "numeric": 3,
-        "proof": 4
+        "numeric": 4,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-mode-range.json",
-    "lesson": "math-primary-mode-range-lesson.json",
-    "guide": "math-primary-mode-range-guide.md",
-    "checkpoint": "authoring/mode-range-spread.txt",
+    "sourcePacket": "foundation-primary-pair-lists.json",
+    "lesson": "math-primary-pair-lists-lesson.json",
+    "guide": "math-primary-pair-lists-guide.md",
+    "checkpoint": "authoring/pair-lists-roles.txt",
     "evidence": {
-      "independentRecount": 11,
-      "manualItems": 4,
+      "independentRecount": 10,
+      "manualItems": 3,
       "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 11,
-      "localeViews": 99,
-      "responseChecks": 111,
+      "distinctRendered": 10,
+      "localeViews": 90,
+      "responseChecks": 102,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "scorePairs": 224,
-      "uniquePairs": 1,
+      "outcomePairs": 16,
+      "winsByRule": [10, 8, 6, 8],
+      "validBusPairs": 8,
+      "companionLayoutChecks": 18,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -9158,7 +9588,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recounted modal categories, ties, interval totals, and the pooled mode. Tested each possible removal from the strips and solved the endpoint problem using the sum and range.",
+    "review": "Enumerated role assignments, ordered outcomes, route combinations and all twelve timetable pairs including minimum durations. Corrected two Korean particles and the preliminary bus total before staging. Checked the trilingual private chance-table companion in three engines, six layouts per engine, no remote requests.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-real-synthesis@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-like@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Bring repeating decimals, signed real order, radical calculations and original conditions together in a cumulative assessment.",
+  "nextObjective": "Identify like terms, combine signed coefficients and explain why values are preserved.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13151,9 +13151,422 @@
         "recovery"
       ],
       "scopeNote": "Real numbers. A finite set of exact arithmetic tests illustrates but does not replace the general proofs."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-real-synthesis@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-real-properties@1",
+      "objective": "learning-objective:foundation-lower-secondary-real-synthesis@1",
+      "concept": "concept:foundation-lower-secondary-real-synthesis@1",
+      "course": "course:foundation-lower-secondary-real-synthesis@1",
+      "draftReceipts": [
+        "06bcd3c28912efbd07c896876f46d7ee00173512b796e777d762c0dbe0a35bb6"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-real-synthesis.json",
+      "lesson": "math-lower-secondary-real-synthesis-lesson.json",
+      "guide": "math-lower-secondary-real-synthesis-guide.md",
+      "checkpoint": "authoring/real-synthesis-assessment.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "fractionRepresentations": 9730,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified 9,730 fractional representations by reconstructing the numerators from nonrepeating digits and cycles with exact integers. Checked signed order, integer endpoints, quotient domains, units, minimal multiplier and composition independently. Matched nonzero in English with an explicit digit in the other two languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the recurring blocks by integer division and recovered the original value in 9,730 cases. Checked the endpoint in the original units before rounding.",
+        "Verified the zero denominator, the least multiplier, transformations in both orders and the irrational unit conversion. Confirmed English nonzero and the explicit digit in Korean and Japanese have the same meaning."
+      ],
+      "practiceChecks": [
+        "Use the signs and the exact squares to order negative roots.",
+        "Determine the sign condition for recovering an input from the square root of its square."
+      ],
+      "coverage": "Representations, signed order, nonzero divisors, exact boundary tests, relative units, scaling and translation in two orders.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Cumulative assessment of rational and irrational numbers at LEVEL 3. Algebraic notation is introduced next."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-real-synthesis@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-meaning@1",
+      "concept": "concept:foundation-lower-secondary-algebra-meaning@1",
+      "course": "course:foundation-lower-secondary-algebra-meaning@1",
+      "draftReceipts": [
+        "91a522964d02518c35c21f39b4781a85417ed8f97250b241c9176d4725a66407"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-meaning.json",
+      "lesson": "math-lower-secondary-algebra-meaning-lesson.json",
+      "guide": "math-lower-secondary-algebra-meaning-guide.md",
+      "checkpoint": "authoring/algebra-meaning-roles.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 183,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "meaningCases": 105017,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Distinguished an unknown value from a variable and a fixed value by inspecting the data available. Verified repeated symbols, possible reading logs, complementary lengths, the count of distinct participants by set union, log translation, and both possible signs of a hidden coordinate.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked that a fixed actual score or position may still be unknown, and that knowing a distance of five leaves two possible signs.",
+        "Verified 105,017 cases involving successors, counts, shared memberships, reading logs and dependent lengths. The photography question asks for three roles without demanding a numeric setting."
+      ],
+      "practiceChecks": [
+        "Include zero but exclude fractional counts when describing whole apples.",
+        "Use the capacity of the cup as a constant and the measured volume as a real variable."
+      ],
+      "coverage": "Constants, variables, unknowns, units, labels, repeated and different letters, domain restrictions and linked quantities.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The meaning of a letter depends on the situation. No solving algorithm or unique solution is assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-notation@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-notation@1",
+      "concept": "concept:foundation-lower-secondary-algebra-notation@1",
+      "course": "course:foundation-lower-secondary-algebra-notation@1",
+      "draftReceipts": [
+        "1ce7f9c24ae485744370bbb95f04a1606301b8f50981ba916b04077eba8da011"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-notation.json",
+      "lesson": "math-lower-secondary-algebra-notation-lesson.json",
+      "guide": "math-lower-secondary-algebra-notation-guide.md",
+      "checkpoint": "authoring/algebra-notation-grouping.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 186,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "groupingTriples": 117649,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked factors and exponent scope, one-time versus repeated deductions, and 117,649 triples for product and quotient identities. Checked zero restrictions even after rewriting a nested division. Changed a near-overlapping lesson example into a place-value comparison before intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed each product and quotient from its grouping, including a sign mistaken for subtraction. Compared 117,649 triples and retained the restriction on a divisor moved to the numerator.",
+        "Checked the meanings of reserve amounts, break time and square area, and used place value to distinguish juxtaposition from a two-digit number."
+      ],
+      "practiceChecks": [
+        "Recover the factor negative one and reason about the sign of a product.",
+        "Group one length and one width before doubling for the perimeter."
+      ],
+      "coverage": "Product and quotient notation, grouping, factor order, powers and valid omissions of the multiplication sign.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real-valued letters with restrictions inherited from the original operation. Equality at an isolated input does not establish a rewriting rule."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-substitution@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-notation@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-substitution@1",
+      "concept": "concept:foundation-lower-secondary-algebra-substitution@1",
+      "course": "course:foundation-lower-secondary-algebra-substitution@1",
+      "draftReceipts": [
+        "830a91714633d19458f2628a0b5a10ba683ee74107a068703429c24340616d5c"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-substitution.json",
+      "lesson": "math-lower-secondary-algebra-substitution-lesson.json",
+      "guide": "math-lower-secondary-algebra-substitution-guide.md",
+      "checkpoint": "authoring/algebra-substitution-evaluate.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedInputPairs": 90601,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared signed fractional substitutions, guarded both denominators and checked chained results with 90,601 pairs. Traced unit conversion, thermometer correction and a limit on the order size independently. Clarified the negative cube step to avoid suggesting the cube always differs from the input.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 90,601 pairs of quarter-unit values for simultaneous substitution, reciprocal restrictions, symmetry, chained results and grouping.",
+        "Separated a valid arithmetic result from an unsupported real-world extrapolation. Checked the signed error by reversing the calculation and converted lengths to the required unit."
+      ],
+      "practiceChecks": [
+        "Reject a zero denominator even when the numerator is fixed.",
+        "Replace both occurrences of one letter before multiplying by a fraction."
+      ],
+      "coverage": "Signed values, fractions, powers, repeated letters, division by zero, linked formulas, hidden sums, counterexamples, units and stated limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Only substitute values in the mathematical domain of the expression and within the supplied model when interpreting the result."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-terms@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-substitution@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-terms@1",
+      "concept": "concept:foundation-lower-secondary-algebra-terms@1",
+      "course": "course:foundation-lower-secondary-algebra-terms@1",
+      "draftReceipts": [
+        "bfdb7d7a05d850c11edef780ad8d5a2644e9376332f1b8b5518ee15f929f43e0"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-terms.json",
+      "lesson": "math-lower-secondary-algebra-terms-lesson.json",
+      "guide": "math-lower-secondary-algebra-terms-guide.md",
+      "checkpoint": "authoring/algebra-terms-degree.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 189,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "degreePairs": 103041,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked the sign of each term, disappearance of the highest power, choice of variable, the zero polynomial exception, two readings that determine a linear polynomial and 103,041 coefficient pairs. Confirmed that spelling out nonzero and the zero polynomial in English accounts for the notation differences.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Confirmed signs, constants, degree after cancellation, restrictions on a variable denominator and 103,041 coefficient pairs. Compared the four degree sets for the polynomial with a constant and degree five.",
+        "Confirmed that the English phrase nonzero and the zero polynomial correspond to the explicit digits in the other language versions. Checked the variable chosen before computing degree."
+      ],
+      "practiceChecks": [
+        "Hold one factor fixed and compare total degree with the degree in one letter.",
+        "Cancel opposite quadratic terms and classify the resulting nonzero constant."
+      ],
+      "coverage": "Reading signs and factors, degree versus number of terms, monomial degree, linear classification, rates and recovery of coefficients.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Degree is determined after simplification. Degree of the zero polynomial is left undefined."
     }
   ],
-  "activeReason": "Use exact representations to check boundaries, compare models and defend results before shifting to algebraic language.",
+  "activeReason": "Verify that powers and variable parts match before collecting terms. Distinguish a universal rewrite from a constraint on inputs.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13314,21 +13727,26 @@
     "unit:foundation-lower-secondary-radical-mixed@1": "09372ea61a0dc89eddb05ed65b71e960c7e714dc2263283266f1d39d9718ec54",
     "unit:foundation-lower-secondary-radical-context@1": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619",
     "unit:foundation-lower-secondary-real-properties@1": "ef2c658aec1def1b2947dbf27ccb52c2d176e482d84978b0b3c13c83a86cdcfb",
-    "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896"
+    "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896",
+    "unit:foundation-lower-secondary-algebra-meaning@1": "15a09efba74eeca28e517d93eb4b5c3da216792b1edca149448e70dfe7f7bf68",
+    "unit:foundation-lower-secondary-algebra-notation@1": "3a93feba738be3116ed47a2196128a1f8891750f53e6fb428dcfc92fe3746723",
+    "unit:foundation-lower-secondary-algebra-substitution@1": "f4092f4fb580aef7e58d5fd4b336216b556e2b93b5d1cddcbee91549383da199",
+    "unit:foundation-lower-secondary-algebra-terms@1": "e2f391e93f6e854a686d64a7470ea343328c03c107c7753fc44490afc8701492",
+    "unit:foundation-lower-secondary-algebra-like@1": "eb18d09929106f390851650e24f7bd8e213ce3304dbab1c118b72c25080ed99c"
   },
-  "pendingAfter": "Introduce letters for unknowns, quantities that vary and fixed values in expressions.",
+  "pendingAfter": "Distribute multiplication over a sum or difference and factor a common multiplier.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-real-synthesis@1",
+    "unit": "unit:foundation-lower-secondary-algebra-like@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-real-properties@1",
-    "objective": "learning-objective:foundation-lower-secondary-real-synthesis@1",
-    "concept": "concept:foundation-lower-secondary-real-synthesis@1",
-    "course": "course:foundation-lower-secondary-real-synthesis@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-terms@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-like@1",
+    "concept": "concept:foundation-lower-secondary-algebra-like@1",
+    "course": "course:foundation-lower-secondary-algebra-like@1",
     "draftReceipts": [
-      "06bcd3c28912efbd07c896876f46d7ee00173512b796e777d762c0dbe0a35bb6"
+      "c75d934bfc3d9a6765464d70665014871c14762861b777e747c16aa309ecb894"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -13336,7 +13754,8 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 4,
+        "introductory": 2,
         "standard": 4
       },
       "type": {
@@ -13350,10 +13769,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-real-synthesis.json",
-    "lesson": "math-lower-secondary-real-synthesis-lesson.json",
-    "guide": "math-lower-secondary-real-synthesis-guide.md",
-    "checkpoint": "authoring/real-synthesis-assessment.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-like.json",
+    "lesson": "math-lower-secondary-algebra-like-lesson.json",
+    "guide": "math-lower-secondary-algebra-like-guide.md",
+    "checkpoint": "authoring/algebra-like-collect.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -13363,7 +13782,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "fractionRepresentations": 9730,
+      "likeTermPairs": 130321,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13372,7 +13791,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified 9,730 fractional representations by reconstructing the numerators from nonrepeating digits and cycles with exact integers. Checked signed order, integer endpoints, quotient domains, units, minimal multiplier and composition independently. Matched nonzero in English with an explicit digit in the other two languages.",
+    "review": "Checked all eight sign patterns for a unique reconstruction, counted pairs, used 130,321 input pairs and justified why integer coefficients cannot cancel a half integer. Replaced a counterexample too close to the substitution exercise. Retested the product in exact integer arithmetic after the checker distinguished signed zeros.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

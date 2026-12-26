@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2193,
+  "stagedNew": 2203,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3193,
-  "remainingDistinctQuestions": 496807,
-  "distinctTargetPercent": 0.6386,
+  "cumulativeOriginalCandidates": 3203,
+  "remainingDistinctQuestions": 496797,
+  "distinctTargetPercent": 0.6406,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2299,
-  "combinedAllThreeStructural": 2300,
+  "stagedAllThreeInternal": 2309,
+  "combinedAllThreeStructural": 2310,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2193,
+      "newWrittenAndInternallyChecked": 2203,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2307,
-      "combinedStructurallyComplete": 2305,
-      "combinedInternallyChecked": 2300
+      "combinedWritten": 2317,
+      "combinedStructurallyComplete": 2315,
+      "combinedInternallyChecked": 2310
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2193,
+      "newWrittenAndInternallyChecked": 2203,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2306,
-      "combinedStructurallyComplete": 2301,
-      "combinedInternallyChecked": 2300
+      "combinedWritten": 2316,
+      "combinedStructurallyComplete": 2311,
+      "combinedInternallyChecked": 2310
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2193,
+      "newWrittenAndInternallyChecked": 2203,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3187,
-      "combinedStructurallyComplete": 3187,
-      "combinedInternallyChecked": 2300
+      "combinedWritten": 3197,
+      "combinedStructurallyComplete": 3197,
+      "combinedInternallyChecked": 2310
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2108,
-      "cumulative": 2145
+      "stagedNew": 2118,
+      "cumulative": 2155
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 757,
-      "cumulative": 904
+      "stagedNew": 767,
+      "cumulative": 914
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 684,
-      "cumulative": 1270
+      "stagedNew": 687,
+      "cumulative": 1273
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 307,
-      "cumulative": 400
+      "stagedNew": 308,
+      "cumulative": 401
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 541,
-      "cumulative": 685
+      "stagedNew": 544,
+      "cumulative": 688
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 657,
-      "cumulative": 797
+      "stagedNew": 660,
+      "cumulative": 800
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 66256896,
-    "activePayloadBytes": 56632148,
-    "newPayloadBytes": 55418005,
+    "bytes": 66531328,
+    "activePayloadBytes": 56884434,
+    "newPayloadBytes": 55670291,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3942,6 +3942,11 @@
         "bytes": 10199
       },
       {
+        "file": "foundation-lower-secondary-quadratic-formula.json",
+        "sha256": "47010c4149c8bf2f5f04e9182cae3843b44cd8ee606f6d9a71b52a7d361f3ac7",
+        "bytes": 10032
+      },
+      {
         "file": "foundation-lower-secondary-quadratic-roots.json",
         "sha256": "07b4daff913362f9b1584a73c6f547796cd5891f2e86c61666ff3107cb38808d",
         "bytes": 9876
@@ -4802,6 +4807,11 @@
         "bytes": 9612
       },
       {
+        "file": "inequality-properties-logic.txt",
+        "sha256": "d8ec272050e126085e3475eb573c40f62a8b8a5ed569cc8a23450e075d314975",
+        "bytes": 9586
+      },
+      {
         "file": "integer-division-logic.txt",
         "sha256": "111d9d218c6460eda19e85ec5b6bfa0a204e9b75f8bbeb2fb16474dbc6e38ec7",
         "bytes": 12115
@@ -5605,6 +5615,16 @@
         "file": "math-lower-secondary-quadratic-complete-lesson.json",
         "sha256": "3ce7f063f80b399310fef553bfcee2665f954ce2a5014298113613dc5902b595",
         "bytes": 3404
+      },
+      {
+        "file": "math-lower-secondary-quadratic-formula-guide.md",
+        "sha256": "45ba5a82d46465ff4178806b2399e064ad77a2bbe883ddeeedce4aeb0da4bfcf",
+        "bytes": 2724
+      },
+      {
+        "file": "math-lower-secondary-quadratic-formula-lesson.json",
+        "sha256": "93bdab0ad172ff06f1dc0e9e5e8531aa18af4d4f7b367c9bd7cebf72b694eb11",
+        "bytes": 3585
       },
       {
         "file": "math-lower-secondary-quadratic-roots-guide.md",
@@ -7727,6 +7747,11 @@
         "bytes": 7461
       },
       {
+        "file": "quadratic-formula-derive.txt",
+        "sha256": "d3b37937e45d211ae9e749dbb3b915fb41c8cd712089cedf00abab287d5abe0e",
+        "bytes": 25215
+      },
+      {
         "file": "quadratic-formula-logic.txt",
         "sha256": "12f21bbc0b0cf92020eb82792ebdd547755c1996bae0b7fbfe57402a20f7dcb9",
         "bytes": 10997
@@ -7745,6 +7770,11 @@
         "file": "quadratic-models-logic.txt",
         "sha256": "c2c6ab915ba5098bc5c6a61d6e7447b77d000b574400445aac662178ddfbf692",
         "bytes": 12476
+      },
+      {
+        "file": "quadratic-models-models.txt",
+        "sha256": "a61cc82768e0588819f705c76643986b9151b185f04fa1ea994cbb9c39d5dbca",
+        "bytes": 7097
       },
       {
         "file": "quadratic-roots-branches.txt",
@@ -9268,29 +9298,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2299,
-      "questionAndGradingProjection": 2291,
+      "boundedRegistryAndPublicationRejection": 2309,
+      "questionAndGradingProjection": 2301,
       "highRiskGated": 8,
-      "largestDependencyClosure": 192,
-      "verifiedMs": 61738.0349,
-      "verifiedRssBytes": 744394752
+      "largestDependencyClosure": 193,
+      "verifiedMs": 61804.1493,
+      "verifiedRssBytes": 1066414080
     },
-    "checkpoint": "authoring/quadratic-complete-bounds.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/quadratic-formula-derive.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-quadratic-complete@1",
+        "unit": "unit:foundation-lower-secondary-quadratic-formula@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-quadratic-roots@1"
+          "concept:foundation-lower-secondary-quadratic-complete@1"
         ],
-        "disciplineCount": 2145,
-        "levelCount": 904,
+        "disciplineCount": 2155,
+        "levelCount": 914,
         "unitCount": 10
       }
     ],
@@ -9301,7 +9331,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-quadratic-complete-lesson.json check. Use math-lower-secondary-quadratic-complete-guide.md. Last quadratic-complete-bounds. Next the quadratic formula.",
+    "resume": "math-lower-secondary-quadratic-formula-lesson.json check. Use math-lower-secondary-quadratic-formula-guide.md. Last quadratic-formula-derive. Next discriminant, admissible solutions and degree loss.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9351,11 +9381,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2165,
+    "privateSamples": 2175,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 19485,
-    "privateFeedbackLanguageRenderChecks": 19485,
-    "privateGradingResponseChecks": 26961,
+    "privateQuestionLanguageRenderChecks": 19575,
+    "privateFeedbackLanguageRenderChecks": 19575,
+    "privateGradingResponseChecks": 27069,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -9429,26 +9459,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T11:46:57.331Z",
+  "checkedAt": "2026-12-26T11:48:42.657Z",
   "gitCheckpoint": {
-    "commit": "af3ebd75cbec819a1afdf183b07fc4c99f60ec54",
-    "stagedNew": 2183,
+    "commit": "0b06c986ee7ad99c5116f11af946bb8b64b602e1",
+    "stagedNew": 2193,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2104,
+    "newOriginals": 2114,
     "existingCompletions": 20,
-    "distinctQuestions": 2124,
-    "lessonTranslations": 2332,
+    "distinctQuestions": 2134,
+    "lessonTranslations": 2344,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 327,
-    "distinctTranslatedRecordIds": 20570,
+    "acceptedReceipts": 328,
+    "distinctTranslatedRecordIds": 20668,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2300
+  "combinedAllThreeInternal": 2310
 }

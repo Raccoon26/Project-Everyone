@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-complete@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-formula@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Complete the square after normalizing the leading coefficient and classify real solutions.",
+  "nextObjective": "Derive the quadratic formula and apply it with signed and missing coefficients.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16391,9 +16391,92 @@
         "recovery"
       ],
       "scopeNote": "Real roots from a squared expression with no reliance on a general formula."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-complete@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-roots@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-complete@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-complete@1",
+      "course": "course:foundation-lower-secondary-quadratic-complete@1",
+      "draftReceipts": [
+        "3a8aa75104f443e3da99f34147a4c63e2b10b4d07d3589e547feca0c7acbeddc"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-complete.json",
+      "lesson": "math-lower-secondary-quadratic-complete-lesson.json",
+      "guide": "math-lower-secondary-quadratic-complete-guide.md",
+      "checkpoint": "authoring/quadratic-complete-bounds.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "completionChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested 8,001 exact inputs, both radical signs, rescaled intermediate equations and all distractor coefficients. Confirmed the minimum over all reals and aligned the integer bounds in all three explanations.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked both signs by exact substitution and used integer coefficients to compare every transformed equation.",
+        "Distinguished positive side lengths from unrestricted real variables. Matched the intermediate inequalities in all three explanations."
+      ],
+      "practiceChecks": [
+        "Normalize a negative leading coefficient and recover two roots.",
+        "Change the right side and explain why no real solution remains."
+      ],
+      "coverage": "Square completion for non-unit and odd coefficients, extrema, symmetry and exact locations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A perfect square constructed by equivalent operations."
     }
   ],
-  "activeReason": "Isolating an existing square is secure. Creating the square extends the method to expressions with a linear term.",
+  "activeReason": "Completing the square gives the method. Expressing it in coefficients makes one reusable formula.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16593,9 +16676,10 @@
     "unit:foundation-lower-secondary-factor-trinomials@1": "76dddf057374e3fbd86b1e7a17fb7f5104fb7f6b1f83df498ad483212335173b",
     "unit:foundation-lower-secondary-quadratic-zero@1": "1047855da7b7eb091c2441f6bdebe3d5fa9c8ef45e8bfc882780444cc0a1faf4",
     "unit:foundation-lower-secondary-quadratic-roots@1": "07b4daff913362f9b1584a73c6f547796cd5891f2e86c61666ff3107cb38808d",
-    "unit:foundation-lower-secondary-quadratic-complete@1": "798758cb6a982bb076df71b5a89b1b77a129d3d37a9e56356d8c290be4290d2b"
+    "unit:foundation-lower-secondary-quadratic-complete@1": "798758cb6a982bb076df71b5a89b1b77a129d3d37a9e56356d8c290be4290d2b",
+    "unit:foundation-lower-secondary-quadratic-formula@1": "47010c4149c8bf2f5f04e9182cae3843b44cd8ee606f6d9a71b52a7d361f3ac7"
   },
-  "pendingAfter": "Derive and apply the quadratic formula.",
+  "pendingAfter": "Classify real solutions using the discriminant and check when the equation loses degree.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16650,17 +16734,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-complete@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-formula@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-roots@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-complete@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-complete@1",
-    "course": "course:foundation-lower-secondary-quadratic-complete@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-complete@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-formula@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-formula@1",
+    "course": "course:foundation-lower-secondary-quadratic-formula@1",
     "draftReceipts": [
-      "3a8aa75104f443e3da99f34147a4c63e2b10b4d07d3589e547feca0c7acbeddc"
+      "c75cb8c6cb09c987cd4574fcd2a564e34a30416841e90949dafca4dedce34ebd"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16673,8 +16757,8 @@
         "standard": 4
       },
       "type": {
-        "choice": 2,
-        "multiple": 2,
+        "choice": 3,
+        "multiple": 1,
         "numeric": 3,
         "proof": 3
       }
@@ -16683,10 +16767,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-complete.json",
-    "lesson": "math-lower-secondary-quadratic-complete-lesson.json",
-    "guide": "math-lower-secondary-quadratic-complete-guide.md",
-    "checkpoint": "authoring/quadratic-complete-bounds.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-formula.json",
+    "lesson": "math-lower-secondary-quadratic-formula-lesson.json",
+    "guide": "math-lower-secondary-quadratic-formula-guide.md",
+    "checkpoint": "authoring/quadratic-formula-derive.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16694,9 +16778,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "completionChecks": 8001,
+      "formulaChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16705,7 +16789,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested 8,001 exact inputs, both radical signs, rescaled intermediate equations and all distractor coefficients. Confirmed the minimum over all reals and aligned the integer bounds in all three explanations.",
+    "review": "Checked both branches by separating rational and radical coefficients. Tested the two equivalent forms of the formula, the sign of the denominator, an invalid intermediate equality, and the time window. Verified identities over 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

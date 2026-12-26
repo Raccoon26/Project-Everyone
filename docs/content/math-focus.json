@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-real-line@1",
+  "activeUnit": "unit:foundation-lower-secondary-radical-product@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Order positive and negative real numbers, measure exact distances and find rational or irrational points in intervals.",
+  "nextObjective": "Justify and use the product rule for nonnegative radicands, including extraction of square factors.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12487,9 +12487,92 @@
         "recovery"
       ],
       "scopeNote": "Finite samples support the arguments. Only the general proofs settle nonperiodicity and irrationality."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-real-line@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-irrational-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-real-line@1",
+      "concept": "concept:foundation-lower-secondary-real-line@1",
+      "course": "course:foundation-lower-secondary-real-line@1",
+      "draftReceipts": [
+        "bfa5106d4f89bb080ad925bd1dc343c9eada0453aeb57ff6a976cbb108b07730"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-real-line.json",
+      "lesson": "math-lower-secondary-real-line-lesson.json",
+      "guide": "math-lower-secondary-real-line-guide.md",
+      "checkpoint": "authoring/real-line-positions.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 138,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderPairs": 64800,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified signs independently using integer squares, strict endpoints and opposite coordinates. Walked each segment, checked full candidate sets and both symmetric solutions. Measured distances retain their units.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 64,800 signed order comparisons and absolute distances. Tested excluded endpoints and seats on either side.",
+        "Counted missing reflections, proved both interval lists exhaustive and split the fixed distance sum inside and outside the segment."
+      ],
+      "practiceChecks": [
+        "Use rational endpoints to locate the square root of three.",
+        "Compare the exact distances to neighboring integers by the midpoint."
+      ],
+      "coverage": "Real-line order and distance, negative signs, open intervals, reflection, rational and irrational examples and a distance-sum locus.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "One-dimensional distances with the direction of the axis fixed. Intervals contain points beyond the marks."
     }
   ],
-  "activeReason": "Irrational numbers have exact positions even where printed marks are rational. Compare signs before comparing squared distances.",
+  "activeReason": "With the order and signs of roots established, use nonnegativity and the square of a product to explain why the rule works.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12642,57 +12725,58 @@
     "unit:foundation-lower-secondary-square-roots@1": "590d0a2787c567c96b5a04f61e9c0040e8a4cd24c5d274b3ee2289084de0a05d",
     "unit:foundation-lower-secondary-root-estimate@1": "508df46f5d473cb4e0436593664c2ad3e9103725eaccb990d95d9494f641745f",
     "unit:foundation-lower-secondary-irrational-meaning@1": "dc93d7d6dbf32a0b4db0d30a5393617355855fc55bed54329a82fdf15211b1d4",
-    "unit:foundation-lower-secondary-real-line@1": "487c1225f9a5a126ba48044df48a93d0ac1203fe20b6cc0f277299ec4943420c"
+    "unit:foundation-lower-secondary-real-line@1": "487c1225f9a5a126ba48044df48a93d0ac1203fe20b6cc0f277299ec4943420c",
+    "unit:foundation-lower-secondary-radical-product@1": "5cb01702967f448dcdf078833ce0760ee637802969ad0ee57739c58aff7de06d"
   },
-  "pendingAfter": "Develop the product rule for nonnegative radicands and factor square parts.",
+  "pendingAfter": "Distinguish numerator and denominator conditions in the quotient rule.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-real-line@1",
+    "unit": "unit:foundation-lower-secondary-radical-product@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-irrational-meaning@1",
-    "objective": "learning-objective:foundation-lower-secondary-real-line@1",
-    "concept": "concept:foundation-lower-secondary-real-line@1",
-    "course": "course:foundation-lower-secondary-real-line@1",
+    "prerequisite": "concept:foundation-lower-secondary-real-line@1",
+    "objective": "learning-objective:foundation-lower-secondary-radical-product@1",
+    "concept": "concept:foundation-lower-secondary-radical-product@1",
+    "course": "course:foundation-lower-secondary-radical-product@1",
     "draftReceipts": [
-      "bfa5106d4f89bb080ad925bd1dc343c9eada0453aeb57ff6a976cbb108b07730"
+      "e3c4b2ec686697888b394bd8cac795aed6202c7753ca5354c7c0d3bb0a146522"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 1,
+        "advanced": 4,
+        "introductory": 2,
         "standard": 4
       },
       "type": {
-        "choice": 2,
-        "multiple": 2,
-        "numeric": 2,
-        "proof": 4
+        "choice": 3,
+        "multiple": 1,
+        "numeric": 3,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-real-line.json",
-    "lesson": "math-lower-secondary-real-line-lesson.json",
-    "guide": "math-lower-secondary-real-line-guide.md",
-    "checkpoint": "authoring/real-line-positions.txt",
+    "sourcePacket": "foundation-lower-secondary-radical-product.json",
+    "lesson": "math-lower-secondary-radical-product-lesson.json",
+    "guide": "math-lower-secondary-radical-product-guide.md",
+    "checkpoint": "authoring/radical-product-factors.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 138,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderPairs": 64800,
+      "productPairs": 90601,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12701,7 +12785,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified signs independently using integer squares, strict endpoints and opposite coordinates. Walked each segment, checked full candidate sets and both symmetric solutions. Measured distances retain their units.",
+    "review": "Replaced a draft overlapping the earlier reduced-radicand count with disjoint card matching. Enumerated all valid matchings. Checked the sign, zero, domain restrictions, coefficients and exact unit conversions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

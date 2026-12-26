@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1724,
+  "stagedNew": 1734,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2724,
-  "remainingDistinctQuestions": 497276,
-  "distinctTargetPercent": 0.5448,
+  "cumulativeOriginalCandidates": 2734,
+  "remainingDistinctQuestions": 497266,
+  "distinctTargetPercent": 0.5468,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1817,
-  "combinedAllThreeStructural": 1818,
+  "stagedAllThreeInternal": 1827,
+  "combinedAllThreeStructural": 1828,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1724,
+      "newWrittenAndInternallyChecked": 1734,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1825,
-      "combinedStructurallyComplete": 1823
+      "combinedWritten": 1835,
+      "combinedStructurallyComplete": 1833
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1724,
+      "newWrittenAndInternallyChecked": 1734,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1824,
-      "combinedStructurallyComplete": 1819
+      "combinedWritten": 1834,
+      "combinedStructurallyComplete": 1829
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1724,
+      "newWrittenAndInternallyChecked": 1734,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2718,
-      "combinedStructurallyComplete": 2718
+      "combinedWritten": 2728,
+      "combinedStructurallyComplete": 2728
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1639,
-      "cumulative": 1676
+      "stagedNew": 1649,
+      "cumulative": 1686
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 288,
-      "cumulative": 435
+      "stagedNew": 298,
+      "cumulative": 445
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 560,
-      "cumulative": 1146
+      "stagedNew": 563,
+      "cumulative": 1149
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 219,
-      "cumulative": 312
+      "stagedNew": 220,
+      "cumulative": 313
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 431,
-      "cumulative": 575
+      "stagedNew": 434,
+      "cumulative": 578
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 510,
-      "cumulative": 650
+      "stagedNew": 513,
+      "cumulative": 653
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 52834304,
-    "activePayloadBytes": 44693413,
-    "newPayloadBytes": 43640303,
+    "bytes": 53112832,
+    "activePayloadBytes": 44949325,
+    "newPayloadBytes": 43896215,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3260,6 +3260,11 @@
         "bytes": 10258
       },
       {
+        "file": "foundation-lower-secondary-radical-product.json",
+        "sha256": "5cb01702967f448dcdf078833ce0760ee637802969ad0ee57739c58aff7de06d",
+        "bytes": 9878
+      },
+      {
         "file": "foundation-lower-secondary-rational-convert.json",
         "sha256": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa",
         "bytes": 9928
@@ -4533,6 +4538,16 @@
         "file": "math-lower-secondary-irrational-meaning-lesson.json",
         "sha256": "e815a14895bddc68d1535fb1a25e212cf15e8c5cf941b0633ba8d1f03294b685",
         "bytes": 3946
+      },
+      {
+        "file": "math-lower-secondary-radical-product-guide.md",
+        "sha256": "f0dc8cbef2bb5e55d980f08d2e0d1b3c409be32dbeacddf18c4843e46e78fe59",
+        "bytes": 3624
+      },
+      {
+        "file": "math-lower-secondary-radical-product-lesson.json",
+        "sha256": "db1404e268440dbac182224b60ad5d29104d1b33d5a312a1bcd7386295b31455",
+        "bytes": 3465
       },
       {
         "file": "math-lower-secondary-rational-convert-guide.md",
@@ -6665,9 +6680,39 @@
         "bytes": 11637
       },
       {
+        "file": "radical-division-logic.txt",
+        "sha256": "ce4f692e83b1247856fc973e1f9618d0cce3f0d9b1916cf37af312a9f6b25a39",
+        "bytes": 11116
+      },
+      {
+        "file": "radical-division-models.txt",
+        "sha256": "3feeb91c46e474c56ba5585ad127df172c281b9ba34e94d51ee980e88f394785",
+        "bytes": 6551
+      },
+      {
+        "file": "radical-division-uses.txt",
+        "sha256": "0182888c6ac0dc1f33afa2b4873b25f4a87f51b4051c8f9f3a04d9e2922d2594",
+        "bytes": 8412
+      },
+      {
+        "file": "radical-product-factors.txt",
+        "sha256": "eb33da3767b88d3110d49f378cf4e772b3b87034d70b63a1d31cf013ffecf0bf",
+        "bytes": 27946
+      },
+      {
+        "file": "radical-product-logic.txt",
+        "sha256": "d0a2d12314bd1eebd6e56a319f32e292b9bf4a67c3bae3def339d190c8233207",
+        "bytes": 11882
+      },
+      {
         "file": "radical-product-models.txt",
         "sha256": "629c4d365a416f528e1fb023dfdabde017e529023041c83a640b6c146d432877",
         "bytes": 7496
+      },
+      {
+        "file": "radical-product-uses.txt",
+        "sha256": "419449ad72b40f182a8e5a5919dc766cefdbe10ee20647fc0d7e0a1b35372f9a",
+        "bytes": 7988
       },
       {
         "file": "rate-stories-intervals-units.txt",
@@ -7536,29 +7581,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1817,
-      "questionAndGradingProjection": 1809,
+      "boundedRegistryAndPublicationRejection": 1827,
+      "questionAndGradingProjection": 1819,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 39177.4194,
-      "verifiedRssBytes": 525545472
+      "verifiedMs": 40669.4358,
+      "verifiedRssBytes": 511803392
     },
-    "checkpoint": "authoring/real-line-positions.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/radical-product-factors.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-real-line@1",
+        "unit": "unit:foundation-lower-secondary-radical-product@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": [
-          "concept:foundation-lower-secondary-irrational-meaning@1"
-        ],
-        "disciplineCount": 1676,
-        "levelCount": 435,
+        "prerequisites": ["concept:foundation-lower-secondary-real-line@1"],
+        "disciplineCount": 1686,
+        "levelCount": 445,
         "unitCount": 10
       }
     ],
@@ -7568,7 +7611,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-lower-secondary-real-line-lesson.json check. Use math-lower-secondary-real-line-guide.md. Last real-line-positions. Next multiply radicals with nonnegative factors."
+    "resume": "math-lower-secondary-radical-product-lesson.json check. Use math-lower-secondary-radical-product-guide.md. Last radical-product-factors. Next the domain and calculation of quotients."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -7609,11 +7652,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1682,
+    "privateSamples": 1692,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 15138,
-    "privateFeedbackLanguageRenderChecks": 15138,
-    "privateGradingResponseChecks": 20193,
+    "privateQuestionLanguageRenderChecks": 15228,
+    "privateFeedbackLanguageRenderChecks": 15228,
+    "privateGradingResponseChecks": 20301,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -7656,24 +7699,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T09:16:23.650Z",
+  "checkedAt": "2026-12-26T09:20:03.239Z",
   "gitCheckpoint": {
-    "commit": "80a01209e1c720296d477da7aa937e638c4c7a3d",
-    "stagedNew": 1714,
+    "commit": "ce5ee8d7a330182cc58dba43889c679a4e15bc55",
+    "stagedNew": 1724,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1635,
+    "newOriginals": 1645,
     "existingCompletions": 20,
-    "distinctQuestions": 1655,
-    "lessonTranslations": 1768,
+    "distinctQuestions": 1665,
+    "lessonTranslations": 1780,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 280,
-    "distinctTranslatedRecordIds": 15960,
+    "acceptedReceipts": 281,
+    "distinctTranslatedRecordIds": 16058,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

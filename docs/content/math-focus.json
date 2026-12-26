@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-square-roots@1",
+  "activeUnit": "unit:foundation-lower-secondary-root-estimate@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Recognize perfect squares, distinguish both square roots from the principal root, and determine signs and units in context.",
+  "nextObjective": "Bracket square roots, distinguish digits from rounded values and compare with an exact tolerance.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12237,9 +12237,93 @@
         "recovery"
       ],
       "scopeNote": "Decimal expansions are exact when the repeated block is specified. Multiples of a named quantity are explained before use."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-square-roots@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-convert@1",
+      "objective": "learning-objective:foundation-lower-secondary-square-roots@1",
+      "concept": "concept:foundation-lower-secondary-square-roots@1",
+      "course": "course:foundation-lower-secondary-square-roots@1",
+      "draftReceipts": [
+        "e5786930e14a5e557ef42c5c7d8c6b897a0ac61390f93204f92a90e0e23e613f"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-square-roots.json",
+      "lesson": "math-lower-secondary-square-roots-lesson.json",
+      "guide": "math-lower-secondary-square-roots-guide.md",
+      "checkpoint": "authoring/square-roots-principal.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedRepresentations": 77768,
+        "integerAreaCases": 327,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Squared both signed roots explicitly and kept zero unique. Verified area and length conversions, coordinate signs, all 180 divisor candidates, four root pairs and the equality boundary for the partitioned square.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked all positive divisors of 180 and the four signed combinations. The principal root stays nonnegative across 77,768 ordered rational input pairs.",
+        "Verified the area partition including zero sides for 327 eligible integer pairs, independently of the general geometric justification."
+      ],
+      "practiceChecks": [
+        "Square a negative decimal, then take its principal root.",
+        "Contrast a negative radicand with a sign applied outside the radical."
+      ],
+      "coverage": "Signed roots, principal value, squares of zero and rationals, absolute values, length versus area and signed positions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real square roots with exact results. Closer approximation and irrationality follow separately."
     }
   ],
-  "activeReason": "Having studied exact fractions and their decimal representations, reverse squaring to see which familiar inputs have rational square roots.",
+  "activeReason": "Using nonnegative square roots, students can locate a value without assuming a short decimal is exact.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12389,21 +12473,22 @@
     "unit:foundation-lower-secondary-rational-finite@1": "6a62b23f12d3af4a3f260635d55066983420b3226a682326c9292829a7f71fc0",
     "unit:foundation-lower-secondary-rational-repeat@1": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502",
     "unit:foundation-lower-secondary-rational-convert@1": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa",
-    "unit:foundation-lower-secondary-square-roots@1": "590d0a2787c567c96b5a04f61e9c0040e8a4cd24c5d274b3ee2289084de0a05d"
+    "unit:foundation-lower-secondary-square-roots@1": "590d0a2787c567c96b5a04f61e9c0040e8a4cd24c5d274b3ee2289084de0a05d",
+    "unit:foundation-lower-secondary-root-estimate@1": "508df46f5d473cb4e0436593664c2ad3e9103725eaccb990d95d9494f641745f"
   },
-  "pendingAfter": "Compare nonnegative square roots by squaring and determine justified intervals and approximations.",
+  "pendingAfter": "Distinguish rational from irrational numbers and justify why the square root of two cannot be a ratio of integers.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-square-roots@1",
+    "unit": "unit:foundation-lower-secondary-root-estimate@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-convert@1",
-    "objective": "learning-objective:foundation-lower-secondary-square-roots@1",
-    "concept": "concept:foundation-lower-secondary-square-roots@1",
-    "course": "course:foundation-lower-secondary-square-roots@1",
+    "prerequisite": "concept:foundation-lower-secondary-square-roots@1",
+    "objective": "learning-objective:foundation-lower-secondary-root-estimate@1",
+    "concept": "concept:foundation-lower-secondary-root-estimate@1",
+    "course": "course:foundation-lower-secondary-root-estimate@1",
     "draftReceipts": [
-      "e5786930e14a5e557ef42c5c7d8c6b897a0ac61390f93204f92a90e0e23e613f"
+      "d1b25ea50480e07bb1183f57092b107d2f27b64304ab5c844cf40bda7aed8585"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -12411,14 +12496,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
-        "standard": 4
+        "advanced": 6,
+        "introductory": 1,
+        "standard": 3
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
-        "numeric": 2,
+        "multiple": 1,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -12426,10 +12511,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-square-roots.json",
-    "lesson": "math-lower-secondary-square-roots-lesson.json",
-    "guide": "math-lower-secondary-square-roots-guide.md",
-    "checkpoint": "authoring/square-roots-principal.txt",
+    "sourcePacket": "foundation-lower-secondary-root-estimate.json",
+    "lesson": "math-lower-secondary-root-estimate-lesson.json",
+    "guide": "math-lower-secondary-root-estimate-guide.md",
+    "checkpoint": "authoring/root-estimate-bounds.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -12437,10 +12522,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderedRepresentations": 77768,
-      "integerAreaCases": 327,
+      "positiveFractionCases": 4950,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12449,7 +12533,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Squared both signed roots explicitly and kept zero unique. Verified area and length conversions, coordinate signs, all 180 divisor candidates, four root pairs and the equality boundary for the partitioned square.",
+    "review": "Compared squares at both endpoints with exact scaled integers. Tested a double-rounding error, a strict tolerance and the difference between averaging lengths and averaging areas. Checked signs and the half-open inverse rounding interval.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

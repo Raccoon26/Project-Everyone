@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-meaning@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-notation@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Identify what each letter represents and distinguish varying, fixed and unknown quantities in context.",
+  "nextObjective": "Write products, powers and quotients unambiguously, preserving grouping and domain.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13233,9 +13233,91 @@
         "recovery"
       ],
       "scopeNote": "Cumulative assessment of rational and irrational numbers at LEVEL 3. Algebraic notation is introduced next."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-real-synthesis@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-meaning@1",
+      "concept": "concept:foundation-lower-secondary-algebra-meaning@1",
+      "course": "course:foundation-lower-secondary-algebra-meaning@1",
+      "draftReceipts": [
+        "91a522964d02518c35c21f39b4781a85417ed8f97250b241c9176d4725a66407"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-meaning.json",
+      "lesson": "math-lower-secondary-algebra-meaning-lesson.json",
+      "guide": "math-lower-secondary-algebra-meaning-guide.md",
+      "checkpoint": "authoring/algebra-meaning-roles.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 183,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "meaningCases": 105017,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Distinguished an unknown value from a variable and a fixed value by inspecting the data available. Verified repeated symbols, possible reading logs, complementary lengths, the count of distinct participants by set union, log translation, and both possible signs of a hidden coordinate.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked that a fixed actual score or position may still be unknown, and that knowing a distance of five leaves two possible signs.",
+        "Verified 105,017 cases involving successors, counts, shared memberships, reading logs and dependent lengths. The photography question asks for three roles without demanding a numeric setting."
+      ],
+      "practiceChecks": [
+        "Include zero but exclude fractional counts when describing whole apples.",
+        "Use the capacity of the cup as a constant and the measured volume as a real variable."
+      ],
+      "coverage": "Constants, variables, unknowns, units, labels, repeated and different letters, domain restrictions and linked quantities.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The meaning of a letter depends on the situation. No solving algorithm or unique solution is assumed."
     }
   ],
-  "activeReason": "Read each symbol and its domain before using shorthand, evaluating expressions or determining unknown values.",
+  "activeReason": "Distinguish place value from a product and identify the full base and divisor before evaluating expressions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13397,56 +13479,58 @@
     "unit:foundation-lower-secondary-radical-context@1": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619",
     "unit:foundation-lower-secondary-real-properties@1": "ef2c658aec1def1b2947dbf27ccb52c2d176e482d84978b0b3c13c83a86cdcfb",
     "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896",
-    "unit:foundation-lower-secondary-algebra-meaning@1": "15a09efba74eeca28e517d93eb4b5c3da216792b1edca149448e70dfe7f7bf68"
+    "unit:foundation-lower-secondary-algebra-meaning@1": "15a09efba74eeca28e517d93eb4b5c3da216792b1edca149448e70dfe7f7bf68",
+    "unit:foundation-lower-secondary-algebra-notation@1": "3a93feba738be3116ed47a2196128a1f8891750f53e6fb428dcfc92fe3746723"
   },
-  "pendingAfter": "Use conventional notation for products, quotients, powers and parentheses.",
+  "pendingAfter": "Substitute numbers, including negatives and fractions, in an expression and check its domain.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-meaning@1",
+    "unit": "unit:foundation-lower-secondary-algebra-notation@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-real-synthesis@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-meaning@1",
-    "concept": "concept:foundation-lower-secondary-algebra-meaning@1",
-    "course": "course:foundation-lower-secondary-algebra-meaning@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-meaning@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-notation@1",
+    "concept": "concept:foundation-lower-secondary-algebra-notation@1",
+    "course": "course:foundation-lower-secondary-algebra-notation@1",
     "draftReceipts": [
-      "91a522964d02518c35c21f39b4781a85417ed8f97250b241c9176d4725a66407"
+      "1ce7f9c24ae485744370bbb95f04a1606301b8f50981ba916b04077eba8da011"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 2,
-        "standard": 3
+        "advanced": 4,
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
         "choice": 3,
         "multiple": 3,
-        "proof": 4
+        "numeric": 1,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-meaning.json",
-    "lesson": "math-lower-secondary-algebra-meaning-lesson.json",
-    "guide": "math-lower-secondary-algebra-meaning-guide.md",
-    "checkpoint": "authoring/algebra-meaning-roles.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-notation.json",
+    "lesson": "math-lower-secondary-algebra-notation-lesson.json",
+    "guide": "math-lower-secondary-algebra-notation-guide.md",
+    "checkpoint": "authoring/algebra-notation-grouping.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 183,
+      "responseChecks": 186,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "meaningCases": 105017,
+      "groupingTriples": 117649,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13455,7 +13539,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Distinguished an unknown value from a variable and a fixed value by inspecting the data available. Verified repeated symbols, possible reading logs, complementary lengths, the count of distinct participants by set union, log translation, and both possible signs of a hidden coordinate.",
+    "review": "Checked factors and exponent scope, one-time versus repeated deductions, and 117,649 triples for product and quotient identities. Checked zero restrictions even after rewriting a nested division. Changed a near-overlapping lesson example into a place-value comparison before intake.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

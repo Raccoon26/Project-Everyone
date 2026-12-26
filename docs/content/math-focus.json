@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-line-equations@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-features@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Determine a line from a point and slope or two points, including exceptional cases.",
+  "nextObjective": "Read a quadratic in general form and determine its crossings, axis, and vertex.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17967,9 +17967,424 @@
         "recovery"
       ],
       "scopeNote": "Use changes in coordinates to determine new intercepts."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-line-equations@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-line-intercepts@1",
+      "objective": "learning-objective:foundation-lower-secondary-line-equations@1",
+      "concept": "concept:foundation-lower-secondary-line-equations@1",
+      "course": "course:foundation-lower-secondary-line-equations@1",
+      "draftReceipts": [
+        "ae6027ca3a39f8a2823bce58af3c82d4e9423a576fa22ade3cc69e8664f663a3"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-line-equations.json",
+      "lesson": "math-lower-secondary-line-equations-lesson.json",
+      "guide": "math-lower-secondary-line-equations-guide.md",
+      "checkpoint": "authoring/line-equations-conditions.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "lineChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified defining points, vertical exceptions, a scaled map, an erroneous table, concurrent constraints and reflections over 8,001 cases. Tested all five guides on a local text fixture in three browsers, 60 size combinations with no page overflow.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed three lines from the guide, checked each defining point and isolated the vertical case.",
+        "Compared redundant and contradictory conditions, including two explicit lines through the same intercept. Verified the corrected table, a scaled map and parameters."
+      ],
+      "practiceChecks": [
+        "Recover the line through two points on differently scaled axes.",
+        "Identify the other two lines by their fixed coordinates."
+      ],
+      "coverage": "Two points, one point and slope, exceptional and redundant data.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use all of the given conditions and check each resulting line."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-line-systems@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-line-equations@1",
+      "objective": "learning-objective:foundation-lower-secondary-line-systems@1",
+      "concept": "concept:foundation-lower-secondary-line-systems@1",
+      "course": "course:foundation-lower-secondary-line-systems@1",
+      "draftReceipts": [
+        "599b2d696bc6e5b8d15e0aa0410b8da25a7f40df1a85a98b042ae714c576dc3f"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-line-systems.json",
+      "lesson": "math-lower-secondary-line-systems-lesson.json",
+      "guide": "math-lower-secondary-line-systems-guide.md",
+      "checkpoint": "authoring/line-systems-intersections.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "intersectionChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified determinant and vertical-gap tests for 8,001 parameter values and located plotted intersections. Distinguished a restricted segment from a viewport and removed a revealing title in all three languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested a constant vertical gap at common inputs and located intersections using exact coordinates and coefficient differences.",
+        "Checked restricted segments against the full lines and distinguished the plotting window from the domain. Removed answer cues from the title."
+      ],
+      "practiceChecks": [
+        "Find the common point of two lines drawn through different pairs of points.",
+        "Use a vertical line to locate an unmarked intersection."
+      ],
+      "coverage": "Intersections, parallel and coincident lines, common solutions and translations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Decide whether plotted points and solutions coincide given all constraints."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-line-models@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-line-systems@1",
+      "objective": "learning-objective:foundation-lower-secondary-line-models@1",
+      "concept": "concept:foundation-lower-secondary-line-models@1",
+      "course": "course:foundation-lower-secondary-line-models@1",
+      "draftReceipts": [
+        "82a34ac26f2ce9dfeb3053b052b32aec12ea58b51fc44bcd2fc99e99de1113b8"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-line-models.json",
+      "lesson": "math-lower-secondary-line-models-lesson.json",
+      "guide": "math-lower-secondary-line-models-guide.md",
+      "checkpoint": "authoring/line-models-minutes.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "contextChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Replaced a total-mass draft with a countdown model and tested all eleven time readings. Checked the return journey, first empty queue, fee tiers, first profit, and strict and inclusive bounds together across 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared elapsed and remaining time, checked the first empty queue, and traced the out-and-back time interval.",
+        "Evaluated changing rates over separate intervals, discrete counts and the joint price and budget constraints at their endpoints."
+      ],
+      "practiceChecks": [
+        "Read the initial score and gain per success from the marked points.",
+        "Decide whether a proposed final score is attainable."
+      ],
+      "coverage": "Piecewise linear models, units and interpretation of a limited domain.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Check whether a change rate remains valid and restrict the outputs to the situation."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-graph@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-line-models@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-graph@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-graph@1",
+      "course": "course:foundation-lower-secondary-quadratic-graph@1",
+      "draftReceipts": [
+        "4e0490ef60b117ef03a563bea08b1af6edf155d77652b76ac7bddf6964749c7b"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-graph.json",
+      "lesson": "math-lower-secondary-quadratic-graph-lesson.json",
+      "guide": "math-lower-secondary-quadratic-graph-guide.md",
+      "checkpoint": "authoring/quadratic-graph-shape.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "parabolaChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked every plotted height, tested the chord midpoint, distinguished cumulative and interval distances, compared widths and verified successive differences and symmetry across 8,001 inputs. Removed a title implying unsupported similarity.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked opposite inputs, widths, interval distances, signed coefficients and values of consecutive differences.",
+        "Verified the plotted heights and distinguished the actual curve from a straight chord. Avoided inferring similarity from a ratio of base to height."
+      ],
+      "practiceChecks": [
+        "Read two pairs of reflected points using the correct scales.",
+        "Check why a straight segment misses the point on the parabola."
+      ],
+      "coverage": "First quadratic graphs, axes, signs and differences.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Compare y=ax² with other rules from a table, the shape and the input range."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-shifts@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-graph@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-shifts@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-shifts@1",
+      "course": "course:foundation-lower-secondary-quadratic-shifts@1",
+      "draftReceipts": [
+        "9b83e6d3570f0db3dcbb47ec295d6ff2e1e75789a87de59e61c29c7896d9bcc2"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-shifts.json",
+      "lesson": "math-lower-secondary-quadratic-shifts-lesson.json",
+      "guide": "math-lower-secondary-quadratic-shifts-guide.md",
+      "checkpoint": "authoring/quadratic-shifts-vertex.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "vertexChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked translations, the order of reflection and translation, and symmetric points over 8,001 cases. Included the negative starting position relative to a signed baseline, the actual time window and the closed edge of the arch.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified horizontal and vertical shifts by tracking the original input, vertices, axes and reflected points.",
+        "Checked a signed reference level and the visible interval. Compared the arch boundary and the effect of reversing transformations."
+      ],
+      "practiceChecks": [
+        "Locate two points one horizontal step from the axis of symmetry.",
+        "Measure the rise two horizontal steps away using the vertical scale."
+      ],
+      "coverage": "Vertex form, shifts, restricted observations and symmetry.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use the vertex and the axis to describe the effect of translations."
     }
   ],
-  "activeReason": "Use earlier slope and intercept work to distinguish missing, redundant, sufficient and contradictory constraints.",
+  "activeReason": "Connect the vertex form with completing the square and roots, separating the axis from a single vertical intersection.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18188,9 +18603,14 @@
     "unit:foundation-lower-secondary-inverse-functions-model@1": "3fee724497aacc56d98e2180d6011938e563b3309ec35c602b832b0393bb3c78",
     "unit:foundation-lower-secondary-line-slope@1": "1a06968a581c8ce94a2c29cf9a516ada225121347bb7541a6f5412a4df2e5573",
     "unit:foundation-lower-secondary-line-intercepts@1": "4677fd903489685bef2ed2a464676ab2594df5914dba8a1c7ecd0825e975a99b",
-    "unit:foundation-lower-secondary-line-equations@1": "5b82774f1f9a3f3b89a105a6bf59960976b979510e8fb52fd958ac9ab9d9981c"
+    "unit:foundation-lower-secondary-line-equations@1": "5b82774f1f9a3f3b89a105a6bf59960976b979510e8fb52fd958ac9ab9d9981c",
+    "unit:foundation-lower-secondary-line-systems@1": "f0ecefda57aaa9048ab91f12436019f9a987af80d61477d732ed16d77adace4f",
+    "unit:foundation-lower-secondary-line-models@1": "e09c064cfb87bda50a8032cb50ebd7aab15bfde7bbe0e5745f982ad58bce14ba",
+    "unit:foundation-lower-secondary-quadratic-graph@1": "dd1b84829e4d0e16b30f9d3a386a29b0f6cde31d702d5aa04ca497c0d285f745",
+    "unit:foundation-lower-secondary-quadratic-shifts@1": "57b672d303d20acccd6ee3ea508021365bb9ca81051376d4b6f3308002571651",
+    "unit:foundation-lower-secondary-quadratic-features@1": "bdc8e99d111c5dc07e11be4331e3420e89dc2ba5ea407305d43dee9cc920a6d1"
   },
-  "pendingAfter": "simultaneous equations and intersections",
+  "pendingAfter": "maximum and minimum on restricted intervals",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18245,53 +18665,53 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-line-equations@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-features@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-line-intercepts@1",
-    "objective": "learning-objective:foundation-lower-secondary-line-equations@1",
-    "concept": "concept:foundation-lower-secondary-line-equations@1",
-    "course": "course:foundation-lower-secondary-line-equations@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-shifts@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-features@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-features@1",
+    "course": "course:foundation-lower-secondary-quadratic-features@1",
     "draftReceipts": [
-      "ae6027ca3a39f8a2823bce58af3c82d4e9423a576fa22ade3cc69e8664f663a3"
+      "411c22fb2dc9ed1c80e836b37acda0909a70d25606e52637e4a06a4f8418a7e9"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
         "choice": 3,
         "multiple": 2,
-        "numeric": 3,
-        "proof": 2
+        "numeric": 2,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-line-equations.json",
-    "lesson": "math-lower-secondary-line-equations-lesson.json",
-    "guide": "math-lower-secondary-line-equations-guide.md",
-    "checkpoint": "authoring/line-equations-conditions.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-features.json",
+    "lesson": "math-lower-secondary-quadratic-features-lesson.json",
+    "guide": "math-lower-secondary-quadratic-features-guide.md",
+    "checkpoint": "authoring/quadratic-features-crossings.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 150,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "lineChecks": 8001,
+      "quadraticFeatureChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18300,7 +18720,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified defining points, vertical exceptions, a scaled map, an erroneous table, concurrent constraints and reflections over 8,001 cases. Tested all five guides on a local text fixture in three browsers, 60 size combinations with no page overflow.",
+    "review": "Recomputed roots, intercepts, vertex, tangent counts, signed roots and area. Used distinct roots across prompts and verified coefficient recovery over 8,001 cases. The five local grid fixtures passed 60 rendering trials without page overflow.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

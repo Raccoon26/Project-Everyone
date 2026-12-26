@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-mixed@1",
+  "activeUnit": "unit:foundation-lower-secondary-root-estimate@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read the structure of mixed operations and distinguish a correct numerical result from a feasible sequence.",
+  "nextObjective": "Bracket square roots, distinguish digits from rounded values and compare with an exact tolerance.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11904,9 +11904,426 @@
         "recovery"
       ],
       "scopeNote": "Division of rational numbers with nonzero divisors. Validity of the reversed operation requires a nonzero dividend too."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-mixed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-division@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-mixed@1",
+      "concept": "concept:foundation-lower-secondary-rational-mixed@1",
+      "course": "course:foundation-lower-secondary-rational-mixed@1",
+      "draftReceipts": [
+        "a4e0b822a58a7ae6d399b8621e3993cc394da6d32e828abcca600f78148fb59b"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-mixed.json",
+      "lesson": "math-lower-secondary-rational-mixed-lesson.json",
+      "guide": "math-lower-secondary-rational-mixed-guide.md",
+      "checkpoint": "authoring/rational-mixed-group.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "expressionInputs": 1830,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared parenthesized totals with separate changes. Rechecked trim and share calculations, simulated all five cleanup times, compared 1,830 paired inputs, and contrasted a rounded divisor with the exact difference.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared the two groupings and the independent terms, tested 1,830 signed inputs and computed the rounded and exact denominators separately.",
+        "Rechecked the share and adjusted score, then simulated all five possible times for the cleanup in quarter units."
+      ],
+      "practiceChecks": [
+        "Apply equal priority from the left within a product and quotient.",
+        "Group the divisor, multiply by its reciprocal and check by multiplication."
+      ],
+      "coverage": "Dependencies, precedence, negative terms, invalid divisors, precision, shared costs, trimmed mean and intermediate feasibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Four basic operations on signed rationals. Powers are reserved for a separate lesson."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-finite@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-mixed@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-finite@1",
+      "concept": "concept:foundation-lower-secondary-rational-finite@1",
+      "course": "course:foundation-lower-secondary-rational-finite@1",
+      "draftReceipts": [
+        "50e1f9041ed2ec2572281b507e1bee313f485af08df04f13b98c2e741587ceb2"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-finite.json",
+      "lesson": "math-lower-secondary-rational-finite-lesson.json",
+      "guide": "math-lower-secondary-rational-finite-guide.md",
+      "checkpoint": "authoring/rational-finite-places.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "fractionRepresentations": 65340,
+        "reciprocalCases": 3410,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Matched denominator factorization after cancellation against independent remainder cycles including zero and exact integers. Checked both displays and units, all numerators over 72, all missing digits and the reciprocal criterion.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 65,340 signed representations by independent long division. Distinguished denominator one, exact integers and the final digit after removing trailing zeros.",
+        "Compared the timer's tie rule and converted units, checked all 71 numerators and all decimal digit choices and related them back to the original inputs."
+      ],
+      "practiceChecks": [
+        "Complete matching factors for twentieths.",
+        "Complete the missing factors for a denominator of 125, preserving the leading zero."
+      ],
+      "coverage": "Prime factors after cancellation, precision and exact divisibility, sign and reciprocal exceptions, and limited displays.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Base ten with positive reduced denominators. A terminating representation may end in zeros."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-repeat@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-finite@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-repeat@1",
+      "concept": "concept:foundation-lower-secondary-rational-repeat@1",
+      "course": "course:foundation-lower-secondary-rational-repeat@1",
+      "draftReceipts": [
+        "409562b8552309c1ead97e217299def355bb98026127e41c0386accc185dee86"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-repeat.json",
+      "lesson": "math-lower-secondary-rational-repeat-lesson.json",
+      "guide": "math-lower-secondary-rational-repeat-guide.md",
+      "checkpoint": "authoring/rational-repeat-remainders.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "properFractions": 11175,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed proper fractions from the recorded digits with integer arithmetic. Kept initial zeros and delayed cycles. Checked distinct divisors at the same remainder, block offsets, finite display errors and the period bound.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed 11,175 proper fractions from the nonrepeating digits and a full repeating block, preserving leading zeros.",
+        "Tested the effect of changing the divisor, two offset cycles, instrument readouts and cutting error. Distinguished a repeated digit from a repeated remainder."
+      ],
+      "practiceChecks": [
+        "A single repeated remainder produces a one-digit block.",
+        "Compare the initial digit with the block following it by tracking the repeated remainder."
+      ],
+      "coverage": "Remainders, start and length of a cycle, place index, truncation and rounding errors, and a finite upper bound.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ordinary long division stops at zero remainder. Alternative decimal representations are discussed in the next lesson."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-convert@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-repeat@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-convert@1",
+      "concept": "concept:foundation-lower-secondary-rational-convert@1",
+      "course": "course:foundation-lower-secondary-rational-convert@1",
+      "draftReceipts": [
+        "896ab8ee39bb307503077787e9652987b032cbb9490e9e93f28ef904808d9d89"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-convert.json",
+      "lesson": "math-lower-secondary-rational-convert-lesson.json",
+      "guide": "math-lower-secondary-rational-convert-guide.md",
+      "checkpoint": "authoring/rational-convert-tails.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "finiteTruncations": 200,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Regenerated the actual repeating digits and compared integer cross-products, shifted positions, exact population, disk turns and mural shares. The Japanese lesson introduces the block before the number. Distinguished the proof for an infinite string of nines from finite truncation checks.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Shifted complete periods and regenerated the digits by division, including leading zeros and nonrepeating prefixes. Japanese introduces the block first in the worked example.",
+        "Checked candidate numerators, integer shifts and turn counts. Separated finite truncation bounds through 200 digits from the argument for repeating nines."
+      ],
+      "practiceChecks": [
+        "Shift a prefix and a two-digit period and reduce the result.",
+        "Include the whole part in the subtraction for a decimal above one."
+      ],
+      "coverage": "Pure and mixed recurring decimals, omitted whole part and sign, aligning by block length, exact proportion, synchronized rotations and repeating nines.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Decimal expansions are exact when the repeated block is specified. Multiples of a named quantity are explained before use."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-square-roots@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-convert@1",
+      "objective": "learning-objective:foundation-lower-secondary-square-roots@1",
+      "concept": "concept:foundation-lower-secondary-square-roots@1",
+      "course": "course:foundation-lower-secondary-square-roots@1",
+      "draftReceipts": [
+        "e5786930e14a5e557ef42c5c7d8c6b897a0ac61390f93204f92a90e0e23e613f"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-square-roots.json",
+      "lesson": "math-lower-secondary-square-roots-lesson.json",
+      "guide": "math-lower-secondary-square-roots-guide.md",
+      "checkpoint": "authoring/square-roots-principal.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedRepresentations": 77768,
+        "integerAreaCases": 327,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Squared both signed roots explicitly and kept zero unique. Verified area and length conversions, coordinate signs, all 180 divisor candidates, four root pairs and the equality boundary for the partitioned square.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked all positive divisors of 180 and the four signed combinations. The principal root stays nonnegative across 77,768 ordered rational input pairs.",
+        "Verified the area partition including zero sides for 327 eligible integer pairs, independently of the general geometric justification."
+      ],
+      "practiceChecks": [
+        "Square a negative decimal, then take its principal root.",
+        "Contrast a negative radicand with a sign applied outside the radical."
+      ],
+      "coverage": "Signed roots, principal value, squares of zero and rationals, absolute values, length versus area and signed positions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real square roots with exact results. Closer approximation and irrationality follow separately."
     }
   ],
-  "activeReason": "Combine the four signed operations and their restrictions before turning rational fractions into exact decimal forms.",
+  "activeReason": "Using nonnegative square roots, students can locate a value without assuming a short decimal is exact.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12052,21 +12469,26 @@
     "unit:foundation-lower-secondary-rational-difference@1": "e4838f83cbca2877d1a3be8c28eaeba78512ff411169e3f02c58a1da0f403a7e",
     "unit:foundation-lower-secondary-rational-products@1": "997328a31c4a0ec66575889767f0f925c292eef791d76428641da0be45d776cc",
     "unit:foundation-lower-secondary-rational-division@1": "3f4bec0f509c7fea3deec2cf000b400ae7d42ddf80f7c356e7e1dcf0d022a018",
-    "unit:foundation-lower-secondary-rational-mixed@1": "cace2422c88ec1fbea058e23a358bc1c2eec7c58f40fe09c9ced2388af4e4c3f"
+    "unit:foundation-lower-secondary-rational-mixed@1": "cace2422c88ec1fbea058e23a358bc1c2eec7c58f40fe09c9ced2388af4e4c3f",
+    "unit:foundation-lower-secondary-rational-finite@1": "6a62b23f12d3af4a3f260635d55066983420b3226a682326c9292829a7f71fc0",
+    "unit:foundation-lower-secondary-rational-repeat@1": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502",
+    "unit:foundation-lower-secondary-rational-convert@1": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa",
+    "unit:foundation-lower-secondary-square-roots@1": "590d0a2787c567c96b5a04f61e9c0040e8a4cd24c5d274b3ee2289084de0a05d",
+    "unit:foundation-lower-secondary-root-estimate@1": "508df46f5d473cb4e0436593664c2ad3e9103725eaccb990d95d9494f641745f"
   },
-  "pendingAfter": "Determine when a fraction terminates in base ten and find the number of places needed.",
+  "pendingAfter": "Distinguish rational from irrational numbers and justify why the square root of two cannot be a ratio of integers.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-mixed@1",
+    "unit": "unit:foundation-lower-secondary-root-estimate@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-division@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-mixed@1",
-    "concept": "concept:foundation-lower-secondary-rational-mixed@1",
-    "course": "course:foundation-lower-secondary-rational-mixed@1",
+    "prerequisite": "concept:foundation-lower-secondary-square-roots@1",
+    "objective": "learning-objective:foundation-lower-secondary-root-estimate@1",
+    "concept": "concept:foundation-lower-secondary-root-estimate@1",
+    "course": "course:foundation-lower-secondary-root-estimate@1",
     "draftReceipts": [
-      "a4e0b822a58a7ae6d399b8621e3993cc394da6d32e828abcca600f78148fb59b"
+      "d1b25ea50480e07bb1183f57092b107d2f27b64304ab5c844cf40bda7aed8585"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -12074,9 +12496,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 4
+        "standard": 3
       },
       "type": {
         "choice": 3,
@@ -12089,10 +12511,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-mixed.json",
-    "lesson": "math-lower-secondary-rational-mixed-lesson.json",
-    "guide": "math-lower-secondary-rational-mixed-guide.md",
-    "checkpoint": "authoring/rational-mixed-group.txt",
+    "sourcePacket": "foundation-lower-secondary-root-estimate.json",
+    "lesson": "math-lower-secondary-root-estimate-lesson.json",
+    "guide": "math-lower-secondary-root-estimate-guide.md",
+    "checkpoint": "authoring/root-estimate-bounds.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -12102,7 +12524,7 @@
       "localeViews": 90,
       "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "expressionInputs": 1830,
+      "positiveFractionCases": 4950,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12111,7 +12533,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared parenthesized totals with separate changes. Rechecked trim and share calculations, simulated all five cleanup times, compared 1,830 paired inputs, and contrasted a rounded divisor with the exact difference.",
+    "review": "Compared squares at both endpoints with exact scaled integers. Tested a double-rounding error, a strict tolerance and the difference between averaging lengths and averaging areas. Checked signs and the half-open inverse rounding interval.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

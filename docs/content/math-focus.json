@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-cases@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-context@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read a reduced equation in context and distinguish one solution, no solutions and infinitely many.",
+  "nextObjective": "Choose unknowns with a time reference and units, model two constraints and check whether the pair makes sense.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15398,9 +15398,92 @@
         "recovery"
       ],
       "scopeNote": "Elimination with two unknowns and recognition of redundant consequences."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-cases@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-elimination@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-cases@1",
+      "concept": "concept:foundation-lower-secondary-systems-cases@1",
+      "course": "course:foundation-lower-secondary-systems-cases@1",
+      "draftReceipts": [
+        "b930edebeda20cf22de598470a094e42f17fc3164c6a0c2cae76b7e5c2ee8672"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-cases.json",
+      "lesson": "math-lower-secondary-systems-cases-lesson.json",
+      "guide": "math-lower-secondary-systems-cases-guide.md",
+      "checkpoint": "authoring/systems-cases-classify.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "classificationChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified all 16 coefficient settings, including zero coefficients, and checked 8,001 parameter inputs. Confirmed that two equations can be consistent in pairs yet fail jointly with a third. English 'zero' corresponds to the numeral 0 in both other lesson introductions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked every one of 16 coefficient settings independently, including zero coefficients and the exceptional parameter.",
+        "Distinguished the original constraint after an identity from all pairs. Compared integer and continuous restrictions and pairwise versus joint consistency."
+      ],
+      "practiceChecks": [
+        "Express every solution of two equivalent equations by choosing one value freely.",
+        "Use a contradiction to rule out every pair when only one constant changes."
+      ],
+      "coverage": "Solution counts over the reals, parameter exceptions and contextual feasibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Linear constraints in two unknowns, including one-variable conditions. No reliance on plotting."
     }
   ],
-  "activeReason": "Elimination can remove both variables. Learners need to preserve the remaining original constraint and check domain restrictions.",
+  "activeReason": "A unique algebraic solution can still violate restrictions on counts, dimensions or inventory.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15588,9 +15671,10 @@
     "unit:foundation-lower-secondary-systems-pairs@1": "22c24c5cc466a99e8d7b231da745964fde6036094115f9bc4bf5fbf36b80f0af",
     "unit:foundation-lower-secondary-systems-substitution@1": "6d4cf3135a10180b7c3f5b086c09f1e62729f87359e242c3c1320d728860e03e",
     "unit:foundation-lower-secondary-systems-elimination@1": "267b4ee366d5a92c24b6b3cb99d87b3ce4d0d0ad2c3b1387b23545302e8fbb40",
-    "unit:foundation-lower-secondary-systems-cases@1": "2ada7bfd7bf712f96935ebbb0b26d148a1349c5c7d5897054471084a6aa16366"
+    "unit:foundation-lower-secondary-systems-cases@1": "2ada7bfd7bf712f96935ebbb0b26d148a1349c5c7d5897054471084a6aa16366",
+    "unit:foundation-lower-secondary-systems-context@1": "395d5724e684f08abd03acb3001b1fc1afec963935da9ed1f7d636a657560e78"
   },
-  "pendingAfter": "Translate counts and totals into systems and test feasibility.",
+  "pendingAfter": "Build systems from lengths, angles and rearranged shapes.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15645,17 +15729,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-cases@1",
+    "unit": "unit:foundation-lower-secondary-systems-context@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-elimination@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-cases@1",
-    "concept": "concept:foundation-lower-secondary-systems-cases@1",
-    "course": "course:foundation-lower-secondary-systems-cases@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-cases@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-context@1",
+    "concept": "concept:foundation-lower-secondary-systems-context@1",
+    "course": "course:foundation-lower-secondary-systems-context@1",
     "draftReceipts": [
-      "b930edebeda20cf22de598470a094e42f17fc3164c6a0c2cae76b7e5c2ee8672"
+      "6dd46225db9d1d050c18bd2c37ba011abc8353666f550092398fa7f6c3d7dad4"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15663,14 +15747,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -15678,10 +15762,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-cases.json",
-    "lesson": "math-lower-secondary-systems-cases-lesson.json",
-    "guide": "math-lower-secondary-systems-cases-guide.md",
-    "checkpoint": "authoring/systems-cases-classify.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-context.json",
+    "lesson": "math-lower-secondary-systems-context-lesson.json",
+    "guide": "math-lower-secondary-systems-context-guide.md",
+    "checkpoint": "authoring/systems-context-rosters.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15689,9 +15773,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "classificationChecks": 8001,
+      "applicationChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15700,7 +15784,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified all 16 coefficient settings, including zero coefficients, and checked 8,001 parameter inputs. Confirmed that two equations can be consistent in pairs yet fail jointly with a third. English 'zero' corresponds to the numeral 0 in both other lesson introductions.",
+    "review": "Checked 8,001 exact grid inputs plus whole-number splits and units. Explicitly allowed single-type inventories for the minimum. Added the same multiplication and replacement in all three club explanations after the feedback guard rejected the partial edit. Tested both orientations against the usable opening.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

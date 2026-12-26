@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-coordinate-reading@1",
+  "activeUnit": "unit:foundation-lower-secondary-proportional-functions@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read axis scales, compare discrete and continuous graphs and distinguish readings from inferences.",
+  "nextObjective": "Relate a signed constant of proportionality to equations and scaled graphs.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17552,9 +17552,92 @@
         "recovery"
       ],
       "scopeNote": "Ordered pairs and interpreting distances in a reference frame."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-coordinate-reading@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-coordinate-plane@1",
+      "objective": "learning-objective:foundation-lower-secondary-coordinate-reading@1",
+      "concept": "concept:foundation-lower-secondary-coordinate-reading@1",
+      "course": "course:foundation-lower-secondary-coordinate-reading@1",
+      "draftReceipts": [
+        "0d97cee49b2a2de9ed1ad1b4dd6e76ada708cbda2df3bcf3beaf7d4ebf6aadd3"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-coordinate-reading.json",
+      "lesson": "math-lower-secondary-coordinate-reading-lesson.json",
+      "guide": "math-lower-secondary-coordinate-reading-guide.md",
+      "checkpoint": "authoring/coordinate-reading-scales.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "axisChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Read the time and position scales from the diagram and checked all three points against the table. Tested an offset axis, missing measurements, tied times excluded, and discrete versus continuous interpretations over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Read three points from the printed grid and compared the horizontal and vertical scales against the table.",
+        "Checked offset axes, discrete and continuous domains, missing data, intervals, and displacement versus distance."
+      ],
+      "practiceChecks": [
+        "Read time and ruler position from a labeled grid.",
+        "Distinguish a change in position from total distance traveled."
+      ],
+      "coverage": "Axis scales, observations, interpolation, and movement.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Read coordinates from diagrams and interpret changes in a real setting."
     }
   ],
-  "activeReason": "Ordered pairs now represent recorded quantities. The graph must communicate units, intervals, and the limits of observations.",
+  "activeReason": "Use coordinate reading to extend positive ratio work to lines with signed inputs and test whether a ratio is defined at zero.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -17768,9 +17851,10 @@
     "unit:foundation-lower-secondary-function-domain@1": "5e736befe57b31b4ba334de1ebaf9229ab076f5ccb4f6673103dbca886c48899",
     "unit:foundation-lower-secondary-function-values@1": "66572a91c01f28712851b3cf2fd50a869883b6a780a12cb1f8c386e9f69bef35",
     "unit:foundation-lower-secondary-coordinate-plane@1": "3ee340e5d586a6e920e5905dc4fb9931f0d6d1ae7f66bfdbf634ee1d4c34ae55",
-    "unit:foundation-lower-secondary-coordinate-reading@1": "06f14790eed434e83be5d7c3cb3c7c44fc173dee1fd65f9ed497a4b4cc18f17f"
+    "unit:foundation-lower-secondary-coordinate-reading@1": "06f14790eed434e83be5d7c3cb3c7c44fc173dee1fd65f9ed497a4b4cc18f17f",
+    "unit:foundation-lower-secondary-proportional-functions@1": "1183c1ce1670cb1b8d74e2ccf3f014a34a2cc76d98331db37b9e34a30e9c6756"
   },
-  "pendingAfter": "Explore direct proportionality in tables, equations and graphs.",
+  "pendingAfter": "inverse proportionality and invariant products",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -17825,17 +17909,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-coordinate-reading@1",
+    "unit": "unit:foundation-lower-secondary-proportional-functions@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-coordinate-plane@1",
-    "objective": "learning-objective:foundation-lower-secondary-coordinate-reading@1",
-    "concept": "concept:foundation-lower-secondary-coordinate-reading@1",
-    "course": "course:foundation-lower-secondary-coordinate-reading@1",
+    "prerequisite": "concept:foundation-lower-secondary-coordinate-reading@1",
+    "objective": "learning-objective:foundation-lower-secondary-proportional-functions@1",
+    "concept": "concept:foundation-lower-secondary-proportional-functions@1",
+    "course": "course:foundation-lower-secondary-proportional-functions@1",
     "draftReceipts": [
-      "0d97cee49b2a2de9ed1ad1b4dd6e76ada708cbda2df3bcf3beaf7d4ebf6aadd3"
+      "384ddf2a123e7b2a3ffa6c4e81b1e655496f0224518f447d2b6110a51d501505"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -17848,9 +17932,9 @@
         "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -17858,10 +17942,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-coordinate-reading.json",
-    "lesson": "math-lower-secondary-coordinate-reading-lesson.json",
-    "guide": "math-lower-secondary-coordinate-reading-guide.md",
-    "checkpoint": "authoring/coordinate-reading-scales.txt",
+    "sourcePacket": "foundation-lower-secondary-proportional-functions.json",
+    "lesson": "math-lower-secondary-proportional-functions-lesson.json",
+    "guide": "math-lower-secondary-proportional-functions-guide.md",
+    "checkpoint": "authoring/proportional-functions-constant.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -17869,9 +17953,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "axisChecks": 8001,
+      "proportionChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17880,7 +17964,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Read the time and position scales from the diagram and checked all three points against the table. Tested an offset axis, missing measurements, tied times excluded, and discrete versus continuous interpretations over 8,001 inputs.",
+    "review": "Checked signed ratios and missing scales against the actual grid, compared the zero-input case with division and specified the full domain when comparing two graphs. Tested line-preserving moves and equality over 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

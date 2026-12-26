@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-equivalence@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-line@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Move a negative sign correctly, justify equivalent fractions by common scaling and reduce to a positive denominator.",
+  "nextObjective": "Locate signed fractions and decimals by using a common origin, direction and scale. Explain reflected points and the difference between ticks and intervals.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11236,9 +11236,92 @@
         "recovery"
       ],
       "scopeNote": "Terminating decimals. Classification of recurring decimals and irrational numbers will follow."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-equivalence@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-equivalence@1",
+      "concept": "concept:foundation-lower-secondary-rational-equivalence@1",
+      "course": "course:foundation-lower-secondary-rational-equivalence@1",
+      "draftReceipts": [
+        "4247a18b13f06c16da4d1f9744616a5223a452dbceaff18dfd27c418c4d05312"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-equivalence.json",
+      "lesson": "math-lower-secondary-rational-equivalence-lesson.json",
+      "guide": "math-lower-secondary-rational-equivalence-guide.md",
+      "checkpoint": "authoring/rational-equivalence-normalize.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "normalizations": 20880,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Confirmed 20,880 normalizations by integer cross products and positive gcd. Qualified the single-sign rule for zero in all three languages. Exhausted the bounded numerator and denominator pairs, rejected digit cancellation and checked the hidden common denominator.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified sign normalization and lowest terms by gcd and exact products, including 20,880 signed integer pairs. A single sign change preserves a zero value only.",
+        "Distinguished an accidental digit cancellation from a valid reduction. Compared 380 bounded pairs and checked all 17 possible shared denominators."
+      ],
+      "practiceChecks": [
+        "Reverse the change of signs after reducing to a positive denominator.",
+        "Justify the zero numerator case by dividing by a nonzero common factor."
+      ],
+      "coverage": "Sign rules, equivalent fractions, lowest terms and positive denominators, rates of change, common denominators and invalid cancellation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact integer pairs, no assumption of general fraction arithmetic."
     }
   ],
-  "activeReason": "After defining the number, identify its different written forms before placing it on the number line.",
+  "activeReason": "Equivalent forms let a learner count in a chosen subdivision. Locate values before comparing them.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11376,57 +11459,58 @@
     "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd",
     "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816",
     "unit:foundation-lower-secondary-rational-meaning@1": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2",
-    "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860"
+    "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860",
+    "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87"
   },
-  "pendingAfter": "Locate rational numbers on number lines with different subdivisions and orientations.",
+  "pendingAfter": "Order signed rational numbers, including equivalent forms.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-equivalence@1",
+    "unit": "unit:foundation-lower-secondary-rational-line@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-meaning@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-equivalence@1",
-    "concept": "concept:foundation-lower-secondary-rational-equivalence@1",
-    "course": "course:foundation-lower-secondary-rational-equivalence@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-equivalence@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-line@1",
+    "concept": "concept:foundation-lower-secondary-rational-line@1",
+    "course": "course:foundation-lower-secondary-rational-line@1",
     "draftReceipts": [
-      "4247a18b13f06c16da4d1f9744616a5223a452dbceaff18dfd27c418c4d05312"
+      "feea1d74273d4f986a55d07eb24fc1b32579acd5c31259bc3f3ca8a74498c15f"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 3,
         "introductory": 1,
-        "standard": 4
+        "standard": 6
       },
       "type": {
         "choice": 3,
         "multiple": 1,
-        "numeric": 2,
-        "proof": 4
+        "numeric": 3,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-equivalence.json",
-    "lesson": "math-lower-secondary-rational-equivalence-lesson.json",
-    "guide": "math-lower-secondary-rational-equivalence-guide.md",
-    "checkpoint": "authoring/rational-equivalence-normalize.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-line.json",
+    "lesson": "math-lower-secondary-rational-line-lesson.json",
+    "guide": "math-lower-secondary-rational-line-guide.md",
+    "checkpoint": "authoring/rational-line-ticks.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 105,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "normalizations": 20880,
+      "scaleChecks": 16800,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11435,7 +11519,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Confirmed 20,880 normalizations by integer cross products and positive gcd. Qualified the single-sign rule for zero in all three languages. Exhausted the bounded numerator and denominator pairs, rejected digit cancellation and checked the hidden common denominator.",
+    "review": "Checked scaled positions on 16,800 combinations and counted coincidences independently by integer products. Verified both sides of a displaced point, origin between ticks, vertical readings and a finer grid missing a quarter-step offset.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

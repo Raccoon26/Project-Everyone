@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-products-identities@1",
+  "activeUnit": "unit:foundation-lower-secondary-factor-common@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Derive polynomial products by distribution, then relate squares and conjugates to area and scale factors.",
+  "nextObjective": "Use distribution in reverse, extract common factors and choose a useful grouping.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15895,9 +15895,92 @@
         "recovery"
       ],
       "scopeNote": "Synthesis in two variables with no use of quadratic methods."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-products-identities@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-synthesis@1",
+      "objective": "learning-objective:foundation-lower-secondary-products-identities@1",
+      "concept": "concept:foundation-lower-secondary-products-identities@1",
+      "course": "course:foundation-lower-secondary-products-identities@1",
+      "draftReceipts": [
+        "ce1bb2407b9817995d3142fcae0062f49327926311bbe89c64be6bddddcf3b7e"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-products-identities.json",
+      "lesson": "math-lower-secondary-products-identities-lesson.json",
+      "guide": "math-lower-secondary-products-identities-guide.md",
+      "checkpoint": "authoring/products-identities-expand.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "productChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Expanded products coefficient by coefficient, tested signs, parity and 8,001 exact inputs. Replaced a repeated percentage example with a proof of order independence and strict decrease under opposite relative changes.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Independently expanded signed products and tested identities across 8,001 inputs. Required a general proof for both orders of successive changes.",
+        "Compared reflected expressions by their linear terms. Checked the odd-square claim by parity for positive and negative integers."
+      ],
+      "practiceChecks": [
+        "Use the midpoint of two factors to compute their product.",
+        "Check the increase when the larger factor is squared."
+      ],
+      "coverage": "Binomial products, squares, conjugates, variable coefficients and proof by expansion.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Distribution in polynomial products, real variables and elementary parity."
     }
   ],
-  "activeReason": "Expansion and reversed multiplication will be needed for quadratic equations. General identities go beyond a single successful substitution.",
+  "activeReason": "Expansion is now a check for each proposed factorization. Connecting factors to quantities also distinguishes equivalent formulas with different meanings.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16091,9 +16174,10 @@
     "unit:foundation-lower-secondary-systems-rates@1": "5e6541f939db429984e21ac33c0d44cc717112a208151179c5aacc16be5782e4",
     "unit:foundation-lower-secondary-systems-mixtures@1": "437a07168e763efb63b1b6cc96cdb733787fd1b7f9a685419478fa0d3f2993b8",
     "unit:foundation-lower-secondary-systems-synthesis@1": "14650f94e7ce176f211bbf6dc088051fdb7b9edb5cb0e03bdb37e2f42cb09ab4",
-    "unit:foundation-lower-secondary-products-identities@1": "dfb90ac7363a26ed6df8a3e9c5f59d5fb3b1caa579db4c5d94661b8c6b171f3e"
+    "unit:foundation-lower-secondary-products-identities@1": "dfb90ac7363a26ed6df8a3e9c5f59d5fb3b1caa579db4c5d94661b8c6b171f3e",
+    "unit:foundation-lower-secondary-factor-common@1": "e74133132eb9e1f5fca6edfb98882b309652b003b1c467b29ab6851ae91a6f0f"
   },
-  "pendingAfter": "Find and extract a common factor and learn grouping.",
+  "pendingAfter": "Identify and factor perfect squares and differences of squares.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16148,17 +16232,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-products-identities@1",
+    "unit": "unit:foundation-lower-secondary-factor-common@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-synthesis@1",
-    "objective": "learning-objective:foundation-lower-secondary-products-identities@1",
-    "concept": "concept:foundation-lower-secondary-products-identities@1",
-    "course": "course:foundation-lower-secondary-products-identities@1",
+    "prerequisite": "concept:foundation-lower-secondary-products-identities@1",
+    "objective": "learning-objective:foundation-lower-secondary-factor-common@1",
+    "concept": "concept:foundation-lower-secondary-factor-common@1",
+    "course": "course:foundation-lower-secondary-factor-common@1",
     "draftReceipts": [
-      "ce1bb2407b9817995d3142fcae0062f49327926311bbe89c64be6bddddcf3b7e"
+      "e48378ce9dc0720e42c0bb0350bbf13c2d06d0d1db3303dde05d66f729882378"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16167,8 +16251,7 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
         "choice": 3,
@@ -16181,10 +16264,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-products-identities.json",
-    "lesson": "math-lower-secondary-products-identities-lesson.json",
-    "guide": "math-lower-secondary-products-identities-guide.md",
-    "checkpoint": "authoring/products-identities-expand.txt",
+    "sourcePacket": "foundation-lower-secondary-factor-common.json",
+    "lesson": "math-lower-secondary-factor-common-lesson.json",
+    "guide": "math-lower-secondary-factor-common-guide.md",
+    "checkpoint": "authoring/factor-common-group.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16194,7 +16277,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "productChecks": 8001,
+      "factoringChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16203,7 +16286,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Expanded products coefficient by coefficient, tested signs, parity and 8,001 exact inputs. Replaced a repeated percentage example with a proof of order independence and strict decrease under opposite relative changes.",
+    "review": "Independently counted diagonals, checked the total and the specified outside factor for every kit option, and bounded the fixed divisor from above and below. Tested regrouping over 8,001 values.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

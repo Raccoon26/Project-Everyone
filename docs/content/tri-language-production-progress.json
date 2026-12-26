@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2133,
+  "stagedNew": 2143,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3133,
-  "remainingDistinctQuestions": 496867,
-  "distinctTargetPercent": 0.6266,
+  "cumulativeOriginalCandidates": 3143,
+  "remainingDistinctQuestions": 496857,
+  "distinctTargetPercent": 0.6286,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2239,
-  "combinedAllThreeStructural": 2240,
+  "stagedAllThreeInternal": 2249,
+  "combinedAllThreeStructural": 2250,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2133,
+      "newWrittenAndInternallyChecked": 2143,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2247,
-      "combinedStructurallyComplete": 2245
+      "combinedWritten": 2257,
+      "combinedStructurallyComplete": 2255
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2133,
+      "newWrittenAndInternallyChecked": 2143,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2246,
-      "combinedStructurallyComplete": 2241
+      "combinedWritten": 2256,
+      "combinedStructurallyComplete": 2251
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2133,
+      "newWrittenAndInternallyChecked": 2143,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3127,
-      "combinedStructurallyComplete": 3127
+      "combinedWritten": 3137,
+      "combinedStructurallyComplete": 3137
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2048,
-      "cumulative": 2085
+      "stagedNew": 2058,
+      "cumulative": 2095
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 697,
-      "cumulative": 844
+      "stagedNew": 707,
+      "cumulative": 854
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 668,
-      "cumulative": 1254
+      "stagedNew": 671,
+      "cumulative": 1257
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 295,
-      "cumulative": 388
+      "stagedNew": 297,
+      "cumulative": 390
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 527,
-      "cumulative": 671
+      "stagedNew": 529,
+      "cumulative": 673
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 639,
-      "cumulative": 779
+      "stagedNew": 642,
+      "cumulative": 782
     },
     "symbolic": {
       "registered": 0,
@@ -319,9 +319,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 64598016,
-    "activePayloadBytes": 55147694,
-    "newPayloadBytes": 53933551,
+    "bytes": 64864256,
+    "activePayloadBytes": 55394239,
+    "newPayloadBytes": 54180096,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3639,6 +3639,11 @@
         "bytes": 9782
       },
       {
+        "file": "factor-common-group.txt",
+        "sha256": "0df5e93689a5d239e79caecb9895379f1ff697fe2bad80e83775a78fa12da4ea",
+        "bytes": 24991
+      },
+      {
         "file": "factor-common-logic.txt",
         "sha256": "a3ce0d4e1f8847ffdf6508016d49d64acf8897971bc4177924b36c2095fd025b",
         "bytes": 10217
@@ -3672,6 +3677,16 @@
         "file": "factor-trinomials-logic.txt",
         "sha256": "f9c498faffc43bed152dfd24d7b3b948bdea7128a3a5d8ebf40113ef8f61e936",
         "bytes": 10799
+      },
+      {
+        "file": "factor-trinomials-models.txt",
+        "sha256": "a02988baafd5a81b7d741b727649a6eacae8866d597531d826ff2d5e3fc7a35f",
+        "bytes": 6240
+      },
+      {
+        "file": "factor-trinomials-uses.txt",
+        "sha256": "645367df8c976d0c779a85ec69e7df1cc7e9eb1d7cd21a7b4bcdd4ea3ca077e3",
+        "bytes": 7141
       },
       {
         "file": "factors-pairs.txt",
@@ -3842,6 +3857,11 @@
         "file": "foundation-lower-secondary-equation-synthesis.json",
         "sha256": "880358103140dc466b2f96201e5d10df967889ed8fefaacb2405ea73f711b28c",
         "bytes": 10490
+      },
+      {
+        "file": "foundation-lower-secondary-factor-common.json",
+        "sha256": "e74133132eb9e1f5fca6edfb98882b309652b003b1c467b29ab6851ae91a6f0f",
+        "bytes": 10240
       },
       {
         "file": "foundation-lower-secondary-integer-division.json",
@@ -5402,6 +5422,16 @@
         "file": "math-lower-secondary-equation-synthesis-lesson.json",
         "sha256": "a95f920ed6ec64bb8a1487b576665a18e562c815f67468201a21e28a99e4ebe3",
         "bytes": 4290
+      },
+      {
+        "file": "math-lower-secondary-factor-common-guide.md",
+        "sha256": "0bf4a0fae5bb2141c9be99a4642bae4bf13d81864f33b3ed9f56213ad44af196",
+        "bytes": 2704
+      },
+      {
+        "file": "math-lower-secondary-factor-common-lesson.json",
+        "sha256": "0996e57216118d95847d1a6f62aa7efa692f85f94d8f946583adf00064db0604",
+        "bytes": 4079
       },
       {
         "file": "math-lower-secondary-integer-division-guide.md",
@@ -7564,6 +7594,11 @@
         "bytes": 10134
       },
       {
+        "file": "quadratic-complete-logic.txt",
+        "sha256": "e9b24a061b33bf307c3566401f21cfd82894ea32f48f8a2a99951375da32727e",
+        "bytes": 10460
+      },
+      {
         "file": "quadratic-roots-logic.txt",
         "sha256": "c889f655cb2c5d4d88aebd69af9c76416f6e5c5e66bd77ecdcd16639d937040f",
         "bytes": 10550
@@ -9050,29 +9085,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2239,
-      "questionAndGradingProjection": 2231,
+      "boundedRegistryAndPublicationRejection": 2249,
+      "questionAndGradingProjection": 2241,
       "highRiskGated": 8,
-      "largestDependencyClosure": 186,
-      "verifiedMs": 61684.2455,
-      "verifiedRssBytes": 954216448
+      "largestDependencyClosure": 187,
+      "verifiedMs": 60685.1068,
+      "verifiedRssBytes": 714698752
     },
-    "checkpoint": "authoring/products-identities-expand.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/factor-common-group.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-products-identities@1",
+        "unit": "unit:foundation-lower-secondary-factor-common@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-systems-synthesis@1"
+          "concept:foundation-lower-secondary-products-identities@1"
         ],
-        "disciplineCount": 2085,
-        "levelCount": 844,
+        "disciplineCount": 2095,
+        "levelCount": 854,
         "unitCount": 10
       }
     ],
@@ -9083,7 +9118,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-products-identities-lesson.json check. Use math-lower-secondary-products-identities-guide.md. Last products-identities-expand. Next factoring out a common term and grouping.",
+    "resume": "math-lower-secondary-factor-common-lesson.json check. Use math-lower-secondary-factor-common-guide.md. Last factor-common-group. Next factoring perfect squares and differences of squares.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9133,11 +9168,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2105,
+    "privateSamples": 2115,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 18945,
-    "privateFeedbackLanguageRenderChecks": 18945,
-    "privateGradingResponseChecks": 26091,
+    "privateQuestionLanguageRenderChecks": 19035,
+    "privateFeedbackLanguageRenderChecks": 19035,
+    "privateGradingResponseChecks": 26238,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -9193,24 +9228,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T11:31:11.559Z",
+  "checkedAt": "2026-12-26T11:33:05.265Z",
   "gitCheckpoint": {
-    "commit": "9ba31d959d1a564d1be1d5854c11ac33aebe3c2b",
-    "stagedNew": 2123,
+    "commit": "a89b332a1fd2b3b5f060af33cbdc70d5c6b3dfbe",
+    "stagedNew": 2133,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2044,
+    "newOriginals": 2054,
     "existingCompletions": 20,
-    "distinctQuestions": 2064,
-    "lessonTranslations": 2260,
+    "distinctQuestions": 2074,
+    "lessonTranslations": 2272,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 321,
-    "distinctTranslatedRecordIds": 19982,
+    "acceptedReceipts": 322,
+    "distinctTranslatedRecordIds": 20080,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

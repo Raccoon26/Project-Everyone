@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equation-steps@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-both@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Recover x in ax+b=c, justify the order of operations and check the solution in context.",
+  "nextObjective": "Solve equations with x on both sides and explain the one, none and all cases.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14402,9 +14402,93 @@
         "recovery"
       ],
       "scopeNote": "One-step equations with a nonzero multiplier. The extension with an unknown divisor specifies positive inputs."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-steps@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-inverse@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-steps@1",
+      "concept": "concept:foundation-lower-secondary-equation-steps@1",
+      "course": "course:foundation-lower-secondary-equation-steps@1",
+      "draftReceipts": [
+        "5fca8f43336281b94bfc61d35d2013a601f8d896324f87792e9f76ea2cd53534"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-steps.json",
+      "lesson": "math-lower-secondary-equation-steps-lesson.json",
+      "guide": "math-lower-secondary-equation-steps-guide.md",
+      "checkpoint": "authoring/equation-steps-two-step.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "tenths": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked two equivalent solution paths on 8,001 rational inputs plus every feasible throwing score. Verified whole-count constraints, repeated representations, signed motion and the two closest integral inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified unknown constants, signed height change, repeated trials, the two valid calculation orders and ties for the nearest feasible output.",
+        "Confirmed that the two selected cards name one solution and that a physical count is integral.",
+        "The score model applies the full loss to each miss even below zero. LQ-04 may make that assumption explicit in the stem."
+      ],
+      "practiceChecks": [
+        "Show why an equation with integer coefficients can have a fractional solution.",
+        "Recover the number subtracted when the result is larger than the starting number."
+      ],
+      "coverage": "Solve and check ax+b=c, reverse operations, model counts, compare different strategies and handle integral inputs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A nonzero coefficient is required for the formula. Whole-number restrictions are imposed only by the stated contexts."
     }
   ],
-  "activeReason": "Build on one reversible step. Distinguish reversing a calculation from dividing both complete sides first.",
+  "activeReason": "Use like terms and reversible operations to distinguish cancellation from the single solution zero.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14580,57 +14664,58 @@
     "unit:foundation-lower-secondary-equality-meaning@1": "51a7b6579c2c39f8ff49d73de64d5e714a12c3b5c0f2d57213cec77321d7c548",
     "unit:foundation-lower-secondary-equality-balance@1": "17158996ceebf0c390f00277f720bcf8871f596fd69570d7961034dbfbb254af",
     "unit:foundation-lower-secondary-equation-inverse@1": "db81a434404976f4b71c401344edcd892a835b5ed7cc90b7bfbcd728a8490c23",
-    "unit:foundation-lower-secondary-equation-steps@1": "b4907a2d764ce18dd6c9418e58140a2fba2f0efcf5bdb64df1f317aad7a349f4"
+    "unit:foundation-lower-secondary-equation-steps@1": "b4907a2d764ce18dd6c9418e58140a2fba2f0efcf5bdb64df1f317aad7a349f4",
+    "unit:foundation-lower-secondary-equation-both@1": "0df6eaf5ea4964292878ffdd3e1cdde1421573d11bcd7e060da4262647b721ae"
   },
-  "pendingAfter": "Gather variable terms from both sides and identify cancellation cases.",
+  "pendingAfter": "Apply the same reasoning to groups, nested parentheses and subtraction.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equation-steps@1",
+    "unit": "unit:foundation-lower-secondary-equation-both@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-inverse@1",
-    "objective": "learning-objective:foundation-lower-secondary-equation-steps@1",
-    "concept": "concept:foundation-lower-secondary-equation-steps@1",
-    "course": "course:foundation-lower-secondary-equation-steps@1",
+    "prerequisite": "concept:foundation-lower-secondary-equation-steps@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-both@1",
+    "concept": "concept:foundation-lower-secondary-equation-both@1",
+    "course": "course:foundation-lower-secondary-equation-both@1",
     "draftReceipts": [
-      "5fca8f43336281b94bfc61d35d2013a601f8d896324f87792e9f76ea2cd53534"
+      "5a1c6d7cd62fb00b9a70452e92ddcca141aeb487af9cdadac82d04f7cc5e9b56"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
         "choice": 3,
         "multiple": 2,
-        "numeric": 3,
-        "proof": 2
+        "numeric": 2,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equation-steps.json",
-    "lesson": "math-lower-secondary-equation-steps-lesson.json",
-    "guide": "math-lower-secondary-equation-steps-guide.md",
-    "checkpoint": "authoring/equation-steps-two-step.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-both.json",
+    "lesson": "math-lower-secondary-equation-both-lesson.json",
+    "guide": "math-lower-secondary-equation-both-guide.md",
+    "checkpoint": "authoring/equation-both-position-free.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 150,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "tenths": 8001,
+      "parameterAndSolutionCases": 11722,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14639,7 +14724,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked two equivalent solution paths on 8,001 rational inputs plus every feasible throwing score. Verified whole-count constraints, repeated representations, signed motion and the two closest integral inputs.",
+    "review": "Checked coefficient pairs and real-input examples separately. Preserved four pre-intake drafts in history. Replaced choice positions with equations, narrowed claims about constants and the closing gap, and removed an answer cue.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

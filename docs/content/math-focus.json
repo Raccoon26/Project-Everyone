@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-function-domain@1",
+  "activeUnit": "unit:foundation-lower-secondary-function-values@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Determine allowed inputs and attained outputs, keeping restrictions from the original expression.",
+  "nextObjective": "Evaluate functions, recover inputs, and compare readings in the common domain.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17303,9 +17303,92 @@
         "recovery"
       ],
       "scopeNote": "Testing whether an assignment defines a function."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-function-domain@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-function-rule@1",
+      "objective": "learning-objective:foundation-lower-secondary-function-domain@1",
+      "concept": "concept:foundation-lower-secondary-function-domain@1",
+      "course": "course:foundation-lower-secondary-function-domain@1",
+      "draftReceipts": [
+        "3f96a1f40e96570208586f8c38740395a07e9d35a669f9859d3125fa8aa7a87a"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-function-domain.json",
+      "lesson": "math-lower-secondary-function-domain-lesson.json",
+      "guide": "math-lower-secondary-function-domain-guide.md",
+      "checkpoint": "authoring/function-domain-range.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "domainChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared original denominators, both radical constraints, attainable lengths and each end of the recording window. Enumerated block masses, whole-card counts, fees and possible outputs. Tested 8,001 inputs with exact fractions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked original denominators before cancellation and enforced both radical constraints.",
+        "Enumerated attainable masses, fee changes, counts and times. Verified that each proposed output has an allowed preimage."
+      ],
+      "practiceChecks": [
+        "Check a square root at the smallest input in a table.",
+        "Compare the allowed inputs when that root becomes the denominator."
+      ],
+      "coverage": "Permissible inputs and attained outputs in tables, expressions and applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Domain and range with both discrete and continuous quantities."
     }
   ],
-  "activeReason": "The definition of a function makes it essential to specify which inputs are allowed and which outputs actually occur.",
+  "activeReason": "With the allowed inputs in hand, compare evaluations, inverse questions and chains of rules.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -17516,9 +17599,10 @@
     "unit:foundation-lower-secondary-inequality-compound@1": "9bc27077db6e71d67c7c02e107c32786763538057486d37ecc3e204eb7f3901e",
     "unit:foundation-lower-secondary-inequality-models@1": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f",
     "unit:foundation-lower-secondary-function-rule@1": "d5433c0abad82a78c1410ee3171b41173bb435cc44fb823603a580123a7c75be",
-    "unit:foundation-lower-secondary-function-domain@1": "5e736befe57b31b4ba334de1ebaf9229ab076f5ccb4f6673103dbca886c48899"
+    "unit:foundation-lower-secondary-function-domain@1": "5e736befe57b31b4ba334de1ebaf9229ab076f5ccb4f6673103dbca886c48899",
+    "unit:foundation-lower-secondary-function-values@1": "66572a91c01f28712851b3cf2fd50a869883b6a780a12cb1f8c386e9f69bef35"
   },
-  "pendingAfter": "Evaluate a function and reason backwards from an output.",
+  "pendingAfter": "Represent ordered pairs on axes and distinguish coordinates, distances and reflections.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -17573,53 +17657,53 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-function-domain@1",
+    "unit": "unit:foundation-lower-secondary-function-values@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-function-rule@1",
-    "objective": "learning-objective:foundation-lower-secondary-function-domain@1",
-    "concept": "concept:foundation-lower-secondary-function-domain@1",
-    "course": "course:foundation-lower-secondary-function-domain@1",
+    "prerequisite": "concept:foundation-lower-secondary-function-domain@1",
+    "objective": "learning-objective:foundation-lower-secondary-function-values@1",
+    "concept": "concept:foundation-lower-secondary-function-values@1",
+    "course": "course:foundation-lower-secondary-function-values@1",
     "draftReceipts": [
-      "3f96a1f40e96570208586f8c38740395a07e9d35a669f9859d3125fa8aa7a87a"
+      "f4cf0f8acd63baf1def004e77172c848e9416381fc6a1617085b316f02a9a63a"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 1,
-        "standard": 5
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
         "choice": 3,
         "multiple": 2,
-        "numeric": 2,
-        "proof": 3
+        "numeric": 3,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-function-domain.json",
-    "lesson": "math-lower-secondary-function-domain-lesson.json",
-    "guide": "math-lower-secondary-function-domain-guide.md",
-    "checkpoint": "authoring/function-domain-range.txt",
+    "sourcePacket": "foundation-lower-secondary-function-values.json",
+    "lesson": "math-lower-secondary-function-values-lesson.json",
+    "guide": "math-lower-secondary-function-values-guide.md",
+    "checkpoint": "authoring/function-values-evaluation.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "domainChecks": 8001,
+      "valueChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17628,7 +17712,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared original denominators, both radical constraints, attainable lengths and each end of the recording window. Enumerated block masses, whole-card counts, fees and possible outputs. Tested 8,001 inputs with exact fractions.",
+    "review": "Recomputed outputs with exact fractions, both function orders and the elapsed times of two printers. Checked the shared time window, the difference in paint levels and algebraic identities over 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

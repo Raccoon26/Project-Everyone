@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-mixtures@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-synthesis@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Identify the base of each percentage, use conservation equations and check limits before accepting an answer.",
+  "nextObjective": "Check ambiguous assignments, reconstruct missing values and decide what the data determine.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15730,9 +15730,92 @@
         "recovery"
       ],
       "scopeNote": "Realistic time and work assumptions without acceleration or calculus."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-mixtures@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-rates@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-mixtures@1",
+      "concept": "concept:foundation-lower-secondary-systems-mixtures@1",
+      "course": "course:foundation-lower-secondary-systems-mixtures@1",
+      "draftReceipts": [
+        "fb2a01f2651830a5bc3752cdda3fa99e28513ab66d84a55c6077a12171307a63"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-mixtures.json",
+      "lesson": "math-lower-secondary-systems-mixtures-lesson.json",
+      "guide": "math-lower-secondary-systems-mixtures-guide.md",
+      "checkpoint": "authoring/systems-mixtures-weight.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "mixtureChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified weighted totals with integer arithmetic, including 8,001 points spanning both endpoints. Enumerated whole bag purchases, checked actual vote counts and recalculated both the number of records and the points after an exclusion.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified parts by mass, totals, ratio bases and integer feasibility for votes and whole bags. Recomputed changed totals after withdrawals.",
+        "Tested both endpoints on an exact 8,001-point grid. Rejected impossible ingredient amounts and distinguished dilution from removing a mixed portion."
+      ],
+      "practiceChecks": [
+        "Derive a mixing ratio from three strawberry fractions.",
+        "Use the total mass to determine both portions."
+      ],
+      "coverage": "Mass balance, weighted means, exact percentage bases, and feasibility limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Known mass fractions, group averages and exact ratios without rounding or chemical procedures."
     }
   ],
-  "activeReason": "Rates already link contributions to time. The same idea with mass or group size prevents unweighted averaging errors.",
+  "activeReason": "Learners can now interpret the limits of linear models, including integer and approximate answers, before moving to products.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15924,9 +16007,10 @@
     "unit:foundation-lower-secondary-systems-context@1": "395d5724e684f08abd03acb3001b1fc1afec963935da9ed1f7d636a657560e78",
     "unit:foundation-lower-secondary-systems-geometry@1": "c1e9fce68c275b2c8244d972b4d8ce76d8bed33a971425c6438d6797d40a1b4f",
     "unit:foundation-lower-secondary-systems-rates@1": "5e6541f939db429984e21ac33c0d44cc717112a208151179c5aacc16be5782e4",
-    "unit:foundation-lower-secondary-systems-mixtures@1": "437a07168e763efb63b1b6cc96cdb733787fd1b7f9a685419478fa0d3f2993b8"
+    "unit:foundation-lower-secondary-systems-mixtures@1": "437a07168e763efb63b1b6cc96cdb733787fd1b7f9a685419478fa0d3f2993b8",
+    "unit:foundation-lower-secondary-systems-synthesis@1": "14650f94e7ce176f211bbf6dc088051fdb7b9edb5cb0e03bdb37e2f42cb09ab4"
   },
-  "pendingAfter": "Combine solution checks, incomplete information, approximation and choice of constraints.",
+  "pendingAfter": "Expand products of binomials and derive special identities.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15981,17 +16065,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-mixtures@1",
+    "unit": "unit:foundation-lower-secondary-systems-synthesis@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-rates@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-mixtures@1",
-    "concept": "concept:foundation-lower-secondary-systems-mixtures@1",
-    "course": "course:foundation-lower-secondary-systems-mixtures@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-mixtures@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-synthesis@1",
+    "concept": "concept:foundation-lower-secondary-systems-synthesis@1",
+    "course": "course:foundation-lower-secondary-systems-synthesis@1",
     "draftReceipts": [
-      "fb2a01f2651830a5bc3752cdda3fa99e28513ab66d84a55c6077a12171307a63"
+      "2a8e31d71e0b5189466ebe74957e3038fe1b7f28852b456d84a5359bae64163b"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16000,8 +16084,7 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
         "choice": 2,
@@ -16014,10 +16097,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-mixtures.json",
-    "lesson": "math-lower-secondary-systems-mixtures-lesson.json",
-    "guide": "math-lower-secondary-systems-mixtures-guide.md",
-    "checkpoint": "authoring/systems-mixtures-weight.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-synthesis.json",
+    "lesson": "math-lower-secondary-systems-synthesis-lesson.json",
+    "guide": "math-lower-secondary-systems-synthesis-guide.md",
+    "checkpoint": "authoring/systems-synthesis-reason.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16027,7 +16110,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "mixtureChecks": 8001,
+      "reasoningChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16036,7 +16119,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified weighted totals with integer arithmetic, including 8,001 points spanning both endpoints. Enumerated whole bag purchases, checked actual vote counts and recalculated both the number of records and the points after an exclusion.",
+    "review": "Replaced the second uniqueness test with a distinct problem about two possible label assignments. Solved both and verified each option. Checked the rounded pair, six possible totals, all pairs of records and every positive tile solution, with another 8,001 substitution cases.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

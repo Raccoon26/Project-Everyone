@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-inverse-functions-model@1",
+  "activeUnit": "unit:foundation-lower-secondary-line-slope@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Recognize inverse proportion and use the constant product to interpret a graph.",
+  "nextObjective": "Interpret slope as signed change per unit and identify where it is undefined.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17718,9 +17718,92 @@
         "recovery"
       ],
       "scopeNote": "Identify y=ax by form and by its graph, including the limits of reading a ratio at zero."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-inverse-functions-model@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-proportional-functions@1",
+      "objective": "learning-objective:foundation-lower-secondary-inverse-functions-model@1",
+      "concept": "concept:foundation-lower-secondary-inverse-functions-model@1",
+      "course": "course:foundation-lower-secondary-inverse-functions-model@1",
+      "draftReceipts": [
+        "5d1e5e074ea03a5279593c6162d21166e95d834ad706b6caaaef73759345fad4"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-inverse-functions-model.json",
+      "lesson": "math-lower-secondary-inverse-functions-model-lesson.json",
+      "guide": "math-lower-secondary-inverse-functions-model-guide.md",
+      "checkpoint": "authoring/inverse-functions-model-product.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "productChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified all four point positions and the midpoint off the curve, recomputed frame rate changes and counted overlapping squares. Compared direct and inverse models on two common inputs and checked opposite branches over 8,001 cases.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared signed products and tested two models that agree on opposite inputs, using a third observation to separate them.",
+        "Reconstructed all plotted points and the midpoint, counted overlapping square units and checked the base for percentage change."
+      ],
+      "practiceChecks": [
+        "Check the products of coordinates in two quadrants.",
+        "Compare the value of the rule with the midpoint of a segment."
+      ],
+      "coverage": "Inverse proportion, invariants, graph branches and permitted inputs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Separate constant products from constant ratios and identify valid model domains."
     }
   ],
-  "activeReason": "Distinguish direct and inverse models with signed coordinates, scaled inputs and a fixed product.",
+  "activeReason": "Connect graph scales to coordinate differences and rates, including constant outputs and vertical lines.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -17936,9 +18019,10 @@
     "unit:foundation-lower-secondary-coordinate-plane@1": "3ee340e5d586a6e920e5905dc4fb9931f0d6d1ae7f66bfdbf634ee1d4c34ae55",
     "unit:foundation-lower-secondary-coordinate-reading@1": "06f14790eed434e83be5d7c3cb3c7c44fc173dee1fd65f9ed497a4b4cc18f17f",
     "unit:foundation-lower-secondary-proportional-functions@1": "1183c1ce1670cb1b8d74e2ccf3f014a34a2cc76d98331db37b9e34a30e9c6756",
-    "unit:foundation-lower-secondary-inverse-functions-model@1": "3fee724497aacc56d98e2180d6011938e563b3309ec35c602b832b0393bb3c78"
+    "unit:foundation-lower-secondary-inverse-functions-model@1": "3fee724497aacc56d98e2180d6011938e563b3309ec35c602b832b0393bb3c78",
+    "unit:foundation-lower-secondary-line-slope@1": "1a06968a581c8ce94a2c29cf9a516ada225121347bb7541a6f5412a4df2e5573"
   },
-  "pendingAfter": "slope as a rate of change",
+  "pendingAfter": "equations and intercepts of lines",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -17993,17 +18077,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-inverse-functions-model@1",
+    "unit": "unit:foundation-lower-secondary-line-slope@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-proportional-functions@1",
-    "objective": "learning-objective:foundation-lower-secondary-inverse-functions-model@1",
-    "concept": "concept:foundation-lower-secondary-inverse-functions-model@1",
-    "course": "course:foundation-lower-secondary-inverse-functions-model@1",
+    "prerequisite": "concept:foundation-lower-secondary-inverse-functions-model@1",
+    "objective": "learning-objective:foundation-lower-secondary-line-slope@1",
+    "concept": "concept:foundation-lower-secondary-line-slope@1",
+    "course": "course:foundation-lower-secondary-line-slope@1",
     "draftReceipts": [
-      "5d1e5e074ea03a5279593c6162d21166e95d834ad706b6caaaef73759345fad4"
+      "8e68c93d215cc64bf80eeee4c9b1efcc4764fc6a917306f3f6aa2bcdcc74b5a3"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -18011,14 +18095,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 2,
-        "standard": 3
+        "advanced": 4,
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -18026,10 +18110,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-inverse-functions-model.json",
-    "lesson": "math-lower-secondary-inverse-functions-model-lesson.json",
-    "guide": "math-lower-secondary-inverse-functions-model-guide.md",
-    "checkpoint": "authoring/inverse-functions-model-product.txt",
+    "sourcePacket": "foundation-lower-secondary-line-slope.json",
+    "lesson": "math-lower-secondary-line-slope-lesson.json",
+    "guide": "math-lower-secondary-line-slope-guide.md",
+    "checkpoint": "authoring/line-slope-rate.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -18037,9 +18121,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "productChecks": 8001,
+      "slopeChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18048,7 +18132,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified all four point positions and the midpoint off the curve, recomputed frame rate changes and counted overlapping squares. Compared direct and inverse models on two common inputs and checked opposite branches over 8,001 cases.",
+    "review": "Replaced a move-based draft overlapping a prior line question with a comparison of apparent steepness across four axis scales. Verified units, signed slopes, horizontal and vertical lines, unequal intervals and reversing point order over 8,001 cases.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

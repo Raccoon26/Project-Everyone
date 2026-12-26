@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-finite@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-repeat@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use prime factors after reduction to identify terminating decimal representations and the fewest places needed.",
+  "nextObjective": "Use remainders to find the earliest repeating part and shortest block, distinguish truncation from an exact value and justify a period bound.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11987,9 +11987,93 @@
         "recovery"
       ],
       "scopeNote": "Four basic operations on signed rationals. Powers are reserved for a separate lesson."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-finite@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-mixed@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-finite@1",
+      "concept": "concept:foundation-lower-secondary-rational-finite@1",
+      "course": "course:foundation-lower-secondary-rational-finite@1",
+      "draftReceipts": [
+        "50e1f9041ed2ec2572281b507e1bee313f485af08df04f13b98c2e741587ceb2"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-finite.json",
+      "lesson": "math-lower-secondary-rational-finite-lesson.json",
+      "guide": "math-lower-secondary-rational-finite-guide.md",
+      "checkpoint": "authoring/rational-finite-places.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "fractionRepresentations": 65340,
+        "reciprocalCases": 3410,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Matched denominator factorization after cancellation against independent remainder cycles including zero and exact integers. Checked both displays and units, all numerators over 72, all missing digits and the reciprocal criterion.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 65,340 signed representations by independent long division. Distinguished denominator one, exact integers and the final digit after removing trailing zeros.",
+        "Compared the timer's tie rule and converted units, checked all 71 numerators and all decimal digit choices and related them back to the original inputs."
+      ],
+      "practiceChecks": [
+        "Complete matching factors for twentieths.",
+        "Complete the missing factors for a denominator of 125, preserving the leading zero."
+      ],
+      "coverage": "Prime factors after cancellation, precision and exact divisibility, sign and reciprocal exceptions, and limited displays.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Base ten with positive reduced denominators. A terminating representation may end in zeros."
     }
   ],
-  "activeReason": "After exact arithmetic, distinguish a value from a rounded display before investigating recurring digits.",
+  "activeReason": "The reduced denominator identifies nontermination. Long division explains why the digits must eventually repeat.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12136,21 +12220,22 @@
     "unit:foundation-lower-secondary-rational-products@1": "997328a31c4a0ec66575889767f0f925c292eef791d76428641da0be45d776cc",
     "unit:foundation-lower-secondary-rational-division@1": "3f4bec0f509c7fea3deec2cf000b400ae7d42ddf80f7c356e7e1dcf0d022a018",
     "unit:foundation-lower-secondary-rational-mixed@1": "cace2422c88ec1fbea058e23a358bc1c2eec7c58f40fe09c9ced2388af4e4c3f",
-    "unit:foundation-lower-secondary-rational-finite@1": "6a62b23f12d3af4a3f260635d55066983420b3226a682326c9292829a7f71fc0"
+    "unit:foundation-lower-secondary-rational-finite@1": "6a62b23f12d3af4a3f260635d55066983420b3226a682326c9292829a7f71fc0",
+    "unit:foundation-lower-secondary-rational-repeat@1": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502"
   },
-  "pendingAfter": "Read the repeated remainders and the shortest repeating block of a nonterminating rational decimal.",
+  "pendingAfter": "Recover a fraction by aligning the repeating parts of two decimal expansions.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-finite@1",
+    "unit": "unit:foundation-lower-secondary-rational-repeat@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-mixed@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-finite@1",
-    "concept": "concept:foundation-lower-secondary-rational-finite@1",
-    "course": "course:foundation-lower-secondary-rational-finite@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-finite@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-repeat@1",
+    "concept": "concept:foundation-lower-secondary-rational-repeat@1",
+    "course": "course:foundation-lower-secondary-rational-repeat@1",
     "draftReceipts": [
-      "50e1f9041ed2ec2572281b507e1bee313f485af08df04f13b98c2e741587ceb2"
+      "409562b8552309c1ead97e217299def355bb98026127e41c0386accc185dee86"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -12158,13 +12243,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 3,
         "introductory": 1,
-        "standard": 4
+        "standard": 6
       },
       "type": {
-        "choice": 2,
-        "multiple": 2,
+        "choice": 3,
+        "multiple": 1,
         "numeric": 3,
         "proof": 3
       }
@@ -12173,10 +12258,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-finite.json",
-    "lesson": "math-lower-secondary-rational-finite-lesson.json",
-    "guide": "math-lower-secondary-rational-finite-guide.md",
-    "checkpoint": "authoring/rational-finite-places.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-repeat.json",
+    "lesson": "math-lower-secondary-rational-repeat-lesson.json",
+    "guide": "math-lower-secondary-rational-repeat-guide.md",
+    "checkpoint": "authoring/rational-repeat-remainders.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -12184,10 +12269,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "fractionRepresentations": 65340,
-      "reciprocalCases": 3410,
+      "properFractions": 11175,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12196,7 +12280,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Matched denominator factorization after cancellation against independent remainder cycles including zero and exact integers. Checked both displays and units, all numerators over 72, all missing digits and the reciprocal criterion.",
+    "review": "Reconstructed proper fractions from the recorded digits with integer arithmetic. Kept initial zeros and delayed cycles. Checked distinct divisors at the same remainder, block offsets, finite display errors and the period bound.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

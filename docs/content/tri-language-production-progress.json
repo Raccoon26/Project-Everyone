@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1664,
+  "stagedNew": 1674,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2664,
-  "remainingDistinctQuestions": 497336,
-  "distinctTargetPercent": 0.5328,
+  "cumulativeOriginalCandidates": 2674,
+  "remainingDistinctQuestions": 497326,
+  "distinctTargetPercent": 0.5348,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1757,
-  "combinedAllThreeStructural": 1758,
+  "stagedAllThreeInternal": 1767,
+  "combinedAllThreeStructural": 1768,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1664,
+      "newWrittenAndInternallyChecked": 1674,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1765,
-      "combinedStructurallyComplete": 1763
+      "combinedWritten": 1775,
+      "combinedStructurallyComplete": 1773
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1664,
+      "newWrittenAndInternallyChecked": 1674,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1764,
-      "combinedStructurallyComplete": 1759
+      "combinedWritten": 1774,
+      "combinedStructurallyComplete": 1769
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1664,
+      "newWrittenAndInternallyChecked": 1674,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2658,
-      "combinedStructurallyComplete": 2658
+      "combinedWritten": 2668,
+      "combinedStructurallyComplete": 2668
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1579,
-      "cumulative": 1616
+      "stagedNew": 1589,
+      "cumulative": 1626
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 228,
-      "cumulative": 375
+      "stagedNew": 238,
+      "cumulative": 385
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 543,
-      "cumulative": 1129
+      "stagedNew": 546,
+      "cumulative": 1132
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 211,
-      "cumulative": 304
+      "stagedNew": 212,
+      "cumulative": 305
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 416,
-      "cumulative": 560
+      "stagedNew": 419,
+      "cumulative": 563
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 490,
-      "cumulative": 630
+      "stagedNew": 493,
+      "cumulative": 633
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 51109888,
-    "activePayloadBytes": 43129149,
-    "newPayloadBytes": 42076039,
+    "bytes": 51392512,
+    "activePayloadBytes": 43390107,
+    "newPayloadBytes": 42336997,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3305,6 +3305,11 @@
         "bytes": 9914
       },
       {
+        "file": "foundation-lower-secondary-rational-repeat.json",
+        "sha256": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502",
+        "bytes": 9925
+      },
+      {
         "file": "foundation-lower-secondary-rational-sums.json",
         "sha256": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a",
         "bytes": 9730
@@ -4573,6 +4578,16 @@
         "file": "math-lower-secondary-rational-products-lesson.json",
         "sha256": "e3aece82961ef2575470ae3c4a74a3c3d8aadafbfb706a65945fae889a4e3972",
         "bytes": 3589
+      },
+      {
+        "file": "math-lower-secondary-rational-repeat-guide.md",
+        "sha256": "a3ae94e2cb58c2626affc23df6a4bc732da9f4ffa63be4df5885c4fd96dc5a94",
+        "bytes": 2504
+      },
+      {
+        "file": "math-lower-secondary-rational-repeat-lesson.json",
+        "sha256": "d117e43125eaa3eb5e7b345d91e6ed4e0d084526fdde09e64519ff7a74888223",
+        "bytes": 3484
       },
       {
         "file": "math-lower-secondary-rational-sums-guide.md",
@@ -6670,6 +6685,16 @@
         "bytes": 9749
       },
       {
+        "file": "rational-convert-models.txt",
+        "sha256": "26a1577dd872ebd402fafbab776f5d57e9913bc69ccdc5093b7dc24d87b8119a",
+        "bytes": 9083
+      },
+      {
+        "file": "rational-convert-uses.txt",
+        "sha256": "83319872614ad2cd4a5e36ef709eadc31daf6b1544c3f236c788f7e9f65d06a1",
+        "bytes": 10648
+      },
+      {
         "file": "rational-density-between.txt",
         "sha256": "dd8de0b0a4e238456bb1b46fef1feb0db54b2cabb55795687091b840562d5dd0",
         "bytes": 34047
@@ -6875,9 +6900,19 @@
         "bytes": 11628
       },
       {
+        "file": "rational-repeat-logic.txt",
+        "sha256": "8e05649c4f57187e22503aaca778bba85bbe86b423c5958489bd24f1f138ed1e",
+        "bytes": 13105
+      },
+      {
         "file": "rational-repeat-models.txt",
         "sha256": "7f802055aa22256f226b5902b30049d74fb11509cb375e38a31ef4d3d6f69911",
         "bytes": 9601
+      },
+      {
+        "file": "rational-repeat-remainders.txt",
+        "sha256": "85d6ab1ea52d9e0a8d2a645dc0148e2bef58c4401a48e38508d159b85d12b843",
+        "bytes": 33073
       },
       {
         "file": "rational-repeat-uses.txt",
@@ -7331,29 +7366,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1757,
-      "questionAndGradingProjection": 1749,
+      "boundedRegistryAndPublicationRejection": 1767,
+      "questionAndGradingProjection": 1759,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 37564.5208,
-      "verifiedRssBytes": 544587776
+      "verifiedMs": 39505.8508,
+      "verifiedRssBytes": 480047104
     },
-    "checkpoint": "authoring/rational-finite-places.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/rational-repeat-remainders.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-rational-finite@1",
+        "unit": "unit:foundation-lower-secondary-rational-repeat@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-rational-mixed@1"
+          "concept:foundation-lower-secondary-rational-finite@1"
         ],
-        "disciplineCount": 1616,
-        "levelCount": 375,
+        "disciplineCount": 1626,
+        "levelCount": 385,
         "unitCount": 10
       }
     ],
@@ -7363,7 +7398,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-lower-secondary-rational-finite-lesson.json check. Use math-lower-secondary-rational-finite-guide.md. Last rational-finite-places. Next repeated remainders and repeating blocks."
+    "resume": "math-lower-secondary-rational-repeat-lesson.json check. Use math-lower-secondary-rational-repeat-guide.md. Last rational-repeat-remainders. Next conversion with matching tails."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -7404,11 +7439,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1622,
+    "privateSamples": 1632,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 14598,
-    "privateFeedbackLanguageRenderChecks": 14598,
-    "privateGradingResponseChecks": 19479,
+    "privateQuestionLanguageRenderChecks": 14688,
+    "privateFeedbackLanguageRenderChecks": 14688,
+    "privateGradingResponseChecks": 19587,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -7451,24 +7486,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T08:58:16.383Z",
+  "checkedAt": "2026-12-26T09:00:48.843Z",
   "gitCheckpoint": {
-    "commit": "865bd20040a0a5c2c9785a255c7b65edb862515c",
-    "stagedNew": 1654,
+    "commit": "364455462325f9f2e634361b00930e0edc5ff5ce",
+    "stagedNew": 1664,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1575,
+    "newOriginals": 1585,
     "existingCompletions": 20,
-    "distinctQuestions": 1595,
-    "lessonTranslations": 1696,
+    "distinctQuestions": 1605,
+    "lessonTranslations": 1708,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 274,
-    "distinctTranslatedRecordIds": 15368,
+    "acceptedReceipts": 275,
+    "distinctTranslatedRecordIds": 15466,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

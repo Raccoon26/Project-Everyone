@@ -170,6 +170,33 @@ if (ledger.activeTriLanguageProduction) {
     target: { distinctQuestions: number; languageVersions: number };
     stagedExistingCompleted: number;
     stagedAllThreeInternal: number;
+    combinedAllThreeInternal: number;
+    baselineAllThreeStructural: number;
+    combinedAllThreeStructural: number;
+    language: {
+      locale: string;
+      combinedInternallyChecked: number;
+      combinedStructurallyComplete: number;
+      combinedWritten: number;
+    }[];
+    validation: {
+      retainedBaseline: {
+        question: string;
+        retainedOriginals: number;
+        sourceRecords: number;
+        sourceSha256: string;
+        adapterSha256: string;
+        evidenceSha256: string;
+        addedRecords: number;
+        addedTranslations: number;
+        publicRecords: number;
+        localeViews: number;
+        feedbackViews: number;
+        gradingChecks: number;
+        exactInputs: number;
+        independentReview: boolean;
+      };
+    };
     independentReviews: number;
     approved: number;
     published: number;
@@ -206,10 +233,69 @@ if (ledger.activeTriLanguageProduction) {
     progress.stagedAllThreeInternal,
     progress.stagedNew + progress.stagedExistingCompleted,
   );
+  // Check the public accounting. Replaying the private receipt and checking
+  // disjoint question IDs require the local editorial and draft databases.
+  const retained = progress.validation.retainedBaseline;
+  assert.match(retained.question, /^question:[a-z0-9-]+@[1-9]\d*$/);
+  assert.equal(retained.retainedOriginals, 1);
+  for (const n of [
+    progress.combinedAllThreeStructural,
+    progress.combinedAllThreeInternal,
+    progress.baselineAllThreeStructural,
+    progress.stagedExistingCompleted,
+    progress.remainingDistinctQuestions,
+    ...progress.language.flatMap((row) => [
+      row.combinedInternallyChecked,
+      row.combinedStructurallyComplete,
+      row.combinedWritten,
+    ]),
+  ])
+    assert.ok(Number.isSafeInteger(n) && n >= 0);
+  assert.ok(retained.retainedOriginals <= progress.baselineAllThreeStructural);
+  assert.equal(retained.sourceRecords, 4 + 3 * (active.languages.length - 1));
+  for (const digest of [
+    retained.sourceSha256,
+    retained.evidenceSha256,
+    retained.adapterSha256,
+  ])
+    assert.match(digest, /^[0-9a-f]{64}$/);
+  assert.equal(retained.addedRecords, 0);
+  assert.equal(retained.addedTranslations, 0);
+  assert.equal(retained.publicRecords, 0);
+  assert.equal(retained.independentReview, false);
+  assert.equal(retained.localeViews, 3 * active.languages.length);
+  assert.equal(retained.feedbackViews, retained.localeViews);
+  for (const n of [retained.gradingChecks, retained.exactInputs]) {
+    assert.ok(Number.isSafeInteger(n) && n > 0);
+  }
+  assert.equal(
+    progress.combinedAllThreeInternal,
+    progress.stagedAllThreeInternal + retained.retainedOriginals,
+  );
+  assert.ok(
+    progress.combinedAllThreeInternal <= progress.combinedAllThreeStructural &&
+      progress.combinedAllThreeStructural <=
+        progress.cumulativeOriginalCandidates,
+  );
+  assert.deepEqual(
+    progress.language.map((row) => row.locale).sort(),
+    [...active.languages].sort(),
+  );
+  for (const row of progress.language) {
+    assert.ok(
+      row.combinedInternallyChecked >= progress.combinedAllThreeInternal &&
+        row.combinedInternallyChecked <= row.combinedStructurallyComplete &&
+        row.combinedStructurallyComplete <= row.combinedWritten &&
+        row.combinedWritten <= progress.cumulativeOriginalCandidates,
+    );
+  }
   assert.equal(progress.release, "RELEASE_BLOCKED");
   assert.equal(
     progress.state,
-    progress.remainingDistinctQuestions === 0 ? "COMPLETE" : "IN_PROGRESS",
+    progress.remainingDistinctQuestions === 0 &&
+      progress.combinedAllThreeInternal === progress.target.distinctQuestions
+      ? "TARGET_COMPLETE"
+      : "IN_PROGRESS",
   );
   assert.ok(
     [progress.independentReviews, progress.approved, progress.published].every(

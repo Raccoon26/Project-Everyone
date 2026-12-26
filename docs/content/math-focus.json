@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-real-synthesis@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-meaning@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Bring repeating decimals, signed real order, radical calculations and original conditions together in a cumulative assessment.",
+  "nextObjective": "Identify what each letter represents and distinguish varying, fixed and unknown quantities in context.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13151,9 +13151,91 @@
         "recovery"
       ],
       "scopeNote": "Real numbers. A finite set of exact arithmetic tests illustrates but does not replace the general proofs."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-real-synthesis@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-real-properties@1",
+      "objective": "learning-objective:foundation-lower-secondary-real-synthesis@1",
+      "concept": "concept:foundation-lower-secondary-real-synthesis@1",
+      "course": "course:foundation-lower-secondary-real-synthesis@1",
+      "draftReceipts": [
+        "06bcd3c28912efbd07c896876f46d7ee00173512b796e777d762c0dbe0a35bb6"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-real-synthesis.json",
+      "lesson": "math-lower-secondary-real-synthesis-lesson.json",
+      "guide": "math-lower-secondary-real-synthesis-guide.md",
+      "checkpoint": "authoring/real-synthesis-assessment.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "fractionRepresentations": 9730,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified 9,730 fractional representations by reconstructing the numerators from nonrepeating digits and cycles with exact integers. Checked signed order, integer endpoints, quotient domains, units, minimal multiplier and composition independently. Matched nonzero in English with an explicit digit in the other two languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the recurring blocks by integer division and recovered the original value in 9,730 cases. Checked the endpoint in the original units before rounding.",
+        "Verified the zero denominator, the least multiplier, transformations in both orders and the irrational unit conversion. Confirmed English nonzero and the explicit digit in Korean and Japanese have the same meaning."
+      ],
+      "practiceChecks": [
+        "Use the signs and the exact squares to order negative roots.",
+        "Determine the sign condition for recovering an input from the square root of its square."
+      ],
+      "coverage": "Representations, signed order, nonzero divisors, exact boundary tests, relative units, scaling and translation in two orders.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Cumulative assessment of rational and irrational numbers at LEVEL 3. Algebraic notation is introduced next."
     }
   ],
-  "activeReason": "Use exact representations to check boundaries, compare models and defend results before shifting to algebraic language.",
+  "activeReason": "Read each symbol and its domain before using shorthand, evaluating expressions or determining unknown values.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13314,56 +13396,57 @@
     "unit:foundation-lower-secondary-radical-mixed@1": "09372ea61a0dc89eddb05ed65b71e960c7e714dc2263283266f1d39d9718ec54",
     "unit:foundation-lower-secondary-radical-context@1": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619",
     "unit:foundation-lower-secondary-real-properties@1": "ef2c658aec1def1b2947dbf27ccb52c2d176e482d84978b0b3c13c83a86cdcfb",
-    "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896"
+    "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896",
+    "unit:foundation-lower-secondary-algebra-meaning@1": "15a09efba74eeca28e517d93eb4b5c3da216792b1edca149448e70dfe7f7bf68"
   },
-  "pendingAfter": "Introduce letters for unknowns, quantities that vary and fixed values in expressions.",
+  "pendingAfter": "Use conventional notation for products, quotients, powers and parentheses.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-real-synthesis@1",
+    "unit": "unit:foundation-lower-secondary-algebra-meaning@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-real-properties@1",
-    "objective": "learning-objective:foundation-lower-secondary-real-synthesis@1",
-    "concept": "concept:foundation-lower-secondary-real-synthesis@1",
-    "course": "course:foundation-lower-secondary-real-synthesis@1",
+    "prerequisite": "concept:foundation-lower-secondary-real-synthesis@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-meaning@1",
+    "concept": "concept:foundation-lower-secondary-algebra-meaning@1",
+    "course": "course:foundation-lower-secondary-algebra-meaning@1",
     "draftReceipts": [
-      "06bcd3c28912efbd07c896876f46d7ee00173512b796e777d762c0dbe0a35bb6"
+      "91a522964d02518c35c21f39b4781a85417ed8f97250b241c9176d4725a66407"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "standard": 4
+        "advanced": 5,
+        "introductory": 2,
+        "standard": 3
       },
       "type": {
-        "choice": 2,
-        "multiple": 2,
-        "numeric": 3,
-        "proof": 3
+        "choice": 3,
+        "multiple": 3,
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-real-synthesis.json",
-    "lesson": "math-lower-secondary-real-synthesis-lesson.json",
-    "guide": "math-lower-secondary-real-synthesis-guide.md",
-    "checkpoint": "authoring/real-synthesis-assessment.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-meaning.json",
+    "lesson": "math-lower-secondary-algebra-meaning-lesson.json",
+    "guide": "math-lower-secondary-algebra-meaning-guide.md",
+    "checkpoint": "authoring/algebra-meaning-roles.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 183,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "fractionRepresentations": 9730,
+      "meaningCases": 105017,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13372,7 +13455,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified 9,730 fractional representations by reconstructing the numerators from nonrepeating digits and cycles with exact integers. Checked signed order, integer endpoints, quotient domains, units, minimal multiplier and composition independently. Matched nonzero in English with an explicit digit in the other two languages.",
+    "review": "Distinguished an unknown value from a variable and a fixed value by inspecting the data available. Verified repeated symbols, possible reading logs, complementary lengths, the count of distinct participants by set union, log translation, and both possible signs of a hidden coordinate.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

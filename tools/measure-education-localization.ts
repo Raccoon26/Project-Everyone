@@ -1,4 +1,5 @@
 import { foundationLookup } from "./tri-language-foundations.ts";
+import { checkOrderFeedback, checkOrderGrading } from "./tri-language-order.ts";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { lstat, mkdir, readFile, realpath, writeFile } from "node:fs/promises";
@@ -215,9 +216,14 @@ async function prepare(question: string) {
   assert(feedback);
   assert.equal((feedback.feedbackVariants?.length ?? 0) + 1, expectedLocales);
   const { model, policies } = feedback.bundle;
-  const rule = policies[0]!.policy.rule;
+  const policy = policies[0]!.policy;
+  const rule = policy.rule;
   assert(
-    ["choice", "multiple", "numeric", "manual", "symbolic"].includes(rule.kind),
+    fixed.row.facets.type === "order"
+      ? values["tri-stage"] && rule.kind === "cells"
+      : ["choice", "multiple", "numeric", "manual", "symbolic"].includes(
+          rule.kind,
+        ),
   );
   let gradingChecks = 0;
   for (const prompt of fixed.prompts) {
@@ -233,7 +239,10 @@ async function prepare(question: string) {
         explanation.content.steps.length ===
           feedback.feedback.content.steps.length,
     );
-    if (rule.kind === "choice" || rule.kind === "multiple") {
+    if (rule.kind === "cells") {
+      checkOrderFeedback(prompt, explanation, model, privateRecords);
+      gradingChecks += checkOrderGrading(prompt, model, policy, order);
+    } else if (rule.kind === "choice" || rule.kind === "multiple") {
       for (let mask = 1; mask < 1 << order.length; mask++) {
         const ids = order.filter((_, index) => Boolean(mask & (1 << index)));
         if (rule.kind === "choice" && ids.length !== 1) continue;
@@ -452,6 +461,25 @@ for (const browserType of [chromium, firefox, webkit]) {
             .allInnerTexts(),
           expected.content.steps,
         );
+        if (prompt.type === "order") {
+          assert.equal(
+            (
+              await section.locator('[data-gr-content="idea"]').innerText()
+            ).trim(),
+            expected.content.keyIdea.trim(),
+          );
+          const misconceptions = section.locator("[data-gr-misconception]");
+          const expectedErrors = expected.content.misconceptions ?? [];
+          assert.equal(await misconceptions.count(), expectedErrors.length);
+          for (const [index, item] of expectedErrors.entries()) {
+            const block = misconceptions.nth(index);
+            assert.equal(
+              await block.getAttribute("data-gr-misconception"),
+              item.code,
+            );
+            assert.equal((await block.innerText()).trim(), item.text.trim());
+          }
+        }
         if (expected.rubric) {
           const rubric = section.locator('[data-gr-content="rubric"] > li');
           assert.equal(await rubric.count(), expected.rubric.criteria.length);

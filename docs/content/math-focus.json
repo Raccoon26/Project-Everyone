@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-substitution@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-elimination@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Replace an unknown with an equal expression and recover both values from the original system.",
+  "nextObjective": "Choose multipliers, eliminate a variable and preserve the common solutions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15232,9 +15232,92 @@
         "recovery"
       ],
       "scopeNote": "Allow real values unless the setting requires counts. Keep any initial zero in a two-digit code."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-substitution@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-pairs@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-substitution@1",
+      "concept": "concept:foundation-lower-secondary-systems-substitution@1",
+      "course": "course:foundation-lower-secondary-systems-substitution@1",
+      "draftReceipts": [
+        "07808a0b5b2ca37744cf7bdbce56afdca46bec9cda0fcf6579026601d5c0d5b9"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-substitution.json",
+      "lesson": "math-lower-secondary-systems-substitution-lesson.json",
+      "guide": "math-lower-secondary-systems-substitution-guide.md",
+      "checkpoint": "authoring/systems-substitution-substitute.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "substitutionTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked two substitution routes and 8,001 exact inputs, preserved a full expression as a replacement and verified the known sum recovers the missing constant. Confirmed the card solution is integral and that reusing the same condition is insufficient.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Substitute complete grouped expressions, recover the missing constant, and check both original conditions.",
+        "Verified a discrete card count, two routes to a signed solution and the limits of using the same equation twice."
+      ],
+      "practiceChecks": [
+        "Isolate y and substitute a decreasing expression to recover a negative x.",
+        "Isolate x instead and verify the same pair in the original equations."
+      ],
+      "coverage": "Grouped replacement, comparison, missing data, domain and solution checks.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Substitution in two linear equations. Elimination and solution counts follow."
     }
   ],
-  "activeReason": "Checking proposed pairs is useful but does not generally find them. Reducing to one unknown builds on the previous equation work.",
+  "activeReason": "The substitution step is secure. Comparing two totals now motivates combining whole equations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15420,9 +15503,10 @@
     "unit:foundation-lower-secondary-equation-motion@1": "a4817b8ec78ff0fdbb68583c42288fd1a55aa45b88c47a0245d0a60b3880995f",
     "unit:foundation-lower-secondary-equation-synthesis@1": "880358103140dc466b2f96201e5d10df967889ed8fefaacb2405ea73f711b28c",
     "unit:foundation-lower-secondary-systems-pairs@1": "22c24c5cc466a99e8d7b231da745964fde6036094115f9bc4bf5fbf36b80f0af",
-    "unit:foundation-lower-secondary-systems-substitution@1": "6d4cf3135a10180b7c3f5b086c09f1e62729f87359e242c3c1320d728860e03e"
+    "unit:foundation-lower-secondary-systems-substitution@1": "6d4cf3135a10180b7c3f5b086c09f1e62729f87359e242c3c1320d728860e03e",
+    "unit:foundation-lower-secondary-systems-elimination@1": "267b4ee366d5a92c24b6b3cb99d87b3ce4d0d0ad2c3b1387b23545302e8fbb40"
   },
-  "pendingAfter": "Combine equalities to cancel a chosen unknown and preserve two independent conditions.",
+  "pendingAfter": "Classify systems with zero, one or infinitely many solutions.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15477,17 +15561,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-substitution@1",
+    "unit": "unit:foundation-lower-secondary-systems-elimination@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-pairs@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-substitution@1",
-    "concept": "concept:foundation-lower-secondary-systems-substitution@1",
-    "course": "course:foundation-lower-secondary-systems-substitution@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-substitution@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-elimination@1",
+    "concept": "concept:foundation-lower-secondary-systems-elimination@1",
+    "course": "course:foundation-lower-secondary-systems-elimination@1",
     "draftReceipts": [
-      "07808a0b5b2ca37744cf7bdbce56afdca46bec9cda0fcf6579026601d5c0d5b9"
+      "afe41440d9c7a57d690328d0010df90cadbebcb511965b8743ff2e32e6287d04"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15500,8 +15584,8 @@
         "standard": 4
       },
       "type": {
-        "choice": 2,
-        "multiple": 2,
+        "choice": 3,
+        "multiple": 1,
         "numeric": 3,
         "proof": 3
       }
@@ -15510,10 +15594,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-substitution.json",
-    "lesson": "math-lower-secondary-systems-substitution-lesson.json",
-    "guide": "math-lower-secondary-systems-substitution-guide.md",
-    "checkpoint": "authoring/systems-substitution-substitute.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-elimination.json",
+    "lesson": "math-lower-secondary-systems-elimination-lesson.json",
+    "guide": "math-lower-secondary-systems-elimination-guide.md",
+    "checkpoint": "authoring/systems-elimination-combine.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15521,9 +15605,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "substitutionTests": 8001,
+      "combinationChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15532,7 +15616,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked two substitution routes and 8,001 exact inputs, preserved a full expression as a replacement and verified the known sum recovers the missing constant. Confirmed the card solution is integral and that reusing the same condition is insufficient.",
+    "review": "Compared signed combinations term by term, including the right sides and four candidate missing equations. Tested loss of a condition and a changing total over 8,001 exact inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

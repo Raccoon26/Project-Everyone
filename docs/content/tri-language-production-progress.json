@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2373,
+  "stagedNew": 2383,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3373,
-  "remainingDistinctQuestions": 496627,
-  "distinctTargetPercent": 0.6746,
+  "cumulativeOriginalCandidates": 3383,
+  "remainingDistinctQuestions": 496617,
+  "distinctTargetPercent": 0.6766,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2479,
-  "combinedAllThreeStructural": 2480,
+  "stagedAllThreeInternal": 2489,
+  "combinedAllThreeStructural": 2490,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2373,
+      "newWrittenAndInternallyChecked": 2383,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2487,
-      "combinedStructurallyComplete": 2485,
-      "combinedInternallyChecked": 2480
+      "combinedWritten": 2497,
+      "combinedStructurallyComplete": 2495,
+      "combinedInternallyChecked": 2490
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2373,
+      "newWrittenAndInternallyChecked": 2383,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2486,
-      "combinedStructurallyComplete": 2481,
-      "combinedInternallyChecked": 2480
+      "combinedWritten": 2496,
+      "combinedStructurallyComplete": 2491,
+      "combinedInternallyChecked": 2490
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2373,
+      "newWrittenAndInternallyChecked": 2383,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3367,
-      "combinedStructurallyComplete": 3367,
-      "combinedInternallyChecked": 2480
+      "combinedWritten": 3377,
+      "combinedStructurallyComplete": 3377,
+      "combinedInternallyChecked": 2490
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2288,
-      "cumulative": 2325
+      "stagedNew": 2298,
+      "cumulative": 2335
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 937,
-      "cumulative": 1084
+      "stagedNew": 947,
+      "cumulative": 1094
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 732,
-      "cumulative": 1318
+      "stagedNew": 735,
+      "cumulative": 1321
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 343,
-      "cumulative": 436
+      "stagedNew": 345,
+      "cumulative": 438
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 586,
-      "cumulative": 730
+      "stagedNew": 589,
+      "cumulative": 733
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 708,
-      "cumulative": 848
+      "stagedNew": 710,
+      "cumulative": 850
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 71229440,
-    "activePayloadBytes": 61102935,
-    "newPayloadBytes": 59888792,
+    "bytes": 71479296,
+    "activePayloadBytes": 61342030,
+    "newPayloadBytes": 60127887,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4027,6 +4027,11 @@
         "bytes": 10258
       },
       {
+        "file": "foundation-lower-secondary-line-equations.json",
+        "sha256": "5b82774f1f9a3f3b89a105a6bf59960976b979510e8fb52fd958ac9ab9d9981c",
+        "bytes": 9937
+      },
+      {
         "file": "foundation-lower-secondary-line-intercepts.json",
         "sha256": "4677fd903489685bef2ed2a464676ab2594df5914dba8a1c7ecd0825e975a99b",
         "bytes": 9926
@@ -5337,6 +5342,11 @@
         "bytes": 11212
       },
       {
+        "file": "line-equations-conditions.txt",
+        "sha256": "6555ef5c97e0493028667457440c07f04b02c640e948c728bf5360f00f722dc3",
+        "bytes": 22646
+      },
+      {
         "file": "line-equations-logic.txt",
         "sha256": "805b6b7683759039ae0a553f677b6083cd86d3605dd12d695bec4305673352c2",
         "bytes": 11114
@@ -5405,6 +5415,11 @@
         "file": "line-models-models.txt",
         "sha256": "60802e37feeb1ede6be287072179ad7066a826f734079f8e1293b637121a318e",
         "bytes": 6356
+      },
+      {
+        "file": "line-models-uses.txt",
+        "sha256": "a6fb519ef39dd1c3230fbd78de7e5c40fb348bf507e3c03ae17cee913b7b4c73",
+        "bytes": 7705
       },
       {
         "file": "line-slope-logic.txt",
@@ -6080,6 +6095,16 @@
         "file": "math-lower-secondary-irrational-meaning-lesson.json",
         "sha256": "e815a14895bddc68d1535fb1a25e212cf15e8c5cf941b0633ba8d1f03294b685",
         "bytes": 3946
+      },
+      {
+        "file": "math-lower-secondary-line-equations-guide.md",
+        "sha256": "4ec3fcfcd1787e63e225123798b7cdfb6a388320f817f3f2a9420a3b7726fe57",
+        "bytes": 3149
+      },
+      {
+        "file": "math-lower-secondary-line-equations-lesson.json",
+        "sha256": "bb1a74eba17560e62b00b8b58bd39cee5a9e1c237df68473c632537fe25eda8f",
+        "bytes": 3511
       },
       {
         "file": "math-lower-secondary-line-intercepts-guide.md",
@@ -8317,6 +8342,11 @@
         "bytes": 7461
       },
       {
+        "file": "quadratic-features-logic.txt",
+        "sha256": "ecd107083cbabf8087113c1c8d3e82dc297f85ecd66d273e22ec1fb94cb2a5ee",
+        "bytes": 11187
+      },
+      {
         "file": "quadratic-formula-derive.txt",
         "sha256": "d3b37937e45d211ae9e749dbb3b915fb41c8cd712089cedf00abab287d5abe0e",
         "bytes": 25215
@@ -8340,6 +8370,11 @@
         "file": "quadratic-graph-logic.txt",
         "sha256": "dec956b15518a7e370bdd4284f05d53a9a71a2cdf2bd41d57a52dae9475af0c9",
         "bytes": 9816
+      },
+      {
+        "file": "quadratic-graph-models.txt",
+        "sha256": "447e87f02e5fc09d63b98047b1aa93cfae1a9ce20c528988bba5218c1c2cda0f",
+        "bytes": 6742
       },
       {
         "file": "quadratic-models-constraints.txt",
@@ -9903,27 +9938,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2479,
-      "questionAndGradingProjection": 2471,
+      "boundedRegistryAndPublicationRejection": 2489,
+      "questionAndGradingProjection": 2481,
       "highRiskGated": 8,
-      "largestDependencyClosure": 210,
-      "verifiedMs": 67670.586,
-      "verifiedRssBytes": 1012805632
+      "largestDependencyClosure": 211,
+      "verifiedMs": 71914.8893,
+      "verifiedRssBytes": 975310848
     },
-    "checkpoint": "authoring/line-intercepts-crossings.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/line-equations-conditions.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-line-intercepts@1",
+        "unit": "unit:foundation-lower-secondary-line-equations@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-lower-secondary-line-slope@1"],
-        "disciplineCount": 2325,
-        "levelCount": 1084,
+        "prerequisites": [
+          "concept:foundation-lower-secondary-line-intercepts@1"
+        ],
+        "disciplineCount": 2335,
+        "levelCount": 1094,
         "unitCount": 10
       }
     ],
@@ -9934,7 +9971,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-line-intercepts-lesson.json check. Use math-lower-secondary-line-intercepts-guide.md. Last line-intercepts-crossings. Next writing equations for lines.",
+    "resume": "math-lower-secondary-line-equations-lesson.json check. Use math-lower-secondary-line-equations-guide.md. Last line-equations-conditions. Next intersections and common solutions.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9963,13 +10000,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 322023,
-      "bytes": 17499822782,
+      "files": 322607,
+      "bytes": 17513416712,
       "linksSkipped": 3215,
-      "eFree": 2471465873408
+      "eFree": 2471450267648
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during coordinate-reading. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during line-equations. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -9984,11 +10021,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2345,
+    "privateSamples": 2355,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 21105,
-    "privateFeedbackLanguageRenderChecks": 21105,
-    "privateGradingResponseChecks": 29580,
+    "privateQuestionLanguageRenderChecks": 21195,
+    "privateFeedbackLanguageRenderChecks": 21195,
+    "privateGradingResponseChecks": 29730,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10062,26 +10099,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T12:26:36.683Z",
+  "checkedAt": "2026-12-26T12:28:31.066Z",
   "gitCheckpoint": {
-    "commit": "d600edd33b0b60e5dc2a2886292354f7b8bc500a",
-    "stagedNew": 2363,
+    "commit": "a830783b19b3537abc25e64d09feedc9af2bd3f4",
+    "stagedNew": 2373,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2284,
+    "newOriginals": 2294,
     "existingCompletions": 20,
-    "distinctQuestions": 2304,
-    "lessonTranslations": 2548,
+    "distinctQuestions": 2314,
+    "lessonTranslations": 2560,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 345,
-    "distinctTranslatedRecordIds": 22328,
+    "acceptedReceipts": 346,
+    "distinctTranslatedRecordIds": 22424,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2480
+  "combinedAllThreeInternal": 2490
 }

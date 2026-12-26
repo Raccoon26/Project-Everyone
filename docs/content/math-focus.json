@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-line-intercepts@1",
+  "activeUnit": "unit:foundation-lower-secondary-line-equations@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use intercepts to graph a line and track how a translation affects its equation.",
+  "nextObjective": "Determine a line from a point and slope or two points, including exceptional cases.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17884,9 +17884,92 @@
         "recovery"
       ],
       "scopeNote": "Use differences in both coordinates, with consistent order and units."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-line-intercepts@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-line-slope@1",
+      "objective": "learning-objective:foundation-lower-secondary-line-intercepts@1",
+      "concept": "concept:foundation-lower-secondary-line-intercepts@1",
+      "course": "course:foundation-lower-secondary-line-intercepts@1",
+      "draftReceipts": [
+        "00a2051ced9bc1f2c73be5bc225de35645baf2b7729208a3dbdfe8e3cc023967"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-line-intercepts.json",
+      "lesson": "math-lower-secondary-line-intercepts-lesson.json",
+      "guide": "math-lower-secondary-line-intercepts-guide.md",
+      "checkpoint": "authoring/line-intercepts-crossings.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "interceptChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked both axis crossings after horizontal and vertical translations. Compared coincident intercept points, a root outside the sensor interval, triangle lengths and midpoint coordinates and evaluated shift identities on 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the signs of both intercepts, restricted domains, a common origin and the midpoint criterion for two distinct crossings.",
+        "Compared moving the graph with moving an individual point, checked both translations and used lengths for areas."
+      ],
+      "practiceChecks": [
+        "Read two intercepts and their corresponding points.",
+        "Translate a line and check which axis crossing is the image of an old one."
+      ],
+      "coverage": "Axis crossings, constants, and translations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use changes in coordinates to determine new intercepts."
     }
   ],
-  "activeReason": "Identify what a line's constant term tells us and avoid confusing a moved point with a new axis crossing.",
+  "activeReason": "Use earlier slope and intercept work to distinguish missing, redundant, sufficient and contradictory constraints.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18104,9 +18187,10 @@
     "unit:foundation-lower-secondary-proportional-functions@1": "1183c1ce1670cb1b8d74e2ccf3f014a34a2cc76d98331db37b9e34a30e9c6756",
     "unit:foundation-lower-secondary-inverse-functions-model@1": "3fee724497aacc56d98e2180d6011938e563b3309ec35c602b832b0393bb3c78",
     "unit:foundation-lower-secondary-line-slope@1": "1a06968a581c8ce94a2c29cf9a516ada225121347bb7541a6f5412a4df2e5573",
-    "unit:foundation-lower-secondary-line-intercepts@1": "4677fd903489685bef2ed2a464676ab2594df5914dba8a1c7ecd0825e975a99b"
+    "unit:foundation-lower-secondary-line-intercepts@1": "4677fd903489685bef2ed2a464676ab2594df5914dba8a1c7ecd0825e975a99b",
+    "unit:foundation-lower-secondary-line-equations@1": "5b82774f1f9a3f3b89a105a6bf59960976b979510e8fb52fd958ac9ab9d9981c"
   },
-  "pendingAfter": "determining an equation from conditions",
+  "pendingAfter": "simultaneous equations and intersections",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18161,19 +18245,19 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-line-intercepts@1",
+    "unit": "unit:foundation-lower-secondary-line-equations@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-line-slope@1",
-    "objective": "learning-objective:foundation-lower-secondary-line-intercepts@1",
-    "concept": "concept:foundation-lower-secondary-line-intercepts@1",
-    "course": "course:foundation-lower-secondary-line-intercepts@1",
+    "prerequisite": "concept:foundation-lower-secondary-line-intercepts@1",
+    "objective": "learning-objective:foundation-lower-secondary-line-equations@1",
+    "concept": "concept:foundation-lower-secondary-line-equations@1",
+    "course": "course:foundation-lower-secondary-line-equations@1",
     "draftReceipts": [
-      "00a2051ced9bc1f2c73be5bc225de35645baf2b7729208a3dbdfe8e3cc023967"
+      "ae6027ca3a39f8a2823bce58af3c82d4e9423a576fa22ade3cc69e8664f663a3"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -18186,28 +18270,28 @@
       "type": {
         "choice": 3,
         "multiple": 2,
-        "numeric": 2,
-        "proof": 3
+        "numeric": 3,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-line-intercepts.json",
-    "lesson": "math-lower-secondary-line-intercepts-lesson.json",
-    "guide": "math-lower-secondary-line-intercepts-guide.md",
-    "checkpoint": "authoring/line-intercepts-crossings.txt",
+    "sourcePacket": "foundation-lower-secondary-line-equations.json",
+    "lesson": "math-lower-secondary-line-equations-lesson.json",
+    "guide": "math-lower-secondary-line-equations-guide.md",
+    "checkpoint": "authoring/line-equations-conditions.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "interceptChecks": 8001,
+      "lineChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18216,7 +18300,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked both axis crossings after horizontal and vertical translations. Compared coincident intercept points, a root outside the sensor interval, triangle lengths and midpoint coordinates and evaluated shift identities on 8,001 inputs.",
+    "review": "Verified defining points, vertical exceptions, a scaled map, an erroneous table, concurrent constraints and reflections over 8,001 cases. Tested all five guides on a local text fixture in three browsers, 60 size combinations with no page overflow.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

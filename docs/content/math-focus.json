@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-synthesis@1",
+  "activeUnit": "unit:foundation-lower-secondary-equality-meaning@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Model changing quantities, compare expressions and explain when a rule stops applying.",
+  "nextObjective": "Read both sides of an equality, check solutions by substitution and identify the domain of an identity.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14072,9 +14072,91 @@
         "recovery"
       ],
       "scopeNote": "Use only stated constructions. A finite sample alone does not establish a unique pattern."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-synthesis@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-pattern@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-synthesis@1",
+      "concept": "concept:foundation-lower-secondary-algebra-synthesis@1",
+      "course": "course:foundation-lower-secondary-algebra-synthesis@1",
+      "draftReceipts": [
+        "054e63a4ccf831bb2af36385cc374d3c9aac0b8556f2873276e034f1aabfc962"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-synthesis.json",
+      "lesson": "math-lower-secondary-algebra-synthesis-lesson.json",
+      "guide": "math-lower-secondary-algebra-synthesis-guide.md",
+      "checkpoint": "authoring/algebra-synthesis-combined.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 138,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "recheckPairs": 71251,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Replaced two overlapping constructions with a tight error bound and a calendar mean. Checked integer hundredths, both signs, full calendar blocks across all weekday offsets and month lengths, and a signed transfer with both endpoints.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "71,251 independent cases covering measurement errors, calendar offsets, redistribution, substitutions and comparisons.",
+        "Removed two proposals that reused previous digit and gap reasoning. Examined sign conventions, the full range and endpoint feasibility."
+      ],
+      "practiceChecks": [
+        "Explain how the signed difference in box counts changes with bag size.",
+        "Verify paired calendar sums and the total of a complete block."
+      ],
+      "coverage": "Modeling, simplifying, interpreting a signed difference, binding an error and testing assumptions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Full calendar blocks within one month. The measurement bound assumes an exact calculation from the reading."
     }
   ],
-  "activeReason": "Combine substitution, distribution, like terms and modeling before asking when two expressions agree.",
+  "activeReason": "Establish what a solution means before changing an equation or trying to solve it.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14246,56 +14328,58 @@
     "unit:foundation-lower-secondary-algebra-scaling@1": "c24ee0b2e3d598a1b4873318551c815eea601558042ca3cf38c660e63bf2b64c",
     "unit:foundation-lower-secondary-algebra-model@1": "b9a699cae54c62f55bd2a2a28cf3c55850a2b83de67a17f19db27261863e69c9",
     "unit:foundation-lower-secondary-algebra-pattern@1": "1ddbe7a9f9d6619ccfb91068ea1ecc47e23936d767e2b63a8b653924e7d183cd",
-    "unit:foundation-lower-secondary-algebra-synthesis@1": "021348c3acd2aaea89d5c6fd10317b38462dbf1da813f831d2828942b8c4a8f5"
+    "unit:foundation-lower-secondary-algebra-synthesis@1": "021348c3acd2aaea89d5c6fd10317b38462dbf1da813f831d2828942b8c4a8f5",
+    "unit:foundation-lower-secondary-equality-meaning@1": "51a7b6579c2c39f8ff49d73de64d5e714a12c3b5c0f2d57213cec77321d7c548"
   },
-  "pendingAfter": "Distinguish an equation, an identity and a solution.",
+  "pendingAfter": "Explain which operations on both sides preserve exactly the same solutions.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-synthesis@1",
+    "unit": "unit:foundation-lower-secondary-equality-meaning@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-pattern@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-synthesis@1",
-    "concept": "concept:foundation-lower-secondary-algebra-synthesis@1",
-    "course": "course:foundation-lower-secondary-algebra-synthesis@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-synthesis@1",
+    "objective": "learning-objective:foundation-lower-secondary-equality-meaning@1",
+    "concept": "concept:foundation-lower-secondary-equality-meaning@1",
+    "course": "course:foundation-lower-secondary-equality-meaning@1",
     "draftReceipts": [
-      "054e63a4ccf831bb2af36385cc374d3c9aac0b8556f2873276e034f1aabfc962"
+      "37999a75781858bc94793c7a79cda353a727984e443674d20bf2cee9a92ee5fb"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "standard": 5
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
         "numeric": 2,
-        "proof": 4
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-synthesis.json",
-    "lesson": "math-lower-secondary-algebra-synthesis-lesson.json",
-    "guide": "math-lower-secondary-algebra-synthesis-guide.md",
-    "checkpoint": "authoring/algebra-synthesis-combined.txt",
+    "sourcePacket": "foundation-lower-secondary-equality-meaning.json",
+    "lesson": "math-lower-secondary-equality-meaning-lesson.json",
+    "guide": "math-lower-secondary-equality-meaning-guide.md",
+    "checkpoint": "authoring/equality-meaning-solutions.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 138,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "recheckPairs": 71251,
+      "substitutionPairs": 160801,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14304,7 +14388,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Replaced two overlapping constructions with a tight error bound and a calendar mean. Checked integer hundredths, both signs, full calendar blocks across all weekday offsets and month lengths, and a signed transfer with both endpoints.",
+    "review": "Distinguished repeated records from distinct solutions, finite from recurring decimals, identities from checks at a point and undefined expressions from false equalities. Tested 160,801 signed pairs in addition to the symbolic justification.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

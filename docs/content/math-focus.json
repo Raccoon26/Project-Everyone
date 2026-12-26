@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equality-balance@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-inverse@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Decide when an operation on both sides is defined and reversible.",
+  "nextObjective": "Solve a single operation and check the result in the source equation.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14237,9 +14237,91 @@
         "recovery"
       ],
       "scopeNote": "Real inputs except where restricted. Checking a finite sample is not a proof of an identity over the reals."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equality-balance@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equality-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-equality-balance@1",
+      "concept": "concept:foundation-lower-secondary-equality-balance@1",
+      "course": "course:foundation-lower-secondary-equality-balance@1",
+      "draftReceipts": [
+        "188eb91a9e8a089cbdfee827d59aca5fb1b61782c0e17f783ce13c03d21f3d1a"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equality-balance.json",
+      "lesson": "math-lower-secondary-equality-balance-lesson.json",
+      "guide": "math-lower-secondary-equality-balance-guide.md",
+      "checkpoint": "authoring/equality-balance-reversible.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "operationPairs": 279937,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified reversible operations, unequal divisors, rounding, squaring, a positive factor, an irrational counterexample, cross products and information lost by eliminating the middle term. The earlier pattern lesson has a separate private r2 particle correction awaiting intake. No replacement of the earlier edition.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked operation reversibility, including nonzero conditions, irrational factors, loss through squaring, elimination and rounding.",
+        "279,937 cases used to check signs, divisors, equal totals and cross products. Supplemented 13 prior originals separately."
+      ],
+      "practiceChecks": [
+        "Reverse multiplication by a negative factor.",
+        "Compare a signed difference before and after the same addition."
+      ],
+      "coverage": "Which steps preserve equality, which preserve all solutions, and which lose information.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The balance model is for equal arms and actual masses. General algebra includes signed amounts."
     }
   ],
-  "activeReason": "Use equal values to justify preserving the complete solution set, including the restriction on division.",
+  "activeReason": "Use reversibility to select an appropriate inverse and distinguish division roles.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14413,56 +14495,58 @@
     "unit:foundation-lower-secondary-algebra-pattern@1": "1ddbe7a9f9d6619ccfb91068ea1ecc47e23936d767e2b63a8b653924e7d183cd",
     "unit:foundation-lower-secondary-algebra-synthesis@1": "021348c3acd2aaea89d5c6fd10317b38462dbf1da813f831d2828942b8c4a8f5",
     "unit:foundation-lower-secondary-equality-meaning@1": "51a7b6579c2c39f8ff49d73de64d5e714a12c3b5c0f2d57213cec77321d7c548",
-    "unit:foundation-lower-secondary-equality-balance@1": "17158996ceebf0c390f00277f720bcf8871f596fd69570d7961034dbfbb254af"
+    "unit:foundation-lower-secondary-equality-balance@1": "17158996ceebf0c390f00277f720bcf8871f596fd69570d7961034dbfbb254af",
+    "unit:foundation-lower-secondary-equation-inverse@1": "db81a434404976f4b71c401344edcd892a835b5ed7cc90b7bfbcd728a8490c23"
   },
-  "pendingAfter": "Review existing linear equation editions before deriving the inverse operation methods.",
+  "pendingAfter": "Undo successive operations in reverse order.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equality-balance@1",
+    "unit": "unit:foundation-lower-secondary-equation-inverse@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equality-meaning@1",
-    "objective": "learning-objective:foundation-lower-secondary-equality-balance@1",
-    "concept": "concept:foundation-lower-secondary-equality-balance@1",
-    "course": "course:foundation-lower-secondary-equality-balance@1",
+    "prerequisite": "concept:foundation-lower-secondary-equality-balance@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-inverse@1",
+    "concept": "concept:foundation-lower-secondary-equation-inverse@1",
+    "course": "course:foundation-lower-secondary-equation-inverse@1",
     "draftReceipts": [
-      "188eb91a9e8a089cbdfee827d59aca5fb1b61782c0e17f783ce13c03d21f3d1a"
+      "a17b94447492005b2798606cb7a389290eee304e3e52b7054c84378c1ff606aa"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 4,
-        "multiple": 2,
-        "proof": 4
+        "choice": 3,
+        "multiple": 1,
+        "numeric": 3,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equality-balance.json",
-    "lesson": "math-lower-secondary-equality-balance-lesson.json",
-    "guide": "math-lower-secondary-equality-balance-guide.md",
-    "checkpoint": "authoring/equality-balance-reversible.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-inverse.json",
+    "lesson": "math-lower-secondary-equation-inverse-lesson.json",
+    "guide": "math-lower-secondary-equation-inverse-guide.md",
+    "checkpoint": "authoring/equation-inverse-recovery.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 150,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "operationPairs": 279937,
+      "quarterInputs": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14471,7 +14555,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified reversible operations, unequal divisors, rounding, squaring, a positive factor, an irrational counterexample, cross products and information lost by eliminating the middle term. The earlier pattern lesson has a separate private r2 particle correction awaiting intake. No replacement of the earlier edition.",
+    "review": "Checked 8,001 quarter-step inputs. Used a fractional divisor to avoid repeating a previously checked integer quotient. Compared the unknown dividend with the unknown divisor, checked both possible log corrections and distinguished a fee from the signed balance change.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

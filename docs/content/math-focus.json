@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-count@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-models@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use the discriminant to count real roots, separating degree loss and restrictions on admissible values.",
+  "nextObjective": "Build quadratics from areas and counts and check the original geometric or integer constraints.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16557,9 +16557,92 @@
         "recovery"
       ],
       "scopeNote": "Recover and test both roots when the discriminant is nonnegative."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-count@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-formula@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-count@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-count@1",
+      "course": "course:foundation-lower-secondary-quadratic-count@1",
+      "draftReceipts": [
+        "f14c64c8a394ca6f00a2f5cf30e567c756ea913d70fdd518f09ea5e9717c5942"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-count.json",
+      "lesson": "math-lower-secondary-quadratic-count-lesson.json",
+      "guide": "math-lower-secondary-quadratic-count-guide.md",
+      "checkpoint": "authoring/quadratic-count-cases.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "countChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested 8,001 scalings, including the excluded zero case. Separated a linear equation, an identity and a contradiction. Checked all integer endpoints, ordered pairs and negative time roots and clarified the signs in the discriminant.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 8,001 discriminant scalings and verified with factorization and integer enumeration.",
+        "Checked the cases where an equation becomes linear, impossible, or true for all real values, and separately checked domain restrictions."
+      ],
+      "practiceChecks": [
+        "Check when two real roots are both rational.",
+        "Explain how two distinct real roots can both be irrational."
+      ],
+      "coverage": "Discriminant and number of distinct real solutions, degree loss, integer restrictions and time domains.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Counting real roots before applying the conditions of a problem."
     }
   ],
-  "activeReason": "The expression under the square root can now be interpreted before evaluating either branch.",
+  "activeReason": "Real roots alone do not settle the number of distinct feasible outcomes. Work through units, overlapping areas and whole counts.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16761,9 +16844,10 @@
     "unit:foundation-lower-secondary-quadratic-roots@1": "07b4daff913362f9b1584a73c6f547796cd5891f2e86c61666ff3107cb38808d",
     "unit:foundation-lower-secondary-quadratic-complete@1": "798758cb6a982bb076df71b5a89b1b77a129d3d37a9e56356d8c290be4290d2b",
     "unit:foundation-lower-secondary-quadratic-formula@1": "47010c4149c8bf2f5f04e9182cae3843b44cd8ee606f6d9a71b52a7d361f3ac7",
-    "unit:foundation-lower-secondary-quadratic-count@1": "c0838b89c8eabad4458b4c4d354993483d0775822810f7569e5f7b1adf7d354c"
+    "unit:foundation-lower-secondary-quadratic-count@1": "c0838b89c8eabad4458b4c4d354993483d0775822810f7569e5f7b1adf7d354c",
+    "unit:foundation-lower-secondary-quadratic-models@1": "2fe1fc731b41346f3b0c2b4e86494d5d530a6a3bc286d870311f0a46953c7789"
   },
-  "pendingAfter": "Model lengths, areas and whole counts with quadratics and reject infeasible answers.",
+  "pendingAfter": "Compare solution strategies and test claims about roots.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16818,17 +16902,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-count@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-models@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-formula@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-count@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-count@1",
-    "course": "course:foundation-lower-secondary-quadratic-count@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-count@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-models@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-models@1",
+    "course": "course:foundation-lower-secondary-quadratic-models@1",
     "draftReceipts": [
-      "f14c64c8a394ca6f00a2f5cf30e567c756ea913d70fdd518f09ea5e9717c5942"
+      "3704890aa666d04c16686487c052a2aa9e881727c462c4bf4c37ca64d7fca301"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16836,9 +16920,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
         "choice": 2,
@@ -16851,10 +16935,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-count.json",
-    "lesson": "math-lower-secondary-quadratic-count-lesson.json",
-    "guide": "math-lower-secondary-quadratic-count-guide.md",
-    "checkpoint": "authoring/quadratic-count-cases.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-models.json",
+    "lesson": "math-lower-secondary-quadratic-models-lesson.json",
+    "guide": "math-lower-secondary-quadratic-models-guide.md",
+    "checkpoint": "authoring/quadratic-models-constraints.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16864,7 +16948,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "countChecks": 8001,
+      "applicationChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16873,7 +16957,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested 8,001 scalings, including the excluded zero case. Separated a linear equation, an identity and a contradiction. Checked all integer endpoints, ordered pairs and negative time roots and clarified the signs in the discriminant.",
+    "review": "Checked unit conversion, integer counts, the overlap of two paths, the interior perimeter, monthly growth and both possible team allocations. Counted permissible handshakes directly and tested model identities over 8,001 values.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

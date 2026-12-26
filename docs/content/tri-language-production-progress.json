@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1353,
+  "stagedNew": 1404,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2353,
-  "remainingDistinctQuestions": 497647,
-  "distinctTargetPercent": 0.4706,
+  "cumulativeOriginalCandidates": 2404,
+  "remainingDistinctQuestions": 497596,
+  "distinctTargetPercent": 0.4808,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1446,
-  "combinedAllThreeStructural": 1447,
+  "stagedAllThreeInternal": 1497,
+  "combinedAllThreeStructural": 1498,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1353,
+      "newWrittenAndInternallyChecked": 1404,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1454,
-      "combinedStructurallyComplete": 1452
+      "combinedWritten": 1505,
+      "combinedStructurallyComplete": 1503
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1353,
+      "newWrittenAndInternallyChecked": 1404,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1453,
-      "combinedStructurallyComplete": 1448
+      "combinedWritten": 1504,
+      "combinedStructurallyComplete": 1499
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1353,
+      "newWrittenAndInternallyChecked": 1404,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2347,
-      "combinedStructurallyComplete": 2347
+      "combinedWritten": 2398,
+      "combinedStructurallyComplete": 2398
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1268,
-      "cumulative": 1305
+      "stagedNew": 1319,
+      "cumulative": 1356
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 1088,
-      "cumulative": 1204
+      "stagedNew": 1139,
+      "cumulative": 1255
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 457,
-      "cumulative": 1043
+      "stagedNew": 469,
+      "cumulative": 1055
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 175,
-      "cumulative": 268
+      "stagedNew": 180,
+      "cumulative": 273
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 331,
-      "cumulative": 475
+      "stagedNew": 348,
+      "cumulative": 492
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 386,
-      "cumulative": 526
+      "stagedNew": 403,
+      "cumulative": 543
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 42098688,
-    "activePayloadBytes": 34961360,
-    "newPayloadBytes": 33908250,
+    "bytes": 43548672,
+    "activePayloadBytes": 36282511,
+    "newPayloadBytes": 35229401,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2850,6 +2850,26 @@
         "bytes": 9750
       },
       {
+        "file": "cost-plans-logic.txt",
+        "sha256": "d1e61e18190851a908d25bc81f3d332b5fd58c20a9bf69c6d275d1604375bdc1",
+        "bytes": 11539
+      },
+      {
+        "file": "cost-plans-models.txt",
+        "sha256": "d346244b2a303f162d2ddc870c1835071f3f87b266ff83a871cc71d55bec252b",
+        "bytes": 10030
+      },
+      {
+        "file": "cost-plans-tickets.txt",
+        "sha256": "061578f5833688c0f01c21ce11c9f4325127792b03fb9bfe028af935dd48e011",
+        "bytes": 35576
+      },
+      {
+        "file": "cost-plans-uses.txt",
+        "sha256": "ce1d20a9e07c4e2ca236754fe801057a8f188040725858d472738c3204368bb0",
+        "bytes": 10866
+      },
+      {
         "file": "cube-nets-faces.txt",
         "sha256": "550f37b409306cb63775ce0f4bcd3e7ef0c0c84ba889d57643a0cd4bbe0da9ab",
         "bytes": 20014
@@ -3075,6 +3095,31 @@
         "bytes": 12001
       },
       {
+        "file": "estimate-bounds-limits-revised.txt",
+        "sha256": "7fda43fc1dcd0d6b23b13e39fe9630c8dda9e73994b257061f976e36d294a015",
+        "bytes": 31833
+      },
+      {
+        "file": "estimate-bounds-limits.txt",
+        "sha256": "ca1e9b8de1ca230ab39496470391fe7d43e593e5713825f9b67584c8d0f77496",
+        "bytes": 31814
+      },
+      {
+        "file": "estimate-bounds-logic.txt",
+        "sha256": "a24409b016f937b7e4a8e950ca3cd6ae0d7b423613b2b00216572b6d66a5f064",
+        "bytes": 10019
+      },
+      {
+        "file": "estimate-bounds-models.txt",
+        "sha256": "3385cc26f7d4baab8e58343312786bf3e8a3c71bd52f541eb395621bb943a525",
+        "bytes": 9475
+      },
+      {
+        "file": "estimate-bounds-uses.txt",
+        "sha256": "4de7d50e88b4d5ed9fc2b6cb1355caaf791e2dde0de1daef79e763fff7d4232a",
+        "bytes": 9782
+      },
+      {
         "file": "factors-pairs.txt",
         "sha256": "99f0646fb20987c310eb64d60a2e0ff9c6d0745dc7d31db9f7e12708d9873b65",
         "bytes": 7997
@@ -3250,6 +3295,11 @@
         "bytes": 9903
       },
       {
+        "file": "foundation-primary-cost-plans.json",
+        "sha256": "3bb79e51ee4a34fc498b4fc7139505ef76bb31aa65ccf7b676c79c336555e1a3",
+        "bytes": 9645
+      },
+      {
         "file": "foundation-primary-cube-nets.json",
         "sha256": "d4c00821e991ced396bd993f0d23b3284b0ed00df3753d6f344b295a88cf29c9",
         "bytes": 10151
@@ -3313,6 +3363,11 @@
         "file": "foundation-primary-equal-outcomes.json",
         "sha256": "f8ee50af97d76737444a767d5436356707a189455c66b75c6019f024c9aec21c",
         "bytes": 9706
+      },
+      {
+        "file": "foundation-primary-estimate-bounds.json",
+        "sha256": "9efe311d33c8e6c578a44e873d363f09499c5f778e5400a32e89a0f650619162",
+        "bytes": 9795
       },
       {
         "file": "foundation-primary-factors.json",
@@ -3520,6 +3575,11 @@
         "bytes": 10757
       },
       {
+        "file": "foundation-primary-rate-stories.json",
+        "sha256": "5c2626504bdd63fbdd0171c25932ce67d0aead7d6e1476743dd4327cfee7d484",
+        "bytes": 9605
+      },
+      {
         "file": "foundation-primary-ratio-equivalent.json",
         "sha256": "bcee7e12285e457b41196ef51f971bfb389742d3f3ad518396564a9a5a402369",
         "bytes": 10004
@@ -3563,6 +3623,11 @@
         "file": "foundation-primary-split-products.json",
         "sha256": "b113b375db7d46aa3fb800b287af90253939d27da81a1ff7af22241a1d7ef5bb",
         "bytes": 9756
+      },
+      {
+        "file": "foundation-primary-story-model.json",
+        "sha256": "82bcd013f942496e2f41ccb9e23fd9dc9e922e850bfeed62e874e6e2d62fc1fa",
+        "bytes": 9543
       },
       {
         "file": "foundation-primary-strip-chart.json",
@@ -3615,6 +3680,11 @@
         "bytes": 9518
       },
       {
+        "file": "foundation-primary-work-back.json",
+        "sha256": "7fdb62a09b5ad6c91b6c8b068b25ce75bf99037817cf536816349fd395c3cbe1",
+        "bytes": 9639
+      },
+      {
         "file": "foundation-primary-written-division.json",
         "sha256": "b5c9847dd5c65c191f7344e3103f3cd4a4fb9611fb4880e8dcfcd14aaf1b6bc9",
         "bytes": 10321
@@ -3663,6 +3733,21 @@
         "file": "grid-area-uses.txt",
         "sha256": "5c4a7f39eff570b1ff25cd9b856ec962b77cca9d232496b85931360792ec2f03",
         "bytes": 9589
+      },
+      {
+        "file": "growing-patterns-logic.txt",
+        "sha256": "cc15ecf4118ac63921f8ddc253ac041974e184b5f45175f04f1d8a3ff1216a72",
+        "bytes": 10989
+      },
+      {
+        "file": "growing-patterns-models.txt",
+        "sha256": "ff90cff66fa0a259dcd6f57254a66656d1e4ba18ba0050a646086249befccecc",
+        "bytes": 10093
+      },
+      {
+        "file": "growing-patterns-uses.txt",
+        "sha256": "331d1f3c358824b5733c87c249efe2f4e3f4d1cd3869301734589072837cb23e",
+        "bytes": 11222
       },
       {
         "file": "guide-equivalent-revised.md",
@@ -4170,6 +4255,16 @@
         "bytes": 4042
       },
       {
+        "file": "math-primary-cost-plans-guide.md",
+        "sha256": "648055808dd43e7dfcda3609971c2f34f9900128f21dcd67714e1aa68880f0ff",
+        "bytes": 2392
+      },
+      {
+        "file": "math-primary-cost-plans-lesson.json",
+        "sha256": "32bd934728f05d0aa9eec0d1c120b2f2564fc4a6e94a513773fba1537895156a",
+        "bytes": 3435
+      },
+      {
         "file": "math-primary-cube-nets-guide.md",
         "sha256": "42dc62d8b8075d867e2759cdc7693d763a68ebdba9a60a854e971e0faea3dfb0",
         "bytes": 3197
@@ -4298,6 +4393,16 @@
         "file": "math-primary-equal-outcomes-lesson.json",
         "sha256": "1f30bbd7fcff075d5a2cc6191c160b5504a069af3bd21a8fa558a0ba139ac1b6",
         "bytes": 3433
+      },
+      {
+        "file": "math-primary-estimate-bounds-guide.md",
+        "sha256": "daffe3bb5da28f5566118d29719e7b348ffc62a0feef45092edf3682e4b334d9",
+        "bytes": 2282
+      },
+      {
+        "file": "math-primary-estimate-bounds-lesson.json",
+        "sha256": "bb75c1ef95a0f53ceeaed8f83aeb5c38cbb1118f5f7d32bc2a34c831799e66c2",
+        "bytes": 3677
       },
       {
         "file": "math-primary-factors-guide.md",
@@ -4710,6 +4815,16 @@
         "bytes": 5438
       },
       {
+        "file": "math-primary-rate-stories-guide.md",
+        "sha256": "244d60dd43b1b1a5586f1f45579f305546e9e933924ba538fcbc81bdabfd81ea",
+        "bytes": 2341
+      },
+      {
+        "file": "math-primary-rate-stories-lesson.json",
+        "sha256": "823d4a4a8361a10ac6d2d4d64d2120332410f050a5c14b7f5bcef19551588d8e",
+        "bytes": 3488
+      },
+      {
         "file": "math-primary-ratio-equivalent-guide.md",
         "sha256": "bdd538d6fb3cb784e3fc2043efbdc8c7c0760671b5239533cfd2bb72c55af2cc",
         "bytes": 3637
@@ -4798,6 +4913,16 @@
         "file": "math-primary-split-products-lesson.json",
         "sha256": "57fcc0e4f790234a05c84115287600d52e502839848d89769844460819c173bc",
         "bytes": 3309
+      },
+      {
+        "file": "math-primary-story-model-guide.md",
+        "sha256": "6ef8333700eebaf0bedc65f063b059228ec0a559716b64afc1a1946e04413e18",
+        "bytes": 2377
+      },
+      {
+        "file": "math-primary-story-model-lesson.json",
+        "sha256": "b57fa40a2dc82c8a5ba038bd53f0cb0dd38810e8691e595ac0fd433ef4e37d8e",
+        "bytes": 3280
       },
       {
         "file": "math-primary-strip-chart-guide.md",
@@ -4903,6 +5028,16 @@
         "file": "math-primary-volume-units-lesson.json",
         "sha256": "3c34397f1b946fab5402c63a4759bb96223040c2cb2a7717860f20c5d68687ab",
         "bytes": 3285
+      },
+      {
+        "file": "math-primary-work-back-guide.md",
+        "sha256": "62f08683953fd0fae0de5ca04e96fe07228d4f94829b459c39532b060f1c0391",
+        "bytes": 2415
+      },
+      {
+        "file": "math-primary-work-back-lesson.json",
+        "sha256": "b177de06848f07ebb78ed4c09069edafbef58da7f54d89a3e8ec1569e692b3dd",
+        "bytes": 3466
       },
       {
         "file": "math-primary-written-division-guide.md",
@@ -5760,6 +5895,31 @@
         "bytes": 11637
       },
       {
+        "file": "rate-stories-intervals-units.txt",
+        "sha256": "cc9785c3d7902602a3664735cd4ac3682da5beb3417787fbb5ef49919ac56568",
+        "bytes": 35362
+      },
+      {
+        "file": "rate-stories-intervals.txt",
+        "sha256": "fc1264b257dcced2f16983c37f0c25afabe37e2646b6e2be929a894c9d02506e",
+        "bytes": 35380
+      },
+      {
+        "file": "rate-stories-logic.txt",
+        "sha256": "3374e6eeb7c1fb206041dc2436fdd2795470285b95bd11435beb562215291c0d",
+        "bytes": 11653
+      },
+      {
+        "file": "rate-stories-models.txt",
+        "sha256": "a69660e36d5bdc26474e3b710bc5c0e36692c8504f557277a869b317a02d0000",
+        "bytes": 9570
+      },
+      {
+        "file": "rate-stories-uses.txt",
+        "sha256": "074103e4e60f45df0623aa6d823ddf75c64c5191b1bf8547bc32a03d0b52e317",
+        "bytes": 10379
+      },
+      {
         "file": "ratio-equivalent-logic.txt",
         "sha256": "7431df3d21f00190fe28e77e3c7afdac35d764b6d75964d5a58b8d68d044b529",
         "bytes": 10597
@@ -6000,6 +6160,11 @@
         "bytes": 13080
       },
       {
+        "file": "story-model-models-and-claims.txt",
+        "sha256": "aca79acc1ec1b2403afc139226c18e26fb84ef999df5e3d54fdb7077ac2cab97",
+        "bytes": 37513
+      },
+      {
         "file": "story-model-models.txt",
         "sha256": "e39724e0274345897f3484c55c37dd619de63fd4fa8e94ab1837add0c3874140",
         "bytes": 9362
@@ -6228,30 +6393,50 @@
         "file": "volume-units-uses.txt",
         "sha256": "851f5b2b8dbaaa7106a07f2c06bd6b7e984fb927312e335f93d955fc86c9c4e1",
         "bytes": 8511
+      },
+      {
+        "file": "work-back-inverse.txt",
+        "sha256": "22faedacc975a55693007ef7f66dfd536dfb44470088244023a4a9e2401051a9",
+        "bytes": 31852
+      },
+      {
+        "file": "work-back-logic.txt",
+        "sha256": "eef05ad089bf563167c8feae946d5ae02bef396ca6d6c45eb1ac6c74833888eb",
+        "bytes": 10864
+      },
+      {
+        "file": "work-back-models.txt",
+        "sha256": "bf64568123b76359cbcea1d51ac25658b506e6f9be6c1018dba94bee2416e363",
+        "bytes": 9125
+      },
+      {
+        "file": "work-back-uses.txt",
+        "sha256": "d785d54e71ad3fa40c2283835098f14b74146b72e7e8b6ea4100420f82feb3a1",
+        "bytes": 10039
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1446,
-      "questionAndGradingProjection": 1438,
+      "boundedRegistryAndPublicationRejection": 1497,
+      "questionAndGradingProjection": 1489,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 52738.36,
-      "verifiedRssBytes": 567996416
+      "verifiedMs": 64770.1416,
+      "verifiedRssBytes": 547237888
     },
-    "checkpoint": "authoring/pair-lists-roles.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/cost-plans-tickets.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-pair-lists@1",
+        "unit": "unit:foundation-primary-cost-plans@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-trial-frequency@1"],
-        "disciplineCount": 1305,
-        "levelCount": 1204,
+        "prerequisites": ["concept:foundation-primary-rate-stories@1"],
+        "disciplineCount": 1356,
+        "levelCount": 1255,
         "unitCount": 10
       }
     ],
@@ -6261,7 +6446,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-pair-lists-lesson.json check. Use math-primary-pair-lists-guide.md. Last pair-lists-roles. Next story models."
+    "resume": "math-primary-cost-plans-lesson.json check. Use math-primary-cost-plans-guide.md. Last cost-plans-tickets. Next growing-patterns, describing relationships by position."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -6281,13 +6466,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 309701,
-      "bytes": 17215855201,
+      "files": 310696,
+      "bytes": 17238187526,
       "linksSkipped": 3215,
-      "eFree": 2471792762880
+      "eFree": 2471766441984
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during chance-words. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during cost-plans. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -6302,11 +6487,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1311,
+    "privateSamples": 1362,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 11799,
-    "privateFeedbackLanguageRenderChecks": 11799,
-    "privateGradingResponseChecks": 16005,
+    "privateQuestionLanguageRenderChecks": 12258,
+    "privateFeedbackLanguageRenderChecks": 12258,
+    "privateGradingResponseChecks": 16527,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -6349,24 +6534,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T19:10:30.416Z",
+  "checkedAt": "2026-12-25T19:28:22.795Z",
   "gitCheckpoint": {
-    "commit": "e4db54b317eabed51593aaaf22536fd19da9dafe",
-    "stagedNew": 1343,
+    "commit": "8cdd87d8577b3f83d8a4fe6179fa7aa104a32759",
+    "stagedNew": 1394,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1264,
+    "newOriginals": 1315,
     "existingCompletions": 20,
-    "distinctQuestions": 1284,
-    "lessonTranslations": 1324,
+    "distinctQuestions": 1335,
+    "lessonTranslations": 1384,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 243,
-    "distinctTranslatedRecordIds": 12300,
+    "acceptedReceipts": 248,
+    "distinctTranslatedRecordIds": 12802,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

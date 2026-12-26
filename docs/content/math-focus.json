@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-real@1",
+  "activeUnit": "unit:foundation-lower-secondary-function-comparison@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Model changing areas and distances and verify which solutions make sense.",
+  "nextObjective": "Compare linear, quadratic and reciprocal models using suitable observations.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18714,9 +18714,92 @@
         "recovery"
       ],
       "scopeNote": "Use zeros, signs and domains to justify the number of common points."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-real@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-meeting@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-real@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-real@1",
+      "course": "course:foundation-lower-secondary-quadratic-real@1",
+      "draftReceipts": [
+        "90c94f8648e1476311de190e4cfb5694fd3d8eb556ed88a7718c98d4d861aeb9"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-real.json",
+      "lesson": "math-lower-secondary-quadratic-real-lesson.json",
+      "guide": "math-lower-secondary-quadratic-real-guide.md",
+      "checkpoint": "authoring/quadratic-real-dimensions.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "domainChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked domain boundaries, elapsed time and discrete prices. Aligned the explicit distance unit in the English cart model before intake. Recalculated the visible area over 8,001 inputs and tested the grid against the distance travelled.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked a physical stopping time against the longer algebraic domain and distinguished elapsed distance from position.",
+        "Recomputed discrete profit and spacing constraints, unit changes and the cancellation of squared radii for a rim."
+      ],
+      "practiceChecks": [
+        "Interpret a distance graph for a point that turns at a marker.",
+        "Distinguish total distance traveled from final distance to the marker."
+      ],
+      "coverage": "Areas, distances and feasible domains.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Identify which predictions have a physical meaning and compare discrete choices."
     }
   ],
-  "activeReason": "Use a quadratic only over its physical interval, check the units and test whether the squared term cancels.",
+  "activeReason": "Use actual input spacing, measurement precision and the domain before accepting a proposed rule.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18944,9 +19027,10 @@
     "unit:foundation-lower-secondary-quadratic-range@1": "1cb32fb36c16f25ffbebdcff16e994aa94f91c45e32822f08f3b8d5cba489281",
     "unit:foundation-lower-secondary-quadratic-points@1": "b4ea2d7a991c7294eb267feb1992fd501116cf9ac9fa1631e1c203c3cffba511",
     "unit:foundation-lower-secondary-quadratic-meeting@1": "d9a39e5bf1c41a3ca3471a55bfc34ebf71b85deda483ddee76a7380b330cda72",
-    "unit:foundation-lower-secondary-quadratic-real@1": "9bb5273b6e6066997efb7f132c0d25ab1a57f77efdc5c27c9f1eeacf820bee50"
+    "unit:foundation-lower-secondary-quadratic-real@1": "9bb5273b6e6066997efb7f132c0d25ab1a57f77efdc5c27c9f1eeacf820bee50",
+    "unit:foundation-lower-secondary-function-comparison@1": "7ab000014486fc136a5ceea40a3a9a1e473e053f8d433e8dc48ff854b899374b"
   },
-  "pendingAfter": "comparison of linear, inverse and quadratic relationships",
+  "pendingAfter": "incidence and spatial position of lines",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19001,53 +19085,53 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-real@1",
+    "unit": "unit:foundation-lower-secondary-function-comparison@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-meeting@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-real@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-real@1",
-    "course": "course:foundation-lower-secondary-quadratic-real@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-real@1",
+    "objective": "learning-objective:foundation-lower-secondary-function-comparison@1",
+    "concept": "concept:foundation-lower-secondary-function-comparison@1",
+    "course": "course:foundation-lower-secondary-function-comparison@1",
     "draftReceipts": [
-      "90c94f8648e1476311de190e4cfb5694fd3d8eb556ed88a7718c98d4d861aeb9"
+      "e7ee8e2f89967fcd64f0f166ad4b1cf60459f94c2152fb07c73ff9f42f46c0c3"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 4
+        "standard": 3
       },
       "type": {
         "choice": 3,
         "multiple": 2,
-        "numeric": 3,
-        "proof": 2
+        "numeric": 2,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-real.json",
-    "lesson": "math-lower-secondary-quadratic-real-lesson.json",
-    "guide": "math-lower-secondary-quadratic-real-guide.md",
-    "checkpoint": "authoring/quadratic-real-dimensions.txt",
+    "sourcePacket": "foundation-lower-secondary-function-comparison.json",
+    "lesson": "math-lower-secondary-function-comparison-lesson.json",
+    "guide": "math-lower-secondary-function-comparison-guide.md",
+    "checkpoint": "authoring/function-comparison-observations.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 150,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "domainChecks": 8001,
+      "comparisonChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19056,7 +19140,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked domain boundaries, elapsed time and discrete prices. Aligned the explicit distance unit in the English cart model before intake. Recalculated the visible area over 8,001 inputs and tested the grid against the distance travelled.",
+    "review": "Checked unequal steps, rounding boundaries, changing length units and non-unique models over 8,001 inputs. Matched both rules by input (1,3,2) across languages despite different numeral order. Ran 60 guide layout trials across five units with zero document overflow and external requests.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

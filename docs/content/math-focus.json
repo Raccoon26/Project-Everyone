@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-function-rule@1",
+  "activeUnit": "unit:foundation-lower-secondary-function-domain@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Determine whether each allowed input has a unique output and distinguish incomplete data from a nonfunctional relation.",
+  "nextObjective": "Determine allowed inputs and attained outputs, keeping restrictions from the original expression.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17220,9 +17220,92 @@
         "recovery"
       ],
       "scopeNote": "Inequality applications including strict bounds and a change of price at a threshold."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-function-rule@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-inequality-models@1",
+      "objective": "learning-objective:foundation-lower-secondary-function-rule@1",
+      "concept": "concept:foundation-lower-secondary-function-rule@1",
+      "course": "course:foundation-lower-secondary-function-rule@1",
+      "draftReceipts": [
+        "bc7f55275b7c72d8dfa864f1231e680fc7bdb26c6ab0ad5f77f3d0ad2a14172e"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-function-rule.json",
+      "lesson": "math-lower-secondary-function-rule-lesson.json",
+      "guide": "math-lower-secondary-function-rule-guide.md",
+      "checkpoint": "authoring/function-rule-assignments.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "ruleChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested all permitted input assignments, ties, conflicting rows, missing rows and reversed associations. Separated repeated observations from multiple outputs and verified rules over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked repeated assignments, conflicting outputs, missing values and a tie-breaking rule.",
+        "Distinguished ambiguity between possible rules from a single rule with two outputs. Enumerated assignments and checked reversed relations."
+      ],
+      "practiceChecks": [
+        "Read repeated observations of one input as a single assignment.",
+        "Change just one output and test for a conflict."
+      ],
+      "coverage": "Unique outputs, repeated rows and missing cases, and the role of the input.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Testing whether an assignment defines a function."
     }
   ],
-  "activeReason": "A condition can allow many values. To define a function, the rule must determine exactly one output for every permissible input.",
+  "activeReason": "The definition of a function makes it essential to specify which inputs are allowed and which outputs actually occur.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -17432,9 +17515,10 @@
     "unit:foundation-lower-secondary-inequality-linear@1": "750c36e7af99710b067f4d1166724b38a00eef1eff4f4fb16e866ceaec55894a",
     "unit:foundation-lower-secondary-inequality-compound@1": "9bc27077db6e71d67c7c02e107c32786763538057486d37ecc3e204eb7f3901e",
     "unit:foundation-lower-secondary-inequality-models@1": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f",
-    "unit:foundation-lower-secondary-function-rule@1": "d5433c0abad82a78c1410ee3171b41173bb435cc44fb823603a580123a7c75be"
+    "unit:foundation-lower-secondary-function-rule@1": "d5433c0abad82a78c1410ee3171b41173bb435cc44fb823603a580123a7c75be",
+    "unit:foundation-lower-secondary-function-domain@1": "5e736befe57b31b4ba334de1ebaf9229ab076f5ccb4f6673103dbca886c48899"
   },
-  "pendingAfter": "Find the domain and possible outputs, respecting units and excluded inputs.",
+  "pendingAfter": "Evaluate a function and reason backwards from an output.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -17489,17 +17573,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-function-rule@1",
+    "unit": "unit:foundation-lower-secondary-function-domain@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-inequality-models@1",
-    "objective": "learning-objective:foundation-lower-secondary-function-rule@1",
-    "concept": "concept:foundation-lower-secondary-function-rule@1",
-    "course": "course:foundation-lower-secondary-function-rule@1",
+    "prerequisite": "concept:foundation-lower-secondary-function-rule@1",
+    "objective": "learning-objective:foundation-lower-secondary-function-domain@1",
+    "concept": "concept:foundation-lower-secondary-function-domain@1",
+    "course": "course:foundation-lower-secondary-function-domain@1",
     "draftReceipts": [
-      "bc7f55275b7c72d8dfa864f1231e680fc7bdb26c6ab0ad5f77f3d0ad2a14172e"
+      "3f96a1f40e96570208586f8c38740395a07e9d35a669f9859d3125fa8aa7a87a"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -17522,10 +17606,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-function-rule.json",
-    "lesson": "math-lower-secondary-function-rule-lesson.json",
-    "guide": "math-lower-secondary-function-rule-guide.md",
-    "checkpoint": "authoring/function-rule-assignments.txt",
+    "sourcePacket": "foundation-lower-secondary-function-domain.json",
+    "lesson": "math-lower-secondary-function-domain-lesson.json",
+    "guide": "math-lower-secondary-function-domain-guide.md",
+    "checkpoint": "authoring/function-domain-range.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -17535,7 +17619,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "ruleChecks": 8001,
+      "domainChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17544,7 +17628,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested all permitted input assignments, ties, conflicting rows, missing rows and reversed associations. Separated repeated observations from multiple outputs and verified rules over 8,001 inputs.",
+    "review": "Compared original denominators, both radical constraints, attainable lengths and each end of the recording window. Enumerated block masses, whole-card counts, fees and possible outputs. Tested 8,001 inputs with exact fractions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

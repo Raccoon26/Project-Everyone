@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-line@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-order@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Locate signed fractions and decimals by using a common origin, direction and scale. Explain reflected points and the difference between ticks and intervals.",
+  "nextObjective": "Order signed rational numbers, distinguish ties from strict inequalities, and reason about boundary values and reference levels.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11319,9 +11319,92 @@
         "recovery"
       ],
       "scopeNote": "Exact integer pairs, no assumption of general fraction arithmetic."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-line@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-equivalence@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-line@1",
+      "concept": "concept:foundation-lower-secondary-rational-line@1",
+      "course": "course:foundation-lower-secondary-rational-line@1",
+      "draftReceipts": [
+        "feea1d74273d4f986a55d07eb24fc1b32579acd5c31259bc3f3ca8a74498c15f"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-line.json",
+      "lesson": "math-lower-secondary-rational-line-lesson.json",
+      "guide": "math-lower-secondary-rational-line-guide.md",
+      "checkpoint": "authoring/rational-line-ticks.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "scaleChecks": 16800,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked scaled positions on 16,800 combinations and counted coincidences independently by integer products. Verified both sides of a displaced point, origin between ticks, vertical readings and a finer grid missing a quarter-step offset.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Translated visible spans into interval counts and reconstructed the unmarked origin between opposite eighths. Rechecked 16,800 positions after subdivision.",
+        "Checked intersections independently on two integer grids. Read vertical coordinates and distinguished a finer interval from an aligned scale."
+      ],
+      "practiceChecks": [
+        "Read symmetric marks spaced a third of a unit apart.",
+        "Confirm an interval length from a two-unit span."
+      ],
+      "coverage": "Negative positions, changes of origin, reflection, unit size, displaced distances and coincident marks.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use equivalent representations and counts of intervals, ahead of general fraction arithmetic."
     }
   ],
-  "activeReason": "Equivalent forms let a learner count in a chosen subdivision. Locate values before comparing them.",
+  "activeReason": "An exact location gives order, including negative fractions where absolute distance alone can mislead.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11460,21 +11543,22 @@
     "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816",
     "unit:foundation-lower-secondary-rational-meaning@1": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2",
     "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860",
-    "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87"
+    "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87",
+    "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad"
   },
-  "pendingAfter": "Order signed rational numbers, including equivalent forms.",
+  "pendingAfter": "Find and justify intermediate rational values even between adjacent ticks.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-line@1",
+    "unit": "unit:foundation-lower-secondary-rational-order@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-equivalence@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-line@1",
-    "concept": "concept:foundation-lower-secondary-rational-line@1",
-    "course": "course:foundation-lower-secondary-rational-line@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-line@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-order@1",
+    "concept": "concept:foundation-lower-secondary-rational-order@1",
+    "course": "course:foundation-lower-secondary-rational-order@1",
     "draftReceipts": [
-      "feea1d74273d4f986a55d07eb24fc1b32579acd5c31259bc3f3ca8a74498c15f"
+      "1fa9a4098e9c7626c6a570969a74062ebca1fe8b0ed699f948523a7e3198a0fd"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -11482,14 +11566,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 6
+        "standard": 3
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -11497,10 +11581,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-line.json",
-    "lesson": "math-lower-secondary-rational-line-lesson.json",
-    "guide": "math-lower-secondary-rational-line-guide.md",
-    "checkpoint": "authoring/rational-line-ticks.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-order.json",
+    "lesson": "math-lower-secondary-rational-order-lesson.json",
+    "guide": "math-lower-secondary-rational-order-guide.md",
+    "checkpoint": "authoring/rational-order-compare.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -11508,9 +11592,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "scaleChecks": 16800,
+      "orderChecks": 990,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11519,7 +11603,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked scaled positions on 16,800 combinations and counted coincidences independently by integer products. Verified both sides of a displaced point, origin between ticks, vertical readings and a finer grid missing a quarter-step offset.",
+    "review": "Checked strict versus inclusive boundaries, ties, exact thousandths before rounding, both flag reference levels and all coprime numerator candidates. Verified the two admissible sign assignments for 495 magnitude sets. Clarified signed rather than absolute time differences.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

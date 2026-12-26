@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-angles@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-parallels@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use a straight angle and the interior of an angle to reason about vertical angles and bisectors.",
+  "nextObjective": "Derive angle relationships at a transversal and use converses to justify parallelism.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18970,9 +18970,102 @@
         "recovery"
       ],
       "scopeNote": "Explain why an apparent crossing does not settle incidence in space."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-angles@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-incidence@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-incidence@1",
+        "concept:foundation-primary-angle-meaning@1",
+        "concept:foundation-primary-angle-measure@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-incidence@1",
+        "concept:foundation-primary-angle-meaning@1",
+        "concept:foundation-primary-angle-measure@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-angles@1",
+      "concept": "concept:foundation-lower-secondary-geometry-angles@1",
+      "course": "course:foundation-lower-secondary-geometry-angles@1",
+      "draftReceipts": [
+        "2277e5bbcae8b8d59c671bf9693e1bbc112930b1d58cd828a92e5ba49d01ac60"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-angles.json",
+      "lesson": "math-lower-secondary-geometry-angles-lesson.json",
+      "guide": "math-lower-secondary-geometry-angles-guide.md",
+      "checkpoint": "authoring/geometry-angles-interior-proof.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "angleChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested angle sums and equalities at 8,001 settings. Replaced a repeated proof with an interior-ray counterexample and checked a converse with and without an opposite pair.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked angles made by rotating a ray and tested both the direction and the interior condition of a bisector.",
+        "Replaced a repeated subtraction argument with a counterexample using a southwest ray. Preserved the proof and its counterexample in a shorter English marking criterion."
+      ],
+      "practiceChecks": [
+        "Read a right angle split by a bisector without counting an extra ray as a boundary.",
+        "Prove that extending the bisector through the vertex also bisects the opposite angle."
+      ],
+      "coverage": "Vertical angles, interior bisectors and converses.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use equal angles together with the position of rays to prove or disprove a claim."
     }
   ],
-  "activeReason": "Build on rays, orientation and measurement. Distinguish equality of angles from the conditions needed for bisection.",
+  "activeReason": "Distinguish where the rays lie from the equality that follows under parallelism. Treat rounding as a source of uncertainty.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19203,9 +19296,10 @@
     "unit:foundation-lower-secondary-quadratic-real@1": "9bb5273b6e6066997efb7f132c0d25ab1a57f77efdc5c27c9f1eeacf820bee50",
     "unit:foundation-lower-secondary-function-comparison@1": "7ab000014486fc136a5ceea40a3a9a1e473e053f8d433e8dc48ff854b899374b",
     "unit:foundation-lower-secondary-geometry-incidence@1": "af394d043a0509eef0a2d43cd2be52e20500ddfad8ce7aed6ba801a85454ad5a",
-    "unit:foundation-lower-secondary-geometry-angles@1": "b99d79a60e2308bd5568b66bf7625f1e1f1b634a572f44a653ee639e621d1d2b"
+    "unit:foundation-lower-secondary-geometry-angles@1": "b99d79a60e2308bd5568b66bf7625f1e1f1b634a572f44a653ee639e621d1d2b",
+    "unit:foundation-lower-secondary-geometry-parallels@1": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637"
   },
-  "pendingAfter": "parallel lines and transversals",
+  "pendingAfter": "triangle angles and exterior angles",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19260,27 +19354,25 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-angles@1",
+    "unit": "unit:foundation-lower-secondary-geometry-parallels@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-incidence@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-angles@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-incidence@1",
-      "concept:foundation-primary-angle-meaning@1",
-      "concept:foundation-primary-angle-measure@1"
+      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-primary-perpendicular-parallel@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-incidence@1",
-      "concept:foundation-primary-angle-meaning@1",
-      "concept:foundation-primary-angle-measure@1"
+      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-primary-perpendicular-parallel@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-angles@1",
-    "concept": "concept:foundation-lower-secondary-geometry-angles@1",
-    "course": "course:foundation-lower-secondary-geometry-angles@1",
+    "objective": "learning-objective:foundation-lower-secondary-geometry-parallels@1",
+    "concept": "concept:foundation-lower-secondary-geometry-parallels@1",
+    "course": "course:foundation-lower-secondary-geometry-parallels@1",
     "draftReceipts": [
-      "2277e5bbcae8b8d59c671bf9693e1bbc112930b1d58cd828a92e5ba49d01ac60"
+      "cca06d8ca9e970838ace4944e9a438b8d7d244f31fdab45b0e175847b59b2957"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -19289,8 +19381,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 2,
-        "standard": 3
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
         "choice": 2,
@@ -19303,10 +19395,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-angles.json",
-    "lesson": "math-lower-secondary-geometry-angles-lesson.json",
-    "guide": "math-lower-secondary-geometry-angles-guide.md",
-    "checkpoint": "authoring/geometry-angles-interior-proof.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-parallels.json",
+    "lesson": "math-lower-secondary-geometry-parallels-lesson.json",
+    "guide": "math-lower-secondary-geometry-parallels-guide.md",
+    "checkpoint": "authoring/geometry-parallels-transversal.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -19316,7 +19408,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "angleChecks": 8001,
+      "transversalChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19325,7 +19417,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested angle sums and equalities at 8,001 settings. Replaced a repeated proof with an interior-ray counterexample and checked a converse with and without an opposite pair.",
+    "review": "Tested all 32,041 ordered pairs of integral angles between 1 and 179 degrees and 8,001 bisector cases. Checked the converse and a rounded-reading counterexample.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

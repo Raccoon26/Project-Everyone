@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2503,
+  "stagedNew": 2513,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3503,
-  "remainingDistinctQuestions": 496497,
-  "distinctTargetPercent": 0.7006,
+  "cumulativeOriginalCandidates": 3513,
+  "remainingDistinctQuestions": 496487,
+  "distinctTargetPercent": 0.7026,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2609,
-  "combinedAllThreeStructural": 2610,
+  "stagedAllThreeInternal": 2619,
+  "combinedAllThreeStructural": 2620,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2503,
+      "newWrittenAndInternallyChecked": 2513,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2617,
-      "combinedStructurallyComplete": 2615,
-      "combinedInternallyChecked": 2610
+      "combinedWritten": 2627,
+      "combinedStructurallyComplete": 2625,
+      "combinedInternallyChecked": 2620
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2503,
+      "newWrittenAndInternallyChecked": 2513,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2616,
-      "combinedStructurallyComplete": 2611,
-      "combinedInternallyChecked": 2610
+      "combinedWritten": 2626,
+      "combinedStructurallyComplete": 2621,
+      "combinedInternallyChecked": 2620
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2503,
+      "newWrittenAndInternallyChecked": 2513,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3497,
-      "combinedStructurallyComplete": 3497,
-      "combinedInternallyChecked": 2610
+      "combinedWritten": 3507,
+      "combinedStructurallyComplete": 3507,
+      "combinedInternallyChecked": 2620
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2418,
-      "cumulative": 2455
+      "stagedNew": 2428,
+      "cumulative": 2465
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1067,
-      "cumulative": 1214
+      "stagedNew": 1077,
+      "cumulative": 1224
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 765,
-      "cumulative": 1351
+      "stagedNew": 767,
+      "cumulative": 1353
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 371,
-      "cumulative": 464
+      "stagedNew": 373,
+      "cumulative": 466
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 620,
-      "cumulative": 764
+      "stagedNew": 623,
+      "cumulative": 767
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 743,
-      "cumulative": 883
+      "stagedNew": 746,
+      "cumulative": 886
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 74776576,
-    "activePayloadBytes": 64324375,
-    "newPayloadBytes": 63110232,
+    "bytes": 75067392,
+    "activePayloadBytes": 64584437,
+    "newPayloadBytes": 63370294,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3102,6 +3102,11 @@
         "bytes": 9750
       },
       {
+        "file": "congruence-conditions-logic.txt",
+        "sha256": "2d4987ef0b2d175596aaca8752960a0dee06110f3d191955e56fd87696d79c8f",
+        "bytes": 13297
+      },
+      {
         "file": "coordinate-plane-axes.txt",
         "sha256": "68d7b384247654f6a7bffe4237e40390ea4f1eba118ee09a4a557efd36153886",
         "bytes": 22525
@@ -3965,6 +3970,11 @@
         "file": "foundation-lower-secondary-geometry-incidence.json",
         "sha256": "af394d043a0509eef0a2d43cd2be52e20500ddfad8ce7aed6ba801a85454ad5a",
         "bytes": 10872
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-parallels.json",
+        "sha256": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637",
+        "bytes": 11245
       },
       {
         "file": "foundation-lower-secondary-inequality-compound.json",
@@ -5012,6 +5022,16 @@
         "bytes": 13796
       },
       {
+        "file": "geometry-construction-models.txt",
+        "sha256": "e7d984ae9fea5e0135480167149c0be1dc195c7721dd9608e1a1af213395fc3c",
+        "bytes": 8092
+      },
+      {
+        "file": "geometry-construction-uses.txt",
+        "sha256": "dfbd5a1073e757aaf4b08f452576c83bb939a723e8fb568bfcd2f192fb52de8a",
+        "bytes": 9054
+      },
+      {
         "file": "geometry-incidence-coplanar.txt",
         "sha256": "89b12b7c97273df66089461519ebb9b78c1be10b2aabd3b8b88bb7f8893a0651",
         "bytes": 30080
@@ -5045,6 +5065,11 @@
         "file": "geometry-parallels-models.txt",
         "sha256": "a84ba3f8fdee7d77fec062ff596572aba4f5ebcfc0d3f9bb84d8bf923eaf9bba",
         "bytes": 7628
+      },
+      {
+        "file": "geometry-parallels-transversal.txt",
+        "sha256": "43049e4ea52a3cb44e5452da021dc2ff14af387d3565263f7f821cdce09d0e49",
+        "bytes": 29870
       },
       {
         "file": "geometry-parallels-uses.txt",
@@ -6180,6 +6205,16 @@
         "file": "math-lower-secondary-geometry-incidence-lesson.json",
         "sha256": "a31a103a6758dcd75fffe045cc7fc7c03e1ed200c1dd4c8580ff76ec77430b0c",
         "bytes": 4144
+      },
+      {
+        "file": "math-lower-secondary-geometry-parallels-guide.md",
+        "sha256": "0b7585e3f0542814ef76b156cbdfad8ba1690e366ae86003ca9033f40d8bed75",
+        "bytes": 3291
+      },
+      {
+        "file": "math-lower-secondary-geometry-parallels-lesson.json",
+        "sha256": "9ff45aa811b2598570bef537c10d8f3c9fae9c507ea4a4532e6f91e07100825d",
+        "bytes": 4497
       },
       {
         "file": "math-lower-secondary-inequality-compound-guide.md",
@@ -10388,31 +10423,30 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2609,
-      "questionAndGradingProjection": 2601,
+      "boundedRegistryAndPublicationRejection": 2619,
+      "questionAndGradingProjection": 2611,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 81873.1683,
-      "verifiedRssBytes": 847163392
+      "verifiedMs": 90348.3213,
+      "verifiedRssBytes": 788385792
     },
-    "checkpoint": "authoring/geometry-angles-interior-proof.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/geometry-parallels-transversal.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-geometry-angles@1",
+        "unit": "unit:foundation-lower-secondary-geometry-parallels@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-geometry-incidence@1",
-          "concept:foundation-primary-angle-meaning@1",
-          "concept:foundation-primary-angle-measure@1"
+          "concept:foundation-lower-secondary-geometry-angles@1",
+          "concept:foundation-primary-perpendicular-parallel@1"
         ],
-        "disciplineCount": 2455,
-        "levelCount": 1214,
+        "disciplineCount": 2465,
+        "levelCount": 1224,
         "unitCount": 10
       }
     ],
@@ -10423,7 +10457,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-geometry-angles-lesson.json check. Use math-lower-secondary-geometry-angles-guide.md. Last geometry-angles-interior-proof. Next parallel lines and a transversal.",
+    "resume": "math-lower-secondary-geometry-parallels-lesson.json check. Use math-lower-secondary-geometry-parallels-guide.md. Last geometry-parallels-transversal. Next triangle angle sums and exterior angles.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10473,11 +10507,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2475,
+    "privateSamples": 2485,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 22275,
-    "privateFeedbackLanguageRenderChecks": 22275,
-    "privateGradingResponseChecks": 31545,
+    "privateQuestionLanguageRenderChecks": 22365,
+    "privateFeedbackLanguageRenderChecks": 22365,
+    "privateGradingResponseChecks": 31686,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10551,26 +10585,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T13:01:44.432Z",
+  "checkedAt": "2026-12-26T13:03:59.871Z",
   "gitCheckpoint": {
-    "commit": "55bec814988045e745784fbe937c62664e3e2662",
-    "stagedNew": 2493,
+    "commit": "c11211c60bc11598d2d6961856f0aa07a15eaedc",
+    "stagedNew": 2503,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2414,
+    "newOriginals": 2424,
     "existingCompletions": 20,
-    "distinctQuestions": 2434,
-    "lessonTranslations": 2704,
+    "distinctQuestions": 2444,
+    "lessonTranslations": 2716,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 358,
-    "distinctTranslatedRecordIds": 23594,
+    "acceptedReceipts": 359,
+    "distinctTranslatedRecordIds": 23692,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2610
+  "combinedAllThreeInternal": 2620
 }

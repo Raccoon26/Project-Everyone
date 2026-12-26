@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-subtraction@1",
+  "activeUnit": "unit:foundation-lower-secondary-integer-products@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Subtract integers by adding the opposite. Check by adding back, distinguish a signed difference from distance and explain why grouping matters.",
+  "nextObjective": "Justify the signs of integer products using repeated addition and the distributive property. Track factors, order and zero.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10739,9 +10739,91 @@
         "recovery"
       ],
       "scopeNote": "Order can change intermediate states even though it cannot change the sum."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-subtraction@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-sums@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-subtraction@1",
+      "concept": "concept:foundation-lower-secondary-integer-subtraction@1",
+      "course": "course:foundation-lower-secondary-integer-subtraction@1",
+      "draftReceipts": [
+        "23cf6117a65c9b81d3e7ca4729b55c80003c4633ec3780655b6551a21efddc21"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-subtraction.json",
+      "lesson": "math-lower-secondary-integer-subtraction-lesson.json",
+      "guide": "math-lower-secondary-integer-subtraction-guide.md",
+      "checkpoint": "authoring/integer-subtraction-reverse.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 66,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "shiftChecks": 9261,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recovered missing addends to check the differences, overflow-free card counts, directed changes, corrected entries, grouping and distance. Confirmed all 17 allowed card pairs and checked 9,261 simultaneous shifts alongside the geometric argument.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Found missing addends independently, tested the minimum number of zero pairs and reversed both changes to a mistaken score.",
+        "Checked 17 admissible card pairs, grouping and 9,261 common shifts in addition to the general proof. Compared all 1,607 active manuscript digests before and after improving lesson reuse."
+      ],
+      "practiceChecks": [
+        "Subtract a positive number and verify by adding it back.",
+        "Compare the direction when subtracting its opposite."
+      ],
+      "coverage": "Undoing addition, directed difference, distances, zero pairs, negative subtrahends, bounds, grouping and common shifts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use a fixed reference and distinguish the directed change from end-to-end distance."
     }
   ],
-  "activeReason": "Use addition with opposite values to reverse a change without relying on a memorized rule for signs.",
+  "activeReason": "Use a sum of opposites and a product with zero to make sense of multiplication by negative integers.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10873,21 +10955,22 @@
     "unit:foundation-lower-secondary-integer-order@1": "b4b4f9f00d24e626b16d3d232c6dfa3ed9a284cd1c573e8c6d896650dfed48be",
     "unit:foundation-lower-secondary-absolute-value@1": "7a67698282b188f647f17f49350f74deafc55544ae11f8fca523166597d12683",
     "unit:foundation-lower-secondary-integer-sums@1": "988a92cf029d79799db9bd92019d92ee2c0c25b69546e9729aed9ba018f03c4b",
-    "unit:foundation-lower-secondary-integer-subtraction@1": "8e5321716c5988cb669a673bc7cf930b09029894f9889f51da359bccfa44e9a4"
+    "unit:foundation-lower-secondary-integer-subtraction@1": "8e5321716c5988cb669a673bc7cf930b09029894f9889f51da359bccfa44e9a4",
+    "unit:foundation-lower-secondary-integer-products@1": "ddfcc648aa7bcffeefa1ba759aaf505de37f9c39ec0887a4f06dcdcb0a049b5b"
   },
-  "pendingAfter": "Build integer multiplication from equal groups, patterns and the distributive property.",
+  "pendingAfter": "Determine integer quotients from multiplication, including zero and the limits of division in the integers.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-subtraction@1",
+    "unit": "unit:foundation-lower-secondary-integer-products@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-sums@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-subtraction@1",
-    "concept": "concept:foundation-lower-secondary-integer-subtraction@1",
-    "course": "course:foundation-lower-secondary-integer-subtraction@1",
+    "prerequisite": "concept:foundation-lower-secondary-integer-subtraction@1",
+    "objective": "learning-objective:foundation-lower-secondary-integer-products@1",
+    "concept": "concept:foundation-lower-secondary-integer-products@1",
+    "course": "course:foundation-lower-secondary-integer-products@1",
     "draftReceipts": [
-      "23cf6117a65c9b81d3e7ca4729b55c80003c4633ec3780655b6551a21efddc21"
+      "5082b3367ee02c763d71fb5b167d69ea36f568263036472b24aebe77fcc99a9a"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -10895,12 +10978,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "introductory": 2,
+        "advanced": 6,
+        "introductory": 1,
         "standard": 3
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
+        "multiple": 1,
         "numeric": 3,
         "proof": 4
       }
@@ -10909,10 +10993,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-subtraction.json",
-    "lesson": "math-lower-secondary-integer-subtraction-lesson.json",
-    "guide": "math-lower-secondary-integer-subtraction-guide.md",
-    "checkpoint": "authoring/integer-subtraction-reverse.txt",
+    "sourcePacket": "foundation-lower-secondary-integer-products.json",
+    "lesson": "math-lower-secondary-integer-products-lesson.json",
+    "guide": "math-lower-secondary-integer-products-guide.md",
+    "checkpoint": "authoring/integer-products-factors.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -10920,9 +11004,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 66,
+      "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "shiftChecks": 9261,
+      "factorPairChecks": 10000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10931,7 +11015,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recovered missing addends to check the differences, overflow-free card counts, directed changes, corrected entries, grouping and distance. Confirmed all 17 allowed card pairs and checked 9,261 simultaneous shifts alongside the geometric argument.",
+    "review": "Checked all 20 three-card choices, a ferry position by moving forward, 10,000 factor pairs, sign parity including zero, distribution and negative scale by repeated signed steps. Matched nonzero to the explicit zero exception in the other two languages.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

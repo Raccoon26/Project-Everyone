@@ -346,6 +346,42 @@ describe("allowed learning blocks", () => {
   });
 });
 
+it("keeps paired numeric ranges visible alongside Markdown and code", () => {
+  for (const line of ["0~1권, 2~4권", "１~２冊、３~４冊", "3~5 and 8~12"]) {
+    const [paragraph] = renderFeedbackStep(line, "range");
+    if (paragraph?.type !== "element") throw new Error("Expected paragraph");
+    expect(
+      paragraph.nodes
+        .map((node) => {
+          if (node.type !== "text")
+            throw new Error("Unexpected markup in range");
+          return node.value;
+        })
+        .join(""),
+    ).toBe(line);
+  }
+  const mixed = renderBlocks(
+    "Title\r\n\r\n3~5, 8~9, ~~2~~, ~old~, `0~1,2~4`, `math:0~1,2~4`",
+    "markdown",
+    "mixed",
+  );
+  const paragraph = mixed.blocks[1];
+  if (paragraph?.type !== "element") throw new Error("Expected paragraph");
+  expect(
+    paragraph.nodes.filter((n) => n.type === "element" && n.tag === "del"),
+  ).toHaveLength(2);
+  expect(paragraph.nodes).toContainEqual({
+    type: "element",
+    tag: "code",
+    nodes: [{ type: "text", value: "0~1,2~4" }],
+  });
+  expect(paragraph.nodes).toContainEqual({
+    type: "formula",
+    inline: true,
+    value: "0~1,2~4",
+  });
+});
+
 it("preserves a leading arithmetic sign in a feedback step without rewriting actual lists", () => {
   for (const sign of ["+", "-"]) {
     const value = sign + " は計算の記号です。";

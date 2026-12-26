@@ -6,6 +6,7 @@ import { httpsUrl } from "../../content-schema/src/model.ts";
 
 type Ast = {
   type: string;
+  position?: { start: { offset?: number }; end: { offset?: number } };
   children?: Ast[];
   value?: string;
   identifier?: string;
@@ -102,7 +103,8 @@ export function renderBlocks(source: string, format: unknown, prefix: string) {
       toc,
     };
   }
-  const ast: Ast = parser.parse(source.replaceAll("\r\n", "\n"));
+  const normalized = source.replaceAll("\r\n", "\n");
+  const ast: Ast = parser.parse(normalized);
   const headings = ["h3", "h4", "h5", "h6"] as const;
   const anchors = new Map<
     Ast,
@@ -148,8 +150,24 @@ export function renderBlocks(source: string, format: unknown, prefix: string) {
         return element("em");
       case "strong":
         return element("strong");
-      case "delete":
+      case "delete": {
+        // GFM can pair the range marks in “0~1권, 2~4권”. Only restore
+        // single delimiters between digits. Keep real markup and code intact.
+        const rangeAt = (i: number) =>
+          /\p{Nd}~\p{Nd}/u.test(normalized.slice(i - 1, i + 2));
+        if (
+          node.position?.start.offset !== undefined &&
+          node.position.end.offset !== undefined &&
+          rangeAt(node.position.start.offset) &&
+          rangeAt(node.position.end.offset - 1)
+        )
+          return [
+            { type: "text", value: "~" },
+            ...children(),
+            { type: "text", value: "~" },
+          ];
         return element("del");
+      }
       case "blockquote":
         return element("blockquote");
       case "heading": {

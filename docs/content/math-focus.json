@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-synthesis@1",
+  "activeUnit": "unit:foundation-lower-secondary-products-identities@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Check ambiguous assignments, reconstruct missing values and decide what the data determine.",
+  "nextObjective": "Derive polynomial products by distribution, then relate squares and conjugates to area and scale factors.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15813,9 +15813,91 @@
         "recovery"
       ],
       "scopeNote": "Known mass fractions, group averages and exact ratios without rounding or chemical procedures."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-synthesis@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-mixtures@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-synthesis@1",
+      "concept": "concept:foundation-lower-secondary-systems-synthesis@1",
+      "course": "course:foundation-lower-secondary-systems-synthesis@1",
+      "draftReceipts": [
+        "2a8e31d71e0b5189466ebe74957e3038fe1b7f28852b456d84a5359bae64163b"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-synthesis.json",
+      "lesson": "math-lower-secondary-systems-synthesis-lesson.json",
+      "guide": "math-lower-secondary-systems-synthesis-guide.md",
+      "checkpoint": "authoring/systems-synthesis-reason.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "reasoningChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Replaced the second uniqueness test with a distinct problem about two possible label assignments. Solved both and verified each option. Checked the rounded pair, six possible totals, all pairs of records and every positive tile solution, with another 8,001 substitution cases.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked candidates against every constraint, including the effects of rounding and a single faulty record. Ranked feasible scores by distance.",
+        "Replaced a redundant uniqueness exercise with a problem in which both assignments of detached price tags are possible. Derived invariants without assuming an order."
+      ],
+      "practiceChecks": [
+        "Check both equations to locate an error in substitution.",
+        "Correct the sign and use elimination to verify the result."
+      ],
+      "coverage": "Elimination, substitution, recovering unknown assignments, exact values and feasibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Synthesis in two variables with no use of quadratic methods."
     }
   ],
-  "activeReason": "Learners can now interpret the limits of linear models, including integer and approximate answers, before moving to products.",
+  "activeReason": "Expansion and reversed multiplication will be needed for quadratic equations. General identities go beyond a single successful substitution.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16008,9 +16090,10 @@
     "unit:foundation-lower-secondary-systems-geometry@1": "c1e9fce68c275b2c8244d972b4d8ce76d8bed33a971425c6438d6797d40a1b4f",
     "unit:foundation-lower-secondary-systems-rates@1": "5e6541f939db429984e21ac33c0d44cc717112a208151179c5aacc16be5782e4",
     "unit:foundation-lower-secondary-systems-mixtures@1": "437a07168e763efb63b1b6cc96cdb733787fd1b7f9a685419478fa0d3f2993b8",
-    "unit:foundation-lower-secondary-systems-synthesis@1": "14650f94e7ce176f211bbf6dc088051fdb7b9edb5cb0e03bdb37e2f42cb09ab4"
+    "unit:foundation-lower-secondary-systems-synthesis@1": "14650f94e7ce176f211bbf6dc088051fdb7b9edb5cb0e03bdb37e2f42cb09ab4",
+    "unit:foundation-lower-secondary-products-identities@1": "dfb90ac7363a26ed6df8a3e9c5f59d5fb3b1caa579db4c5d94661b8c6b171f3e"
   },
-  "pendingAfter": "Expand products of binomials and derive special identities.",
+  "pendingAfter": "Find and extract a common factor and learn grouping.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16065,17 +16148,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-synthesis@1",
+    "unit": "unit:foundation-lower-secondary-products-identities@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-mixtures@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-synthesis@1",
-    "concept": "concept:foundation-lower-secondary-systems-synthesis@1",
-    "course": "course:foundation-lower-secondary-systems-synthesis@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-synthesis@1",
+    "objective": "learning-objective:foundation-lower-secondary-products-identities@1",
+    "concept": "concept:foundation-lower-secondary-products-identities@1",
+    "course": "course:foundation-lower-secondary-products-identities@1",
     "draftReceipts": [
-      "2a8e31d71e0b5189466ebe74957e3038fe1b7f28852b456d84a5359bae64163b"
+      "ce1bb2407b9817995d3142fcae0062f49327926311bbe89c64be6bddddcf3b7e"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16084,12 +16167,13 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "standard": 5
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -16097,10 +16181,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-synthesis.json",
-    "lesson": "math-lower-secondary-systems-synthesis-lesson.json",
-    "guide": "math-lower-secondary-systems-synthesis-guide.md",
-    "checkpoint": "authoring/systems-synthesis-reason.txt",
+    "sourcePacket": "foundation-lower-secondary-products-identities.json",
+    "lesson": "math-lower-secondary-products-identities-lesson.json",
+    "guide": "math-lower-secondary-products-identities-guide.md",
+    "checkpoint": "authoring/products-identities-expand.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16108,9 +16192,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "reasoningChecks": 8001,
+      "productChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16119,7 +16203,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Replaced the second uniqueness test with a distinct problem about two possible label assignments. Solved both and verified each option. Checked the rounded pair, six possible totals, all pairs of records and every positive tile solution, with another 8,001 substitution cases.",
+    "review": "Expanded products coefficient by coefficient, tested signs, parity and 8,001 exact inputs. Replaced a repeated percentage example with a proof of order independence and strict decrease under opposite relative changes.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

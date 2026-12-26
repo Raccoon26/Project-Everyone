@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equation-geometry@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-motion@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Form linear equations for lengths, angles and areas, then test the geometric conditions.",
+  "nextObjective": "Identify a common time origin and solve for elapsed time, position or speed within the correct interval.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14901,9 +14901,92 @@
         "recovery"
       ],
       "scopeNote": "Whole items and fractional measurements follow different constraints. Verify the quantity requested, including after a return or rounding up."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-geometry@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-quantity@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-geometry@1",
+      "concept": "concept:foundation-lower-secondary-equation-geometry@1",
+      "course": "course:foundation-lower-secondary-equation-geometry@1",
+      "draftReceipts": [
+        "0146d9500a09913817dbc34edfcb8350b73716fa6efc7ede672933679325e846"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-geometry.json",
+      "lesson": "math-lower-secondary-equation-geometry-lesson.json",
+      "guide": "math-lower-secondary-equation-geometry-guide.md",
+      "checkpoint": "authoring/equation-geometry-figures.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "geometryTests": 8000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared 8,000 positive eighth-unit inputs, area and boundary models, composite heights, angle sums and a failed triangle inequality. Wire lengths sum separate edges without requiring a continuous traversal. Clarify that cutting is allowed at wording review.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified perimeter and area separately when the numeral is unchanged. Checked the joined edges by subtracting both internal copies.",
+        "Confirmed angle sums and individual heights and ruled out a triangle even though the lengths satisfy the perimeter."
+      ],
+      "practiceChecks": [
+        "Recover an adjacent side by halving a rectangle’s recorded perimeter.",
+        "Interpret the same numeral as an area and check the resulting rectangle’s perimeter."
+      ],
+      "coverage": "Link lengths to boundary, height and area models and distinguish solving a linear equation from geometric feasibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Work with plane figures, positive lengths and straight edges. The wire model sums lengths of pieces cut to fit."
     }
   ],
-  "activeReason": "Continue from choosing a valid count to checking whether an algebraic solution describes a possible shape.",
+  "activeReason": "Extend length equations to rate models and check the interval where each equation is valid.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15085,21 +15168,22 @@
     "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00",
     "unit:foundation-lower-secondary-equation-parameter@1": "55211fcce036a54ba2cb1461695644c5e0c9f6a7debd4d1c861b0ade15a69d6c",
     "unit:foundation-lower-secondary-equation-quantity@1": "a697fca1365ea00dc1516b72d8042a343d741a9477b3abe8eece5c11736c239e",
-    "unit:foundation-lower-secondary-equation-geometry@1": "933145fb4728304cbaa45ac4cb3b0ea5ecc162d31082b8d3529f7ce6ee98a989"
+    "unit:foundation-lower-secondary-equation-geometry@1": "933145fb4728304cbaa45ac4cb3b0ea5ecc162d31082b8d3529f7ce6ee98a989",
+    "unit:foundation-lower-secondary-equation-motion@1": "a4817b8ec78ff0fdbb68583c42288fd1a55aa45b88c47a0245d0a60b3880995f"
   },
-  "pendingAfter": "Relate distance, time and rate across journeys with different starts.",
+  "pendingAfter": "Choose a model and resolve incomplete or conflicting evidence before working with two unknowns.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equation-geometry@1",
+    "unit": "unit:foundation-lower-secondary-equation-motion@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-quantity@1",
-    "objective": "learning-objective:foundation-lower-secondary-equation-geometry@1",
-    "concept": "concept:foundation-lower-secondary-equation-geometry@1",
-    "course": "course:foundation-lower-secondary-equation-geometry@1",
+    "prerequisite": "concept:foundation-lower-secondary-equation-geometry@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-motion@1",
+    "concept": "concept:foundation-lower-secondary-equation-motion@1",
+    "course": "course:foundation-lower-secondary-equation-motion@1",
     "draftReceipts": [
-      "0146d9500a09913817dbc34edfcb8350b73716fa6efc7ede672933679325e846"
+      "97981cf24712bd63c86105c04ed7e3d38184f98abcc2b513a99b47afb4018c28"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15108,8 +15192,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 1,
-        "standard": 5
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
         "choice": 3,
@@ -15122,10 +15206,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equation-geometry.json",
-    "lesson": "math-lower-secondary-equation-geometry-lesson.json",
-    "guide": "math-lower-secondary-equation-geometry-guide.md",
-    "checkpoint": "authoring/equation-geometry-figures.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-motion.json",
+    "lesson": "math-lower-secondary-equation-motion-lesson.json",
+    "guide": "math-lower-secondary-equation-motion-guide.md",
+    "checkpoint": "authoring/equation-motion-timing.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15135,7 +15219,7 @@
       "localeViews": 90,
       "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "geometryTests": 8000,
+      "timeTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15144,7 +15228,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared 8,000 positive eighth-unit inputs, area and boundary models, composite heights, angle sums and a failed triangle inequality. Wire lengths sum separate edges without requiring a continuous traversal. Clarify that cutting is allowed at wording review.",
+    "review": "Checked 8,001 time samples. Replaced one train-length exercise with a two-interval speed log and verified the rear position. Initial numerical-unit check rejected inconsistent rate notation. Aligned symbols and reran. Retain r1 and refine phrasing around rate symbols during local revision.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

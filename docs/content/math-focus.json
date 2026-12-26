@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-function-values@1",
+  "activeUnit": "unit:foundation-lower-secondary-coordinate-plane@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Evaluate functions, recover inputs, and compare readings in the common domain.",
+  "nextObjective": "Use ordered pairs to locate points, classify points on axes and in quadrants, and describe reflections.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17386,9 +17386,92 @@
         "recovery"
       ],
       "scopeNote": "Domain and range with both discrete and continuous quantities."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-function-values@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-function-domain@1",
+      "objective": "learning-objective:foundation-lower-secondary-function-values@1",
+      "concept": "concept:foundation-lower-secondary-function-values@1",
+      "course": "course:foundation-lower-secondary-function-values@1",
+      "draftReceipts": [
+        "f4cf0f8acd63baf1def004e77172c848e9416381fc6a1617085b316f02a9a63a"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-function-values.json",
+      "lesson": "math-lower-secondary-function-values-lesson.json",
+      "guide": "math-lower-secondary-function-values-guide.md",
+      "checkpoint": "authoring/function-values-evaluation.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "valueChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed outputs with exact fractions, both function orders and the elapsed times of two printers. Checked the shared time window, the difference in paint levels and algebraic identities over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked negative fractions and earlier and later readings, explicitly separating time from an input duration.",
+        "Compared the functions only on their common domain and distinguished a change to the input from a change to the output."
+      ],
+      "practiceChecks": [
+        "Read an output first and add to it.",
+        "Change the input before using the table."
+      ],
+      "coverage": "Forward and backward evaluation, composition by steps and comparison in context.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Working with a functional relationship in tables and expressions."
     }
   ],
-  "activeReason": "With the allowed inputs in hand, compare evaluations, inverse questions and chains of rules.",
+  "activeReason": "Input-output pairs can now be located on a plane. Learn the order, sign and reference point before interpreting a graph.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -17600,9 +17683,10 @@
     "unit:foundation-lower-secondary-inequality-models@1": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f",
     "unit:foundation-lower-secondary-function-rule@1": "d5433c0abad82a78c1410ee3171b41173bb435cc44fb823603a580123a7c75be",
     "unit:foundation-lower-secondary-function-domain@1": "5e736befe57b31b4ba334de1ebaf9229ab076f5ccb4f6673103dbca886c48899",
-    "unit:foundation-lower-secondary-function-values@1": "66572a91c01f28712851b3cf2fd50a869883b6a780a12cb1f8c386e9f69bef35"
+    "unit:foundation-lower-secondary-function-values@1": "66572a91c01f28712851b3cf2fd50a869883b6a780a12cb1f8c386e9f69bef35",
+    "unit:foundation-lower-secondary-coordinate-plane@1": "3ee340e5d586a6e920e5905dc4fb9931f0d6d1ae7f66bfdbf634ee1d4c34ae55"
   },
-  "pendingAfter": "Represent ordered pairs on axes and distinguish coordinates, distances and reflections.",
+  "pendingAfter": "Read scaled axes and distinguish measured points from inferred values.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -17657,17 +17741,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-function-values@1",
+    "unit": "unit:foundation-lower-secondary-coordinate-plane@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-function-domain@1",
-    "objective": "learning-objective:foundation-lower-secondary-function-values@1",
-    "concept": "concept:foundation-lower-secondary-function-values@1",
-    "course": "course:foundation-lower-secondary-function-values@1",
+    "prerequisite": "concept:foundation-lower-secondary-function-values@1",
+    "objective": "learning-objective:foundation-lower-secondary-coordinate-plane@1",
+    "concept": "concept:foundation-lower-secondary-coordinate-plane@1",
+    "course": "course:foundation-lower-secondary-coordinate-plane@1",
     "draftReceipts": [
-      "f4cf0f8acd63baf1def004e77172c848e9416381fc6a1617085b316f02a9a63a"
+      "909e4d1dbfb90a3031fe705519761587ffc25b57fa6fadb74a9bd4b39a869a5d"
     ],
     "recordsAdded": 155,
     "newDrafts": 10,
@@ -17690,10 +17774,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-function-values.json",
-    "lesson": "math-lower-secondary-function-values-lesson.json",
-    "guide": "math-lower-secondary-function-values-guide.md",
-    "checkpoint": "authoring/function-values-evaluation.txt",
+    "sourcePacket": "foundation-lower-secondary-coordinate-plane.json",
+    "lesson": "math-lower-secondary-coordinate-plane-lesson.json",
+    "guide": "math-lower-secondary-coordinate-plane-guide.md",
+    "checkpoint": "authoring/coordinate-plane-axes.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 2,
@@ -17703,7 +17787,7 @@
       "localeViews": 90,
       "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "valueChecks": 8001,
+      "coordinateChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17712,7 +17796,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recomputed outputs with exact fractions, both function orders and the elapsed times of two printers. Checked the shared time window, the difference in paint levels and algebraic identities over 8,001 inputs.",
+    "review": "Read the actual diagram using its row and column spacing and matched the coordinate table and descriptions. Checked both reflections, changes of origin, the shortest walk and the order of operations over 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

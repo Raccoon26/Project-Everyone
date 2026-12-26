@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2313,
+  "stagedNew": 2323,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3313,
-  "remainingDistinctQuestions": 496687,
-  "distinctTargetPercent": 0.6626,
+  "cumulativeOriginalCandidates": 3323,
+  "remainingDistinctQuestions": 496677,
+  "distinctTargetPercent": 0.6646,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2419,
-  "combinedAllThreeStructural": 2420,
+  "stagedAllThreeInternal": 2429,
+  "combinedAllThreeStructural": 2430,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2313,
+      "newWrittenAndInternallyChecked": 2323,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2427,
-      "combinedStructurallyComplete": 2425,
-      "combinedInternallyChecked": 2420
+      "combinedWritten": 2437,
+      "combinedStructurallyComplete": 2435,
+      "combinedInternallyChecked": 2430
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2313,
+      "newWrittenAndInternallyChecked": 2323,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2426,
-      "combinedStructurallyComplete": 2421,
-      "combinedInternallyChecked": 2420
+      "combinedWritten": 2436,
+      "combinedStructurallyComplete": 2431,
+      "combinedInternallyChecked": 2430
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2313,
+      "newWrittenAndInternallyChecked": 2323,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3307,
-      "combinedStructurallyComplete": 3307,
-      "combinedInternallyChecked": 2420
+      "combinedWritten": 3317,
+      "combinedStructurallyComplete": 3317,
+      "combinedInternallyChecked": 2430
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2228,
-      "cumulative": 2265
+      "stagedNew": 2238,
+      "cumulative": 2275
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 877,
-      "cumulative": 1024
+      "stagedNew": 887,
+      "cumulative": 1034
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 716,
-      "cumulative": 1302
+      "stagedNew": 719,
+      "cumulative": 1305
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 331,
-      "cumulative": 424
+      "stagedNew": 333,
+      "cumulative": 426
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 571,
-      "cumulative": 715
+      "stagedNew": 574,
+      "cumulative": 718
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 691,
-      "cumulative": 831
+      "stagedNew": 693,
+      "cumulative": 833
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 69574656,
-    "activePayloadBytes": 59618788,
-    "newPayloadBytes": 58404645,
+    "bytes": 69844992,
+    "activePayloadBytes": 59858278,
+    "newPayloadBytes": 58644135,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3102,6 +3102,11 @@
         "bytes": 9750
       },
       {
+        "file": "coordinate-plane-axes.txt",
+        "sha256": "68d7b384247654f6a7bffe4237e40390ea4f1eba118ee09a4a557efd36153886",
+        "bytes": 22525
+      },
+      {
         "file": "coordinate-plane-logic.txt",
         "sha256": "ef42532d26024889903ba43e333ec9f53e397637f825b261be324724cf4a8f92",
         "bytes": 10019
@@ -3840,6 +3845,11 @@
         "file": "foundation-lower-secondary-algebra-terms.json",
         "sha256": "e2f391e93f6e854a686d64a7470ea343328c03c107c7753fc44490afc8701492",
         "bytes": 10038
+      },
+      {
+        "file": "foundation-lower-secondary-coordinate-plane.json",
+        "sha256": "3ee340e5d586a6e920e5905dc4fb9931f0d6d1ae7f66bfdbf634ee1d4c34ae55",
+        "bytes": 10215
       },
       {
         "file": "foundation-lower-secondary-equality-balance.json",
@@ -5610,6 +5620,16 @@
         "file": "math-lower-secondary-algebra-terms-lesson.json",
         "sha256": "5e83b5abf67334f595ef8d7ea833eb2a0e1871dc8016f3216e1afe789460af03",
         "bytes": 3891
+      },
+      {
+        "file": "math-lower-secondary-coordinate-plane-guide.md",
+        "sha256": "277d54439b95613be2340ff82cd30d40cfd003b3e25e0000d98fc91dfb3eb587",
+        "bytes": 3024
+      },
+      {
+        "file": "math-lower-secondary-coordinate-plane-lesson.json",
+        "sha256": "16c208a5899e8fa299ed9969994a42da23fc7ac1688f88ad13ce6a1fad112596",
+        "bytes": 3866
       },
       {
         "file": "math-lower-secondary-equality-balance-guide.md",
@@ -8052,6 +8072,11 @@
         "bytes": 11001
       },
       {
+        "file": "proportional-functions-models.txt",
+        "sha256": "02f50d652daedc7bbf85092499a971d4d39114a3c5c6f8bedcc4e266726464ba",
+        "bytes": 5710
+      },
+      {
         "file": "quad-diagonals-logic.txt",
         "sha256": "f2a0aed33fb2db97b004be5f59f5db4211bc2111618135ab0a921399bb60de49",
         "bytes": 11415
@@ -9698,29 +9723,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2419,
-      "questionAndGradingProjection": 2411,
+      "boundedRegistryAndPublicationRejection": 2429,
+      "questionAndGradingProjection": 2421,
       "highRiskGated": 8,
-      "largestDependencyClosure": 204,
-      "verifiedMs": 66806.2745,
-      "verifiedRssBytes": 807329792
+      "largestDependencyClosure": 205,
+      "verifiedMs": 64981.578700000005,
+      "verifiedRssBytes": 938942464
     },
-    "checkpoint": "authoring/function-values-evaluation.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/coordinate-plane-axes.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-function-values@1",
+        "unit": "unit:foundation-lower-secondary-coordinate-plane@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-function-domain@1"
+          "concept:foundation-lower-secondary-function-values@1"
         ],
-        "disciplineCount": 2265,
-        "levelCount": 1024,
+        "disciplineCount": 2275,
+        "levelCount": 1034,
         "unitCount": 10
       }
     ],
@@ -9731,7 +9756,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-function-values-lesson.json check. Use math-lower-secondary-function-values-guide.md. Last function-values-evaluation. Next coordinates and axes.",
+    "resume": "math-lower-secondary-coordinate-plane-lesson.json check. Use math-lower-secondary-coordinate-plane-guide.md. Last coordinate-plane-axes. Next scaled axes, discrete data and continuous graphs.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9781,11 +9806,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2285,
+    "privateSamples": 2295,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 20565,
-    "privateFeedbackLanguageRenderChecks": 20565,
-    "privateGradingResponseChecks": 28707,
+    "privateQuestionLanguageRenderChecks": 20655,
+    "privateFeedbackLanguageRenderChecks": 20655,
+    "privateGradingResponseChecks": 28857,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -9859,26 +9884,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T12:13:01.311Z",
+  "checkedAt": "2026-12-26T12:14:43.730Z",
   "gitCheckpoint": {
-    "commit": "b00d129f17c1c2306770772c2de0c2caddb6c646",
-    "stagedNew": 2303,
+    "commit": "8ccaa9b155e5c7ef578c57a37a125ffb953a2356",
+    "stagedNew": 2313,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2224,
+    "newOriginals": 2234,
     "existingCompletions": 20,
-    "distinctQuestions": 2244,
-    "lessonTranslations": 2476,
+    "distinctQuestions": 2254,
+    "lessonTranslations": 2488,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 339,
-    "distinctTranslatedRecordIds": 21742,
+    "acceptedReceipts": 340,
+    "distinctTranslatedRecordIds": 21838,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2420
+  "combinedAllThreeInternal": 2430
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-sums@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-difference@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Add signed rational quantities in common units. Explain a zero sum and the sign of a nonzero sum.",
+  "nextObjective": "Use the opposite to evaluate differences, reason about order of subtraction and distinguish signed changes from distances.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11568,9 +11568,93 @@
         "recovery"
       ],
       "scopeNote": "Finite grid counts are separate from the proof of arbitrary further subdivision."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-density@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-sums@1",
+      "concept": "concept:foundation-lower-secondary-rational-sums@1",
+      "course": "course:foundation-lower-secondary-rational-sums@1",
+      "draftReceipts": [
+        "cf914ef329572daf90268038b4caca00a72de0b8a804b34bc73b1fc5a6a71518"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-sums.json",
+      "lesson": "math-lower-secondary-rational-sums-lesson.json",
+      "guide": "math-lower-secondary-rational-sums-guide.md",
+      "checkpoint": "authoring/rational-sums-combine.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "thresholdChecks": 1190,
+        "integerChecks": 2001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Added using fraction pairs and independently compared by exact integer products, including the two container totals and caption units. Checked 1,190 threshold cases plus the boundary counterexample, and 2,001 numerator values. Specified the least common denominator for the parity argument.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Used exact integer products independently of the worked LCD steps, including the two water totals, the caption offset and additive inverse.",
+        "Checked 1,190 threshold cases and the changed-bound counterexample. Rechecked the integer exclusion for 2,001 values and specified the least common denominator for the parity reasoning."
+      ],
+      "practiceChecks": [
+        "Reverse two signed moves and verify that the sum is unchanged.",
+        "Cancel opposite steps and identify the zero sum."
+      ],
+      "coverage": "Sign and magnitude of the sum, equal parts, conversion of units, cancellation, regrouping and integer impossibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Addition with positive common denominators. No signed division or multiplication assumed."
     }
   ],
-  "activeReason": "Use signed steps at a common resolution and scale denominators before combining numerators.",
+  "activeReason": "Adding an inverse extends subtraction consistently to rational inputs. Shared units matter for interpreting change.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11712,58 +11796,59 @@
     "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87",
     "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad",
     "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b",
-    "unit:foundation-lower-secondary-rational-sums@1": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a"
+    "unit:foundation-lower-secondary-rational-sums@1": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a",
+    "unit:foundation-lower-secondary-rational-difference@1": "e4838f83cbca2877d1a3be8c28eaeba78512ff411169e3f02c58a1da0f403a7e"
   },
-  "pendingAfter": "Find a difference by adding the opposite and distinguish a directed change from a distance.",
+  "pendingAfter": "Extend multiplication to signed rational scale factors.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-sums@1",
+    "unit": "unit:foundation-lower-secondary-rational-difference@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-density@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-sums@1",
-    "concept": "concept:foundation-lower-secondary-rational-sums@1",
-    "course": "course:foundation-lower-secondary-rational-sums@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-sums@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-difference@1",
+    "concept": "concept:foundation-lower-secondary-rational-difference@1",
+    "course": "course:foundation-lower-secondary-rational-difference@1",
     "draftReceipts": [
-      "cf914ef329572daf90268038b4caca00a72de0b8a804b34bc73b1fc5a6a71518"
+      "197b344b8947052446359f5bf2a9c549283a7b1f97e755e7838ef25cc51b846d"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 6
+        "standard": 5
       },
       "type": {
-        "choice": 3,
+        "choice": 4,
         "multiple": 1,
         "numeric": 2,
-        "proof": 4
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-sums.json",
-    "lesson": "math-lower-secondary-rational-sums-lesson.json",
-    "guide": "math-lower-secondary-rational-sums-guide.md",
-    "checkpoint": "authoring/rational-sums-combine.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-difference.json",
+    "lesson": "math-lower-secondary-rational-difference-lesson.json",
+    "guide": "math-lower-secondary-rational-difference-guide.md",
+    "checkpoint": "authoring/rational-difference-opposite.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 105,
+      "responseChecks": 114,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "thresholdChecks": 1190,
-      "integerChecks": 2001,
+      "shiftPairs": 2401,
+      "endpointChecks": 241,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11772,7 +11857,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Added using fraction pairs and independently compared by exact integer products, including the two container totals and caption units. Checked 1,190 threshold cases plus the boundary counterexample, and 2,001 numerator values. Specified the least common denominator for the parity argument.",
+    "review": "Verified signed differences by adding each result back. Rebased the two cue times twice, checked all four bracket alternatives, reversed the interval boundaries and checked unequal shifts.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

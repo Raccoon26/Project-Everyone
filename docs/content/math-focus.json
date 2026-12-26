@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-radical-context@1",
+  "activeUnit": "unit:foundation-lower-secondary-real-properties@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Interpret radical models with measurements, rounding, signed observations and thresholds in their original units.",
+  "nextObjective": "Use the arithmetic of rationals to prove guarantees about real sums, products and reciprocals. Test universal claims with counterexamples.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12985,9 +12985,92 @@
         "recovery"
       ],
       "scopeNote": "Four operations on real roots with explicit grouping. Multiplication and division at equal priority proceed from left to right."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-context@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-mixed@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-context@1",
+      "concept": "concept:foundation-lower-secondary-radical-context@1",
+      "course": "course:foundation-lower-secondary-radical-context@1",
+      "draftReceipts": [
+        "9746d84aaf993a7fcffe73905eb8e26bb9e0aa2106db3ceee82541d55b6e8ac1"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 7,
+          "introductory": 1,
+          "standard": 2
+        },
+        "type": {
+          "choice": 1,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-context.json",
+      "lesson": "math-lower-secondary-radical-context-lesson.json",
+      "guide": "math-lower-secondary-radical-context-guide.md",
+      "checkpoint": "authoring/radical-context-units.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 132,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "chimePairs": 160000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "The first draft stopped before staging on an English unit-symbol mismatch. Restored the literal meter symbol. Checked measurement intervals, the square-mean-root order, area conversion, parallel timing and parity. The parity proof covers all times beyond the sampled pairs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Preserved the squared-length conversion and reconstructed both signs for a stored square. Compared tolerances, threshold ties and exact square-mean-root units.",
+        "Checked the effects of overlapping strips and simultaneous print jobs. The chime parity argument applies for all start times. Tested 160,000 pairs in addition."
+      ],
+      "practiceChecks": [
+        "Recover the side-length interval behind an area rounded to whole units.",
+        "Convert square meters into square centimeters before finding a length."
+      ],
+      "coverage": "Measurement precision, observations, rounding ranges, units, simultaneous and sequential timing, nonlinear scores and consistency of two readings.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Idealized exact models with the given measurement and rounding rules. No inference beyond the supplied model."
     }
   ],
-  "activeReason": "Apply exact operations to measurements while separating limits of the data from exact limits of a mathematical model.",
+  "activeReason": "After working with exact and rounded roots, identify which conclusions depend only on number type and which require the particular inputs.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13146,57 +13229,58 @@
     "unit:foundation-lower-secondary-radical-sums@1": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3",
     "unit:foundation-lower-secondary-radical-rationalize@1": "9641dabe07e6e2ee14bb02b33375d266122057e51da82167e2a7398f1294bc14",
     "unit:foundation-lower-secondary-radical-mixed@1": "09372ea61a0dc89eddb05ed65b71e960c7e714dc2263283266f1d39d9718ec54",
-    "unit:foundation-lower-secondary-radical-context@1": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619"
+    "unit:foundation-lower-secondary-radical-context@1": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619",
+    "unit:foundation-lower-secondary-real-properties@1": "ef2c658aec1def1b2947dbf27ccb52c2d176e482d84978b0b3c13c83a86cdcfb"
   },
-  "pendingAfter": "Investigate which sums, products and reciprocals of rational and irrational numbers are guaranteed to retain their kind.",
+  "pendingAfter": "Synthesize decimal representations, order on the line, real-number operations and reasoning under constraints.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-radical-context@1",
+    "unit": "unit:foundation-lower-secondary-real-properties@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-radical-mixed@1",
-    "objective": "learning-objective:foundation-lower-secondary-radical-context@1",
-    "concept": "concept:foundation-lower-secondary-radical-context@1",
-    "course": "course:foundation-lower-secondary-radical-context@1",
+    "prerequisite": "concept:foundation-lower-secondary-radical-context@1",
+    "objective": "learning-objective:foundation-lower-secondary-real-properties@1",
+    "concept": "concept:foundation-lower-secondary-real-properties@1",
+    "course": "course:foundation-lower-secondary-real-properties@1",
     "draftReceipts": [
-      "9746d84aaf993a7fcffe73905eb8e26bb9e0aa2106db3ceee82541d55b6e8ac1"
+      "ec2433bf4b88d7f50bd5f7af9bf701d05ec90629ed01d635df424056c7c115f8"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 7,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 2
+        "standard": 4
       },
       "type": {
-        "choice": 1,
-        "multiple": 2,
-        "numeric": 3,
-        "proof": 4
+        "choice": 3,
+        "multiple": 3,
+        "numeric": 1,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-radical-context.json",
-    "lesson": "math-lower-secondary-radical-context-lesson.json",
-    "guide": "math-lower-secondary-radical-context-guide.md",
-    "checkpoint": "authoring/radical-context-units.txt",
+    "sourcePacket": "foundation-lower-secondary-real-properties.json",
+    "lesson": "math-lower-secondary-real-properties-lesson.json",
+    "guide": "math-lower-secondary-real-properties-guide.md",
+    "checkpoint": "authoring/real-properties-closure.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 132,
+      "responseChecks": 186,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "chimePairs": 160000,
+      "arithmeticCases": 275520,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13205,7 +13289,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "The first draft stopped before staging on an English unit-symbol mismatch. Restored the literal meter symbol. Checked measurement intervals, the square-mean-root order, area conversion, parallel timing and parity. The parity proof covers all times beyond the sampled pairs.",
+    "review": "Used independent integer triples encoding a rational term and a multiple of the square root of two. Tested zero multipliers and reciprocals, wrote general arguments and counterexamples and separated irrational relative periods from the preceding parity model.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

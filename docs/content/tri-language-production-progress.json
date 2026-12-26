@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2143,
+  "stagedNew": 2153,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3143,
-  "remainingDistinctQuestions": 496857,
-  "distinctTargetPercent": 0.6286,
+  "cumulativeOriginalCandidates": 3153,
+  "remainingDistinctQuestions": 496847,
+  "distinctTargetPercent": 0.6306,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2249,
-  "combinedAllThreeStructural": 2250,
+  "stagedAllThreeInternal": 2259,
+  "combinedAllThreeStructural": 2260,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2143,
+      "newWrittenAndInternallyChecked": 2153,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2257,
-      "combinedStructurallyComplete": 2255
+      "combinedWritten": 2267,
+      "combinedStructurallyComplete": 2265
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2143,
+      "newWrittenAndInternallyChecked": 2153,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2256,
-      "combinedStructurallyComplete": 2251
+      "combinedWritten": 2266,
+      "combinedStructurallyComplete": 2261
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2143,
+      "newWrittenAndInternallyChecked": 2153,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3137,
-      "combinedStructurallyComplete": 3137
+      "combinedWritten": 3147,
+      "combinedStructurallyComplete": 3147
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2058,
-      "cumulative": 2095
+      "stagedNew": 2068,
+      "cumulative": 2105
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 707,
-      "cumulative": 854
+      "stagedNew": 717,
+      "cumulative": 864
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 671,
-      "cumulative": 1257
+      "stagedNew": 674,
+      "cumulative": 1260
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 297,
-      "cumulative": 390
+      "stagedNew": 299,
+      "cumulative": 392
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 529,
-      "cumulative": 673
+      "stagedNew": 531,
+      "cumulative": 675
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 642,
-      "cumulative": 782
+      "stagedNew": 645,
+      "cumulative": 785
     },
     "symbolic": {
       "registered": 0,
@@ -319,9 +319,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 64864256,
-    "activePayloadBytes": 55394239,
-    "newPayloadBytes": 54180096,
+    "bytes": 65142784,
+    "activePayloadBytes": 55640449,
+    "newPayloadBytes": 54426306,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3669,6 +3669,11 @@
         "bytes": 6389
       },
       {
+        "file": "factor-squares-patterns.txt",
+        "sha256": "afdd4e1355a75d304c2e9bdd6f491f05e838e4fceab68e54e7247273db369bf0",
+        "bytes": 23729
+      },
+      {
         "file": "factor-squares-uses.txt",
         "sha256": "50754686d94b693e81f08d33bbc2135ba83cf89fc3c4321d99471c28e489dad3",
         "bytes": 6734
@@ -3862,6 +3867,11 @@
         "file": "foundation-lower-secondary-factor-common.json",
         "sha256": "e74133132eb9e1f5fca6edfb98882b309652b003b1c467b29ab6851ae91a6f0f",
         "bytes": 10240
+      },
+      {
+        "file": "foundation-lower-secondary-factor-squares.json",
+        "sha256": "41cca33652b24ba65f6443d6855c6436a70326ce76aa36d8bb10d6f32636e433",
+        "bytes": 10017
       },
       {
         "file": "foundation-lower-secondary-integer-division.json",
@@ -5432,6 +5442,16 @@
         "file": "math-lower-secondary-factor-common-lesson.json",
         "sha256": "0996e57216118d95847d1a6f62aa7efa692f85f94d8f946583adf00064db0604",
         "bytes": 4079
+      },
+      {
+        "file": "math-lower-secondary-factor-squares-guide.md",
+        "sha256": "fdf0cb4428e971d3e12bc35104c368736baede15764a21394aeec89945f51fc8",
+        "bytes": 2574
+      },
+      {
+        "file": "math-lower-secondary-factor-squares-lesson.json",
+        "sha256": "31261719f81627d1cf7e2e986464a10f0300d23f25cf837a5fa8490ba8ad2558",
+        "bytes": 3111
       },
       {
         "file": "math-lower-secondary-integer-division-guide.md",
@@ -7609,6 +7629,11 @@
         "bytes": 9585
       },
       {
+        "file": "quadratic-zero-models.txt",
+        "sha256": "9fef45f55589bce8e2dbe24f7dc5ebaa428de89183eeb60a1e6148adb5769a17",
+        "bytes": 6298
+      },
+      {
         "file": "quadrilaterals-logic.txt",
         "sha256": "91c60884cf4134ec116bb0e335303cbd05526d7bee26144e085e2c6824d09442",
         "bytes": 9958
@@ -9085,29 +9110,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2249,
-      "questionAndGradingProjection": 2241,
+      "boundedRegistryAndPublicationRejection": 2259,
+      "questionAndGradingProjection": 2251,
       "highRiskGated": 8,
-      "largestDependencyClosure": 187,
-      "verifiedMs": 60685.1068,
-      "verifiedRssBytes": 714698752
+      "largestDependencyClosure": 188,
+      "verifiedMs": 64338.6594,
+      "verifiedRssBytes": 723374080
     },
-    "checkpoint": "authoring/factor-common-group.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/factor-squares-patterns.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-factor-common@1",
+        "unit": "unit:foundation-lower-secondary-factor-squares@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": [
-          "concept:foundation-lower-secondary-products-identities@1"
-        ],
-        "disciplineCount": 2095,
-        "levelCount": 854,
+        "prerequisites": ["concept:foundation-lower-secondary-factor-common@1"],
+        "disciplineCount": 2105,
+        "levelCount": 864,
         "unitCount": 10
       }
     ],
@@ -9118,7 +9141,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-factor-common-lesson.json check. Use math-lower-secondary-factor-common-guide.md. Last factor-common-group. Next factoring perfect squares and differences of squares.",
+    "resume": "math-lower-secondary-factor-squares-lesson.json check. Use math-lower-secondary-factor-squares-guide.md. Last factor-squares-patterns. Next quadratic trinomials and checking each coefficient.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9168,11 +9191,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2115,
+    "privateSamples": 2125,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 19035,
-    "privateFeedbackLanguageRenderChecks": 19035,
-    "privateGradingResponseChecks": 26238,
+    "privateQuestionLanguageRenderChecks": 19125,
+    "privateFeedbackLanguageRenderChecks": 19125,
+    "privateGradingResponseChecks": 26385,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -9228,24 +9251,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T11:33:05.265Z",
+  "checkedAt": "2026-12-26T11:34:56.478Z",
   "gitCheckpoint": {
-    "commit": "a89b332a1fd2b3b5f060af33cbdc70d5c6b3dfbe",
-    "stagedNew": 2133,
+    "commit": "1065827135e87f0fcab7821f3dcdd2631998f98e",
+    "stagedNew": 2143,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2054,
+    "newOriginals": 2064,
     "existingCompletions": 20,
-    "distinctQuestions": 2074,
-    "lessonTranslations": 2272,
+    "distinctQuestions": 2084,
+    "lessonTranslations": 2284,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 322,
-    "distinctTranslatedRecordIds": 20080,
+    "acceptedReceipts": 323,
+    "distinctTranslatedRecordIds": 20178,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

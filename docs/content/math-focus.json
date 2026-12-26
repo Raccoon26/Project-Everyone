@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-radical-product@1",
+  "activeUnit": "unit:foundation-lower-secondary-radical-division@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Justify and use the product rule for nonnegative radicands, including extraction of square factors.",
+  "nextObjective": "Explain the real quotient rule, apply the divisor restrictions and compare exact rates or scale factors.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12570,9 +12570,92 @@
         "recovery"
       ],
       "scopeNote": "One-dimensional distances with the direction of the axis fixed. Intervals contain points beyond the marks."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-product@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-real-line@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-product@1",
+      "concept": "concept:foundation-lower-secondary-radical-product@1",
+      "course": "course:foundation-lower-secondary-radical-product@1",
+      "draftReceipts": [
+        "e3c4b2ec686697888b394bd8cac795aed6202c7753ca5354c7c0d3bb0a146522"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-product.json",
+      "lesson": "math-lower-secondary-radical-product-lesson.json",
+      "guide": "math-lower-secondary-radical-product-guide.md",
+      "checkpoint": "authoring/radical-product-factors.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "productPairs": 90601,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Replaced a draft overlapping the earlier reduced-radicand count with disjoint card matching. Enumerated all valid matchings. Checked the sign, zero, domain restrictions, coefficients and exact unit conversions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 90,601 nonnegative radicand pairs and all sign intervals for splitting one radical. Retained the nonnegative root condition.",
+        "Enumerated every pairing of the eight cards. Reviewed area versus length, signed velocity, width limits and the half-area reconstruction."
+      ],
+      "practiceChecks": [
+        "Find the side of a square arranged from four equal squares.",
+        "Test whether two negative factors can be placed under separate real roots."
+      ],
+      "coverage": "Product rule with conditions, extracting perfect squares, applying scale and area, exact comparisons, grouping and inverse reasoning.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real square roots. Replaced the overlapping draft about integer products before intake. Only distinct learning tasks counted."
     }
   ],
-  "activeReason": "With the order and signs of roots established, use nonnegativity and the square of a product to explain why the rule works.",
+  "activeReason": "Use the nonnegative-root uniqueness argument for quotients, and forbid a zero divisor before manipulating a ratio.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12726,57 +12809,58 @@
     "unit:foundation-lower-secondary-root-estimate@1": "508df46f5d473cb4e0436593664c2ad3e9103725eaccb990d95d9494f641745f",
     "unit:foundation-lower-secondary-irrational-meaning@1": "dc93d7d6dbf32a0b4db0d30a5393617355855fc55bed54329a82fdf15211b1d4",
     "unit:foundation-lower-secondary-real-line@1": "487c1225f9a5a126ba48044df48a93d0ac1203fe20b6cc0f277299ec4943420c",
-    "unit:foundation-lower-secondary-radical-product@1": "5cb01702967f448dcdf078833ce0760ee637802969ad0ee57739c58aff7de06d"
+    "unit:foundation-lower-secondary-radical-product@1": "5cb01702967f448dcdf078833ce0760ee637802969ad0ee57739c58aff7de06d",
+    "unit:foundation-lower-secondary-radical-division@1": "fbbdfc8e860a326a8bd19e74ba98a33245fdd96c5d16d181d8735500218efc0e"
   },
-  "pendingAfter": "Distinguish numerator and denominator conditions in the quotient rule.",
+  "pendingAfter": "Simplify radicals before adding or subtracting like terms.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-radical-product@1",
+    "unit": "unit:foundation-lower-secondary-radical-division@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-real-line@1",
-    "objective": "learning-objective:foundation-lower-secondary-radical-product@1",
-    "concept": "concept:foundation-lower-secondary-radical-product@1",
-    "course": "course:foundation-lower-secondary-radical-product@1",
+    "prerequisite": "concept:foundation-lower-secondary-radical-product@1",
+    "objective": "learning-objective:foundation-lower-secondary-radical-division@1",
+    "concept": "concept:foundation-lower-secondary-radical-division@1",
+    "course": "course:foundation-lower-secondary-radical-division@1",
     "draftReceipts": [
-      "e3c4b2ec686697888b394bd8cac795aed6202c7753ca5354c7c0d3bb0a146522"
+      "8f31101b186c8da17cf1e9fd2a4a4cb5a4a9b5e2596c5328808db1ce67f9b068"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
+        "advanced": 5,
+        "introductory": 1,
         "standard": 4
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
+        "multiple": 2,
         "numeric": 3,
-        "proof": 3
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-radical-product.json",
-    "lesson": "math-lower-secondary-radical-product-lesson.json",
-    "guide": "math-lower-secondary-radical-product-guide.md",
-    "checkpoint": "authoring/radical-product-factors.txt",
+    "sourcePacket": "foundation-lower-secondary-radical-division.json",
+    "lesson": "math-lower-secondary-radical-division-lesson.json",
+    "guide": "math-lower-secondary-radical-division-guide.md",
+    "checkpoint": "authoring/radical-division-ratios.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "productPairs": 90601,
+      "domainPairs": 40401,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12785,7 +12869,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Replaced a draft overlapping the earlier reduced-radicand count with disjoint card matching. Enumerated all valid matchings. Checked the sign, zero, domain restrictions, coefficients and exact unit conversions.",
+    "review": "Checked the divisor domain, reciprocals and signs including negative factors under positive radicands. Reversed the scale and lane counts and cross-multiplied both average speeds.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

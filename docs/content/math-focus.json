@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-products@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-division@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use signed rational scale factors, explain cancellation and distinguish the magnitude of a product from its sign.",
+  "nextObjective": "Use reciprocals of nonzero numbers, check a quotient by multiplication, and interpret it in context.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11736,9 +11736,93 @@
         "recovery"
       ],
       "scopeNote": "Signed rational values in a common unit. Distances use the absolute difference."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-products@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-difference@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-products@1",
+      "concept": "concept:foundation-lower-secondary-rational-products@1",
+      "course": "course:foundation-lower-secondary-rational-products@1",
+      "draftReceipts": [
+        "ed70eaa5c0245e38ede9b7ccfe14119269a3b39c16452dd040fcd1fccbed4bec"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-products.json",
+      "lesson": "math-lower-secondary-rational-products-lesson.json",
+      "guide": "math-lower-secondary-rational-products-guide.md",
+      "checkpoint": "authoring/rational-products-scale.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "boundedProducts": 17424,
+        "divisibility": 1001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all signed scaling results and divisibility, the top-edge equality, the water conversion in seconds and the distance still missing. Distinguished a counterexample from the general claim about proper fractions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the absolute value and direction of each transformation, cross-cancellation in a single fraction and the two independent routes to the walking shortfall.",
+        "Verified the integer counterexample and the numerator-product bound with 17,424 signed representations, and divisibility for 1,001 integers."
+      ],
+      "practiceChecks": [
+        "Scale a negative position by a positive factor and locate its image.",
+        "Use the distributive property to justify the sign when both factors are negative."
+      ],
+      "coverage": "Signed scaling, reducing common factors, rates and time units, complementary fractions, distributivity, absolute values and divisibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Signed rational multiplication, including zero. The camera scale is supplied as a model."
     }
   ],
-  "activeReason": "Build on positive fractional scaling and signed differences to handle reversal, expansion and contraction.",
+  "activeReason": "Invert the previous scaling operation where possible and distinguish mathematical quotients from admissible counts.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11882,21 +11966,22 @@
     "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b",
     "unit:foundation-lower-secondary-rational-sums@1": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a",
     "unit:foundation-lower-secondary-rational-difference@1": "e4838f83cbca2877d1a3be8c28eaeba78512ff411169e3f02c58a1da0f403a7e",
-    "unit:foundation-lower-secondary-rational-products@1": "997328a31c4a0ec66575889767f0f925c292eef791d76428641da0be45d776cc"
+    "unit:foundation-lower-secondary-rational-products@1": "997328a31c4a0ec66575889767f0f925c292eef791d76428641da0be45d776cc",
+    "unit:foundation-lower-secondary-rational-division@1": "3f4bec0f509c7fea3deec2cf000b400ae7d42ddf80f7c356e7e1dcf0d022a018"
   },
-  "pendingAfter": "Define the reciprocal of a nonzero rational number and justify signed division.",
+  "pendingAfter": "Combine the four operations, interpret parentheses and test intermediate results against the situation.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-products@1",
+    "unit": "unit:foundation-lower-secondary-rational-division@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-difference@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-products@1",
-    "concept": "concept:foundation-lower-secondary-rational-products@1",
-    "course": "course:foundation-lower-secondary-rational-products@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-products@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-division@1",
+    "concept": "concept:foundation-lower-secondary-rational-division@1",
+    "course": "course:foundation-lower-secondary-rational-division@1",
     "draftReceipts": [
-      "ed70eaa5c0245e38ede9b7ccfe14119269a3b39c16452dd040fcd1fccbed4bec"
+      "1d030458a78f0e5d6969ef5ba9e782697b2c5060910eb9aa63cd958f0fbba805"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -11909,8 +11994,8 @@
         "standard": 5
       },
       "type": {
-        "choice": 3,
-        "multiple": 2,
+        "choice": 4,
+        "multiple": 1,
         "numeric": 2,
         "proof": 3
       }
@@ -11919,10 +12004,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-products.json",
-    "lesson": "math-lower-secondary-rational-products-lesson.json",
-    "guide": "math-lower-secondary-rational-products-guide.md",
-    "checkpoint": "authoring/rational-products-scale.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-division.json",
+    "lesson": "math-lower-secondary-rational-division-lesson.json",
+    "guide": "math-lower-secondary-rational-division-guide.md",
+    "checkpoint": "authoring/rational-division-both.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -11930,10 +12015,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 114,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "boundedProducts": 17424,
-      "divisibility": 1001,
+      "quotientChecks": 100,
+      "nonzeroPairs": 10000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11942,7 +12027,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked all signed scaling results and divisibility, the top-edge equality, the water conversion in seconds and the distance still missing. Distinguished a counterexample from the general claim about proper fractions.",
+    "review": "Restored dividends by multiplication using integer cross-products, including zero. Recomputed with BigInt after signed zero affected the numeric assertion. Compared both orders for nonzero inputs and checked the 49 card draws, robot stops and quotient ranking. Wrote the nonzero condition numerically in English.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

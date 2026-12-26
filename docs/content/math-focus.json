@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-line@1",
+  "activeUnit": "unit:foundation-lower-secondary-integer-order@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Locate and label integers on a number line. Infer the origin, unit interval and positions between drawn ticks.",
+  "nextObjective": "Order integers, justify the direction of inequality signs and interpret endpoint conditions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10407,9 +10407,92 @@
         "recovery"
       ],
       "scopeNote": "No operations with negative terms required."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-line@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-signed-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-line@1",
+      "concept": "concept:foundation-lower-secondary-integer-line@1",
+      "course": "course:foundation-lower-secondary-integer-line@1",
+      "draftReceipts": [
+        "6c30af34c9c6cd0e6863c969b82b90f8fe068b92223c6c48d3e7067cd3aa4617"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-line.json",
+      "lesson": "math-lower-secondary-integer-line-lesson.json",
+      "guide": "math-lower-secondary-integer-line-guide.md",
+      "checkpoint": "authoring/integer-line-ticks.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diagramTicks": 5,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified tick and interval counts, exact label positions, fold, zoom, divisibility constraints, both single-label countermodels and the guide layout. Kept the stronger of two photo-origin drafts, excluding the simpler precursor from intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked five drawn ticks, tick labels and coordinates, unknown scales, equal intervals and the physical scale after copying and subdivision.",
+        "Excluded one overlapping photo-origin draft before intake and checked all feasible origin positions for the retained application."
+      ],
+      "practiceChecks": [
+        "Locate the midpoint of an unmarked interval.",
+        "Subdivide a fixed segment without moving its points."
+      ],
+      "coverage": "Origin, interval size, equal spacing, exact locations, hidden ticks, folded strips, scale changes and insufficient data.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Numbers between labeled ticks have positions even when no ticks are drawn for them."
     }
   ],
-  "activeReason": "Use equal intervals to give signed values a position. Separate the drawn marks from the numbers they can represent.",
+  "activeReason": "A calibrated line now supports rigorous comparisons between two negatives, zero and positive values.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10537,21 +10620,22 @@
     "unit:foundation-primary-library-study@1": "ab75f9aabe73b858dd13a7d5bf273aea66c2d6525832ded21b8472fe2534fd0e",
     "unit:foundation-primary-math-journey@1": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29",
     "unit:foundation-lower-secondary-signed-meaning@1": "1d96a1c87ea3560fb8c18760f79b66163d579a887e84d5e5b5252d8bd4f14ca7",
-    "unit:foundation-lower-secondary-integer-line@1": "537b6d5ec47c57f67574270e52ba1646bfcfc9c8349d9c20c8979ab5c13ed66f"
+    "unit:foundation-lower-secondary-integer-line@1": "537b6d5ec47c57f67574270e52ba1646bfcfc9c8349d9c20c8979ab5c13ed66f",
+    "unit:foundation-lower-secondary-integer-order@1": "b4b4f9f00d24e626b16d3d232c6dfa3ed9a284cd1c573e8c6d896650dfed48be"
   },
-  "pendingAfter": "Compare integers, read inequality chains and use inclusive and exclusive bounds.",
+  "pendingAfter": "Compare an integer with its distance from zero and justify the two possible signs.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-line@1",
+    "unit": "unit:foundation-lower-secondary-integer-order@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-signed-meaning@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-line@1",
-    "concept": "concept:foundation-lower-secondary-integer-line@1",
-    "course": "course:foundation-lower-secondary-integer-line@1",
+    "prerequisite": "concept:foundation-lower-secondary-integer-line@1",
+    "objective": "learning-objective:foundation-lower-secondary-integer-order@1",
+    "concept": "concept:foundation-lower-secondary-integer-order@1",
+    "course": "course:foundation-lower-secondary-integer-order@1",
     "draftReceipts": [
-      "6c30af34c9c6cd0e6863c969b82b90f8fe068b92223c6c48d3e7067cd3aa4617"
+      "6d5a2950699078ff676f0b55b44cab6ba0591778e07c6d5cad16dbcf3ea3e828"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -10559,9 +10643,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 3,
         "introductory": 2,
-        "standard": 4
+        "standard": 5
       },
       "type": {
         "choice": 3,
@@ -10574,10 +10658,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-line.json",
-    "lesson": "math-lower-secondary-integer-line-lesson.json",
-    "guide": "math-lower-secondary-integer-line-guide.md",
-    "checkpoint": "authoring/integer-line-ticks.txt",
+    "sourcePacket": "foundation-lower-secondary-integer-order.json",
+    "lesson": "math-lower-secondary-integer-order-lesson.json",
+    "guide": "math-lower-secondary-integer-order-guide.md",
+    "checkpoint": "authoring/integer-order-bounds.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -10587,7 +10671,7 @@
       "localeViews": 90,
       "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "diagramTicks": 5,
+      "distinctPairChecks": 132,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10596,7 +10680,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified tick and interval counts, exact label positions, fold, zoom, divisibility constraints, both single-label countermodels and the guide layout. Kept the stronger of two photo-origin drafts, excluding the simpler precursor from intake.",
+    "review": "Compared negatives and endpoint choices, all four nonzero counterexamples, tied ranks, eligible samples and hidden digits. Tested both possible orders in a 132-case check of distinct pairs for the given lower bound.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

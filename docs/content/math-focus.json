@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-radical-sums@1",
+  "activeUnit": "unit:foundation-lower-secondary-radical-rationalize@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Recognize like radical terms after simplifying and combine their signed coefficients using distribution.",
+  "nextObjective": "Use equivalent fractions to rationalize one radical in a denominator while preserving signs, coefficients and units.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12736,9 +12736,92 @@
         "recovery"
       ],
       "scopeNote": "Real roots, positive divisor and explicit no-loss or constant-unit conditions. Rationalizing denominators is a later skill."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-division@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-sums@1",
+      "concept": "concept:foundation-lower-secondary-radical-sums@1",
+      "course": "course:foundation-lower-secondary-radical-sums@1",
+      "draftReceipts": [
+        "66c8e75420896f70ef276aaca34aa0549d3824be6097c9e280fea6bb95b6a8fa"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-sums.json",
+      "lesson": "math-lower-secondary-radical-sums-lesson.json",
+      "guide": "math-lower-secondary-radical-sums-guide.md",
+      "checkpoint": "authoring/radical-sums-terms.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedPairs": 16200,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared radical parts, integer parts and signs using exact simplification. Checked all four sign choices. The English definition names coefficient 2 before root 3 while Korean and Japanese introduce root 3 first. All three identify 2 as the coefficient of the same root.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 16,200 signed pairs against combined coefficients. Checked unmatched terms, parentheses and the special case of a zero coefficient.",
+        "All language versions put coefficient two on the same radical. Checked area-free length units and equal balance arms. All four sign pairs considered."
+      ],
+      "practiceChecks": [
+        "Combine two lengths by counting shorter rods with the same radical length.",
+        "Subtract a segment after extracting two different square factors."
+      ],
+      "coverage": "Simplification before collection, unlike terms, implicit coefficients, exact lengths and masses, signed groups, inverse problems and cancellation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Rational coefficients and real square roots. Use the distributive property only on common factors."
     }
   ],
-  "activeReason": "Product and quotient rules simplify the terms. Show why neither rule can be transferred directly to addition and subtraction.",
+  "activeReason": "Apply products and quotients of roots to rewrite a denominator. Distinguish rationalizing it from changing the value of the fraction.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12894,57 +12977,58 @@
     "unit:foundation-lower-secondary-real-line@1": "487c1225f9a5a126ba48044df48a93d0ac1203fe20b6cc0f277299ec4943420c",
     "unit:foundation-lower-secondary-radical-product@1": "5cb01702967f448dcdf078833ce0760ee637802969ad0ee57739c58aff7de06d",
     "unit:foundation-lower-secondary-radical-division@1": "fbbdfc8e860a326a8bd19e74ba98a33245fdd96c5d16d181d8735500218efc0e",
-    "unit:foundation-lower-secondary-radical-sums@1": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3"
+    "unit:foundation-lower-secondary-radical-sums@1": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3",
+    "unit:foundation-lower-secondary-radical-rationalize@1": "9641dabe07e6e2ee14bb02b33375d266122057e51da82167e2a7398f1294bc14"
   },
-  "pendingAfter": "Use equivalent fractions to rationalize a single radical in a denominator.",
+  "pendingAfter": "Mix all four operations and distribution with radicals.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-radical-sums@1",
+    "unit": "unit:foundation-lower-secondary-radical-rationalize@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-radical-division@1",
-    "objective": "learning-objective:foundation-lower-secondary-radical-sums@1",
-    "concept": "concept:foundation-lower-secondary-radical-sums@1",
-    "course": "course:foundation-lower-secondary-radical-sums@1",
+    "prerequisite": "concept:foundation-lower-secondary-radical-sums@1",
+    "objective": "learning-objective:foundation-lower-secondary-radical-rationalize@1",
+    "concept": "concept:foundation-lower-secondary-radical-rationalize@1",
+    "course": "course:foundation-lower-secondary-radical-rationalize@1",
     "draftReceipts": [
-      "66c8e75420896f70ef276aaca34aa0549d3824be6097c9e280fea6bb95b6a8fa"
+      "e98bb4b8601be7e9e45ca98ef1b4d17a5aa408bb00640a357dce873cdbaddf81"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 1,
-        "standard": 5
+        "advanced": 5,
+        "introductory": 2,
+        "standard": 3
       },
       "type": {
         "choice": 2,
-        "multiple": 1,
+        "multiple": 2,
         "numeric": 3,
-        "proof": 4
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-radical-sums.json",
-    "lesson": "math-lower-secondary-radical-sums-lesson.json",
-    "guide": "math-lower-secondary-radical-sums-guide.md",
-    "checkpoint": "authoring/radical-sums-terms.txt",
+    "sourcePacket": "foundation-lower-secondary-radical-rationalize.json",
+    "lesson": "math-lower-secondary-radical-rationalize-lesson.json",
+    "guide": "math-lower-secondary-radical-rationalize-guide.md",
+    "checkpoint": "authoring/radical-rationalize-denominators.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 99,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "signedPairs": 16200,
+      "signedFractions": 122000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12953,7 +13037,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared radical parts, integer parts and signs using exact simplification. Checked all four sign choices. The English definition names coefficient 2 before root 3 while Korean and Japanese introduce root 3 first. All three identify 2 as the coefficient of the same root.",
+    "review": "Verified common nonzero multipliers with signed coefficients, excluded zero, checked exact classifications and the minimal odd constraint. Compared whole revolutions and verified minutes versus seconds.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-convert@1",
+  "activeUnit": "unit:foundation-lower-secondary-square-roots@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Turn recurring decimals into reduced fractions by matching and subtracting shifted decimal expansions.",
+  "nextObjective": "Recognize perfect squares, distinguish both square roots from the principal root, and determine signs and units in context.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12154,9 +12154,92 @@
         "recovery"
       ],
       "scopeNote": "Ordinary long division stops at zero remainder. Alternative decimal representations are discussed in the next lesson."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-convert@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-repeat@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-convert@1",
+      "concept": "concept:foundation-lower-secondary-rational-convert@1",
+      "course": "course:foundation-lower-secondary-rational-convert@1",
+      "draftReceipts": [
+        "896ab8ee39bb307503077787e9652987b032cbb9490e9e93f28ef904808d9d89"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-convert.json",
+      "lesson": "math-lower-secondary-rational-convert-lesson.json",
+      "guide": "math-lower-secondary-rational-convert-guide.md",
+      "checkpoint": "authoring/rational-convert-tails.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "finiteTruncations": 200,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Regenerated the actual repeating digits and compared integer cross-products, shifted positions, exact population, disk turns and mural shares. The Japanese lesson introduces the block before the number. Distinguished the proof for an infinite string of nines from finite truncation checks.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Shifted complete periods and regenerated the digits by division, including leading zeros and nonrepeating prefixes. Japanese introduces the block first in the worked example.",
+        "Checked candidate numerators, integer shifts and turn counts. Separated finite truncation bounds through 200 digits from the argument for repeating nines."
+      ],
+      "practiceChecks": [
+        "Shift a prefix and a two-digit period and reduce the result.",
+        "Include the whole part in the subtraction for a decimal above one."
+      ],
+      "coverage": "Pure and mixed recurring decimals, omitted whole part and sign, aligning by block length, exact proportion, synchronized rotations and repeating nines.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Decimal expansions are exact when the repeated block is specified. Multiples of a named quantity are explained before use."
     }
   ],
-  "activeReason": "Students can track repeating blocks. This gives a way to find exact fractions and avoid conclusions based on premature rounding.",
+  "activeReason": "Having studied exact fractions and their decimal representations, reverse squaring to see which familiar inputs have rational square roots.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12305,21 +12388,22 @@
     "unit:foundation-lower-secondary-rational-mixed@1": "cace2422c88ec1fbea058e23a358bc1c2eec7c58f40fe09c9ced2388af4e4c3f",
     "unit:foundation-lower-secondary-rational-finite@1": "6a62b23f12d3af4a3f260635d55066983420b3226a682326c9292829a7f71fc0",
     "unit:foundation-lower-secondary-rational-repeat@1": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502",
-    "unit:foundation-lower-secondary-rational-convert@1": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa"
+    "unit:foundation-lower-secondary-rational-convert@1": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa",
+    "unit:foundation-lower-secondary-square-roots@1": "590d0a2787c567c96b5a04f61e9c0040e8a4cd24c5d274b3ee2289084de0a05d"
   },
-  "pendingAfter": "Introduce square numbers, both square roots, the principal root and its use in interpreting lengths.",
+  "pendingAfter": "Compare nonnegative square roots by squaring and determine justified intervals and approximations.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-convert@1",
+    "unit": "unit:foundation-lower-secondary-square-roots@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-repeat@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-convert@1",
-    "concept": "concept:foundation-lower-secondary-rational-convert@1",
-    "course": "course:foundation-lower-secondary-rational-convert@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-convert@1",
+    "objective": "learning-objective:foundation-lower-secondary-square-roots@1",
+    "concept": "concept:foundation-lower-secondary-square-roots@1",
+    "course": "course:foundation-lower-secondary-square-roots@1",
     "draftReceipts": [
-      "896ab8ee39bb307503077787e9652987b032cbb9490e9e93f28ef904808d9d89"
+      "e5786930e14a5e557ef42c5c7d8c6b897a0ac61390f93204f92a90e0e23e613f"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -12327,14 +12411,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 1,
-        "standard": 3
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -12342,10 +12426,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-convert.json",
-    "lesson": "math-lower-secondary-rational-convert-lesson.json",
-    "guide": "math-lower-secondary-rational-convert-guide.md",
-    "checkpoint": "authoring/rational-convert-tails.txt",
+    "sourcePacket": "foundation-lower-secondary-square-roots.json",
+    "lesson": "math-lower-secondary-square-roots-lesson.json",
+    "guide": "math-lower-secondary-square-roots-guide.md",
+    "checkpoint": "authoring/square-roots-principal.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -12353,9 +12437,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "finiteTruncations": 200,
+      "orderedRepresentations": 77768,
+      "integerAreaCases": 327,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12364,7 +12449,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Regenerated the actual repeating digits and compared integer cross-products, shifted positions, exact population, disk turns and mural shares. The Japanese lesson introduces the block before the number. Distinguished the proof for an infinite string of nines from finite truncation checks.",
+    "review": "Squared both signed roots explicitly and kept zero unique. Verified area and length conversions, coordinate signs, all 180 divisor candidates, four root pairs and the equality boundary for the partitioned square.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

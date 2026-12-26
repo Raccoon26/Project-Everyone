@@ -1,5 +1,10 @@
 import { foundationLookup } from "./tri-language-foundations.ts";
 import {
+  checkOrderFeedback,
+  checkOrderGrading,
+  localizedOrderAnswer,
+} from "./tri-language-order.ts";
+import {
   matchingFocus,
   localizedSteps,
   completionFeedback,
@@ -32,6 +37,7 @@ import {
 } from "../packages/content-schema/src/translation.ts";
 import {
   compare,
+  type ModelAnswer,
   validateModel,
 } from "../packages/assessment-engine/src/grading/evaluators.ts";
 import type { Prompt } from "../packages/assessment-engine/src/contracts.ts";
@@ -611,6 +617,20 @@ function run() {
             )[0];
             if (!result || (result.feedbackVariants?.length ?? 0) !== 2)
               throw new Error("Incomplete localized feedback " + q.id);
+            if (q.data.type === "order") {
+              const { model, policies } = result.bundle;
+              for (const prompt of selected.prompts) {
+                const explanation = prompt.translation
+                  ? result.feedbackVariants?.find(
+                      (item) => item.locale === prompt.locale,
+                    )
+                  : result.feedback;
+                if (!explanation)
+                  throw new Error("Missing ordered feedback " + q.id);
+                checkOrderFeedback(prompt, explanation, model, privateRecords);
+                checkOrderGrading(prompt, model, policies[0]!.policy);
+              }
+            }
             if (
               q.links.some((link) => link.role === "hint") &&
               result.hints.some((hint) => hint.variants?.length !== 2)
@@ -930,10 +950,11 @@ function run() {
           const rubric = rubricLink ? find(rubricLink.target) : undefined;
           const isManual = q.data.type === "proof";
           const isMulti = q.data.type === "multiple";
-          const selectable = q.data.type === "choice" || isMulti;
+          const isOrder = q.data.type === "order";
+          const selectable = q.data.type === "choice" || isMulti || isOrder;
           if (
             !languages.includes(q.locale as Language) ||
-            !["choice", "numeric", "proof", "multiple"].includes(
+            !["choice", "numeric", "proof", "multiple", "order"].includes(
               String(q.data.type),
             ) ||
             refs.length !== (diagram ? 4 : 3) ||
@@ -945,7 +966,7 @@ function run() {
             (selectable && practice.choices?.length !== 4)
           )
             throw new Error(
-              "Use four choices, exact multiple selections, numeric or a manual proof with its linked rubric; additional assets and hints need exact authored fields",
+              "Use four choices, exact multiple selections, four ordered steps, numeric or a manual proof with its linked rubric; additional assets and hints need exact authored fields",
             );
           const policy = grading.data.policy as {
             rule: GradingRule;
@@ -963,6 +984,7 @@ function run() {
             description?: string;
           }[];
           const sourceFeedback = feedback.data.feedback as {
+            answer: string;
             review?: string;
             steps: string[];
             misconceptions: { code: string; text: string }[];
@@ -980,6 +1002,27 @@ function run() {
           const records: ContentRecord[] = [];
           const retained: ContentRecord[] = [];
           const chosen = (answer.data.choices ?? []) as string[];
+          const orderedModel = isOrder
+            ? (answer.data as ModelAnswer)
+            : undefined;
+          if (orderedModel) {
+            if (sourceFeedback.answer !== orderedModel.response)
+              throw new Error(
+                "Source order answer and explanation disagree " + q.id,
+              );
+            checkOrderGrading(
+              {
+                key: exactKey(q),
+                locale: q.locale,
+                type: "order",
+                title: q.title,
+                prompt: String(q.data.prompt),
+                choices: practice.choices,
+              },
+              orderedModel,
+              policy,
+            );
+          }
           const checkedVersions = [
             {
               locale: q.locale,
@@ -1023,7 +1066,6 @@ function run() {
                 );
               const translated = solutionVariant.data
                 .feedback as typeof sourceFeedback & {
-                answer: string;
                 keyIdea: string;
               };
               const options = questionVariant.data.questionChoices as
@@ -1096,15 +1138,19 @@ function run() {
             const choices = selectable ? fields.splice(0, 4) : undefined;
             if (!choices && fields.shift() !== "-")
               throw new Error("Use '-' for numeric completions");
-            const { answerText, keyIdea, steps, misconception } =
-              completionFeedback(fields, sourceFeedback.steps.length);
+            const {
+              answerText: suppliedAnswer,
+              keyIdea,
+              steps,
+              misconception,
+            } = completionFeedback(fields, sourceFeedback.steps.length);
             if (
               tag !== locale ||
               ![
                 title,
                 prompt,
                 ...(choices ?? []),
-                answerText,
+                suppliedAnswer,
                 keyIdea,
                 ...steps,
                 misconception,
@@ -1117,8 +1163,13 @@ function run() {
               id: practice.choices![index]!.id,
               text: text!,
             }));
+            const answerText =
+              isOrder && !reuse
+                ? localizedOrderAnswer(questionChoices!, chosen, suppliedAnswer)
+                : suppliedAnswer;
             if (
               questionChoices &&
+              !isOrder &&
               !isMulti &&
               (chosen.length !== 1 ||
                 questionChoices.find((choice) => choice.id === chosen[0])
@@ -1229,18 +1280,21 @@ function run() {
             }
             const localized: Prompt = {
               key: exactKey(q),
-              type: q.data.type as "choice" | "multiple" | "numeric" | "proof",
+              type: q.data.type as
+                "choice" | "multiple" | "numeric" | "proof" | "order",
               locale,
               title: title!,
               prompt: prompt!,
               choices: questionChoices,
             };
-            const model = {
+            const model = orderedModel ?? {
               response: String(answer.data.response),
               ...(questionChoices ? { choices: chosen } : {}),
             };
-            validateModel(localized, model, policy.rule);
-            if (isManual) {
+            if (!isOrder) validateModel(localized, model, policy.rule);
+            if (isOrder) {
+              checkOrderGrading(localized, model, policy);
+            } else if (isManual) {
               for (const value of ["", answerText!]) {
                 const mark = compare(
                   localized,

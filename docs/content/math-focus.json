@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-library-study@1",
+  "activeUnit": "unit:foundation-primary-math-journey@1",
   "activePhase": "primary",
-  "nextObjective": "Select the correct counting unit and denominator when interpreting library records.",
+  "nextObjective": "Select and justify methods across measurement, arithmetic, shape and data in a cumulative primary assessment.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10159,9 +10159,92 @@
         "recovery"
       ],
       "scopeNote": "Idealized flat plans and exact units only. Do not infer actual construction tolerances."
+    },
+    {
+      "unit": "unit:foundation-primary-library-study@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-garden-plan@1",
+      "objective": "learning-objective:foundation-primary-library-study@1",
+      "concept": "concept:foundation-primary-library-study@1",
+      "course": "course:foundation-primary-library-study@1",
+      "draftReceipts": [
+        "9fed340266cad1979599a36fcfe29726348637f33d54787842867bbc7e7c8aea"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-library-study.json",
+      "lesson": "math-primary-library-study-lesson.json",
+      "guide": "math-primary-library-study-guide.md",
+      "checkpoint": "authoring/library-study-records.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "possibleSurveyTables": 19,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconciled stock and flows, a closed-day extension and shelf constraints. Cross-checked all nineteen feasible survey tables, distinct readers versus books, fair draws and two lists with the same mean and maximum but different medians.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed all nineteen feasible survey tables, fair draws and competing median examples.",
+        "Reconciled opening balances, closure rules, overlap of readers and distinct titles, and whole books per shelf."
+      ],
+      "practiceChecks": [
+        "Compare visitor shares despite identical non-borrower counts.",
+        "Compute a combined average with a stated counting unit."
+      ],
+      "coverage": "Records and units, time, capacity, inference, probability and nonunique summaries.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Check who is counted in each period and whether repeat visits count twice."
     }
   ],
-  "activeReason": "After checking physical quantities, distinguish flows, people, periods, and stocks in recorded data.",
+  "activeReason": "Assess transfer to unfamiliar contexts before moving to signed numbers.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10286,57 +10369,57 @@
     "unit:foundation-primary-growing-patterns@1": "1077fca7d7e3a5a3ceafcfc73b0be7b92e81dd16bbd34d48bc8acad00a194d48",
     "unit:foundation-primary-equal-values@1": "89e341d255fcaf946da16f8c904fe4027fddb494b1d8d9a789b0be5286308ff8",
     "unit:foundation-primary-garden-plan@1": "716de5654fb13f6e5c12645ed636ce7df8037bb776027b013b0854785aee89e0",
-    "unit:foundation-primary-library-study@1": "ab75f9aabe73b858dd13a7d5bf273aea66c2d6525832ded21b8472fe2534fd0e"
+    "unit:foundation-primary-library-study@1": "ab75f9aabe73b858dd13a7d5bf273aea66c2d6525832ded21b8472fe2534fd0e",
+    "unit:foundation-primary-math-journey@1": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29"
   },
-  "pendingAfter": "Combine number, shape, measurement and reasoning in an integrated mathematics outing.",
+  "pendingAfter": "Introduce integers with opposite directions, zero and a chosen reference.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-library-study@1",
+    "unit": "unit:foundation-primary-math-journey@1",
     "state": "IN_PROGRESS",
     "level": 2,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-garden-plan@1",
-    "objective": "learning-objective:foundation-primary-library-study@1",
-    "concept": "concept:foundation-primary-library-study@1",
-    "course": "course:foundation-primary-library-study@1",
+    "prerequisite": "concept:foundation-primary-library-study@1",
+    "objective": "learning-objective:foundation-primary-math-journey@1",
+    "concept": "concept:foundation-primary-math-journey@1",
+    "course": "course:foundation-primary-math-journey@1",
     "draftReceipts": [
-      "9fed340266cad1979599a36fcfe29726348637f33d54787842867bbc7e7c8aea"
+      "58af4c9122b1a796c3319efab24808cab247fea02f66bf6e9d0de07ce08d68c1"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
-        "numeric": 2,
-        "proof": 4
+        "numeric": 4,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-library-study.json",
-    "lesson": "math-primary-library-study-lesson.json",
-    "guide": "math-primary-library-study-guide.md",
-    "checkpoint": "authoring/library-study-records.txt",
+    "sourcePacket": "foundation-primary-math-journey.json",
+    "lesson": "math-primary-math-journey-lesson.json",
+    "guide": "math-primary-math-journey-guide.md",
+    "checkpoint": "authoring/math-journey-checkpoints.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 105,
+      "responseChecks": 102,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "possibleSurveyTables": 19,
+      "boothAssignments": 729,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10345,7 +10428,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Reconciled stock and flows, a closed-day extension and shelf constraints. Cross-checked all nineteen feasible survey tables, distinct readers versus books, fair draws and two lists with the same mean and maximum but different medians.",
+    "review": "Integrated primary assessment. Checked decimal loads, whole boxes for workshop parts, ratios, all schedules, reflection then rotation, all 729 stack configurations and all 729 booth assignments. Recovered the common time window and checked net height by a forward walk.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

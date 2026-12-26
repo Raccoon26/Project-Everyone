@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1444,
+  "stagedNew": 1454,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2444,
-  "remainingDistinctQuestions": 497556,
-  "distinctTargetPercent": 0.4888,
+  "cumulativeOriginalCandidates": 2454,
+  "remainingDistinctQuestions": 497546,
+  "distinctTargetPercent": 0.4908,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1537,
-  "combinedAllThreeStructural": 1538,
+  "stagedAllThreeInternal": 1547,
+  "combinedAllThreeStructural": 1548,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1444,
+      "newWrittenAndInternallyChecked": 1454,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1545,
-      "combinedStructurallyComplete": 1543
+      "combinedWritten": 1555,
+      "combinedStructurallyComplete": 1553
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1444,
+      "newWrittenAndInternallyChecked": 1454,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1544,
-      "combinedStructurallyComplete": 1539
+      "combinedWritten": 1554,
+      "combinedStructurallyComplete": 1549
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1444,
+      "newWrittenAndInternallyChecked": 1454,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2438,
-      "combinedStructurallyComplete": 2438
+      "combinedWritten": 2448,
+      "combinedStructurallyComplete": 2448
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1359,
-      "cumulative": 1396
+      "stagedNew": 1369,
+      "cumulative": 1406
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 1179,
-      "cumulative": 1295
+      "stagedNew": 1189,
+      "cumulative": 1305
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 480,
-      "cumulative": 1066
+      "stagedNew": 482,
+      "cumulative": 1068
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 185,
-      "cumulative": 278
+      "stagedNew": 186,
+      "cumulative": 279
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 359,
-      "cumulative": 503
+      "stagedNew": 363,
+      "cumulative": 507
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 416,
-      "cumulative": 556
+      "stagedNew": 419,
+      "cumulative": 559
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 44720128,
-    "activePayloadBytes": 37337832,
-    "newPayloadBytes": 36284722,
+    "bytes": 44994560,
+    "activePayloadBytes": 37594340,
+    "newPayloadBytes": 36541230,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3500,6 +3500,11 @@
         "bytes": 10017
       },
       {
+        "file": "foundation-primary-math-journey.json",
+        "sha256": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29",
+        "bytes": 9760
+      },
+      {
         "file": "foundation-primary-mean-change.json",
         "sha256": "4bdb8d8a41615fb12de5c11743b2a50285899ae6b768cfba2ee8e17e97cd5d8d",
         "bytes": 9460
@@ -4073,6 +4078,16 @@
         "file": "math-flat-solid-sources.md",
         "sha256": "2b29f60474ce73ba04ae01748a05469a5504eeda6e0f57055666c481d2d9c0a0",
         "bytes": 1188
+      },
+      {
+        "file": "math-journey-checkpoints.txt",
+        "sha256": "37755fbb051c7c437d8f0d044061e4bdae1de6859bd3f3c4f2bb3a1a48af7a7c",
+        "bytes": 35125
+      },
+      {
+        "file": "math-journey-logic.txt",
+        "sha256": "d0d97785c688e5e698f8efc5c6bd1e26dceb7337f8568e8c7fdf1c6741c6be8b",
+        "bytes": 10447
       },
       {
         "file": "math-journey-models.txt",
@@ -4723,6 +4738,16 @@
         "file": "math-primary-lines-lesson.json",
         "sha256": "fba6c8814bdd13d1dd2a1b5515b2c6d48b15268b1a6521876409b2c7e958c11e",
         "bytes": 4000
+      },
+      {
+        "file": "math-primary-math-journey-guide.md",
+        "sha256": "19c468eb5418e238946d30faeb2e3bb22ba6d4d1d97e0fd6ac690d8c3e5f39d7",
+        "bytes": 2308
+      },
+      {
+        "file": "math-primary-math-journey-lesson.json",
+        "sha256": "f15d7079440fa8a2508bd6811d283e8961352ff9853f646ea96f36ff431c0442",
+        "bytes": 3606
       },
       {
         "file": "math-primary-mean-change-guide.md",
@@ -6556,27 +6581,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1537,
-      "questionAndGradingProjection": 1529,
+      "boundedRegistryAndPublicationRejection": 1547,
+      "questionAndGradingProjection": 1539,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 75651.82539999999,
-      "verifiedRssBytes": 481755136
+      "verifiedMs": 80240.2255,
+      "verifiedRssBytes": 606724096
     },
-    "checkpoint": "authoring/library-study-records.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/math-journey-checkpoints.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-library-study@1",
+        "unit": "unit:foundation-primary-math-journey@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-garden-plan@1"],
-        "disciplineCount": 1396,
-        "levelCount": 1295,
+        "prerequisites": ["concept:foundation-primary-library-study@1"],
+        "disciplineCount": 1406,
+        "levelCount": 1305,
         "unitCount": 10
       }
     ],
@@ -6586,7 +6611,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-library-study-lesson.json check. Use math-primary-library-study-guide.md. Last library-study-records. Next math-journey, cumulative primary assessment. Two draft groups present."
+    "resume": "math-primary-math-journey-lesson.json check. Use math-primary-math-journey-guide.md. Last math-journey-checkpoints. Next lower-secondary directed integers and zero."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -6606,13 +6631,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 310696,
-      "bytes": 17238187526,
+      "files": 311168,
+      "bytes": 17249472889,
       "linksSkipped": 3215,
-      "eFree": 2471766441984
+      "eFree": 2471753809920
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during cost-plans. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during math-journey. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -6627,11 +6652,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1402,
+    "privateSamples": 1412,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 12618,
-    "privateFeedbackLanguageRenderChecks": 12618,
-    "privateGradingResponseChecks": 16989,
+    "privateQuestionLanguageRenderChecks": 12708,
+    "privateFeedbackLanguageRenderChecks": 12708,
+    "privateGradingResponseChecks": 17091,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -6674,24 +6699,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T07:40:26.931Z",
+  "checkedAt": "2026-12-26T07:44:42.803Z",
   "gitCheckpoint": {
-    "commit": "8e4280fecf7525c135b6cb68ffdfd532ce2a3cfc",
-    "stagedNew": 1434,
+    "commit": "1aaa0bede3ca87b70e73b7bce89f7fa4decd6da3",
+    "stagedNew": 1444,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1355,
+    "newOriginals": 1365,
     "existingCompletions": 20,
-    "distinctQuestions": 1375,
-    "lessonTranslations": 1432,
+    "distinctQuestions": 1385,
+    "lessonTranslations": 1444,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 252,
-    "distinctTranslatedRecordIds": 13196,
+    "acceptedReceipts": 253,
+    "distinctTranslatedRecordIds": 13294,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

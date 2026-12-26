@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-like@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-pattern@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Identify like terms, combine signed coefficients and explain why values are preserved.",
+  "nextObjective": "Justify a formula from the structure of a pattern, its start and the way it changes.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13564,9 +13564,434 @@
         "recovery"
       ],
       "scopeNote": "Degree is determined after simplification. Degree of the zero polynomial is left undefined."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-like@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-terms@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-like@1",
+      "concept": "concept:foundation-lower-secondary-algebra-like@1",
+      "course": "course:foundation-lower-secondary-algebra-like@1",
+      "draftReceipts": [
+        "c75d934bfc3d9a6765464d70665014871c14762861b777e747c16aa309ecb894"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-like.json",
+      "lesson": "math-lower-secondary-algebra-like-lesson.json",
+      "guide": "math-lower-secondary-algebra-like-guide.md",
+      "checkpoint": "authoring/algebra-like-collect.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "likeTermPairs": 130321,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all eight sign patterns for a unique reconstruction, counted pairs, used 130,321 input pairs and justified why integer coefficients cannot cancel a half integer. Replaced a counterexample too close to the substitution exercise. Retested the product in exact integer arithmetic after the checker distinguished signed zeros.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the eight sign patterns, counted pairs, cleared fractional denominators, and tested simplifications with 130,321 input pairs. Recomputed the product with exact integers to avoid distinguishing positive and negative zero.",
+        "Replaced a second counterexample on evaluating at one input with a sign reconstruction. Preserved the three original drafts separately from the selected batch."
+      ],
+      "practiceChecks": [
+        "Group negative coefficients and keep the other variable separate.",
+        "Put commuted factors in matching order before subtracting."
+      ],
+      "coverage": "Matching exponents, signed and fractional coefficients, constant terms, reconstruction, cancellation, restrictions and invariance of values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use the same meaning for each letter throughout an expression. Additional equality constraints are stated explicitly."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-factor@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-like@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-factor@1",
+      "concept": "concept:foundation-lower-secondary-algebra-factor@1",
+      "course": "course:foundation-lower-secondary-algebra-factor@1",
+      "draftReceipts": [
+        "283ed1734a881b66565c3019403bf1b74ada4bdb747ab29935c3c619900c5b93"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 9,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 0,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-factor.json",
+      "lesson": "math-lower-secondary-algebra-factor-lesson.json",
+      "guide": "math-lower-secondary-algebra-factor-guide.md",
+      "checkpoint": "authoring/algebra-factor-distribute.txt",
+      "evidence": {
+        "independentRecount": 9,
+        "manualItems": 3,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 9,
+        "localeViews": 81,
+        "responseChecks": 135,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distributiveInputs": 40001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared expanded and factored forms on 40,001 integers and checked sign, coprimality and scaling separately. Used exact integer results for the nested product after detecting signed zero. Verified the parity proof requires an integer input. Matched the leading English multiplier to the source expression in all three reordered lesson lines.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared expanded and factored expressions over 40,001 integers and checked the sign and coprimality of the primitive integer form. Represented zero as a mathematical integer in the nested distribution comparison.",
+        "Matched the word order of English factoring prompts to the factor and original expression in both other languages. Verified the general evenness argument and the rational counterexample."
+      ],
+      "practiceChecks": [
+        "Halve each term and check the result by doubling.",
+        "Keep a unit term inside when extracting a factor equal to the constant term."
+      ],
+      "coverage": "Expansion and factoring, negative signs and fractional factors, nested groups, common expressions, counting items and evenness.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Numerical factoring uses a nonzero multiplier. The rectangle uses positive lengths. The distributive property holds for every real input.",
+      "retainedPractice": {
+        "ids": ["question:tri-algebra-factor-expand@1"],
+        "sourceObjectives": [
+          "question:linear-equation-balance-distributive-error@1"
+        ],
+        "localeViews": 9,
+        "gradingChecks": 12,
+        "records": 13,
+        "partOfRecordsAdded": true,
+        "reason": "The existing central question on expanding a negative multiple of a difference tests the same sign reasoning. Keep this numerical variation for practice only."
+      }
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-factor@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-sums@1",
+      "concept": "concept:foundation-lower-secondary-algebra-sums@1",
+      "course": "course:foundation-lower-secondary-algebra-sums@1",
+      "draftReceipts": [
+        "0b0eaecb7c0e9eee8a4c97680cff6d296ef0453caf8451f65bb7629487e791a3"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-sums.json",
+      "lesson": "math-lower-secondary-algebra-sums-lesson.json",
+      "guide": "math-lower-secondary-algebra-sums-guide.md",
+      "checkpoint": "authoring/algebra-sums-signed.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 138,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedPairs": 78961,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked the sign on each term through inverse addition and verified 78,961 integer pairs using scaled integer forms. Compared signed moves with total distance and bounded the mistaken addition question to identities in x.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked inverse addition and nested subtraction with 78,961 pairs using integer-scaled fractions. Compared total distance with signed displacement and interpreted the lead in either direction.",
+        "Specified a formula valid for all inputs when asking about undoing an erroneous addition. The earlier expansion exercise was retained separately as practice after comparison with the central equation bank."
+      ],
+      "practiceChecks": [
+        "Find a constant sum from opposite coefficients.",
+        "Show that reversing subtraction negates the difference."
+      ],
+      "coverage": "Whole-expression addition and subtraction, missing parts, reversed operations, shared terms, cancellation and context-dependent signs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Single-variable expressions with real coefficients. Context may restrict the domain to positive counts or distances."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-scaling@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-sums@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-scaling@1",
+      "concept": "concept:foundation-lower-secondary-algebra-scaling@1",
+      "course": "course:foundation-lower-secondary-algebra-scaling@1",
+      "draftReceipts": [
+        "a40021b30bc87eb103bb312c0756ceba0bd8c4231377ff74451ab6e4a316f669"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-scaling.json",
+      "lesson": "math-lower-secondary-algebra-scaling-lesson.json",
+      "guide": "math-lower-secondary-algebra-scaling-guide.md",
+      "checkpoint": "authoring/algebra-scaling-reciprocals.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "scalePairs": 87001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified 87,001 pairs for signed scaling and reversal when the multiplier is nonzero. Checked the reciprocal sign, compounded resize factors, unit rate, distance versus a signed position, and the smallest positive multiplier by enumeration and reduced denominators.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 87,001 input and multiplier pairs. Verified that multiplying by zero is defined but not reversible and that division by zero is undefined.",
+        "Matched the time basis for the rate, the reference width for the second percentage change, the reflected position and its distance, and the least integer multiplier for the reduced denominators."
+      ],
+      "practiceChecks": [
+        "Keep the unit term when dividing all terms of a linear expression.",
+        "Compute the combined multiplier after two successive halvings."
+      ],
+      "coverage": "Products and quotients with fractions, scalar reversibility, rates, composite scale, reflected coordinates and denominator clearing.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Scaling by a real number can produce a constant. Division and reversal of a scaling require a nonzero number."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-model@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-scaling@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-model@1",
+      "concept": "concept:foundation-lower-secondary-algebra-model@1",
+      "course": "course:foundation-lower-secondary-algebra-model@1",
+      "draftReceipts": [
+        "ab53e32b17fa1c9005bb77610a22aafea315f1c3a0532e2e9a0a4b026cc30762"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-model.json",
+      "lesson": "math-lower-secondary-algebra-model-lesson.json",
+      "guide": "math-lower-secondary-algebra-model-guide.md",
+      "checkpoint": "authoring/algebra-model-context.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 183,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "modelPairs": 67340,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Replaced an overlapping membership exercise with place values and reversal. Verified all 36 ordered pairs of nonzero digits with the first larger and checked the other models including rates, unequal flight counts and the break replacement using 67,340 input pairs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "A second workshop attendance model overlapped the earlier membership question. Replaced it with digit reversal and checked all 36 permitted digit pairs.",
+        "Checked time and rate units, change of reference, the first fee boundary, package mass, a single replacement break, a weighted mean and insufficient information. Used 67,340 input pairs."
+      ],
+      "practiceChecks": [
+        "Express the lower shelf count when it holds fewer books.",
+        "Reverse the reference shelf and verify the result by subtraction."
+      ],
+      "coverage": "Order of operations in words, reference quantities, place value, package and rate units, changing bases, modeling and scope.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Where counts are needed use integers. Measured quantities may take fractional values. Interpret expressions only under their stated conditions."
     }
   ],
-  "activeReason": "Verify that powers and variable parts match before collecting terms. Distinguish a universal rewrite from a constraint on inputs.",
+  "activeReason": "Use contextual models to progress from a finite table to an argument about all permitted indices.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13732,57 +14157,62 @@
     "unit:foundation-lower-secondary-algebra-notation@1": "3a93feba738be3116ed47a2196128a1f8891750f53e6fb428dcfc92fe3746723",
     "unit:foundation-lower-secondary-algebra-substitution@1": "f4092f4fb580aef7e58d5fd4b336216b556e2b93b5d1cddcbee91549383da199",
     "unit:foundation-lower-secondary-algebra-terms@1": "e2f391e93f6e854a686d64a7470ea343328c03c107c7753fc44490afc8701492",
-    "unit:foundation-lower-secondary-algebra-like@1": "eb18d09929106f390851650e24f7bd8e213ce3304dbab1c118b72c25080ed99c"
+    "unit:foundation-lower-secondary-algebra-like@1": "eb18d09929106f390851650e24f7bd8e213ce3304dbab1c118b72c25080ed99c",
+    "unit:foundation-lower-secondary-algebra-factor@1": "270b2419189e798217407f44e6641edf2012b0bfc510fdc41a8d89136316df2d",
+    "unit:foundation-lower-secondary-algebra-sums@1": "f44b874da68e931ea5d92a502344a0eab2cd7188697e99d317ec9166f0e93ff9",
+    "unit:foundation-lower-secondary-algebra-scaling@1": "c24ee0b2e3d598a1b4873318551c815eea601558042ca3cf38c660e63bf2b64c",
+    "unit:foundation-lower-secondary-algebra-model@1": "b9a699cae54c62f55bd2a2a28cf3c55850a2b83de67a17f19db27261863e69c9",
+    "unit:foundation-lower-secondary-algebra-pattern@1": "1ddbe7a9f9d6619ccfb91068ea1ecc47e23936d767e2b63a8b653924e7d183cd"
   },
-  "pendingAfter": "Distribute multiplication over a sum or difference and factor a common multiplier.",
+  "pendingAfter": "Synthesize notation, evaluation, like terms and modeling before introducing equations.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-like@1",
+    "unit": "unit:foundation-lower-secondary-algebra-pattern@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-terms@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-like@1",
-    "concept": "concept:foundation-lower-secondary-algebra-like@1",
-    "course": "course:foundation-lower-secondary-algebra-like@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-model@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-pattern@1",
+    "concept": "concept:foundation-lower-secondary-algebra-pattern@1",
+    "course": "course:foundation-lower-secondary-algebra-pattern@1",
     "draftReceipts": [
-      "c75d934bfc3d9a6765464d70665014871c14762861b777e747c16aa309ecb894"
+      "04797970a8c8f491c88378101e5a29b26f7b3ef10bef1fbc80469f8e6044bd80"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
+        "advanced": 5,
+        "introductory": 1,
         "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
-        "proof": 3
+        "numeric": 1,
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-like.json",
-    "lesson": "math-lower-secondary-algebra-like-lesson.json",
-    "guide": "math-lower-secondary-algebra-like-guide.md",
-    "checkpoint": "authoring/algebra-like-collect.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-pattern.json",
+    "lesson": "math-lower-secondary-algebra-pattern-lesson.json",
+    "guide": "math-lower-secondary-algebra-pattern-guide.md",
+    "checkpoint": "authoring/algebra-pattern-structure.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 144,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "likeTermPairs": 130321,
+      "stripPairs": 32400,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13791,7 +14221,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked all eight sign patterns for a unique reconstruction, counted pairs, used 130,321 input pairs and justified why integer coefficients cannot cancel a half integer. Replaced a counterexample too close to the substitution exercise. Retested the product in exact integer arithmetic after the checker distinguished signed zeros.",
+    "review": "Checked 32,400 strip joins. Counted the lit cells directly for odd and even grids and counted exposed edges of each staircase up to height 180. Distinguished scene indices from bar counts, with the same seven-light increase in all languages.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

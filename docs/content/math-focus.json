@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-factor-squares@1",
+  "activeUnit": "unit:foundation-lower-secondary-factor-trinomials@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Tell a difference of squares from the square of a difference. Check signs, middle terms and admissible lengths.",
+  "nextObjective": "Match the coefficient sum and product, group terms and verify candidate products by expansion.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16060,9 +16060,92 @@
         "recovery"
       ],
       "scopeNote": "Factoring by extraction and grouping before applying special identities."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-factor-squares@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-factor-common@1",
+      "objective": "learning-objective:foundation-lower-secondary-factor-squares@1",
+      "concept": "concept:foundation-lower-secondary-factor-squares@1",
+      "course": "course:foundation-lower-secondary-factor-squares@1",
+      "draftReceipts": [
+        "2aa64262bc1d8f73d4f3718095c932c258af1cebb335f813779c8814e782dc09"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-factor-squares.json",
+      "lesson": "math-lower-secondary-factor-squares-lesson.json",
+      "guide": "math-lower-secondary-factor-squares-guide.md",
+      "checkpoint": "authoring/factor-squares-patterns.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "factorSquareChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked square coefficients using exact rescaling, positive lengths, integer residues, both changing edge lengths and 8,001 integer inputs. Clarified that a negative coefficient does not force a term to be negative at zero.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked candidate square coefficients after exact rescaling, including the sign and size of the middle term and a positive side length.",
+        "Checked integer residues and both changing edge lengths. Confirmed the real sum of squares counterexample."
+      ],
+      "practiceChecks": [
+        "Treat a binomial as the first base in a difference of squares.",
+        "Keep parentheses around the second base when finding the difference."
+      ],
+      "coverage": "Perfect squares, difference of squares and sign constraints in algebra and geometry.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real and integer examples. General trinomials follow."
     }
   ],
-  "activeReason": "An extracted factor can expose a square pattern. Expanded products provide a check and a way to rule out incorrect patterns.",
+  "activeReason": "Recognizing squares is useful but not enough for unlike factors. Compare the full expansion even after successful sample evaluations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16258,9 +16341,10 @@
     "unit:foundation-lower-secondary-systems-synthesis@1": "14650f94e7ce176f211bbf6dc088051fdb7b9edb5cb0e03bdb37e2f42cb09ab4",
     "unit:foundation-lower-secondary-products-identities@1": "dfb90ac7363a26ed6df8a3e9c5f59d5fb3b1caa579db4c5d94661b8c6b171f3e",
     "unit:foundation-lower-secondary-factor-common@1": "e74133132eb9e1f5fca6edfb98882b309652b003b1c467b29ab6851ae91a6f0f",
-    "unit:foundation-lower-secondary-factor-squares@1": "41cca33652b24ba65f6443d6855c6436a70326ce76aa36d8bb10d6f32636e433"
+    "unit:foundation-lower-secondary-factor-squares@1": "41cca33652b24ba65f6443d6855c6436a70326ce76aa36d8bb10d6f32636e433",
+    "unit:foundation-lower-secondary-factor-trinomials@1": "76dddf057374e3fbd86b1e7a17fb7f5104fb7f6b1f83df498ad483212335173b"
   },
-  "pendingAfter": "Factor quadratic trinomials with signed integer coefficients.",
+  "pendingAfter": "Solve by the zero product property without losing any root.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16315,17 +16399,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-factor-squares@1",
+    "unit": "unit:foundation-lower-secondary-factor-trinomials@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-factor-common@1",
-    "objective": "learning-objective:foundation-lower-secondary-factor-squares@1",
-    "concept": "concept:foundation-lower-secondary-factor-squares@1",
-    "course": "course:foundation-lower-secondary-factor-squares@1",
+    "prerequisite": "concept:foundation-lower-secondary-factor-squares@1",
+    "objective": "learning-objective:foundation-lower-secondary-factor-trinomials@1",
+    "concept": "concept:foundation-lower-secondary-factor-trinomials@1",
+    "course": "course:foundation-lower-secondary-factor-trinomials@1",
     "draftReceipts": [
-      "2aa64262bc1d8f73d4f3718095c932c258af1cebb335f813779c8814e782dc09"
+      "58a4f646f00c7de4ff6f44b8c40a0ce6efee4d9ff3efa89a51f02206b824abd9"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16338,9 +16422,9 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -16348,10 +16432,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-factor-squares.json",
-    "lesson": "math-lower-secondary-factor-squares-lesson.json",
-    "guide": "math-lower-secondary-factor-squares-guide.md",
-    "checkpoint": "authoring/factor-squares-patterns.txt",
+    "sourcePacket": "foundation-lower-secondary-factor-trinomials.json",
+    "lesson": "math-lower-secondary-factor-trinomials-lesson.json",
+    "guide": "math-lower-secondary-factor-trinomials-guide.md",
+    "checkpoint": "authoring/factor-trinomials-split.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16359,9 +16443,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "factorSquareChecks": 8001,
+      "trinomialChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16370,7 +16454,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked square coefficients using exact rescaling, positive lengths, integer residues, both changing edge lengths and 8,001 integer inputs. Clarified that a negative coefficient does not force a term to be negative at zero.",
+    "review": "Enumerated all positive divisors for the ordered factors and both leading signs for the impossible integer factorization. Checked coefficient matches and counterexamples even after two evaluations, plus 8,001 exact inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

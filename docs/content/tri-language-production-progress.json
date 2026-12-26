@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2153,
+  "stagedNew": 2163,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3153,
-  "remainingDistinctQuestions": 496847,
-  "distinctTargetPercent": 0.6306,
+  "cumulativeOriginalCandidates": 3163,
+  "remainingDistinctQuestions": 496837,
+  "distinctTargetPercent": 0.6326,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2259,
-  "combinedAllThreeStructural": 2260,
+  "stagedAllThreeInternal": 2269,
+  "combinedAllThreeStructural": 2270,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2153,
+      "newWrittenAndInternallyChecked": 2163,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2267,
-      "combinedStructurallyComplete": 2265
+      "combinedWritten": 2277,
+      "combinedStructurallyComplete": 2275
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2153,
+      "newWrittenAndInternallyChecked": 2163,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2266,
-      "combinedStructurallyComplete": 2261
+      "combinedWritten": 2276,
+      "combinedStructurallyComplete": 2271
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2153,
+      "newWrittenAndInternallyChecked": 2163,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3147,
-      "combinedStructurallyComplete": 3147
+      "combinedWritten": 3157,
+      "combinedStructurallyComplete": 3157
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2068,
-      "cumulative": 2105
+      "stagedNew": 2078,
+      "cumulative": 2115
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 717,
-      "cumulative": 864
+      "stagedNew": 727,
+      "cumulative": 874
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 674,
-      "cumulative": 1260
+      "stagedNew": 676,
+      "cumulative": 1262
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 299,
-      "cumulative": 392
+      "stagedNew": 301,
+      "cumulative": 394
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 531,
-      "cumulative": 675
+      "stagedNew": 534,
+      "cumulative": 678
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 645,
-      "cumulative": 785
+      "stagedNew": 648,
+      "cumulative": 788
     },
     "symbolic": {
       "registered": 0,
@@ -319,9 +319,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 65142784,
-    "activePayloadBytes": 55640449,
-    "newPayloadBytes": 54426306,
+    "bytes": 65417216,
+    "activePayloadBytes": 55891841,
+    "newPayloadBytes": 54677698,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3689,6 +3689,11 @@
         "bytes": 6240
       },
       {
+        "file": "factor-trinomials-split.txt",
+        "sha256": "27147737ebe50d4d559f7269e36457b137910def54a5eb1dc4bf9640a80f6d4e",
+        "bytes": 24202
+      },
+      {
         "file": "factor-trinomials-uses.txt",
         "sha256": "645367df8c976d0c779a85ec69e7df1cc7e9eb1d7cd21a7b4bcdd4ea3ca077e3",
         "bytes": 7141
@@ -3872,6 +3877,11 @@
         "file": "foundation-lower-secondary-factor-squares.json",
         "sha256": "41cca33652b24ba65f6443d6855c6436a70326ce76aa36d8bb10d6f32636e433",
         "bytes": 10017
+      },
+      {
+        "file": "foundation-lower-secondary-factor-trinomials.json",
+        "sha256": "76dddf057374e3fbd86b1e7a17fb7f5104fb7f6b1f83df498ad483212335173b",
+        "bytes": 10163
       },
       {
         "file": "foundation-lower-secondary-integer-division.json",
@@ -5452,6 +5462,16 @@
         "file": "math-lower-secondary-factor-squares-lesson.json",
         "sha256": "31261719f81627d1cf7e2e986464a10f0300d23f25cf837a5fa8490ba8ad2558",
         "bytes": 3111
+      },
+      {
+        "file": "math-lower-secondary-factor-trinomials-guide.md",
+        "sha256": "da41c80c27b45d0fa8d178f33c55c5daff1b699dbd73ed941e65e5b7727ee4b7",
+        "bytes": 2824
+      },
+      {
+        "file": "math-lower-secondary-factor-trinomials-lesson.json",
+        "sha256": "a0440c7160d769c1b80f9f5e6e99cb2490d69e068ecc3e38f8165547ec897785",
+        "bytes": 3651
       },
       {
         "file": "math-lower-secondary-integer-division-guide.md",
@@ -7619,9 +7639,19 @@
         "bytes": 10460
       },
       {
+        "file": "quadratic-formula-logic.txt",
+        "sha256": "12f21bbc0b0cf92020eb82792ebdd547755c1996bae0b7fbfe57402a20f7dcb9",
+        "bytes": 10997
+      },
+      {
         "file": "quadratic-roots-logic.txt",
         "sha256": "c889f655cb2c5d4d88aebd69af9c76416f6e5c5e66bd77ecdcd16639d937040f",
         "bytes": 10550
+      },
+      {
+        "file": "quadratic-roots-models.txt",
+        "sha256": "8ef01c3942b393ef59f27cb88189d03492a7b4e5f4aa328bb6352218cd0fbfc9",
+        "bytes": 6125
       },
       {
         "file": "quadratic-zero-logic.txt",
@@ -7632,6 +7662,11 @@
         "file": "quadratic-zero-models.txt",
         "sha256": "9fef45f55589bce8e2dbe24f7dc5ebaa428de89183eeb60a1e6148adb5769a17",
         "bytes": 6298
+      },
+      {
+        "file": "quadratic-zero-uses.txt",
+        "sha256": "1f98acd8e10a3d815787b58dbf45f140a74c17d339e0e9c7e7bfaedfd4e13f6f",
+        "bytes": 7082
       },
       {
         "file": "quadrilaterals-logic.txt",
@@ -9110,27 +9145,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2259,
-      "questionAndGradingProjection": 2251,
+      "boundedRegistryAndPublicationRejection": 2269,
+      "questionAndGradingProjection": 2261,
       "highRiskGated": 8,
-      "largestDependencyClosure": 188,
-      "verifiedMs": 64338.6594,
-      "verifiedRssBytes": 723374080
+      "largestDependencyClosure": 189,
+      "verifiedMs": 59505.1107,
+      "verifiedRssBytes": 732147712
     },
-    "checkpoint": "authoring/factor-squares-patterns.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/factor-trinomials-split.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-factor-squares@1",
+        "unit": "unit:foundation-lower-secondary-factor-trinomials@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-lower-secondary-factor-common@1"],
-        "disciplineCount": 2105,
-        "levelCount": 864,
+        "prerequisites": [
+          "concept:foundation-lower-secondary-factor-squares@1"
+        ],
+        "disciplineCount": 2115,
+        "levelCount": 874,
         "unitCount": 10
       }
     ],
@@ -9141,7 +9178,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-factor-squares-lesson.json check. Use math-lower-secondary-factor-squares-guide.md. Last factor-squares-patterns. Next quadratic trinomials and checking each coefficient.",
+    "resume": "math-lower-secondary-factor-trinomials-lesson.json check. Use math-lower-secondary-factor-trinomials-guide.md. Last factor-trinomials-split. Next solution sets and the zero product property.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9191,11 +9228,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2125,
+    "privateSamples": 2135,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 19125,
-    "privateFeedbackLanguageRenderChecks": 19125,
-    "privateGradingResponseChecks": 26385,
+    "privateQuestionLanguageRenderChecks": 19215,
+    "privateFeedbackLanguageRenderChecks": 19215,
+    "privateGradingResponseChecks": 26526,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -9251,24 +9288,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T11:34:56.478Z",
+  "checkedAt": "2026-12-26T11:36:54.025Z",
   "gitCheckpoint": {
-    "commit": "1065827135e87f0fcab7821f3dcdd2631998f98e",
-    "stagedNew": 2143,
+    "commit": "5989d73e730b0175836648174809bff7cb48aa40",
+    "stagedNew": 2153,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2064,
+    "newOriginals": 2074,
     "existingCompletions": 20,
-    "distinctQuestions": 2084,
-    "lessonTranslations": 2284,
+    "distinctQuestions": 2094,
+    "lessonTranslations": 2296,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 323,
-    "distinctTranslatedRecordIds": 20178,
+    "acceptedReceipts": 324,
+    "distinctTranslatedRecordIds": 20276,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

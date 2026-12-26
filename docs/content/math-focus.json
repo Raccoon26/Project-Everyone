@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-shifts@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-features@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read and reconstruct a parabola from its vertex and shifts.",
+  "nextObjective": "Read a quadratic in general form and determine its crossings, axis, and vertex.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18299,9 +18299,92 @@
         "recovery"
       ],
       "scopeNote": "Compare y=ax² with other rules from a table, the shape and the input range."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-shifts@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-graph@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-shifts@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-shifts@1",
+      "course": "course:foundation-lower-secondary-quadratic-shifts@1",
+      "draftReceipts": [
+        "9b83e6d3570f0db3dcbb47ec295d6ff2e1e75789a87de59e61c29c7896d9bcc2"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-shifts.json",
+      "lesson": "math-lower-secondary-quadratic-shifts-lesson.json",
+      "guide": "math-lower-secondary-quadratic-shifts-guide.md",
+      "checkpoint": "authoring/quadratic-shifts-vertex.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "vertexChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked translations, the order of reflection and translation, and symmetric points over 8,001 cases. Included the negative starting position relative to a signed baseline, the actual time window and the closed edge of the arch.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified horizontal and vertical shifts by tracking the original input, vertices, axes and reflected points.",
+        "Checked a signed reference level and the visible interval. Compared the arch boundary and the effect of reversing transformations."
+      ],
+      "practiceChecks": [
+        "Locate two points one horizontal step from the axis of symmetry.",
+        "Measure the rise two horizontal steps away using the vertical scale."
+      ],
+      "coverage": "Vertex form, shifts, restricted observations and symmetry.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use the vertex and the axis to describe the effect of translations."
     }
   ],
-  "activeReason": "Use symmetry of the parent graph to distinguish vertical and horizontal moves and reason about limited observation intervals.",
+  "activeReason": "Connect the vertex form with completing the square and roots, separating the axis from a single vertical intersection.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18524,9 +18607,10 @@
     "unit:foundation-lower-secondary-line-systems@1": "f0ecefda57aaa9048ab91f12436019f9a987af80d61477d732ed16d77adace4f",
     "unit:foundation-lower-secondary-line-models@1": "e09c064cfb87bda50a8032cb50ebd7aab15bfde7bbe0e5745f982ad58bce14ba",
     "unit:foundation-lower-secondary-quadratic-graph@1": "dd1b84829e4d0e16b30f9d3a386a29b0f6cde31d702d5aa04ca497c0d285f745",
-    "unit:foundation-lower-secondary-quadratic-shifts@1": "57b672d303d20acccd6ee3ea508021365bb9ca81051376d4b6f3308002571651"
+    "unit:foundation-lower-secondary-quadratic-shifts@1": "57b672d303d20acccd6ee3ea508021365bb9ca81051376d4b6f3308002571651",
+    "unit:foundation-lower-secondary-quadratic-features@1": "bdc8e99d111c5dc07e11be4331e3420e89dc2ba5ea407305d43dee9cc920a6d1"
   },
-  "pendingAfter": "general form, axis, intercepts and vertex",
+  "pendingAfter": "maximum and minimum on restricted intervals",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18581,17 +18665,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-shifts@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-features@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-graph@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-shifts@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-shifts@1",
-    "course": "course:foundation-lower-secondary-quadratic-shifts@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-shifts@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-features@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-features@1",
+    "course": "course:foundation-lower-secondary-quadratic-features@1",
     "draftReceipts": [
-      "9b83e6d3570f0db3dcbb47ec295d6ff2e1e75789a87de59e61c29c7896d9bcc2"
+      "411c22fb2dc9ed1c80e836b37acda0909a70d25606e52637e4a06a4f8418a7e9"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -18614,10 +18698,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-shifts.json",
-    "lesson": "math-lower-secondary-quadratic-shifts-lesson.json",
-    "guide": "math-lower-secondary-quadratic-shifts-guide.md",
-    "checkpoint": "authoring/quadratic-shifts-vertex.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-features.json",
+    "lesson": "math-lower-secondary-quadratic-features-lesson.json",
+    "guide": "math-lower-secondary-quadratic-features-guide.md",
+    "checkpoint": "authoring/quadratic-features-crossings.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -18627,7 +18711,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "vertexChecks": 8001,
+      "quadraticFeatureChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18636,7 +18720,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked translations, the order of reflection and translation, and symmetric points over 8,001 cases. Included the negative starting position relative to a signed baseline, the actual time window and the closed edge of the arch.",
+    "review": "Recomputed roots, intercepts, vertex, tangent counts, signed roots and area. Used distinct roots across prompts and verified coefficient recovery over 8,001 cases. The five local grid fixtures passed 60 rendering trials without page overflow.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

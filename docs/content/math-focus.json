@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
+  "activeUnit": "unit:foundation-lower-secondary-inequality-meaning@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Test completeness and equivalence of solutions using substitution, elimination and counterexamples.",
+  "nextObjective": "Interpret order, included and excluded endpoints, rays, substitution and practical restrictions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16723,9 +16723,91 @@
         "recovery"
       ],
       "scopeNote": "Feasible solutions under unit, integer and shape constraints."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-models@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-synthesis@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-synthesis@1",
+      "course": "course:foundation-lower-secondary-quadratic-synthesis@1",
+      "draftReceipts": [
+        "b8c62542e07776073ac595962b74a0c64e1d5472d2986d12f98eb5025a19e772"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-synthesis.json",
+      "lesson": "math-lower-secondary-quadratic-synthesis-lesson.json",
+      "guide": "math-lower-secondary-quadratic-synthesis-guide.md",
+      "checkpoint": "authoring/quadratic-synthesis-methods.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "methodChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Counted all integer factor pairs, checked exact versus rounded residuals at a millionth, compared the two valid radical representations, and verified the change of direction and the repeated-root case. Tested identities over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared an exact solution with its displayed approximation, verified counterexamples and checked equivalent radical forms.",
+        "Checked both directions of the coordinate change and verified completeness beyond substitution."
+      ],
+      "practiceChecks": [
+        "Use exact bounds to select a root in a nonnegative interval.",
+        "Keep the equation and change the interval to select the other root."
+      ],
+      "coverage": "Choosing a quadratic strategy, auxiliary variables, common roots, exact residuals and proof by factorization.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact reasoning and conditions for solutions across the quadratic sequence."
     }
   ],
-  "activeReason": "A unique answer in context is now distinguished from a set of algebraic roots. Consolidate method selection before moving to bounds.",
+  "activeReason": "A solution is a value meeting a condition. Inequalities extend this idea to ranges and their boundaries.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16929,9 +17011,10 @@
     "unit:foundation-lower-secondary-quadratic-formula@1": "47010c4149c8bf2f5f04e9182cae3843b44cd8ee606f6d9a71b52a7d361f3ac7",
     "unit:foundation-lower-secondary-quadratic-count@1": "c0838b89c8eabad4458b4c4d354993483d0775822810f7569e5f7b1adf7d354c",
     "unit:foundation-lower-secondary-quadratic-models@1": "2fe1fc731b41346f3b0c2b4e86494d5d530a6a3bc286d870311f0a46953c7789",
-    "unit:foundation-lower-secondary-quadratic-synthesis@1": "b144eaaf12dc6c1037d53cdf2e3827bf45ca647512be098b4cdb7e39e868732f"
+    "unit:foundation-lower-secondary-quadratic-synthesis@1": "b144eaaf12dc6c1037d53cdf2e3827bf45ca647512be098b4cdb7e39e868732f",
+    "unit:foundation-lower-secondary-inequality-meaning@1": "41d1947db8d7396a9e3e27a0aee846dd50a1abf1a2c923905854003481311f07"
   },
-  "pendingAfter": "Interpret inequalities, endpoints and number lines.",
+  "pendingAfter": "Explain which operations preserve order and which reverse it.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16986,52 +17069,53 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
+    "unit": "unit:foundation-lower-secondary-inequality-meaning@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-models@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-synthesis@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-synthesis@1",
-    "course": "course:foundation-lower-secondary-quadratic-synthesis@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-synthesis@1",
+    "objective": "learning-objective:foundation-lower-secondary-inequality-meaning@1",
+    "concept": "concept:foundation-lower-secondary-inequality-meaning@1",
+    "course": "course:foundation-lower-secondary-inequality-meaning@1",
     "draftReceipts": [
-      "b8c62542e07776073ac595962b74a0c64e1d5472d2986d12f98eb5025a19e772"
+      "afde0ef0891479fbe4882897b2aab0bdfd2838a9688ea5998a5ad7e123d9bf30"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "standard": 5
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 4,
         "multiple": 2,
-        "numeric": 3,
-        "proof": 3
+        "numeric": 2,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-synthesis.json",
-    "lesson": "math-lower-secondary-quadratic-synthesis-lesson.json",
-    "guide": "math-lower-secondary-quadratic-synthesis-guide.md",
-    "checkpoint": "authoring/quadratic-synthesis-methods.txt",
+    "sourcePacket": "foundation-lower-secondary-inequality-meaning.json",
+    "lesson": "math-lower-secondary-inequality-meaning-lesson.json",
+    "guide": "math-lower-secondary-inequality-meaning-guide.md",
+    "checkpoint": "authoring/inequality-meaning-boundaries.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 156,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "methodChecks": 8001,
+      "endpointChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17040,7 +17124,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Counted all integer factor pairs, checked exact versus rounded residuals at a millionth, compared the two valid radical representations, and verified the change of direction and the repeated-root case. Tested identities over 8,001 inputs.",
+    "review": "Checked fractions by cross multiplication, both sides of each endpoint, all discrete readings and real midpoints over 8,001 rational inputs. Distinguished allowable object counts from lengths.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

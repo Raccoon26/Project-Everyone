@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-density@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-mixed@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Find rational values strictly between two distinct endpoints, and distinguish unrestricted subdivision from a fixed measurement grid.",
+  "nextObjective": "Read the structure of mixed operations and distinguish a correct numerical result from a feasible sequence.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11485,9 +11485,428 @@
         "recovery"
       ],
       "scopeNote": "Signed position and scaling arguments only. No inequality manipulation with variables assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-density@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-order@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-density@1",
+      "concept": "concept:foundation-lower-secondary-rational-density@1",
+      "course": "course:foundation-lower-secondary-rational-density@1",
+      "draftReceipts": [
+        "525067f89528b8f53aa57c59aa9a9c6dd3eb4cabba66b477a7db54715c9418c5"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-density.json",
+      "lesson": "math-lower-secondary-rational-density-lesson.json",
+      "guide": "math-lower-secondary-rational-density-guide.md",
+      "checkpoint": "authoring/rational-density-between.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "interiorChecks": 66560,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 66,560 ordered pairs on common grids by exact products, preserving a strict interior point at two successive subdivisions. Exhausted denominators one through five and distinguished closed precision, whole packages and unrestricted rational volumes.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the construction on 66,560 pairs and verified strict inclusion at each of two subdivisions. The argument uses distinct even numerators, including when negative.",
+        "Kept measurement resolution and package constraints separate from unrestricted rational values. Verified admissible reduced fractions by gcd and excluded all smaller denominators."
+      ],
+      "practiceChecks": [
+        "A midpoint stays fixed when every interval is halved.",
+        "Add two new interior points by splitting both half intervals."
+      ],
+      "coverage": "Strictly interior points, midpoints, fixed and reduced denominators, repeated subdivisions, discrete purchasing and visible digits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Finite grid counts are separate from the proof of arbitrary further subdivision."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-density@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-sums@1",
+      "concept": "concept:foundation-lower-secondary-rational-sums@1",
+      "course": "course:foundation-lower-secondary-rational-sums@1",
+      "draftReceipts": [
+        "cf914ef329572daf90268038b4caca00a72de0b8a804b34bc73b1fc5a6a71518"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-sums.json",
+      "lesson": "math-lower-secondary-rational-sums-lesson.json",
+      "guide": "math-lower-secondary-rational-sums-guide.md",
+      "checkpoint": "authoring/rational-sums-combine.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "thresholdChecks": 1190,
+        "integerChecks": 2001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Added using fraction pairs and independently compared by exact integer products, including the two container totals and caption units. Checked 1,190 threshold cases plus the boundary counterexample, and 2,001 numerator values. Specified the least common denominator for the parity argument.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Used exact integer products independently of the worked LCD steps, including the two water totals, the caption offset and additive inverse.",
+        "Checked 1,190 threshold cases and the changed-bound counterexample. Rechecked the integer exclusion for 2,001 values and specified the least common denominator for the parity reasoning."
+      ],
+      "practiceChecks": [
+        "Reverse two signed moves and verify that the sum is unchanged.",
+        "Cancel opposite steps and identify the zero sum."
+      ],
+      "coverage": "Sign and magnitude of the sum, equal parts, conversion of units, cancellation, regrouping and integer impossibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Addition with positive common denominators. No signed division or multiplication assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-difference@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-sums@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-difference@1",
+      "concept": "concept:foundation-lower-secondary-rational-difference@1",
+      "course": "course:foundation-lower-secondary-rational-difference@1",
+      "draftReceipts": [
+        "197b344b8947052446359f5bf2a9c549283a7b1f97e755e7838ef25cc51b846d"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-difference.json",
+      "lesson": "math-lower-secondary-rational-difference-lesson.json",
+      "guide": "math-lower-secondary-rational-difference-guide.md",
+      "checkpoint": "authoring/rational-difference-opposite.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "shiftPairs": 2401,
+        "endpointChecks": 241,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified signed differences by adding each result back. Rebased the two cue times twice, checked all four bracket alternatives, reversed the interval boundaries and checked unequal shifts.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the signed changes and both directions of subtraction by reconstructing each initial reading. The relative cue times agree in both frames.",
+        "Tested grouped expressions, the open and closed endpoints at 241 grid values, 2,401 shift pairs and the equal difference condition."
+      ],
+      "practiceChecks": [
+        "Check the move from a negative position to its opposite.",
+        "Reverse the move, distinguish the direction of change from its length."
+      ],
+      "coverage": "Subtraction by adding the opposite, grouped subtrahends, equality of differences, shifts, order reversal and changes between readings.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Signed rational values in a common unit. Distances use the absolute difference."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-products@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-difference@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-products@1",
+      "concept": "concept:foundation-lower-secondary-rational-products@1",
+      "course": "course:foundation-lower-secondary-rational-products@1",
+      "draftReceipts": [
+        "ed70eaa5c0245e38ede9b7ccfe14119269a3b39c16452dd040fcd1fccbed4bec"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-products.json",
+      "lesson": "math-lower-secondary-rational-products-lesson.json",
+      "guide": "math-lower-secondary-rational-products-guide.md",
+      "checkpoint": "authoring/rational-products-scale.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "boundedProducts": 17424,
+        "divisibility": 1001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all signed scaling results and divisibility, the top-edge equality, the water conversion in seconds and the distance still missing. Distinguished a counterexample from the general claim about proper fractions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the absolute value and direction of each transformation, cross-cancellation in a single fraction and the two independent routes to the walking shortfall.",
+        "Verified the integer counterexample and the numerator-product bound with 17,424 signed representations, and divisibility for 1,001 integers."
+      ],
+      "practiceChecks": [
+        "Scale a negative position by a positive factor and locate its image.",
+        "Use the distributive property to justify the sign when both factors are negative."
+      ],
+      "coverage": "Signed scaling, reducing common factors, rates and time units, complementary fractions, distributivity, absolute values and divisibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Signed rational multiplication, including zero. The camera scale is supplied as a model."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-division@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-products@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-division@1",
+      "concept": "concept:foundation-lower-secondary-rational-division@1",
+      "course": "course:foundation-lower-secondary-rational-division@1",
+      "draftReceipts": [
+        "1d030458a78f0e5d6969ef5ba9e782697b2c5060910eb9aa63cd958f0fbba805"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-division.json",
+      "lesson": "math-lower-secondary-rational-division-lesson.json",
+      "guide": "math-lower-secondary-rational-division-guide.md",
+      "checkpoint": "authoring/rational-division-both.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "quotientChecks": 100,
+        "nonzeroPairs": 10000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Restored dividends by multiplication using integer cross-products, including zero. Recomputed with BigInt after signed zero affected the numeric assertion. Compared both orders for nonzero inputs and checked the 49 card draws, robot stops and quotient ranking. Wrote the nonzero condition numerically in English.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Restored every dividend by multiplication and verified the nonzero condition in both orders. Wrote zero explicitly in English feedback. One Japanese lesson checks the recovered number directly and two translations restate the zero factor.",
+        "Checked 49 ordered card pairs, all quotient alternatives and the robot's reachable nonnegative whole counts."
+      ],
+      "practiceChecks": [
+        "Divide two negatives by multiplying by the reciprocal and verify with a product.",
+        "Divide by a positive improper fraction and compare the absolute values."
+      ],
+      "coverage": "Reciprocal, zero exceptions, quotient, scaling either term, inverse reasoning, and feasibility of a count versus a rate.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Division of rational numbers with nonzero divisors. Validity of the reversed operation requires a nonzero dividend too."
     }
   ],
-  "activeReason": "Extend order to intervals without assuming that adjacent displayed marks correspond to consecutive rational values.",
+  "activeReason": "Combine the four signed operations and their restrictions before turning rational fractions into exact decimal forms.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11628,57 +12047,62 @@
     "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860",
     "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87",
     "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad",
-    "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b"
+    "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b",
+    "unit:foundation-lower-secondary-rational-sums@1": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a",
+    "unit:foundation-lower-secondary-rational-difference@1": "e4838f83cbca2877d1a3be8c28eaeba78512ff411169e3f02c58a1da0f403a7e",
+    "unit:foundation-lower-secondary-rational-products@1": "997328a31c4a0ec66575889767f0f925c292eef791d76428641da0be45d776cc",
+    "unit:foundation-lower-secondary-rational-division@1": "3f4bec0f509c7fea3deec2cf000b400ae7d42ddf80f7c356e7e1dcf0d022a018",
+    "unit:foundation-lower-secondary-rational-mixed@1": "cace2422c88ec1fbea058e23a358bc1c2eec7c58f40fe09c9ced2388af4e4c3f"
   },
-  "pendingAfter": "Add signed rational numbers by combining equal-sized parts.",
+  "pendingAfter": "Determine when a fraction terminates in base ten and find the number of places needed.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-density@1",
+    "unit": "unit:foundation-lower-secondary-rational-mixed@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-order@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-density@1",
-    "concept": "concept:foundation-lower-secondary-rational-density@1",
-    "course": "course:foundation-lower-secondary-rational-density@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-division@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-mixed@1",
+    "concept": "concept:foundation-lower-secondary-rational-mixed@1",
+    "course": "course:foundation-lower-secondary-rational-mixed@1",
     "draftReceipts": [
-      "525067f89528b8f53aa57c59aa9a9c6dd3eb4cabba66b477a7db54715c9418c5"
+      "a4e0b822a58a7ae6d399b8621e3993cc394da6d32e828abcca600f78148fb59b"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 3
+        "standard": 4
       },
       "type": {
         "choice": 3,
         "multiple": 1,
-        "numeric": 2,
-        "proof": 4
+        "numeric": 3,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-density.json",
-    "lesson": "math-lower-secondary-rational-density-lesson.json",
-    "guide": "math-lower-secondary-rational-density-guide.md",
-    "checkpoint": "authoring/rational-density-between.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-mixed.json",
+    "lesson": "math-lower-secondary-rational-mixed-lesson.json",
+    "guide": "math-lower-secondary-rational-mixed-guide.md",
+    "checkpoint": "authoring/rational-mixed-group.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 105,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "interiorChecks": 66560,
+      "expressionInputs": 1830,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11687,7 +12111,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked 66,560 ordered pairs on common grids by exact products, preserving a strict interior point at two successive subdivisions. Exhausted denominators one through five and distinguished closed precision, whole packages and unrestricted rational volumes.",
+    "review": "Compared parenthesized totals with separate changes. Rechecked trim and share calculations, simulated all five cleanup times, compared 1,830 paired inputs, and contrasted a rounded divisor with the exact difference.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

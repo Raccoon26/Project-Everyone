@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-math-journey@1",
-  "activePhase": "primary",
-  "nextObjective": "Select and justify methods across measurement, arithmetic, shape and data in a cumulative primary assessment.",
+  "activeUnit": "unit:foundation-lower-secondary-integer-sums@1",
+  "activePhase": "lower-secondary",
+  "nextObjective": "Add integers using directed movement and cancellation. Explain grouping and distinguish a total from intermediate states.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10242,9 +10242,423 @@
         "recovery"
       ],
       "scopeNote": "Check who is counted in each period and whether repeat visits count twice."
+    },
+    {
+      "unit": "unit:foundation-primary-math-journey@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-library-study@1",
+      "objective": "learning-objective:foundation-primary-math-journey@1",
+      "concept": "concept:foundation-primary-math-journey@1",
+      "course": "course:foundation-primary-math-journey@1",
+      "draftReceipts": [
+        "58af4c9122b1a796c3319efab24808cab247fea02f66bf6e9d0de07ce08d68c1"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-math-journey.json",
+      "lesson": "math-primary-math-journey-lesson.json",
+      "guide": "math-primary-math-journey-guide.md",
+      "checkpoint": "authoring/math-journey-checkpoints.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 102,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "boothAssignments": 729,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Integrated primary assessment. Checked decimal loads, whole boxes for workshop parts, ratios, all schedules, reflection then rotation, all 729 stack configurations and all 729 booth assignments. Recovered the common time window and checked net height by a forward walk.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the decimal, ratio, schedule and measurement constraints, including a reverse calculation with a known endpoint.",
+        "Checked 729 stack models and 729 assignments for booth visits. Confirmed the map reflection and rotation by transforming position and direction separately."
+      ],
+      "practiceChecks": [
+        "Separate walking and activity time for a trip with a distance minimum.",
+        "Compare a round-trip detour against an extension of a route that is too short."
+      ],
+      "coverage": "Integrated assessment after the primary sequence covering whole-number operations, fractions and decimals, divisibility, ratios and proportion, geometry, measures, statistics, chance and multi-step applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The primary sequence supports a transition to integers. A legacy percentage item still needs its own source revision and remains excluded from the trilingual count."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-signed-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-math-journey@1",
+      "objective": "learning-objective:foundation-lower-secondary-signed-meaning@1",
+      "concept": "concept:foundation-lower-secondary-signed-meaning@1",
+      "course": "course:foundation-lower-secondary-signed-meaning@1",
+      "draftReceipts": [
+        "362cb0f514237206874231932ffc3a3700a4a8ba09c0ca77a3e2e1427f5a4850"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-signed-meaning.json",
+      "lesson": "math-lower-secondary-signed-meaning-lesson.json",
+      "guide": "math-lower-secondary-signed-meaning-guide.md",
+      "checkpoint": "authoring/signed-meaning-reference.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "originTranslations": 201,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared opposite directions and different reference points, signed zeros, integer equivalences, counterexamples for readings versus changes, and 201 common shifts. Matched the English word zero to 0 in the lesson by value.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked integer membership, signed zero and equivalent notations, then distinguished a temperature from its change and a net count from activity.",
+        "Kept positive direction fixed in 201 origin shifts. The English word zero matches the digit in Korean and Japanese."
+      ],
+      "practiceChecks": [
+        "Use the same gate to read opposite sign conventions.",
+        "Sort zero, signed integers and a positive decimal by value."
+      ],
+      "coverage": "Positive and negative numbers, zero, integers, position, change and reference choices.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "No operations with negative terms required."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-line@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-signed-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-line@1",
+      "concept": "concept:foundation-lower-secondary-integer-line@1",
+      "course": "course:foundation-lower-secondary-integer-line@1",
+      "draftReceipts": [
+        "6c30af34c9c6cd0e6863c969b82b90f8fe068b92223c6c48d3e7067cd3aa4617"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-line.json",
+      "lesson": "math-lower-secondary-integer-line-lesson.json",
+      "guide": "math-lower-secondary-integer-line-guide.md",
+      "checkpoint": "authoring/integer-line-ticks.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diagramTicks": 5,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified tick and interval counts, exact label positions, fold, zoom, divisibility constraints, both single-label countermodels and the guide layout. Kept the stronger of two photo-origin drafts, excluding the simpler precursor from intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked five drawn ticks, tick labels and coordinates, unknown scales, equal intervals and the physical scale after copying and subdivision.",
+        "Excluded one overlapping photo-origin draft before intake and checked all feasible origin positions for the retained application."
+      ],
+      "practiceChecks": [
+        "Locate the midpoint of an unmarked interval.",
+        "Subdivide a fixed segment without moving its points."
+      ],
+      "coverage": "Origin, interval size, equal spacing, exact locations, hidden ticks, folded strips, scale changes and insufficient data.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Numbers between labeled ticks have positions even when no ticks are drawn for them."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-order@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-line@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-order@1",
+      "concept": "concept:foundation-lower-secondary-integer-order@1",
+      "course": "course:foundation-lower-secondary-integer-order@1",
+      "draftReceipts": [
+        "6d5a2950699078ff676f0b55b44cab6ba0591778e07c6d5cad16dbcf3ea3e828"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-order.json",
+      "lesson": "math-lower-secondary-integer-order-lesson.json",
+      "guide": "math-lower-secondary-integer-order-guide.md",
+      "checkpoint": "authoring/integer-order-bounds.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distinctPairChecks": 132,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared negatives and endpoint choices, all four nonzero counterexamples, tied ranks, eligible samples and hidden digits. Tested both possible orders in a 132-case check of distinct pairs for the given lower bound.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the four nonzero counterexamples and ranks including ties, strict versus inclusive endpoints, a missing digit and sign order.",
+        "Tested 132 arrangements of distinct integers with a common lower bound in addition to the general counterargument."
+      ],
+      "practiceChecks": [
+        "List the integers between a closed lower and an open upper endpoint.",
+        "Reverse an inequality without changing its meaning."
+      ],
+      "coverage": "Integer order, comparison symbols, sorted positions, ties, overlapping constraints, counterexamples and insufficient information.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "No operations with negative numbers or symbolic inequality solving required."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-absolute-value@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-order@1",
+      "objective": "learning-objective:foundation-lower-secondary-absolute-value@1",
+      "concept": "concept:foundation-lower-secondary-absolute-value@1",
+      "course": "course:foundation-lower-secondary-absolute-value@1",
+      "draftReceipts": [
+        "622d5b60e42922f192c3bd37bb8a014f613d599e16a1196d9e26ba9b415927b6"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-absolute-value.json",
+      "lesson": "math-lower-secondary-absolute-value-lesson.json",
+      "guide": "math-lower-secondary-absolute-value-guide.md",
+      "checkpoint": "authoring/absolute-value-distances.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distanceTests": 301,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared order reversals, opposite pairs and zero, sign placement, distance bands, both paths to the fountain and all travel legs. Cross-checked 301 signed values alongside a general argument for repeated absolute value.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared all four sign arrangements at the fountain and recovered total track length and final distance separately.",
+        "Verified opposite pairs and the origin, distance order versus signed order and repeated absolute value with 301 integers."
+      ],
+      "practiceChecks": [
+        "Read opposite points on a graduated line.",
+        "Distinguish an outer negative sign from one inside the absolute value bars."
+      ],
+      "coverage": "Absolute values, opposites, the role of zero, equality of distances, ties, magnitude bands and order reversals.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Distances alone do not determine on which side of a reference point an object lies."
     }
   ],
-  "activeReason": "Assess transfer to unfamiliar contexts before moving to signed numbers.",
+  "activeReason": "Absolute value gives the travel distance and the sign tells which way to move.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10370,56 +10784,62 @@
     "unit:foundation-primary-equal-values@1": "89e341d255fcaf946da16f8c904fe4027fddb494b1d8d9a789b0be5286308ff8",
     "unit:foundation-primary-garden-plan@1": "716de5654fb13f6e5c12645ed636ce7df8037bb776027b013b0854785aee89e0",
     "unit:foundation-primary-library-study@1": "ab75f9aabe73b858dd13a7d5bf273aea66c2d6525832ded21b8472fe2534fd0e",
-    "unit:foundation-primary-math-journey@1": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29"
+    "unit:foundation-primary-math-journey@1": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29",
+    "unit:foundation-lower-secondary-signed-meaning@1": "1d96a1c87ea3560fb8c18760f79b66163d579a887e84d5e5b5252d8bd4f14ca7",
+    "unit:foundation-lower-secondary-integer-line@1": "537b6d5ec47c57f67574270e52ba1646bfcfc9c8349d9c20c8979ab5c13ed66f",
+    "unit:foundation-lower-secondary-integer-order@1": "b4b4f9f00d24e626b16d3d232c6dfa3ed9a284cd1c573e8c6d896650dfed48be",
+    "unit:foundation-lower-secondary-absolute-value@1": "7a67698282b188f647f17f49350f74deafc55544ae11f8fca523166597d12683",
+    "unit:foundation-lower-secondary-integer-sums@1": "988a92cf029d79799db9bd92019d92ee2c0c25b69546e9729aed9ba018f03c4b"
   },
-  "pendingAfter": "Introduce integers with opposite directions, zero and a chosen reference.",
+  "pendingAfter": "Interpret subtraction as finding a missing addend, including taking away a negative amount.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-math-journey@1",
+    "unit": "unit:foundation-lower-secondary-integer-sums@1",
     "state": "IN_PROGRESS",
-    "level": 2,
+    "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-library-study@1",
-    "objective": "learning-objective:foundation-primary-math-journey@1",
-    "concept": "concept:foundation-primary-math-journey@1",
-    "course": "course:foundation-primary-math-journey@1",
+    "prerequisite": "concept:foundation-lower-secondary-absolute-value@1",
+    "objective": "learning-objective:foundation-lower-secondary-integer-sums@1",
+    "concept": "concept:foundation-lower-secondary-integer-sums@1",
+    "course": "course:foundation-lower-secondary-integer-sums@1",
     "draftReceipts": [
-      "58af4c9122b1a796c3319efab24808cab247fea02f66bf6e9d0de07ce08d68c1"
+      "14e326346d9bebe81be38f675383199cd4d331649130ce4c21ff13f368572f97"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
-        "standard": 5
+        "advanced": 4,
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
         "choice": 2,
         "multiple": 1,
-        "numeric": 4,
-        "proof": 3
+        "numeric": 3,
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-math-journey.json",
-    "lesson": "math-primary-math-journey-lesson.json",
-    "guide": "math-primary-math-journey-guide.md",
-    "checkpoint": "authoring/math-journey-checkpoints.txt",
+    "sourcePacket": "foundation-lower-secondary-integer-sums.json",
+    "lesson": "math-lower-secondary-integer-sums-lesson.json",
+    "guide": "math-lower-secondary-integer-sums-guide.md",
+    "checkpoint": "authoring/integer-sums-movement.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 102,
+      "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "boothAssignments": 729,
+      "orderedPairs": 40401,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10428,7 +10848,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Integrated primary assessment. Checked decimal loads, whole boxes for workshop parts, ratios, all schedules, reflection then rotation, all 729 stack configurations and all 729 booth assignments. Recovered the common time window and checked net height by a forward walk.",
+    "review": "Independently walked signed steps for 40,401 ordered pairs in addition to the general sign argument. Checked both score histories, all twenty card triples and 120 orders of the five-term sum. Matched all three localized selection labels.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-difference@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-products@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use the opposite to evaluate differences, reason about order of subtraction and distinguish signed changes from distances.",
+  "nextObjective": "Use signed rational scale factors, explain cancellation and distinguish the magnitude of a product from its sign.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11652,9 +11652,93 @@
         "recovery"
       ],
       "scopeNote": "Addition with positive common denominators. No signed division or multiplication assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-difference@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-sums@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-difference@1",
+      "concept": "concept:foundation-lower-secondary-rational-difference@1",
+      "course": "course:foundation-lower-secondary-rational-difference@1",
+      "draftReceipts": [
+        "197b344b8947052446359f5bf2a9c549283a7b1f97e755e7838ef25cc51b846d"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-difference.json",
+      "lesson": "math-lower-secondary-rational-difference-lesson.json",
+      "guide": "math-lower-secondary-rational-difference-guide.md",
+      "checkpoint": "authoring/rational-difference-opposite.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "shiftPairs": 2401,
+        "endpointChecks": 241,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified signed differences by adding each result back. Rebased the two cue times twice, checked all four bracket alternatives, reversed the interval boundaries and checked unequal shifts.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the signed changes and both directions of subtraction by reconstructing each initial reading. The relative cue times agree in both frames.",
+        "Tested grouped expressions, the open and closed endpoints at 241 grid values, 2,401 shift pairs and the equal difference condition."
+      ],
+      "practiceChecks": [
+        "Check the move from a negative position to its opposite.",
+        "Reverse the move, distinguish the direction of change from its length."
+      ],
+      "coverage": "Subtraction by adding the opposite, grouped subtrahends, equality of differences, shifts, order reversal and changes between readings.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Signed rational values in a common unit. Distances use the absolute difference."
     }
   ],
-  "activeReason": "Adding an inverse extends subtraction consistently to rational inputs. Shared units matter for interpreting change.",
+  "activeReason": "Build on positive fractional scaling and signed differences to handle reversal, expansion and contraction.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11797,21 +11881,22 @@
     "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad",
     "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b",
     "unit:foundation-lower-secondary-rational-sums@1": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a",
-    "unit:foundation-lower-secondary-rational-difference@1": "e4838f83cbca2877d1a3be8c28eaeba78512ff411169e3f02c58a1da0f403a7e"
+    "unit:foundation-lower-secondary-rational-difference@1": "e4838f83cbca2877d1a3be8c28eaeba78512ff411169e3f02c58a1da0f403a7e",
+    "unit:foundation-lower-secondary-rational-products@1": "997328a31c4a0ec66575889767f0f925c292eef791d76428641da0be45d776cc"
   },
-  "pendingAfter": "Extend multiplication to signed rational scale factors.",
+  "pendingAfter": "Define the reciprocal of a nonzero rational number and justify signed division.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-difference@1",
+    "unit": "unit:foundation-lower-secondary-rational-products@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-sums@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-difference@1",
-    "concept": "concept:foundation-lower-secondary-rational-difference@1",
-    "course": "course:foundation-lower-secondary-rational-difference@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-difference@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-products@1",
+    "concept": "concept:foundation-lower-secondary-rational-products@1",
+    "course": "course:foundation-lower-secondary-rational-products@1",
     "draftReceipts": [
-      "197b344b8947052446359f5bf2a9c549283a7b1f97e755e7838ef25cc51b846d"
+      "ed70eaa5c0245e38ede9b7ccfe14119269a3b39c16452dd040fcd1fccbed4bec"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -11819,13 +11904,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 1,
+        "advanced": 3,
+        "introductory": 2,
         "standard": 5
       },
       "type": {
-        "choice": 4,
-        "multiple": 1,
+        "choice": 3,
+        "multiple": 2,
         "numeric": 2,
         "proof": 3
       }
@@ -11834,10 +11919,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-difference.json",
-    "lesson": "math-lower-secondary-rational-difference-lesson.json",
-    "guide": "math-lower-secondary-rational-difference-guide.md",
-    "checkpoint": "authoring/rational-difference-opposite.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-products.json",
+    "lesson": "math-lower-secondary-rational-products-lesson.json",
+    "guide": "math-lower-secondary-rational-products-guide.md",
+    "checkpoint": "authoring/rational-products-scale.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -11845,10 +11930,10 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 114,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "shiftPairs": 2401,
-      "endpointChecks": 241,
+      "boundedProducts": 17424,
+      "divisibility": 1001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11857,7 +11942,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified signed differences by adding each result back. Rebased the two cue times twice, checked all four bracket alternatives, reversed the interval boundaries and checked unequal shifts.",
+    "review": "Checked all signed scaling results and divisibility, the top-edge equality, the water conversion in seconds and the distance still missing. Distinguished a counterexample from the general claim about proper fractions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-density@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-sums@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Find rational values strictly between two distinct endpoints, and distinguish unrestricted subdivision from a fixed measurement grid.",
+  "nextObjective": "Add signed rational quantities in common units. Explain a zero sum and the sign of a nonzero sum.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11485,9 +11485,92 @@
         "recovery"
       ],
       "scopeNote": "Signed position and scaling arguments only. No inequality manipulation with variables assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-density@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-order@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-density@1",
+      "concept": "concept:foundation-lower-secondary-rational-density@1",
+      "course": "course:foundation-lower-secondary-rational-density@1",
+      "draftReceipts": [
+        "525067f89528b8f53aa57c59aa9a9c6dd3eb4cabba66b477a7db54715c9418c5"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-density.json",
+      "lesson": "math-lower-secondary-rational-density-lesson.json",
+      "guide": "math-lower-secondary-rational-density-guide.md",
+      "checkpoint": "authoring/rational-density-between.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "interiorChecks": 66560,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 66,560 ordered pairs on common grids by exact products, preserving a strict interior point at two successive subdivisions. Exhausted denominators one through five and distinguished closed precision, whole packages and unrestricted rational volumes.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the construction on 66,560 pairs and verified strict inclusion at each of two subdivisions. The argument uses distinct even numerators, including when negative.",
+        "Kept measurement resolution and package constraints separate from unrestricted rational values. Verified admissible reduced fractions by gcd and excluded all smaller denominators."
+      ],
+      "practiceChecks": [
+        "A midpoint stays fixed when every interval is halved.",
+        "Add two new interior points by splitting both half intervals."
+      ],
+      "coverage": "Strictly interior points, midpoints, fixed and reduced denominators, repeated subdivisions, discrete purchasing and visible digits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Finite grid counts are separate from the proof of arbitrary further subdivision."
     }
   ],
-  "activeReason": "Extend order to intervals without assuming that adjacent displayed marks correspond to consecutive rational values.",
+  "activeReason": "Use signed steps at a common resolution and scale denominators before combining numerators.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11628,21 +11711,22 @@
     "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860",
     "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87",
     "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad",
-    "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b"
+    "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b",
+    "unit:foundation-lower-secondary-rational-sums@1": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a"
   },
-  "pendingAfter": "Add signed rational numbers by combining equal-sized parts.",
+  "pendingAfter": "Find a difference by adding the opposite and distinguish a directed change from a distance.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-density@1",
+    "unit": "unit:foundation-lower-secondary-rational-sums@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-order@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-density@1",
-    "concept": "concept:foundation-lower-secondary-rational-density@1",
-    "course": "course:foundation-lower-secondary-rational-density@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-density@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-sums@1",
+    "concept": "concept:foundation-lower-secondary-rational-sums@1",
+    "course": "course:foundation-lower-secondary-rational-sums@1",
     "draftReceipts": [
-      "525067f89528b8f53aa57c59aa9a9c6dd3eb4cabba66b477a7db54715c9418c5"
+      "cf914ef329572daf90268038b4caca00a72de0b8a804b34bc73b1fc5a6a71518"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -11650,9 +11734,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 3,
         "introductory": 1,
-        "standard": 3
+        "standard": 6
       },
       "type": {
         "choice": 3,
@@ -11665,10 +11749,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-density.json",
-    "lesson": "math-lower-secondary-rational-density-lesson.json",
-    "guide": "math-lower-secondary-rational-density-guide.md",
-    "checkpoint": "authoring/rational-density-between.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-sums.json",
+    "lesson": "math-lower-secondary-rational-sums-lesson.json",
+    "guide": "math-lower-secondary-rational-sums-guide.md",
+    "checkpoint": "authoring/rational-sums-combine.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -11678,7 +11762,8 @@
       "localeViews": 90,
       "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "interiorChecks": 66560,
+      "thresholdChecks": 1190,
+      "integerChecks": 2001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11687,7 +11772,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked 66,560 ordered pairs on common grids by exact products, preserving a strict interior point at two successive subdivisions. Exhausted denominators one through five and distinguished closed precision, whole packages and unrestricted rational volumes.",
+    "review": "Added using fraction pairs and independently compared by exact integer products, including the two container totals and caption units. Checked 1,190 threshold cases plus the boundary counterexample, and 2,001 numerator values. Specified the least common denominator for the parity argument.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

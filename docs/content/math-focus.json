@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-pattern@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-synthesis@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Justify a formula from the structure of a pattern, its start and the way it changes.",
+  "nextObjective": "Model changing quantities, compare expressions and explain when a rule stops applying.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13989,9 +13989,92 @@
         "recovery"
       ],
       "scopeNote": "Where counts are needed use integers. Measured quantities may take fractional values. Interpret expressions only under their stated conditions."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-pattern@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-model@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-pattern@1",
+      "concept": "concept:foundation-lower-secondary-algebra-pattern@1",
+      "course": "course:foundation-lower-secondary-algebra-pattern@1",
+      "draftReceipts": [
+        "04797970a8c8f491c88378101e5a29b26f7b3ef10bef1fbc80469f8e6044bd80"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 1,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-pattern.json",
+      "lesson": "math-lower-secondary-algebra-pattern-lesson.json",
+      "guide": "math-lower-secondary-algebra-pattern-guide.md",
+      "checkpoint": "authoring/algebra-pattern-structure.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "stripPairs": 32400,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 32,400 strip joins. Counted the lit cells directly for odd and even grids and counted exposed edges of each staircase up to height 180. Distinguished scene indices from bar counts, with the same seven-light increase in all languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 32,400 strip joins and counted exposed edges and marked cells up to height 180.",
+        "Matched the initial increase and scene counts across three languages. Two Korean particles in the explanation and feedback need an exact-revision correction before handoff."
+      ],
+      "practiceChecks": [
+        "Compute 51 lights in scene five from four successive increments.",
+        "Subtract one shared corner from a highlighted row and column."
+      ],
+      "coverage": "Index origin, step size, parity, recurrence and justification for all admissible indices.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use only stated constructions. A finite sample alone does not establish a unique pattern."
     }
   ],
-  "activeReason": "Use contextual models to progress from a finite table to an argument about all permitted indices.",
+  "activeReason": "Combine substitution, distribution, like terms and modeling before asking when two expressions agree.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14162,21 +14245,22 @@
     "unit:foundation-lower-secondary-algebra-sums@1": "f44b874da68e931ea5d92a502344a0eab2cd7188697e99d317ec9166f0e93ff9",
     "unit:foundation-lower-secondary-algebra-scaling@1": "c24ee0b2e3d598a1b4873318551c815eea601558042ca3cf38c660e63bf2b64c",
     "unit:foundation-lower-secondary-algebra-model@1": "b9a699cae54c62f55bd2a2a28cf3c55850a2b83de67a17f19db27261863e69c9",
-    "unit:foundation-lower-secondary-algebra-pattern@1": "1ddbe7a9f9d6619ccfb91068ea1ecc47e23936d767e2b63a8b653924e7d183cd"
+    "unit:foundation-lower-secondary-algebra-pattern@1": "1ddbe7a9f9d6619ccfb91068ea1ecc47e23936d767e2b63a8b653924e7d183cd",
+    "unit:foundation-lower-secondary-algebra-synthesis@1": "021348c3acd2aaea89d5c6fd10317b38462dbf1da813f831d2828942b8c4a8f5"
   },
-  "pendingAfter": "Synthesize notation, evaluation, like terms and modeling before introducing equations.",
+  "pendingAfter": "Distinguish an equation, an identity and a solution.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-pattern@1",
+    "unit": "unit:foundation-lower-secondary-algebra-synthesis@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-model@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-pattern@1",
-    "concept": "concept:foundation-lower-secondary-algebra-pattern@1",
-    "course": "course:foundation-lower-secondary-algebra-pattern@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-pattern@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-synthesis@1",
+    "concept": "concept:foundation-lower-secondary-algebra-synthesis@1",
+    "course": "course:foundation-lower-secondary-algebra-synthesis@1",
     "draftReceipts": [
-      "04797970a8c8f491c88378101e5a29b26f7b3ef10bef1fbc80469f8e6044bd80"
+      "054e63a4ccf831bb2af36385cc374d3c9aac0b8556f2873276e034f1aabfc962"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -14185,13 +14269,12 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 1,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -14199,10 +14282,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-pattern.json",
-    "lesson": "math-lower-secondary-algebra-pattern-lesson.json",
-    "guide": "math-lower-secondary-algebra-pattern-guide.md",
-    "checkpoint": "authoring/algebra-pattern-structure.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-synthesis.json",
+    "lesson": "math-lower-secondary-algebra-synthesis-lesson.json",
+    "guide": "math-lower-secondary-algebra-synthesis-guide.md",
+    "checkpoint": "authoring/algebra-synthesis-combined.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -14210,9 +14293,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 144,
+      "responseChecks": 138,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "stripPairs": 32400,
+      "recheckPairs": 71251,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14221,7 +14304,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked 32,400 strip joins. Counted the lit cells directly for odd and even grids and counted exposed edges of each staircase up to height 180. Distinguished scene indices from bar counts, with the same seven-light increase in all languages.",
+    "review": "Replaced two overlapping constructions with a tight error bound and a calendar mean. Checked integer hundredths, both signs, full calendar blocks across all weekday offsets and month lengths, and a signed transfer with both endpoints.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

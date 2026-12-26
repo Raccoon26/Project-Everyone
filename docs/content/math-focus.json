@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-mixed@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-density@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Evaluate expressions by grouping, exponents and equal-priority rules, explain errors and check contextual models.",
+  "nextObjective": "Find rational values strictly between two distinct endpoints, and distinguish unrestricted subdivision from a fixed measurement grid.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11070,9 +11070,424 @@
         "recovery"
       ],
       "scopeNote": "No zero or negative exponents are presumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-mixed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-powers@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-mixed@1",
+      "concept": "concept:foundation-lower-secondary-integer-mixed@1",
+      "course": "course:foundation-lower-secondary-integer-mixed@1",
+      "draftReceipts": [
+        "24a4de197eb3c96aff7501c552c59efad481d10d5831f7e38c01442d810d1a26"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-mixed.json",
+      "lesson": "math-lower-secondary-integer-mixed-lesson.json",
+      "guide": "math-lower-secondary-integer-mixed-guide.md",
+      "checkpoint": "authoring/integer-mixed-order.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "absoluteChecks": 4001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Enumerated five distinct placements and all six card arrangements. Distinguished an undefined quotient from a zero answer and a change in mass from actual mass. Checked the absolute value argument by sign and for 4,001 integers.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "All five placements, all six card orders and four divisors were checked independently. Verified nesting and the minus sign on the full group.",
+        "Checked the car by rebuilding total mass changes and the tray problem by cancelling the common load. Verified the sign argument for absolute value on 4,001 inputs."
+      ],
+      "practiceChecks": [
+        "Show why two successive divisions can use a product of nonzero divisors.",
+        "Distinguish subtracting a square from squaring a difference."
+      ],
+      "coverage": "Mixed integer expressions, precedence, parentheses, sign scope, operation order, application, inverse reasoning and explanation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact integer quotients and undefined inputs. Nonintegral quotients lead into rational numbers."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-mixed@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-meaning@1",
+      "concept": "concept:foundation-lower-secondary-rational-meaning@1",
+      "course": "course:foundation-lower-secondary-rational-meaning@1",
+      "draftReceipts": [
+        "8d62847366e5928eb99d963568439ec0665d21ea70c90751cae410a1eebeeac5"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-meaning.json",
+      "lesson": "math-lower-secondary-rational-meaning-lesson.json",
+      "guide": "math-lower-secondary-rational-meaning-guide.md",
+      "checkpoint": "authoring/rational-meaning-quotients.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 138,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "consecutivePairs": 4096,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all twelve candidate numerator and denominator pairs and verified the count by quarters. Tested 4,096 consecutive pairs, a zero divisor in the product and the shared-clay counterexample. Matched decimal place and direction of each ratio.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Counted the six distinct values by rewriting all valid pairs over four. Rechecked consecutive numerators on 4,096 inputs and proved the exclusion using multiples.",
+        "A denominator of zero invalidates an expression even with a zero numerator. Checked a signed reading in hundredths, an exact paper share and nonuniform clay masses."
+      ],
+      "practiceChecks": [
+        "Distinguish zero divided by a nonzero integer from the reverse order.",
+        "Check a nonintegral quotient by multiplication."
+      ],
+      "coverage": "Integer ratios with nonzero denominators, integer inclusion, place value, exact shares, counterexamples and the distinction between a value and its representations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Terminating decimals. Classification of recurring decimals and irrational numbers will follow."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-equivalence@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-equivalence@1",
+      "concept": "concept:foundation-lower-secondary-rational-equivalence@1",
+      "course": "course:foundation-lower-secondary-rational-equivalence@1",
+      "draftReceipts": [
+        "4247a18b13f06c16da4d1f9744616a5223a452dbceaff18dfd27c418c4d05312"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-equivalence.json",
+      "lesson": "math-lower-secondary-rational-equivalence-lesson.json",
+      "guide": "math-lower-secondary-rational-equivalence-guide.md",
+      "checkpoint": "authoring/rational-equivalence-normalize.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "normalizations": 20880,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Confirmed 20,880 normalizations by integer cross products and positive gcd. Qualified the single-sign rule for zero in all three languages. Exhausted the bounded numerator and denominator pairs, rejected digit cancellation and checked the hidden common denominator.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified sign normalization and lowest terms by gcd and exact products, including 20,880 signed integer pairs. A single sign change preserves a zero value only.",
+        "Distinguished an accidental digit cancellation from a valid reduction. Compared 380 bounded pairs and checked all 17 possible shared denominators."
+      ],
+      "practiceChecks": [
+        "Reverse the change of signs after reducing to a positive denominator.",
+        "Justify the zero numerator case by dividing by a nonzero common factor."
+      ],
+      "coverage": "Sign rules, equivalent fractions, lowest terms and positive denominators, rates of change, common denominators and invalid cancellation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact integer pairs, no assumption of general fraction arithmetic."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-line@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-equivalence@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-line@1",
+      "concept": "concept:foundation-lower-secondary-rational-line@1",
+      "course": "course:foundation-lower-secondary-rational-line@1",
+      "draftReceipts": [
+        "feea1d74273d4f986a55d07eb24fc1b32579acd5c31259bc3f3ca8a74498c15f"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-line.json",
+      "lesson": "math-lower-secondary-rational-line-lesson.json",
+      "guide": "math-lower-secondary-rational-line-guide.md",
+      "checkpoint": "authoring/rational-line-ticks.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "scaleChecks": 16800,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked scaled positions on 16,800 combinations and counted coincidences independently by integer products. Verified both sides of a displaced point, origin between ticks, vertical readings and a finer grid missing a quarter-step offset.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Translated visible spans into interval counts and reconstructed the unmarked origin between opposite eighths. Rechecked 16,800 positions after subdivision.",
+        "Checked intersections independently on two integer grids. Read vertical coordinates and distinguished a finer interval from an aligned scale."
+      ],
+      "practiceChecks": [
+        "Read symmetric marks spaced a third of a unit apart.",
+        "Confirm an interval length from a two-unit span."
+      ],
+      "coverage": "Negative positions, changes of origin, reflection, unit size, displaced distances and coincident marks.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use equivalent representations and counts of intervals, ahead of general fraction arithmetic."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-order@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-line@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-order@1",
+      "concept": "concept:foundation-lower-secondary-rational-order@1",
+      "course": "course:foundation-lower-secondary-rational-order@1",
+      "draftReceipts": [
+        "1fa9a4098e9c7626c6a570969a74062ebca1fe8b0ed699f948523a7e3198a0fd"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-order.json",
+      "lesson": "math-lower-secondary-rational-order-lesson.json",
+      "guide": "math-lower-secondary-rational-order-guide.md",
+      "checkpoint": "authoring/rational-order-compare.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderChecks": 990,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked strict versus inclusive boundaries, ties, exact thousandths before rounding, both flag reference levels and all coprime numerator candidates. Verified the two admissible sign assignments for 495 magnitude sets. Clarified signed rather than absolute time differences.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked exact fractional comparisons, the two possible sign assignments with 495 sets of four distances, and a flipped order after moving a reference height.",
+        "Verified both panel bounds, equality and three distinct positions hidden by identical rounded values. Corrected an ambiguous description of a signed race-time difference."
+      ],
+      "practiceChecks": [
+        "Use a common positive denominator to order negative fractions.",
+        "Separate an inclusive lower limit from an exclusive upper limit."
+      ],
+      "coverage": "Comparisons, absolute value and signs, equality and strict order, common reference levels, rounding and inclusion of boundary values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Signed position and scaling arguments only. No inequality manipulation with variables assumed."
     }
   ],
-  "activeReason": "Combine justified signed operations before extending the number system to rational quotients.",
+  "activeReason": "Extend order to intervals without assuming that adjacent displayed marks correspond to consecutive rational values.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11208,21 +11623,26 @@
     "unit:foundation-lower-secondary-integer-products@1": "ddfcc648aa7bcffeefa1ba759aaf505de37f9c39ec0887a4f06dcdcb0a049b5b",
     "unit:foundation-lower-secondary-integer-division@1": "6d75203f27138b8ba6881343b55f2d93cc9639f7e9f5388f28a26cc90d80ef3d",
     "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd",
-    "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816"
+    "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816",
+    "unit:foundation-lower-secondary-rational-meaning@1": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2",
+    "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860",
+    "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87",
+    "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad",
+    "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b"
   },
-  "pendingAfter": "Recognize rational numbers as ratios of integers with nonzero denominator.",
+  "pendingAfter": "Add signed rational numbers by combining equal-sized parts.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-mixed@1",
+    "unit": "unit:foundation-lower-secondary-rational-density@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-powers@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-mixed@1",
-    "concept": "concept:foundation-lower-secondary-integer-mixed@1",
-    "course": "course:foundation-lower-secondary-integer-mixed@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-order@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-density@1",
+    "concept": "concept:foundation-lower-secondary-rational-density@1",
+    "course": "course:foundation-lower-secondary-rational-density@1",
     "draftReceipts": [
-      "24a4de197eb3c96aff7501c552c59efad481d10d5831f7e38c01442d810d1a26"
+      "525067f89528b8f53aa57c59aa9a9c6dd3eb4cabba66b477a7db54715c9418c5"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -11230,14 +11650,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 4
+        "standard": 3
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -11245,10 +11665,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-mixed.json",
-    "lesson": "math-lower-secondary-integer-mixed-lesson.json",
-    "guide": "math-lower-secondary-integer-mixed-guide.md",
-    "checkpoint": "authoring/integer-mixed-order.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-density.json",
+    "lesson": "math-lower-secondary-rational-density-lesson.json",
+    "guide": "math-lower-secondary-rational-density-guide.md",
+    "checkpoint": "authoring/rational-density-between.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -11256,9 +11676,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 99,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "absoluteChecks": 4001,
+      "interiorChecks": 66560,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11267,7 +11687,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Enumerated five distinct placements and all six card arrangements. Distinguished an undefined quotient from a zero answer and a change in mass from actual mass. Checked the absolute value argument by sign and for 4,001 integers.",
+    "review": "Checked 66,560 ordered pairs on common grids by exact products, preserving a strict interior point at two successive subdivisions. Exhausted denominators one through five and distinguished closed precision, whole packages and unrestricted rational volumes.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

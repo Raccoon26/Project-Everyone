@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2223,
+  "stagedNew": 2233,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3223,
-  "remainingDistinctQuestions": 496777,
-  "distinctTargetPercent": 0.6446,
+  "cumulativeOriginalCandidates": 3233,
+  "remainingDistinctQuestions": 496767,
+  "distinctTargetPercent": 0.6466,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2329,
-  "combinedAllThreeStructural": 2330,
+  "stagedAllThreeInternal": 2339,
+  "combinedAllThreeStructural": 2340,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2223,
+      "newWrittenAndInternallyChecked": 2233,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2337,
-      "combinedStructurallyComplete": 2335,
-      "combinedInternallyChecked": 2330
+      "combinedWritten": 2347,
+      "combinedStructurallyComplete": 2345,
+      "combinedInternallyChecked": 2340
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2223,
+      "newWrittenAndInternallyChecked": 2233,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2336,
-      "combinedStructurallyComplete": 2331,
-      "combinedInternallyChecked": 2330
+      "combinedWritten": 2346,
+      "combinedStructurallyComplete": 2341,
+      "combinedInternallyChecked": 2340
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2223,
+      "newWrittenAndInternallyChecked": 2233,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3217,
-      "combinedStructurallyComplete": 3217,
-      "combinedInternallyChecked": 2330
+      "combinedWritten": 3227,
+      "combinedStructurallyComplete": 3227,
+      "combinedInternallyChecked": 2340
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2138,
-      "cumulative": 2175
+      "stagedNew": 2148,
+      "cumulative": 2185
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 787,
-      "cumulative": 934
+      "stagedNew": 797,
+      "cumulative": 944
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 691,
-      "cumulative": 1277
+      "stagedNew": 693,
+      "cumulative": 1279
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 312,
-      "cumulative": 405
+      "stagedNew": 314,
+      "cumulative": 407
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 550,
-      "cumulative": 694
+      "stagedNew": 553,
+      "cumulative": 697
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 666,
-      "cumulative": 806
+      "stagedNew": 669,
+      "cumulative": 809
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 67088384,
-    "activePayloadBytes": 57387819,
-    "newPayloadBytes": 56173676,
+    "bytes": 67371008,
+    "activePayloadBytes": 57644307,
+    "newPayloadBytes": 56430164,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3962,6 +3962,11 @@
         "bytes": 9876
       },
       {
+        "file": "foundation-lower-secondary-quadratic-synthesis.json",
+        "sha256": "b144eaaf12dc6c1037d53cdf2e3827bf45ca647512be098b4cdb7e39e868732f",
+        "bytes": 10187
+      },
+      {
         "file": "foundation-lower-secondary-quadratic-zero.json",
         "sha256": "1047855da7b7eb091c2441f6bdebe3d5fa9c8ef45e8bfc882780444cc0a1faf4",
         "bytes": 10033
@@ -4818,13 +4823,28 @@
       },
       {
         "file": "inequality-linear-logic.txt",
-        "sha256": "7af41d50bbf48ecf22617b30b3164548561f11e5dffe7d9a919cab7f0f02fff2",
-        "bytes": 10765
+        "sha256": "3a495c3ba9e42ac841ff9ad71e775cfd3a25caa33ed8e594b9a9c7671df1c93e",
+        "bytes": 10787
       },
       {
         "file": "inequality-meaning-logic.txt",
-        "sha256": "039a7fd856f651bf46ffe7dd32cc9b07b52ac702b6658ca6b565e0ee5354f5ef",
-        "bytes": 9612
+        "sha256": "988b6e5859c997ede06693c82e3c23996ff3c44f5ad876aab9ff9cd6a6172bc1",
+        "bytes": 9680
+      },
+      {
+        "file": "inequality-meaning-models.txt",
+        "sha256": "32c0e3c1d796fb9883e916037cd5a01d61d285c05033cab8ef0f7465b9d97551",
+        "bytes": 6021
+      },
+      {
+        "file": "inequality-meaning-uses.txt",
+        "sha256": "15a5905466e094e02001a1c1bb0e4782e425e8907dc42e53b77c82e452dcfea2",
+        "bytes": 6735
+      },
+      {
+        "file": "inequality-models-logic.txt",
+        "sha256": "ab02d1d2c588204209ac631d33a3019bd705f9be6dd7eb9b066312bd6ae93002",
+        "bytes": 11310
       },
       {
         "file": "inequality-properties-logic.txt",
@@ -5675,6 +5695,16 @@
         "file": "math-lower-secondary-quadratic-roots-lesson.json",
         "sha256": "28227fb36850c75fb4e2bf2512d8eb787b9d28baf3c98598f4c8577a17ca7009",
         "bytes": 3172
+      },
+      {
+        "file": "math-lower-secondary-quadratic-synthesis-guide.md",
+        "sha256": "3bde833cac6cdbd20b7c709207a018a6935d72b20fb7fa3e3d052106459545d2",
+        "bytes": 2762
+      },
+      {
+        "file": "math-lower-secondary-quadratic-synthesis-lesson.json",
+        "sha256": "ba8fc69d6dfa5107f736a3c56ffe98ff5502e65dbc19b9a292f0bb58a3fdd218",
+        "bytes": 3492
       },
       {
         "file": "math-lower-secondary-quadratic-zero-guide.md",
@@ -7857,6 +7887,11 @@
         "bytes": 10783
       },
       {
+        "file": "quadratic-synthesis-methods.txt",
+        "sha256": "e0d298872810cdeef332dac412278f4014b99ae6e3a8c957a5b39ea6de55301c",
+        "bytes": 25516
+      },
+      {
         "file": "quadratic-synthesis-models.txt",
         "sha256": "b78a3ccdd47b55e092f9567890a00423488e4001c72c215f708e333be770d1d9",
         "bytes": 6408
@@ -9363,29 +9398,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2329,
-      "questionAndGradingProjection": 2321,
+      "boundedRegistryAndPublicationRejection": 2339,
+      "questionAndGradingProjection": 2331,
       "highRiskGated": 8,
-      "largestDependencyClosure": 195,
-      "verifiedMs": 61106.7528,
-      "verifiedRssBytes": 789094400
+      "largestDependencyClosure": 196,
+      "verifiedMs": 64360.2329,
+      "verifiedRssBytes": 752852992
     },
-    "checkpoint": "authoring/quadratic-models-constraints.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/quadratic-synthesis-methods.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-quadratic-models@1",
+        "unit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-quadratic-count@1"
+          "concept:foundation-lower-secondary-quadratic-models@1"
         ],
-        "disciplineCount": 2175,
-        "levelCount": 934,
+        "disciplineCount": 2185,
+        "levelCount": 944,
         "unitCount": 10
       }
     ],
@@ -9396,7 +9431,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-quadratic-models-lesson.json check. Use math-lower-secondary-quadratic-models-guide.md. Last quadratic-models-constraints. Next contrasting methods, counterexamples and exact checks.",
+    "resume": "math-lower-secondary-quadratic-synthesis-lesson.json check. Use math-lower-secondary-quadratic-synthesis-guide.md. Last quadratic-synthesis-methods. Next inequality signs and number lines.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9425,13 +9460,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 320274,
-      "bytes": 17459291312,
+      "files": 320839,
+      "bytes": 17508819451,
       "linksSkipped": 3215,
-      "eFree": 2471512444928
+      "eFree": 2471458697216
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during quadratic-roots. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during quadratic-synthesis. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -9446,11 +9481,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2195,
+    "privateSamples": 2205,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 19755,
-    "privateFeedbackLanguageRenderChecks": 19755,
-    "privateGradingResponseChecks": 27351,
+    "privateQuestionLanguageRenderChecks": 19845,
+    "privateFeedbackLanguageRenderChecks": 19845,
+    "privateGradingResponseChecks": 27492,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -9524,26 +9559,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T11:52:23.511Z",
+  "checkedAt": "2026-12-26T11:54:43.247Z",
   "gitCheckpoint": {
-    "commit": "7b17809414b2a4dd88575760725c4543fc43e99e",
-    "stagedNew": 2213,
+    "commit": "2cbe2dbbdaeee264a1e8c2e2bd411159393a0b9a",
+    "stagedNew": 2223,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2134,
+    "newOriginals": 2144,
     "existingCompletions": 20,
-    "distinctQuestions": 2154,
-    "lessonTranslations": 2368,
+    "distinctQuestions": 2164,
+    "lessonTranslations": 2380,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 330,
-    "distinctTranslatedRecordIds": 20864,
+    "acceptedReceipts": 331,
+    "distinctTranslatedRecordIds": 20962,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2330
+  "combinedAllThreeInternal": 2340
 }

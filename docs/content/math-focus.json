@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-line-systems@1",
+  "activeUnit": "unit:foundation-lower-secondary-line-models@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Relate the intersection of two lines to the set of common solutions.",
+  "nextObjective": "Interpret the domain and rate of a linear model using time, cost and measurement examples.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18050,9 +18050,92 @@
         "recovery"
       ],
       "scopeNote": "Use all of the given conditions and check each resulting line."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-line-systems@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-line-equations@1",
+      "objective": "learning-objective:foundation-lower-secondary-line-systems@1",
+      "concept": "concept:foundation-lower-secondary-line-systems@1",
+      "course": "course:foundation-lower-secondary-line-systems@1",
+      "draftReceipts": [
+        "599b2d696bc6e5b8d15e0aa0410b8da25a7f40df1a85a98b042ae714c576dc3f"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-line-systems.json",
+      "lesson": "math-lower-secondary-line-systems-lesson.json",
+      "guide": "math-lower-secondary-line-systems-guide.md",
+      "checkpoint": "authoring/line-systems-intersections.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "intersectionChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified determinant and vertical-gap tests for 8,001 parameter values and located plotted intersections. Distinguished a restricted segment from a viewport and removed a revealing title in all three languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested a constant vertical gap at common inputs and located intersections using exact coordinates and coefficient differences.",
+        "Checked restricted segments against the full lines and distinguished the plotting window from the domain. Removed answer cues from the title."
+      ],
+      "practiceChecks": [
+        "Find the common point of two lines drawn through different pairs of points.",
+        "Use a vertical line to locate an unmarked intersection."
+      ],
+      "coverage": "Intersections, parallel and coincident lines, common solutions and translations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Decide whether plotted points and solutions coincide given all constraints."
     }
   ],
-  "activeReason": "Build on equations for single lines to distinguish coincident lines, a single intersection and parallel lines.",
+  "activeReason": "Use real contexts to distinguish elapsed from remaining time, identify boundary cases, and separate a model from its observations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18272,9 +18355,10 @@
     "unit:foundation-lower-secondary-line-slope@1": "1a06968a581c8ce94a2c29cf9a516ada225121347bb7541a6f5412a4df2e5573",
     "unit:foundation-lower-secondary-line-intercepts@1": "4677fd903489685bef2ed2a464676ab2594df5914dba8a1c7ecd0825e975a99b",
     "unit:foundation-lower-secondary-line-equations@1": "5b82774f1f9a3f3b89a105a6bf59960976b979510e8fb52fd958ac9ab9d9981c",
-    "unit:foundation-lower-secondary-line-systems@1": "f0ecefda57aaa9048ab91f12436019f9a987af80d61477d732ed16d77adace4f"
+    "unit:foundation-lower-secondary-line-systems@1": "f0ecefda57aaa9048ab91f12436019f9a987af80d61477d732ed16d77adace4f",
+    "unit:foundation-lower-secondary-line-models@1": "e09c064cfb87bda50a8032cb50ebd7aab15bfde7bbe0e5745f982ad58bce14ba"
   },
-  "pendingAfter": "linear models in context",
+  "pendingAfter": "quadratic graphs and symmetry",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18329,17 +18413,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-line-systems@1",
+    "unit": "unit:foundation-lower-secondary-line-models@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-line-equations@1",
-    "objective": "learning-objective:foundation-lower-secondary-line-systems@1",
-    "concept": "concept:foundation-lower-secondary-line-systems@1",
-    "course": "course:foundation-lower-secondary-line-systems@1",
+    "prerequisite": "concept:foundation-lower-secondary-line-systems@1",
+    "objective": "learning-objective:foundation-lower-secondary-line-models@1",
+    "concept": "concept:foundation-lower-secondary-line-models@1",
+    "course": "course:foundation-lower-secondary-line-models@1",
     "draftReceipts": [
-      "599b2d696bc6e5b8d15e0aa0410b8da25a7f40df1a85a98b042ae714c576dc3f"
+      "82a34ac26f2ce9dfeb3053b052b32aec12ea58b51fc44bcd2fc99e99de1113b8"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -18348,8 +18432,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 2,
-        "standard": 4
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
         "choice": 2,
@@ -18362,10 +18446,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-line-systems.json",
-    "lesson": "math-lower-secondary-line-systems-lesson.json",
-    "guide": "math-lower-secondary-line-systems-guide.md",
-    "checkpoint": "authoring/line-systems-intersections.txt",
+    "sourcePacket": "foundation-lower-secondary-line-models.json",
+    "lesson": "math-lower-secondary-line-models-lesson.json",
+    "guide": "math-lower-secondary-line-models-guide.md",
+    "checkpoint": "authoring/line-models-minutes.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -18375,7 +18459,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "intersectionChecks": 8001,
+      "contextChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18384,7 +18468,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified determinant and vertical-gap tests for 8,001 parameter values and located plotted intersections. Distinguished a restricted segment from a viewport and removed a revealing title in all three languages.",
+    "review": "Replaced a total-mass draft with a countdown model and tested all eleven time readings. Checked the return journey, first empty queue, fee tiers, first profit, and strict and inclusive bounds together across 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

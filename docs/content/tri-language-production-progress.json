@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1404,
+  "stagedNew": 1454,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2404,
-  "remainingDistinctQuestions": 497596,
-  "distinctTargetPercent": 0.4808,
+  "cumulativeOriginalCandidates": 2454,
+  "remainingDistinctQuestions": 497546,
+  "distinctTargetPercent": 0.4908,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1497,
-  "combinedAllThreeStructural": 1498,
+  "stagedAllThreeInternal": 1547,
+  "combinedAllThreeStructural": 1548,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1404,
+      "newWrittenAndInternallyChecked": 1454,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1505,
-      "combinedStructurallyComplete": 1503
+      "combinedWritten": 1555,
+      "combinedStructurallyComplete": 1553
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1404,
+      "newWrittenAndInternallyChecked": 1454,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1504,
-      "combinedStructurallyComplete": 1499
+      "combinedWritten": 1554,
+      "combinedStructurallyComplete": 1549
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1404,
+      "newWrittenAndInternallyChecked": 1454,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2398,
-      "combinedStructurallyComplete": 2398
+      "combinedWritten": 2448,
+      "combinedStructurallyComplete": 2448
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1319,
-      "cumulative": 1356
+      "stagedNew": 1369,
+      "cumulative": 1406
     },
     "discipline:02": {
       "registered": 61,
@@ -179,8 +179,8 @@
     },
     "2": {
       "registered": 116,
-      "stagedNew": 1139,
-      "cumulative": 1255
+      "stagedNew": 1189,
+      "cumulative": 1305
     },
     "3": {
       "registered": 147,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 469,
-      "cumulative": 1055
+      "stagedNew": 482,
+      "cumulative": 1068
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 180,
-      "cumulative": 273
+      "stagedNew": 186,
+      "cumulative": 279
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 348,
-      "cumulative": 492
+      "stagedNew": 363,
+      "cumulative": 507
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 403,
-      "cumulative": 543
+      "stagedNew": 419,
+      "cumulative": 559
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 43548672,
-    "activePayloadBytes": 36282511,
-    "newPayloadBytes": 35229401,
+    "bytes": 44994560,
+    "activePayloadBytes": 37594340,
+    "newPayloadBytes": 36541230,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3095,6 +3095,26 @@
         "bytes": 12001
       },
       {
+        "file": "equal-values-balances.txt",
+        "sha256": "1f6c09169722d7b7d709639a7649edc84a43d42781dadfee7c608165a8c6cda3",
+        "bytes": 32097
+      },
+      {
+        "file": "equal-values-logic.txt",
+        "sha256": "11a3cb67f5bedeb5805b99f921d71ddf31c8dddbce62b779625e8e5eeacd389a",
+        "bytes": 10206
+      },
+      {
+        "file": "equal-values-models.txt",
+        "sha256": "5eddbcce5ca256f9633e61a2a5bc07a500dd5e737c873bc66fd0f0916ff75df1",
+        "bytes": 9226
+      },
+      {
+        "file": "equal-values-uses.txt",
+        "sha256": "139d3ea50702aadb2f842924a41094d0b1216310863da0a469401454e90dd700",
+        "bytes": 10609
+      },
+      {
         "file": "estimate-bounds-limits-revised.txt",
         "sha256": "7fda43fc1dcd0d6b23b13e39fe9630c8dda9e73994b257061f976e36d294a015",
         "bytes": 31833
@@ -3365,6 +3385,11 @@
         "bytes": 9706
       },
       {
+        "file": "foundation-primary-equal-values.json",
+        "sha256": "89e341d255fcaf946da16f8c904fe4027fddb494b1d8d9a789b0be5286308ff8",
+        "bytes": 9585
+      },
+      {
         "file": "foundation-primary-estimate-bounds.json",
         "sha256": "9efe311d33c8e6c578a44e873d363f09499c5f778e5400a32e89a0f650619162",
         "bytes": 9795
@@ -3415,6 +3440,11 @@
         "bytes": 10043
       },
       {
+        "file": "foundation-primary-garden-plan.json",
+        "sha256": "716de5654fb13f6e5c12645ed636ce7df8037bb776027b013b0854785aee89e0",
+        "bytes": 9699
+      },
+      {
         "file": "foundation-primary-grid-area.json",
         "sha256": "38db8162da3c17c1234cc1de97910970b0398e0648ca7c2f5896f00511073a22",
         "bytes": 9934
@@ -3423,6 +3453,11 @@
         "file": "foundation-primary-grouped-operations.json",
         "sha256": "572bd66758e3cfff90233b9ed7cec53e0d64dd363d979fbca13136d536bc92cc",
         "bytes": 10188
+      },
+      {
+        "file": "foundation-primary-growing-patterns.json",
+        "sha256": "1077fca7d7e3a5a3ceafcfc73b0be7b92e81dd16bbd34d48bc8acad00a194d48",
+        "bytes": 9702
       },
       {
         "file": "foundation-primary-half-turn.json",
@@ -3445,6 +3480,11 @@
         "bytes": 9782
       },
       {
+        "file": "foundation-primary-library-study.json",
+        "sha256": "ab75f9aabe73b858dd13a7d5bf273aea66c2d6525832ded21b8472fe2534fd0e",
+        "bytes": 9729
+      },
+      {
         "file": "foundation-primary-line-graph.json",
         "sha256": "4475c1ef88f0f19b103b3017747fb2384f8d0c0aaafdee8df44cd02fde0e5606",
         "bytes": 9760
@@ -3458,6 +3498,11 @@
         "file": "foundation-primary-lines.json",
         "sha256": "c259f681f0973582007236d23fe9c271ca432d7c0cae7bf65bb75a90505e0c4b",
         "bytes": 10017
+      },
+      {
+        "file": "foundation-primary-math-journey.json",
+        "sha256": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29",
+        "bytes": 9760
       },
       {
         "file": "foundation-primary-mean-change.json",
@@ -3705,6 +3750,26 @@
         "bytes": 10248
       },
       {
+        "file": "garden-plan-designs.txt",
+        "sha256": "f53b85dfeef8592839ef82fa6e5c6329c02c38bcf40bc0cd0bbefd241e3bf1e4",
+        "bytes": 35579
+      },
+      {
+        "file": "garden-plan-logic.txt",
+        "sha256": "b5a77b64f7b632f8699a4d4a5cf4714b28e290695db59b18a8f39f718fcfd58b",
+        "bytes": 11717
+      },
+      {
+        "file": "garden-plan-models.txt",
+        "sha256": "9af39635e7db110cbd86a2a4df458e190fad1643ad2a245ea149df7881c82f33",
+        "bytes": 10014
+      },
+      {
+        "file": "garden-plan-uses.txt",
+        "sha256": "814839713e28b126ef0f49065f0aafd9d15db87b92b87b3683262d3dbebe8008",
+        "bytes": 10984
+      },
+      {
         "file": "graph-reading-companion.html",
         "sha256": "770049c84a3fea590398c72fbdca6fa7e1144bbbb4c59972bb9a27790457a5dd",
         "bytes": 27931
@@ -3735,6 +3800,11 @@
         "bytes": 9589
       },
       {
+        "file": "growing-patterns-companion.html",
+        "sha256": "ef9325e19513929574d9b3ea864d3c796a50b58923e150c2f9bfde1a2a2aeb98",
+        "bytes": 25990
+      },
+      {
         "file": "growing-patterns-logic.txt",
         "sha256": "cc15ecf4118ac63921f8ddc253ac041974e184b5f45175f04f1d8a3ff1216a72",
         "bytes": 10989
@@ -3743,6 +3813,11 @@
         "file": "growing-patterns-models.txt",
         "sha256": "ff90cff66fa0a259dcd6f57254a66656d1e4ba18ba0050a646086249befccecc",
         "bytes": 10093
+      },
+      {
+        "file": "growing-patterns-steps.txt",
+        "sha256": "82d74e05438b04427a25dcff4c5a3367e3c6ef66331975d9fb7e590664328e1c",
+        "bytes": 35204
       },
       {
         "file": "growing-patterns-uses.txt",
@@ -3818,6 +3893,26 @@
         "file": "inverse-proportion-uses.txt",
         "sha256": "e25a8a4417d1df66aea7240906e33ac752823819ecb30803b7859678beb3dd29",
         "bytes": 8930
+      },
+      {
+        "file": "library-study-logic.txt",
+        "sha256": "ec4e7801e84e35415224451616acc8ad326db84ae8fa7b0c9751964fa0458e9a",
+        "bytes": 14272
+      },
+      {
+        "file": "library-study-models.txt",
+        "sha256": "1765fa14720d0d5c091bdc32c7b62f5a2d2c08747541c52e5f8c3bd039588697",
+        "bytes": 10496
+      },
+      {
+        "file": "library-study-records.txt",
+        "sha256": "b29fc0f6f1618b2f2fe6ef5274192eb3dfb2e0e470b9a3b154a3b6bfe02e7ffc",
+        "bytes": 39286
+      },
+      {
+        "file": "library-study-uses.txt",
+        "sha256": "eea27068d7c600c200ff41747609bc444a057e4aa13b869c74b455025a5c377c",
+        "bytes": 11212
       },
       {
         "file": "line-graph-comparisons.txt",
@@ -3983,6 +4078,26 @@
         "file": "math-flat-solid-sources.md",
         "sha256": "2b29f60474ce73ba04ae01748a05469a5504eeda6e0f57055666c481d2d9c0a0",
         "bytes": 1188
+      },
+      {
+        "file": "math-journey-checkpoints.txt",
+        "sha256": "37755fbb051c7c437d8f0d044061e4bdae1de6859bd3f3c4f2bb3a1a48af7a7c",
+        "bytes": 35125
+      },
+      {
+        "file": "math-journey-logic.txt",
+        "sha256": "d0d97785c688e5e698f8efc5c6bd1e26dceb7337f8568e8c7fdf1c6741c6be8b",
+        "bytes": 10447
+      },
+      {
+        "file": "math-journey-models.txt",
+        "sha256": "bf89115449ef7c5140dc48be45f50e36ad8f89e04661fbab923fed4ce0e8f07f",
+        "bytes": 10029
+      },
+      {
+        "file": "math-journey-uses.txt",
+        "sha256": "9e1587897e7221dd0c5b7095f0bcbe2baaecee522985bbc71eb1a98302c24bc9",
+        "bytes": 11865
       },
       {
         "file": "math-order-ten-guide-r2.md",
@@ -4395,6 +4510,16 @@
         "bytes": 3433
       },
       {
+        "file": "math-primary-equal-values-guide.md",
+        "sha256": "61880cbeaadd4e91b6114256db1167de8707f5476dd379591e4bafd63ca361a5",
+        "bytes": 2227
+      },
+      {
+        "file": "math-primary-equal-values-lesson.json",
+        "sha256": "2b85f15ca4279ee4199d0d4f285df6af35b51e1c3cbd709c4de9763c102718d7",
+        "bytes": 3390
+      },
+      {
         "file": "math-primary-estimate-bounds-guide.md",
         "sha256": "daffe3bb5da28f5566118d29719e7b348ffc62a0feef45092edf3682e4b334d9",
         "bytes": 2282
@@ -4495,6 +4620,16 @@
         "bytes": 3743
       },
       {
+        "file": "math-primary-garden-plan-guide.md",
+        "sha256": "94eb5510347570b7b11a2cb584de70548c03bd42868fa29446f4f01c7145a41b",
+        "bytes": 2653
+      },
+      {
+        "file": "math-primary-garden-plan-lesson.json",
+        "sha256": "f0553e038eedec65dfe24d9f86ffdd8248aa9cfe832125c056109cd98f6b3840",
+        "bytes": 3433
+      },
+      {
         "file": "math-primary-grid-area-guide.md",
         "sha256": "e58cce48ffc76b04c058020d5eb260caf449a541cd8ecc72da81ac1de586cb00",
         "bytes": 2647
@@ -4513,6 +4648,16 @@
         "file": "math-primary-grouped-operations-lesson.json",
         "sha256": "638f7b9498b8953ba43d7e73abe21bc47e61ff656aefe4ec8e5cd3e277cd4f29",
         "bytes": 4038
+      },
+      {
+        "file": "math-primary-growing-patterns-guide.md",
+        "sha256": "4f7707070bf64073529016cfeedb68fa8a324a892fb69097ad2b3f3c7b39e66d",
+        "bytes": 2292
+      },
+      {
+        "file": "math-primary-growing-patterns-lesson.json",
+        "sha256": "ef28cb10c04e4c6090b27f3e1943790ce219f83b4541f91e3ee59f34ea37cc6c",
+        "bytes": 3347
       },
       {
         "file": "math-primary-half-turn-guide.md",
@@ -4555,6 +4700,16 @@
         "bytes": 3433
       },
       {
+        "file": "math-primary-library-study-guide.md",
+        "sha256": "2cc850f3a8cb1f978372e0d3b518865bd87acb2f759f315730fda675f8dab519",
+        "bytes": 2639
+      },
+      {
+        "file": "math-primary-library-study-lesson.json",
+        "sha256": "0e2e7b3d0bfd497ad71b0b626bbc329b013d1bdd6b95384e48274f20b548fe68",
+        "bytes": 3420
+      },
+      {
         "file": "math-primary-line-graph-guide.md",
         "sha256": "532ea07fcd4b62b518cb7bf8f6125d19b056d26177e9a03c82fe267ebe67c9cf",
         "bytes": 2321
@@ -4583,6 +4738,16 @@
         "file": "math-primary-lines-lesson.json",
         "sha256": "fba6c8814bdd13d1dd2a1b5515b2c6d48b15268b1a6521876409b2c7e958c11e",
         "bytes": 4000
+      },
+      {
+        "file": "math-primary-math-journey-guide.md",
+        "sha256": "19c468eb5418e238946d30faeb2e3bb22ba6d4d1d97e0fd6ac690d8c3e5f39d7",
+        "bytes": 2308
+      },
+      {
+        "file": "math-primary-math-journey-lesson.json",
+        "sha256": "f15d7079440fa8a2508bd6811d283e8961352ff9853f646ea96f36ff431c0442",
+        "bytes": 3606
       },
       {
         "file": "math-primary-mean-change-guide.md",
@@ -6416,27 +6581,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1497,
-      "questionAndGradingProjection": 1489,
+      "boundedRegistryAndPublicationRejection": 1547,
+      "questionAndGradingProjection": 1539,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 64770.1416,
-      "verifiedRssBytes": 547237888
+      "verifiedMs": 80240.2255,
+      "verifiedRssBytes": 606724096
     },
-    "checkpoint": "authoring/cost-plans-tickets.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/math-journey-checkpoints.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-primary-cost-plans@1",
+        "unit": "unit:foundation-primary-math-journey@1",
         "discipline": "discipline:01",
         "level": 2,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-primary-rate-stories@1"],
-        "disciplineCount": 1356,
-        "levelCount": 1255,
+        "prerequisites": ["concept:foundation-primary-library-study@1"],
+        "disciplineCount": 1406,
+        "levelCount": 1305,
         "unitCount": 10
       }
     ],
@@ -6446,7 +6611,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-primary-cost-plans-lesson.json check. Use math-primary-cost-plans-guide.md. Last cost-plans-tickets. Next growing-patterns, describing relationships by position."
+    "resume": "math-primary-math-journey-lesson.json check. Use math-primary-math-journey-guide.md. Last math-journey-checkpoints. Next lower-secondary directed integers and zero."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -6466,13 +6631,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 310696,
-      "bytes": 17238187526,
+      "files": 311168,
+      "bytes": 17249472889,
       "linksSkipped": 3215,
-      "eFree": 2471766441984
+      "eFree": 2471753809920
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during cost-plans. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during math-journey. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -6487,11 +6652,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1362,
+    "privateSamples": 1412,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 12258,
-    "privateFeedbackLanguageRenderChecks": 12258,
-    "privateGradingResponseChecks": 16527,
+    "privateQuestionLanguageRenderChecks": 12708,
+    "privateFeedbackLanguageRenderChecks": 12708,
+    "privateGradingResponseChecks": 17091,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -6534,24 +6699,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-25T19:28:22.795Z",
+  "checkedAt": "2026-12-26T07:44:42.803Z",
   "gitCheckpoint": {
-    "commit": "8cdd87d8577b3f83d8a4fe6179fa7aa104a32759",
-    "stagedNew": 1394,
+    "commit": "1aaa0bede3ca87b70e73b7bce89f7fa4decd6da3",
+    "stagedNew": 1444,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1315,
+    "newOriginals": 1365,
     "existingCompletions": 20,
-    "distinctQuestions": 1335,
-    "lessonTranslations": 1384,
+    "distinctQuestions": 1385,
+    "lessonTranslations": 1444,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 248,
-    "distinctTranslatedRecordIds": 12802,
+    "acceptedReceipts": 253,
+    "distinctTranslatedRecordIds": 13294,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-radical-sums@1",
+  "activeUnit": "unit:foundation-lower-secondary-real-synthesis@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Recognize like radical terms after simplifying and combine their signed coefficients using distribution.",
+  "nextObjective": "Bring repeating decimals, signed real order, radical calculations and original conditions together in a cumulative assessment.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12736,9 +12736,424 @@
         "recovery"
       ],
       "scopeNote": "Real roots, positive divisor and explicit no-loss or constant-unit conditions. Rationalizing denominators is a later skill."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-division@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-sums@1",
+      "concept": "concept:foundation-lower-secondary-radical-sums@1",
+      "course": "course:foundation-lower-secondary-radical-sums@1",
+      "draftReceipts": [
+        "66c8e75420896f70ef276aaca34aa0549d3824be6097c9e280fea6bb95b6a8fa"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-sums.json",
+      "lesson": "math-lower-secondary-radical-sums-lesson.json",
+      "guide": "math-lower-secondary-radical-sums-guide.md",
+      "checkpoint": "authoring/radical-sums-terms.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedPairs": 16200,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared radical parts, integer parts and signs using exact simplification. Checked all four sign choices. The English definition names coefficient 2 before root 3 while Korean and Japanese introduce root 3 first. All three identify 2 as the coefficient of the same root.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 16,200 signed pairs against combined coefficients. Checked unmatched terms, parentheses and the special case of a zero coefficient.",
+        "All language versions put coefficient two on the same radical. Checked area-free length units and equal balance arms. All four sign pairs considered."
+      ],
+      "practiceChecks": [
+        "Combine two lengths by counting shorter rods with the same radical length.",
+        "Subtract a segment after extracting two different square factors."
+      ],
+      "coverage": "Simplification before collection, unlike terms, implicit coefficients, exact lengths and masses, signed groups, inverse problems and cancellation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Rational coefficients and real square roots. Use the distributive property only on common factors."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-rationalize@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-sums@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-rationalize@1",
+      "concept": "concept:foundation-lower-secondary-radical-rationalize@1",
+      "course": "course:foundation-lower-secondary-radical-rationalize@1",
+      "draftReceipts": [
+        "e98bb4b8601be7e9e45ca98ef1b4d17a5aa408bb00640a357dce873cdbaddf81"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-rationalize.json",
+      "lesson": "math-lower-secondary-radical-rationalize-lesson.json",
+      "guide": "math-lower-secondary-radical-rationalize-guide.md",
+      "checkpoint": "authoring/radical-rationalize-denominators.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedFractions": 122000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified common nonzero multipliers with signed coefficients, excluded zero, checked exact classifications and the minimal odd constraint. Compared whole revolutions and verified minutes versus seconds.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reversed signed rationalization over 122,000 fractions and checked sign, denominator and forbidden zero factors. Identified equivalent but unreduced forms.",
+        "Checked unit conversion independently of the change of form. Compared squared times before rounding and derived the smallest numerator producing the required odd coefficient."
+      ],
+      "practiceChecks": [
+        "Show that multiplying both parts by a positive square root preserves the ratio.",
+        "Reduce a square factor and multiply by the original denominator to check."
+      ],
+      "coverage": "Rationalizing one radical, reducing coefficients, checking a target denominator, interpreting a quotient and distinguishing a rational denominator from a rational value.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Single square root with nonzero rational coefficient and positive integer radicand. Binomial denominators are deferred to algebra."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-mixed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-rationalize@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-mixed@1",
+      "concept": "concept:foundation-lower-secondary-radical-mixed@1",
+      "course": "course:foundation-lower-secondary-radical-mixed@1",
+      "draftReceipts": [
+        "b08577fcce0d36b229c6c5e8d380bcaf423ae0aaa5ca350356e5c603036d819f"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-mixed.json",
+      "lesson": "math-lower-secondary-radical-mixed-lesson.json",
+      "guide": "math-lower-secondary-radical-mixed-guide.md",
+      "checkpoint": "authoring/radical-mixed-grouping.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distributionTriples": 68921,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked the order of division and multiplication, signed distribution, an inverse radicand, original divisor restrictions and area, mass and time constraints. Matched the models to the exact rather than rounded results.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 68,921 integer triples for distribution with admissible divisions checked separately. Retained the original nonzero restriction after simplification.",
+        "Compared an area difference and a shared height, checked allocation order, and used squares to compare the exact setup and drawing time with the deadline."
+      ],
+      "practiceChecks": [
+        "Use the total width or the two partial areas of adjoining rectangles.",
+        "Change the order by putting both factors into the divisor."
+      ],
+      "coverage": "Order of operations, signed distribution, factorization, grouping, domain preservation and reversing an equation with a radical.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Four operations on real roots with explicit grouping. Multiplication and division at equal priority proceed from left to right."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-context@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-mixed@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-context@1",
+      "concept": "concept:foundation-lower-secondary-radical-context@1",
+      "course": "course:foundation-lower-secondary-radical-context@1",
+      "draftReceipts": [
+        "9746d84aaf993a7fcffe73905eb8e26bb9e0aa2106db3ceee82541d55b6e8ac1"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 7,
+          "introductory": 1,
+          "standard": 2
+        },
+        "type": {
+          "choice": 1,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-context.json",
+      "lesson": "math-lower-secondary-radical-context-lesson.json",
+      "guide": "math-lower-secondary-radical-context-guide.md",
+      "checkpoint": "authoring/radical-context-units.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 132,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "chimePairs": 160000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "The first draft stopped before staging on an English unit-symbol mismatch. Restored the literal meter symbol. Checked measurement intervals, the square-mean-root order, area conversion, parallel timing and parity. The parity proof covers all times beyond the sampled pairs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Preserved the squared-length conversion and reconstructed both signs for a stored square. Compared tolerances, threshold ties and exact square-mean-root units.",
+        "Checked the effects of overlapping strips and simultaneous print jobs. The chime parity argument applies for all start times. Tested 160,000 pairs in addition."
+      ],
+      "practiceChecks": [
+        "Recover the side-length interval behind an area rounded to whole units.",
+        "Convert square meters into square centimeters before finding a length."
+      ],
+      "coverage": "Measurement precision, observations, rounding ranges, units, simultaneous and sequential timing, nonlinear scores and consistency of two readings.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Idealized exact models with the given measurement and rounding rules. No inference beyond the supplied model."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-real-properties@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-context@1",
+      "objective": "learning-objective:foundation-lower-secondary-real-properties@1",
+      "concept": "concept:foundation-lower-secondary-real-properties@1",
+      "course": "course:foundation-lower-secondary-real-properties@1",
+      "draftReceipts": [
+        "ec2433bf4b88d7f50bd5f7af9bf701d05ec90629ed01d635df424056c7c115f8"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-real-properties.json",
+      "lesson": "math-lower-secondary-real-properties-lesson.json",
+      "guide": "math-lower-secondary-real-properties-guide.md",
+      "checkpoint": "authoring/real-properties-closure.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 186,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "arithmeticCases": 275520,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Used independent integer triples encoding a rational term and a multiple of the square root of two. Tested zero multipliers and reciprocals, wrote general arguments and counterexamples and separated irrational relative periods from the preceding parity model.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Distinguished existential examples from universal guarantees. Verified 275,520 cases in exact arithmetic using a rational component and a coefficient of the square root of two.",
+        "Checked zero separately before cancellation or inversion. Different rationality of periods precludes coincidence after the first event. This differs from the earlier parity condition on commensurate intervals."
+      ],
+      "practiceChecks": [
+        "Recover an irrational addend by subtracting an integer from a proposed rational sum.",
+        "Undo a nonzero rational multiplier to prove the product remains irrational."
+      ],
+      "coverage": "Closure, irrational shifts, rational factors, reciprocals, counterexamples, an invariant gap, sums and differences with the same inputs, and means.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real numbers. A finite set of exact arithmetic tests illustrates but does not replace the general proofs."
     }
   ],
-  "activeReason": "Product and quotient rules simplify the terms. Show why neither rule can be transferred directly to addition and subtraction.",
+  "activeReason": "Use exact representations to check boundaries, compare models and defend results before shifting to algebraic language.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12894,57 +13309,61 @@
     "unit:foundation-lower-secondary-real-line@1": "487c1225f9a5a126ba48044df48a93d0ac1203fe20b6cc0f277299ec4943420c",
     "unit:foundation-lower-secondary-radical-product@1": "5cb01702967f448dcdf078833ce0760ee637802969ad0ee57739c58aff7de06d",
     "unit:foundation-lower-secondary-radical-division@1": "fbbdfc8e860a326a8bd19e74ba98a33245fdd96c5d16d181d8735500218efc0e",
-    "unit:foundation-lower-secondary-radical-sums@1": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3"
+    "unit:foundation-lower-secondary-radical-sums@1": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3",
+    "unit:foundation-lower-secondary-radical-rationalize@1": "9641dabe07e6e2ee14bb02b33375d266122057e51da82167e2a7398f1294bc14",
+    "unit:foundation-lower-secondary-radical-mixed@1": "09372ea61a0dc89eddb05ed65b71e960c7e714dc2263283266f1d39d9718ec54",
+    "unit:foundation-lower-secondary-radical-context@1": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619",
+    "unit:foundation-lower-secondary-real-properties@1": "ef2c658aec1def1b2947dbf27ccb52c2d176e482d84978b0b3c13c83a86cdcfb",
+    "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896"
   },
-  "pendingAfter": "Use equivalent fractions to rationalize a single radical in a denominator.",
+  "pendingAfter": "Introduce letters for unknowns, quantities that vary and fixed values in expressions.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-radical-sums@1",
+    "unit": "unit:foundation-lower-secondary-real-synthesis@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-radical-division@1",
-    "objective": "learning-objective:foundation-lower-secondary-radical-sums@1",
-    "concept": "concept:foundation-lower-secondary-radical-sums@1",
-    "course": "course:foundation-lower-secondary-radical-sums@1",
+    "prerequisite": "concept:foundation-lower-secondary-real-properties@1",
+    "objective": "learning-objective:foundation-lower-secondary-real-synthesis@1",
+    "concept": "concept:foundation-lower-secondary-real-synthesis@1",
+    "course": "course:foundation-lower-secondary-real-synthesis@1",
     "draftReceipts": [
-      "66c8e75420896f70ef276aaca34aa0549d3824be6097c9e280fea6bb95b6a8fa"
+      "06bcd3c28912efbd07c896876f46d7ee00173512b796e777d762c0dbe0a35bb6"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 1,
-        "standard": 5
+        "advanced": 6,
+        "standard": 4
       },
       "type": {
         "choice": 2,
-        "multiple": 1,
+        "multiple": 2,
         "numeric": 3,
-        "proof": 4
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-radical-sums.json",
-    "lesson": "math-lower-secondary-radical-sums-lesson.json",
-    "guide": "math-lower-secondary-radical-sums-guide.md",
-    "checkpoint": "authoring/radical-sums-terms.txt",
+    "sourcePacket": "foundation-lower-secondary-real-synthesis.json",
+    "lesson": "math-lower-secondary-real-synthesis-lesson.json",
+    "guide": "math-lower-secondary-real-synthesis-guide.md",
+    "checkpoint": "authoring/real-synthesis-assessment.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 99,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "signedPairs": 16200,
+      "fractionRepresentations": 9730,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12953,7 +13372,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared radical parts, integer parts and signs using exact simplification. Checked all four sign choices. The English definition names coefficient 2 before root 3 while Korean and Japanese introduce root 3 first. All three identify 2 as the coefficient of the same root.",
+    "review": "Verified 9,730 fractional representations by reconstructing the numerators from nonrepeating digits and cycles with exact integers. Checked signed order, integer endpoints, quotient domains, units, minimal multiplier and composition independently. Matched nonzero in English with an explicit digit in the other two languages.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

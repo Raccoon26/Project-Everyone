@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-function-comparison@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-incidence@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Compare linear, quadratic and reciprocal models using suitable observations.",
+  "nextObjective": "Classify lines, segments and rays in the plane and in space.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18797,9 +18797,92 @@
         "recovery"
       ],
       "scopeNote": "Identify which predictions have a physical meaning and compare discrete choices."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-function-comparison@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-real@1",
+      "objective": "learning-objective:foundation-lower-secondary-function-comparison@1",
+      "concept": "concept:foundation-lower-secondary-function-comparison@1",
+      "course": "course:foundation-lower-secondary-function-comparison@1",
+      "draftReceipts": [
+        "e7ee8e2f89967fcd64f0f166ad4b1cf60459f94c2152fb07c73ff9f42f46c0c3"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-function-comparison.json",
+      "lesson": "math-lower-secondary-function-comparison-lesson.json",
+      "guide": "math-lower-secondary-function-comparison-guide.md",
+      "checkpoint": "authoring/function-comparison-observations.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "comparisonChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked unequal steps, rounding boundaries, changing length units and non-unique models over 8,001 inputs. Matched both rules by input (1,3,2) across languages despite different numeral order. Ran 60 guide layout trials across five units with zero document overflow and external requests.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recomputed both formulas at all three inputs and compared tables by rate of change or by product, even when the steps were unequal.",
+        "A change of units replaced a repeated setup-time problem. Checked half-up rounding and validated the graph of three competing predictions."
+      ],
+      "practiceChecks": [
+        "Check a point shared by three candidate models.",
+        "Use another input to distinguish or reject the candidates."
+      ],
+      "coverage": "Linear, inverse and quadratic models.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use data to reject a model and identify what cannot be inferred from a finite table."
     }
   ],
-  "activeReason": "Use actual input spacing, measurement precision and the domain before accepting a proposed rule.",
+  "activeReason": "Return to perpendicular and parallel lines and rectangular prisms. Direction and coplanarity explain when extended edges meet.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19028,9 +19111,10 @@
     "unit:foundation-lower-secondary-quadratic-points@1": "b4ea2d7a991c7294eb267feb1992fd501116cf9ac9fa1631e1c203c3cffba511",
     "unit:foundation-lower-secondary-quadratic-meeting@1": "d9a39e5bf1c41a3ca3471a55bfc34ebf71b85deda483ddee76a7380b330cda72",
     "unit:foundation-lower-secondary-quadratic-real@1": "9bb5273b6e6066997efb7f132c0d25ab1a57f77efdc5c27c9f1eeacf820bee50",
-    "unit:foundation-lower-secondary-function-comparison@1": "7ab000014486fc136a5ceea40a3a9a1e473e053f8d433e8dc48ff854b899374b"
+    "unit:foundation-lower-secondary-function-comparison@1": "7ab000014486fc136a5ceea40a3a9a1e473e053f8d433e8dc48ff854b899374b",
+    "unit:foundation-lower-secondary-geometry-incidence@1": "af394d043a0509eef0a2d43cd2be52e20500ddfad8ce7aed6ba801a85454ad5a"
   },
-  "pendingAfter": "incidence and spatial position of lines",
+  "pendingAfter": "vertical angles, straight angles and angle bisectors",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19085,17 +19169,24 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-function-comparison@1",
+    "unit": "unit:foundation-lower-secondary-geometry-incidence@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-real@1",
-    "objective": "learning-objective:foundation-lower-secondary-function-comparison@1",
-    "concept": "concept:foundation-lower-secondary-function-comparison@1",
-    "course": "course:foundation-lower-secondary-function-comparison@1",
+    "prerequisite": "concept:foundation-primary-perpendicular-parallel@1",
+    "prerequisites": [
+      "concept:foundation-primary-perpendicular-parallel@1",
+      "concept:foundation-primary-box-parts@1"
+    ],
+    "coursePrerequisites": [
+      "concept:foundation-lower-secondary-function-comparison@1"
+    ],
+    "objective": "learning-objective:foundation-lower-secondary-geometry-incidence@1",
+    "concept": "concept:foundation-lower-secondary-geometry-incidence@1",
+    "course": "course:foundation-lower-secondary-geometry-incidence@1",
     "draftReceipts": [
-      "e7ee8e2f89967fcd64f0f166ad4b1cf60459f94c2152fb07c73ff9f42f46c0c3"
+      "f1cf29665095944a9425f5fb3355ff487a2e8043225c4cffce3bdc4d46ac1c99"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -19103,8 +19194,8 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 1,
+        "advanced": 5,
+        "introductory": 2,
         "standard": 3
       },
       "type": {
@@ -19118,10 +19209,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-function-comparison.json",
-    "lesson": "math-lower-secondary-function-comparison-lesson.json",
-    "guide": "math-lower-secondary-function-comparison-guide.md",
-    "checkpoint": "authoring/function-comparison-observations.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-incidence.json",
+    "lesson": "math-lower-secondary-geometry-incidence-lesson.json",
+    "guide": "math-lower-secondary-geometry-incidence-guide.md",
+    "checkpoint": "authoring/geometry-incidence-coplanar.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -19131,7 +19222,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "comparisonChecks": 8001,
+      "incidenceChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19140,7 +19231,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked unequal steps, rounding boundaries, changing length units and non-unique models over 8,001 inputs. Matched both rules by input (1,3,2) across languages despite different numeral order. Ran 60 guide layout trials across five units with zero document overflow and external requests.",
+    "review": "Compared 8,001 point configurations and classified all edge lines of a box. Replaced a repeated bridge exercise with a coplanarity problem and constrained the upper line to its own plane in all languages.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

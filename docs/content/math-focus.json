@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-irrational-meaning@1",
+  "activeUnit": "unit:foundation-lower-secondary-real-line@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Distinguish rational and irrational real numbers and demonstrate why finite precision alone cannot establish irrationality.",
+  "nextObjective": "Order positive and negative real numbers, measure exact distances and find rational or irrational points in intervals.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12404,9 +12404,92 @@
         "recovery"
       ],
       "scopeNote": "Base ten rounding of nonnegative values with ties up. Irrationality requires a separate argument."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-irrational-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-root-estimate@1",
+      "objective": "learning-objective:foundation-lower-secondary-irrational-meaning@1",
+      "concept": "concept:foundation-lower-secondary-irrational-meaning@1",
+      "course": "course:foundation-lower-secondary-irrational-meaning@1",
+      "draftReceipts": [
+        "4536ee2c891a582721d242f6bfb59fdab4e22ce47358e3efd1b5098bec837694"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-irrational-meaning.json",
+      "lesson": "math-lower-secondary-irrational-meaning-lesson.json",
+      "guide": "math-lower-secondary-irrational-meaning-guide.md",
+      "checkpoint": "authoring/irrational-meaning-proofs.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 105,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "integerChecks": 160800,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Contrasted a terminating approximation with an exact point. Audited the divisibility argument, eventual periodicity and bounded counts. Finite samples support the separate written proofs only.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Used the parity contradiction, a counterexample for composite divisibility and a prime-factor repair. Checked every numerator from one through eighteen against square tests.",
+        "Checked endpoints and exact areas, periodic tails and a digit interleaving argument. The 160,800 rational samples are consistency checks only."
+      ],
+      "practiceChecks": [
+        "Square the finite display for the positive square root of two.",
+        "Use the parity of both terms of a proposed reduced fraction to prove irrationality."
+      ],
+      "coverage": "Real, rational and irrational numbers, eventual repetition, exact versus displayed values, representations, counterexamples, contradiction and proof transfer.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Finite samples support the arguments. Only the general proofs settle nonperiodicity and irrationality."
     }
   ],
-  "activeReason": "After estimating roots, compare representations with actual values and show that some lengths cannot be ratios of integers.",
+  "activeReason": "Irrational numbers have exact positions even where printed marks are rational. Compare signs before comparing squared distances.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12558,21 +12641,22 @@
     "unit:foundation-lower-secondary-rational-convert@1": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa",
     "unit:foundation-lower-secondary-square-roots@1": "590d0a2787c567c96b5a04f61e9c0040e8a4cd24c5d274b3ee2289084de0a05d",
     "unit:foundation-lower-secondary-root-estimate@1": "508df46f5d473cb4e0436593664c2ad3e9103725eaccb990d95d9494f641745f",
-    "unit:foundation-lower-secondary-irrational-meaning@1": "dc93d7d6dbf32a0b4db0d30a5393617355855fc55bed54329a82fdf15211b1d4"
+    "unit:foundation-lower-secondary-irrational-meaning@1": "dc93d7d6dbf32a0b4db0d30a5393617355855fc55bed54329a82fdf15211b1d4",
+    "unit:foundation-lower-secondary-real-line@1": "487c1225f9a5a126ba48044df48a93d0ac1203fe20b6cc0f277299ec4943420c"
   },
-  "pendingAfter": "Locate real values precisely with order, absolute value and rational bounds before working with radicals.",
+  "pendingAfter": "Develop the product rule for nonnegative radicands and factor square parts.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-irrational-meaning@1",
+    "unit": "unit:foundation-lower-secondary-real-line@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-root-estimate@1",
-    "objective": "learning-objective:foundation-lower-secondary-irrational-meaning@1",
-    "concept": "concept:foundation-lower-secondary-irrational-meaning@1",
-    "course": "course:foundation-lower-secondary-irrational-meaning@1",
+    "prerequisite": "concept:foundation-lower-secondary-irrational-meaning@1",
+    "objective": "learning-objective:foundation-lower-secondary-real-line@1",
+    "concept": "concept:foundation-lower-secondary-real-line@1",
+    "course": "course:foundation-lower-secondary-real-line@1",
     "draftReceipts": [
-      "4536ee2c891a582721d242f6bfb59fdab4e22ce47358e3efd1b5098bec837694"
+      "bfa5106d4f89bb080ad925bd1dc343c9eada0453aeb57ff6a976cbb108b07730"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -12585,8 +12669,8 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
-        "multiple": 1,
+        "choice": 2,
+        "multiple": 2,
         "numeric": 2,
         "proof": 4
       }
@@ -12595,10 +12679,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-irrational-meaning.json",
-    "lesson": "math-lower-secondary-irrational-meaning-lesson.json",
-    "guide": "math-lower-secondary-irrational-meaning-guide.md",
-    "checkpoint": "authoring/irrational-meaning-proofs.txt",
+    "sourcePacket": "foundation-lower-secondary-real-line.json",
+    "lesson": "math-lower-secondary-real-line-lesson.json",
+    "guide": "math-lower-secondary-real-line-guide.md",
+    "checkpoint": "authoring/real-line-positions.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -12606,9 +12690,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 105,
+      "responseChecks": 138,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "integerChecks": 160800,
+      "orderPairs": 64800,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12617,7 +12701,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Contrasted a terminating approximation with an exact point. Audited the divisibility argument, eventual periodicity and bounded counts. Finite samples support the separate written proofs only.",
+    "review": "Verified signs independently using integer squares, strict endpoints and opposite coordinates. Walked each segment, checked full candidate sets and both symmetric solutions. Measured distances retain their units.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-context@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-geometry@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Choose unknowns with a time reference and units, model two constraints and check whether the pair makes sense.",
+  "nextObjective": "Identify the lengths and angles that contribute to each measurement and test geometric feasibility.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15481,9 +15481,92 @@
         "recovery"
       ],
       "scopeNote": "Linear constraints in two unknowns, including one-variable conditions. No reliance on plotting."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-context@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-cases@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-context@1",
+      "concept": "concept:foundation-lower-secondary-systems-context@1",
+      "course": "course:foundation-lower-secondary-systems-context@1",
+      "draftReceipts": [
+        "6dd46225db9d1d050c18bd2c37ba011abc8353666f550092398fa7f6c3d7dad4"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-context.json",
+      "lesson": "math-lower-secondary-systems-context-lesson.json",
+      "guide": "math-lower-secondary-systems-context-guide.md",
+      "checkpoint": "authoring/systems-context-rosters.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "applicationChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 8,001 exact grid inputs plus whole-number splits and units. Explicitly allowed single-type inventories for the minimum. Added the same multiplication and replacement in all three club explanations after the feedback guard rejected the partial edit. Tested both orientations against the usable opening.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified exhausting integer splits for feasible counts, including single-type inventories. Checked kilograms against grams and the sum of changeable charges.",
+        "Accounted for overlap between lists, a time at rest and frame borders. Compared a continuous length with whole number requirements."
+      ],
+      "practiceChecks": [
+        "Use a second container of the same size to isolate one of two unknown capacities.",
+        "Check inventory after finding the required whole numbers of tiles."
+      ],
+      "coverage": "Formulating a system, checking measurement units, inventory, feasible counts and original conditions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Two-variable story problems including infeasible records and application of a computed pair."
     }
   ],
-  "activeReason": "A unique algebraic solution can still violate restrictions on counts, dimensions or inventory.",
+  "activeReason": "A linear system can be consistent even when a requested shape cannot be built. Trace the boundary before writing equations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15672,9 +15755,10 @@
     "unit:foundation-lower-secondary-systems-substitution@1": "6d4cf3135a10180b7c3f5b086c09f1e62729f87359e242c3c1320d728860e03e",
     "unit:foundation-lower-secondary-systems-elimination@1": "267b4ee366d5a92c24b6b3cb99d87b3ce4d0d0ad2c3b1387b23545302e8fbb40",
     "unit:foundation-lower-secondary-systems-cases@1": "2ada7bfd7bf712f96935ebbb0b26d148a1349c5c7d5897054471084a6aa16366",
-    "unit:foundation-lower-secondary-systems-context@1": "395d5724e684f08abd03acb3001b1fc1afec963935da9ed1f7d636a657560e78"
+    "unit:foundation-lower-secondary-systems-context@1": "395d5724e684f08abd03acb3001b1fc1afec963935da9ed1f7d636a657560e78",
+    "unit:foundation-lower-secondary-systems-geometry@1": "c1e9fce68c275b2c8244d972b4d8ce76d8bed33a971425c6438d6797d40a1b4f"
   },
-  "pendingAfter": "Build systems from lengths, angles and rearranged shapes.",
+  "pendingAfter": "Distinguish speed, production rates and the direction of flow.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15729,17 +15813,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-context@1",
+    "unit": "unit:foundation-lower-secondary-systems-geometry@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-cases@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-context@1",
-    "concept": "concept:foundation-lower-secondary-systems-context@1",
-    "course": "course:foundation-lower-secondary-systems-context@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-context@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-geometry@1",
+    "concept": "concept:foundation-lower-secondary-systems-geometry@1",
+    "course": "course:foundation-lower-secondary-systems-geometry@1",
     "draftReceipts": [
-      "6dd46225db9d1d050c18bd2c37ba011abc8353666f550092398fa7f6c3d7dad4"
+      "0ab8cf426bf808c4a0de3878e17597bc4f069982267863582741d3f99caa1312"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15748,8 +15832,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 1,
-        "standard": 4
+        "introductory": 2,
+        "standard": 3
       },
       "type": {
         "choice": 2,
@@ -15762,10 +15846,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-context.json",
-    "lesson": "math-lower-secondary-systems-context-lesson.json",
-    "guide": "math-lower-secondary-systems-context-guide.md",
-    "checkpoint": "authoring/systems-context-rosters.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-geometry.json",
+    "lesson": "math-lower-secondary-systems-geometry-lesson.json",
+    "guide": "math-lower-secondary-systems-geometry-guide.md",
+    "checkpoint": "authoring/systems-geometry-shape.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15775,7 +15859,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "applicationChecks": 8001,
+      "geometryTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15784,7 +15868,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked 8,001 exact grid inputs plus whole-number splits and units. Explicitly allowed single-type inventories for the minimum. Added the same multiplication and replacement in all three club explanations after the feedback guard rejected the partial edit. Tested both orientations against the usable opening.",
+    "review": "Checked traces of cut corners, half angles, internal seams, area changes, and degenerate lengths. Distinguished a lap using 3.14 from the exact circular arc calculation, and checked 8,001 boundary variations.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

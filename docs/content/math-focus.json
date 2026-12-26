@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-elimination@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-cases@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Choose multipliers, eliminate a variable and preserve the common solutions.",
+  "nextObjective": "Read a reduced equation in context and distinguish one solution, no solutions and infinitely many.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15315,9 +15315,92 @@
         "recovery"
       ],
       "scopeNote": "Substitution in two linear equations. Elimination and solution counts follow."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-elimination@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-substitution@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-elimination@1",
+      "concept": "concept:foundation-lower-secondary-systems-elimination@1",
+      "course": "course:foundation-lower-secondary-systems-elimination@1",
+      "draftReceipts": [
+        "afe41440d9c7a57d690328d0010df90cadbebcb511965b8743ff2e32e6287d04"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-elimination.json",
+      "lesson": "math-lower-secondary-systems-elimination-lesson.json",
+      "guide": "math-lower-secondary-systems-elimination-guide.md",
+      "checkpoint": "authoring/systems-elimination-combine.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "combinationChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared signed combinations term by term, including the right sides and four candidate missing equations. Tested loss of a condition and a changing total over 8,001 exact inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Eliminate with signed multiples and verify both original constraints. Checked the receipt totals and a missing equation.",
+        "Recovered the change in one variable under a revised total. Demonstrated why keeping two multiples of the same consequence loses information."
+      ],
+      "practiceChecks": [
+        "Eliminate x with a single doubling and keep the sign of a subtracted negative term.",
+        "Eliminate y using two multipliers and verify that the same pair results."
+      ],
+      "coverage": "Subtraction with signs, scaling, linear combinations and preserving equivalence.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Elimination with two unknowns and recognition of redundant consequences."
     }
   ],
-  "activeReason": "The substitution step is secure. Comparing two totals now motivates combining whole equations.",
+  "activeReason": "Elimination can remove both variables. Learners need to preserve the remaining original constraint and check domain restrictions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15504,9 +15587,10 @@
     "unit:foundation-lower-secondary-equation-synthesis@1": "880358103140dc466b2f96201e5d10df967889ed8fefaacb2405ea73f711b28c",
     "unit:foundation-lower-secondary-systems-pairs@1": "22c24c5cc466a99e8d7b231da745964fde6036094115f9bc4bf5fbf36b80f0af",
     "unit:foundation-lower-secondary-systems-substitution@1": "6d4cf3135a10180b7c3f5b086c09f1e62729f87359e242c3c1320d728860e03e",
-    "unit:foundation-lower-secondary-systems-elimination@1": "267b4ee366d5a92c24b6b3cb99d87b3ce4d0d0ad2c3b1387b23545302e8fbb40"
+    "unit:foundation-lower-secondary-systems-elimination@1": "267b4ee366d5a92c24b6b3cb99d87b3ce4d0d0ad2c3b1387b23545302e8fbb40",
+    "unit:foundation-lower-secondary-systems-cases@1": "2ada7bfd7bf712f96935ebbb0b26d148a1349c5c7d5897054471084a6aa16366"
   },
-  "pendingAfter": "Classify systems with zero, one or infinitely many solutions.",
+  "pendingAfter": "Translate counts and totals into systems and test feasibility.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15561,17 +15645,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-elimination@1",
+    "unit": "unit:foundation-lower-secondary-systems-cases@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-substitution@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-elimination@1",
-    "concept": "concept:foundation-lower-secondary-systems-elimination@1",
-    "course": "course:foundation-lower-secondary-systems-elimination@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-elimination@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-cases@1",
+    "concept": "concept:foundation-lower-secondary-systems-cases@1",
+    "course": "course:foundation-lower-secondary-systems-cases@1",
     "draftReceipts": [
-      "afe41440d9c7a57d690328d0010df90cadbebcb511965b8743ff2e32e6287d04"
+      "b930edebeda20cf22de598470a094e42f17fc3164c6a0c2cae76b7e5c2ee8672"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15580,13 +15664,13 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 2,
-        "standard": 4
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -15594,10 +15678,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-elimination.json",
-    "lesson": "math-lower-secondary-systems-elimination-lesson.json",
-    "guide": "math-lower-secondary-systems-elimination-guide.md",
-    "checkpoint": "authoring/systems-elimination-combine.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-cases.json",
+    "lesson": "math-lower-secondary-systems-cases-lesson.json",
+    "guide": "math-lower-secondary-systems-cases-guide.md",
+    "checkpoint": "authoring/systems-cases-classify.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15605,9 +15689,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "combinationChecks": 8001,
+      "classificationChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15616,7 +15700,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared signed combinations term by term, including the right sides and four candidate missing equations. Tested loss of a condition and a changing total over 8,001 exact inputs.",
+    "review": "Verified all 16 coefficient settings, including zero coefficients, and checked 8,001 parameter inputs. Confirmed that two equations can be consistent in pairs yet fail jointly with a third. English 'zero' corresponds to the numeral 0 in both other lesson introductions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

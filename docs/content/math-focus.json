@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-powers@1",
+  "activeUnit": "unit:foundation-lower-secondary-integer-mixed@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read and calculate powers with integer bases and positive integer exponents. Interpret the scope of a sign and justify sign patterns.",
+  "nextObjective": "Evaluate expressions by grouping, exponents and equal-priority rules, explain errors and check contextual models.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10987,9 +10987,92 @@
         "recovery"
       ],
       "scopeNote": "Classify nonintegral quotients without requiring signed fraction arithmetic."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-powers@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-division@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-powers@1",
+      "concept": "concept:foundation-lower-secondary-integer-powers@1",
+      "course": "course:foundation-lower-secondary-integer-powers@1",
+      "draftReceipts": [
+        "0a56e30cfc03e6d4609300a0923f8810d8d7b5332487407152707786d98c9955"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-powers.json",
+      "lesson": "math-lower-secondary-integer-powers-lesson.json",
+      "guide": "math-lower-secondary-integer-powers-guide.md",
+      "checkpoint": "authoring/integer-powers-exponents.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "parityChecks": 1600,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked sign and base scope, 1,600 parity cases, all 243 light assignments and each gear transition. Distinguished the exponent on new tips from the earlier cumulative tree count. Corrected the draft count to three distinct positive values before intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Expanded repeated factors and separated a leading negative sign from a negative base. Counted new tips at one stage, without accumulating earlier ones.",
+        "Checked 1,600 power signs and 243 light patterns. Corrected the original draft to exclude zero when counting distinct positive outputs."
+      ],
+      "practiceChecks": [
+        "Check two successive powers of a negative base.",
+        "Explain positive powers of zero as products."
+      ],
+      "coverage": "Integer bases, positive exponents, parentheses and parity, geometric growth, last digits, interpretation and reverse reasoning.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "No zero or negative exponents are presumed."
     }
   ],
-  "activeReason": "Use products and their signs as the basis for reading compact repeated multiplication before mixed operations.",
+  "activeReason": "Combine justified signed operations before extending the number system to rational quotients.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11124,57 +11207,58 @@
     "unit:foundation-lower-secondary-integer-subtraction@1": "8e5321716c5988cb669a673bc7cf930b09029894f9889f51da359bccfa44e9a4",
     "unit:foundation-lower-secondary-integer-products@1": "ddfcc648aa7bcffeefa1ba759aaf505de37f9c39ec0887a4f06dcdcb0a049b5b",
     "unit:foundation-lower-secondary-integer-division@1": "6d75203f27138b8ba6881343b55f2d93cc9639f7e9f5388f28a26cc90d80ef3d",
-    "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd"
+    "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd",
+    "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816"
   },
-  "pendingAfter": "Combine grouping, powers, multiplication, division, addition and subtraction.",
+  "pendingAfter": "Recognize rational numbers as ratios of integers with nonzero denominator.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-powers@1",
+    "unit": "unit:foundation-lower-secondary-integer-mixed@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-division@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-powers@1",
-    "concept": "concept:foundation-lower-secondary-integer-powers@1",
-    "course": "course:foundation-lower-secondary-integer-powers@1",
+    "prerequisite": "concept:foundation-lower-secondary-integer-powers@1",
+    "objective": "learning-objective:foundation-lower-secondary-integer-mixed@1",
+    "concept": "concept:foundation-lower-secondary-integer-mixed@1",
+    "course": "course:foundation-lower-secondary-integer-mixed@1",
     "draftReceipts": [
-      "0a56e30cfc03e6d4609300a0923f8810d8d7b5332487407152707786d98c9955"
+      "24a4de197eb3c96aff7501c552c59efad481d10d5831f7e38c01442d810d1a26"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
-        "choice": 4,
+        "choice": 2,
         "multiple": 1,
-        "numeric": 2,
-        "proof": 3
+        "numeric": 3,
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-powers.json",
-    "lesson": "math-lower-secondary-integer-powers-lesson.json",
-    "guide": "math-lower-secondary-integer-powers-guide.md",
-    "checkpoint": "authoring/integer-powers-exponents.txt",
+    "sourcePacket": "foundation-lower-secondary-integer-mixed.json",
+    "lesson": "math-lower-secondary-integer-mixed-lesson.json",
+    "guide": "math-lower-secondary-integer-mixed-guide.md",
+    "checkpoint": "authoring/integer-mixed-order.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 114,
+      "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "parityChecks": 1600,
+      "absoluteChecks": 4001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11183,7 +11267,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked sign and base scope, 1,600 parity cases, all 243 light assignments and each gear transition. Distinguished the exponent on new tips from the earlier cumulative tree count. Corrected the draft count to three distinct positive values before intake.",
+    "review": "Enumerated five distinct placements and all six card arrangements. Distinguished an undefined quotient from a zero answer and a change in mass from actual mass. Checked the absolute value argument by sign and for 4,001 integers.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

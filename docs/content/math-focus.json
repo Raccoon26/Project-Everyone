@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-geometry@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-rates@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Identify the lengths and angles that contribute to each measurement and test geometric feasibility.",
+  "nextObjective": "Build systems from duration and rate, check reference frames and compare work shares.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15564,9 +15564,92 @@
         "recovery"
       ],
       "scopeNote": "Two-variable story problems including infeasible records and application of a computed pair."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-geometry@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-context@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-geometry@1",
+      "concept": "concept:foundation-lower-secondary-systems-geometry@1",
+      "course": "course:foundation-lower-secondary-systems-geometry@1",
+      "draftReceipts": [
+        "0ab8cf426bf808c4a0de3878e17597bc4f069982267863582741d3f99caa1312"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-geometry.json",
+      "lesson": "math-lower-secondary-systems-geometry-lesson.json",
+      "guide": "math-lower-secondary-systems-geometry-guide.md",
+      "checkpoint": "authoring/systems-geometry-shape.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "geometryTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked traces of cut corners, half angles, internal seams, area changes, and degenerate lengths. Distinguished a lap using 3.14 from the exact circular arc calculation, and checked 8,001 boundary variations.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked missing boundary segments, shared edges, half-angle constraints, circular arcs and changes in area.",
+        "Kept the track perimeter approximate when using 3.14. Established why equality in the triangle inequality rules out a triangle of positive area."
+      ],
+      "practiceChecks": [
+        "Translate combined triangle areas into the sum of two heights.",
+        "Use the difference of the heights to recover each area."
+      ],
+      "coverage": "Lengths, perimeters, angles, areas, recomposition, approximate and exact results.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Using known shape properties to model lengths and angles, without coordinate methods."
     }
   ],
-  "activeReason": "A linear system can be consistent even when a requested shape cannot be built. Trace the boundary before writing equations.",
+  "activeReason": "Changing direction, staggered starts and split tasks require distinguishing elapsed time from active time before combining contributions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15756,9 +15839,10 @@
     "unit:foundation-lower-secondary-systems-elimination@1": "267b4ee366d5a92c24b6b3cb99d87b3ce4d0d0ad2c3b1387b23545302e8fbb40",
     "unit:foundation-lower-secondary-systems-cases@1": "2ada7bfd7bf712f96935ebbb0b26d148a1349c5c7d5897054471084a6aa16366",
     "unit:foundation-lower-secondary-systems-context@1": "395d5724e684f08abd03acb3001b1fc1afec963935da9ed1f7d636a657560e78",
-    "unit:foundation-lower-secondary-systems-geometry@1": "c1e9fce68c275b2c8244d972b4d8ce76d8bed33a971425c6438d6797d40a1b4f"
+    "unit:foundation-lower-secondary-systems-geometry@1": "c1e9fce68c275b2c8244d972b4d8ce76d8bed33a971425c6438d6797d40a1b4f",
+    "unit:foundation-lower-secondary-systems-rates@1": "5e6541f939db429984e21ac33c0d44cc717112a208151179c5aacc16be5782e4"
   },
-  "pendingAfter": "Distinguish speed, production rates and the direction of flow.",
+  "pendingAfter": "Combine fractions of distinct starting quantities and preserve totals.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15813,17 +15897,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-geometry@1",
+    "unit": "unit:foundation-lower-secondary-systems-rates@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-context@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-geometry@1",
-    "concept": "concept:foundation-lower-secondary-systems-geometry@1",
-    "course": "course:foundation-lower-secondary-systems-geometry@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-geometry@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-rates@1",
+    "concept": "concept:foundation-lower-secondary-systems-rates@1",
+    "course": "course:foundation-lower-secondary-systems-rates@1",
     "draftReceipts": [
-      "0ab8cf426bf808c4a0de3878e17597bc4f069982267863582741d3f99caa1312"
+      "54f4163b1702cde144415381bf55fd240c59b1ab2d6feb80176fff7a2b8a9a24"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15832,8 +15916,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 2,
-        "standard": 3
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
         "choice": 2,
@@ -15846,10 +15930,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-geometry.json",
-    "lesson": "math-lower-secondary-systems-geometry-lesson.json",
-    "guide": "math-lower-secondary-systems-geometry-guide.md",
-    "checkpoint": "authoring/systems-geometry-shape.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-rates.json",
+    "lesson": "math-lower-secondary-systems-rates-lesson.json",
+    "guide": "math-lower-secondary-systems-rates-guide.md",
+    "checkpoint": "authoring/systems-rates-speed.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15859,7 +15943,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "geometryTests": 8001,
+      "rateChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15868,7 +15952,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked traces of cut corners, half angles, internal seams, area changes, and degenerate lengths. Distinguished a lap using 3.14 from the exact circular arc calculation, and checked 8,001 boundary variations.",
+    "review": "Verified elapsed time versus actual running time, relative speed and pace conversions, and simulated 8,001 feed intervals separately from the cycle formula. Replaced an overlapping track exercise with a finish-distance ratio before intake.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

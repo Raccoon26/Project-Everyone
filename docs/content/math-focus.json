@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-factor-trinomials@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-zero@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Match the coefficient sum and product, group terms and verify candidate products by expansion.",
+  "nextObjective": "Put an equation in standard form, identify the degree and use the zero product property without dropping solutions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16143,9 +16143,92 @@
         "recovery"
       ],
       "scopeNote": "Real and integer examples. General trinomials follow."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-factor-trinomials@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-factor-squares@1",
+      "objective": "learning-objective:foundation-lower-secondary-factor-trinomials@1",
+      "concept": "concept:foundation-lower-secondary-factor-trinomials@1",
+      "course": "course:foundation-lower-secondary-factor-trinomials@1",
+      "draftReceipts": [
+        "58a4f646f00c7de4ff6f44b8c40a0ce6efee4d9ff3efa89a51f02206b824abd9"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-factor-trinomials.json",
+      "lesson": "math-lower-secondary-factor-trinomials-lesson.json",
+      "guide": "math-lower-secondary-factor-trinomials-guide.md",
+      "checkpoint": "authoring/factor-trinomials-split.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "trinomialChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Enumerated all positive divisors for the ordered factors and both leading signs for the impossible integer factorization. Checked coefficient matches and counterexamples even after two evaluations, plus 8,001 exact inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Enumerated factors with both possible leading signs and checked middle coefficients for all options.",
+        "Distinguished two matching evaluations from polynomial identity and checked divisibility via consecutive factors."
+      ],
+      "practiceChecks": [
+        "Take out a minus sign before selecting negative factors.",
+        "Compare how the middle sign changes the pair of constants."
+      ],
+      "coverage": "Signed constants, nonunit leading coefficients, grouping, rewriting a repeated expression and testing identity.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Factoring over integers. Root finding is a separate objective."
     }
   ],
-  "activeReason": "Recognizing squares is useful but not enough for unlike factors. Compare the full expansion even after successful sample evaluations.",
+  "activeReason": "Factoring now supports solving rather than only rewriting. Check repeated values and identify domain restrictions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16342,9 +16425,10 @@
     "unit:foundation-lower-secondary-products-identities@1": "dfb90ac7363a26ed6df8a3e9c5f59d5fb3b1caa579db4c5d94661b8c6b171f3e",
     "unit:foundation-lower-secondary-factor-common@1": "e74133132eb9e1f5fca6edfb98882b309652b003b1c467b29ab6851ae91a6f0f",
     "unit:foundation-lower-secondary-factor-squares@1": "41cca33652b24ba65f6443d6855c6436a70326ce76aa36d8bb10d6f32636e433",
-    "unit:foundation-lower-secondary-factor-trinomials@1": "76dddf057374e3fbd86b1e7a17fb7f5104fb7f6b1f83df498ad483212335173b"
+    "unit:foundation-lower-secondary-factor-trinomials@1": "76dddf057374e3fbd86b1e7a17fb7f5104fb7f6b1f83df498ad483212335173b",
+    "unit:foundation-lower-secondary-quadratic-zero@1": "1047855da7b7eb091c2441f6bdebe3d5fa9c8ef45e8bfc882780444cc0a1faf4"
   },
-  "pendingAfter": "Solve by the zero product property without losing any root.",
+  "pendingAfter": "Solve by isolating squares and test the sign of the right side.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16399,17 +16483,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-factor-trinomials@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-zero@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-factor-squares@1",
-    "objective": "learning-objective:foundation-lower-secondary-factor-trinomials@1",
-    "concept": "concept:foundation-lower-secondary-factor-trinomials@1",
-    "course": "course:foundation-lower-secondary-factor-trinomials@1",
+    "prerequisite": "concept:foundation-lower-secondary-factor-trinomials@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-zero@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-zero@1",
+    "course": "course:foundation-lower-secondary-quadratic-zero@1",
     "draftReceipts": [
-      "58a4f646f00c7de4ff6f44b8c40a0ce6efee4d9ff3efa89a51f02206b824abd9"
+      "e513ee383d2ddc31c5480505abfe45d8514e570bf20ed5942c1d45c6a714b2b1"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16417,14 +16501,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -16432,10 +16516,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-factor-trinomials.json",
-    "lesson": "math-lower-secondary-factor-trinomials-lesson.json",
-    "guide": "math-lower-secondary-factor-trinomials-guide.md",
-    "checkpoint": "authoring/factor-trinomials-split.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-zero.json",
+    "lesson": "math-lower-secondary-quadratic-zero-lesson.json",
+    "guide": "math-lower-secondary-quadratic-zero-guide.md",
+    "checkpoint": "authoring/quadratic-zero-solve.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16443,9 +16527,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "trinomialChecks": 8001,
+      "zeroProductTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16454,7 +16538,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Enumerated all positive divisors for the ordered factors and both leading signs for the impossible integer factorization. Checked coefficient matches and counterexamples even after two evaluations, plus 8,001 exact inputs.",
+    "review": "Tested 8,001 values and checked degree loss, repeated roots, shared roots, zero before division, the trimmed time interval, and all 15 allowable purchases. Verified the ordered integer pairs directly.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

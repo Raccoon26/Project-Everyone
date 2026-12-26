@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equation-group@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-fraction@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Solve equations containing grouped expressions and justify how the sign outside the group acts.",
+  "nextObjective": "Eliminate denominators and decimals exactly, preserve assumptions and distinguish equation scaling from rounding.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14569,9 +14569,92 @@
         "recovery"
       ],
       "scopeNote": "State the input domain before ruling out a solution. Dividing by a variable requires checking zero separately."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-group@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-both@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-group@1",
+      "concept": "concept:foundation-lower-secondary-equation-group@1",
+      "course": "course:foundation-lower-secondary-equation-group@1",
+      "draftReceipts": [
+        "c0d9a8e1f75525b9c7ec056cd1449f7a43f7ec578fc24cc3468b1360c26f30ea"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-group.json",
+      "lesson": "math-lower-secondary-equation-group-lesson.json",
+      "guide": "math-lower-secondary-equation-group-guide.md",
+      "checkpoint": "authoring/equation-group-groups.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "groupInputs": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested grouped and expanded forms on 8,001 inputs. Verified choices using both the model and its value, and cited full expressions in feedback so shuffled positions cannot change the meaning.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified paired and nested groups with both direct substitution and simplified coefficients. Checked all distractors against the original contexts and all possible positions of the provided parentheses.",
+        "Replaced ordinal references with full expressions so shuffled choices cannot change the explanation. Verified cancellation of equal offsets even in the coincidentally correct solution."
+      ],
+      "practiceChecks": [
+        "The constants cancel after expansion. Solve for the remaining variable and check the result in the original groups.",
+        "A negative multiplier changes both signs in the second group. The variable terms cancel and both sides agree for every real input."
+      ],
+      "coverage": "Grouping, signs, reverse operations, contextual models, opposite differences, substitution and diagnosis.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Accept any reversible algebraic strategy. A numeric result alone does not verify a requested strategy."
     }
   ],
-  "activeReason": "Use equivalent transformations to choose when to distribute and when to keep a common block intact.",
+  "activeReason": "Apply the distributive property to all terms when clearing fractions. Retain units and fractional solutions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14749,21 +14832,22 @@
     "unit:foundation-lower-secondary-equation-inverse@1": "db81a434404976f4b71c401344edcd892a835b5ed7cc90b7bfbcd728a8490c23",
     "unit:foundation-lower-secondary-equation-steps@1": "b4907a2d764ce18dd6c9418e58140a2fba2f0efcf5bdb64df1f317aad7a349f4",
     "unit:foundation-lower-secondary-equation-both@1": "0df6eaf5ea4964292878ffdd3e1cdde1421573d11bcd7e060da4262647b721ae",
-    "unit:foundation-lower-secondary-equation-group@1": "67fb615d0abdeed98b7b0d70543cfe271fff0f0fb79eefecb1c020ef0a9591f2"
+    "unit:foundation-lower-secondary-equation-group@1": "67fb615d0abdeed98b7b0d70543cfe271fff0f0fb79eefecb1c020ef0a9591f2",
+    "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00"
   },
-  "pendingAfter": "Clear denominators and decimal places with a suitable nonzero factor.",
+  "pendingAfter": "Study a parameter as a fixed value, infer its value from a given solution and check special cases.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equation-group@1",
+    "unit": "unit:foundation-lower-secondary-equation-fraction@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-both@1",
-    "objective": "learning-objective:foundation-lower-secondary-equation-group@1",
-    "concept": "concept:foundation-lower-secondary-equation-group@1",
-    "course": "course:foundation-lower-secondary-equation-group@1",
+    "prerequisite": "concept:foundation-lower-secondary-equation-group@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-fraction@1",
+    "concept": "concept:foundation-lower-secondary-equation-fraction@1",
+    "course": "course:foundation-lower-secondary-equation-fraction@1",
     "draftReceipts": [
-      "c0d9a8e1f75525b9c7ec056cd1449f7a43f7ec578fc24cc3468b1360c26f30ea"
+      "a21409f311cb50fb2bb6872515826a2c5b80edddc515b84d46c075b2c7e4849b"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -14777,8 +14861,8 @@
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -14786,10 +14870,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equation-group.json",
-    "lesson": "math-lower-secondary-equation-group-lesson.json",
-    "guide": "math-lower-secondary-equation-group-guide.md",
-    "checkpoint": "authoring/equation-group-groups.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-fraction.json",
+    "lesson": "math-lower-secondary-equation-fraction-lesson.json",
+    "guide": "math-lower-secondary-equation-fraction-guide.md",
+    "checkpoint": "authoring/equation-fraction-exact.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -14797,9 +14881,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "groupInputs": 8001,
+      "rationalInputs": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14808,7 +14892,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested grouped and expanded forms on 8,001 inputs. Verified choices using both the model and its value, and cited full expressions in feedback so shuffled positions cannot change the meaning.",
+    "review": "Used integer numerator and denominator checks on 8,001 rational inputs and tested the distinction between 1/3 and its approximation. Kept the speed units explicit, counted only cut pieces and distinguished integral coefficients from integral solutions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

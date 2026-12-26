@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equation-fraction@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-synthesis@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Eliminate denominators and decimals exactly, preserve assumptions and distinguish equation scaling from rounding.",
+  "nextObjective": "Review linear equations through error diagnosis, feasible domains, inverse models, uniqueness and changing totals.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14652,9 +14652,424 @@
         "recovery"
       ],
       "scopeNote": "Accept any reversible algebraic strategy. A numeric result alone does not verify a requested strategy."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-fraction@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-group@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-fraction@1",
+      "concept": "concept:foundation-lower-secondary-equation-fraction@1",
+      "course": "course:foundation-lower-secondary-equation-fraction@1",
+      "draftReceipts": [
+        "a21409f311cb50fb2bb6872515826a2c5b80edddc515b84d46c075b2c7e4849b"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-fraction.json",
+      "lesson": "math-lower-secondary-equation-fraction-lesson.json",
+      "guide": "math-lower-secondary-equation-fraction-guide.md",
+      "checkpoint": "authoring/equation-fraction-exact.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rationalInputs": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Used integer numerator and denominator checks on 8,001 rational inputs and tested the distinction between 1/3 and its approximation. Kept the speed units explicit, counted only cut pieces and distinguished integral coefficients from integral solutions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified each admissible denominator multiplier, both signs, the whole numerator, decimal rounding and units. Checked exact integer products on 8,001 rational inputs.",
+        "Distinguished the speed of each traveler from the length, and the number of pieces from a measurement."
+      ],
+      "practiceChecks": [
+        "Write the finite decimals as eighths to find a smaller multiplier than a power of ten and verify the solution.",
+        "Clear two denominators while preserving the entire subtracted numerator, then check the sign in the original equation."
+      ],
+      "coverage": "Clear rational and decimal coefficients by scaling, preserve the entire numerator and check exactness and units.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use defined fractions and nonzero scaling factors. Exact finite decimals need no rounding."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-parameter@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-fraction@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-parameter@1",
+      "concept": "concept:foundation-lower-secondary-equation-parameter@1",
+      "course": "course:foundation-lower-secondary-equation-parameter@1",
+      "draftReceipts": [
+        "f7df9ee718034f60ffbd2454a01266055260ad275e457f5f5202d9b662b9f19c"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-parameter.json",
+      "lesson": "math-lower-secondary-equation-parameter-lesson.json",
+      "guide": "math-lower-secondary-equation-parameter-guide.md",
+      "checkpoint": "authoring/equation-parameter-parameters.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "coefficientTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared coefficient flags and exact substitution across 8,001 rational inputs. Tested all discrete choices including the impossible target and constrained the packing records to whole minutes. A counterexample distinguishes the general formula from all distractors.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the three coefficient cases by substitution and by examining the zero coefficient before division. Checked symbolic alternatives with a concrete counterexample.",
+        "Compared both independent packing records, enumeration of all even results and a pair of distinct solutions."
+      ],
+      "practiceChecks": [
+        "Classify solutions of (k+1)x=0 before dividing.",
+        "Adjust the constant when the input in 5x+b=9 increases."
+      ],
+      "coverage": "Use a known solution to infer parameters, distinguish a constant from an unknown and examine exceptional values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Specify which variable is fixed, use real numbers for identities and whole minutes for packing."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-quantity@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-parameter@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-quantity@1",
+      "concept": "concept:foundation-lower-secondary-equation-quantity@1",
+      "course": "course:foundation-lower-secondary-equation-quantity@1",
+      "draftReceipts": [
+        "8336c3f19ca566cbcb37556cd6d9566f65f1a2f91ddbe43dd2299c6785d3a790"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-quantity.json",
+      "lesson": "math-lower-secondary-equation-quantity-lesson.json",
+      "guide": "math-lower-secondary-equation-quantity-guide.md",
+      "checkpoint": "authoring/equation-quantity-counts.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "countTests": 1801,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified integral restrictions and price equations over 1,801 nonnegative integer candidates. Compared all eligible print orders and both endpoints of the ticket range. Checked volumes in mL and distinguished the member count from the badge count.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested the two nearest whole pack counts, the ticket endpoints and the minimum price gap on the eligible orders.",
+        "Checked unit conversions, a proportional price with a fixed fee and the inventory implied by two different allocation plans."
+      ],
+      "practiceChecks": [
+        "Use the size of team A to find the size of the largest team after offsets cancel.",
+        "Allow a fractional fabric length after deducting the cost of scissors."
+      ],
+      "coverage": "Connect the meaning of the unknown to units, feasible values, complementary quantities and costs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Whole items and fractional measurements follow different constraints. Verify the quantity requested, including after a return or rounding up."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-geometry@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-quantity@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-geometry@1",
+      "concept": "concept:foundation-lower-secondary-equation-geometry@1",
+      "course": "course:foundation-lower-secondary-equation-geometry@1",
+      "draftReceipts": [
+        "0146d9500a09913817dbc34edfcb8350b73716fa6efc7ede672933679325e846"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-geometry.json",
+      "lesson": "math-lower-secondary-equation-geometry-lesson.json",
+      "guide": "math-lower-secondary-equation-geometry-guide.md",
+      "checkpoint": "authoring/equation-geometry-figures.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "geometryTests": 8000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared 8,000 positive eighth-unit inputs, area and boundary models, composite heights, angle sums and a failed triangle inequality. Wire lengths sum separate edges without requiring a continuous traversal. Clarify that cutting is allowed at wording review.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified perimeter and area separately when the numeral is unchanged. Checked the joined edges by subtracting both internal copies.",
+        "Confirmed angle sums and individual heights and ruled out a triangle even though the lengths satisfy the perimeter."
+      ],
+      "practiceChecks": [
+        "Recover an adjacent side by halving a rectangle’s recorded perimeter.",
+        "Interpret the same numeral as an area and check the resulting rectangle’s perimeter."
+      ],
+      "coverage": "Link lengths to boundary, height and area models and distinguish solving a linear equation from geometric feasibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Work with plane figures, positive lengths and straight edges. The wire model sums lengths of pieces cut to fit."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-motion@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-geometry@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-motion@1",
+      "concept": "concept:foundation-lower-secondary-equation-motion@1",
+      "course": "course:foundation-lower-secondary-equation-motion@1",
+      "draftReceipts": [
+        "97981cf24712bd63c86105c04ed7e3d38184f98abcc2b513a99b47afb4018c28"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-motion.json",
+      "lesson": "math-lower-secondary-equation-motion-lesson.json",
+      "guide": "math-lower-secondary-equation-motion-guide.md",
+      "checkpoint": "authoring/equation-motion-timing.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "timeTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 8,001 time samples. Replaced one train-length exercise with a two-interval speed log and verified the rear position. Initial numerical-unit check rejected inconsistent rate notation. Aligned symbols and reran. Retain r1 and refine phrasing around rate symbols during local revision.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 8,001 time samples and calculated travel separately over two unequal intervals. Compared the rear and the front of the train.",
+        "Distinguished elapsed time from clock time, checked the first possible meeting after a stop, and confirmed that identical speeds do not identify the handover time."
+      ],
+      "practiceChecks": [
+        "Subtract the position of the faster model car from that of the slower car to find when the slower car still leads by a specified distance.",
+        "Reverse the order of subtraction after the cars draw level and verify both final positions within the stated time interval."
+      ],
+      "coverage": "Use a shared origin, track signed position and test whether a computed time falls on a moving, waiting or returning part of the trip.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use the average speed for each given interval. Treat stops and reversals explicitly and never extrapolate past the end of a known record."
     }
   ],
-  "activeReason": "Apply the distributive property to all terms when clearing fractions. Retain units and fractional solutions.",
+  "activeReason": "Bring together symbolic reasoning and context checks before introducing simultaneous equations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14833,21 +15248,26 @@
     "unit:foundation-lower-secondary-equation-steps@1": "b4907a2d764ce18dd6c9418e58140a2fba2f0efcf5bdb64df1f317aad7a349f4",
     "unit:foundation-lower-secondary-equation-both@1": "0df6eaf5ea4964292878ffdd3e1cdde1421573d11bcd7e060da4262647b721ae",
     "unit:foundation-lower-secondary-equation-group@1": "67fb615d0abdeed98b7b0d70543cfe271fff0f0fb79eefecb1c020ef0a9591f2",
-    "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00"
+    "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00",
+    "unit:foundation-lower-secondary-equation-parameter@1": "55211fcce036a54ba2cb1461695644c5e0c9f6a7debd4d1c861b0ade15a69d6c",
+    "unit:foundation-lower-secondary-equation-quantity@1": "a697fca1365ea00dc1516b72d8042a343d741a9477b3abe8eece5c11736c239e",
+    "unit:foundation-lower-secondary-equation-geometry@1": "933145fb4728304cbaa45ac4cb3b0ea5ecc162d31082b8d3529f7ce6ee98a989",
+    "unit:foundation-lower-secondary-equation-motion@1": "a4817b8ec78ff0fdbb68583c42288fd1a55aa45b88c47a0245d0a60b3880995f",
+    "unit:foundation-lower-secondary-equation-synthesis@1": "880358103140dc466b2f96201e5d10df967889ed8fefaacb2405ea73f711b28c"
   },
-  "pendingAfter": "Study a parameter as a fixed value, infer its value from a given solution and check special cases.",
+  "pendingAfter": "Identify ordered pairs satisfying both equations in two unknowns.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equation-fraction@1",
+    "unit": "unit:foundation-lower-secondary-equation-synthesis@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-group@1",
-    "objective": "learning-objective:foundation-lower-secondary-equation-fraction@1",
-    "concept": "concept:foundation-lower-secondary-equation-fraction@1",
-    "course": "course:foundation-lower-secondary-equation-fraction@1",
+    "prerequisite": "concept:foundation-lower-secondary-equation-motion@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-synthesis@1",
+    "concept": "concept:foundation-lower-secondary-equation-synthesis@1",
+    "course": "course:foundation-lower-secondary-equation-synthesis@1",
     "draftReceipts": [
-      "a21409f311cb50fb2bb6872515826a2c5b80edddc515b84d46c075b2c7e4849b"
+      "08a5090f007a2de34c558d67018f6de225c7cd6740d57b4f5ba3159ea652e3be"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -14855,14 +15275,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 1,
+        "advanced": 5,
         "standard": 5
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
-        "numeric": 2,
+        "multiple": 1,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -14870,10 +15289,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equation-fraction.json",
-    "lesson": "math-lower-secondary-equation-fraction-lesson.json",
-    "guide": "math-lower-secondary-equation-fraction-guide.md",
-    "checkpoint": "authoring/equation-fraction-exact.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-synthesis.json",
+    "lesson": "math-lower-secondary-equation-synthesis-lesson.json",
+    "guide": "math-lower-secondary-equation-synthesis-guide.md",
+    "checkpoint": "authoring/equation-synthesis-capstone.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -14881,9 +15300,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rationalInputs": 8001,
+      "synthesisTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14892,7 +15311,60 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Used integer numerator and denominator checks on 8,001 rational inputs and tested the distinction between 1/3 and its approximation. Kept the speed units explicit, counted only cut pieces and distinguished integral coefficients from integral solutions.",
+    "review": "Compared each line with the preceding equation on 8,001 tenths-grid inputs and checked unique roots by coefficients. Enumerated two-digit numbers, timed both rehearsal breaks in seconds and identified the first and last billable minutes. Embedded each disputed equation in the corresponding option.",
     "pending": "External subject, language, rights and publication decisions."
-  }
+  },
+  "readingRevisions": [
+    {
+      "state": "PRIVATE_CORRECTIONS_REGISTERED",
+      "path": "corrections/reading-r2",
+      "recheck": "reading-revisions-v1.mjs check",
+      "version": 2,
+      "previousRetained": true,
+      "newOriginals": 0,
+      "centralChanges": 0,
+      "questions": 43,
+      "answerOrderClarifications": 37,
+      "otherQuestionClarifications": 6,
+      "lessonRecords": 15,
+      "records": 375,
+      "replayAdded": 0,
+      "questionViews": 387,
+      "feedbackViews": 387,
+      "gradingChecks": 1575,
+      "stamps": [
+        {
+          "name": "explain-a",
+          "request": "8f10f3840f34908631c38fea2ea80865145174599c80aef0a0d43f23ce5384c9",
+          "records": 198,
+          "registry": "c7f784e15025f09c84dd72d4b95f02aea87aa1f7f6f92730b395cb795b080482",
+          "render": "d63b45df9e2bce5a80bcea5d8e51efff8df74f1621d7f82b3620cee8365c4f09",
+          "questions": 22,
+          "responses": 957
+        },
+        {
+          "name": "explain-b",
+          "request": "939dd17141542578420c35a1be01d68f3cbd76376219f07ce9c8a3a7379e07bf",
+          "records": 162,
+          "registry": "896bb24593a238b94868fe188f0714f780412e62d3a2dfa61b0a54fb3a5b4980",
+          "render": "04224071dbe5d30fa332506448a2a44ff16123980912d6beca03650e52e1e8bd",
+          "questions": 21,
+          "responses": 618
+        },
+        {
+          "name": "lesson",
+          "request": "cbffbc6a8b1b1dc67454a5d758cfb61fe3d48c3a3c2317ecf1c1e4be44b1c9c1",
+          "records": 15,
+          "registry": "f2028965482bf25b981f4946b38a7efafd5c71fd624e6a28668446c9e334a9e3",
+          "questions": 0,
+          "responses": 0
+        }
+      ],
+      "review": "Explanation references follow the mathematical content through choice permutations. Checked all 24 orders for each of 37 originals (38,304 grading comparisons). Separately clarified disjoint events, cut wire lengths and rate symbols. Retained original references and scores. Corrected two Korean particles and repinned the associated algebra lesson. No independent or rights approval.",
+      "rendering": "A range delimiter was lost in the first browser run. Rechecked all exact revised questions after preserving numeric ranges in Markdown. The lesson correction has structural and numerical checks only.",
+      "independent": 0,
+      "approved": 0,
+      "published": 0
+    }
+  ]
 }

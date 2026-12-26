@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-division@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-mixed@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use reciprocals of nonzero numbers, check a quotient by multiplication, and interpret it in context.",
+  "nextObjective": "Read the structure of mixed operations and distinguish a correct numerical result from a feasible sequence.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11820,9 +11820,93 @@
         "recovery"
       ],
       "scopeNote": "Signed rational multiplication, including zero. The camera scale is supplied as a model."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-division@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-products@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-division@1",
+      "concept": "concept:foundation-lower-secondary-rational-division@1",
+      "course": "course:foundation-lower-secondary-rational-division@1",
+      "draftReceipts": [
+        "1d030458a78f0e5d6969ef5ba9e782697b2c5060910eb9aa63cd958f0fbba805"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-division.json",
+      "lesson": "math-lower-secondary-rational-division-lesson.json",
+      "guide": "math-lower-secondary-rational-division-guide.md",
+      "checkpoint": "authoring/rational-division-both.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "quotientChecks": 100,
+        "nonzeroPairs": 10000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Restored dividends by multiplication using integer cross-products, including zero. Recomputed with BigInt after signed zero affected the numeric assertion. Compared both orders for nonzero inputs and checked the 49 card draws, robot stops and quotient ranking. Wrote the nonzero condition numerically in English.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Restored every dividend by multiplication and verified the nonzero condition in both orders. Wrote zero explicitly in English feedback. One Japanese lesson checks the recovered number directly and two translations restate the zero factor.",
+        "Checked 49 ordered card pairs, all quotient alternatives and the robot's reachable nonnegative whole counts."
+      ],
+      "practiceChecks": [
+        "Divide two negatives by multiplying by the reciprocal and verify with a product.",
+        "Divide by a positive improper fraction and compare the absolute values."
+      ],
+      "coverage": "Reciprocal, zero exceptions, quotient, scaling either term, inverse reasoning, and feasibility of a count versus a rate.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Division of rational numbers with nonzero divisors. Validity of the reversed operation requires a nonzero dividend too."
     }
   ],
-  "activeReason": "Invert the previous scaling operation where possible and distinguish mathematical quotients from admissible counts.",
+  "activeReason": "Combine the four signed operations and their restrictions before turning rational fractions into exact decimal forms.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11967,21 +12051,22 @@
     "unit:foundation-lower-secondary-rational-sums@1": "99e0e9c94ec185a46f1090c47bb8aff7adee6433b378077d4f0afb855c802c9a",
     "unit:foundation-lower-secondary-rational-difference@1": "e4838f83cbca2877d1a3be8c28eaeba78512ff411169e3f02c58a1da0f403a7e",
     "unit:foundation-lower-secondary-rational-products@1": "997328a31c4a0ec66575889767f0f925c292eef791d76428641da0be45d776cc",
-    "unit:foundation-lower-secondary-rational-division@1": "3f4bec0f509c7fea3deec2cf000b400ae7d42ddf80f7c356e7e1dcf0d022a018"
+    "unit:foundation-lower-secondary-rational-division@1": "3f4bec0f509c7fea3deec2cf000b400ae7d42ddf80f7c356e7e1dcf0d022a018",
+    "unit:foundation-lower-secondary-rational-mixed@1": "cace2422c88ec1fbea058e23a358bc1c2eec7c58f40fe09c9ced2388af4e4c3f"
   },
-  "pendingAfter": "Combine the four operations, interpret parentheses and test intermediate results against the situation.",
+  "pendingAfter": "Determine when a fraction terminates in base ten and find the number of places needed.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-division@1",
+    "unit": "unit:foundation-lower-secondary-rational-mixed@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-products@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-division@1",
-    "concept": "concept:foundation-lower-secondary-rational-division@1",
-    "course": "course:foundation-lower-secondary-rational-division@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-division@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-mixed@1",
+    "concept": "concept:foundation-lower-secondary-rational-mixed@1",
+    "course": "course:foundation-lower-secondary-rational-mixed@1",
     "draftReceipts": [
-      "1d030458a78f0e5d6969ef5ba9e782697b2c5060910eb9aa63cd958f0fbba805"
+      "a4e0b822a58a7ae6d399b8621e3993cc394da6d32e828abcca600f78148fb59b"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -11989,14 +12074,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
-        "introductory": 2,
-        "standard": 5
+        "advanced": 5,
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
-        "choice": 4,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -12004,10 +12089,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-division.json",
-    "lesson": "math-lower-secondary-rational-division-lesson.json",
-    "guide": "math-lower-secondary-rational-division-guide.md",
-    "checkpoint": "authoring/rational-division-both.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-mixed.json",
+    "lesson": "math-lower-secondary-rational-mixed-lesson.json",
+    "guide": "math-lower-secondary-rational-mixed-guide.md",
+    "checkpoint": "authoring/rational-mixed-group.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -12015,10 +12100,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 114,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "quotientChecks": 100,
-      "nonzeroPairs": 10000,
+      "expressionInputs": 1830,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12027,7 +12111,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Restored dividends by multiplication using integer cross-products, including zero. Recomputed with BigInt after signed zero affected the numeric assertion. Compared both orders for nonzero inputs and checked the 49 card draws, robot stops and quotient ranking. Wrote the nonzero condition numerically in English.",
+    "review": "Compared parenthesized totals with separate changes. Rechecked trim and share calculations, simulated all five cleanup times, compared 1,830 paired inputs, and contrasted a rounded divisor with the exact difference.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

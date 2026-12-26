@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-sums@1",
+  "activeUnit": "unit:foundation-lower-secondary-integer-mixed@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Add integers using directed movement and cancellation. Explain grouping and distinguish a total from intermediate states.",
+  "nextObjective": "Evaluate expressions by grouping, exponents and equal-priority rules, explain errors and check contextual models.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10656,9 +10656,423 @@
         "recovery"
       ],
       "scopeNote": "Distances alone do not determine on which side of a reference point an object lies."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-absolute-value@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-sums@1",
+      "concept": "concept:foundation-lower-secondary-integer-sums@1",
+      "course": "course:foundation-lower-secondary-integer-sums@1",
+      "draftReceipts": [
+        "14e326346d9bebe81be38f675383199cd4d331649130ce4c21ff13f368572f97"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-sums.json",
+      "lesson": "math-lower-secondary-integer-sums-lesson.json",
+      "guide": "math-lower-secondary-integer-sums-guide.md",
+      "checkpoint": "authoring/integer-sums-movement.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderedPairs": 40401,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Independently walked signed steps for 40,401 ordered pairs in addition to the general sign argument. Checked both score histories, all twenty card triples and 120 orders of the five-term sum. Matched all three localized selection labels.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked intermediate positions for the moving board and both paths to the quiz badge. Tested sum comparisons for 40,401 pairs alongside the general proof.",
+        "Recomputed all 120 permutations of the regrouping example and every one of the twenty three-card selections."
+      ],
+      "practiceChecks": [
+        "Cancel opposite pairs while preserving the sum.",
+        "Add opposites first and explain why the remaining total does not change."
+      ],
+      "coverage": "Signed moves, like and unlike signs, zero, opposite sums, commutativity, associativity, total versus running totals, necessary and sufficient sign conditions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Order can change intermediate states even though it cannot change the sum."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-subtraction@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-sums@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-subtraction@1",
+      "concept": "concept:foundation-lower-secondary-integer-subtraction@1",
+      "course": "course:foundation-lower-secondary-integer-subtraction@1",
+      "draftReceipts": [
+        "23cf6117a65c9b81d3e7ca4729b55c80003c4633ec3780655b6551a21efddc21"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-subtraction.json",
+      "lesson": "math-lower-secondary-integer-subtraction-lesson.json",
+      "guide": "math-lower-secondary-integer-subtraction-guide.md",
+      "checkpoint": "authoring/integer-subtraction-reverse.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 66,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "shiftChecks": 9261,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recovered missing addends to check the differences, overflow-free card counts, directed changes, corrected entries, grouping and distance. Confirmed all 17 allowed card pairs and checked 9,261 simultaneous shifts alongside the geometric argument.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Found missing addends independently, tested the minimum number of zero pairs and reversed both changes to a mistaken score.",
+        "Checked 17 admissible card pairs, grouping and 9,261 common shifts in addition to the general proof. Compared all 1,607 active manuscript digests before and after improving lesson reuse."
+      ],
+      "practiceChecks": [
+        "Subtract a positive number and verify by adding it back.",
+        "Compare the direction when subtracting its opposite."
+      ],
+      "coverage": "Undoing addition, directed difference, distances, zero pairs, negative subtrahends, bounds, grouping and common shifts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use a fixed reference and distinguish the directed change from end-to-end distance."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-products@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-subtraction@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-products@1",
+      "concept": "concept:foundation-lower-secondary-integer-products@1",
+      "course": "course:foundation-lower-secondary-integer-products@1",
+      "draftReceipts": [
+        "5082b3367ee02c763d71fb5b167d69ea36f568263036472b24aebe77fcc99a9a"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-products.json",
+      "lesson": "math-lower-secondary-integer-products-lesson.json",
+      "guide": "math-lower-secondary-integer-products-guide.md",
+      "checkpoint": "authoring/integer-products-factors.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "factorPairChecks": 10000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all 20 three-card choices, a ferry position by moving forward, 10,000 factor pairs, sign parity including zero, distribution and negative scale by repeated signed steps. Matched nonzero to the explicit zero exception in the other two languages.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Used repeated signed steps, the zero factor, constant differences and distribution to check products. Compared 10,000 negative and positive factor pairs alongside the general argument.",
+        "Computed the unique maximum over twenty card selections. Checked the ferry position by moving forward, and both orientation and scale for a negative multiplier."
+      ],
+      "practiceChecks": [
+        "Extend multiplication by a decreasing factor across zero.",
+        "Reorder factors without losing their signs."
+      ],
+      "coverage": "Repeated sums, distribution, sign rules, zero factors, several factors, order comparisons and maximum products.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Negative multipliers use extension by distribution. No negative repetition count is assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-division@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-products@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-division@1",
+      "concept": "concept:foundation-lower-secondary-integer-division@1",
+      "course": "course:foundation-lower-secondary-integer-division@1",
+      "draftReceipts": [
+        "fc1cd21e1ba6f0b8dd5953d18cc110d4c17532e973890e1a7f2014abda9ae4ac"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-division.json",
+      "lesson": "math-lower-secondary-integer-division-lesson.json",
+      "guide": "math-lower-secondary-integer-division-guide.md",
+      "checkpoint": "authoring/integer-division-quotient.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "scalingChecks": 14400,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Inverted each exact division, separated undefined cases from nonintegral results and checked the order of terms in the English quotient definition. Verified the signed average against all daily readings and 14,400 nonzero scaling cases alongside the proof.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified both failed uniqueness and lack of solutions for division by zero. Distinguished a nonintegral quotient from undefined division. Checked the English sentence in its natural reversed order.",
+        "Checked the full set of nine positive divisors, the mean over three daily intervals and 14,400 nonzero rescalings in addition to the multiplication proof."
+      ],
+      "practiceChecks": [
+        "Verify a zero quotient with a nonzero divisor.",
+        "Distinguish no solution from nonunique solutions in inverse multiplication."
+      ],
+      "coverage": "Quotient signs, multiplication checks, integer divisibility, absence of uniqueness, division by zero, regrouping and scaling.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Classify nonintegral quotients without requiring signed fraction arithmetic."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-powers@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-division@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-powers@1",
+      "concept": "concept:foundation-lower-secondary-integer-powers@1",
+      "course": "course:foundation-lower-secondary-integer-powers@1",
+      "draftReceipts": [
+        "0a56e30cfc03e6d4609300a0923f8810d8d7b5332487407152707786d98c9955"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-powers.json",
+      "lesson": "math-lower-secondary-integer-powers-lesson.json",
+      "guide": "math-lower-secondary-integer-powers-guide.md",
+      "checkpoint": "authoring/integer-powers-exponents.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "parityChecks": 1600,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked sign and base scope, 1,600 parity cases, all 243 light assignments and each gear transition. Distinguished the exponent on new tips from the earlier cumulative tree count. Corrected the draft count to three distinct positive values before intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Expanded repeated factors and separated a leading negative sign from a negative base. Counted new tips at one stage, without accumulating earlier ones.",
+        "Checked 1,600 power signs and 243 light patterns. Corrected the original draft to exclude zero when counting distinct positive outputs."
+      ],
+      "practiceChecks": [
+        "Check two successive powers of a negative base.",
+        "Explain positive powers of zero as products."
+      ],
+      "coverage": "Integer bases, positive exponents, parentheses and parity, geometric growth, last digits, interpretation and reverse reasoning.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "No zero or negative exponents are presumed."
     }
   ],
-  "activeReason": "Absolute value gives the travel distance and the sign tells which way to move.",
+  "activeReason": "Combine justified signed operations before extending the number system to rational quotients.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10789,21 +11203,26 @@
     "unit:foundation-lower-secondary-integer-line@1": "537b6d5ec47c57f67574270e52ba1646bfcfc9c8349d9c20c8979ab5c13ed66f",
     "unit:foundation-lower-secondary-integer-order@1": "b4b4f9f00d24e626b16d3d232c6dfa3ed9a284cd1c573e8c6d896650dfed48be",
     "unit:foundation-lower-secondary-absolute-value@1": "7a67698282b188f647f17f49350f74deafc55544ae11f8fca523166597d12683",
-    "unit:foundation-lower-secondary-integer-sums@1": "988a92cf029d79799db9bd92019d92ee2c0c25b69546e9729aed9ba018f03c4b"
+    "unit:foundation-lower-secondary-integer-sums@1": "988a92cf029d79799db9bd92019d92ee2c0c25b69546e9729aed9ba018f03c4b",
+    "unit:foundation-lower-secondary-integer-subtraction@1": "8e5321716c5988cb669a673bc7cf930b09029894f9889f51da359bccfa44e9a4",
+    "unit:foundation-lower-secondary-integer-products@1": "ddfcc648aa7bcffeefa1ba759aaf505de37f9c39ec0887a4f06dcdcb0a049b5b",
+    "unit:foundation-lower-secondary-integer-division@1": "6d75203f27138b8ba6881343b55f2d93cc9639f7e9f5388f28a26cc90d80ef3d",
+    "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd",
+    "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816"
   },
-  "pendingAfter": "Interpret subtraction as finding a missing addend, including taking away a negative amount.",
+  "pendingAfter": "Recognize rational numbers as ratios of integers with nonzero denominator.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-sums@1",
+    "unit": "unit:foundation-lower-secondary-integer-mixed@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-absolute-value@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-sums@1",
-    "concept": "concept:foundation-lower-secondary-integer-sums@1",
-    "course": "course:foundation-lower-secondary-integer-sums@1",
+    "prerequisite": "concept:foundation-lower-secondary-integer-powers@1",
+    "objective": "learning-objective:foundation-lower-secondary-integer-mixed@1",
+    "concept": "concept:foundation-lower-secondary-integer-mixed@1",
+    "course": "course:foundation-lower-secondary-integer-mixed@1",
     "draftReceipts": [
-      "14e326346d9bebe81be38f675383199cd4d331649130ce4c21ff13f368572f97"
+      "24a4de197eb3c96aff7501c552c59efad481d10d5831f7e38c01442d810d1a26"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -10811,8 +11230,8 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
+        "advanced": 5,
+        "introductory": 1,
         "standard": 4
       },
       "type": {
@@ -10826,10 +11245,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-sums.json",
-    "lesson": "math-lower-secondary-integer-sums-lesson.json",
-    "guide": "math-lower-secondary-integer-sums-guide.md",
-    "checkpoint": "authoring/integer-sums-movement.txt",
+    "sourcePacket": "foundation-lower-secondary-integer-mixed.json",
+    "lesson": "math-lower-secondary-integer-mixed-lesson.json",
+    "guide": "math-lower-secondary-integer-mixed-guide.md",
+    "checkpoint": "authoring/integer-mixed-order.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -10839,7 +11258,7 @@
       "localeViews": 90,
       "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderedPairs": 40401,
+      "absoluteChecks": 4001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10848,7 +11267,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Independently walked signed steps for 40,401 ordered pairs in addition to the general sign argument. Checked both score histories, all twenty card triples and 120 orders of the five-term sum. Matched all three localized selection labels.",
+    "review": "Enumerated five distinct placements and all six card arrangements. Distinguished an undefined quotient from a zero answer and a change in mass from actual mass. Checked the absolute value argument by sign and for 4,001 integers.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

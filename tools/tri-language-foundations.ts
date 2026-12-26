@@ -8,6 +8,36 @@ import {
   type ContentRecord,
 } from "../packages/content-schema/src/model.ts";
 
+// Long prerequisite chains revisit many small lessons in a single validation.
+// Bound both the number of parsed packets and their combined source size.
+// Private to one lookup. This holds no validation decisions across invocations.
+export function lessonCache() {
+  const entries = new Map<
+    string,
+    { records: Map<string, ContentRecord>; bytes: number }
+  >();
+  let bytes = 0;
+  return {
+    get: (slug: string) => entries.get(slug)?.records,
+    put(slug: string, records: Map<string, ContentRecord>, size: number) {
+      if (
+        entries.has(slug) ||
+        !Number.isSafeInteger(size) ||
+        size <= 0 ||
+        size > 262144
+      )
+        throw new Error("Invalid lesson cache entry");
+      while (entries.size >= 256 || bytes + size > 4 * 1024 * 1024) {
+        const oldest = entries.keys().next().value!;
+        bytes -= entries.get(oldest)!.bytes;
+        entries.delete(oldest);
+      }
+      entries.set(slug, { records, bytes: size });
+      bytes += size;
+    },
+  };
+}
+
 // Add one exact private, authored lesson closure at a time. No writes to the source catalogue.
 export function foundationLookup(db: DatabaseSync) {
   const byRevision = db.prepare(
@@ -16,7 +46,7 @@ export function foundationLookup(db: DatabaseSync) {
   const byId = db.prepare(
     "SELECT body FROM records WHERE id=? ORDER BY revision DESC LIMIT 1",
   );
-  const cache = new Map<string, Map<string, ContentRecord>>();
+  const cache = lessonCache();
   const index =
     JSON.parse(readFileSync("docs/content/math-focus.json", "utf8"))
       .privateUnits ?? {};
@@ -37,7 +67,7 @@ export function foundationLookup(db: DatabaseSync) {
       throw new Error("Use the project-local authoring directory");
     if (found || byId.get(id))
       throw new Error("Local lesson cannot shadow a registered ID");
-    if (!cache.has(slug)) {
+    if (!cache.get(slug)) {
       const info = lstatSync(path);
       if (
         realpathSync(path) !== path ||
@@ -54,8 +84,7 @@ export function foundationLookup(db: DatabaseSync) {
       )
         throw new Error("Unpinned private lesson");
       const map = readFoundation(raw, slug, (id) => Boolean(byId.get(id)));
-      if (cache.size >= 12) cache.delete(cache.keys().next().value!);
-      cache.set(slug, map);
+      cache.put(slug, map, raw.byteLength);
     }
     const record = cache.get(slug)?.get(id);
     if (!record || (revision !== undefined && record.revision !== revision))
@@ -67,10 +96,8 @@ export function foundationLookup(db: DatabaseSync) {
     lesson: (id: string) => {
       if (!id.startsWith("unit:foundation-")) return [];
       const result = fetch(id, 1);
-      if (!result || !cache.has(id.slice("unit:foundation-".length)))
-        throw new Error("No private unit header");
       const closure = cache.get(id.slice("unit:foundation-".length));
-      if (!closure) return [];
+      if (!result || !closure) throw new Error("No private unit header");
       const rows = [...closure.values()];
       if (rows.some((row) => identity(row) !== row.id + "@1"))
         throw new Error("Non-initial edition");

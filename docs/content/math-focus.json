@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-notation@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-substitution@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Write products, powers and quotients unambiguously, preserving grouping and domain.",
+  "nextObjective": "Evaluate expressions by substituting signed and fractional values. Check mathematical and contextual restrictions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13315,9 +13315,92 @@
         "recovery"
       ],
       "scopeNote": "The meaning of a letter depends on the situation. No solving algorithm or unique solution is assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-notation@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-notation@1",
+      "concept": "concept:foundation-lower-secondary-algebra-notation@1",
+      "course": "course:foundation-lower-secondary-algebra-notation@1",
+      "draftReceipts": [
+        "1ce7f9c24ae485744370bbb95f04a1606301b8f50981ba916b04077eba8da011"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 3,
+          "numeric": 1,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-notation.json",
+      "lesson": "math-lower-secondary-algebra-notation-lesson.json",
+      "guide": "math-lower-secondary-algebra-notation-guide.md",
+      "checkpoint": "authoring/algebra-notation-grouping.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 186,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "groupingTriples": 117649,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked factors and exponent scope, one-time versus repeated deductions, and 117,649 triples for product and quotient identities. Checked zero restrictions even after rewriting a nested division. Changed a near-overlapping lesson example into a place-value comparison before intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed each product and quotient from its grouping, including a sign mistaken for subtraction. Compared 117,649 triples and retained the restriction on a divisor moved to the numerator.",
+        "Checked the meanings of reserve amounts, break time and square area, and used place value to distinguish juxtaposition from a two-digit number."
+      ],
+      "practiceChecks": [
+        "Recover the factor negative one and reason about the sign of a product.",
+        "Group one length and one width before doubling for the perimeter."
+      ],
+      "coverage": "Product and quotient notation, grouping, factor order, powers and valid omissions of the multiplication sign.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real-valued letters with restrictions inherited from the original operation. Equality at an isolated input does not establish a rewriting rule."
     }
   ],
-  "activeReason": "Distinguish place value from a product and identify the full base and divisor before evaluating expressions.",
+  "activeReason": "Restore implied operations and substitute for every occurrence before moving on to terms and coefficients.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13480,21 +13563,22 @@
     "unit:foundation-lower-secondary-real-properties@1": "ef2c658aec1def1b2947dbf27ccb52c2d176e482d84978b0b3c13c83a86cdcfb",
     "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896",
     "unit:foundation-lower-secondary-algebra-meaning@1": "15a09efba74eeca28e517d93eb4b5c3da216792b1edca149448e70dfe7f7bf68",
-    "unit:foundation-lower-secondary-algebra-notation@1": "3a93feba738be3116ed47a2196128a1f8891750f53e6fb428dcfc92fe3746723"
+    "unit:foundation-lower-secondary-algebra-notation@1": "3a93feba738be3116ed47a2196128a1f8891750f53e6fb428dcfc92fe3746723",
+    "unit:foundation-lower-secondary-algebra-substitution@1": "f4092f4fb580aef7e58d5fd4b336216b556e2b93b5d1cddcbee91549383da199"
   },
-  "pendingAfter": "Substitute numbers, including negatives and fractions, in an expression and check its domain.",
+  "pendingAfter": "Identify signed terms, coefficients, constants and degree and decide whether a simplified expression is linear.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-notation@1",
+    "unit": "unit:foundation-lower-secondary-algebra-substitution@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-meaning@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-notation@1",
-    "concept": "concept:foundation-lower-secondary-algebra-notation@1",
-    "course": "course:foundation-lower-secondary-algebra-notation@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-notation@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-substitution@1",
+    "concept": "concept:foundation-lower-secondary-algebra-substitution@1",
+    "course": "course:foundation-lower-secondary-algebra-substitution@1",
     "draftReceipts": [
-      "1ce7f9c24ae485744370bbb95f04a1606301b8f50981ba916b04077eba8da011"
+      "830a91714633d19458f2628a0b5a10ba683ee74107a068703429c24340616d5c"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -13502,14 +13586,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
         "choice": 3,
-        "multiple": 3,
-        "numeric": 1,
+        "multiple": 1,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -13517,10 +13601,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-notation.json",
-    "lesson": "math-lower-secondary-algebra-notation-lesson.json",
-    "guide": "math-lower-secondary-algebra-notation-guide.md",
-    "checkpoint": "authoring/algebra-notation-grouping.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-substitution.json",
+    "lesson": "math-lower-secondary-algebra-substitution-lesson.json",
+    "guide": "math-lower-secondary-algebra-substitution-guide.md",
+    "checkpoint": "authoring/algebra-substitution-evaluate.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -13528,9 +13612,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 186,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "groupingTriples": 117649,
+      "signedInputPairs": 90601,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13539,7 +13623,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked factors and exponent scope, one-time versus repeated deductions, and 117,649 triples for product and quotient identities. Checked zero restrictions even after rewriting a nested division. Changed a near-overlapping lesson example into a place-value comparison before intake.",
+    "review": "Compared signed fractional substitutions, guarded both denominators and checked chained results with 90,601 pairs. Traced unit conversion, thermometer correction and a limit on the order size independently. Clarified the negative cube step to avoid suggesting the cube always differs from the input.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

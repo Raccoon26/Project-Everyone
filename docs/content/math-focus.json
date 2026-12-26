@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-division@1",
+  "activeUnit": "unit:foundation-lower-secondary-integer-powers@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Recover integer quotients by multiplication. Separate division by zero from a defined result outside the integers.",
+  "nextObjective": "Read and calculate powers with integer bases and positive integer exponents. Interpret the scope of a sign and justify sign patterns.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10904,9 +10904,92 @@
         "recovery"
       ],
       "scopeNote": "Negative multipliers use extension by distribution. No negative repetition count is assumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-division@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-products@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-division@1",
+      "concept": "concept:foundation-lower-secondary-integer-division@1",
+      "course": "course:foundation-lower-secondary-integer-division@1",
+      "draftReceipts": [
+        "fc1cd21e1ba6f0b8dd5953d18cc110d4c17532e973890e1a7f2014abda9ae4ac"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-division.json",
+      "lesson": "math-lower-secondary-integer-division-lesson.json",
+      "guide": "math-lower-secondary-integer-division-guide.md",
+      "checkpoint": "authoring/integer-division-quotient.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "scalingChecks": 14400,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Inverted each exact division, separated undefined cases from nonintegral results and checked the order of terms in the English quotient definition. Verified the signed average against all daily readings and 14,400 nonzero scaling cases alongside the proof.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified both failed uniqueness and lack of solutions for division by zero. Distinguished a nonintegral quotient from undefined division. Checked the English sentence in its natural reversed order.",
+        "Checked the full set of nine positive divisors, the mean over three daily intervals and 14,400 nonzero rescalings in addition to the multiplication proof."
+      ],
+      "practiceChecks": [
+        "Verify a zero quotient with a nonzero divisor.",
+        "Distinguish no solution from nonunique solutions in inverse multiplication."
+      ],
+      "coverage": "Quotient signs, multiplication checks, integer divisibility, absence of uniqueness, division by zero, regrouping and scaling.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Classify nonintegral quotients without requiring signed fraction arithmetic."
     }
   ],
-  "activeReason": "Use the sign of the product to justify quotient signs and the role of a nonzero divisor.",
+  "activeReason": "Use products and their signs as the basis for reading compact repeated multiplication before mixed operations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11040,21 +11123,22 @@
     "unit:foundation-lower-secondary-integer-sums@1": "988a92cf029d79799db9bd92019d92ee2c0c25b69546e9729aed9ba018f03c4b",
     "unit:foundation-lower-secondary-integer-subtraction@1": "8e5321716c5988cb669a673bc7cf930b09029894f9889f51da359bccfa44e9a4",
     "unit:foundation-lower-secondary-integer-products@1": "ddfcc648aa7bcffeefa1ba759aaf505de37f9c39ec0887a4f06dcdcb0a049b5b",
-    "unit:foundation-lower-secondary-integer-division@1": "6d75203f27138b8ba6881343b55f2d93cc9639f7e9f5388f28a26cc90d80ef3d"
+    "unit:foundation-lower-secondary-integer-division@1": "6d75203f27138b8ba6881343b55f2d93cc9639f7e9f5388f28a26cc90d80ef3d",
+    "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd"
   },
-  "pendingAfter": "Use positive whole-number exponents with signed integer bases and explain parentheses.",
+  "pendingAfter": "Combine grouping, powers, multiplication, division, addition and subtraction.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-division@1",
+    "unit": "unit:foundation-lower-secondary-integer-powers@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-products@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-division@1",
-    "concept": "concept:foundation-lower-secondary-integer-division@1",
-    "course": "course:foundation-lower-secondary-integer-division@1",
+    "prerequisite": "concept:foundation-lower-secondary-integer-division@1",
+    "objective": "learning-objective:foundation-lower-secondary-integer-powers@1",
+    "concept": "concept:foundation-lower-secondary-integer-powers@1",
+    "course": "course:foundation-lower-secondary-integer-powers@1",
     "draftReceipts": [
-      "fc1cd21e1ba6f0b8dd5953d18cc110d4c17532e973890e1a7f2014abda9ae4ac"
+      "0a56e30cfc03e6d4609300a0923f8810d8d7b5332487407152707786d98c9955"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -11062,13 +11146,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 6
+        "standard": 5
       },
       "type": {
-        "choice": 3,
-        "multiple": 2,
+        "choice": 4,
+        "multiple": 1,
         "numeric": 2,
         "proof": 3
       }
@@ -11077,10 +11161,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-division.json",
-    "lesson": "math-lower-secondary-integer-division-lesson.json",
-    "guide": "math-lower-secondary-integer-division-guide.md",
-    "checkpoint": "authoring/integer-division-quotient.txt",
+    "sourcePacket": "foundation-lower-secondary-integer-powers.json",
+    "lesson": "math-lower-secondary-integer-powers-lesson.json",
+    "guide": "math-lower-secondary-integer-powers-guide.md",
+    "checkpoint": "authoring/integer-powers-exponents.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -11088,9 +11172,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 114,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "scalingChecks": 14400,
+      "parityChecks": 1600,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11099,7 +11183,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Inverted each exact division, separated undefined cases from nonintegral results and checked the order of terms in the English quotient definition. Verified the signed average against all daily readings and 14,400 nonzero scaling cases alongside the proof.",
+    "review": "Checked sign and base scope, 1,600 parity cases, all 243 light assignments and each gear transition. Distinguished the exponent on new tips from the earlier cumulative tree count. Corrected the draft count to three distinct positive values before intake.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

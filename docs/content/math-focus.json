@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-factor@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-sums@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Expand linear expressions and extract common factors, including negative and fractional factors.",
+  "nextObjective": "Add and subtract entire linear expressions, recover unknown pieces and check by inverse operations.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13647,9 +13647,92 @@
         "recovery"
       ],
       "scopeNote": "Use the same meaning for each letter throughout an expression. Additional equality constraints are stated explicitly."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-factor@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-like@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-factor@1",
+      "concept": "concept:foundation-lower-secondary-algebra-factor@1",
+      "course": "course:foundation-lower-secondary-algebra-factor@1",
+      "draftReceipts": [
+        "283ed1734a881b66565c3019403bf1b74ada4bdb747ab29935c3c619900c5b93"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-factor.json",
+      "lesson": "math-lower-secondary-algebra-factor-lesson.json",
+      "guide": "math-lower-secondary-algebra-factor-guide.md",
+      "checkpoint": "authoring/algebra-factor-distribute.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distributiveInputs": 40001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared expanded and factored forms on 40,001 integers and checked sign, coprimality and scaling separately. Used exact integer results for the nested product after detecting signed zero. Verified the parity proof requires an integer input. Matched the leading English multiplier to the source expression in all three reordered lesson lines.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared expanded and factored expressions over 40,001 integers and checked the sign and coprimality of the primitive integer form. Represented zero as a mathematical integer in the nested distribution comparison.",
+        "Matched the word order of English factoring prompts to the factor and original expression in both other languages. Verified the general evenness argument and the rational counterexample."
+      ],
+      "practiceChecks": [
+        "Halve each term and check the result by doubling.",
+        "Keep a unit term inside when extracting a factor equal to the constant term."
+      ],
+      "coverage": "Expansion and factoring, negative signs and fractional factors, nested groups, common expressions, counting items and evenness.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Numerical factoring uses a nonzero multiplier. The rectangle uses positive lengths. The distributive property holds for every real input."
     }
   ],
-  "activeReason": "Connect repeated terms to the distributive property in both directions before adding and subtracting whole expressions.",
+  "activeReason": "Use distribution by negative one and collection of terms together before scaling by a general number.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13816,23 +13899,24 @@
     "unit:foundation-lower-secondary-algebra-substitution@1": "f4092f4fb580aef7e58d5fd4b336216b556e2b93b5d1cddcbee91549383da199",
     "unit:foundation-lower-secondary-algebra-terms@1": "e2f391e93f6e854a686d64a7470ea343328c03c107c7753fc44490afc8701492",
     "unit:foundation-lower-secondary-algebra-like@1": "eb18d09929106f390851650e24f7bd8e213ce3304dbab1c118b72c25080ed99c",
-    "unit:foundation-lower-secondary-algebra-factor@1": "270b2419189e798217407f44e6641edf2012b0bfc510fdc41a8d89136316df2d"
+    "unit:foundation-lower-secondary-algebra-factor@1": "270b2419189e798217407f44e6641edf2012b0bfc510fdc41a8d89136316df2d",
+    "unit:foundation-lower-secondary-algebra-sums@1": "f44b874da68e931ea5d92a502344a0eab2cd7188697e99d317ec9166f0e93ff9"
   },
-  "pendingAfter": "Add and subtract linear expressions and recover missing expressions.",
+  "pendingAfter": "Multiply and divide a linear expression by signed numbers including fractions.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-factor@1",
+    "unit": "unit:foundation-lower-secondary-algebra-sums@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-like@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-factor@1",
-    "concept": "concept:foundation-lower-secondary-algebra-factor@1",
-    "course": "course:foundation-lower-secondary-algebra-factor@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-factor@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-sums@1",
+    "concept": "concept:foundation-lower-secondary-algebra-sums@1",
+    "course": "course:foundation-lower-secondary-algebra-sums@1",
     "draftReceipts": [
-      "283ed1734a881b66565c3019403bf1b74ada4bdb747ab29935c3c619900c5b93"
+      "0b0eaecb7c0e9eee8a4c97680cff6d296ef0453caf8451f65bb7629487e791a3"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -13843,30 +13927,30 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
         "numeric": 2,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-factor.json",
-    "lesson": "math-lower-secondary-algebra-factor-lesson.json",
-    "guide": "math-lower-secondary-algebra-factor-guide.md",
-    "checkpoint": "authoring/algebra-factor-distribute.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-sums.json",
+    "lesson": "math-lower-secondary-algebra-sums-lesson.json",
+    "guide": "math-lower-secondary-algebra-sums-guide.md",
+    "checkpoint": "authoring/algebra-sums-signed.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 138,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "distributiveInputs": 40001,
+      "signedPairs": 78961,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13875,7 +13959,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared expanded and factored forms on 40,001 integers and checked sign, coprimality and scaling separately. Used exact integer results for the nested product after detecting signed zero. Verified the parity proof requires an integer input. Matched the leading English multiplier to the source expression in all three reordered lesson lines.",
+    "review": "Checked the sign on each term through inverse addition and verified 78,961 integer pairs using scaled integer forms. Compared signed moves with total distance and bounded the mistaken addition question to identities in x.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

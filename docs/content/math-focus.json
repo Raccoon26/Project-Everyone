@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equation-parameter@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-quantity@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Separate fixed parameters from the unknown and identify what changes at an exceptional coefficient.",
+  "nextObjective": "Model complementary counts and totals, then interpret units, bounds and divisibility.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14735,9 +14735,92 @@
         "recovery"
       ],
       "scopeNote": "Use defined fractions and nonzero scaling factors. Exact finite decimals need no rounding."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-parameter@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-fraction@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-parameter@1",
+      "concept": "concept:foundation-lower-secondary-equation-parameter@1",
+      "course": "course:foundation-lower-secondary-equation-parameter@1",
+      "draftReceipts": [
+        "f7df9ee718034f60ffbd2454a01266055260ad275e457f5f5202d9b662b9f19c"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-parameter.json",
+      "lesson": "math-lower-secondary-equation-parameter-lesson.json",
+      "guide": "math-lower-secondary-equation-parameter-guide.md",
+      "checkpoint": "authoring/equation-parameter-parameters.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "coefficientTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared coefficient flags and exact substitution across 8,001 rational inputs. Tested all discrete choices including the impossible target and constrained the packing records to whole minutes. A counterexample distinguishes the general formula from all distractors.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the three coefficient cases by substitution and by examining the zero coefficient before division. Checked symbolic alternatives with a concrete counterexample.",
+        "Compared both independent packing records, enumeration of all even results and a pair of distinct solutions."
+      ],
+      "practiceChecks": [
+        "Classify solutions of (k+1)x=0 before dividing.",
+        "Adjust the constant when the input in 5x+b=9 increases."
+      ],
+      "coverage": "Use a known solution to infer parameters, distinguish a constant from an unknown and examine exceptional values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Specify which variable is fixed, use real numbers for identities and whole minutes for packing."
     }
   ],
-  "activeReason": "Extend equations with known numerical coefficients to symbolic data and examine where division would fail.",
+  "activeReason": "After distinguishing the role of each symbol, identify what counts as a valid solution in context.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14917,21 +15000,22 @@
     "unit:foundation-lower-secondary-equation-both@1": "0df6eaf5ea4964292878ffdd3e1cdde1421573d11bcd7e060da4262647b721ae",
     "unit:foundation-lower-secondary-equation-group@1": "67fb615d0abdeed98b7b0d70543cfe271fff0f0fb79eefecb1c020ef0a9591f2",
     "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00",
-    "unit:foundation-lower-secondary-equation-parameter@1": "55211fcce036a54ba2cb1461695644c5e0c9f6a7debd4d1c861b0ade15a69d6c"
+    "unit:foundation-lower-secondary-equation-parameter@1": "55211fcce036a54ba2cb1461695644c5e0c9f6a7debd4d1c861b0ade15a69d6c",
+    "unit:foundation-lower-secondary-equation-quantity@1": "a697fca1365ea00dc1516b72d8042a343d741a9477b3abe8eece5c11736c239e"
   },
-  "pendingAfter": "Use an equation to relate prices, counts and units under whole-number constraints.",
+  "pendingAfter": "Translate measurements and geometric constraints into equations.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equation-parameter@1",
+    "unit": "unit:foundation-lower-secondary-equation-quantity@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-fraction@1",
-    "objective": "learning-objective:foundation-lower-secondary-equation-parameter@1",
-    "concept": "concept:foundation-lower-secondary-equation-parameter@1",
-    "course": "course:foundation-lower-secondary-equation-parameter@1",
+    "prerequisite": "concept:foundation-lower-secondary-equation-parameter@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-quantity@1",
+    "concept": "concept:foundation-lower-secondary-equation-quantity@1",
+    "course": "course:foundation-lower-secondary-equation-quantity@1",
     "draftReceipts": [
-      "f7df9ee718034f60ffbd2454a01266055260ad275e457f5f5202d9b662b9f19c"
+      "8336c3f19ca566cbcb37556cd6d9566f65f1a2f91ddbe43dd2299c6785d3a790"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -14939,14 +15023,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 5,
         "introductory": 2,
-        "standard": 4
+        "standard": 3
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
-        "numeric": 2,
+        "multiple": 1,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -14954,10 +15038,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equation-parameter.json",
-    "lesson": "math-lower-secondary-equation-parameter-lesson.json",
-    "guide": "math-lower-secondary-equation-parameter-guide.md",
-    "checkpoint": "authoring/equation-parameter-parameters.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-quantity.json",
+    "lesson": "math-lower-secondary-equation-quantity-lesson.json",
+    "guide": "math-lower-secondary-equation-quantity-guide.md",
+    "checkpoint": "authoring/equation-quantity-counts.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -14965,9 +15049,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "coefficientTests": 8001,
+      "countTests": 1801,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14976,7 +15060,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared coefficient flags and exact substitution across 8,001 rational inputs. Tested all discrete choices including the impossible target and constrained the packing records to whole minutes. A counterexample distinguishes the general formula from all distractors.",
+    "review": "Verified integral restrictions and price equations over 1,801 nonnegative integer candidates. Compared all eligible print orders and both endpoints of the ticket range. Checked volumes in mL and distinguished the member count from the badge count.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

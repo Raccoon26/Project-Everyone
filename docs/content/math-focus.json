@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-meaning@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-equivalence@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Recognize rational numbers as quotients of integers with nonzero denominators. Explain why integers and terminating decimals qualify.",
+  "nextObjective": "Move a negative sign correctly, justify equivalent fractions by common scaling and reduce to a positive denominator.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11153,9 +11153,92 @@
         "recovery"
       ],
       "scopeNote": "Exact integer quotients and undefined inputs. Nonintegral quotients lead into rational numbers."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-mixed@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-meaning@1",
+      "concept": "concept:foundation-lower-secondary-rational-meaning@1",
+      "course": "course:foundation-lower-secondary-rational-meaning@1",
+      "draftReceipts": [
+        "8d62847366e5928eb99d963568439ec0665d21ea70c90751cae410a1eebeeac5"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-meaning.json",
+      "lesson": "math-lower-secondary-rational-meaning-lesson.json",
+      "guide": "math-lower-secondary-rational-meaning-guide.md",
+      "checkpoint": "authoring/rational-meaning-quotients.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 138,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "consecutivePairs": 4096,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all twelve candidate numerator and denominator pairs and verified the count by quarters. Tested 4,096 consecutive pairs, a zero divisor in the product and the shared-clay counterexample. Matched decimal place and direction of each ratio.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Counted the six distinct values by rewriting all valid pairs over four. Rechecked consecutive numerators on 4,096 inputs and proved the exclusion using multiples.",
+        "A denominator of zero invalidates an expression even with a zero numerator. Checked a signed reading in hundredths, an exact paper share and nonuniform clay masses."
+      ],
+      "practiceChecks": [
+        "Distinguish zero divided by a nonzero integer from the reverse order.",
+        "Check a nonintegral quotient by multiplication."
+      ],
+      "coverage": "Integer ratios with nonzero denominators, integer inclusion, place value, exact shares, counterexamples and the distinction between a value and its representations.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Terminating decimals. Classification of recurring decimals and irrational numbers will follow."
     }
   ],
-  "activeReason": "Extend exact division beyond integer answers, reusing equal shares, decimal place value and signed integer operations.",
+  "activeReason": "After defining the number, identify its different written forms before placing it on the number line.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11292,21 +11375,22 @@
     "unit:foundation-lower-secondary-integer-division@1": "6d75203f27138b8ba6881343b55f2d93cc9639f7e9f5388f28a26cc90d80ef3d",
     "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd",
     "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816",
-    "unit:foundation-lower-secondary-rational-meaning@1": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2"
+    "unit:foundation-lower-secondary-rational-meaning@1": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2",
+    "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860"
   },
-  "pendingAfter": "Normalize signs and reduce equivalent fractions.",
+  "pendingAfter": "Locate rational numbers on number lines with different subdivisions and orientations.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-meaning@1",
+    "unit": "unit:foundation-lower-secondary-rational-equivalence@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-mixed@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-meaning@1",
-    "concept": "concept:foundation-lower-secondary-rational-meaning@1",
-    "course": "course:foundation-lower-secondary-rational-meaning@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-meaning@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-equivalence@1",
+    "concept": "concept:foundation-lower-secondary-rational-equivalence@1",
+    "course": "course:foundation-lower-secondary-rational-equivalence@1",
     "draftReceipts": [
-      "8d62847366e5928eb99d963568439ec0665d21ea70c90751cae410a1eebeeac5"
+      "4247a18b13f06c16da4d1f9744616a5223a452dbceaff18dfd27c418c4d05312"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -11319,8 +11403,8 @@
         "standard": 4
       },
       "type": {
-        "choice": 2,
-        "multiple": 2,
+        "choice": 3,
+        "multiple": 1,
         "numeric": 2,
         "proof": 4
       }
@@ -11329,10 +11413,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-meaning.json",
-    "lesson": "math-lower-secondary-rational-meaning-lesson.json",
-    "guide": "math-lower-secondary-rational-meaning-guide.md",
-    "checkpoint": "authoring/rational-meaning-quotients.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-equivalence.json",
+    "lesson": "math-lower-secondary-rational-equivalence-lesson.json",
+    "guide": "math-lower-secondary-rational-equivalence-guide.md",
+    "checkpoint": "authoring/rational-equivalence-normalize.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -11340,9 +11424,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 138,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "consecutivePairs": 4096,
+      "normalizations": 20880,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11351,7 +11435,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked all twelve candidate numerator and denominator pairs and verified the count by quarters. Tested 4,096 consecutive pairs, a zero divisor in the product and the shared-clay counterexample. Matched decimal place and direction of each ratio.",
+    "review": "Confirmed 20,880 normalizations by integer cross products and positive gcd. Qualified the single-sign rule for zero in all three languages. Exhausted the bounded numerator and denominator pairs, rejected digit cancellation and checked the hidden common denominator.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

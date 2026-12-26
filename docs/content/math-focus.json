@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-order@1",
+  "activeUnit": "unit:foundation-lower-secondary-absolute-value@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Order integers, justify the direction of inequality signs and interpret endpoint conditions.",
+  "nextObjective": "Read absolute value as distance, find opposite points and distinguish numerical order from order of distances.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10490,9 +10490,92 @@
         "recovery"
       ],
       "scopeNote": "Numbers between labeled ticks have positions even when no ticks are drawn for them."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-order@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-line@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-order@1",
+      "concept": "concept:foundation-lower-secondary-integer-order@1",
+      "course": "course:foundation-lower-secondary-integer-order@1",
+      "draftReceipts": [
+        "6d5a2950699078ff676f0b55b44cab6ba0591778e07c6d5cad16dbcf3ea3e828"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-order.json",
+      "lesson": "math-lower-secondary-integer-order-lesson.json",
+      "guide": "math-lower-secondary-integer-order-guide.md",
+      "checkpoint": "authoring/integer-order-bounds.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distinctPairChecks": 132,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared negatives and endpoint choices, all four nonzero counterexamples, tied ranks, eligible samples and hidden digits. Tested both possible orders in a 132-case check of distinct pairs for the given lower bound.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the four nonzero counterexamples and ranks including ties, strict versus inclusive endpoints, a missing digit and sign order.",
+        "Tested 132 arrangements of distinct integers with a common lower bound in addition to the general counterargument."
+      ],
+      "practiceChecks": [
+        "List the integers between a closed lower and an open upper endpoint.",
+        "Reverse an inequality without changing its meaning."
+      ],
+      "coverage": "Integer order, comparison symbols, sorted positions, ties, overlapping constraints, counterexamples and insufficient information.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "No operations with negative numbers or symbolic inequality solving required."
     }
   ],
-  "activeReason": "A calibrated line now supports rigorous comparisons between two negatives, zero and positive values.",
+  "activeReason": "Comparing negatives is a basis for explaining why the farther negative number can have the greater absolute value.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10621,21 +10704,22 @@
     "unit:foundation-primary-math-journey@1": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29",
     "unit:foundation-lower-secondary-signed-meaning@1": "1d96a1c87ea3560fb8c18760f79b66163d579a887e84d5e5b5252d8bd4f14ca7",
     "unit:foundation-lower-secondary-integer-line@1": "537b6d5ec47c57f67574270e52ba1646bfcfc9c8349d9c20c8979ab5c13ed66f",
-    "unit:foundation-lower-secondary-integer-order@1": "b4b4f9f00d24e626b16d3d232c6dfa3ed9a284cd1c573e8c6d896650dfed48be"
+    "unit:foundation-lower-secondary-integer-order@1": "b4b4f9f00d24e626b16d3d232c6dfa3ed9a284cd1c573e8c6d896650dfed48be",
+    "unit:foundation-lower-secondary-absolute-value@1": "7a67698282b188f647f17f49350f74deafc55544ae11f8fca523166597d12683"
   },
-  "pendingAfter": "Compare an integer with its distance from zero and justify the two possible signs.",
+  "pendingAfter": "Introduce addition of integers by movement and cancellation.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-order@1",
+    "unit": "unit:foundation-lower-secondary-absolute-value@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-line@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-order@1",
-    "concept": "concept:foundation-lower-secondary-integer-order@1",
-    "course": "course:foundation-lower-secondary-integer-order@1",
+    "prerequisite": "concept:foundation-lower-secondary-integer-order@1",
+    "objective": "learning-objective:foundation-lower-secondary-absolute-value@1",
+    "concept": "concept:foundation-lower-secondary-absolute-value@1",
+    "course": "course:foundation-lower-secondary-absolute-value@1",
     "draftReceipts": [
-      "6d5a2950699078ff676f0b55b44cab6ba0591778e07c6d5cad16dbcf3ea3e828"
+      "622d5b60e42922f192c3bd37bb8a014f613d599e16a1196d9e26ba9b415927b6"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -10658,10 +10742,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-order.json",
-    "lesson": "math-lower-secondary-integer-order-lesson.json",
-    "guide": "math-lower-secondary-integer-order-guide.md",
-    "checkpoint": "authoring/integer-order-bounds.txt",
+    "sourcePacket": "foundation-lower-secondary-absolute-value.json",
+    "lesson": "math-lower-secondary-absolute-value-lesson.json",
+    "guide": "math-lower-secondary-absolute-value-guide.md",
+    "checkpoint": "authoring/absolute-value-distances.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -10671,7 +10755,7 @@
       "localeViews": 90,
       "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "distinctPairChecks": 132,
+      "distanceTests": 301,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10680,7 +10764,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared negatives and endpoint choices, all four nonzero counterexamples, tied ranks, eligible samples and hidden digits. Tested both possible orders in a 132-case check of distinct pairs for the given lower bound.",
+    "review": "Compared order reversals, opposite pairs and zero, sign placement, distance bands, both paths to the fountain and all travel legs. Cross-checked 301 signed values alongside a general argument for repeated absolute value.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

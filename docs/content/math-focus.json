@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-inequality-compound@1",
+  "activeUnit": "unit:foundation-lower-secondary-inequality-models@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Combine simultaneous and alternative restrictions, count integer solutions, and interpret boundary inclusion.",
+  "nextObjective": "Determine feasible limits from costs, units, timing and integer constraints.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17054,9 +17054,92 @@
         "recovery"
       ],
       "scopeNote": "Solving for ranges and verifying restrictions."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-inequality-compound@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-inequality-linear@1",
+      "objective": "learning-objective:foundation-lower-secondary-inequality-compound@1",
+      "concept": "concept:foundation-lower-secondary-inequality-compound@1",
+      "course": "course:foundation-lower-secondary-inequality-compound@1",
+      "draftReceipts": [
+        "f4a3f275f9509cdb228e55cc75c26cf81675235adb8b3f2c62c41f3470597f27"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-inequality-compound.json",
+      "lesson": "math-lower-secondary-inequality-compound-lesson.json",
+      "guide": "math-lower-secondary-inequality-compound-guide.md",
+      "checkpoint": "authoring/inequality-compound-intervals.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rangeChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked intersection, union, exclusive alternatives and complements. Enumerated the feasible start times and integer spans, tested both endpoints and verified parameter recovery across 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested intersection, inclusive alternatives, exclusive alternatives and complements. Verified both endpoints for the reverse interval condition.",
+        "Enumerated start times accounting for duration and increments and tested incompatible paper widths in the uncovered gap."
+      ],
+      "practiceChecks": [
+        "Check whether two adjoining intervals share a solution.",
+        "Explain why a single included endpoint can keep a union connected."
+      ],
+      "coverage": "Compound inequalities, endpoints, alternatives and integer counts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Combining multiple conditions without counting a shared solution twice."
     }
   ],
-  "activeReason": "A single comparison may not cover an application. Combine solved ranges while preserving endpoints and avoiding duplicate values.",
+  "activeReason": "Multiple restrictions can now be combined to optimize actual quantities, with attention to strict bounds and nonuniform prices.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -17264,9 +17347,10 @@
     "unit:foundation-lower-secondary-inequality-meaning@1": "41d1947db8d7396a9e3e27a0aee846dd50a1abf1a2c923905854003481311f07",
     "unit:foundation-lower-secondary-inequality-properties@1": "2214a78a5d4b0bc768033f319ff11329bffcf69f64b0bea043b96590038e8f44",
     "unit:foundation-lower-secondary-inequality-linear@1": "750c36e7af99710b067f4d1166724b38a00eef1eff4f4fb16e866ceaec55894a",
-    "unit:foundation-lower-secondary-inequality-compound@1": "9bc27077db6e71d67c7c02e107c32786763538057486d37ecc3e204eb7f3901e"
+    "unit:foundation-lower-secondary-inequality-compound@1": "9bc27077db6e71d67c7c02e107c32786763538057486d37ecc3e204eb7f3901e",
+    "unit:foundation-lower-secondary-inequality-models@1": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f"
   },
-  "pendingAfter": "Model costs, time and discrete resource constraints.",
+  "pendingAfter": "Connect inputs and outputs and determine when a rule defines a function.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -17321,17 +17405,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-inequality-compound@1",
+    "unit": "unit:foundation-lower-secondary-inequality-models@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-inequality-linear@1",
-    "objective": "learning-objective:foundation-lower-secondary-inequality-compound@1",
-    "concept": "concept:foundation-lower-secondary-inequality-compound@1",
-    "course": "course:foundation-lower-secondary-inequality-compound@1",
+    "prerequisite": "concept:foundation-lower-secondary-inequality-compound@1",
+    "objective": "learning-objective:foundation-lower-secondary-inequality-models@1",
+    "concept": "concept:foundation-lower-secondary-inequality-models@1",
+    "course": "course:foundation-lower-secondary-inequality-models@1",
     "draftReceipts": [
-      "f4a3f275f9509cdb228e55cc75c26cf81675235adb8b3f2c62c41f3470597f27"
+      "fdb17c5ad2bdb3549ed7d3361ea154fe2619fe24470047f00f2ddce8cad0c34c"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -17339,14 +17423,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 5
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -17354,10 +17438,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-inequality-compound.json",
-    "lesson": "math-lower-secondary-inequality-compound-lesson.json",
-    "guide": "math-lower-secondary-inequality-compound-guide.md",
-    "checkpoint": "authoring/inequality-compound-intervals.txt",
+    "sourcePacket": "foundation-lower-secondary-inequality-models.json",
+    "lesson": "math-lower-secondary-inequality-models-lesson.json",
+    "guide": "math-lower-secondary-inequality-models-guide.md",
+    "checkpoint": "authoring/inequality-models-resource.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -17365,9 +17449,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rangeChecks": 8001,
+      "resourceChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17376,7 +17460,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked intersection, union, exclusive alternatives and complements. Enumerated the feasible start times and integer spans, tested both endpoints and verified parameter recovery across 8,001 inputs.",
+    "review": "Checked all proposed ticket quantities including the price break, enumerated group sizes, card allocation and room limits and verified exact out-and-back time. Tested unit conversions and bounds over 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

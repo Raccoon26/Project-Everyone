@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equation-synthesis@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-context@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Review linear equations through error diagnosis, feasible domains, inverse models, uniqueness and changing totals.",
+  "nextObjective": "Choose unknowns with a time reference and units, model two constraints and check whether the pair makes sense.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15067,9 +15067,423 @@
         "recovery"
       ],
       "scopeNote": "Use the average speed for each given interval. Treat stops and reversals explicitly and never extrapolate past the end of a known record."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-synthesis@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-motion@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-synthesis@1",
+      "concept": "concept:foundation-lower-secondary-equation-synthesis@1",
+      "course": "course:foundation-lower-secondary-equation-synthesis@1",
+      "draftReceipts": [
+        "08a5090f007a2de34c558d67018f6de225c7cd6740d57b4f5ba3159ea652e3be"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-synthesis.json",
+      "lesson": "math-lower-secondary-equation-synthesis-lesson.json",
+      "guide": "math-lower-secondary-equation-synthesis-guide.md",
+      "checkpoint": "authoring/equation-synthesis-capstone.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "synthesisTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared each line with the preceding equation on 8,001 tenths-grid inputs and checked unique roots by coefficients. Enumerated two-digit numbers, timed both rehearsal breaks in seconds and identified the first and last billable minutes. Embedded each disputed equation in the corresponding option.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified line-by-line equivalence and all 90 two-digit candidates. Distinguished an example from a proof of uniqueness.",
+        "Recomputed the rehearsal length in seconds, locker intervals at each endpoint, and the change in the total after adding books."
+      ],
+      "practiceChecks": [
+        "Translate three linked daily counts into one equation for the total, then recover the requested day rather than stopping at the reference day.",
+        "Replace the total with an independent difference between two days, solve the new equation and compare the reconstructed total with the original log."
+      ],
+      "coverage": "Model with a single unknown, check context, justify uniqueness and detect changes to the original conditions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "These are linear models. The unknown may be a count, time or measurement, and each context restricts its possible values."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-pairs@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-synthesis@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-pairs@1",
+      "concept": "concept:foundation-lower-secondary-systems-pairs@1",
+      "course": "course:foundation-lower-secondary-systems-pairs@1",
+      "draftReceipts": [
+        "1afe6f3b3c2d22d4adc91fc499e5fc9fe2d3a2ca4df21ef6617c42a84b6b49c0"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-pairs.json",
+      "lesson": "math-lower-secondary-systems-pairs-lesson.json",
+      "guide": "math-lower-secondary-systems-pairs-guide.md",
+      "checkpoint": "authoring/systems-pairs-ordered.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "solutionTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 100 digit strings, all admissible pairs for the constrained sum and 8,001 exact solutions for the displacement choices. Rechecked the same pair against both equations and validated midpoint closure algebraically.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Substituted common pairs into both equations. Tested all 100 exhibit codes as strings and all admissible whole-number pairs.",
+        "Verified the midpoint argument with exact coefficients and checked displacements on 8,001 solutions of a fixed equation."
+      ],
+      "practiceChecks": [
+        "Verify a common solution with a negative first component.",
+        "Reverse both signs and check which of the two equalities survives."
+      ],
+      "coverage": "Identify a linear equation, preserve the order of unknowns and check a common solution against both original conditions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Allow real values unless the setting requires counts. Keep any initial zero in a two-digit code."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-substitution@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-pairs@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-substitution@1",
+      "concept": "concept:foundation-lower-secondary-systems-substitution@1",
+      "course": "course:foundation-lower-secondary-systems-substitution@1",
+      "draftReceipts": [
+        "07808a0b5b2ca37744cf7bdbce56afdca46bec9cda0fcf6579026601d5c0d5b9"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-substitution.json",
+      "lesson": "math-lower-secondary-systems-substitution-lesson.json",
+      "guide": "math-lower-secondary-systems-substitution-guide.md",
+      "checkpoint": "authoring/systems-substitution-substitute.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "substitutionTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked two substitution routes and 8,001 exact inputs, preserved a full expression as a replacement and verified the known sum recovers the missing constant. Confirmed the card solution is integral and that reusing the same condition is insufficient.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Substitute complete grouped expressions, recover the missing constant, and check both original conditions.",
+        "Verified a discrete card count, two routes to a signed solution and the limits of using the same equation twice."
+      ],
+      "practiceChecks": [
+        "Isolate y and substitute a decreasing expression to recover a negative x.",
+        "Isolate x instead and verify the same pair in the original equations."
+      ],
+      "coverage": "Grouped replacement, comparison, missing data, domain and solution checks.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Substitution in two linear equations. Elimination and solution counts follow."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-elimination@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-substitution@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-elimination@1",
+      "concept": "concept:foundation-lower-secondary-systems-elimination@1",
+      "course": "course:foundation-lower-secondary-systems-elimination@1",
+      "draftReceipts": [
+        "afe41440d9c7a57d690328d0010df90cadbebcb511965b8743ff2e32e6287d04"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-elimination.json",
+      "lesson": "math-lower-secondary-systems-elimination-lesson.json",
+      "guide": "math-lower-secondary-systems-elimination-guide.md",
+      "checkpoint": "authoring/systems-elimination-combine.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "combinationChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared signed combinations term by term, including the right sides and four candidate missing equations. Tested loss of a condition and a changing total over 8,001 exact inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Eliminate with signed multiples and verify both original constraints. Checked the receipt totals and a missing equation.",
+        "Recovered the change in one variable under a revised total. Demonstrated why keeping two multiples of the same consequence loses information."
+      ],
+      "practiceChecks": [
+        "Eliminate x with a single doubling and keep the sign of a subtracted negative term.",
+        "Eliminate y using two multipliers and verify that the same pair results."
+      ],
+      "coverage": "Subtraction with signs, scaling, linear combinations and preserving equivalence.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Elimination with two unknowns and recognition of redundant consequences."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-cases@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-elimination@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-cases@1",
+      "concept": "concept:foundation-lower-secondary-systems-cases@1",
+      "course": "course:foundation-lower-secondary-systems-cases@1",
+      "draftReceipts": [
+        "b930edebeda20cf22de598470a094e42f17fc3164c6a0c2cae76b7e5c2ee8672"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-cases.json",
+      "lesson": "math-lower-secondary-systems-cases-lesson.json",
+      "guide": "math-lower-secondary-systems-cases-guide.md",
+      "checkpoint": "authoring/systems-cases-classify.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "classificationChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified all 16 coefficient settings, including zero coefficients, and checked 8,001 parameter inputs. Confirmed that two equations can be consistent in pairs yet fail jointly with a third. English 'zero' corresponds to the numeral 0 in both other lesson introductions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked every one of 16 coefficient settings independently, including zero coefficients and the exceptional parameter.",
+        "Distinguished the original constraint after an identity from all pairs. Compared integer and continuous restrictions and pairwise versus joint consistency."
+      ],
+      "practiceChecks": [
+        "Express every solution of two equivalent equations by choosing one value freely.",
+        "Use a contradiction to rule out every pair when only one constant changes."
+      ],
+      "coverage": "Solution counts over the reals, parameter exceptions and contextual feasibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Linear constraints in two unknowns, including one-variable conditions. No reliance on plotting."
     }
   ],
-  "activeReason": "Bring together symbolic reasoning and context checks before introducing simultaneous equations.",
+  "activeReason": "A unique algebraic solution can still violate restrictions on counts, dimensions or inventory.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15253,67 +15667,14 @@
     "unit:foundation-lower-secondary-equation-quantity@1": "a697fca1365ea00dc1516b72d8042a343d741a9477b3abe8eece5c11736c239e",
     "unit:foundation-lower-secondary-equation-geometry@1": "933145fb4728304cbaa45ac4cb3b0ea5ecc162d31082b8d3529f7ce6ee98a989",
     "unit:foundation-lower-secondary-equation-motion@1": "a4817b8ec78ff0fdbb68583c42288fd1a55aa45b88c47a0245d0a60b3880995f",
-    "unit:foundation-lower-secondary-equation-synthesis@1": "880358103140dc466b2f96201e5d10df967889ed8fefaacb2405ea73f711b28c"
+    "unit:foundation-lower-secondary-equation-synthesis@1": "880358103140dc466b2f96201e5d10df967889ed8fefaacb2405ea73f711b28c",
+    "unit:foundation-lower-secondary-systems-pairs@1": "22c24c5cc466a99e8d7b231da745964fde6036094115f9bc4bf5fbf36b80f0af",
+    "unit:foundation-lower-secondary-systems-substitution@1": "6d4cf3135a10180b7c3f5b086c09f1e62729f87359e242c3c1320d728860e03e",
+    "unit:foundation-lower-secondary-systems-elimination@1": "267b4ee366d5a92c24b6b3cb99d87b3ce4d0d0ad2c3b1387b23545302e8fbb40",
+    "unit:foundation-lower-secondary-systems-cases@1": "2ada7bfd7bf712f96935ebbb0b26d148a1349c5c7d5897054471084a6aa16366",
+    "unit:foundation-lower-secondary-systems-context@1": "395d5724e684f08abd03acb3001b1fc1afec963935da9ed1f7d636a657560e78"
   },
-  "pendingAfter": "Identify ordered pairs satisfying both equations in two unknowns.",
-  "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equation-synthesis@1",
-    "state": "IN_PROGRESS",
-    "level": 3,
-    "discipline": "discipline:01",
-    "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-motion@1",
-    "objective": "learning-objective:foundation-lower-secondary-equation-synthesis@1",
-    "concept": "concept:foundation-lower-secondary-equation-synthesis@1",
-    "course": "course:foundation-lower-secondary-equation-synthesis@1",
-    "draftReceipts": [
-      "08a5090f007a2de34c558d67018f6de225c7cd6740d57b4f5ba3159ea652e3be"
-    ],
-    "recordsAdded": 158,
-    "newDrafts": 10,
-    "existingCompletions": 0,
-    "locales": ["ko", "ja", "en"],
-    "distribution": {
-      "difficulty": {
-        "advanced": 5,
-        "standard": 5
-      },
-      "type": {
-        "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
-        "proof": 3
-      }
-    },
-    "lessonKoreanOriginals": 7,
-    "lessonTranslations": 12,
-    "workedExamples": 1,
-    "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equation-synthesis.json",
-    "lesson": "math-lower-secondary-equation-synthesis-lesson.json",
-    "guide": "math-lower-secondary-equation-synthesis-guide.md",
-    "checkpoint": "authoring/equation-synthesis-capstone.txt",
-    "evidence": {
-      "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
-      "engines": ["Chromium", "Firefox", "WebKit"],
-      "distinctRendered": 10,
-      "localeViews": 90,
-      "responseChecks": 108,
-      "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "synthesisTests": 8001,
-      "automatedProofCredit": false,
-      "unitCatalogAdmitted": false,
-      "rightsCleared": false,
-      "independentSubjectReview": false,
-      "independentLanguageReview": false,
-      "publicRecords": 0,
-      "recheckAdded": 0
-    },
-    "review": "Compared each line with the preceding equation on 8,001 tenths-grid inputs and checked unique roots by coefficients. Enumerated two-digit numbers, timed both rehearsal breaks in seconds and identified the first and last billable minutes. Embedded each disputed equation in the corresponding option.",
-    "pending": "External subject, language, rights and publication decisions."
-  },
+  "pendingAfter": "Build systems from lengths, angles and rearranged shapes.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15366,5 +15727,64 @@
       "approved": 0,
       "published": 0
     }
-  ]
+  ],
+  "activeDraft": {
+    "unit": "unit:foundation-lower-secondary-systems-context@1",
+    "state": "IN_PROGRESS",
+    "level": 3,
+    "discipline": "discipline:01",
+    "scope": "international",
+    "prerequisite": "concept:foundation-lower-secondary-systems-cases@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-context@1",
+    "concept": "concept:foundation-lower-secondary-systems-context@1",
+    "course": "course:foundation-lower-secondary-systems-context@1",
+    "draftReceipts": [
+      "6dd46225db9d1d050c18bd2c37ba011abc8353666f550092398fa7f6c3d7dad4"
+    ],
+    "recordsAdded": 158,
+    "newDrafts": 10,
+    "existingCompletions": 0,
+    "locales": ["ko", "ja", "en"],
+    "distribution": {
+      "difficulty": {
+        "advanced": 5,
+        "introductory": 1,
+        "standard": 4
+      },
+      "type": {
+        "choice": 2,
+        "multiple": 2,
+        "numeric": 3,
+        "proof": 3
+      }
+    },
+    "lessonKoreanOriginals": 7,
+    "lessonTranslations": 12,
+    "workedExamples": 1,
+    "supplementaryWorkedExamples": 2,
+    "sourcePacket": "foundation-lower-secondary-systems-context.json",
+    "lesson": "math-lower-secondary-systems-context-lesson.json",
+    "guide": "math-lower-secondary-systems-context-guide.md",
+    "checkpoint": "authoring/systems-context-rosters.txt",
+    "evidence": {
+      "independentRecount": 10,
+      "manualItems": 3,
+      "objectiveItems": 7,
+      "engines": ["Chromium", "Firefox", "WebKit"],
+      "distinctRendered": 10,
+      "localeViews": 90,
+      "responseChecks": 141,
+      "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+      "applicationChecks": 8001,
+      "automatedProofCredit": false,
+      "unitCatalogAdmitted": false,
+      "rightsCleared": false,
+      "independentSubjectReview": false,
+      "independentLanguageReview": false,
+      "publicRecords": 0,
+      "recheckAdded": 0
+    },
+    "review": "Checked 8,001 exact grid inputs plus whole-number splits and units. Explicitly allowed single-type inventories for the minimum. Added the same multiplication and replacement in all three club explanations after the feedback guard rejected the partial edit. Tested both orientations against the usable opening.",
+    "pending": "External subject, language, rights and publication decisions."
+  }
 }

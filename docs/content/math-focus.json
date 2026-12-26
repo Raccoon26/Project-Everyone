@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-meeting@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-real@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Find intersections and distinguish tangency from a single visible point.",
+  "nextObjective": "Model changing areas and distances and verify which solutions make sense.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18631,9 +18631,92 @@
         "recovery"
       ],
       "scopeNote": "Substitute, eliminate and test whether independent measurements determine a unique rule."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-meeting@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-points@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-meeting@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-meeting@1",
+      "course": "course:foundation-lower-secondary-quadratic-meeting@1",
+      "draftReceipts": [
+        "dec97f349c7e9491f73566b38a68673d0b816e9ea302e86631a0a05dc2381b56"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 3,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-meeting.json",
+      "lesson": "math-lower-secondary-quadratic-meeting-lesson.json",
+      "guide": "math-lower-secondary-quadratic-meeting-guide.md",
+      "checkpoint": "authoring/quadratic-meeting-chords.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 183,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "tangentChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared height differences, domains and tangent cases over 8,001 inputs. Replaced a redundant cancellation draft with an analysis of the sloping chord and its midpoint, and checked the reference grid.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested the sign of a height difference, a gap with no intersection, and the difference between a tangent and a restricted intersection.",
+        "Checked a sloping chord and its midpoint to avoid duplicating the earlier cancellation exercise, and compared both tangent slopes from an external point."
+      ],
+      "practiceChecks": [
+        "Use a factored difference to identify two intersections.",
+        "Find a tangent by checking where the height difference vanishes."
+      ],
+      "coverage": "Intersections, vertical gaps, chords and tangents.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use zeros, signs and domains to justify the number of common points."
     }
   ],
-  "activeReason": "Use the sign and zeros of a height difference to interpret intersections and nonintersections.",
+  "activeReason": "Use a quadratic only over its physical interval, check the units and test whether the squared term cancels.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18860,9 +18943,10 @@
     "unit:foundation-lower-secondary-quadratic-features@1": "bdc8e99d111c5dc07e11be4331e3420e89dc2ba5ea407305d43dee9cc920a6d1",
     "unit:foundation-lower-secondary-quadratic-range@1": "1cb32fb36c16f25ffbebdcff16e994aa94f91c45e32822f08f3b8d5cba489281",
     "unit:foundation-lower-secondary-quadratic-points@1": "b4ea2d7a991c7294eb267feb1992fd501116cf9ac9fa1631e1c203c3cffba511",
-    "unit:foundation-lower-secondary-quadratic-meeting@1": "d9a39e5bf1c41a3ca3471a55bfc34ebf71b85deda483ddee76a7380b330cda72"
+    "unit:foundation-lower-secondary-quadratic-meeting@1": "d9a39e5bf1c41a3ca3471a55bfc34ebf71b85deda483ddee76a7380b330cda72",
+    "unit:foundation-lower-secondary-quadratic-real@1": "9bb5273b6e6066997efb7f132c0d25ab1a57f77efdc5c27c9f1eeacf820bee50"
   },
-  "pendingAfter": "practical quadratic models",
+  "pendingAfter": "comparison of linear, inverse and quadratic relationships",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18917,17 +19001,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-meeting@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-real@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-points@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-meeting@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-meeting@1",
-    "course": "course:foundation-lower-secondary-quadratic-meeting@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-meeting@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-real@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-real@1",
+    "course": "course:foundation-lower-secondary-quadratic-real@1",
     "draftReceipts": [
-      "dec97f349c7e9491f73566b38a68673d0b816e9ea302e86631a0a05dc2381b56"
+      "90c94f8648e1476311de190e4cfb5694fd3d8eb556ed88a7718c98d4d861aeb9"
     ],
     "recordsAdded": 155,
     "newDrafts": 10,
@@ -18935,13 +19019,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 3
+        "standard": 4
       },
       "type": {
-        "choice": 2,
-        "multiple": 3,
+        "choice": 3,
+        "multiple": 2,
         "numeric": 3,
         "proof": 2
       }
@@ -18950,10 +19034,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-meeting.json",
-    "lesson": "math-lower-secondary-quadratic-meeting-lesson.json",
-    "guide": "math-lower-secondary-quadratic-meeting-guide.md",
-    "checkpoint": "authoring/quadratic-meeting-chords.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-real.json",
+    "lesson": "math-lower-secondary-quadratic-real-lesson.json",
+    "guide": "math-lower-secondary-quadratic-real-guide.md",
+    "checkpoint": "authoring/quadratic-real-dimensions.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 2,
@@ -18961,9 +19045,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 183,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "tangentChecks": 8001,
+      "domainChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18972,7 +19056,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared height differences, domains and tangent cases over 8,001 inputs. Replaced a redundant cancellation draft with an analysis of the sloping chord and its midpoint, and checked the reference grid.",
+    "review": "Checked domain boundaries, elapsed time and discrete prices. Aligned the explicit distance unit in the English cart model before intake. Recalculated the visible area over 8,001 inputs and tested the grid against the distance travelled.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

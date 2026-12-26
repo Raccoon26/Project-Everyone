@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equation-fraction@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-parameter@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Eliminate denominators and decimals exactly, preserve assumptions and distinguish equation scaling from rounding.",
+  "nextObjective": "Separate fixed parameters from the unknown and identify what changes at an exceptional coefficient.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14652,9 +14652,92 @@
         "recovery"
       ],
       "scopeNote": "Accept any reversible algebraic strategy. A numeric result alone does not verify a requested strategy."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-fraction@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-group@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-fraction@1",
+      "concept": "concept:foundation-lower-secondary-equation-fraction@1",
+      "course": "course:foundation-lower-secondary-equation-fraction@1",
+      "draftReceipts": [
+        "a21409f311cb50fb2bb6872515826a2c5b80edddc515b84d46c075b2c7e4849b"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-fraction.json",
+      "lesson": "math-lower-secondary-equation-fraction-lesson.json",
+      "guide": "math-lower-secondary-equation-fraction-guide.md",
+      "checkpoint": "authoring/equation-fraction-exact.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rationalInputs": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Used integer numerator and denominator checks on 8,001 rational inputs and tested the distinction between 1/3 and its approximation. Kept the speed units explicit, counted only cut pieces and distinguished integral coefficients from integral solutions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified each admissible denominator multiplier, both signs, the whole numerator, decimal rounding and units. Checked exact integer products on 8,001 rational inputs.",
+        "Distinguished the speed of each traveler from the length, and the number of pieces from a measurement."
+      ],
+      "practiceChecks": [
+        "Write the finite decimals as eighths to find a smaller multiplier than a power of ten and verify the solution.",
+        "Clear two denominators while preserving the entire subtracted numerator, then check the sign in the original equation."
+      ],
+      "coverage": "Clear rational and decimal coefficients by scaling, preserve the entire numerator and check exactness and units.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use defined fractions and nonzero scaling factors. Exact finite decimals need no rounding."
     }
   ],
-  "activeReason": "Apply the distributive property to all terms when clearing fractions. Retain units and fractional solutions.",
+  "activeReason": "Extend equations with known numerical coefficients to symbolic data and examine where division would fail.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14833,21 +14916,22 @@
     "unit:foundation-lower-secondary-equation-steps@1": "b4907a2d764ce18dd6c9418e58140a2fba2f0efcf5bdb64df1f317aad7a349f4",
     "unit:foundation-lower-secondary-equation-both@1": "0df6eaf5ea4964292878ffdd3e1cdde1421573d11bcd7e060da4262647b721ae",
     "unit:foundation-lower-secondary-equation-group@1": "67fb615d0abdeed98b7b0d70543cfe271fff0f0fb79eefecb1c020ef0a9591f2",
-    "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00"
+    "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00",
+    "unit:foundation-lower-secondary-equation-parameter@1": "55211fcce036a54ba2cb1461695644c5e0c9f6a7debd4d1c861b0ade15a69d6c"
   },
-  "pendingAfter": "Study a parameter as a fixed value, infer its value from a given solution and check special cases.",
+  "pendingAfter": "Use an equation to relate prices, counts and units under whole-number constraints.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equation-fraction@1",
+    "unit": "unit:foundation-lower-secondary-equation-parameter@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-group@1",
-    "objective": "learning-objective:foundation-lower-secondary-equation-fraction@1",
-    "concept": "concept:foundation-lower-secondary-equation-fraction@1",
-    "course": "course:foundation-lower-secondary-equation-fraction@1",
+    "prerequisite": "concept:foundation-lower-secondary-equation-fraction@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-parameter@1",
+    "concept": "concept:foundation-lower-secondary-equation-parameter@1",
+    "course": "course:foundation-lower-secondary-equation-parameter@1",
     "draftReceipts": [
-      "a21409f311cb50fb2bb6872515826a2c5b80edddc515b84d46c075b2c7e4849b"
+      "f7df9ee718034f60ffbd2454a01266055260ad275e457f5f5202d9b662b9f19c"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -14856,8 +14940,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 1,
-        "standard": 5
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
         "choice": 3,
@@ -14870,10 +14954,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equation-fraction.json",
-    "lesson": "math-lower-secondary-equation-fraction-lesson.json",
-    "guide": "math-lower-secondary-equation-fraction-guide.md",
-    "checkpoint": "authoring/equation-fraction-exact.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-parameter.json",
+    "lesson": "math-lower-secondary-equation-parameter-lesson.json",
+    "guide": "math-lower-secondary-equation-parameter-guide.md",
+    "checkpoint": "authoring/equation-parameter-parameters.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -14883,7 +14967,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rationalInputs": 8001,
+      "coefficientTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14892,7 +14976,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Used integer numerator and denominator checks on 8,001 rational inputs and tested the distinction between 1/3 and its approximation. Kept the speed units explicit, counted only cut pieces and distinguished integral coefficients from integral solutions.",
+    "review": "Compared coefficient flags and exact substitution across 8,001 rational inputs. Tested all discrete choices including the impossible target and constrained the packing records to whole minutes. A counterexample distinguishes the general formula from all distractors.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

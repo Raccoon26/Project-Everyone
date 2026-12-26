@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-zero@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-roots@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Put an equation in standard form, identify the degree and use the zero product property without dropping solutions.",
+  "nextObjective": "Isolate the squared expression before taking square roots and verify both signs and constraints.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16226,9 +16226,92 @@
         "recovery"
       ],
       "scopeNote": "Factoring over integers. Root finding is a separate objective."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-zero@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-factor-trinomials@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-zero@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-zero@1",
+      "course": "course:foundation-lower-secondary-quadratic-zero@1",
+      "draftReceipts": [
+        "e513ee383d2ddc31c5480505abfe45d8514e570bf20ed5942c1d45c6a714b2b1"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-zero.json",
+      "lesson": "math-lower-secondary-quadratic-zero-lesson.json",
+      "guide": "math-lower-secondary-quadratic-zero-guide.md",
+      "checkpoint": "authoring/quadratic-zero-solve.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "zeroProductTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested 8,001 values and checked degree loss, repeated roots, shared roots, zero before division, the trimmed time interval, and all 15 allowable purchases. Verified the ordered integer pairs directly.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared original solution sets before any cancellation, including the zero root and the case in which the equation drops in degree.",
+        "Verified shared roots, the two admissible purchases and the time relative to a clip instead of the original recording."
+      ],
+      "practiceChecks": [
+        "Set a rectangle’s area equation equal to zero and factor.",
+        "Test both algebraic solutions against the side lengths."
+      ],
+      "coverage": "Zero product property, standard form, double roots, common roots, cancellation and interpretation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real solutions by factoring. Square roots and completing the square follow."
     }
   ],
-  "activeReason": "Factoring now supports solving rather than only rewriting. Check repeated values and identify domain restrictions.",
+  "activeReason": "A factorization over integers is not always available. Exact roots, absolute values and admissible branches are needed next.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16426,9 +16509,10 @@
     "unit:foundation-lower-secondary-factor-common@1": "e74133132eb9e1f5fca6edfb98882b309652b003b1c467b29ab6851ae91a6f0f",
     "unit:foundation-lower-secondary-factor-squares@1": "41cca33652b24ba65f6443d6855c6436a70326ce76aa36d8bb10d6f32636e433",
     "unit:foundation-lower-secondary-factor-trinomials@1": "76dddf057374e3fbd86b1e7a17fb7f5104fb7f6b1f83df498ad483212335173b",
-    "unit:foundation-lower-secondary-quadratic-zero@1": "1047855da7b7eb091c2441f6bdebe3d5fa9c8ef45e8bfc882780444cc0a1faf4"
+    "unit:foundation-lower-secondary-quadratic-zero@1": "1047855da7b7eb091c2441f6bdebe3d5fa9c8ef45e8bfc882780444cc0a1faf4",
+    "unit:foundation-lower-secondary-quadratic-roots@1": "07b4daff913362f9b1584a73c6f547796cd5891f2e86c61666ff3107cb38808d"
   },
-  "pendingAfter": "Solve by isolating squares and test the sign of the right side.",
+  "pendingAfter": "Complete the square to solve general quadratics.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16483,17 +16567,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-zero@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-roots@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-factor-trinomials@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-zero@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-zero@1",
-    "course": "course:foundation-lower-secondary-quadratic-zero@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-zero@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-roots@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-roots@1",
+    "course": "course:foundation-lower-secondary-quadratic-roots@1",
     "draftReceipts": [
-      "e513ee383d2ddc31c5480505abfe45d8514e570bf20ed5942c1d45c6a714b2b1"
+      "dcde61a9d221480372ef03ccce64cd503c1b4cc14dae87c058a9264c31835f8a"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16501,8 +16585,7 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 1,
+        "advanced": 5,
         "standard": 5
       },
       "type": {
@@ -16516,10 +16599,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-zero.json",
-    "lesson": "math-lower-secondary-quadratic-zero-lesson.json",
-    "guide": "math-lower-secondary-quadratic-zero-guide.md",
-    "checkpoint": "authoring/quadratic-zero-solve.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-roots.json",
+    "lesson": "math-lower-secondary-quadratic-roots-lesson.json",
+    "guide": "math-lower-secondary-quadratic-roots-guide.md",
+    "checkpoint": "authoring/quadratic-roots-branches.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16529,7 +16612,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "zeroProductTests": 8001,
+      "radicalChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16538,7 +16621,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested 8,001 values and checked degree loss, repeated roots, shared roots, zero before division, the trimmed time interval, and all 15 allowable purchases. Verified the ordered integer pairs directly.",
+    "review": "Checked both signs by exact radical expansion, distinguishing rounded values from exact solutions. Verified the real domain, the time interval, available dial settings, the absolute value case and 8,001 exact substitutions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

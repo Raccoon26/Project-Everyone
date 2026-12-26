@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-formula@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-count@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Derive the quadratic formula and apply it with signed and missing coefficients.",
+  "nextObjective": "Use the discriminant to count real roots, separating degree loss and restrictions on admissible values.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16474,9 +16474,92 @@
         "recovery"
       ],
       "scopeNote": "A perfect square constructed by equivalent operations."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-formula@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-complete@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-formula@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-formula@1",
+      "course": "course:foundation-lower-secondary-quadratic-formula@1",
+      "draftReceipts": [
+        "c75cb8c6cb09c987cd4574fcd2a564e34a30416841e90949dafca4dedce34ebd"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-formula.json",
+      "lesson": "math-lower-secondary-quadratic-formula-lesson.json",
+      "guide": "math-lower-secondary-quadratic-formula-guide.md",
+      "checkpoint": "authoring/quadratic-formula-derive.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "formulaChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked both branches by separating rational and radical coefficients. Tested the two equivalent forms of the formula, the sign of the denominator, an invalid intermediate equality, and the time window. Verified identities over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Rebuilt the numerator with both radical signs and checked negative leading coefficients and an absent linear term.",
+        "Verified the constrained time by integer bounds and a second derivation by multiplying through before completing the square."
+      ],
+      "practiceChecks": [
+        "Read the sign after moving a linear term and verify by factoring.",
+        "Set a missing linear coefficient to zero and check by squaring."
+      ],
+      "coverage": "Quadratic formula, derivation, signed coefficients, exact results and application.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Recover and test both roots when the discriminant is nonnegative."
     }
   ],
-  "activeReason": "Completing the square gives the method. Expressing it in coefficients makes one reusable formula.",
+  "activeReason": "The expression under the square root can now be interpreted before evaluating either branch.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16677,9 +16760,10 @@
     "unit:foundation-lower-secondary-quadratic-zero@1": "1047855da7b7eb091c2441f6bdebe3d5fa9c8ef45e8bfc882780444cc0a1faf4",
     "unit:foundation-lower-secondary-quadratic-roots@1": "07b4daff913362f9b1584a73c6f547796cd5891f2e86c61666ff3107cb38808d",
     "unit:foundation-lower-secondary-quadratic-complete@1": "798758cb6a982bb076df71b5a89b1b77a129d3d37a9e56356d8c290be4290d2b",
-    "unit:foundation-lower-secondary-quadratic-formula@1": "47010c4149c8bf2f5f04e9182cae3843b44cd8ee606f6d9a71b52a7d361f3ac7"
+    "unit:foundation-lower-secondary-quadratic-formula@1": "47010c4149c8bf2f5f04e9182cae3843b44cd8ee606f6d9a71b52a7d361f3ac7",
+    "unit:foundation-lower-secondary-quadratic-count@1": "c0838b89c8eabad4458b4c4d354993483d0775822810f7569e5f7b1adf7d354c"
   },
-  "pendingAfter": "Classify real solutions using the discriminant and check when the equation loses degree.",
+  "pendingAfter": "Model lengths, areas and whole counts with quadratics and reject infeasible answers.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16734,17 +16818,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-formula@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-count@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-complete@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-formula@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-formula@1",
-    "course": "course:foundation-lower-secondary-quadratic-formula@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-formula@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-count@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-count@1",
+    "course": "course:foundation-lower-secondary-quadratic-count@1",
     "draftReceipts": [
-      "c75cb8c6cb09c987cd4574fcd2a564e34a30416841e90949dafca4dedce34ebd"
+      "f14c64c8a394ca6f00a2f5cf30e567c756ea913d70fdd518f09ea5e9717c5942"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -16752,13 +16836,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 3,
-        "multiple": 1,
+        "choice": 2,
+        "multiple": 2,
         "numeric": 3,
         "proof": 3
       }
@@ -16767,10 +16851,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-formula.json",
-    "lesson": "math-lower-secondary-quadratic-formula-lesson.json",
-    "guide": "math-lower-secondary-quadratic-formula-guide.md",
-    "checkpoint": "authoring/quadratic-formula-derive.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-count.json",
+    "lesson": "math-lower-secondary-quadratic-count-lesson.json",
+    "guide": "math-lower-secondary-quadratic-count-guide.md",
+    "checkpoint": "authoring/quadratic-count-cases.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -16778,9 +16862,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "formulaChecks": 8001,
+      "countChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -16789,7 +16873,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked both branches by separating rational and radical coefficients. Tested the two equivalent forms of the formula, the sign of the denominator, an invalid intermediate equality, and the time window. Verified identities over 8,001 inputs.",
+    "review": "Tested 8,001 scalings, including the excluded zero case. Separated a linear equation, an identity and a contradiction. Checked all integer endpoints, ordered pairs and negative time roots and clarified the signs in the discriminant.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

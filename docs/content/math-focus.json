@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-rates@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-mixtures@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Build systems from duration and rate, check reference frames and compare work shares.",
+  "nextObjective": "Identify the base of each percentage, use conservation equations and check limits before accepting an answer.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15647,9 +15647,92 @@
         "recovery"
       ],
       "scopeNote": "Using known shape properties to model lengths and angles, without coordinate methods."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-rates@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-systems-geometry@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-rates@1",
+      "concept": "concept:foundation-lower-secondary-systems-rates@1",
+      "course": "course:foundation-lower-secondary-systems-rates@1",
+      "draftReceipts": [
+        "54f4163b1702cde144415381bf55fd240c59b1ab2d6feb80176fff7a2b8a9a24"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-rates.json",
+      "lesson": "math-lower-secondary-systems-rates-lesson.json",
+      "guide": "math-lower-secondary-systems-rates-guide.md",
+      "checkpoint": "authoring/systems-rates-speed.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rateChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified elapsed time versus actual running time, relative speed and pace conversions, and simulated 8,001 feed intervals separately from the cycle formula. Replaced an overlapping track exercise with a finish-distance ratio before intake.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Separately checked reference frames, signed rates, elapsed and active time, and the reciprocal relationship between pace and speed.",
+        "Simulated 8,001 feed intervals and verified that equal shares and equal completion times are different constraints. Replaced an overlapping track draft before registration."
+      ],
+      "practiceChecks": [
+        "Convert walking and cycling times into hours for a distance equation.",
+        "Use the speed difference and verify the two distances."
+      ],
+      "coverage": "Constant rate, relative speed, net flow, intermittent operation and shared work.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Realistic time and work assumptions without acceleration or calculus."
     }
   ],
-  "activeReason": "Changing direction, staggered starts and split tasks require distinguishing elapsed time from active time before combining contributions.",
+  "activeReason": "Rates already link contributions to time. The same idea with mass or group size prevents unweighted averaging errors.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15840,9 +15923,10 @@
     "unit:foundation-lower-secondary-systems-cases@1": "2ada7bfd7bf712f96935ebbb0b26d148a1349c5c7d5897054471084a6aa16366",
     "unit:foundation-lower-secondary-systems-context@1": "395d5724e684f08abd03acb3001b1fc1afec963935da9ed1f7d636a657560e78",
     "unit:foundation-lower-secondary-systems-geometry@1": "c1e9fce68c275b2c8244d972b4d8ce76d8bed33a971425c6438d6797d40a1b4f",
-    "unit:foundation-lower-secondary-systems-rates@1": "5e6541f939db429984e21ac33c0d44cc717112a208151179c5aacc16be5782e4"
+    "unit:foundation-lower-secondary-systems-rates@1": "5e6541f939db429984e21ac33c0d44cc717112a208151179c5aacc16be5782e4",
+    "unit:foundation-lower-secondary-systems-mixtures@1": "437a07168e763efb63b1b6cc96cdb733787fd1b7f9a685419478fa0d3f2993b8"
   },
-  "pendingAfter": "Combine fractions of distinct starting quantities and preserve totals.",
+  "pendingAfter": "Combine solution checks, incomplete information, approximation and choice of constraints.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15897,17 +15981,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-rates@1",
+    "unit": "unit:foundation-lower-secondary-systems-mixtures@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-systems-geometry@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-rates@1",
-    "concept": "concept:foundation-lower-secondary-systems-rates@1",
-    "course": "course:foundation-lower-secondary-systems-rates@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-rates@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-mixtures@1",
+    "concept": "concept:foundation-lower-secondary-systems-mixtures@1",
+    "course": "course:foundation-lower-secondary-systems-mixtures@1",
     "draftReceipts": [
-      "54f4163b1702cde144415381bf55fd240c59b1ab2d6feb80176fff7a2b8a9a24"
+      "fb2a01f2651830a5bc3752cdda3fa99e28513ab66d84a55c6077a12171307a63"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15930,10 +16014,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-rates.json",
-    "lesson": "math-lower-secondary-systems-rates-lesson.json",
-    "guide": "math-lower-secondary-systems-rates-guide.md",
-    "checkpoint": "authoring/systems-rates-speed.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-mixtures.json",
+    "lesson": "math-lower-secondary-systems-mixtures-lesson.json",
+    "guide": "math-lower-secondary-systems-mixtures-guide.md",
+    "checkpoint": "authoring/systems-mixtures-weight.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15943,7 +16027,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rateChecks": 8001,
+      "mixtureChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15952,7 +16036,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified elapsed time versus actual running time, relative speed and pace conversions, and simulated 8,001 feed intervals separately from the cycle formula. Replaced an overlapping track exercise with a finish-distance ratio before intake.",
+    "review": "Verified weighted totals with integer arithmetic, including 8,001 points spanning both endpoints. Enumerated whole bag purchases, checked actual vote counts and recalculated both the number of records and the points after an exclusion.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

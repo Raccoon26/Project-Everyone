@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-absolute-value@1",
+  "activeUnit": "unit:foundation-lower-secondary-integer-sums@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read absolute value as distance, find opposite points and distinguish numerical order from order of distances.",
+  "nextObjective": "Add integers using directed movement and cancellation. Explain grouping and distinguish a total from intermediate states.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10573,9 +10573,92 @@
         "recovery"
       ],
       "scopeNote": "No operations with negative numbers or symbolic inequality solving required."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-absolute-value@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-order@1",
+      "objective": "learning-objective:foundation-lower-secondary-absolute-value@1",
+      "concept": "concept:foundation-lower-secondary-absolute-value@1",
+      "course": "course:foundation-lower-secondary-absolute-value@1",
+      "draftReceipts": [
+        "622d5b60e42922f192c3bd37bb8a014f613d599e16a1196d9e26ba9b415927b6"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 2,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-absolute-value.json",
+      "lesson": "math-lower-secondary-absolute-value-lesson.json",
+      "guide": "math-lower-secondary-absolute-value-guide.md",
+      "checkpoint": "authoring/absolute-value-distances.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distanceTests": 301,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared order reversals, opposite pairs and zero, sign placement, distance bands, both paths to the fountain and all travel legs. Cross-checked 301 signed values alongside a general argument for repeated absolute value.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared all four sign arrangements at the fountain and recovered total track length and final distance separately.",
+        "Verified opposite pairs and the origin, distance order versus signed order and repeated absolute value with 301 integers."
+      ],
+      "practiceChecks": [
+        "Read opposite points on a graduated line.",
+        "Distinguish an outer negative sign from one inside the absolute value bars."
+      ],
+      "coverage": "Absolute values, opposites, the role of zero, equality of distances, ties, magnitude bands and order reversals.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Distances alone do not determine on which side of a reference point an object lies."
     }
   ],
-  "activeReason": "Comparing negatives is a basis for explaining why the farther negative number can have the greater absolute value.",
+  "activeReason": "Absolute value gives the travel distance and the sign tells which way to move.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10705,57 +10788,58 @@
     "unit:foundation-lower-secondary-signed-meaning@1": "1d96a1c87ea3560fb8c18760f79b66163d579a887e84d5e5b5252d8bd4f14ca7",
     "unit:foundation-lower-secondary-integer-line@1": "537b6d5ec47c57f67574270e52ba1646bfcfc9c8349d9c20c8979ab5c13ed66f",
     "unit:foundation-lower-secondary-integer-order@1": "b4b4f9f00d24e626b16d3d232c6dfa3ed9a284cd1c573e8c6d896650dfed48be",
-    "unit:foundation-lower-secondary-absolute-value@1": "7a67698282b188f647f17f49350f74deafc55544ae11f8fca523166597d12683"
+    "unit:foundation-lower-secondary-absolute-value@1": "7a67698282b188f647f17f49350f74deafc55544ae11f8fca523166597d12683",
+    "unit:foundation-lower-secondary-integer-sums@1": "988a92cf029d79799db9bd92019d92ee2c0c25b69546e9729aed9ba018f03c4b"
   },
-  "pendingAfter": "Introduce addition of integers by movement and cancellation.",
+  "pendingAfter": "Interpret subtraction as finding a missing addend, including taking away a negative amount.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-absolute-value@1",
+    "unit": "unit:foundation-lower-secondary-integer-sums@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-order@1",
-    "objective": "learning-objective:foundation-lower-secondary-absolute-value@1",
-    "concept": "concept:foundation-lower-secondary-absolute-value@1",
-    "course": "course:foundation-lower-secondary-absolute-value@1",
+    "prerequisite": "concept:foundation-lower-secondary-absolute-value@1",
+    "objective": "learning-objective:foundation-lower-secondary-integer-sums@1",
+    "concept": "concept:foundation-lower-secondary-integer-sums@1",
+    "course": "course:foundation-lower-secondary-integer-sums@1",
     "draftReceipts": [
-      "622d5b60e42922f192c3bd37bb8a014f613d599e16a1196d9e26ba9b415927b6"
+      "14e326346d9bebe81be38f675383199cd4d331649130ce4c21ff13f368572f97"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 4,
         "introductory": 2,
-        "standard": 5
+        "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 1,
         "numeric": 3,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-absolute-value.json",
-    "lesson": "math-lower-secondary-absolute-value-lesson.json",
-    "guide": "math-lower-secondary-absolute-value-guide.md",
-    "checkpoint": "authoring/absolute-value-distances.txt",
+    "sourcePacket": "foundation-lower-secondary-integer-sums.json",
+    "lesson": "math-lower-secondary-integer-sums-lesson.json",
+    "guide": "math-lower-secondary-integer-sums-guide.md",
+    "checkpoint": "authoring/integer-sums-movement.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "distanceTests": 301,
+      "orderedPairs": 40401,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10764,7 +10848,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared order reversals, opposite pairs and zero, sign placement, distance bands, both paths to the fountain and all travel legs. Cross-checked 301 signed values alongside a general argument for repeated absolute value.",
+    "review": "Independently walked signed steps for 40,401 ordered pairs in addition to the general sign argument. Checked both score histories, all twenty card triples and 120 orders of the five-term sum. Matched all three localized selection labels.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1744,
+  "stagedNew": 1754,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2744,
-  "remainingDistinctQuestions": 497256,
-  "distinctTargetPercent": 0.5488,
+  "cumulativeOriginalCandidates": 2754,
+  "remainingDistinctQuestions": 497246,
+  "distinctTargetPercent": 0.5508,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1837,
-  "combinedAllThreeStructural": 1838,
+  "stagedAllThreeInternal": 1847,
+  "combinedAllThreeStructural": 1848,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1744,
+      "newWrittenAndInternallyChecked": 1754,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1845,
-      "combinedStructurallyComplete": 1843
+      "combinedWritten": 1855,
+      "combinedStructurallyComplete": 1853
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1744,
+      "newWrittenAndInternallyChecked": 1754,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1844,
-      "combinedStructurallyComplete": 1839
+      "combinedWritten": 1854,
+      "combinedStructurallyComplete": 1849
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1744,
+      "newWrittenAndInternallyChecked": 1754,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2738,
-      "combinedStructurallyComplete": 2738
+      "combinedWritten": 2748,
+      "combinedStructurallyComplete": 2748
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1659,
-      "cumulative": 1696
+      "stagedNew": 1669,
+      "cumulative": 1706
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 308,
-      "cumulative": 455
+      "stagedNew": 318,
+      "cumulative": 465
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 566,
-      "cumulative": 1152
+      "stagedNew": 568,
+      "cumulative": 1154
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 222,
-      "cumulative": 315
+      "stagedNew": 223,
+      "cumulative": 316
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 437,
-      "cumulative": 581
+      "stagedNew": 440,
+      "cumulative": 584
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 515,
-      "cumulative": 655
+      "stagedNew": 519,
+      "cumulative": 659
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 53399552,
-    "activePayloadBytes": 45197740,
-    "newPayloadBytes": 44144630,
+    "bytes": 53673984,
+    "activePayloadBytes": 45453870,
+    "newPayloadBytes": 44400760,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3270,6 +3270,11 @@
         "bytes": 9878
       },
       {
+        "file": "foundation-lower-secondary-radical-sums.json",
+        "sha256": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3",
+        "bytes": 9828
+      },
+      {
         "file": "foundation-lower-secondary-rational-convert.json",
         "sha256": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa",
         "bytes": 9928
@@ -4563,6 +4568,16 @@
         "file": "math-lower-secondary-radical-product-lesson.json",
         "sha256": "db1404e268440dbac182224b60ad5d29104d1b33d5a312a1bcd7386295b31455",
         "bytes": 3465
+      },
+      {
+        "file": "math-lower-secondary-radical-sums-guide.md",
+        "sha256": "6b209b14351d0509c3a3556e803ff945dea54004390fdf5837d969f382e70f4c",
+        "bytes": 3432
+      },
+      {
+        "file": "math-lower-secondary-radical-sums-lesson.json",
+        "sha256": "be7edbc48d56101e6701f3d5ce8c2d48a3d39b0a23b6801fe7f40ac7f5a33110",
+        "bytes": 3386
       },
       {
         "file": "math-lower-secondary-rational-convert-guide.md",
@@ -6735,6 +6750,21 @@
         "bytes": 7988
       },
       {
+        "file": "radical-rationalize-logic.txt",
+        "sha256": "fd609915cadbab1742cb5c84cb2cd76d55adaa3712aa0c89d0c3666a7be385c8",
+        "bytes": 11444
+      },
+      {
+        "file": "radical-rationalize-models.txt",
+        "sha256": "cd665fc38f34023a659c00e40a66faa3102d207ad6dfa8bf681c4e295c046e02",
+        "bytes": 7682
+      },
+      {
+        "file": "radical-rationalize-uses.txt",
+        "sha256": "df4ed6015f0df9eaf4699356a9fdc1f044d266f20616d0e09592f170c9933202",
+        "bytes": 8149
+      },
+      {
         "file": "radical-sums-logic.txt",
         "sha256": "19a54b4825faf00b74e5d4b713c85eaedd319aece39b6287974cf78a7c184f18",
         "bytes": 11837
@@ -6743,6 +6773,11 @@
         "file": "radical-sums-models.txt",
         "sha256": "d1ede87e4996932413f08ee37502881c9b1cda671ea7b1703e6de4225ddf5ec0",
         "bytes": 7062
+      },
+      {
+        "file": "radical-sums-terms.txt",
+        "sha256": "2f43aba37c947839a1b6613110668cee644a83e7180a201d8b37d45676704850",
+        "bytes": 27150
       },
       {
         "file": "radical-sums-uses.txt",
@@ -7616,29 +7651,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1837,
-      "questionAndGradingProjection": 1829,
+      "boundedRegistryAndPublicationRejection": 1847,
+      "questionAndGradingProjection": 1839,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 39156.38,
-      "verifiedRssBytes": 537567232
+      "verifiedMs": 41519.130300000004,
+      "verifiedRssBytes": 517378048
     },
-    "checkpoint": "authoring/radical-division-ratios.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/radical-sums-terms.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-radical-division@1",
+        "unit": "unit:foundation-lower-secondary-radical-sums@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-radical-product@1"
+          "concept:foundation-lower-secondary-radical-division@1"
         ],
-        "disciplineCount": 1696,
-        "levelCount": 455,
+        "disciplineCount": 1706,
+        "levelCount": 465,
         "unitCount": 10
       }
     ],
@@ -7648,7 +7683,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-lower-secondary-radical-division-lesson.json check. Use math-lower-secondary-radical-division-guide.md. Last radical-division-ratios. Next combine like radicals."
+    "resume": "math-lower-secondary-radical-sums-lesson.json check. Use math-lower-secondary-radical-sums-guide.md. Last radical-sums-terms. Next rationalize denominators containing one radical."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -7668,13 +7703,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 313939,
-      "bytes": 17313343018,
+      "files": 314481,
+      "bytes": 17326608776,
       "linksSkipped": 3215,
-      "eFree": 2471680794624
+      "eFree": 2471665242112
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during root-estimate. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during radical-sums. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -7689,11 +7724,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1702,
+    "privateSamples": 1712,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 15318,
-    "privateFeedbackLanguageRenderChecks": 15318,
-    "privateGradingResponseChecks": 20451,
+    "privateQuestionLanguageRenderChecks": 15408,
+    "privateFeedbackLanguageRenderChecks": 15408,
+    "privateGradingResponseChecks": 20550,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -7736,24 +7771,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T09:22:44.820Z",
+  "checkedAt": "2026-12-26T09:25:30.346Z",
   "gitCheckpoint": {
-    "commit": "fd84abd748230d5ebde50442273d7439c1e9b9e2",
-    "stagedNew": 1734,
+    "commit": "12ad35aff5265559071c9928a239c36878265000",
+    "stagedNew": 1744,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1655,
+    "newOriginals": 1665,
     "existingCompletions": 20,
-    "distinctQuestions": 1675,
-    "lessonTranslations": 1792,
+    "distinctQuestions": 1685,
+    "lessonTranslations": 1804,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 282,
-    "distinctTranslatedRecordIds": 16154,
+    "acceptedReceipts": 283,
+    "distinctTranslatedRecordIds": 16254,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

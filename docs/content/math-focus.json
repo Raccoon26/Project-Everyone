@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-systems-pairs@1",
+  "activeUnit": "unit:foundation-lower-secondary-systems-substitution@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Substitute ordered pairs consistently and test whether the same pair satisfies both equations.",
+  "nextObjective": "Replace an unknown with an equal expression and recover both values from the original system.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -15149,9 +15149,92 @@
         "recovery"
       ],
       "scopeNote": "These are linear models. The unknown may be a count, time or measurement, and each context restricts its possible values."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-systems-pairs@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-synthesis@1",
+      "objective": "learning-objective:foundation-lower-secondary-systems-pairs@1",
+      "concept": "concept:foundation-lower-secondary-systems-pairs@1",
+      "course": "course:foundation-lower-secondary-systems-pairs@1",
+      "draftReceipts": [
+        "1afe6f3b3c2d22d4adc91fc499e5fc9fe2d3a2ca4df21ef6617c42a84b6b49c0"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-systems-pairs.json",
+      "lesson": "math-lower-secondary-systems-pairs-lesson.json",
+      "guide": "math-lower-secondary-systems-pairs-guide.md",
+      "checkpoint": "authoring/systems-pairs-ordered.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "solutionTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 100 digit strings, all admissible pairs for the constrained sum and 8,001 exact solutions for the displacement choices. Rechecked the same pair against both equations and validated midpoint closure algebraically.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Substituted common pairs into both equations. Tested all 100 exhibit codes as strings and all admissible whole-number pairs.",
+        "Verified the midpoint argument with exact coefficients and checked displacements on 8,001 solutions of a fixed equation."
+      ],
+      "practiceChecks": [
+        "Verify a common solution with a negative first component.",
+        "Reverse both signs and check which of the two equalities survives."
+      ],
+      "coverage": "Identify a linear equation, preserve the order of unknowns and check a common solution against both original conditions.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Allow real values unless the setting requires counts. Keep any initial zero in a two-digit code."
     }
   ],
-  "activeReason": "Move from checking one hidden value to checking an assignment to two unknowns. Do not assume graphing skills.",
+  "activeReason": "Checking proposed pairs is useful but does not generally find them. Reducing to one unknown builds on the previous equation work.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -15336,9 +15419,10 @@
     "unit:foundation-lower-secondary-equation-geometry@1": "933145fb4728304cbaa45ac4cb3b0ea5ecc162d31082b8d3529f7ce6ee98a989",
     "unit:foundation-lower-secondary-equation-motion@1": "a4817b8ec78ff0fdbb68583c42288fd1a55aa45b88c47a0245d0a60b3880995f",
     "unit:foundation-lower-secondary-equation-synthesis@1": "880358103140dc466b2f96201e5d10df967889ed8fefaacb2405ea73f711b28c",
-    "unit:foundation-lower-secondary-systems-pairs@1": "22c24c5cc466a99e8d7b231da745964fde6036094115f9bc4bf5fbf36b80f0af"
+    "unit:foundation-lower-secondary-systems-pairs@1": "22c24c5cc466a99e8d7b231da745964fde6036094115f9bc4bf5fbf36b80f0af",
+    "unit:foundation-lower-secondary-systems-substitution@1": "6d4cf3135a10180b7c3f5b086c09f1e62729f87359e242c3c1320d728860e03e"
   },
-  "pendingAfter": "Use substitution to reduce two conditions to an equation in one unknown.",
+  "pendingAfter": "Combine equalities to cancel a chosen unknown and preserve two independent conditions.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -15393,17 +15477,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-systems-pairs@1",
+    "unit": "unit:foundation-lower-secondary-systems-substitution@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equation-synthesis@1",
-    "objective": "learning-objective:foundation-lower-secondary-systems-pairs@1",
-    "concept": "concept:foundation-lower-secondary-systems-pairs@1",
-    "course": "course:foundation-lower-secondary-systems-pairs@1",
+    "prerequisite": "concept:foundation-lower-secondary-systems-pairs@1",
+    "objective": "learning-objective:foundation-lower-secondary-systems-substitution@1",
+    "concept": "concept:foundation-lower-secondary-systems-substitution@1",
+    "course": "course:foundation-lower-secondary-systems-substitution@1",
     "draftReceipts": [
-      "1afe6f3b3c2d22d4adc91fc499e5fc9fe2d3a2ca4df21ef6617c42a84b6b49c0"
+      "07808a0b5b2ca37744cf7bdbce56afdca46bec9cda0fcf6579026601d5c0d5b9"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -15416,9 +15500,9 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 2,
         "multiple": 2,
-        "numeric": 2,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -15426,10 +15510,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-systems-pairs.json",
-    "lesson": "math-lower-secondary-systems-pairs-lesson.json",
-    "guide": "math-lower-secondary-systems-pairs-guide.md",
-    "checkpoint": "authoring/systems-pairs-ordered.txt",
+    "sourcePacket": "foundation-lower-secondary-systems-substitution.json",
+    "lesson": "math-lower-secondary-systems-substitution-lesson.json",
+    "guide": "math-lower-secondary-systems-substitution-guide.md",
+    "checkpoint": "authoring/systems-substitution-substitute.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -15437,9 +15521,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "solutionTests": 8001,
+      "substitutionTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -15448,7 +15532,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked 100 digit strings, all admissible pairs for the constrained sum and 8,001 exact solutions for the displacement choices. Rechecked the same pair against both equations and validated midpoint closure algebraically.",
+    "review": "Checked two substitution routes and 8,001 exact inputs, preserved a full expression as a replacement and verified the known sum recovers the missing constant. Confirmed the card solution is integral and that reusing the same condition is insufficient.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

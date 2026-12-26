@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-radical-mixed@1",
+  "activeUnit": "unit:foundation-lower-secondary-radical-context@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Combine the four operations with distribution while keeping the original grouping and divisor restrictions.",
+  "nextObjective": "Interpret radical models with measurements, rounding, signed observations and thresholds in their original units.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12902,9 +12902,92 @@
         "recovery"
       ],
       "scopeNote": "Single square root with nonzero rational coefficient and positive integer radicand. Binomial denominators are deferred to algebra."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-mixed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-rationalize@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-mixed@1",
+      "concept": "concept:foundation-lower-secondary-radical-mixed@1",
+      "course": "course:foundation-lower-secondary-radical-mixed@1",
+      "draftReceipts": [
+        "b08577fcce0d36b229c6c5e8d380bcaf423ae0aaa5ca350356e5c603036d819f"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-mixed.json",
+      "lesson": "math-lower-secondary-radical-mixed-lesson.json",
+      "guide": "math-lower-secondary-radical-mixed-guide.md",
+      "checkpoint": "authoring/radical-mixed-grouping.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "distributionTriples": 68921,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked the order of division and multiplication, signed distribution, an inverse radicand, original divisor restrictions and area, mass and time constraints. Matched the models to the exact rather than rounded results.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 68,921 integer triples for distribution with admissible divisions checked separately. Retained the original nonzero restriction after simplification.",
+        "Compared an area difference and a shared height, checked allocation order, and used squares to compare the exact setup and drawing time with the deadline."
+      ],
+      "practiceChecks": [
+        "Use the total width or the two partial areas of adjoining rectangles.",
+        "Change the order by putting both factors into the divisor."
+      ],
+      "coverage": "Order of operations, signed distribution, factorization, grouping, domain preservation and reversing an equation with a radical.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Four operations on real roots with explicit grouping. Multiplication and division at equal priority proceed from left to right."
     }
   ],
-  "activeReason": "Use the preceding four skills to compare equivalent calculations and explain where superficially similar steps change the result.",
+  "activeReason": "Apply exact operations to measurements while separating limits of the data from exact limits of a mathematical model.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13062,21 +13145,22 @@
     "unit:foundation-lower-secondary-radical-division@1": "fbbdfc8e860a326a8bd19e74ba98a33245fdd96c5d16d181d8735500218efc0e",
     "unit:foundation-lower-secondary-radical-sums@1": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3",
     "unit:foundation-lower-secondary-radical-rationalize@1": "9641dabe07e6e2ee14bb02b33375d266122057e51da82167e2a7398f1294bc14",
-    "unit:foundation-lower-secondary-radical-mixed@1": "09372ea61a0dc89eddb05ed65b71e960c7e714dc2263283266f1d39d9718ec54"
+    "unit:foundation-lower-secondary-radical-mixed@1": "09372ea61a0dc89eddb05ed65b71e960c7e714dc2263283266f1d39d9718ec54",
+    "unit:foundation-lower-secondary-radical-context@1": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619"
   },
-  "pendingAfter": "Model measurement and interpretation tasks with radical expressions and verify units and boundaries.",
+  "pendingAfter": "Investigate which sums, products and reciprocals of rational and irrational numbers are guaranteed to retain their kind.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-radical-mixed@1",
+    "unit": "unit:foundation-lower-secondary-radical-context@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-radical-rationalize@1",
-    "objective": "learning-objective:foundation-lower-secondary-radical-mixed@1",
-    "concept": "concept:foundation-lower-secondary-radical-mixed@1",
-    "course": "course:foundation-lower-secondary-radical-mixed@1",
+    "prerequisite": "concept:foundation-lower-secondary-radical-mixed@1",
+    "objective": "learning-objective:foundation-lower-secondary-radical-context@1",
+    "concept": "concept:foundation-lower-secondary-radical-context@1",
+    "course": "course:foundation-lower-secondary-radical-context@1",
     "draftReceipts": [
-      "b08577fcce0d36b229c6c5e8d380bcaf423ae0aaa5ca350356e5c603036d819f"
+      "9746d84aaf993a7fcffe73905eb8e26bb9e0aa2106db3ceee82541d55b6e8ac1"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -13084,13 +13168,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 7,
         "introductory": 1,
-        "standard": 4
+        "standard": 2
       },
       "type": {
-        "choice": 2,
-        "multiple": 1,
+        "choice": 1,
+        "multiple": 2,
         "numeric": 3,
         "proof": 4
       }
@@ -13099,10 +13183,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-radical-mixed.json",
-    "lesson": "math-lower-secondary-radical-mixed-lesson.json",
-    "guide": "math-lower-secondary-radical-mixed-guide.md",
-    "checkpoint": "authoring/radical-mixed-grouping.txt",
+    "sourcePacket": "foundation-lower-secondary-radical-context.json",
+    "lesson": "math-lower-secondary-radical-context-lesson.json",
+    "guide": "math-lower-secondary-radical-context-guide.md",
+    "checkpoint": "authoring/radical-context-units.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -13110,9 +13194,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 99,
+      "responseChecks": 132,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "distributionTriples": 68921,
+      "chimePairs": 160000,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13121,7 +13205,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked the order of division and multiplication, signed distribution, an inverse radicand, original divisor restrictions and area, mass and time constraints. Matched the models to the exact rather than rounded results.",
+    "review": "The first draft stopped before staging on an English unit-symbol mismatch. Restored the literal meter symbol. Checked measurement intervals, the square-mean-root order, area conversion, parallel timing and parity. The parity proof covers all times beyond the sampled pairs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

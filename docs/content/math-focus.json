@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-sums@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-scaling@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Add and subtract entire linear expressions, recover unknown pieces and check by inverse operations.",
+  "nextObjective": "Multiply and divide a linear expression by numbers including negative and fractional factors.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13741,9 +13741,92 @@
         "partOfRecordsAdded": true,
         "reason": "The existing central question on expanding a negative multiple of a difference tests the same sign reasoning. Keep this numerical variation for practice only."
       }
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-sums@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-factor@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-sums@1",
+      "concept": "concept:foundation-lower-secondary-algebra-sums@1",
+      "course": "course:foundation-lower-secondary-algebra-sums@1",
+      "draftReceipts": [
+        "0b0eaecb7c0e9eee8a4c97680cff6d296ef0453caf8451f65bb7629487e791a3"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-sums.json",
+      "lesson": "math-lower-secondary-algebra-sums-lesson.json",
+      "guide": "math-lower-secondary-algebra-sums-guide.md",
+      "checkpoint": "authoring/algebra-sums-signed.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 138,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedPairs": 78961,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked the sign on each term through inverse addition and verified 78,961 integer pairs using scaled integer forms. Compared signed moves with total distance and bounded the mistaken addition question to identities in x.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked inverse addition and nested subtraction with 78,961 pairs using integer-scaled fractions. Compared total distance with signed displacement and interpreted the lead in either direction.",
+        "Specified a formula valid for all inputs when asking about undoing an erroneous addition. The earlier expansion exercise was retained separately as practice after comparison with the central equation bank."
+      ],
+      "practiceChecks": [
+        "Find a constant sum from opposite coefficients.",
+        "Show that reversing subtraction negates the difference."
+      ],
+      "coverage": "Whole-expression addition and subtraction, missing parts, reversed operations, shared terms, cancellation and context-dependent signs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Single-variable expressions with real coefficients. Context may restrict the domain to positive counts or distances."
     }
   ],
-  "activeReason": "Use distribution by negative one and collection of terms together before scaling by a general number.",
+  "activeReason": "Use reciprocal factors and check the full expression, including the constant, before building models.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13911,57 +13994,58 @@
     "unit:foundation-lower-secondary-algebra-terms@1": "e2f391e93f6e854a686d64a7470ea343328c03c107c7753fc44490afc8701492",
     "unit:foundation-lower-secondary-algebra-like@1": "eb18d09929106f390851650e24f7bd8e213ce3304dbab1c118b72c25080ed99c",
     "unit:foundation-lower-secondary-algebra-factor@1": "270b2419189e798217407f44e6641edf2012b0bfc510fdc41a8d89136316df2d",
-    "unit:foundation-lower-secondary-algebra-sums@1": "f44b874da68e931ea5d92a502344a0eab2cd7188697e99d317ec9166f0e93ff9"
+    "unit:foundation-lower-secondary-algebra-sums@1": "f44b874da68e931ea5d92a502344a0eab2cd7188697e99d317ec9166f0e93ff9",
+    "unit:foundation-lower-secondary-algebra-scaling@1": "c24ee0b2e3d598a1b4873318551c815eea601558042ca3cf38c660e63bf2b64c"
   },
-  "pendingAfter": "Multiply and divide a linear expression by signed numbers including fractions.",
+  "pendingAfter": "Translate verbal comparisons and calculations into unambiguous expressions with units.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-sums@1",
+    "unit": "unit:foundation-lower-secondary-algebra-scaling@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-factor@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-sums@1",
-    "concept": "concept:foundation-lower-secondary-algebra-sums@1",
-    "course": "course:foundation-lower-secondary-algebra-sums@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-sums@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-scaling@1",
+    "concept": "concept:foundation-lower-secondary-algebra-scaling@1",
+    "course": "course:foundation-lower-secondary-algebra-scaling@1",
     "draftReceipts": [
-      "0b0eaecb7c0e9eee8a4c97680cff6d296ef0453caf8451f65bb7629487e791a3"
+      "a40021b30bc87eb103bb312c0756ceba0bd8c4231377ff74451ab6e4a316f669"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 1,
-        "standard": 4
+        "introductory": 2,
+        "standard": 3
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
         "numeric": 2,
-        "proof": 4
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-sums.json",
-    "lesson": "math-lower-secondary-algebra-sums-lesson.json",
-    "guide": "math-lower-secondary-algebra-sums-guide.md",
-    "checkpoint": "authoring/algebra-sums-signed.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-scaling.json",
+    "lesson": "math-lower-secondary-algebra-scaling-lesson.json",
+    "guide": "math-lower-secondary-algebra-scaling-guide.md",
+    "checkpoint": "authoring/algebra-scaling-reciprocals.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 138,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "signedPairs": 78961,
+      "scalePairs": 87001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13970,7 +14054,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked the sign on each term through inverse addition and verified 78,961 integer pairs using scaled integer forms. Compared signed moves with total distance and bounded the mistaken addition question to identities in x.",
+    "review": "Verified 87,001 pairs for signed scaling and reversal when the multiplier is nonzero. Checked the reciprocal sign, compounded resize factors, unit rate, distance versus a signed position, and the smallest positive multiplier by enumeration and reduced denominators.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

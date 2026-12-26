@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-order@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-density@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Order signed rational numbers, distinguish ties from strict inequalities, and reason about boundary values and reference levels.",
+  "nextObjective": "Find rational values strictly between two distinct endpoints, and distinguish unrestricted subdivision from a fixed measurement grid.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11402,9 +11402,92 @@
         "recovery"
       ],
       "scopeNote": "Use equivalent representations and counts of intervals, ahead of general fraction arithmetic."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-order@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-line@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-order@1",
+      "concept": "concept:foundation-lower-secondary-rational-order@1",
+      "course": "course:foundation-lower-secondary-rational-order@1",
+      "draftReceipts": [
+        "1fa9a4098e9c7626c6a570969a74062ebca1fe8b0ed699f948523a7e3198a0fd"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-order.json",
+      "lesson": "math-lower-secondary-rational-order-lesson.json",
+      "guide": "math-lower-secondary-rational-order-guide.md",
+      "checkpoint": "authoring/rational-order-compare.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderChecks": 990,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked strict versus inclusive boundaries, ties, exact thousandths before rounding, both flag reference levels and all coprime numerator candidates. Verified the two admissible sign assignments for 495 magnitude sets. Clarified signed rather than absolute time differences.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked exact fractional comparisons, the two possible sign assignments with 495 sets of four distances, and a flipped order after moving a reference height.",
+        "Verified both panel bounds, equality and three distinct positions hidden by identical rounded values. Corrected an ambiguous description of a signed race-time difference."
+      ],
+      "practiceChecks": [
+        "Use a common positive denominator to order negative fractions.",
+        "Separate an inclusive lower limit from an exclusive upper limit."
+      ],
+      "coverage": "Comparisons, absolute value and signs, equality and strict order, common reference levels, rounding and inclusion of boundary values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Signed position and scaling arguments only. No inequality manipulation with variables assumed."
     }
   ],
-  "activeReason": "An exact location gives order, including negative fractions where absolute distance alone can mislead.",
+  "activeReason": "Extend order to intervals without assuming that adjacent displayed marks correspond to consecutive rational values.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11544,23 +11627,24 @@
     "unit:foundation-lower-secondary-rational-meaning@1": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2",
     "unit:foundation-lower-secondary-rational-equivalence@1": "9f5e09fccf4607ea3bc75bd4eda8911b6c1a06c7188e78033e40c2e2a6dbd860",
     "unit:foundation-lower-secondary-rational-line@1": "0411bda22e9b58be194d85c5d5aa95c32a045b0f558825d0d0556790f9806c87",
-    "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad"
+    "unit:foundation-lower-secondary-rational-order@1": "5e82ff4a4dd179804221fa5a35f177df37743d525495338152004c1ea370efad",
+    "unit:foundation-lower-secondary-rational-density@1": "c4ec1bac04bfebece7a81fe2147314ceb16d41cd6969155031643730f72f778b"
   },
-  "pendingAfter": "Find and justify intermediate rational values even between adjacent ticks.",
+  "pendingAfter": "Add signed rational numbers by combining equal-sized parts.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-order@1",
+    "unit": "unit:foundation-lower-secondary-rational-density@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-line@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-order@1",
-    "concept": "concept:foundation-lower-secondary-rational-order@1",
-    "course": "course:foundation-lower-secondary-rational-order@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-order@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-density@1",
+    "concept": "concept:foundation-lower-secondary-rational-density@1",
+    "course": "course:foundation-lower-secondary-rational-density@1",
     "draftReceipts": [
-      "1fa9a4098e9c7626c6a570969a74062ebca1fe8b0ed699f948523a7e3198a0fd"
+      "525067f89528b8f53aa57c59aa9a9c6dd3eb4cabba66b477a7db54715c9418c5"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -11572,29 +11656,29 @@
       },
       "type": {
         "choice": 3,
-        "multiple": 2,
+        "multiple": 1,
         "numeric": 2,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-order.json",
-    "lesson": "math-lower-secondary-rational-order-lesson.json",
-    "guide": "math-lower-secondary-rational-order-guide.md",
-    "checkpoint": "authoring/rational-order-compare.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-density.json",
+    "lesson": "math-lower-secondary-rational-density-lesson.json",
+    "guide": "math-lower-secondary-rational-density-guide.md",
+    "checkpoint": "authoring/rational-density-between.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "orderChecks": 990,
+      "interiorChecks": 66560,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11603,7 +11687,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked strict versus inclusive boundaries, ties, exact thousandths before rounding, both flag reference levels and all coprime numerator candidates. Verified the two admissible sign assignments for 495 magnitude sets. Clarified signed rather than absolute time differences.",
+    "review": "Checked 66,560 ordered pairs on common grids by exact products, preserving a strict interior point at two successive subdivisions. Exhausted denominators one through five and distinguished closed precision, whole packages and unrestricted rational volumes.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-radical-rationalize@1",
+  "activeUnit": "unit:foundation-lower-secondary-radical-mixed@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use equivalent fractions to rationalize one radical in a denominator while preserving signs, coefficients and units.",
+  "nextObjective": "Combine the four operations with distribution while keeping the original grouping and divisor restrictions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12819,9 +12819,92 @@
         "recovery"
       ],
       "scopeNote": "Rational coefficients and real square roots. Use the distributive property only on common factors."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-radical-rationalize@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-radical-sums@1",
+      "objective": "learning-objective:foundation-lower-secondary-radical-rationalize@1",
+      "concept": "concept:foundation-lower-secondary-radical-rationalize@1",
+      "course": "course:foundation-lower-secondary-radical-rationalize@1",
+      "draftReceipts": [
+        "e98bb4b8601be7e9e45ca98ef1b4d17a5aa408bb00640a357dce873cdbaddf81"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-radical-rationalize.json",
+      "lesson": "math-lower-secondary-radical-rationalize-lesson.json",
+      "guide": "math-lower-secondary-radical-rationalize-guide.md",
+      "checkpoint": "authoring/radical-rationalize-denominators.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedFractions": 122000,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified common nonzero multipliers with signed coefficients, excluded zero, checked exact classifications and the minimal odd constraint. Compared whole revolutions and verified minutes versus seconds.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reversed signed rationalization over 122,000 fractions and checked sign, denominator and forbidden zero factors. Identified equivalent but unreduced forms.",
+        "Checked unit conversion independently of the change of form. Compared squared times before rounding and derived the smallest numerator producing the required odd coefficient."
+      ],
+      "practiceChecks": [
+        "Show that multiplying both parts by a positive square root preserves the ratio.",
+        "Reduce a square factor and multiply by the original denominator to check."
+      ],
+      "coverage": "Rationalizing one radical, reducing coefficients, checking a target denominator, interpreting a quotient and distinguishing a rational denominator from a rational value.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Single square root with nonzero rational coefficient and positive integer radicand. Binomial denominators are deferred to algebra."
     }
   ],
-  "activeReason": "Apply products and quotients of roots to rewrite a denominator. Distinguish rationalizing it from changing the value of the fraction.",
+  "activeReason": "Use the preceding four skills to compare equivalent calculations and explain where superficially similar steps change the result.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12978,57 +13061,58 @@
     "unit:foundation-lower-secondary-radical-product@1": "5cb01702967f448dcdf078833ce0760ee637802969ad0ee57739c58aff7de06d",
     "unit:foundation-lower-secondary-radical-division@1": "fbbdfc8e860a326a8bd19e74ba98a33245fdd96c5d16d181d8735500218efc0e",
     "unit:foundation-lower-secondary-radical-sums@1": "23d4628066d31fa0dd084884fc11e5ee8099d64ba9cd0357b6a7173c77634bb3",
-    "unit:foundation-lower-secondary-radical-rationalize@1": "9641dabe07e6e2ee14bb02b33375d266122057e51da82167e2a7398f1294bc14"
+    "unit:foundation-lower-secondary-radical-rationalize@1": "9641dabe07e6e2ee14bb02b33375d266122057e51da82167e2a7398f1294bc14",
+    "unit:foundation-lower-secondary-radical-mixed@1": "09372ea61a0dc89eddb05ed65b71e960c7e714dc2263283266f1d39d9718ec54"
   },
-  "pendingAfter": "Mix all four operations and distribution with radicals.",
+  "pendingAfter": "Model measurement and interpretation tasks with radical expressions and verify units and boundaries.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-radical-rationalize@1",
+    "unit": "unit:foundation-lower-secondary-radical-mixed@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-radical-sums@1",
-    "objective": "learning-objective:foundation-lower-secondary-radical-rationalize@1",
-    "concept": "concept:foundation-lower-secondary-radical-rationalize@1",
-    "course": "course:foundation-lower-secondary-radical-rationalize@1",
+    "prerequisite": "concept:foundation-lower-secondary-radical-rationalize@1",
+    "objective": "learning-objective:foundation-lower-secondary-radical-mixed@1",
+    "concept": "concept:foundation-lower-secondary-radical-mixed@1",
+    "course": "course:foundation-lower-secondary-radical-mixed@1",
     "draftReceipts": [
-      "e98bb4b8601be7e9e45ca98ef1b4d17a5aa408bb00640a357dce873cdbaddf81"
+      "b08577fcce0d36b229c6c5e8d380bcaf423ae0aaa5ca350356e5c603036d819f"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 2,
-        "standard": 3
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
         "choice": 2,
-        "multiple": 2,
+        "multiple": 1,
         "numeric": 3,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-radical-rationalize.json",
-    "lesson": "math-lower-secondary-radical-rationalize-lesson.json",
-    "guide": "math-lower-secondary-radical-rationalize-guide.md",
-    "checkpoint": "authoring/radical-rationalize-denominators.txt",
+    "sourcePacket": "foundation-lower-secondary-radical-mixed.json",
+    "lesson": "math-lower-secondary-radical-mixed-lesson.json",
+    "guide": "math-lower-secondary-radical-mixed-guide.md",
+    "checkpoint": "authoring/radical-mixed-grouping.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "signedFractions": 122000,
+      "distributionTriples": 68921,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13037,7 +13121,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified common nonzero multipliers with signed coefficients, excluded zero, checked exact classifications and the minimal odd constraint. Compared whole revolutions and verified minutes versus seconds.",
+    "review": "Checked the order of division and multiplication, signed distribution, an inverse radicand, original divisor restrictions and area, mass and time constraints. Matched the models to the exact rather than rounded results.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

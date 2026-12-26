@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-line-models@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-graph@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Interpret the domain and rate of a linear model using time, cost and measurement examples.",
+  "nextObjective": "Understand the graph of y=ax² from a table, symmetry, direction and width.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18133,9 +18133,92 @@
         "recovery"
       ],
       "scopeNote": "Decide whether plotted points and solutions coincide given all constraints."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-line-models@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-line-systems@1",
+      "objective": "learning-objective:foundation-lower-secondary-line-models@1",
+      "concept": "concept:foundation-lower-secondary-line-models@1",
+      "course": "course:foundation-lower-secondary-line-models@1",
+      "draftReceipts": [
+        "82a34ac26f2ce9dfeb3053b052b32aec12ea58b51fc44bcd2fc99e99de1113b8"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-line-models.json",
+      "lesson": "math-lower-secondary-line-models-lesson.json",
+      "guide": "math-lower-secondary-line-models-guide.md",
+      "checkpoint": "authoring/line-models-minutes.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "contextChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Replaced a total-mass draft with a countdown model and tested all eleven time readings. Checked the return journey, first empty queue, fee tiers, first profit, and strict and inclusive bounds together across 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared elapsed and remaining time, checked the first empty queue, and traced the out-and-back time interval.",
+        "Evaluated changing rates over separate intervals, discrete counts and the joint price and budget constraints at their endpoints."
+      ],
+      "practiceChecks": [
+        "Read the initial score and gain per success from the marked points.",
+        "Decide whether a proposed final score is attainable."
+      ],
+      "coverage": "Piecewise linear models, units and interpretation of a limited domain.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Check whether a change rate remains valid and restrict the outputs to the situation."
     }
   ],
-  "activeReason": "Use real contexts to distinguish elapsed from remaining time, identify boundary cases, and separate a model from its observations.",
+  "activeReason": "Use the limits of constant-rate models to introduce changing rates and compare symmetric inputs.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18356,9 +18439,10 @@
     "unit:foundation-lower-secondary-line-intercepts@1": "4677fd903489685bef2ed2a464676ab2594df5914dba8a1c7ecd0825e975a99b",
     "unit:foundation-lower-secondary-line-equations@1": "5b82774f1f9a3f3b89a105a6bf59960976b979510e8fb52fd958ac9ab9d9981c",
     "unit:foundation-lower-secondary-line-systems@1": "f0ecefda57aaa9048ab91f12436019f9a987af80d61477d732ed16d77adace4f",
-    "unit:foundation-lower-secondary-line-models@1": "e09c064cfb87bda50a8032cb50ebd7aab15bfde7bbe0e5745f982ad58bce14ba"
+    "unit:foundation-lower-secondary-line-models@1": "e09c064cfb87bda50a8032cb50ebd7aab15bfde7bbe0e5745f982ad58bce14ba",
+    "unit:foundation-lower-secondary-quadratic-graph@1": "dd1b84829e4d0e16b30f9d3a386a29b0f6cde31d702d5aa04ca497c0d285f745"
   },
-  "pendingAfter": "quadratic graphs and symmetry",
+  "pendingAfter": "shifts of a parabola and its vertex",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18413,17 +18497,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-line-models@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-graph@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-line-systems@1",
-    "objective": "learning-objective:foundation-lower-secondary-line-models@1",
-    "concept": "concept:foundation-lower-secondary-line-models@1",
-    "course": "course:foundation-lower-secondary-line-models@1",
+    "prerequisite": "concept:foundation-lower-secondary-line-models@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-graph@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-graph@1",
+    "course": "course:foundation-lower-secondary-quadratic-graph@1",
     "draftReceipts": [
-      "82a34ac26f2ce9dfeb3053b052b32aec12ea58b51fc44bcd2fc99e99de1113b8"
+      "4e0490ef60b117ef03a563bea08b1af6edf155d77652b76ac7bddf6964749c7b"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -18432,13 +18516,13 @@
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 1,
-        "standard": 5
+        "introductory": 2,
+        "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -18446,10 +18530,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-line-models.json",
-    "lesson": "math-lower-secondary-line-models-lesson.json",
-    "guide": "math-lower-secondary-line-models-guide.md",
-    "checkpoint": "authoring/line-models-minutes.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-graph.json",
+    "lesson": "math-lower-secondary-quadratic-graph-lesson.json",
+    "guide": "math-lower-secondary-quadratic-graph-guide.md",
+    "checkpoint": "authoring/quadratic-graph-shape.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -18457,9 +18541,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "contextChecks": 8001,
+      "parabolaChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18468,7 +18552,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Replaced a total-mass draft with a countdown model and tested all eleven time readings. Checked the return journey, first empty queue, fee tiers, first profit, and strict and inclusive bounds together across 8,001 inputs.",
+    "review": "Checked every plotted height, tested the chord midpoint, distinguished cumulative and interval distances, compared widths and verified successive differences and symmetry across 8,001 inputs. Removed a title implying unsupported similarity.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

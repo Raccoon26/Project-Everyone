@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-rational-repeat@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-convert@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Use remainders to find the earliest repeating part and shortest block, distinguish truncation from an exact value and justify a period bound.",
+  "nextObjective": "Turn recurring decimals into reduced fractions by matching and subtracting shifted decimal expansions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12071,9 +12071,92 @@
         "recovery"
       ],
       "scopeNote": "Base ten with positive reduced denominators. A terminating representation may end in zeros."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-rational-repeat@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-rational-finite@1",
+      "objective": "learning-objective:foundation-lower-secondary-rational-repeat@1",
+      "concept": "concept:foundation-lower-secondary-rational-repeat@1",
+      "course": "course:foundation-lower-secondary-rational-repeat@1",
+      "draftReceipts": [
+        "409562b8552309c1ead97e217299def355bb98026127e41c0386accc185dee86"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-rational-repeat.json",
+      "lesson": "math-lower-secondary-rational-repeat-lesson.json",
+      "guide": "math-lower-secondary-rational-repeat-guide.md",
+      "checkpoint": "authoring/rational-repeat-remainders.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "properFractions": 11175,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed proper fractions from the recorded digits with integer arithmetic. Kept initial zeros and delayed cycles. Checked distinct divisors at the same remainder, block offsets, finite display errors and the period bound.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed 11,175 proper fractions from the nonrepeating digits and a full repeating block, preserving leading zeros.",
+        "Tested the effect of changing the divisor, two offset cycles, instrument readouts and cutting error. Distinguished a repeated digit from a repeated remainder."
+      ],
+      "practiceChecks": [
+        "A single repeated remainder produces a one-digit block.",
+        "Compare the initial digit with the block following it by tracking the repeated remainder."
+      ],
+      "coverage": "Remainders, start and length of a cycle, place index, truncation and rounding errors, and a finite upper bound.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ordinary long division stops at zero remainder. Alternative decimal representations are discussed in the next lesson."
     }
   ],
-  "activeReason": "The reduced denominator identifies nontermination. Long division explains why the digits must eventually repeat.",
+  "activeReason": "Students can track repeating blocks. This gives a way to find exact fractions and avoid conclusions based on premature rounding.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12221,21 +12304,22 @@
     "unit:foundation-lower-secondary-rational-division@1": "3f4bec0f509c7fea3deec2cf000b400ae7d42ddf80f7c356e7e1dcf0d022a018",
     "unit:foundation-lower-secondary-rational-mixed@1": "cace2422c88ec1fbea058e23a358bc1c2eec7c58f40fe09c9ced2388af4e4c3f",
     "unit:foundation-lower-secondary-rational-finite@1": "6a62b23f12d3af4a3f260635d55066983420b3226a682326c9292829a7f71fc0",
-    "unit:foundation-lower-secondary-rational-repeat@1": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502"
+    "unit:foundation-lower-secondary-rational-repeat@1": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502",
+    "unit:foundation-lower-secondary-rational-convert@1": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa"
   },
-  "pendingAfter": "Recover a fraction by aligning the repeating parts of two decimal expansions.",
+  "pendingAfter": "Introduce square numbers, both square roots, the principal root and its use in interpreting lengths.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-rational-repeat@1",
+    "unit": "unit:foundation-lower-secondary-rational-convert@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-rational-finite@1",
-    "objective": "learning-objective:foundation-lower-secondary-rational-repeat@1",
-    "concept": "concept:foundation-lower-secondary-rational-repeat@1",
-    "course": "course:foundation-lower-secondary-rational-repeat@1",
+    "prerequisite": "concept:foundation-lower-secondary-rational-repeat@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-convert@1",
+    "concept": "concept:foundation-lower-secondary-rational-convert@1",
+    "course": "course:foundation-lower-secondary-rational-convert@1",
     "draftReceipts": [
-      "409562b8552309c1ead97e217299def355bb98026127e41c0386accc185dee86"
+      "896ab8ee39bb307503077787e9652987b032cbb9490e9e93f28ef904808d9d89"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -12243,9 +12327,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 6
+        "standard": 3
       },
       "type": {
         "choice": 3,
@@ -12258,10 +12342,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-rational-repeat.json",
-    "lesson": "math-lower-secondary-rational-repeat-lesson.json",
-    "guide": "math-lower-secondary-rational-repeat-guide.md",
-    "checkpoint": "authoring/rational-repeat-remainders.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-convert.json",
+    "lesson": "math-lower-secondary-rational-convert-lesson.json",
+    "guide": "math-lower-secondary-rational-convert-guide.md",
+    "checkpoint": "authoring/rational-convert-tails.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -12271,7 +12355,7 @@
       "localeViews": 90,
       "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "properFractions": 11175,
+      "finiteTruncations": 200,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12280,7 +12364,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Reconstructed proper fractions from the recorded digits with integer arithmetic. Kept initial zeros and delayed cycles. Checked distinct divisors at the same remainder, block offsets, finite display errors and the period bound.",
+    "review": "Regenerated the actual repeating digits and compared integer cross-products, shifted positions, exact population, disk turns and mural shares. The Japanese lesson introduces the block before the number. Distinguished the proof for an infinite string of nines from finite truncation checks.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

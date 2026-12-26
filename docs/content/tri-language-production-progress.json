@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1933,
+  "stagedNew": 1983,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 2933,
-  "remainingDistinctQuestions": 497067,
-  "distinctTargetPercent": 0.5866,
+  "cumulativeOriginalCandidates": 2983,
+  "remainingDistinctQuestions": 497017,
+  "distinctTargetPercent": 0.5966,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2039,
-  "combinedAllThreeStructural": 2040,
+  "stagedAllThreeInternal": 2089,
+  "combinedAllThreeStructural": 2090,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1933,
+      "newWrittenAndInternallyChecked": 1983,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2047,
-      "combinedStructurallyComplete": 2045
+      "combinedWritten": 2097,
+      "combinedStructurallyComplete": 2095
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1933,
+      "newWrittenAndInternallyChecked": 1983,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2046,
-      "combinedStructurallyComplete": 2041
+      "combinedWritten": 2096,
+      "combinedStructurallyComplete": 2091
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1933,
+      "newWrittenAndInternallyChecked": 1983,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2927,
-      "combinedStructurallyComplete": 2927
+      "combinedWritten": 2977,
+      "combinedStructurallyComplete": 2977
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1848,
-      "cumulative": 1885
+      "stagedNew": 1898,
+      "cumulative": 1935
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 497,
-      "cumulative": 644
+      "stagedNew": 547,
+      "cumulative": 694
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 614,
-      "cumulative": 1200
+      "stagedNew": 629,
+      "cumulative": 1215
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 262,
-      "cumulative": 355
+      "stagedNew": 270,
+      "cumulative": 363
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 473,
-      "cumulative": 617
+      "stagedNew": 486,
+      "cumulative": 630
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 580,
-      "cumulative": 720
+      "stagedNew": 594,
+      "cumulative": 734
     },
     "symbolic": {
       "registered": 0,
@@ -319,9 +319,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 59011072,
-    "activePayloadBytes": 50206058,
-    "newPayloadBytes": 48991915,
+    "bytes": 60497920,
+    "activePayloadBytes": 51420527,
+    "newPayloadBytes": 50206384,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3404,6 +3404,11 @@
         "bytes": 8114
       },
       {
+        "file": "equation-both-collect.txt",
+        "sha256": "131cc1c689cb86901c320ba9454c52f1eb5fcbf784b067a68507e9f233fd3e25",
+        "bytes": 25406
+      },
+      {
         "file": "equation-both-logic.txt",
         "sha256": "24f46c9639572f98ed804828d3d1eee7871c76f7bc22809e2088ae69190b3f73",
         "bytes": 11009
@@ -3414,9 +3419,19 @@
         "bytes": 6418
       },
       {
+        "file": "equation-both-position-free.txt",
+        "sha256": "d16b4fad23b0d1e7944891bed0387e738e2c9f91a0b3eb34a8fca8afd7048c93",
+        "bytes": 25606
+      },
+      {
         "file": "equation-both-uses.txt",
         "sha256": "33cf5f0567acfdf1f64aff1e04e1df2131abe5f3a9c7c6bdee45b42d508ba574",
         "bytes": 7962
+      },
+      {
+        "file": "equation-fraction-exact.txt",
+        "sha256": "cf43016d58e86cc98d8562eadc60f312d3b65edab42ca817ea00757ae6855fbb",
+        "bytes": 23762
       },
       {
         "file": "equation-fraction-logic.txt",
@@ -3432,6 +3447,26 @@
         "file": "equation-fraction-uses.txt",
         "sha256": "af5ee996543c0a8bae61989ac786b5e8eb7108f50540f523e756a0e34457166e",
         "bytes": 7301
+      },
+      {
+        "file": "equation-geometry-logic.txt",
+        "sha256": "64f3e891f9709448b8757a9b017b11be79f90c56f19e29c939cd1a64bfc79576",
+        "bytes": 10524
+      },
+      {
+        "file": "equation-geometry-models.txt",
+        "sha256": "8d2ed13344b342b323987445e75610a3b5fac994cc7092078e6168c733aedb27",
+        "bytes": 6357
+      },
+      {
+        "file": "equation-geometry-uses.txt",
+        "sha256": "f1c8a60b423c43ccb1fe47c0907d38139efb845a65afdf486a115b2b73403642",
+        "bytes": 7318
+      },
+      {
+        "file": "equation-group-groups.txt",
+        "sha256": "7659accb9a1e2b057be9e8be48bf1a0e4753a30eb5b8b12f53837eeca04480f2",
+        "bytes": 21989
       },
       {
         "file": "equation-group-logic.txt",
@@ -3459,9 +3494,59 @@
         "bytes": 5732
       },
       {
+        "file": "equation-inverse-recovery.txt",
+        "sha256": "7b1154266a375e7ef141f0bc593a69c2e1a0be59ff51e15fcd6a38008b77b176",
+        "bytes": 22716
+      },
+      {
         "file": "equation-inverse-uses.txt",
         "sha256": "43438639dffa2c982749bba82998235a42191cb4696073258df9c3000f5d849d",
         "bytes": 7054
+      },
+      {
+        "file": "equation-motion-logic.txt",
+        "sha256": "0f07cbe57e9a9a50c4ece325ba93f89edc36e250d737776b06becacc44a4851a",
+        "bytes": 12657
+      },
+      {
+        "file": "equation-motion-models.txt",
+        "sha256": "0c702ad270bb382fe5092af9bc1d98b78d01c21df337425b30d7ea6da472029d",
+        "bytes": 7147
+      },
+      {
+        "file": "equation-motion-uses.txt",
+        "sha256": "74f28f9693085b1c895ece85663b2b0e9b669ce7f21004141f383b93b670f981",
+        "bytes": 7663
+      },
+      {
+        "file": "equation-parameter-logic.txt",
+        "sha256": "958a90ecb0ac36f457b8eed9116ba84c9a6a7631ef20453f7d52555ff22066ad",
+        "bytes": 8969
+      },
+      {
+        "file": "equation-parameter-models.txt",
+        "sha256": "b555a7ff572f1efbf109bc9666ed297fd1e65ab74901e77ff79b21e3d4bbac1e",
+        "bytes": 5938
+      },
+      {
+        "file": "equation-parameter-uses.txt",
+        "sha256": "4cf4697a40f99206c680d6102b76ddac6267e0f737a52910d7b0da2d437ca303",
+        "bytes": 6839
+      },
+      {
+        "file": "equation-quantity-logic.txt",
+        "sha256": "d565e7e6174885f1861ba55b24c4645105130b7b82a402f44c7adff73d0fa284",
+        "bytes": 10097
+      },
+      {
+        "file": "equation-quantity-models.txt",
+        "sha256": "b255828d98e27bb2c46a089199c1ac67e1d00db1d692c80af3e40a7de066a50c",
+        "bytes": 6884
+      },
+      {
+        "file": "equation-quantity-uses.txt",
+        "sha256": "0ad3946c183a8b40ed2449dfadd9febd688a89851744903178774bbe4bb7648d",
+        "bytes": 7305
       },
       {
         "file": "equation-steps-logic.txt",
@@ -3474,9 +3559,29 @@
         "bytes": 5440
       },
       {
+        "file": "equation-steps-two-step.txt",
+        "sha256": "6029da24be6c2fa2c0bf215cd845c6a8b70211a8c1ac5886df7e3647d5c0d288",
+        "bytes": 23162
+      },
+      {
         "file": "equation-steps-uses.txt",
         "sha256": "91b702b3a449645c975d882e26891e550041f6b5b5e630787742538b1dbd3b21",
         "bytes": 7259
+      },
+      {
+        "file": "equation-synthesis-logic.txt",
+        "sha256": "f1d44ac01552281596c985b7d627859d5dc08736dc454fb2cd04f7f000b00202",
+        "bytes": 11967
+      },
+      {
+        "file": "equation-synthesis-models.txt",
+        "sha256": "5851fba2325f02c484aefb5cc14efcfc10b77b1518a077e31bb055e50006ac74",
+        "bytes": 6681
+      },
+      {
+        "file": "equation-synthesis-uses.txt",
+        "sha256": "88b32df649d24a3c76e9c4a833f07090e5f1f73c3290533a3a6bb6b680b6b558",
+        "bytes": 8206
       },
       {
         "file": "estimate-bounds-limits-revised.txt",
@@ -3622,6 +3727,31 @@
         "file": "foundation-lower-secondary-equality-meaning.json",
         "sha256": "51a7b6579c2c39f8ff49d73de64d5e714a12c3b5c0f2d57213cec77321d7c548",
         "bytes": 9865
+      },
+      {
+        "file": "foundation-lower-secondary-equation-both.json",
+        "sha256": "0df6eaf5ea4964292878ffdd3e1cdde1421573d11bcd7e060da4262647b721ae",
+        "bytes": 10214
+      },
+      {
+        "file": "foundation-lower-secondary-equation-fraction.json",
+        "sha256": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00",
+        "bytes": 10432
+      },
+      {
+        "file": "foundation-lower-secondary-equation-group.json",
+        "sha256": "67fb615d0abdeed98b7b0d70543cfe271fff0f0fb79eefecb1c020ef0a9591f2",
+        "bytes": 10212
+      },
+      {
+        "file": "foundation-lower-secondary-equation-inverse.json",
+        "sha256": "db81a434404976f4b71c401344edcd892a835b5ed7cc90b7bfbcd728a8490c23",
+        "bytes": 10043
+      },
+      {
+        "file": "foundation-lower-secondary-equation-steps.json",
+        "sha256": "b4907a2d764ce18dd6c9418e58140a2fba2f0efcf5bdb64df1f317aad7a349f4",
+        "bytes": 9993
       },
       {
         "file": "foundation-lower-secondary-integer-division.json",
@@ -5032,6 +5162,56 @@
         "file": "math-lower-secondary-equality-meaning-lesson.json",
         "sha256": "1dd9d04ae2728508d42ffff7a909f94203b1cc543d42d3ca59d8fbaa6eb815e4",
         "bytes": 3492
+      },
+      {
+        "file": "math-lower-secondary-equation-both-guide.md",
+        "sha256": "a2f17e7a8866820116e364009e6ad0c27641bd7a17877c142ad6c968cd48194c",
+        "bytes": 4602
+      },
+      {
+        "file": "math-lower-secondary-equation-both-lesson.json",
+        "sha256": "8d4323de55a43d67700bd5cb69f870f61693b4acb7e6b82160d179dab1ecac22",
+        "bytes": 4199
+      },
+      {
+        "file": "math-lower-secondary-equation-fraction-guide.md",
+        "sha256": "b25ab109e52a7668d75b74031ec93f7c934a5ff1415aa2fff0b1c8163e7b6583",
+        "bytes": 3778
+      },
+      {
+        "file": "math-lower-secondary-equation-fraction-lesson.json",
+        "sha256": "5611781cdf116b4f84e11d8862c410ce64fedbff695d6ff3b389baf580daa96d",
+        "bytes": 4067
+      },
+      {
+        "file": "math-lower-secondary-equation-group-guide.md",
+        "sha256": "3eb60ee6a6d1bf55315c4b3be6ca3a5e670a0727de731bea9f53cd75dd4792c2",
+        "bytes": 3714
+      },
+      {
+        "file": "math-lower-secondary-equation-group-lesson.json",
+        "sha256": "7930a851183fd10fc1d0b7ae6c64cc406255d6c611d90c5dd21caf38b69f0a97",
+        "bytes": 3841
+      },
+      {
+        "file": "math-lower-secondary-equation-inverse-guide.md",
+        "sha256": "b2dfcc23c45090cde775f912e9fa445f0d8682db226e4944d83a1fa5f0f363fc",
+        "bytes": 3723
+      },
+      {
+        "file": "math-lower-secondary-equation-inverse-lesson.json",
+        "sha256": "8055a412e498e0e82379d49370c49d39578791097b5bc0d85e98bdbff82a9fe7",
+        "bytes": 3567
+      },
+      {
+        "file": "math-lower-secondary-equation-steps-guide.md",
+        "sha256": "a9e8b06640b52ecad7dbea5268bce47d146cc1b3e9d20e961a1885787f418be6",
+        "bytes": 3920
+      },
+      {
+        "file": "math-lower-secondary-equation-steps-lesson.json",
+        "sha256": "955af90d0dd3259c1b5d5f6b1e5591a21976c7b2cbad60a880d46a20bbf30110",
+        "bytes": 3606
       },
       {
         "file": "math-lower-secondary-integer-division-guide.md",
@@ -8365,29 +8545,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2039,
-      "questionAndGradingProjection": 2031,
+      "boundedRegistryAndPublicationRejection": 2089,
+      "questionAndGradingProjection": 2081,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 45840.0078,
-      "verifiedRssBytes": 625184768
+      "verifiedMs": 48696.013,
+      "verifiedRssBytes": 646258688
     },
-    "checkpoint": "authoring/equality-balance-reversible.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/equation-fraction-exact.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-equality-balance@1",
+        "unit": "unit:foundation-lower-secondary-equation-fraction@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-equality-meaning@1"
+          "concept:foundation-lower-secondary-equation-group@1"
         ],
-        "disciplineCount": 1885,
-        "levelCount": 644,
+        "disciplineCount": 1935,
+        "levelCount": 694,
         "unitCount": 10
       }
     ],
@@ -8398,7 +8578,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-equality-balance-lesson.json check. Use math-lower-secondary-equality-balance-guide.md. Last equality-balance-reversible. Completed 13 prior question supplements. Next equation-inverse.",
+    "resume": "math-lower-secondary-equation-fraction-lesson.json check. Use math-lower-secondary-equation-fraction-guide.md. Last equation-fraction-exact. Next parameter roles and exceptional coefficients.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -8427,13 +8607,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 316743,
-      "bytes": 17378551133,
+      "files": 317385,
+      "bytes": 17392487041,
       "linksSkipped": 3215,
-      "eFree": 2471606001664
+      "eFree": 2471589404672
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during linear-legacy. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during equation-fraction. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -8448,11 +8628,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1905,
+    "privateSamples": 1955,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 17145,
-    "privateFeedbackLanguageRenderChecks": 17145,
-    "privateGradingResponseChecks": 23457,
+    "privateQuestionLanguageRenderChecks": 17595,
+    "privateFeedbackLanguageRenderChecks": 17595,
+    "privateGradingResponseChecks": 24117,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -8499,7 +8679,7 @@
       "checkpoint": "authoring/completions-022.txt"
     }
   },
-  "archivedDraftCorrections": 55,
+  "archivedDraftCorrections": 59,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -8508,24 +8688,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T10:32:11.154Z",
+  "checkedAt": "2026-12-26T10:49:31.583Z",
   "gitCheckpoint": {
-    "commit": "0deb342a17dedc5835868266a14da985f3b934e5",
-    "stagedNew": 1933,
-    "stagedExistingCompleted": 93
+    "commit": "1230c6d12ca68867b1764c2611d151eb26addc2e",
+    "stagedNew": 1973,
+    "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 1844,
+    "newOriginals": 1894,
     "existingCompletions": 20,
-    "distinctQuestions": 1864,
-    "lessonTranslations": 2020,
+    "distinctQuestions": 1914,
+    "lessonTranslations": 2080,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 301,
-    "distinctTranslatedRecordIds": 18024,
+    "acceptedReceipts": 306,
+    "distinctTranslatedRecordIds": 18512,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equality-balance@1",
+  "activeUnit": "unit:foundation-lower-secondary-equation-fraction@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Decide when an operation on both sides is defined and reversible.",
+  "nextObjective": "Eliminate denominators and decimals exactly, preserve assumptions and distinguish equation scaling from rounding.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14237,9 +14237,424 @@
         "recovery"
       ],
       "scopeNote": "Real inputs except where restricted. Checking a finite sample is not a proof of an identity over the reals."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equality-balance@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equality-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-equality-balance@1",
+      "concept": "concept:foundation-lower-secondary-equality-balance@1",
+      "course": "course:foundation-lower-secondary-equality-balance@1",
+      "draftReceipts": [
+        "188eb91a9e8a089cbdfee827d59aca5fb1b61782c0e17f783ce13c03d21f3d1a"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 2,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equality-balance.json",
+      "lesson": "math-lower-secondary-equality-balance-lesson.json",
+      "guide": "math-lower-secondary-equality-balance-guide.md",
+      "checkpoint": "authoring/equality-balance-reversible.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "operationPairs": 279937,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified reversible operations, unequal divisors, rounding, squaring, a positive factor, an irrational counterexample, cross products and information lost by eliminating the middle term. The earlier pattern lesson has a separate private r2 particle correction awaiting intake. No replacement of the earlier edition.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked operation reversibility, including nonzero conditions, irrational factors, loss through squaring, elimination and rounding.",
+        "279,937 cases used to check signs, divisors, equal totals and cross products. Supplemented 13 prior originals separately."
+      ],
+      "practiceChecks": [
+        "Reverse multiplication by a negative factor.",
+        "Compare a signed difference before and after the same addition."
+      ],
+      "coverage": "Which steps preserve equality, which preserve all solutions, and which lose information.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The balance model is for equal arms and actual masses. General algebra includes signed amounts."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-inverse@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equality-balance@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-inverse@1",
+      "concept": "concept:foundation-lower-secondary-equation-inverse@1",
+      "course": "course:foundation-lower-secondary-equation-inverse@1",
+      "draftReceipts": [
+        "a17b94447492005b2798606cb7a389290eee304e3e52b7054c84378c1ff606aa"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-inverse.json",
+      "lesson": "math-lower-secondary-equation-inverse-lesson.json",
+      "guide": "math-lower-secondary-equation-inverse-guide.md",
+      "checkpoint": "authoring/equation-inverse-recovery.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "quarterInputs": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 8,001 quarter-step inputs. Used a fractional divisor to avoid repeating a previously checked integer quotient. Compared the unknown dividend with the unknown divisor, checked both possible log corrections and distinguished a fee from the signed balance change.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked inverse signs and both positions in division, integer outputs, single incorrect records and the accidental zero case.",
+        "Replaced repeated quotient arithmetic and shared displacement values. Verified 8,001 quarter-step inputs and substituted the answers in the original statements."
+      ],
+      "practiceChecks": [
+        "Undo subtraction of a negative number by adding it back and check the signs.",
+        "Recover a dividend from a negative quotient and check by dividing again."
+      ],
+      "coverage": "One-step operations, signed quantities, recovering inputs, nonzero divisors and integral domains.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "One-step equations with a nonzero multiplier. The extension with an unknown divisor specifies positive inputs."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-steps@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-inverse@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-steps@1",
+      "concept": "concept:foundation-lower-secondary-equation-steps@1",
+      "course": "course:foundation-lower-secondary-equation-steps@1",
+      "draftReceipts": [
+        "5fca8f43336281b94bfc61d35d2013a601f8d896324f87792e9f76ea2cd53534"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-steps.json",
+      "lesson": "math-lower-secondary-equation-steps-lesson.json",
+      "guide": "math-lower-secondary-equation-steps-guide.md",
+      "checkpoint": "authoring/equation-steps-two-step.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "tenths": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked two equivalent solution paths on 8,001 rational inputs plus every feasible throwing score. Verified whole-count constraints, repeated representations, signed motion and the two closest integral inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified unknown constants, signed height change, repeated trials, the two valid calculation orders and ties for the nearest feasible output.",
+        "Confirmed that the two selected cards name one solution and that a physical count is integral.",
+        "The score model applies the full loss to each miss even below zero. LQ-04 may make that assumption explicit in the stem."
+      ],
+      "practiceChecks": [
+        "Show why an equation with integer coefficients can have a fractional solution.",
+        "Recover the number subtracted when the result is larger than the starting number."
+      ],
+      "coverage": "Solve and check ax+b=c, reverse operations, model counts, compare different strategies and handle integral inputs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "A nonzero coefficient is required for the formula. Whole-number restrictions are imposed only by the stated contexts."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-both@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-steps@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-both@1",
+      "concept": "concept:foundation-lower-secondary-equation-both@1",
+      "course": "course:foundation-lower-secondary-equation-both@1",
+      "draftReceipts": [
+        "5a1c6d7cd62fb00b9a70452e92ddcca141aeb487af9cdadac82d04f7cc5e9b56"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-both.json",
+      "lesson": "math-lower-secondary-equation-both-lesson.json",
+      "guide": "math-lower-secondary-equation-both-guide.md",
+      "checkpoint": "authoring/equation-both-position-free.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "parameterAndSolutionCases": 11722,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked coefficient pairs and real-input examples separately. Preserved four pre-intake drafts in history. Replaced choice positions with equations, narrowed claims about constants and the closing gap, and removed an answer cue.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recomputed 3,721 coefficient pairs and 8,001 rational inputs. Separated zero as a solution from cancellation to an identity.",
+        "Archived four edits before intake. Replaced shuffled option positions with expressions, narrowed two explanations and removed a spoiler."
+      ],
+      "practiceChecks": [
+        "Solve for a rod length and verify that a fractional value gives two rows of equal length.",
+        "Test whether a real solution qualifies as a stage number in two tile patterns."
+      ],
+      "coverage": "Collect variable terms on either side, distinguish solution counts, interpret signed times and physical counts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "State the input domain before ruling out a solution. Dividing by a variable requires checking zero separately."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equation-group@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-equation-both@1",
+      "objective": "learning-objective:foundation-lower-secondary-equation-group@1",
+      "concept": "concept:foundation-lower-secondary-equation-group@1",
+      "course": "course:foundation-lower-secondary-equation-group@1",
+      "draftReceipts": [
+        "c0d9a8e1f75525b9c7ec056cd1449f7a43f7ec578fc24cc3468b1360c26f30ea"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equation-group.json",
+      "lesson": "math-lower-secondary-equation-group-lesson.json",
+      "guide": "math-lower-secondary-equation-group-guide.md",
+      "checkpoint": "authoring/equation-group-groups.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "groupInputs": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested grouped and expanded forms on 8,001 inputs. Verified choices using both the model and its value, and cited full expressions in feedback so shuffled positions cannot change the meaning.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified paired and nested groups with both direct substitution and simplified coefficients. Checked all distractors against the original contexts and all possible positions of the provided parentheses.",
+        "Replaced ordinal references with full expressions so shuffled choices cannot change the explanation. Verified cancellation of equal offsets even in the coincidentally correct solution."
+      ],
+      "practiceChecks": [
+        "The constants cancel after expansion. Solve for the remaining variable and check the result in the original groups.",
+        "A negative multiplier changes both signs in the second group. The variable terms cancel and both sides agree for every real input."
+      ],
+      "coverage": "Grouping, signs, reverse operations, contextual models, opposite differences, substitution and diagnosis.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Accept any reversible algebraic strategy. A numeric result alone does not verify a requested strategy."
     }
   ],
-  "activeReason": "Use equal values to justify preserving the complete solution set, including the restriction on division.",
+  "activeReason": "Apply the distributive property to all terms when clearing fractions. Retain units and fractional solutions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14413,56 +14828,62 @@
     "unit:foundation-lower-secondary-algebra-pattern@1": "1ddbe7a9f9d6619ccfb91068ea1ecc47e23936d767e2b63a8b653924e7d183cd",
     "unit:foundation-lower-secondary-algebra-synthesis@1": "021348c3acd2aaea89d5c6fd10317b38462dbf1da813f831d2828942b8c4a8f5",
     "unit:foundation-lower-secondary-equality-meaning@1": "51a7b6579c2c39f8ff49d73de64d5e714a12c3b5c0f2d57213cec77321d7c548",
-    "unit:foundation-lower-secondary-equality-balance@1": "17158996ceebf0c390f00277f720bcf8871f596fd69570d7961034dbfbb254af"
+    "unit:foundation-lower-secondary-equality-balance@1": "17158996ceebf0c390f00277f720bcf8871f596fd69570d7961034dbfbb254af",
+    "unit:foundation-lower-secondary-equation-inverse@1": "db81a434404976f4b71c401344edcd892a835b5ed7cc90b7bfbcd728a8490c23",
+    "unit:foundation-lower-secondary-equation-steps@1": "b4907a2d764ce18dd6c9418e58140a2fba2f0efcf5bdb64df1f317aad7a349f4",
+    "unit:foundation-lower-secondary-equation-both@1": "0df6eaf5ea4964292878ffdd3e1cdde1421573d11bcd7e060da4262647b721ae",
+    "unit:foundation-lower-secondary-equation-group@1": "67fb615d0abdeed98b7b0d70543cfe271fff0f0fb79eefecb1c020ef0a9591f2",
+    "unit:foundation-lower-secondary-equation-fraction@1": "4c1f28fb7ca0b276da7a7af8f80f13b724b051983efc38ecc6445da087319d00"
   },
-  "pendingAfter": "Review existing linear equation editions before deriving the inverse operation methods.",
+  "pendingAfter": "Study a parameter as a fixed value, infer its value from a given solution and check special cases.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equality-balance@1",
+    "unit": "unit:foundation-lower-secondary-equation-fraction@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-equality-meaning@1",
-    "objective": "learning-objective:foundation-lower-secondary-equality-balance@1",
-    "concept": "concept:foundation-lower-secondary-equality-balance@1",
-    "course": "course:foundation-lower-secondary-equality-balance@1",
+    "prerequisite": "concept:foundation-lower-secondary-equation-group@1",
+    "objective": "learning-objective:foundation-lower-secondary-equation-fraction@1",
+    "concept": "concept:foundation-lower-secondary-equation-fraction@1",
+    "course": "course:foundation-lower-secondary-equation-fraction@1",
     "draftReceipts": [
-      "188eb91a9e8a089cbdfee827d59aca5fb1b61782c0e17f783ce13c03d21f3d1a"
+      "a21409f311cb50fb2bb6872515826a2c5b80edddc515b84d46c075b2c7e4849b"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
-        "choice": 4,
+        "choice": 3,
         "multiple": 2,
-        "proof": 4
+        "numeric": 2,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equality-balance.json",
-    "lesson": "math-lower-secondary-equality-balance-lesson.json",
-    "guide": "math-lower-secondary-equality-balance-guide.md",
-    "checkpoint": "authoring/equality-balance-reversible.txt",
+    "sourcePacket": "foundation-lower-secondary-equation-fraction.json",
+    "lesson": "math-lower-secondary-equation-fraction-lesson.json",
+    "guide": "math-lower-secondary-equation-fraction-guide.md",
+    "checkpoint": "authoring/equation-fraction-exact.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 150,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "operationPairs": 279937,
+      "rationalInputs": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14471,7 +14892,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified reversible operations, unequal divisors, rounding, squaring, a positive factor, an irrational counterexample, cross products and information lost by eliminating the middle term. The earlier pattern lesson has a separate private r2 particle correction awaiting intake. No replacement of the earlier edition.",
+    "review": "Used integer numerator and denominator checks on 8,001 rational inputs and tested the distinction between 1/3 and its approximation. Kept the speed units explicit, counted only cut pieces and distinguished integral coefficients from integral solutions.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1554,
+  "stagedNew": 1564,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2554,
-  "remainingDistinctQuestions": 497446,
-  "distinctTargetPercent": 0.5108,
+  "cumulativeOriginalCandidates": 2564,
+  "remainingDistinctQuestions": 497436,
+  "distinctTargetPercent": 0.5128,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1647,
-  "combinedAllThreeStructural": 1648,
+  "stagedAllThreeInternal": 1657,
+  "combinedAllThreeStructural": 1658,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1554,
+      "newWrittenAndInternallyChecked": 1564,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1655,
-      "combinedStructurallyComplete": 1653
+      "combinedWritten": 1665,
+      "combinedStructurallyComplete": 1663
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1554,
+      "newWrittenAndInternallyChecked": 1564,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1654,
-      "combinedStructurallyComplete": 1649
+      "combinedWritten": 1664,
+      "combinedStructurallyComplete": 1659
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1554,
+      "newWrittenAndInternallyChecked": 1564,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2548,
-      "combinedStructurallyComplete": 2548
+      "combinedWritten": 2558,
+      "combinedStructurallyComplete": 2558
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1469,
-      "cumulative": 1506
+      "stagedNew": 1479,
+      "cumulative": 1516
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 118,
-      "cumulative": 265
+      "stagedNew": 128,
+      "cumulative": 275
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 510,
-      "cumulative": 1096
+      "stagedNew": 512,
+      "cumulative": 1098
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 196,
-      "cumulative": 289
+      "stagedNew": 198,
+      "cumulative": 291
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 391,
-      "cumulative": 535
+      "stagedNew": 393,
+      "cumulative": 537
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 453,
-      "cumulative": 593
+      "stagedNew": 457,
+      "cumulative": 597
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 47878144,
-    "activePayloadBytes": 40204262,
-    "newPayloadBytes": 39151152,
+    "bytes": 48181248,
+    "activePayloadBytes": 40477705,
+    "newPayloadBytes": 39424595,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3255,6 +3255,11 @@
         "bytes": 9610
       },
       {
+        "file": "foundation-lower-secondary-rational-meaning.json",
+        "sha256": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2",
+        "bytes": 10014
+      },
+      {
         "file": "foundation-lower-secondary-signed-meaning.json",
         "sha256": "1d96a1c87ea3560fb8c18760f79b66163d579a887e84d5e5b5252d8bd4f14ca7",
         "bytes": 10254
@@ -4418,6 +4423,16 @@
         "file": "math-lower-secondary-integer-sums-lesson.json",
         "sha256": "e00dd8cddac33e5c233a7c77df85699a97f2da7ee58ba388a398451ef18168c8",
         "bytes": 3413
+      },
+      {
+        "file": "math-lower-secondary-rational-meaning-guide.md",
+        "sha256": "cb134a0cdba6a0b7ab62f9e0bc48b2b84c75ea6c5a7ea910b7e76ba90d5c536b",
+        "bytes": 2165
+      },
+      {
+        "file": "math-lower-secondary-rational-meaning-lesson.json",
+        "sha256": "5ea53ade597dd9084e37ceb466185913ec4d27b9a623df5482d24079377c8bf8",
+        "bytes": 3540
       },
       {
         "file": "math-lower-secondary-signed-meaning-guide.md",
@@ -6505,9 +6520,29 @@
         "bytes": 9749
       },
       {
+        "file": "rational-equivalence-models.txt",
+        "sha256": "a54a8bdfd6b793e21956d730f15b5d6af403c74ae0449a1ab845741826dd5978",
+        "bytes": 10082
+      },
+      {
+        "file": "rational-equivalence-uses.txt",
+        "sha256": "ea08dae739abc0877ad3c5267bbcc30a6073e0d1f69254628340909b37442621",
+        "bytes": 10891
+      },
+      {
+        "file": "rational-meaning-logic.txt",
+        "sha256": "90fb5b9a59c7ee1f35b42050aa127c847907845b4a662f635fc9895108f51b79",
+        "bytes": 13491
+      },
+      {
         "file": "rational-meaning-models.txt",
         "sha256": "1ff18aa65e34d70404c4664f3a285f5431002dd1b450306c33c41eba1120db13",
         "bytes": 9616
+      },
+      {
+        "file": "rational-meaning-quotients.txt",
+        "sha256": "e8de3e7c6dfe86793cb7744b05561a966b7dd0275f30b1c9e5e1a82efc731af7",
+        "bytes": 34064
       },
       {
         "file": "rational-meaning-uses.txt",
@@ -6941,29 +6976,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1647,
-      "questionAndGradingProjection": 1639,
+      "boundedRegistryAndPublicationRejection": 1657,
+      "questionAndGradingProjection": 1649,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 35777.574,
-      "verifiedRssBytes": 521060352
+      "verifiedMs": 33535.0243,
+      "verifiedRssBytes": 392400896
     },
-    "checkpoint": "authoring/integer-mixed-order.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/rational-meaning-quotients.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-integer-mixed@1",
+        "unit": "unit:foundation-lower-secondary-rational-meaning@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": [
-          "concept:foundation-lower-secondary-integer-powers@1"
-        ],
-        "disciplineCount": 1506,
-        "levelCount": 265,
+        "prerequisites": ["concept:foundation-lower-secondary-integer-mixed@1"],
+        "disciplineCount": 1516,
+        "levelCount": 275,
         "unitCount": 10
       }
     ],
@@ -6973,7 +7006,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-lower-secondary-integer-mixed-lesson.json check. Use math-lower-secondary-integer-mixed-guide.md. Last integer-mixed-order. Next define rational numbers by integer quotients with nonzero denominators."
+    "resume": "math-lower-secondary-rational-meaning-lesson.json check. Use math-lower-secondary-rational-meaning-guide.md. Last rational-meaning-quotients. Next normalize signs and reduce equivalent fractions."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -7014,11 +7047,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1512,
+    "privateSamples": 1522,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 13608,
-    "privateFeedbackLanguageRenderChecks": 13608,
-    "privateGradingResponseChecks": 18147,
+    "privateQuestionLanguageRenderChecks": 13698,
+    "privateFeedbackLanguageRenderChecks": 13698,
+    "privateGradingResponseChecks": 18285,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -7061,24 +7094,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T08:21:13.301Z",
+  "checkedAt": "2026-12-26T08:24:21.585Z",
   "gitCheckpoint": {
-    "commit": "99b26d21df70506a03d7a09a4684a89e56c0db43",
-    "stagedNew": 1544,
+    "commit": "e3ef3a1a6520af380932090e98ce8c0199469ef9",
+    "stagedNew": 1554,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1465,
+    "newOriginals": 1475,
     "existingCompletions": 20,
-    "distinctQuestions": 1485,
-    "lessonTranslations": 1564,
+    "distinctQuestions": 1495,
+    "lessonTranslations": 1576,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 263,
-    "distinctTranslatedRecordIds": 14282,
+    "acceptedReceipts": 264,
+    "distinctTranslatedRecordIds": 14382,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

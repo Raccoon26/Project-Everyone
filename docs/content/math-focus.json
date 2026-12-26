@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-integer-mixed@1",
+  "activeUnit": "unit:foundation-lower-secondary-rational-meaning@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Evaluate expressions by grouping, exponents and equal-priority rules, explain errors and check contextual models.",
+  "nextObjective": "Recognize rational numbers as quotients of integers with nonzero denominators. Explain why integers and terminating decimals qualify.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -11070,9 +11070,92 @@
         "recovery"
       ],
       "scopeNote": "No zero or negative exponents are presumed."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-integer-mixed@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-integer-powers@1",
+      "objective": "learning-objective:foundation-lower-secondary-integer-mixed@1",
+      "concept": "concept:foundation-lower-secondary-integer-mixed@1",
+      "course": "course:foundation-lower-secondary-integer-mixed@1",
+      "draftReceipts": [
+        "24a4de197eb3c96aff7501c552c59efad481d10d5831f7e38c01442d810d1a26"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-integer-mixed.json",
+      "lesson": "math-lower-secondary-integer-mixed-lesson.json",
+      "guide": "math-lower-secondary-integer-mixed-guide.md",
+      "checkpoint": "authoring/integer-mixed-order.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "absoluteChecks": 4001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Enumerated five distinct placements and all six card arrangements. Distinguished an undefined quotient from a zero answer and a change in mass from actual mass. Checked the absolute value argument by sign and for 4,001 integers.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "All five placements, all six card orders and four divisors were checked independently. Verified nesting and the minus sign on the full group.",
+        "Checked the car by rebuilding total mass changes and the tray problem by cancelling the common load. Verified the sign argument for absolute value on 4,001 inputs."
+      ],
+      "practiceChecks": [
+        "Show why two successive divisions can use a product of nonzero divisors.",
+        "Distinguish subtracting a square from squaring a difference."
+      ],
+      "coverage": "Mixed integer expressions, precedence, parentheses, sign scope, operation order, application, inverse reasoning and explanation.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact integer quotients and undefined inputs. Nonintegral quotients lead into rational numbers."
     }
   ],
-  "activeReason": "Combine justified signed operations before extending the number system to rational quotients.",
+  "activeReason": "Extend exact division beyond integer answers, reusing equal shares, decimal place value and signed integer operations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -11208,21 +11291,22 @@
     "unit:foundation-lower-secondary-integer-products@1": "ddfcc648aa7bcffeefa1ba759aaf505de37f9c39ec0887a4f06dcdcb0a049b5b",
     "unit:foundation-lower-secondary-integer-division@1": "6d75203f27138b8ba6881343b55f2d93cc9639f7e9f5388f28a26cc90d80ef3d",
     "unit:foundation-lower-secondary-integer-powers@1": "891f441b04a7d96ba4011dccc35350ceb28432a6bebed765e13a943d784f47fd",
-    "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816"
+    "unit:foundation-lower-secondary-integer-mixed@1": "b5cc648fcd4fbeeba68ecd328fb5bac0b8f3c168d1edb70983895dc7e4d14816",
+    "unit:foundation-lower-secondary-rational-meaning@1": "97b5d8dbcb83f9dd02669c39ad7297710dfc5609eec2ff9685ade49b26ba72f2"
   },
-  "pendingAfter": "Recognize rational numbers as ratios of integers with nonzero denominator.",
+  "pendingAfter": "Normalize signs and reduce equivalent fractions.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-integer-mixed@1",
+    "unit": "unit:foundation-lower-secondary-rational-meaning@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-integer-powers@1",
-    "objective": "learning-objective:foundation-lower-secondary-integer-mixed@1",
-    "concept": "concept:foundation-lower-secondary-integer-mixed@1",
-    "course": "course:foundation-lower-secondary-integer-mixed@1",
+    "prerequisite": "concept:foundation-lower-secondary-integer-mixed@1",
+    "objective": "learning-objective:foundation-lower-secondary-rational-meaning@1",
+    "concept": "concept:foundation-lower-secondary-rational-meaning@1",
+    "course": "course:foundation-lower-secondary-rational-meaning@1",
     "draftReceipts": [
-      "24a4de197eb3c96aff7501c552c59efad481d10d5831f7e38c01442d810d1a26"
+      "8d62847366e5928eb99d963568439ec0665d21ea70c90751cae410a1eebeeac5"
     ],
     "recordsAdded": 161,
     "newDrafts": 10,
@@ -11236,8 +11320,8 @@
       },
       "type": {
         "choice": 2,
-        "multiple": 1,
-        "numeric": 3,
+        "multiple": 2,
+        "numeric": 2,
         "proof": 4
       }
     },
@@ -11245,10 +11329,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-integer-mixed.json",
-    "lesson": "math-lower-secondary-integer-mixed-lesson.json",
-    "guide": "math-lower-secondary-integer-mixed-guide.md",
-    "checkpoint": "authoring/integer-mixed-order.txt",
+    "sourcePacket": "foundation-lower-secondary-rational-meaning.json",
+    "lesson": "math-lower-secondary-rational-meaning-lesson.json",
+    "guide": "math-lower-secondary-rational-meaning-guide.md",
+    "checkpoint": "authoring/rational-meaning-quotients.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 4,
@@ -11256,9 +11340,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 99,
+      "responseChecks": 138,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "absoluteChecks": 4001,
+      "consecutivePairs": 4096,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -11267,7 +11351,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Enumerated five distinct placements and all six card arrangements. Distinguished an undefined quotient from a zero answer and a change in mass from actual mass. Checked the absolute value argument by sign and for 4,001 integers.",
+    "review": "Checked all twelve candidate numerator and denominator pairs and verified the count by quarters. Tested 4,096 consecutive pairs, a zero divisor in the product and the shared-clay counterexample. Matched decimal place and direction of each ratio.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

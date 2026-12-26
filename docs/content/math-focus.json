@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-equality-meaning@1",
+  "activeUnit": "unit:foundation-lower-secondary-equality-balance@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read both sides of an equality, check solutions by substitution and identify the domain of an identity.",
+  "nextObjective": "Decide when an operation on both sides is defined and reversible.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -14154,9 +14154,92 @@
         "recovery"
       ],
       "scopeNote": "Full calendar blocks within one month. The measurement bound assumes an exact calculation from the reading."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-equality-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-synthesis@1",
+      "objective": "learning-objective:foundation-lower-secondary-equality-meaning@1",
+      "concept": "concept:foundation-lower-secondary-equality-meaning@1",
+      "course": "course:foundation-lower-secondary-equality-meaning@1",
+      "draftReceipts": [
+        "37999a75781858bc94793c7a79cda353a727984e443674d20bf2cee9a92ee5fb"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-equality-meaning.json",
+      "lesson": "math-lower-secondary-equality-meaning-lesson.json",
+      "guide": "math-lower-secondary-equality-meaning-guide.md",
+      "checkpoint": "authoring/equality-meaning-solutions.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "substitutionPairs": 160801,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Distinguished repeated records from distinct solutions, finite from recurring decimals, identities from checks at a point and undefined expressions from false equalities. Tested 160,801 signed pairs in addition to the symbolic justification.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared both sides and restricted domains. Repeated tuples count as separate observations but equivalent numeral cards do not add solutions.",
+        "Verified 160,801 signed substitution pairs in addition to the identity proof. Distinguished zero denominators from false equalities."
+      ],
+      "practiceChecks": [
+        "Compare one valid and one invalid table row.",
+        "Use a repeated variable consistently."
+      ],
+      "coverage": "Equality, substitution, order of sides, identities, counterexamples, chain and domain.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Real inputs except where restricted. Checking a finite sample is not a proof of an identity over the reals."
     }
   ],
-  "activeReason": "Establish what a solution means before changing an equation or trying to solve it.",
+  "activeReason": "Use equal values to justify preserving the complete solution set, including the restriction on division.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -14329,23 +14412,24 @@
     "unit:foundation-lower-secondary-algebra-model@1": "b9a699cae54c62f55bd2a2a28cf3c55850a2b83de67a17f19db27261863e69c9",
     "unit:foundation-lower-secondary-algebra-pattern@1": "1ddbe7a9f9d6619ccfb91068ea1ecc47e23936d767e2b63a8b653924e7d183cd",
     "unit:foundation-lower-secondary-algebra-synthesis@1": "021348c3acd2aaea89d5c6fd10317b38462dbf1da813f831d2828942b8c4a8f5",
-    "unit:foundation-lower-secondary-equality-meaning@1": "51a7b6579c2c39f8ff49d73de64d5e714a12c3b5c0f2d57213cec77321d7c548"
+    "unit:foundation-lower-secondary-equality-meaning@1": "51a7b6579c2c39f8ff49d73de64d5e714a12c3b5c0f2d57213cec77321d7c548",
+    "unit:foundation-lower-secondary-equality-balance@1": "17158996ceebf0c390f00277f720bcf8871f596fd69570d7961034dbfbb254af"
   },
-  "pendingAfter": "Explain which operations on both sides preserve exactly the same solutions.",
+  "pendingAfter": "Review existing linear equation editions before deriving the inverse operation methods.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-equality-meaning@1",
+    "unit": "unit:foundation-lower-secondary-equality-balance@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-synthesis@1",
-    "objective": "learning-objective:foundation-lower-secondary-equality-meaning@1",
-    "concept": "concept:foundation-lower-secondary-equality-meaning@1",
-    "course": "course:foundation-lower-secondary-equality-meaning@1",
+    "prerequisite": "concept:foundation-lower-secondary-equality-meaning@1",
+    "objective": "learning-objective:foundation-lower-secondary-equality-balance@1",
+    "concept": "concept:foundation-lower-secondary-equality-balance@1",
+    "course": "course:foundation-lower-secondary-equality-balance@1",
     "draftReceipts": [
-      "37999a75781858bc94793c7a79cda353a727984e443674d20bf2cee9a92ee5fb"
+      "188eb91a9e8a089cbdfee827d59aca5fb1b61782c0e17f783ce13c03d21f3d1a"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -14356,30 +14440,29 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
+        "choice": 4,
         "multiple": 2,
-        "numeric": 2,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-equality-meaning.json",
-    "lesson": "math-lower-secondary-equality-meaning-lesson.json",
-    "guide": "math-lower-secondary-equality-meaning-guide.md",
-    "checkpoint": "authoring/equality-meaning-solutions.txt",
+    "sourcePacket": "foundation-lower-secondary-equality-balance.json",
+    "lesson": "math-lower-secondary-equality-balance-lesson.json",
+    "guide": "math-lower-secondary-equality-balance-guide.md",
+    "checkpoint": "authoring/equality-balance-reversible.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "substitutionPairs": 160801,
+      "operationPairs": 279937,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -14388,7 +14471,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Distinguished repeated records from distinct solutions, finite from recurring decimals, identities from checks at a point and undefined expressions from false equalities. Tested 160,801 signed pairs in addition to the symbolic justification.",
+    "review": "Verified reversible operations, unequal divisors, rounding, squaring, a positive factor, an irrational counterexample, cross products and information lost by eliminating the middle term. The earlier pattern lesson has a separate private r2 particle correction awaiting intake. No replacement of the earlier edition.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

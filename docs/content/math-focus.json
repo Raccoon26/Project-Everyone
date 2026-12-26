@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-range@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadratic-points@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Find attained extrema of quadratics on restricted real and integer domains.",
+  "nextObjective": "Determine a quadratic from independent information and check whether the data suffice.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18465,9 +18465,92 @@
         "recovery"
       ],
       "scopeNote": "Relate coefficients and symmetry to the locations and number of intersections."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-range@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-features@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-range@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-range@1",
+      "course": "course:foundation-lower-secondary-quadratic-range@1",
+      "draftReceipts": [
+        "e8ce42210cf7c67502ceb1292e6fc2049bf2bff069789a8c0f74e68ad66d5621"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-range.json",
+      "lesson": "math-lower-secondary-quadratic-range-lesson.json",
+      "guide": "math-lower-secondary-quadratic-range-guide.md",
+      "checkpoint": "authoring/quadratic-range-endpoints.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rangeChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 8,001 domain and endpoint cases, including the same output obtained elsewhere, a missing extreme and discrete ties. Verified maximum deviation from both extremes and sampled 6,145 settings.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked both endpoints, a missing boundary with a second preimage, the vertex and the discrete domain.",
+        "Compared a limited graphing window with the full interval, computed the greatest absolute deviation and proved non-attainment by halving an input."
+      ],
+      "practiceChecks": [
+        "Read an excluded endpoint and find another point at its height.",
+        "Decide which extreme disappears when the opposite endpoint is excluded too."
+      ],
+      "coverage": "Restricted quadratic functions, extrema, open boundaries and integer inputs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Test which values can occur on a given interval."
     }
   ],
-  "activeReason": "Move from the vertex of an entire graph to limits on available inputs and test whether boundary values actually occur.",
+  "activeReason": "Use the axis, differences in outputs, and point substitution to test uniqueness and consistency before solving.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18692,9 +18775,10 @@
     "unit:foundation-lower-secondary-quadratic-graph@1": "dd1b84829e4d0e16b30f9d3a386a29b0f6cde31d702d5aa04ca497c0d285f745",
     "unit:foundation-lower-secondary-quadratic-shifts@1": "57b672d303d20acccd6ee3ea508021365bb9ca81051376d4b6f3308002571651",
     "unit:foundation-lower-secondary-quadratic-features@1": "bdc8e99d111c5dc07e11be4331e3420e89dc2ba5ea407305d43dee9cc920a6d1",
-    "unit:foundation-lower-secondary-quadratic-range@1": "1cb32fb36c16f25ffbebdcff16e994aa94f91c45e32822f08f3b8d5cba489281"
+    "unit:foundation-lower-secondary-quadratic-range@1": "1cb32fb36c16f25ffbebdcff16e994aa94f91c45e32822f08f3b8d5cba489281",
+    "unit:foundation-lower-secondary-quadratic-points@1": "b4ea2d7a991c7294eb267feb1992fd501116cf9ac9fa1631e1c203c3cffba511"
   },
-  "pendingAfter": "determining a quadratic from constraints",
+  "pendingAfter": "lines meeting parabolas",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18749,53 +18833,53 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-range@1",
+    "unit": "unit:foundation-lower-secondary-quadratic-points@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-features@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-range@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-range@1",
-    "course": "course:foundation-lower-secondary-quadratic-range@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-range@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadratic-points@1",
+    "concept": "concept:foundation-lower-secondary-quadratic-points@1",
+    "course": "course:foundation-lower-secondary-quadratic-points@1",
     "draftReceipts": [
-      "e8ce42210cf7c67502ceb1292e6fc2049bf2bff069789a8c0f74e68ad66d5621"
+      "f435d8b83e675f134f8fe2ecf703766e5479b9bcc77c9d819a18dca16f7ddc42"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 4
+        "standard": 3
       },
       "type": {
-        "choice": 3,
-        "multiple": 2,
+        "choice": 1,
+        "multiple": 3,
         "numeric": 3,
-        "proof": 2
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-range.json",
-    "lesson": "math-lower-secondary-quadratic-range-lesson.json",
-    "guide": "math-lower-secondary-quadratic-range-guide.md",
-    "checkpoint": "authoring/quadratic-range-endpoints.txt",
+    "sourcePacket": "foundation-lower-secondary-quadratic-points.json",
+    "lesson": "math-lower-secondary-quadratic-points-lesson.json",
+    "guide": "math-lower-secondary-quadratic-points-guide.md",
+    "checkpoint": "authoring/quadratic-points-constraints.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 150,
+      "responseChecks": 174,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "rangeChecks": 8001,
+      "constraintChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18804,7 +18888,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked 8,001 domain and endpoint cases, including the same output obtained elsewhere, a missing extreme and discrete ties. Verified maximum deviation from both extremes and sampled 6,145 settings.",
+    "review": "Tested three independent coordinate pairs, two points with an additional constraint, a collinear triple and an inconsistent pair. Checked heights, differences and a disappearing leading term across 8,001 parameter values.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

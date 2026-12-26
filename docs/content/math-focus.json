@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-like@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-factor@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Identify like terms, combine signed coefficients and explain why values are preserved.",
+  "nextObjective": "Expand linear expressions and extract common factors, including negative and fractional factors.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13564,9 +13564,92 @@
         "recovery"
       ],
       "scopeNote": "Degree is determined after simplification. Degree of the zero polynomial is left undefined."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-like@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-terms@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-like@1",
+      "concept": "concept:foundation-lower-secondary-algebra-like@1",
+      "course": "course:foundation-lower-secondary-algebra-like@1",
+      "draftReceipts": [
+        "c75d934bfc3d9a6765464d70665014871c14762861b777e747c16aa309ecb894"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-like.json",
+      "lesson": "math-lower-secondary-algebra-like-lesson.json",
+      "guide": "math-lower-secondary-algebra-like-guide.md",
+      "checkpoint": "authoring/algebra-like-collect.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "likeTermPairs": 130321,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all eight sign patterns for a unique reconstruction, counted pairs, used 130,321 input pairs and justified why integer coefficients cannot cancel a half integer. Replaced a counterexample too close to the substitution exercise. Retested the product in exact integer arithmetic after the checker distinguished signed zeros.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the eight sign patterns, counted pairs, cleared fractional denominators, and tested simplifications with 130,321 input pairs. Recomputed the product with exact integers to avoid distinguishing positive and negative zero.",
+        "Replaced a second counterexample on evaluating at one input with a sign reconstruction. Preserved the three original drafts separately from the selected batch."
+      ],
+      "practiceChecks": [
+        "Group negative coefficients and keep the other variable separate.",
+        "Put commuted factors in matching order before subtracting."
+      ],
+      "coverage": "Matching exponents, signed and fractional coefficients, constant terms, reconstruction, cancellation, restrictions and invariance of values.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use the same meaning for each letter throughout an expression. Additional equality constraints are stated explicitly."
     }
   ],
-  "activeReason": "Verify that powers and variable parts match before collecting terms. Distinguish a universal rewrite from a constraint on inputs.",
+  "activeReason": "Connect repeated terms to the distributive property in both directions before adding and subtracting whole expressions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13732,21 +13815,22 @@
     "unit:foundation-lower-secondary-algebra-notation@1": "3a93feba738be3116ed47a2196128a1f8891750f53e6fb428dcfc92fe3746723",
     "unit:foundation-lower-secondary-algebra-substitution@1": "f4092f4fb580aef7e58d5fd4b336216b556e2b93b5d1cddcbee91549383da199",
     "unit:foundation-lower-secondary-algebra-terms@1": "e2f391e93f6e854a686d64a7470ea343328c03c107c7753fc44490afc8701492",
-    "unit:foundation-lower-secondary-algebra-like@1": "eb18d09929106f390851650e24f7bd8e213ce3304dbab1c118b72c25080ed99c"
+    "unit:foundation-lower-secondary-algebra-like@1": "eb18d09929106f390851650e24f7bd8e213ce3304dbab1c118b72c25080ed99c",
+    "unit:foundation-lower-secondary-algebra-factor@1": "270b2419189e798217407f44e6641edf2012b0bfc510fdc41a8d89136316df2d"
   },
-  "pendingAfter": "Distribute multiplication over a sum or difference and factor a common multiplier.",
+  "pendingAfter": "Add and subtract linear expressions and recover missing expressions.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-like@1",
+    "unit": "unit:foundation-lower-secondary-algebra-factor@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-terms@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-like@1",
-    "concept": "concept:foundation-lower-secondary-algebra-like@1",
-    "course": "course:foundation-lower-secondary-algebra-like@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-like@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-factor@1",
+    "concept": "concept:foundation-lower-secondary-algebra-factor@1",
+    "course": "course:foundation-lower-secondary-algebra-factor@1",
     "draftReceipts": [
-      "c75d934bfc3d9a6765464d70665014871c14762861b777e747c16aa309ecb894"
+      "283ed1734a881b66565c3019403bf1b74ada4bdb747ab29935c3c619900c5b93"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -13754,14 +13838,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
-        "introductory": 2,
+        "advanced": 5,
+        "introductory": 1,
         "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -13769,10 +13853,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-like.json",
-    "lesson": "math-lower-secondary-algebra-like-lesson.json",
-    "guide": "math-lower-secondary-algebra-like-guide.md",
-    "checkpoint": "authoring/algebra-like-collect.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-factor.json",
+    "lesson": "math-lower-secondary-algebra-factor-lesson.json",
+    "guide": "math-lower-secondary-algebra-factor-guide.md",
+    "checkpoint": "authoring/algebra-factor-distribute.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -13780,9 +13864,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "likeTermPairs": 130321,
+      "distributiveInputs": 40001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13791,7 +13875,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked all eight sign patterns for a unique reconstruction, counted pairs, used 130,321 input pairs and justified why integer coefficients cannot cancel a half integer. Replaced a counterexample too close to the substitution exercise. Retested the product in exact integer arithmetic after the checker distinguished signed zeros.",
+    "review": "Compared expanded and factored forms on 40,001 integers and checked sign, coprimality and scaling separately. Used exact integer results for the nested product after detecting signed zero. Verified the parity proof requires an integer input. Matched the leading English multiplier to the source expression in all three reordered lesson lines.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1854,
+  "stagedNew": 1864,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2854,
-  "remainingDistinctQuestions": 497146,
-  "distinctTargetPercent": 0.5708,
+  "cumulativeOriginalCandidates": 2864,
+  "remainingDistinctQuestions": 497136,
+  "distinctTargetPercent": 0.5728,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1947,
-  "combinedAllThreeStructural": 1948,
+  "stagedAllThreeInternal": 1957,
+  "combinedAllThreeStructural": 1958,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1854,
+      "newWrittenAndInternallyChecked": 1864,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1955,
-      "combinedStructurallyComplete": 1953
+      "combinedWritten": 1965,
+      "combinedStructurallyComplete": 1963
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1854,
+      "newWrittenAndInternallyChecked": 1864,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1954,
-      "combinedStructurallyComplete": 1949
+      "combinedWritten": 1964,
+      "combinedStructurallyComplete": 1959
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1854,
+      "newWrittenAndInternallyChecked": 1864,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2848,
-      "combinedStructurallyComplete": 2848
+      "combinedWritten": 2858,
+      "combinedStructurallyComplete": 2858
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1769,
-      "cumulative": 1806
+      "stagedNew": 1779,
+      "cumulative": 1816
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 418,
-      "cumulative": 565
+      "stagedNew": 428,
+      "cumulative": 575
     },
     "4": {
       "registered": 198,
@@ -226,18 +226,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 592,
-      "cumulative": 1178
+      "stagedNew": 595,
+      "cumulative": 1181
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 245,
-      "cumulative": 338
+      "stagedNew": 247,
+      "cumulative": 340
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 462,
-      "cumulative": 606
+      "stagedNew": 464,
+      "cumulative": 608
     },
     "order": {
       "registered": 37,
@@ -246,8 +246,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 551,
-      "cumulative": 691
+      "stagedNew": 554,
+      "cumulative": 694
     },
     "symbolic": {
       "registered": 0,
@@ -315,9 +315,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 56557568,
-    "activePayloadBytes": 48034159,
-    "newPayloadBytes": 46981049,
+    "bytes": 56832000,
+    "activePayloadBytes": 48283314,
+    "newPayloadBytes": 47230204,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2250,6 +2250,11 @@
         "bytes": 10523
       },
       {
+        "file": "algebra-factor-distribute.txt",
+        "sha256": "f48b995d6d49746b8c5d0e921ccdc0a672d3230e81fcb82b970a8c17edddbe11",
+        "bytes": 25913
+      },
+      {
         "file": "algebra-factor-logic.txt",
         "sha256": "b3083da7163fe81071e50182923431b28786149809661fc5b350a12d40ea5d7c",
         "bytes": 11192
@@ -2305,6 +2310,11 @@
         "bytes": 10356
       },
       {
+        "file": "algebra-model-models.txt",
+        "sha256": "da7173a8b68e3c38be6bb15bf97cef036038bdfd230fce2612a0232215d4b2cb",
+        "bytes": 7441
+      },
+      {
         "file": "algebra-notation-grouping.txt",
         "sha256": "511aea9080dc45179319347211efb5a69c54195f0062d047c9cd65ad53ac2f50",
         "bytes": 28145
@@ -2325,6 +2335,21 @@
         "bytes": 8832
       },
       {
+        "file": "algebra-scaling-logic.txt",
+        "sha256": "14c0f465241fbd80458e44d75c999b18556f8ee98db6fa010924b3548fd3fa9c",
+        "bytes": 10890
+      },
+      {
+        "file": "algebra-scaling-models.txt",
+        "sha256": "3bd0ecf9b2947fdaf6a4094de7789e1fd756436e60b733a4ccdd2229c42fd6d1",
+        "bytes": 6471
+      },
+      {
+        "file": "algebra-scaling-uses.txt",
+        "sha256": "35ea23c95a4967b50b18581da9dd478bf310dd7d0d220ac1700896daa606c6f5",
+        "bytes": 8427
+      },
+      {
         "file": "algebra-substitution-evaluate.txt",
         "sha256": "d51bdccf92892ddae716145a3c863710edba0342b67011cecd297e8fecef4b4a",
         "bytes": 26319
@@ -2343,6 +2368,11 @@
         "file": "algebra-substitution-uses.txt",
         "sha256": "5e32a9b061b4f6cb13377b7f5abdce2f218482645f13b8fb232fa7c3cdf2303c",
         "bytes": 9113
+      },
+      {
+        "file": "algebra-sums-logic.txt",
+        "sha256": "f91d9dd5c47fca0bb683647bfd020a08bcfc6cc0209ab567f70bed64b3b073f4",
+        "bytes": 9698
       },
       {
         "file": "algebra-sums-models.txt",
@@ -3338,6 +3368,11 @@
         "file": "foundation-lower-secondary-absolute-value.json",
         "sha256": "7a67698282b188f647f17f49350f74deafc55544ae11f8fca523166597d12683",
         "bytes": 9788
+      },
+      {
+        "file": "foundation-lower-secondary-algebra-factor.json",
+        "sha256": "270b2419189e798217407f44e6641edf2012b0bfc510fdc41a8d89136316df2d",
+        "bytes": 9915
       },
       {
         "file": "foundation-lower-secondary-algebra-like.json",
@@ -4633,6 +4668,16 @@
         "file": "math-lower-secondary-absolute-value-lesson.json",
         "sha256": "4d5000a5a699a70869f1a9afdb68f1d1a04d09f8927c9e4450bc04c2d5fb496c",
         "bytes": 3239
+      },
+      {
+        "file": "math-lower-secondary-algebra-factor-guide.md",
+        "sha256": "76f7e751a8de2703953d1a1654f33ae92de32130fc34ae6f2256fe6f846b074f",
+        "bytes": 2904
+      },
+      {
+        "file": "math-lower-secondary-algebra-factor-lesson.json",
+        "sha256": "b6491fecebcf65d79bb14db3640b65ed1f549eefcbc621e3a39a02ea246495f9",
+        "bytes": 3518
       },
       {
         "file": "math-lower-secondary-algebra-like-guide.md",
@@ -8016,27 +8061,27 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1947,
-      "questionAndGradingProjection": 1939,
+      "boundedRegistryAndPublicationRejection": 1957,
+      "questionAndGradingProjection": 1949,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 46189.7372,
-      "verifiedRssBytes": 562663424
+      "verifiedMs": 45052.801699999996,
+      "verifiedRssBytes": 564633600
     },
-    "checkpoint": "authoring/algebra-like-collect.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/algebra-factor-distribute.txt + authoring/completions-021.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-algebra-like@1",
+        "unit": "unit:foundation-lower-secondary-algebra-factor@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
-        "prerequisites": ["concept:foundation-lower-secondary-algebra-terms@1"],
-        "disciplineCount": 1806,
-        "levelCount": 565,
+        "prerequisites": ["concept:foundation-lower-secondary-algebra-like@1"],
+        "disciplineCount": 1816,
+        "levelCount": 575,
         "unitCount": 10
       }
     ],
@@ -8046,7 +8091,7 @@
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
     ],
-    "resume": "math-lower-secondary-algebra-like-lesson.json check. Use math-lower-secondary-algebra-like-guide.md. Last algebra-like-collect. Next expand and factor with the distributive property."
+    "resume": "math-lower-secondary-algebra-factor-lesson.json check. Use math-lower-secondary-algebra-factor-guide.md. Last algebra-factor-distribute. Next add and subtract whole linear expressions and verify inverse checks."
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -8087,11 +8132,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1812,
+    "privateSamples": 1822,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 16308,
-    "privateFeedbackLanguageRenderChecks": 16308,
-    "privateGradingResponseChecks": 22056,
+    "privateQuestionLanguageRenderChecks": 16398,
+    "privateFeedbackLanguageRenderChecks": 16398,
+    "privateGradingResponseChecks": 22203,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -8134,24 +8179,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T09:55:32.539Z",
+  "checkedAt": "2026-12-26T09:59:03.295Z",
   "gitCheckpoint": {
-    "commit": "b8260e79ffcaaf2b798e36f149b26ce5b9751858",
-    "stagedNew": 1844,
+    "commit": "359fc4a2e6fe281d185f0e261ad5a51713f37f97",
+    "stagedNew": 1854,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 3,
     "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1765,
+    "newOriginals": 1775,
     "existingCompletions": 20,
-    "distinctQuestions": 1785,
-    "lessonTranslations": 1924,
+    "distinctQuestions": 1795,
+    "lessonTranslations": 1936,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 293,
-    "distinctTranslatedRecordIds": 17238,
+    "acceptedReceipts": 294,
+    "distinctTranslatedRecordIds": 17336,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

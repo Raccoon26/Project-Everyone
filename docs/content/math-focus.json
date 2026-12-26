@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-root-estimate@1",
+  "activeUnit": "unit:foundation-lower-secondary-irrational-meaning@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Bracket square roots, distinguish digits from rounded values and compare with an exact tolerance.",
+  "nextObjective": "Distinguish rational and irrational real numbers and demonstrate why finite precision alone cannot establish irrationality.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -12321,9 +12321,92 @@
         "recovery"
       ],
       "scopeNote": "Real square roots with exact results. Closer approximation and irrationality follow separately."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-root-estimate@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-square-roots@1",
+      "objective": "learning-objective:foundation-lower-secondary-root-estimate@1",
+      "concept": "concept:foundation-lower-secondary-root-estimate@1",
+      "course": "course:foundation-lower-secondary-root-estimate@1",
+      "draftReceipts": [
+        "d1b25ea50480e07bb1183f57092b107d2f27b64304ab5c844cf40bda7aed8585"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-root-estimate.json",
+      "lesson": "math-lower-secondary-root-estimate-lesson.json",
+      "guide": "math-lower-secondary-root-estimate-guide.md",
+      "checkpoint": "authoring/root-estimate-bounds.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "positiveFractionCases": 4950,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared squares at both endpoints with exact scaled integers. Tested a double-rounding error, a strict tolerance and the difference between averaging lengths and averaging areas. Checked signs and the half-open inverse rounding interval.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recomputed digit intervals by scaled integer squaring. Checked both ties, a double rounding, and a tolerance that fails despite matching one-place displays.",
+        "Reversed the inequality for negatives and compared squared midpoints with averages of squares. Checked 4,950 positive fraction representations below one."
+      ],
+      "practiceChecks": [
+        "Find adjacent hundredths that bound the positive square root of eleven.",
+        "Choose the closer endpoint using the square of the midpoint."
+      ],
+      "coverage": "Monotonicity on nonnegative arguments, digits versus rounding, strict boundaries, negative roots, tolerance, required coverage and midpoint reasoning.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Base ten rounding of nonnegative values with ties up. Irrationality requires a separate argument."
     }
   ],
-  "activeReason": "Using nonnegative square roots, students can locate a value without assuming a short decimal is exact.",
+  "activeReason": "After estimating roots, compare representations with actual values and show that some lengths cannot be ratios of integers.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -12474,57 +12557,58 @@
     "unit:foundation-lower-secondary-rational-repeat@1": "8e541884179560c555b384dde1ecebd8c04664ddb4c67254dd7018053a75e502",
     "unit:foundation-lower-secondary-rational-convert@1": "d2e59fe4576c4ef64d80c192d55f779b5fe8839bb102f87d600098c8f403f6aa",
     "unit:foundation-lower-secondary-square-roots@1": "590d0a2787c567c96b5a04f61e9c0040e8a4cd24c5d274b3ee2289084de0a05d",
-    "unit:foundation-lower-secondary-root-estimate@1": "508df46f5d473cb4e0436593664c2ad3e9103725eaccb990d95d9494f641745f"
+    "unit:foundation-lower-secondary-root-estimate@1": "508df46f5d473cb4e0436593664c2ad3e9103725eaccb990d95d9494f641745f",
+    "unit:foundation-lower-secondary-irrational-meaning@1": "dc93d7d6dbf32a0b4db0d30a5393617355855fc55bed54329a82fdf15211b1d4"
   },
-  "pendingAfter": "Distinguish rational from irrational numbers and justify why the square root of two cannot be a ratio of integers.",
+  "pendingAfter": "Locate real values precisely with order, absolute value and rational bounds before working with radicals.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-root-estimate@1",
+    "unit": "unit:foundation-lower-secondary-irrational-meaning@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-square-roots@1",
-    "objective": "learning-objective:foundation-lower-secondary-root-estimate@1",
-    "concept": "concept:foundation-lower-secondary-root-estimate@1",
-    "course": "course:foundation-lower-secondary-root-estimate@1",
+    "prerequisite": "concept:foundation-lower-secondary-root-estimate@1",
+    "objective": "learning-objective:foundation-lower-secondary-irrational-meaning@1",
+    "concept": "concept:foundation-lower-secondary-irrational-meaning@1",
+    "course": "course:foundation-lower-secondary-irrational-meaning@1",
     "draftReceipts": [
-      "d1b25ea50480e07bb1183f57092b107d2f27b64304ab5c844cf40bda7aed8585"
+      "4536ee2c891a582721d242f6bfb59fdab4e22ce47358e3efd1b5098bec837694"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
+        "advanced": 5,
         "introductory": 1,
-        "standard": 3
+        "standard": 4
       },
       "type": {
         "choice": 3,
         "multiple": 1,
-        "numeric": 3,
-        "proof": 3
+        "numeric": 2,
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-root-estimate.json",
-    "lesson": "math-lower-secondary-root-estimate-lesson.json",
-    "guide": "math-lower-secondary-root-estimate-guide.md",
-    "checkpoint": "authoring/root-estimate-bounds.txt",
+    "sourcePacket": "foundation-lower-secondary-irrational-meaning.json",
+    "lesson": "math-lower-secondary-irrational-meaning-lesson.json",
+    "guide": "math-lower-secondary-irrational-meaning-guide.md",
+    "checkpoint": "authoring/irrational-meaning-proofs.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 105,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "positiveFractionCases": 4950,
+      "integerChecks": 160800,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -12533,7 +12617,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared squares at both endpoints with exact scaled integers. Tested a double-rounding error, a strict tolerance and the difference between averaging lengths and averaging areas. Checked signs and the half-open inverse rounding interval.",
+    "review": "Contrasted a terminating approximation with an exact point. Audited the divisibility argument, eventual periodicity and bounded counts. Finite samples support the separate written proofs only.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

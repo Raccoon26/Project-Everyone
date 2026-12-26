@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-algebra-substitution@1",
+  "activeUnit": "unit:foundation-lower-secondary-algebra-terms@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Evaluate expressions by substituting signed and fractional values. Check mathematical and contextual restrictions.",
+  "nextObjective": "Read signed terms and coefficients, distinguish constant terms and determine the degree of a polynomial.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -13398,9 +13398,92 @@
         "recovery"
       ],
       "scopeNote": "Real-valued letters with restrictions inherited from the original operation. Equality at an isolated input does not establish a rewriting rule."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-algebra-substitution@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-algebra-notation@1",
+      "objective": "learning-objective:foundation-lower-secondary-algebra-substitution@1",
+      "concept": "concept:foundation-lower-secondary-algebra-substitution@1",
+      "course": "course:foundation-lower-secondary-algebra-substitution@1",
+      "draftReceipts": [
+        "830a91714633d19458f2628a0b5a10ba683ee74107a068703429c24340616d5c"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-algebra-substitution.json",
+      "lesson": "math-lower-secondary-algebra-substitution-lesson.json",
+      "guide": "math-lower-secondary-algebra-substitution-guide.md",
+      "checkpoint": "authoring/algebra-substitution-evaluate.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "signedInputPairs": 90601,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared signed fractional substitutions, guarded both denominators and checked chained results with 90,601 pairs. Traced unit conversion, thermometer correction and a limit on the order size independently. Clarified the negative cube step to avoid suggesting the cube always differs from the input.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 90,601 pairs of quarter-unit values for simultaneous substitution, reciprocal restrictions, symmetry, chained results and grouping.",
+        "Separated a valid arithmetic result from an unsupported real-world extrapolation. Checked the signed error by reversing the calculation and converted lengths to the required unit."
+      ],
+      "practiceChecks": [
+        "Reject a zero denominator even when the numerator is fixed.",
+        "Replace both occurrences of one letter before multiplying by a fraction."
+      ],
+      "coverage": "Signed values, fractions, powers, repeated letters, division by zero, linked formulas, hidden sums, counterexamples, units and stated limits.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Only substitute values in the mathematical domain of the expression and within the supplied model when interpreting the result."
     }
   ],
-  "activeReason": "Restore implied operations and substitute for every occurrence before moving on to terms and coefficients.",
+  "activeReason": "Separate additive pieces from factors and distinguish a coefficient from an exponent before combining like terms.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -13564,57 +13647,58 @@
     "unit:foundation-lower-secondary-real-synthesis@1": "c0d790f53341a04aae8d6bb21b3b590e56200c102d6b4ebe50d837c1928f6896",
     "unit:foundation-lower-secondary-algebra-meaning@1": "15a09efba74eeca28e517d93eb4b5c3da216792b1edca149448e70dfe7f7bf68",
     "unit:foundation-lower-secondary-algebra-notation@1": "3a93feba738be3116ed47a2196128a1f8891750f53e6fb428dcfc92fe3746723",
-    "unit:foundation-lower-secondary-algebra-substitution@1": "f4092f4fb580aef7e58d5fd4b336216b556e2b93b5d1cddcbee91549383da199"
+    "unit:foundation-lower-secondary-algebra-substitution@1": "f4092f4fb580aef7e58d5fd4b336216b556e2b93b5d1cddcbee91549383da199",
+    "unit:foundation-lower-secondary-algebra-terms@1": "e2f391e93f6e854a686d64a7470ea343328c03c107c7753fc44490afc8701492"
   },
-  "pendingAfter": "Identify signed terms, coefficients, constants and degree and decide whether a simplified expression is linear.",
+  "pendingAfter": "Identify like terms and justify simplifications that preserve all values.",
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-algebra-substitution@1",
+    "unit": "unit:foundation-lower-secondary-algebra-terms@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-algebra-notation@1",
-    "objective": "learning-objective:foundation-lower-secondary-algebra-substitution@1",
-    "concept": "concept:foundation-lower-secondary-algebra-substitution@1",
-    "course": "course:foundation-lower-secondary-algebra-substitution@1",
+    "prerequisite": "concept:foundation-lower-secondary-algebra-substitution@1",
+    "objective": "learning-objective:foundation-lower-secondary-algebra-terms@1",
+    "concept": "concept:foundation-lower-secondary-algebra-terms@1",
+    "course": "course:foundation-lower-secondary-algebra-terms@1",
     "draftReceipts": [
-      "830a91714633d19458f2628a0b5a10ba683ee74107a068703429c24340616d5c"
+      "bfdb7d7a05d850c11edef780ad8d5a2644e9376332f1b8b5518ee15f929f43e0"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
         "choice": 3,
-        "multiple": 1,
-        "numeric": 3,
-        "proof": 3
+        "multiple": 3,
+        "numeric": 2,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-algebra-substitution.json",
-    "lesson": "math-lower-secondary-algebra-substitution-lesson.json",
-    "guide": "math-lower-secondary-algebra-substitution-guide.md",
-    "checkpoint": "authoring/algebra-substitution-evaluate.txt",
+    "sourcePacket": "foundation-lower-secondary-algebra-terms.json",
+    "lesson": "math-lower-secondary-algebra-terms-lesson.json",
+    "guide": "math-lower-secondary-algebra-terms-guide.md",
+    "checkpoint": "authoring/algebra-terms-degree.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 189,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "signedInputPairs": 90601,
+      "degreePairs": 103041,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -13623,7 +13707,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared signed fractional substitutions, guarded both denominators and checked chained results with 90,601 pairs. Traced unit conversion, thermometer correction and a limit on the order size independently. Clarified the negative cube step to avoid suggesting the cube always differs from the input.",
+    "review": "Checked the sign of each term, disappearance of the highest power, choice of variable, the zero polynomial exception, two readings that determine a linear polynomial and 103,041 coefficient pairs. Confirmed that spelling out nonzero and the zero polynomial in English accounts for the notation differences.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-inequality-models@1",
+  "activeUnit": "unit:foundation-lower-secondary-coordinate-reading@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Determine feasible limits from costs, units, timing and integer constraints.",
+  "nextObjective": "Read axis scales, compare discrete and continuous graphs and distinguish readings from inferences.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -17137,9 +17137,424 @@
         "recovery"
       ],
       "scopeNote": "Combining multiple conditions without counting a shared solution twice."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-inequality-models@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-inequality-compound@1",
+      "objective": "learning-objective:foundation-lower-secondary-inequality-models@1",
+      "concept": "concept:foundation-lower-secondary-inequality-models@1",
+      "course": "course:foundation-lower-secondary-inequality-models@1",
+      "draftReceipts": [
+        "fdb17c5ad2bdb3549ed7d3361ea154fe2619fe24470047f00f2ddce8cad0c34c"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-inequality-models.json",
+      "lesson": "math-lower-secondary-inequality-models-lesson.json",
+      "guide": "math-lower-secondary-inequality-models-guide.md",
+      "checkpoint": "authoring/inequality-models-resource.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "resourceChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked all proposed ticket quantities including the price break, enumerated group sizes, card allocation and room limits and verified exact out-and-back time. Tested unit conversions and bounds over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the possible capacity and budget for all listed group sizes, both pricing tiers and the maximum number of complete panels.",
+        "Recalculated lengths and elapsed time with consistent units. Tested whole-number and continuous bounds separately."
+      ],
+      "practiceChecks": [
+        "Use the midpoint to show there is no greatest admissible length.",
+        "Use the next integer to establish a maximum count."
+      ],
+      "coverage": "Cost, capacity, time and measurement models with integer and real choices.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Inequality applications including strict bounds and a change of price at a threshold."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-function-rule@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-inequality-models@1",
+      "objective": "learning-objective:foundation-lower-secondary-function-rule@1",
+      "concept": "concept:foundation-lower-secondary-function-rule@1",
+      "course": "course:foundation-lower-secondary-function-rule@1",
+      "draftReceipts": [
+        "bc7f55275b7c72d8dfa864f1231e680fc7bdb26c6ab0ad5f77f3d0ad2a14172e"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-function-rule.json",
+      "lesson": "math-lower-secondary-function-rule-lesson.json",
+      "guide": "math-lower-secondary-function-rule-guide.md",
+      "checkpoint": "authoring/function-rule-assignments.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "ruleChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested all permitted input assignments, ties, conflicting rows, missing rows and reversed associations. Separated repeated observations from multiple outputs and verified rules over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked repeated assignments, conflicting outputs, missing values and a tie-breaking rule.",
+        "Distinguished ambiguity between possible rules from a single rule with two outputs. Enumerated assignments and checked reversed relations."
+      ],
+      "practiceChecks": [
+        "Read repeated observations of one input as a single assignment.",
+        "Change just one output and test for a conflict."
+      ],
+      "coverage": "Unique outputs, repeated rows and missing cases, and the role of the input.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Testing whether an assignment defines a function."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-function-domain@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-function-rule@1",
+      "objective": "learning-objective:foundation-lower-secondary-function-domain@1",
+      "concept": "concept:foundation-lower-secondary-function-domain@1",
+      "course": "course:foundation-lower-secondary-function-domain@1",
+      "draftReceipts": [
+        "3f96a1f40e96570208586f8c38740395a07e9d35a669f9859d3125fa8aa7a87a"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-function-domain.json",
+      "lesson": "math-lower-secondary-function-domain-lesson.json",
+      "guide": "math-lower-secondary-function-domain-guide.md",
+      "checkpoint": "authoring/function-domain-range.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "domainChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared original denominators, both radical constraints, attainable lengths and each end of the recording window. Enumerated block masses, whole-card counts, fees and possible outputs. Tested 8,001 inputs with exact fractions.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked original denominators before cancellation and enforced both radical constraints.",
+        "Enumerated attainable masses, fee changes, counts and times. Verified that each proposed output has an allowed preimage."
+      ],
+      "practiceChecks": [
+        "Check a square root at the smallest input in a table.",
+        "Compare the allowed inputs when that root becomes the denominator."
+      ],
+      "coverage": "Permissible inputs and attained outputs in tables, expressions and applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Domain and range with both discrete and continuous quantities."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-function-values@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-function-domain@1",
+      "objective": "learning-objective:foundation-lower-secondary-function-values@1",
+      "concept": "concept:foundation-lower-secondary-function-values@1",
+      "course": "course:foundation-lower-secondary-function-values@1",
+      "draftReceipts": [
+        "f4cf0f8acd63baf1def004e77172c848e9416381fc6a1617085b316f02a9a63a"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-function-values.json",
+      "lesson": "math-lower-secondary-function-values-lesson.json",
+      "guide": "math-lower-secondary-function-values-guide.md",
+      "checkpoint": "authoring/function-values-evaluation.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "valueChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed outputs with exact fractions, both function orders and the elapsed times of two printers. Checked the shared time window, the difference in paint levels and algebraic identities over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked negative fractions and earlier and later readings, explicitly separating time from an input duration.",
+        "Compared the functions only on their common domain and distinguished a change to the input from a change to the output."
+      ],
+      "practiceChecks": [
+        "Read an output first and add to it.",
+        "Change the input before using the table."
+      ],
+      "coverage": "Forward and backward evaluation, composition by steps and comparison in context.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Working with a functional relationship in tables and expressions."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-coordinate-plane@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-function-values@1",
+      "objective": "learning-objective:foundation-lower-secondary-coordinate-plane@1",
+      "concept": "concept:foundation-lower-secondary-coordinate-plane@1",
+      "course": "course:foundation-lower-secondary-coordinate-plane@1",
+      "draftReceipts": [
+        "909e4d1dbfb90a3031fe705519761587ffc25b57fa6fadb74a9bd4b39a869a5d"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-coordinate-plane.json",
+      "lesson": "math-lower-secondary-coordinate-plane-lesson.json",
+      "guide": "math-lower-secondary-coordinate-plane-guide.md",
+      "checkpoint": "authoring/coordinate-plane-axes.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "coordinateChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Read the actual diagram using its row and column spacing and matched the coordinate table and descriptions. Checked both reflections, changes of origin, the shortest walk and the order of operations over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Read P, Q and R from the actual character grid and compared the coordinate table and reflection descriptions.",
+        "Checked signs, axis membership, fixed points, a changed origin, the order of transformations and the shortest path via a waypoint."
+      ],
+      "practiceChecks": [
+        "Read two points at the same height and check their distances from the vertical axis.",
+        "Reflect once more across the horizontal axis and compare the signs."
+      ],
+      "coverage": "Coordinate order, quadrants, axes, orientation and reflections.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Ordered pairs and interpreting distances in a reference frame."
     }
   ],
-  "activeReason": "Multiple restrictions can now be combined to optimize actual quantities, with attention to strict bounds and nonuniform prices.",
+  "activeReason": "Ordered pairs now represent recorded quantities. The graph must communicate units, intervals, and the limits of observations.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -17348,9 +17763,14 @@
     "unit:foundation-lower-secondary-inequality-properties@1": "2214a78a5d4b0bc768033f319ff11329bffcf69f64b0bea043b96590038e8f44",
     "unit:foundation-lower-secondary-inequality-linear@1": "750c36e7af99710b067f4d1166724b38a00eef1eff4f4fb16e866ceaec55894a",
     "unit:foundation-lower-secondary-inequality-compound@1": "9bc27077db6e71d67c7c02e107c32786763538057486d37ecc3e204eb7f3901e",
-    "unit:foundation-lower-secondary-inequality-models@1": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f"
+    "unit:foundation-lower-secondary-inequality-models@1": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f",
+    "unit:foundation-lower-secondary-function-rule@1": "d5433c0abad82a78c1410ee3171b41173bb435cc44fb823603a580123a7c75be",
+    "unit:foundation-lower-secondary-function-domain@1": "5e736befe57b31b4ba334de1ebaf9229ab076f5ccb4f6673103dbca886c48899",
+    "unit:foundation-lower-secondary-function-values@1": "66572a91c01f28712851b3cf2fd50a869883b6a780a12cb1f8c386e9f69bef35",
+    "unit:foundation-lower-secondary-coordinate-plane@1": "3ee340e5d586a6e920e5905dc4fb9931f0d6d1ae7f66bfdbf634ee1d4c34ae55",
+    "unit:foundation-lower-secondary-coordinate-reading@1": "06f14790eed434e83be5d7c3cb3c7c44fc173dee1fd65f9ed497a4b4cc18f17f"
   },
-  "pendingAfter": "Connect inputs and outputs and determine when a rule defines a function.",
+  "pendingAfter": "Explore direct proportionality in tables, equations and graphs.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -17405,17 +17825,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-inequality-models@1",
+    "unit": "unit:foundation-lower-secondary-coordinate-reading@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-inequality-compound@1",
-    "objective": "learning-objective:foundation-lower-secondary-inequality-models@1",
-    "concept": "concept:foundation-lower-secondary-inequality-models@1",
-    "course": "course:foundation-lower-secondary-inequality-models@1",
+    "prerequisite": "concept:foundation-lower-secondary-coordinate-plane@1",
+    "objective": "learning-objective:foundation-lower-secondary-coordinate-reading@1",
+    "concept": "concept:foundation-lower-secondary-coordinate-reading@1",
+    "course": "course:foundation-lower-secondary-coordinate-reading@1",
     "draftReceipts": [
-      "fdb17c5ad2bdb3549ed7d3361ea154fe2619fe24470047f00f2ddce8cad0c34c"
+      "0d97cee49b2a2de9ed1ad1b4dd6e76ada708cbda2df3bcf3beaf7d4ebf6aadd3"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -17423,9 +17843,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 4
+        "standard": 5
       },
       "type": {
         "choice": 2,
@@ -17438,10 +17858,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-inequality-models.json",
-    "lesson": "math-lower-secondary-inequality-models-lesson.json",
-    "guide": "math-lower-secondary-inequality-models-guide.md",
-    "checkpoint": "authoring/inequality-models-resource.txt",
+    "sourcePacket": "foundation-lower-secondary-coordinate-reading.json",
+    "lesson": "math-lower-secondary-coordinate-reading-lesson.json",
+    "guide": "math-lower-secondary-coordinate-reading-guide.md",
+    "checkpoint": "authoring/coordinate-reading-scales.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -17451,7 +17871,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "resourceChecks": 8001,
+      "axisChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17460,7 +17880,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked all proposed ticket quantities including the price break, enumerated group sizes, card allocation and room limits and verified exact out-and-back time. Tested unit conversions and bounds over 8,001 inputs.",
+    "review": "Read the time and position scales from the diagram and checked all three points against the table. Tested an offset axis, missing measurements, tied times excluded, and discrete versus continuous interpretations over 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

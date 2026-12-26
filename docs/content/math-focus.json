@@ -13662,17 +13662,17 @@
         "283ed1734a881b66565c3019403bf1b74ada4bdb747ab29935c3c619900c5b93"
       ],
       "recordsAdded": 158,
-      "newDrafts": 10,
+      "newDrafts": 9,
       "existingCompletions": 0,
       "locales": ["ko", "ja", "en"],
       "distribution": {
         "difficulty": {
           "advanced": 5,
-          "introductory": 1,
+          "introductory": 0,
           "standard": 4
         },
         "type": {
-          "choice": 3,
+          "choice": 2,
           "multiple": 2,
           "numeric": 2,
           "proof": 3
@@ -13687,13 +13687,13 @@
       "guide": "math-lower-secondary-algebra-factor-guide.md",
       "checkpoint": "authoring/algebra-factor-distribute.txt",
       "evidence": {
-        "independentRecount": 10,
+        "independentRecount": 9,
         "manualItems": 3,
-        "objectiveItems": 7,
+        "objectiveItems": 6,
         "engines": ["Chromium", "Firefox", "WebKit"],
-        "distinctRendered": 10,
-        "localeViews": 90,
-        "responseChecks": 147,
+        "distinctRendered": 9,
+        "localeViews": 81,
+        "responseChecks": 135,
         "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
         "distributiveInputs": 40001,
         "automatedProofCredit": false,
@@ -13729,7 +13729,18 @@
         "gradingAndRendering",
         "recovery"
       ],
-      "scopeNote": "Numerical factoring uses a nonzero multiplier. The rectangle uses positive lengths. The distributive property holds for every real input."
+      "scopeNote": "Numerical factoring uses a nonzero multiplier. The rectangle uses positive lengths. The distributive property holds for every real input.",
+      "retainedPractice": {
+        "ids": ["question:tri-algebra-factor-expand@1"],
+        "sourceObjectives": [
+          "question:linear-equation-balance-distributive-error@1"
+        ],
+        "localeViews": 9,
+        "gradingChecks": 12,
+        "records": 13,
+        "partOfRecordsAdded": true,
+        "reason": "The existing central question on expanding a negative multiple of a difference tests the same sign reasoning. Keep this numerical variation for practice only."
+      }
     }
   ],
   "activeReason": "Use distribution by negative one and collection of terms together before scaling by a general number.",

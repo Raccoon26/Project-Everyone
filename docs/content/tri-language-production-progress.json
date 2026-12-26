@@ -11,44 +11,44 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 1874,
+  "stagedNew": 1873,
   "stagedExistingCompleted": 93,
-  "cumulativeOriginalCandidates": 2874,
-  "remainingDistinctQuestions": 497126,
-  "distinctTargetPercent": 0.5748,
+  "cumulativeOriginalCandidates": 2873,
+  "remainingDistinctQuestions": 497127,
+  "distinctTargetPercent": 0.5746,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 1967,
-  "combinedAllThreeStructural": 1968,
+  "stagedAllThreeInternal": 1966,
+  "combinedAllThreeStructural": 1967,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 1874,
+      "newWrittenAndInternallyChecked": 1873,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1975,
-      "combinedStructurallyComplete": 1973
+      "combinedWritten": 1974,
+      "combinedStructurallyComplete": 1972
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 1874,
+      "newWrittenAndInternallyChecked": 1873,
       "existingNewLanguageWritten": 77,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 1974,
-      "combinedStructurallyComplete": 1969
+      "combinedWritten": 1973,
+      "combinedStructurallyComplete": 1968
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 1874,
+      "newWrittenAndInternallyChecked": 1873,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2868,
-      "combinedStructurallyComplete": 2868
+      "combinedWritten": 2867,
+      "combinedStructurallyComplete": 2867
     }
   ],
   "independentReviews": 0,
@@ -57,8 +57,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 1789,
-      "cumulative": 1826
+      "stagedNew": 1788,
+      "cumulative": 1825
     },
     "discipline:02": {
       "registered": 61,
@@ -184,8 +184,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 438,
-      "cumulative": 585
+      "stagedNew": 437,
+      "cumulative": 584
     },
     "4": {
       "registered": 198,
@@ -226,8 +226,8 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 597,
-      "cumulative": 1183
+      "stagedNew": 596,
+      "cumulative": 1182
     },
     "multiple": {
       "registered": 93,
@@ -311,13 +311,17 @@
     {
       "id": "question:tri-tally-bundles",
       "reason": "Practice variant of question:tri-picture-five-skip@1. The diagonal fifth mark and remaining marks use the same counting convention. Retain the multiple group example without counting it again."
+    },
+    {
+      "id": "question:tri-algebra-factor-expand",
+      "reason": "Retain as practice only. Same expansion and sign reasoning as question:linear-equation-balance-distributive-error@1."
     }
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
     "bytes": 57102336,
-    "activePayloadBytes": 48532379,
-    "newPayloadBytes": 47479269,
+    "activePayloadBytes": 48510196,
+    "newPayloadBytes": 47457086,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -2343,6 +2347,11 @@
         "file": "algebra-notation-uses.txt",
         "sha256": "18ebade9f0a6cf47ddd0ff62afb410c6606fd235a1d41d2a506b6f222ea59ec8",
         "bytes": 8832
+      },
+      {
+        "file": "algebra-pattern-models.txt",
+        "sha256": "88943b50f8637df55f046b3d8a6b7c3e7db9f3f2bc3226614e360c6ef34bb5e9",
+        "bytes": 7790
       },
       {
         "file": "algebra-scaling-logic.txt",
@@ -8091,12 +8100,12 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 1967,
-      "questionAndGradingProjection": 1959,
+      "boundedRegistryAndPublicationRejection": 1966,
+      "questionAndGradingProjection": 1958,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 46088.380900000004,
-      "verifiedRssBytes": 589602816
+      "verifiedMs": 45548.561799999996,
+      "verifiedRssBytes": 584392704
     },
     "checkpoint": "authoring/algebra-sums-signed.txt + authoring/completions-021.txt"
   },
@@ -8112,8 +8121,8 @@
         "prerequisites": [
           "concept:foundation-lower-secondary-algebra-factor@1"
         ],
-        "disciplineCount": 1826,
-        "levelCount": 585,
+        "disciplineCount": 1825,
+        "levelCount": 584,
         "unitCount": 10
       }
     ],
@@ -8181,9 +8190,9 @@
     "retainedPracticeChecks": {
       "includedInMeasurementCounts": true,
       "excludedFromDistinct": true,
-      "questions": 3,
-      "localeViews": 27,
-      "gradingChecks": 63
+      "questions": 4,
+      "localeViews": 36,
+      "gradingChecks": 75
     },
     "baselineEvidence": "Earlier full browser and design checks. Branch-wide regression tracked separately in Foundation CI.",
     "drawings": "One repeat check covered 3 browsers, 3 locales and 45 additional responses outside unique counts.",
@@ -8211,24 +8220,24 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T10:01:14.468Z",
+  "checkedAt": "2026-12-26T10:03:02.367Z",
   "gitCheckpoint": {
-    "commit": "a88a4919278c7f3c1bef6d6b55bf382623c528c1",
-    "stagedNew": 1864,
+    "commit": "40ed242a0df4561118a948732c7b0fe398273fc2",
+    "stagedNew": 1874,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
-    "retainedPracticeVariants": 3,
-    "retainedPracticeTranslationIds": 24,
-    "newOriginals": 1785,
+    "retainedPracticeVariants": 4,
+    "retainedPracticeTranslationIds": 32,
+    "newOriginals": 1784,
     "existingCompletions": 20,
-    "distinctQuestions": 1805,
+    "distinctQuestions": 1804,
     "lessonTranslations": 1948,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
     "acceptedReceipts": 295,
-    "distinctTranslatedRecordIds": 17436,
+    "distinctTranslatedRecordIds": 17428,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   }

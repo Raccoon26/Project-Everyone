@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
+  "activeUnit": "unit:foundation-lower-secondary-inequality-models@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Test completeness and equivalence of solutions using substitution, elimination and counterexamples.",
+  "nextObjective": "Determine feasible limits from costs, units, timing and integer constraints.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -16723,9 +16723,423 @@
         "recovery"
       ],
       "scopeNote": "Feasible solutions under unit, integer and shape constraints."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-models@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-synthesis@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-synthesis@1",
+      "course": "course:foundation-lower-secondary-quadratic-synthesis@1",
+      "draftReceipts": [
+        "b8c62542e07776073ac595962b74a0c64e1d5472d2986d12f98eb5025a19e772"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-synthesis.json",
+      "lesson": "math-lower-secondary-quadratic-synthesis-lesson.json",
+      "guide": "math-lower-secondary-quadratic-synthesis-guide.md",
+      "checkpoint": "authoring/quadratic-synthesis-methods.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "methodChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Counted all integer factor pairs, checked exact versus rounded residuals at a millionth, compared the two valid radical representations, and verified the change of direction and the repeated-root case. Tested identities over 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared an exact solution with its displayed approximation, verified counterexamples and checked equivalent radical forms.",
+        "Checked both directions of the coordinate change and verified completeness beyond substitution."
+      ],
+      "practiceChecks": [
+        "Use exact bounds to select a root in a nonnegative interval.",
+        "Keep the equation and change the interval to select the other root."
+      ],
+      "coverage": "Choosing a quadratic strategy, auxiliary variables, common roots, exact residuals and proof by factorization.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Exact reasoning and conditions for solutions across the quadratic sequence."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-inequality-meaning@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-synthesis@1",
+      "objective": "learning-objective:foundation-lower-secondary-inequality-meaning@1",
+      "concept": "concept:foundation-lower-secondary-inequality-meaning@1",
+      "course": "course:foundation-lower-secondary-inequality-meaning@1",
+      "draftReceipts": [
+        "afde0ef0891479fbe4882897b2aab0bdfd2838a9688ea5998a5ad7e123d9bf30"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-inequality-meaning.json",
+      "lesson": "math-lower-secondary-inequality-meaning-lesson.json",
+      "guide": "math-lower-secondary-inequality-meaning-guide.md",
+      "checkpoint": "authoring/inequality-meaning-boundaries.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 156,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "endpointChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked fractions by cross multiplication, both sides of each endpoint, all discrete readings and real midpoints over 8,001 rational inputs. Distinguished allowable object counts from lengths.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked which endpoint is included, both directions on the number line, negative fractions and exact equality.",
+        "Separated whole objects from continuous lengths and tested arbitrary real solutions against the midpoint argument."
+      ],
+      "practiceChecks": [
+        "Test a negative number to the right of a negative endpoint.",
+        "Shade all remaining points, including the boundary."
+      ],
+      "coverage": "Order, rays, boundary values and domains.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Inequality symbols, reading direction and testing a value by substitution."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-inequality-properties@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-inequality-meaning@1",
+      "objective": "learning-objective:foundation-lower-secondary-inequality-properties@1",
+      "concept": "concept:foundation-lower-secondary-inequality-properties@1",
+      "course": "course:foundation-lower-secondary-inequality-properties@1",
+      "draftReceipts": [
+        "cb5cdf094113f0828793fe8d8b193def5dea728d740da0ff748fa1d79f3c2f8d"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-inequality-properties.json",
+      "lesson": "math-lower-secondary-inequality-properties-lesson.json",
+      "guide": "math-lower-secondary-inequality-properties-guide.md",
+      "checkpoint": "authoring/inequality-properties-order.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "orderChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified positive, negative and zero multipliers, reciprocals, operation chains, differences and a subtraction counterexample over 8,001 inputs. Enumerated all admissible box contents and checked positivity before comparing speeds.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reversed only for multiplication or division by negative numbers and separated the zero case.",
+        "Checked strict and non-strict outcomes, available space, positive time denominators and a false subtraction rule."
+      ],
+      "practiceChecks": [
+        "Compare the original difference with the difference after a shift.",
+        "Explain a reversed inequality by factoring the difference."
+      ],
+      "coverage": "Operations preserving or reversing order and the role of zero.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Justification of order changes using differences, reciprocals and counterexamples."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-inequality-linear@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-inequality-properties@1",
+      "objective": "learning-objective:foundation-lower-secondary-inequality-linear@1",
+      "concept": "concept:foundation-lower-secondary-inequality-linear@1",
+      "course": "course:foundation-lower-secondary-inequality-linear@1",
+      "draftReceipts": [
+        "85f1b2f14d860300dd4f0c42d77167b00c0d3985936dad7d1bef9e702e0fedec"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 3,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-inequality-linear.json",
+      "lesson": "math-lower-secondary-inequality-linear-lesson.json",
+      "guide": "math-lower-secondary-inequality-linear-guide.md",
+      "checkpoint": "authoring/inequality-linear-solve.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 180,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "linearChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested 8,001 rational inputs, both threshold sides, a negative common multiple, cancellation and opposing signs. Recomputed available time in seconds and substituted the zero-coefficient case explicitly.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked exact cutoffs after distributing signs and clearing denominators of either sign.",
+        "Distinguished all real inputs from no solutions after cancellation. Compared presentation times in seconds and verified a parameter from its endpoint."
+      ],
+      "practiceChecks": [
+        "Keep the variable on the right and divide by a positive coefficient.",
+        "Keep the variable on the left and test the excluded endpoint."
+      ],
+      "coverage": "Linear inequalities after simplification, decimals, fractions, cancellation and reverse determination of a coefficient.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Solving for ranges and verifying restrictions."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-inequality-compound@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-inequality-linear@1",
+      "objective": "learning-objective:foundation-lower-secondary-inequality-compound@1",
+      "concept": "concept:foundation-lower-secondary-inequality-compound@1",
+      "course": "course:foundation-lower-secondary-inequality-compound@1",
+      "draftReceipts": [
+        "f4a3f275f9509cdb228e55cc75c26cf81675235adb8b3f2c62c41f3470597f27"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-inequality-compound.json",
+      "lesson": "math-lower-secondary-inequality-compound-lesson.json",
+      "guide": "math-lower-secondary-inequality-compound-guide.md",
+      "checkpoint": "authoring/inequality-compound-intervals.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rangeChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked intersection, union, exclusive alternatives and complements. Enumerated the feasible start times and integer spans, tested both endpoints and verified parameter recovery across 8,001 inputs.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested intersection, inclusive alternatives, exclusive alternatives and complements. Verified both endpoints for the reverse interval condition.",
+        "Enumerated start times accounting for duration and increments and tested incompatible paper widths in the uncovered gap."
+      ],
+      "practiceChecks": [
+        "Check whether two adjoining intervals share a solution.",
+        "Explain why a single included endpoint can keep a union connected."
+      ],
+      "coverage": "Compound inequalities, endpoints, alternatives and integer counts.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Combining multiple conditions without counting a shared solution twice."
     }
   ],
-  "activeReason": "A unique answer in context is now distinguished from a set of algebraic roots. Consolidate method selection before moving to bounds.",
+  "activeReason": "Multiple restrictions can now be combined to optimize actual quantities, with attention to strict bounds and nonuniform prices.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -16929,9 +17343,14 @@
     "unit:foundation-lower-secondary-quadratic-formula@1": "47010c4149c8bf2f5f04e9182cae3843b44cd8ee606f6d9a71b52a7d361f3ac7",
     "unit:foundation-lower-secondary-quadratic-count@1": "c0838b89c8eabad4458b4c4d354993483d0775822810f7569e5f7b1adf7d354c",
     "unit:foundation-lower-secondary-quadratic-models@1": "2fe1fc731b41346f3b0c2b4e86494d5d530a6a3bc286d870311f0a46953c7789",
-    "unit:foundation-lower-secondary-quadratic-synthesis@1": "b144eaaf12dc6c1037d53cdf2e3827bf45ca647512be098b4cdb7e39e868732f"
+    "unit:foundation-lower-secondary-quadratic-synthesis@1": "b144eaaf12dc6c1037d53cdf2e3827bf45ca647512be098b4cdb7e39e868732f",
+    "unit:foundation-lower-secondary-inequality-meaning@1": "41d1947db8d7396a9e3e27a0aee846dd50a1abf1a2c923905854003481311f07",
+    "unit:foundation-lower-secondary-inequality-properties@1": "2214a78a5d4b0bc768033f319ff11329bffcf69f64b0bea043b96590038e8f44",
+    "unit:foundation-lower-secondary-inequality-linear@1": "750c36e7af99710b067f4d1166724b38a00eef1eff4f4fb16e866ceaec55894a",
+    "unit:foundation-lower-secondary-inequality-compound@1": "9bc27077db6e71d67c7c02e107c32786763538057486d37ecc3e204eb7f3901e",
+    "unit:foundation-lower-secondary-inequality-models@1": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f"
   },
-  "pendingAfter": "Interpret inequalities, endpoints and number lines.",
+  "pendingAfter": "Connect inputs and outputs and determine when a rule defines a function.",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -16986,17 +17405,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
+    "unit": "unit:foundation-lower-secondary-inequality-models@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-models@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-synthesis@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-synthesis@1",
-    "course": "course:foundation-lower-secondary-quadratic-synthesis@1",
+    "prerequisite": "concept:foundation-lower-secondary-inequality-compound@1",
+    "objective": "learning-objective:foundation-lower-secondary-inequality-models@1",
+    "concept": "concept:foundation-lower-secondary-inequality-models@1",
+    "course": "course:foundation-lower-secondary-inequality-models@1",
     "draftReceipts": [
-      "b8c62542e07776073ac595962b74a0c64e1d5472d2986d12f98eb5025a19e772"
+      "fdb17c5ad2bdb3549ed7d3361ea154fe2619fe24470047f00f2ddce8cad0c34c"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -17005,7 +17424,8 @@
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "standard": 5
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
         "choice": 2,
@@ -17018,10 +17438,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-synthesis.json",
-    "lesson": "math-lower-secondary-quadratic-synthesis-lesson.json",
-    "guide": "math-lower-secondary-quadratic-synthesis-guide.md",
-    "checkpoint": "authoring/quadratic-synthesis-methods.txt",
+    "sourcePacket": "foundation-lower-secondary-inequality-models.json",
+    "lesson": "math-lower-secondary-inequality-models-lesson.json",
+    "guide": "math-lower-secondary-inequality-models-guide.md",
+    "checkpoint": "authoring/inequality-models-resource.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -17031,7 +17451,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "methodChecks": 8001,
+      "resourceChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -17040,7 +17460,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Counted all integer factor pairs, checked exact versus rounded residuals at a millionth, compared the two valid radical representations, and verified the change of direction and the repeated-root case. Tested identities over 8,001 inputs.",
+    "review": "Checked all proposed ticket quantities including the price break, enumerated group sizes, card allocation and room limits and verified exact out-and-back time. Tested unit conversions and bounds over 8,001 inputs.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

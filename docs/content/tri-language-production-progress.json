@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2233,
+  "stagedNew": 2283,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3233,
-  "remainingDistinctQuestions": 496767,
-  "distinctTargetPercent": 0.6466,
+  "cumulativeOriginalCandidates": 3283,
+  "remainingDistinctQuestions": 496717,
+  "distinctTargetPercent": 0.6566,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2339,
-  "combinedAllThreeStructural": 2340,
+  "stagedAllThreeInternal": 2389,
+  "combinedAllThreeStructural": 2390,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2233,
+      "newWrittenAndInternallyChecked": 2283,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2347,
-      "combinedStructurallyComplete": 2345,
-      "combinedInternallyChecked": 2340
+      "combinedWritten": 2397,
+      "combinedStructurallyComplete": 2395,
+      "combinedInternallyChecked": 2390
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2233,
+      "newWrittenAndInternallyChecked": 2283,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2346,
-      "combinedStructurallyComplete": 2341,
-      "combinedInternallyChecked": 2340
+      "combinedWritten": 2396,
+      "combinedStructurallyComplete": 2391,
+      "combinedInternallyChecked": 2390
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2233,
+      "newWrittenAndInternallyChecked": 2283,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3227,
-      "combinedStructurallyComplete": 3227,
-      "combinedInternallyChecked": 2340
+      "combinedWritten": 3277,
+      "combinedStructurallyComplete": 3277,
+      "combinedInternallyChecked": 2390
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2148,
-      "cumulative": 2185
+      "stagedNew": 2198,
+      "cumulative": 2235
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 797,
-      "cumulative": 944
+      "stagedNew": 847,
+      "cumulative": 994
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 693,
-      "cumulative": 1279
+      "stagedNew": 707,
+      "cumulative": 1293
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 314,
-      "cumulative": 407
+      "stagedNew": 325,
+      "cumulative": 418
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 553,
-      "cumulative": 697
+      "stagedNew": 564,
+      "cumulative": 708
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 669,
-      "cumulative": 809
+      "stagedNew": 683,
+      "cumulative": 823
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 67371008,
-    "activePayloadBytes": 57644307,
-    "newPayloadBytes": 56430164,
+    "bytes": 68763648,
+    "activePayloadBytes": 58888841,
+    "newPayloadBytes": 57674698,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3102,6 +3102,16 @@
         "bytes": 9750
       },
       {
+        "file": "coordinate-plane-logic.txt",
+        "sha256": "ef42532d26024889903ba43e333ec9f53e397637f825b261be324724cf4a8f92",
+        "bytes": 10019
+      },
+      {
+        "file": "coordinate-reading-logic.txt",
+        "sha256": "450eddcdd2cdea6548c898f4cf58e7ba477e3e18590aa4612e91b201a331bb76",
+        "bytes": 12663
+      },
+      {
         "file": "cost-plans-logic.txt",
         "sha256": "d1e61e18190851a908d25bc81f3d332b5fd58c20a9bf69c6d275d1604375bdc1",
         "bytes": 11539
@@ -3885,6 +3895,31 @@
         "file": "foundation-lower-secondary-factor-trinomials.json",
         "sha256": "76dddf057374e3fbd86b1e7a17fb7f5104fb7f6b1f83df498ad483212335173b",
         "bytes": 10163
+      },
+      {
+        "file": "foundation-lower-secondary-inequality-compound.json",
+        "sha256": "9bc27077db6e71d67c7c02e107c32786763538057486d37ecc3e204eb7f3901e",
+        "bytes": 10147
+      },
+      {
+        "file": "foundation-lower-secondary-inequality-linear.json",
+        "sha256": "750c36e7af99710b067f4d1166724b38a00eef1eff4f4fb16e866ceaec55894a",
+        "bytes": 9876
+      },
+      {
+        "file": "foundation-lower-secondary-inequality-meaning.json",
+        "sha256": "41d1947db8d7396a9e3e27a0aee846dd50a1abf1a2c923905854003481311f07",
+        "bytes": 10187
+      },
+      {
+        "file": "foundation-lower-secondary-inequality-models.json",
+        "sha256": "3dbc936411ed3aa66f2ef6f5a29be4ffa6f648224328803805053bf9f72a634f",
+        "bytes": 10133
+      },
+      {
+        "file": "foundation-lower-secondary-inequality-properties.json",
+        "sha256": "2214a78a5d4b0bc768033f319ff11329bffcf69f64b0bea043b96590038e8f44",
+        "bytes": 9992
       },
       {
         "file": "foundation-lower-secondary-integer-division.json",
@@ -4702,6 +4737,36 @@
         "bytes": 10248
       },
       {
+        "file": "function-domain-logic.txt",
+        "sha256": "1300f28cadef3ed5a820721f6961a47e86cb521649560a175491e8ca9c223a01",
+        "bytes": 9551
+      },
+      {
+        "file": "function-domain-models.txt",
+        "sha256": "0cc471c885f2397e4961e7ddf209f2da09066717482b86b115dc2b2b0eadd06b",
+        "bytes": 5956
+      },
+      {
+        "file": "function-rule-logic.txt",
+        "sha256": "1990d63fb772fd2d87c25dbf5b59fb081f4d3a654171dc3d7572d2f19ac043ae",
+        "bytes": 11685
+      },
+      {
+        "file": "function-rule-models.txt",
+        "sha256": "65e1e049cf6de54757df37ed42c25564d9cbe9c8ab04bc64077321f09ddb0ac6",
+        "bytes": 8483
+      },
+      {
+        "file": "function-rule-uses.txt",
+        "sha256": "26070a91c81c46e2408f035ddbc3acdcb6a0fa65d47c6acc5e0ddbd30e0061d1",
+        "bytes": 7594
+      },
+      {
+        "file": "function-values-logic.txt",
+        "sha256": "826b61fc7f67897a3e8a38413a88df69257d5aefa9a6775c0c9c749a329c570d",
+        "bytes": 8347
+      },
+      {
         "file": "garden-plan-designs.txt",
         "sha256": "f53b85dfeef8592839ef82fa6e5c6329c02c38bcf40bc0cd0bbefd241e3bf1e4",
         "bytes": 35579
@@ -4817,14 +4882,49 @@
         "bytes": 3541
       },
       {
+        "file": "inequality-compound-intervals.txt",
+        "sha256": "e983547ca06c8a36a60a6c9a6bec12e69590b5862dba19006bf4e4048030dca3",
+        "bytes": 24229
+      },
+      {
         "file": "inequality-compound-logic.txt",
         "sha256": "414d3d59702d1134200ee60ff429a9c300f4f79405ffe71cdaf6b859e5aae988",
         "bytes": 9479
       },
       {
+        "file": "inequality-compound-models.txt",
+        "sha256": "2db7c2f3df9926689cc8389a7186ffad474ba159cf85e06886bdb4574e7a2ec1",
+        "bytes": 6676
+      },
+      {
+        "file": "inequality-compound-uses.txt",
+        "sha256": "2a133c19b42383cbe07d0c9ce9c827bfeffdb9deaa1e5fc105b0353a726fffbf",
+        "bytes": 7977
+      },
+      {
         "file": "inequality-linear-logic.txt",
         "sha256": "3a495c3ba9e42ac841ff9ad71e775cfd3a25caa33ed8e594b9a9c7671df1c93e",
         "bytes": 10787
+      },
+      {
+        "file": "inequality-linear-models.txt",
+        "sha256": "0260d62e9d42b364b695418459266e344dee78200c5574a61c51b26f5f9e5e29",
+        "bytes": 6585
+      },
+      {
+        "file": "inequality-linear-solve.txt",
+        "sha256": "22370b3d71294511bdc8b45b541db8a7d320f3792955008de1de69af30a0cc51",
+        "bytes": 24297
+      },
+      {
+        "file": "inequality-linear-uses.txt",
+        "sha256": "74bad1c832c2c3129408be9a8d552aaf8903d5e616adf7b87855f1687dc8e4ee",
+        "bytes": 6798
+      },
+      {
+        "file": "inequality-meaning-boundaries.txt",
+        "sha256": "cef6e6de587104acb78384fc57b9db373575dba7e21c6c3a12cef4d561465673",
+        "bytes": 22441
       },
       {
         "file": "inequality-meaning-logic.txt",
@@ -4847,9 +4947,39 @@
         "bytes": 11310
       },
       {
+        "file": "inequality-models-models.txt",
+        "sha256": "b8255ccf8d8071ea520cfa651ad629f13d8dfbbe3a45707d91f77a7d62f1544a",
+        "bytes": 7728
+      },
+      {
+        "file": "inequality-models-resource.txt",
+        "sha256": "f6ea13485e5cb7ad298b2ea0f1cfdcf17f1c71562b2304ce85e2686d48ee3f7d",
+        "bytes": 27217
+      },
+      {
+        "file": "inequality-models-uses.txt",
+        "sha256": "a68c0c07dbcbbc9fa28122d819ce2948497012e975743702ec6f9fbe31649b5e",
+        "bytes": 8136
+      },
+      {
         "file": "inequality-properties-logic.txt",
         "sha256": "d8ec272050e126085e3475eb573c40f62a8b8a5ed569cc8a23450e075d314975",
         "bytes": 9586
+      },
+      {
+        "file": "inequality-properties-models.txt",
+        "sha256": "b17f99a264cfb73c0e42f1f8b8d9c68940d515fba538f192affbece069953191",
+        "bytes": 7301
+      },
+      {
+        "file": "inequality-properties-order.txt",
+        "sha256": "5c01a76593754f51638fc8fdaa43f8901e741564e205105ee8c2a3fb7f199057",
+        "bytes": 23873
+      },
+      {
+        "file": "inequality-properties-uses.txt",
+        "sha256": "512191352bf20b68adb64a50aa8b749a96741f192db1f6d9effaa806e0aaa217",
+        "bytes": 6909
       },
       {
         "file": "integer-division-logic.txt",
@@ -5545,6 +5675,56 @@
         "file": "math-lower-secondary-factor-trinomials-lesson.json",
         "sha256": "a0440c7160d769c1b80f9f5e6e99cb2490d69e068ecc3e38f8165547ec897785",
         "bytes": 3651
+      },
+      {
+        "file": "math-lower-secondary-inequality-compound-guide.md",
+        "sha256": "351058f34271582ab8205bf14d0c9c1ffef6023d93614cef7c9cd58073c9a628",
+        "bytes": 2118
+      },
+      {
+        "file": "math-lower-secondary-inequality-compound-lesson.json",
+        "sha256": "a3ccf14989e50f73ac9d5170e6b1558c24e9814d5eb1b3e7b5f17da106d32479",
+        "bytes": 3497
+      },
+      {
+        "file": "math-lower-secondary-inequality-linear-guide.md",
+        "sha256": "fd7466b4caab19f92417c89458b5b0859a04c297ab2dce53ff20836e56cbc93c",
+        "bytes": 2211
+      },
+      {
+        "file": "math-lower-secondary-inequality-linear-lesson.json",
+        "sha256": "b09163372d9a44e6184e651f32de74f2b5753cea2fb124be2ec057476c510c14",
+        "bytes": 3582
+      },
+      {
+        "file": "math-lower-secondary-inequality-meaning-guide.md",
+        "sha256": "5e773947b6241756492ebd7b895ccf3649eaec9a85e9113c228f64de83503a9d",
+        "bytes": 2287
+      },
+      {
+        "file": "math-lower-secondary-inequality-meaning-lesson.json",
+        "sha256": "56b25e10ef59742e27681a662b8d68072b3bb195309e16d3d0eb44146e239e73",
+        "bytes": 3580
+      },
+      {
+        "file": "math-lower-secondary-inequality-models-guide.md",
+        "sha256": "1c13bbd572bb5879dde6397b65e62ccdf99d25ce0e99c9ebaa0989f9ad4b72fe",
+        "bytes": 2385
+      },
+      {
+        "file": "math-lower-secondary-inequality-models-lesson.json",
+        "sha256": "4441d600e903b1e4f74d65eb80b5521aafb1e19534d5ae41e56a7a01a6461a01",
+        "bytes": 3627
+      },
+      {
+        "file": "math-lower-secondary-inequality-properties-guide.md",
+        "sha256": "78bde1806b931e6376070cc873518c1531f7fe06e0c2207e53f158cead4b7e45",
+        "bytes": 2286
+      },
+      {
+        "file": "math-lower-secondary-inequality-properties-lesson.json",
+        "sha256": "a4ef6c19bc9cb7820eb61c775aa92e08ffff06fc032b8535fc28cde6234db060",
+        "bytes": 3585
       },
       {
         "file": "math-lower-secondary-integer-division-guide.md",
@@ -7752,6 +7932,11 @@
         "bytes": 9476
       },
       {
+        "file": "proportional-functions-logic.txt",
+        "sha256": "b4c9037ce631df1e94cab5ac623e886777b7307a3f44dbad18302ef19d5a06e6",
+        "bytes": 10963
+      },
+      {
         "file": "quad-diagonals-logic.txt",
         "sha256": "f2a0aed33fb2db97b004be5f59f5db4211bc2111618135ab0a921399bb60de49",
         "bytes": 11415
@@ -9398,29 +9583,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2339,
-      "questionAndGradingProjection": 2331,
+      "boundedRegistryAndPublicationRejection": 2389,
+      "questionAndGradingProjection": 2381,
       "highRiskGated": 8,
-      "largestDependencyClosure": 196,
-      "verifiedMs": 64360.2329,
-      "verifiedRssBytes": 752852992
+      "largestDependencyClosure": 201,
+      "verifiedMs": 72098.6197,
+      "verifiedRssBytes": 1044836352
     },
-    "checkpoint": "authoring/quadratic-synthesis-methods.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/inequality-models-resource.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-quadratic-synthesis@1",
+        "unit": "unit:foundation-lower-secondary-inequality-models@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-quadratic-models@1"
+          "concept:foundation-lower-secondary-inequality-compound@1"
         ],
-        "disciplineCount": 2185,
-        "levelCount": 944,
+        "disciplineCount": 2235,
+        "levelCount": 994,
         "unitCount": 10
       }
     ],
@@ -9431,7 +9616,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-quadratic-synthesis-lesson.json check. Use math-lower-secondary-quadratic-synthesis-guide.md. Last quadratic-synthesis-methods. Next inequality signs and number lines.",
+    "resume": "math-lower-secondary-inequality-models-lesson.json check. Use math-lower-secondary-inequality-models-guide.md. Last inequality-models-resource. Next functions and input-output rules.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -9460,13 +9645,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 320839,
-      "bytes": 17508819451,
+      "files": 321455,
+      "bytes": 17486553929,
       "linksSkipped": 3215,
-      "eFree": 2471458697216
+      "eFree": 2471481229312
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during quadratic-synthesis. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during inequality-models. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -9481,11 +9666,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2205,
+    "privateSamples": 2255,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 19845,
-    "privateFeedbackLanguageRenderChecks": 19845,
-    "privateGradingResponseChecks": 27492,
+    "privateQuestionLanguageRenderChecks": 20295,
+    "privateFeedbackLanguageRenderChecks": 20295,
+    "privateGradingResponseChecks": 28263,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -9559,26 +9744,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T11:54:43.247Z",
+  "checkedAt": "2026-12-26T12:06:22.143Z",
   "gitCheckpoint": {
-    "commit": "2cbe2dbbdaeee264a1e8c2e2bd411159393a0b9a",
-    "stagedNew": 2223,
+    "commit": "61ea8c9abba44271b407030068c78c9d0f893adb",
+    "stagedNew": 2273,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2144,
+    "newOriginals": 2194,
     "existingCompletions": 20,
-    "distinctQuestions": 2164,
-    "lessonTranslations": 2380,
+    "distinctQuestions": 2214,
+    "lessonTranslations": 2440,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 331,
-    "distinctTranslatedRecordIds": 20962,
+    "acceptedReceipts": 336,
+    "distinctTranslatedRecordIds": 21450,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2340
+  "combinedAllThreeInternal": 2390
 }

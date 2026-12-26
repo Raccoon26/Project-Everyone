@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-primary-math-journey@1",
-  "activePhase": "primary",
-  "nextObjective": "Select and justify methods across measurement, arithmetic, shape and data in a cumulative primary assessment.",
+  "activeUnit": "unit:foundation-lower-secondary-signed-meaning@1",
+  "activePhase": "lower-secondary",
+  "nextObjective": "Read, write and classify signed values using a stated reference and positive direction. Separate a position or reading from a change.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -10242,9 +10242,91 @@
         "recovery"
       ],
       "scopeNote": "Check who is counted in each period and whether repeat visits count twice."
+    },
+    {
+      "unit": "unit:foundation-primary-math-journey@1",
+      "state": "UNIT_COMPLETE",
+      "level": 2,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-primary-library-study@1",
+      "objective": "learning-objective:foundation-primary-math-journey@1",
+      "concept": "concept:foundation-primary-math-journey@1",
+      "course": "course:foundation-primary-math-journey@1",
+      "draftReceipts": [
+        "58af4c9122b1a796c3319efab24808cab247fea02f66bf6e9d0de07ce08d68c1"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-primary-math-journey.json",
+      "lesson": "math-primary-math-journey-lesson.json",
+      "guide": "math-primary-math-journey-guide.md",
+      "checkpoint": "authoring/math-journey-checkpoints.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 102,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "boothAssignments": 729,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Integrated primary assessment. Checked decimal loads, whole boxes for workshop parts, ratios, all schedules, reflection then rotation, all 729 stack configurations and all 729 booth assignments. Recovered the common time window and checked net height by a forward walk.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified the decimal, ratio, schedule and measurement constraints, including a reverse calculation with a known endpoint.",
+        "Checked 729 stack models and 729 assignments for booth visits. Confirmed the map reflection and rotation by transforming position and direction separately."
+      ],
+      "practiceChecks": [
+        "Separate walking and activity time for a trip with a distance minimum.",
+        "Compare a round-trip detour against an extension of a route that is too short."
+      ],
+      "coverage": "Integrated assessment after the primary sequence covering whole-number operations, fractions and decimals, divisibility, ratios and proportion, geometry, measures, statistics, chance and multi-step applications.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "The primary sequence supports a transition to integers. A legacy percentage item still needs its own source revision and remains excluded from the trilingual count."
     }
   ],
-  "activeReason": "Assess transfer to unfamiliar contexts before moving to signed numbers.",
+  "activeReason": "Extend distances, comparisons and opposite directions from the primary sequence. Introduce signed whole numbers before placing them on a number line.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -10370,21 +10452,22 @@
     "unit:foundation-primary-equal-values@1": "89e341d255fcaf946da16f8c904fe4027fddb494b1d8d9a789b0be5286308ff8",
     "unit:foundation-primary-garden-plan@1": "716de5654fb13f6e5c12645ed636ce7df8037bb776027b013b0854785aee89e0",
     "unit:foundation-primary-library-study@1": "ab75f9aabe73b858dd13a7d5bf273aea66c2d6525832ded21b8472fe2534fd0e",
-    "unit:foundation-primary-math-journey@1": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29"
+    "unit:foundation-primary-math-journey@1": "b67845e9006c66c3fc5bcbca95dab4a8ddf2a61a2b9e3713efaac7b42d009e29",
+    "unit:foundation-lower-secondary-signed-meaning@1": "1d96a1c87ea3560fb8c18760f79b66163d579a887e84d5e5b5252d8bd4f14ca7"
   },
-  "pendingAfter": "Introduce integers with opposite directions, zero and a chosen reference.",
+  "pendingAfter": "Locate integers, recover the origin and infer a uniform interval on a number line.",
   "activeDraft": {
-    "unit": "unit:foundation-primary-math-journey@1",
+    "unit": "unit:foundation-lower-secondary-signed-meaning@1",
     "state": "IN_PROGRESS",
-    "level": 2,
+    "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-primary-library-study@1",
-    "objective": "learning-objective:foundation-primary-math-journey@1",
-    "concept": "concept:foundation-primary-math-journey@1",
-    "course": "course:foundation-primary-math-journey@1",
+    "prerequisite": "concept:foundation-primary-math-journey@1",
+    "objective": "learning-objective:foundation-lower-secondary-signed-meaning@1",
+    "concept": "concept:foundation-lower-secondary-signed-meaning@1",
+    "course": "course:foundation-lower-secondary-signed-meaning@1",
     "draftReceipts": [
-      "58af4c9122b1a796c3319efab24808cab247fea02f66bf6e9d0de07ce08d68c1"
+      "362cb0f514237206874231932ffc3a3700a4a8ba09c0ca77a3e2e1427f5a4850"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -10392,13 +10475,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 3,
+        "introductory": 2,
         "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 1,
-        "numeric": 4,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -10406,10 +10490,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-primary-math-journey.json",
-    "lesson": "math-primary-math-journey-lesson.json",
-    "guide": "math-primary-math-journey-guide.md",
-    "checkpoint": "authoring/math-journey-checkpoints.txt",
+    "sourcePacket": "foundation-lower-secondary-signed-meaning.json",
+    "lesson": "math-lower-secondary-signed-meaning-lesson.json",
+    "guide": "math-lower-secondary-signed-meaning-guide.md",
+    "checkpoint": "authoring/signed-meaning-reference.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -10417,9 +10501,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 102,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "boothAssignments": 729,
+      "originTranslations": 201,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -10428,7 +10512,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Integrated primary assessment. Checked decimal loads, whole boxes for workshop parts, ratios, all schedules, reflection then rotation, all 729 stack configurations and all 729 booth assignments. Recovered the common time window and checked net height by a forward walk.",
+    "review": "Compared opposite directions and different reference points, signed zeros, integer equivalences, counterexamples for readings versus changes, and 201 common shifts. Matched the English word zero to 0 in the lesson by value.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

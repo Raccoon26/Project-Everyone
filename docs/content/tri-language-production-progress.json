@@ -12,33 +12,33 @@
   "registeredExisting": 1000,
   "registeredNew": 0,
   "stagedNew": 1933,
-  "stagedExistingCompleted": 93,
+  "stagedExistingCompleted": 106,
   "cumulativeOriginalCandidates": 2933,
   "remainingDistinctQuestions": 497067,
   "distinctTargetPercent": 0.5866,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2026,
-  "combinedAllThreeStructural": 2027,
+  "stagedAllThreeInternal": 2039,
+  "combinedAllThreeStructural": 2040,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
       "newWrittenAndInternallyChecked": 1933,
-      "existingNewLanguageWritten": 90,
-      "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2034,
-      "combinedStructurallyComplete": 2032
+      "existingNewLanguageWritten": 103,
+      "existingCompletedThreeLanguageBundles": 106,
+      "combinedWritten": 2047,
+      "combinedStructurallyComplete": 2045
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
       "newWrittenAndInternallyChecked": 1933,
-      "existingNewLanguageWritten": 77,
-      "existingCompletedThreeLanguageBundles": 93,
-      "combinedWritten": 2033,
-      "combinedStructurallyComplete": 2028
+      "existingNewLanguageWritten": 90,
+      "existingCompletedThreeLanguageBundles": 106,
+      "combinedWritten": 2046,
+      "combinedStructurallyComplete": 2041
     },
     {
       "locale": "ko",
@@ -46,7 +46,7 @@
       "baselineStructurallyComplete": 990,
       "newWrittenAndInternallyChecked": 1933,
       "existingNewLanguageWritten": 4,
-      "existingCompletedThreeLanguageBundles": 93,
+      "existingCompletedThreeLanguageBundles": 106,
       "combinedWritten": 2927,
       "combinedStructurallyComplete": 2927
     }
@@ -319,8 +319,8 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 58814464,
-    "activePayloadBytes": 50045025,
+    "bytes": 59011072,
+    "activePayloadBytes": 50206058,
     "newPayloadBytes": 48991915,
     "privateAuthoring": [
       {
@@ -3067,6 +3067,11 @@
         "file": "completions-021.txt",
         "sha256": "8162869258f56cf2715a21a0a76cc941f43ca30a382bbddc3ce14bb4bc5ad2e1",
         "bytes": 975
+      },
+      {
+        "file": "completions-022.txt",
+        "sha256": "08214c2b7978c1027ccfa02074bea9354d8972956f3fb344f2fe666c39a873cc",
+        "bytes": 18905
       },
       {
         "file": "composite-area-comparisons.txt",
@@ -8360,14 +8365,14 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2026,
-      "questionAndGradingProjection": 2018,
+      "boundedRegistryAndPublicationRejection": 2039,
+      "questionAndGradingProjection": 2031,
       "highRiskGated": 8,
       "largestDependencyClosure": 174,
-      "verifiedMs": 46075.0949,
-      "verifiedRssBytes": 607424512
+      "verifiedMs": 45840.0078,
+      "verifiedRssBytes": 625184768
     },
-    "checkpoint": "authoring/equality-balance-reversible.txt + authoring/completions-021.txt"
+    "checkpoint": "authoring/equality-balance-reversible.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
@@ -8390,9 +8395,19 @@
     "limitations": "Read-only central records, separate private editorial drafts, supplemental mathematics lesson closure. Private asset correctness and protected approval require their own evidence.",
     "sourceCorrectionPending": [
       "question:plant-parts-observation-identify-root@2: feedback references an illustration absent from exact question links",
-      "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted."
+      "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
+      "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-equality-balance-lesson.json check. Use math-lower-secondary-equality-balance-guide.md. Last equality-balance-reversible. Next supplement existing linear equations, then inverse operations."
+    "resume": "math-lower-secondary-equality-balance-lesson.json check. Use math-lower-secondary-equality-balance-guide.md. Last equality-balance-reversible. Completed 13 prior question supplements. Next equation-inverse.",
+    "patternErrata": {
+      "source": "foundation-lower-secondary-algebra-pattern@1",
+      "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
+      "corrections": 2,
+      "records": 15,
+      "changedStableIds": 0,
+      "privateRegistration": false,
+      "publicApproved": false
+    }
   },
   "scale": {
     "syntheticQuestions": 500000,
@@ -8412,13 +8427,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 316159,
-      "bytes": 17365989270,
+      "files": 316743,
+      "bytes": 17378551133,
       "linksSkipped": 3215,
-      "eFree": 2471619928064
+      "eFree": 2471606001664
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during algebra-pattern. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during linear-legacy. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -8428,16 +8443,16 @@
     "lq03CheckpointSha256": "64609f7df8a83d3f0903cf41be6366e5b819c596026077000a5263dc55c37779"
   },
   "validation": {
-    "unitPassed": 398,
+    "unitPassed": 404,
     "unitSkipped": 1,
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 1892,
+    "privateSamples": 1905,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 17028,
-    "privateFeedbackLanguageRenderChecks": 17028,
-    "privateGradingResponseChecks": 23250,
+    "privateQuestionLanguageRenderChecks": 17145,
+    "privateFeedbackLanguageRenderChecks": 17145,
+    "privateGradingResponseChecks": 23457,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -8469,7 +8484,20 @@
         "grading": 6,
         "views": 9
       }
-    ]
+    ],
+    "legacyLinear": {
+      "exactEditions": 13,
+      "newRecords": 82,
+      "views": 117,
+      "gradingChecks": 207,
+      "orderedPermutationsPerLocale": 24,
+      "retainedAlreadyComplete": 1,
+      "deferredMedia": 1,
+      "privateOnly": true,
+      "centralEdits": 0,
+      "independentReview": false,
+      "checkpoint": "authoring/completions-022.txt"
+    }
   },
   "archivedDraftCorrections": 55,
   "priorGitCheckpoint": {
@@ -8480,10 +8508,10 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T10:27:58.115Z",
+  "checkedAt": "2026-12-26T10:32:11.154Z",
   "gitCheckpoint": {
-    "commit": "12d4a6e6348c5aecbfeff8205e647747cf3b41e0",
-    "stagedNew": 1923,
+    "commit": "0deb342a17dedc5835868266a14da985f3b934e5",
+    "stagedNew": 1933,
     "stagedExistingCompleted": 93
   },
   "privateUnitEditorial": {

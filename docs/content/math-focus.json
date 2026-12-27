@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-polygons@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-construction@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Derive angle sums and diagonal counts for convex polygons and explain what regularity adds.",
+  "nextObjective": "Select valid compass openings and justify constructions by distances and symmetry.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19245,9 +19245,98 @@
         "recovery"
       ],
       "scopeNote": "Use supplementary angles and parallels in both directions and test strict angle constraints."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-polygons@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-triangle@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-triangle@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-triangle@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-polygons@1",
+      "concept": "concept:foundation-lower-secondary-geometry-polygons@1",
+      "course": "course:foundation-lower-secondary-geometry-polygons@1",
+      "draftReceipts": [
+        "926e5423a8b2036f825745577b2e679cd75b1c441517a7c0fbf90921ed42604b"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-polygons.json",
+      "lesson": "math-lower-secondary-geometry-polygons-lesson.json",
+      "guide": "math-lower-secondary-geometry-polygons-guide.md",
+      "checkpoint": "authoring/geometry-polygons-diagonals.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "convexChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified diagonal counts and angle sums for 8,001 side counts. Tested the forbidden 180-degree boundary, preserved original adjacency when skipping two vertices and checked the angle table. Five geometry guides passed 60 local layout trials with no page overflow or external requests.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recounted diagonals and sums for 8,001 polygon sizes. Tested the forbidden 180-degree boundary and original adjacency when skipping two vertices.",
+        "Checked all five geometry guides in three browser engines over two widths and two font sizes, 60 trials with no page overflow. Compared the individual turns of a nonregular pentagon with the average."
+      ],
+      "practiceChecks": [
+        "Add the angles in three triangles and compare with the angle data in the table.",
+        "Contrast the mean exterior angle with the actual turns at two vertices."
+      ],
+      "coverage": "Diagonal counts and interior and exterior angles of convex polygons.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Contrast equal turning with regularity, recover a missing side count and check whether given angles can fit."
     }
   ],
-  "activeReason": "Combine nonoverlapping triangles and use a second count to distinguish a single vertex from all vertices.",
+  "activeReason": "Use circles and straight lines with specified tools and follow each choice of intersection or ray.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19481,9 +19570,10 @@
     "unit:foundation-lower-secondary-geometry-angles@1": "b99d79a60e2308bd5568b66bf7625f1e1f1b634a572f44a653ee639e621d1d2b",
     "unit:foundation-lower-secondary-geometry-parallels@1": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637",
     "unit:foundation-lower-secondary-geometry-triangle@1": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
-    "unit:foundation-lower-secondary-geometry-polygons@1": "bae5d61da400e42af7e3dd61ecd6dcf26f7e91d3bcd279f24001cf539eea52e0"
+    "unit:foundation-lower-secondary-geometry-polygons@1": "bae5d61da400e42af7e3dd61ecd6dcf26f7e91d3bcd279f24001cf539eea52e0",
+    "unit:foundation-lower-secondary-geometry-construction@1": "ef90aef50e7711aaa3038a6001e623b8157f383bd90dd2add39e04c7ba30d1a9"
   },
-  "pendingAfter": "compass and straightedge constructions",
+  "pendingAfter": "triangle congruence criteria and correspondence",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19538,21 +19628,29 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-polygons@1",
+    "unit": "unit:foundation-lower-secondary-geometry-construction@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-triangle@1",
-    "prerequisites": ["concept:foundation-lower-secondary-geometry-triangle@1"],
-    "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-triangle@1"
+    "prerequisite": "concept:foundation-lower-secondary-geometry-angles@1",
+    "prerequisites": [
+      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-primary-circle-construction@1",
+      "concept:foundation-primary-line-symmetry@1",
+      "concept:foundation-primary-triangle-sides@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-polygons@1",
-    "concept": "concept:foundation-lower-secondary-geometry-polygons@1",
-    "course": "course:foundation-lower-secondary-geometry-polygons@1",
+    "coursePrerequisites": [
+      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-primary-circle-construction@1",
+      "concept:foundation-primary-line-symmetry@1",
+      "concept:foundation-primary-triangle-sides@1"
+    ],
+    "objective": "learning-objective:foundation-lower-secondary-geometry-construction@1",
+    "concept": "concept:foundation-lower-secondary-geometry-construction@1",
+    "course": "course:foundation-lower-secondary-geometry-construction@1",
     "draftReceipts": [
-      "926e5423a8b2036f825745577b2e679cd75b1c441517a7c0fbf90921ed42604b"
+      "f5927e30946711683b88287561c88c18d9ad22910d7e7457616236e500fb5255"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -19560,14 +19658,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 6,
-        "introductory": 1,
+        "advanced": 5,
+        "introductory": 2,
         "standard": 3
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
-        "numeric": 3,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -19575,10 +19673,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-polygons.json",
-    "lesson": "math-lower-secondary-geometry-polygons-lesson.json",
-    "guide": "math-lower-secondary-geometry-polygons-guide.md",
-    "checkpoint": "authoring/geometry-polygons-diagonals.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-construction.json",
+    "lesson": "math-lower-secondary-geometry-construction-lesson.json",
+    "guide": "math-lower-secondary-geometry-construction-guide.md",
+    "checkpoint": "authoring/geometry-construction-compass.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -19586,9 +19684,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "convexChecks": 8001,
+      "compassChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19597,7 +19695,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified diagonal counts and angle sums for 8,001 side counts. Tested the forbidden 180-degree boundary, preserved original adjacency when skipping two vertices and checked the angle table. Five geometry guides passed 60 local layout trials with no page overflow or external requests.",
+    "review": "Counted circle intersections including tangency and concentricity. Replaced a repeated angle-bisector repair with a directed ratio construction. Tested 8,001 angles and both choices of side, chord distances and perpendiculars.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

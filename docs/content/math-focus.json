@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-quadratic-features@1",
+  "activeUnit": "unit:foundation-lower-secondary-function-comparison@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Read a quadratic in general form and determine its crossings, axis, and vertex.",
+  "nextObjective": "Compare linear, quadratic and reciprocal models using suitable observations.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -18382,9 +18382,424 @@
         "recovery"
       ],
       "scopeNote": "Use the vertex and the axis to describe the effect of translations."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-features@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-shifts@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-features@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-features@1",
+      "course": "course:foundation-lower-secondary-quadratic-features@1",
+      "draftReceipts": [
+        "411c22fb2dc9ed1c80e836b37acda0909a70d25606e52637e4a06a4f8418a7e9"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-features.json",
+      "lesson": "math-lower-secondary-quadratic-features-lesson.json",
+      "guide": "math-lower-secondary-quadratic-features-guide.md",
+      "checkpoint": "authoring/quadratic-features-crossings.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "quadraticFeatureChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Recomputed roots, intercepts, vertex, tangent counts, signed roots and area. Used distinct roots across prompts and verified coefficient recovery over 8,001 cases. The five local grid fixtures passed 60 rendering trials without page overflow.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared factored, expanded and vertex forms with both intercepts and discriminants. Checked repeated constraints and vertex recovery.",
+        "Revised the roots in one set of choices and all associated explanations to prevent cross-question clues, and made the worked example self-contained."
+      ],
+      "practiceChecks": [
+        "Check both horizontal crossings and the vertical intercept.",
+        "Use the midpoint of the horizontal crossings to locate the vertex."
+      ],
+      "coverage": "General form, vertex and intercepts of a quadratic.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Relate coefficients and symmetry to the locations and number of intersections."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-range@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-features@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-range@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-range@1",
+      "course": "course:foundation-lower-secondary-quadratic-range@1",
+      "draftReceipts": [
+        "e8ce42210cf7c67502ceb1292e6fc2049bf2bff069789a8c0f74e68ad66d5621"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-range.json",
+      "lesson": "math-lower-secondary-quadratic-range-lesson.json",
+      "guide": "math-lower-secondary-quadratic-range-guide.md",
+      "checkpoint": "authoring/quadratic-range-endpoints.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "rangeChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 8,001 domain and endpoint cases, including the same output obtained elsewhere, a missing extreme and discrete ties. Verified maximum deviation from both extremes and sampled 6,145 settings.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked both endpoints, a missing boundary with a second preimage, the vertex and the discrete domain.",
+        "Compared a limited graphing window with the full interval, computed the greatest absolute deviation and proved non-attainment by halving an input."
+      ],
+      "practiceChecks": [
+        "Read an excluded endpoint and find another point at its height.",
+        "Decide which extreme disappears when the opposite endpoint is excluded too."
+      ],
+      "coverage": "Restricted quadratic functions, extrema, open boundaries and integer inputs.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Test which values can occur on a given interval."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-points@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-range@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-points@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-points@1",
+      "course": "course:foundation-lower-secondary-quadratic-points@1",
+      "draftReceipts": [
+        "f435d8b83e675f134f8fe2ecf703766e5479b9bcc77c9d819a18dca16f7ddc42"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 1,
+          "multiple": 3,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-points.json",
+      "lesson": "math-lower-secondary-quadratic-points-lesson.json",
+      "guide": "math-lower-secondary-quadratic-points-guide.md",
+      "checkpoint": "authoring/quadratic-points-constraints.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 174,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "constraintChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested three independent coordinate pairs, two points with an additional constraint, a collinear triple and an inconsistent pair. Checked heights, differences and a disappearing leading term across 8,001 parameter values.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared three point constraints, two observation points and initial increments, including the case where the leading coefficient disappears.",
+        "Verified the point table, tested both possible axes and used the degree of the difference to distinguish equality from two coincident outputs."
+      ],
+      "practiceChecks": [
+        "Find three coefficients using points with opposite and zero inputs.",
+        "Check an extra point by substitution and symmetry."
+      ],
+      "coverage": "Sufficient information and uniqueness of a quadratic.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Substitute, eliminate and test whether independent measurements determine a unique rule."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-meeting@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-points@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-meeting@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-meeting@1",
+      "course": "course:foundation-lower-secondary-quadratic-meeting@1",
+      "draftReceipts": [
+        "dec97f349c7e9491f73566b38a68673d0b816e9ea302e86631a0a05dc2381b56"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 3,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-meeting.json",
+      "lesson": "math-lower-secondary-quadratic-meeting-lesson.json",
+      "guide": "math-lower-secondary-quadratic-meeting-guide.md",
+      "checkpoint": "authoring/quadratic-meeting-chords.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 183,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "tangentChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared height differences, domains and tangent cases over 8,001 inputs. Replaced a redundant cancellation draft with an analysis of the sloping chord and its midpoint, and checked the reference grid.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested the sign of a height difference, a gap with no intersection, and the difference between a tangent and a restricted intersection.",
+        "Checked a sloping chord and its midpoint to avoid duplicating the earlier cancellation exercise, and compared both tangent slopes from an external point."
+      ],
+      "practiceChecks": [
+        "Use a factored difference to identify two intersections.",
+        "Find a tangent by checking where the height difference vanishes."
+      ],
+      "coverage": "Intersections, vertical gaps, chords and tangents.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use zeros, signs and domains to justify the number of common points."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadratic-real@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-quadratic-meeting@1",
+      "objective": "learning-objective:foundation-lower-secondary-quadratic-real@1",
+      "concept": "concept:foundation-lower-secondary-quadratic-real@1",
+      "course": "course:foundation-lower-secondary-quadratic-real@1",
+      "draftReceipts": [
+        "90c94f8648e1476311de190e4cfb5694fd3d8eb556ed88a7718c98d4d861aeb9"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadratic-real.json",
+      "lesson": "math-lower-secondary-quadratic-real-lesson.json",
+      "guide": "math-lower-secondary-quadratic-real-guide.md",
+      "checkpoint": "authoring/quadratic-real-dimensions.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "domainChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked domain boundaries, elapsed time and discrete prices. Aligned the explicit distance unit in the English cart model before intake. Recalculated the visible area over 8,001 inputs and tested the grid against the distance travelled.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked a physical stopping time against the longer algebraic domain and distinguished elapsed distance from position.",
+        "Recomputed discrete profit and spacing constraints, unit changes and the cancellation of squared radii for a rim."
+      ],
+      "practiceChecks": [
+        "Interpret a distance graph for a point that turns at a marker.",
+        "Distinguish total distance traveled from final distance to the marker."
+      ],
+      "coverage": "Areas, distances and feasible domains.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Identify which predictions have a physical meaning and compare discrete choices."
     }
   ],
-  "activeReason": "Connect the vertex form with completing the square and roots, separating the axis from a single vertical intersection.",
+  "activeReason": "Use actual input spacing, measurement precision and the domain before accepting a proposed rule.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -18608,9 +19023,14 @@
     "unit:foundation-lower-secondary-line-models@1": "e09c064cfb87bda50a8032cb50ebd7aab15bfde7bbe0e5745f982ad58bce14ba",
     "unit:foundation-lower-secondary-quadratic-graph@1": "dd1b84829e4d0e16b30f9d3a386a29b0f6cde31d702d5aa04ca497c0d285f745",
     "unit:foundation-lower-secondary-quadratic-shifts@1": "57b672d303d20acccd6ee3ea508021365bb9ca81051376d4b6f3308002571651",
-    "unit:foundation-lower-secondary-quadratic-features@1": "bdc8e99d111c5dc07e11be4331e3420e89dc2ba5ea407305d43dee9cc920a6d1"
+    "unit:foundation-lower-secondary-quadratic-features@1": "bdc8e99d111c5dc07e11be4331e3420e89dc2ba5ea407305d43dee9cc920a6d1",
+    "unit:foundation-lower-secondary-quadratic-range@1": "1cb32fb36c16f25ffbebdcff16e994aa94f91c45e32822f08f3b8d5cba489281",
+    "unit:foundation-lower-secondary-quadratic-points@1": "b4ea2d7a991c7294eb267feb1992fd501116cf9ac9fa1631e1c203c3cffba511",
+    "unit:foundation-lower-secondary-quadratic-meeting@1": "d9a39e5bf1c41a3ca3471a55bfc34ebf71b85deda483ddee76a7380b330cda72",
+    "unit:foundation-lower-secondary-quadratic-real@1": "9bb5273b6e6066997efb7f132c0d25ab1a57f77efdc5c27c9f1eeacf820bee50",
+    "unit:foundation-lower-secondary-function-comparison@1": "7ab000014486fc136a5ceea40a3a9a1e473e053f8d433e8dc48ff854b899374b"
   },
-  "pendingAfter": "maximum and minimum on restricted intervals",
+  "pendingAfter": "incidence and spatial position of lines",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -18665,17 +19085,17 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-quadratic-features@1",
+    "unit": "unit:foundation-lower-secondary-function-comparison@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-quadratic-shifts@1",
-    "objective": "learning-objective:foundation-lower-secondary-quadratic-features@1",
-    "concept": "concept:foundation-lower-secondary-quadratic-features@1",
-    "course": "course:foundation-lower-secondary-quadratic-features@1",
+    "prerequisite": "concept:foundation-lower-secondary-quadratic-real@1",
+    "objective": "learning-objective:foundation-lower-secondary-function-comparison@1",
+    "concept": "concept:foundation-lower-secondary-function-comparison@1",
+    "course": "course:foundation-lower-secondary-function-comparison@1",
     "draftReceipts": [
-      "411c22fb2dc9ed1c80e836b37acda0909a70d25606e52637e4a06a4f8418a7e9"
+      "e7ee8e2f89967fcd64f0f166ad4b1cf60459f94c2152fb07c73ff9f42f46c0c3"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -18683,9 +19103,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 4
+        "standard": 3
       },
       "type": {
         "choice": 3,
@@ -18698,10 +19118,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-quadratic-features.json",
-    "lesson": "math-lower-secondary-quadratic-features-lesson.json",
-    "guide": "math-lower-secondary-quadratic-features-guide.md",
-    "checkpoint": "authoring/quadratic-features-crossings.txt",
+    "sourcePacket": "foundation-lower-secondary-function-comparison.json",
+    "lesson": "math-lower-secondary-function-comparison-lesson.json",
+    "guide": "math-lower-secondary-function-comparison-guide.md",
+    "checkpoint": "authoring/function-comparison-observations.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -18711,7 +19131,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "quadraticFeatureChecks": 8001,
+      "comparisonChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -18720,7 +19140,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Recomputed roots, intercepts, vertex, tangent counts, signed roots and area. Used distinct roots across prompts and verified coefficient recovery over 8,001 cases. The five local grid fixtures passed 60 rendering trials without page overflow.",
+    "review": "Checked unequal steps, rounding boundaries, changing length units and non-unique models over 8,001 inputs. Matched both rules by input (1,3,2) across languages despite different numeral order. Ran 60 guide layout trials across five units with zero document overflow and external requests.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-construction@1",
+  "activeUnit": "unit:foundation-lower-secondary-congruence-conditions@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Select valid compass openings and justify constructions by distances and symmetry.",
+  "nextObjective": "Judge when triangles must be congruent, identifying the vertex correspondence.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19334,9 +19334,104 @@
         "recovery"
       ],
       "scopeNote": "Contrast equal turning with regularity, recover a missing side count and check whether given angles can fit."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-construction@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-angles@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-angles@1",
+        "concept:foundation-primary-circle-construction@1",
+        "concept:foundation-primary-line-symmetry@1",
+        "concept:foundation-primary-triangle-sides@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-angles@1",
+        "concept:foundation-primary-circle-construction@1",
+        "concept:foundation-primary-line-symmetry@1",
+        "concept:foundation-primary-triangle-sides@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-construction@1",
+      "concept": "concept:foundation-lower-secondary-geometry-construction@1",
+      "course": "course:foundation-lower-secondary-geometry-construction@1",
+      "draftReceipts": [
+        "f5927e30946711683b88287561c88c18d9ad22910d7e7457616236e500fb5255"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-construction.json",
+      "lesson": "math-lower-secondary-geometry-construction-lesson.json",
+      "guide": "math-lower-secondary-geometry-construction-guide.md",
+      "checkpoint": "authoring/geometry-construction-compass.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "compassChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Counted circle intersections including tangency and concentricity. Replaced a repeated angle-bisector repair with a directed ratio construction. Tested 8,001 angles and both choices of side, chord distances and perpendiculars.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked two intersections, one point of tangency and no intersection, including coincident centers.",
+        "Replaced an angle-bisector repair that repeated the lesson with two successive bisections that place the smaller angle on the correct side. Tested 8,001 settings."
+      ],
+      "practiceChecks": [
+        "Construct a perpendicular bisector using the common points of two equal circles.",
+        "Change both radii and distinguish a perpendicular from a perpendicular bisector."
+      ],
+      "coverage": "Compass settings, selections of intersections and justified rays.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use symmetry and explicit distance constraints to prove a construction."
     }
   ],
-  "activeReason": "Use circles and straight lines with specified tools and follow each choice of intersection or ray.",
+  "activeReason": "Separate the position of the included angle and the length of a corresponding side from the count of measurements.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19571,9 +19666,10 @@
     "unit:foundation-lower-secondary-geometry-parallels@1": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637",
     "unit:foundation-lower-secondary-geometry-triangle@1": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
     "unit:foundation-lower-secondary-geometry-polygons@1": "bae5d61da400e42af7e3dd61ecd6dcf26f7e91d3bcd279f24001cf539eea52e0",
-    "unit:foundation-lower-secondary-geometry-construction@1": "ef90aef50e7711aaa3038a6001e623b8157f383bd90dd2add39e04c7ba30d1a9"
+    "unit:foundation-lower-secondary-geometry-construction@1": "ef90aef50e7711aaa3038a6001e623b8157f383bd90dd2add39e04c7ba30d1a9",
+    "unit:foundation-lower-secondary-congruence-conditions@1": "c3e74023763f6a2b26291cd719fa02611312e34ba9b7fcc6f5cc7a83c602303f"
   },
-  "pendingAfter": "triangle congruence criteria and correspondence",
+  "pendingAfter": "building a congruence proof and detecting circular arguments",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19628,29 +19724,27 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-construction@1",
+    "unit": "unit:foundation-lower-secondary-congruence-conditions@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-angles@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-construction@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-angles@1",
-      "concept:foundation-primary-circle-construction@1",
-      "concept:foundation-primary-line-symmetry@1",
+      "concept:foundation-lower-secondary-geometry-construction@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
       "concept:foundation-primary-triangle-sides@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-angles@1",
-      "concept:foundation-primary-circle-construction@1",
-      "concept:foundation-primary-line-symmetry@1",
+      "concept:foundation-lower-secondary-geometry-construction@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
       "concept:foundation-primary-triangle-sides@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-construction@1",
-    "concept": "concept:foundation-lower-secondary-geometry-construction@1",
-    "course": "course:foundation-lower-secondary-geometry-construction@1",
+    "objective": "learning-objective:foundation-lower-secondary-congruence-conditions@1",
+    "concept": "concept:foundation-lower-secondary-congruence-conditions@1",
+    "course": "course:foundation-lower-secondary-congruence-conditions@1",
     "draftReceipts": [
-      "f5927e30946711683b88287561c88c18d9ad22910d7e7457616236e500fb5255"
+      "2ef160995ce3f1bd97795177f5fccdcef7e74802f2a6025151e6bc87ba48e274"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -19673,10 +19767,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-construction.json",
-    "lesson": "math-lower-secondary-geometry-construction-lesson.json",
-    "guide": "math-lower-secondary-geometry-construction-guide.md",
-    "checkpoint": "authoring/geometry-construction-compass.txt",
+    "sourcePacket": "foundation-lower-secondary-congruence-conditions.json",
+    "lesson": "math-lower-secondary-congruence-conditions-lesson.json",
+    "guide": "math-lower-secondary-congruence-conditions-guide.md",
+    "checkpoint": "authoring/congruence-conditions-correspondence.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -19686,7 +19780,7 @@
       "localeViews": 90,
       "responseChecks": 147,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "compassChecks": 8001,
+      "congruenceChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19695,7 +19789,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Counted circle intersections including tangency and concentricity. Replaced a repeated angle-bisector repair with a directed ratio construction. Tested 8,001 angles and both choices of side, chord distances and perpendiculars.",
+    "review": "Tested reflections, existence versus uniqueness and a marked side opposite the wrong angle. Verified scale and side order, reversed names and 8,001 distinct placements with a nonincluded angle. Replaced an example-like angle subtraction with a proof about two placements.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

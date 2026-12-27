@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-parallels@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-triangle@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Derive angle relationships at a transversal and use converses to justify parallelism.",
+  "nextObjective": "Explain the triangle sum and exterior angle theorem by two different parallel constructions.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19063,9 +19063,100 @@
         "recovery"
       ],
       "scopeNote": "Use equal angles together with the position of rays to prove or disprove a claim."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-parallels@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-angles@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-angles@1",
+        "concept:foundation-primary-perpendicular-parallel@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-angles@1",
+        "concept:foundation-primary-perpendicular-parallel@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-parallels@1",
+      "concept": "concept:foundation-lower-secondary-geometry-parallels@1",
+      "course": "course:foundation-lower-secondary-geometry-parallels@1",
+      "draftReceipts": [
+        "cca06d8ca9e970838ace4944e9a438b8d7d244f31fdab45b0e175847b59b2957"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 1,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-parallels.json",
+      "lesson": "math-lower-secondary-geometry-parallels-lesson.json",
+      "guide": "math-lower-secondary-geometry-parallels-guide.md",
+      "checkpoint": "authoring/geometry-parallels-transversal.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "transversalChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested all 32,041 ordered pairs of integral angles between 1 and 179 degrees and 8,001 bisector cases. Checked the converse and a rounded-reading counterexample.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the converse parallel criteria across all pairs of integer angles from 1 to 179 degrees, including equal angles at a single intersection that cannot determine parallelism.",
+        "Used unrounded angle pairs as counterexamples and distinguished changing a reference direction from turning a line."
+      ],
+      "practiceChecks": [
+        "Recover a corresponding angle from a linear pair in a rotated sketch.",
+        "Test whether the lines can still be parallel when one measured angle differs."
+      ],
+      "coverage": "Parallel lines, transversals, converses and rounding.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Identify corresponding and alternate angles by position and use them in both directions."
     }
   ],
-  "activeReason": "Distinguish where the rays lie from the equality that follows under parallelism. Treat rounding as a source of uncertainty.",
+  "activeReason": "Compare adjacent and remote angles and test which angle data are possible before calculating.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19297,9 +19388,10 @@
     "unit:foundation-lower-secondary-function-comparison@1": "7ab000014486fc136a5ceea40a3a9a1e473e053f8d433e8dc48ff854b899374b",
     "unit:foundation-lower-secondary-geometry-incidence@1": "af394d043a0509eef0a2d43cd2be52e20500ddfad8ce7aed6ba801a85454ad5a",
     "unit:foundation-lower-secondary-geometry-angles@1": "b99d79a60e2308bd5568b66bf7625f1e1f1b634a572f44a653ee639e621d1d2b",
-    "unit:foundation-lower-secondary-geometry-parallels@1": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637"
+    "unit:foundation-lower-secondary-geometry-parallels@1": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637",
+    "unit:foundation-lower-secondary-geometry-triangle@1": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489"
   },
-  "pendingAfter": "triangle angles and exterior angles",
+  "pendingAfter": "diagonals and angle sums of convex polygons",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19354,25 +19446,25 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-parallels@1",
+    "unit": "unit:foundation-lower-secondary-geometry-triangle@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-angles@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-parallels@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-angles@1",
-      "concept:foundation-primary-perpendicular-parallel@1"
+      "concept:foundation-lower-secondary-geometry-parallels@1",
+      "concept:foundation-primary-triangle-angles@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-angles@1",
-      "concept:foundation-primary-perpendicular-parallel@1"
+      "concept:foundation-lower-secondary-geometry-parallels@1",
+      "concept:foundation-primary-triangle-angles@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-parallels@1",
-    "concept": "concept:foundation-lower-secondary-geometry-parallels@1",
-    "course": "course:foundation-lower-secondary-geometry-parallels@1",
+    "objective": "learning-objective:foundation-lower-secondary-geometry-triangle@1",
+    "concept": "concept:foundation-lower-secondary-geometry-triangle@1",
+    "course": "course:foundation-lower-secondary-geometry-triangle@1",
     "draftReceipts": [
-      "cca06d8ca9e970838ace4944e9a438b8d7d244f31fdab45b0e175847b59b2957"
+      "32cb489c782db34080d9b32a434f158ac15b608b09b7bed4ab5a227b450c0d01"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -19380,9 +19472,9 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 5,
+        "advanced": 6,
         "introductory": 1,
-        "standard": 4
+        "standard": 3
       },
       "type": {
         "choice": 2,
@@ -19395,10 +19487,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-parallels.json",
-    "lesson": "math-lower-secondary-geometry-parallels-lesson.json",
-    "guide": "math-lower-secondary-geometry-parallels-guide.md",
-    "checkpoint": "authoring/geometry-parallels-transversal.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-triangle.json",
+    "lesson": "math-lower-secondary-geometry-triangle-lesson.json",
+    "guide": "math-lower-secondary-geometry-triangle-guide.md",
+    "checkpoint": "authoring/geometry-triangle-feasible.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -19408,7 +19500,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "transversalChecks": 8001,
+      "triangleChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19417,7 +19509,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested all 32,041 ordered pairs of integral angles between 1 and 179 degrees and 8,001 bisector cases. Checked the converse and a rounded-reading counterexample.",
+    "review": "Replaced the equation-style question with a distinct whole-degree extremum. Exhaustion verifies 59, 60 and 61 is the unique optimal sorted triple. Rechecked two parallel-line proofs and infeasible angle data.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

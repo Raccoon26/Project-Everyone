@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-triangle@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-polygons@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Explain the triangle sum and exterior angle theorem by two different parallel constructions.",
+  "nextObjective": "Derive angle sums and diagonal counts for convex polygons and explain what regularity adds.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19154,9 +19154,100 @@
         "recovery"
       ],
       "scopeNote": "Identify corresponding and alternate angles by position and use them in both directions."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-triangle@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-parallels@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-parallels@1",
+        "concept:foundation-primary-triangle-angles@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-parallels@1",
+        "concept:foundation-primary-triangle-angles@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-triangle@1",
+      "concept": "concept:foundation-lower-secondary-geometry-triangle@1",
+      "course": "course:foundation-lower-secondary-geometry-triangle@1",
+      "draftReceipts": [
+        "32cb489c782db34080d9b32a434f158ac15b608b09b7bed4ab5a227b450c0d01"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 6,
+          "introductory": 1,
+          "standard": 3
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-triangle.json",
+      "lesson": "math-lower-secondary-geometry-triangle-lesson.json",
+      "guide": "math-lower-secondary-geometry-triangle-guide.md",
+      "checkpoint": "authoring/geometry-triangle-feasible.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "triangleChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Replaced the equation-style question with a distinct whole-degree extremum. Exhaustion verifies 59, 60 and 61 is the unique optimal sorted triple. Rechecked two parallel-line proofs and infeasible angle data.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Replaced the equation-style question with an extremum problem over distinct whole-degree angles. Exhaustive enumeration confirms 59, 60 and 61 is the unique optimal sorted triple.",
+        "Contrasted parallel constructions through two vertices and ruled out a degenerate triangle from two supplementary exterior angles in the worked example."
+      ],
+      "practiceChecks": [
+        "Identify an exterior angle even when the side extends left past an obtuse vertex.",
+        "Use two right triangles to verify the sum of the remote angles without measuring either one."
+      ],
+      "coverage": "Exterior angles, interior angle sum, proof and feasibility.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use supplementary angles and parallels in both directions and test strict angle constraints."
     }
   ],
-  "activeReason": "Compare adjacent and remote angles and test which angle data are possible before calculating.",
+  "activeReason": "Combine nonoverlapping triangles and use a second count to distinguish a single vertex from all vertices.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19389,9 +19480,10 @@
     "unit:foundation-lower-secondary-geometry-incidence@1": "af394d043a0509eef0a2d43cd2be52e20500ddfad8ce7aed6ba801a85454ad5a",
     "unit:foundation-lower-secondary-geometry-angles@1": "b99d79a60e2308bd5568b66bf7625f1e1f1b634a572f44a653ee639e621d1d2b",
     "unit:foundation-lower-secondary-geometry-parallels@1": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637",
-    "unit:foundation-lower-secondary-geometry-triangle@1": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489"
+    "unit:foundation-lower-secondary-geometry-triangle@1": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
+    "unit:foundation-lower-secondary-geometry-polygons@1": "bae5d61da400e42af7e3dd61ecd6dcf26f7e91d3bcd279f24001cf539eea52e0"
   },
-  "pendingAfter": "diagonals and angle sums of convex polygons",
+  "pendingAfter": "compass and straightedge constructions",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19446,25 +19538,21 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-triangle@1",
+    "unit": "unit:foundation-lower-secondary-geometry-polygons@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-parallels@1",
-    "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-parallels@1",
-      "concept:foundation-primary-triangle-angles@1"
-    ],
+    "prerequisite": "concept:foundation-lower-secondary-geometry-triangle@1",
+    "prerequisites": ["concept:foundation-lower-secondary-geometry-triangle@1"],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-parallels@1",
-      "concept:foundation-primary-triangle-angles@1"
+      "concept:foundation-lower-secondary-geometry-triangle@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-triangle@1",
-    "concept": "concept:foundation-lower-secondary-geometry-triangle@1",
-    "course": "course:foundation-lower-secondary-geometry-triangle@1",
+    "objective": "learning-objective:foundation-lower-secondary-geometry-polygons@1",
+    "concept": "concept:foundation-lower-secondary-geometry-polygons@1",
+    "course": "course:foundation-lower-secondary-geometry-polygons@1",
     "draftReceipts": [
-      "32cb489c782db34080d9b32a434f158ac15b608b09b7bed4ab5a227b450c0d01"
+      "926e5423a8b2036f825745577b2e679cd75b1c441517a7c0fbf90921ed42604b"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -19487,10 +19575,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-triangle.json",
-    "lesson": "math-lower-secondary-geometry-triangle-lesson.json",
-    "guide": "math-lower-secondary-geometry-triangle-guide.md",
-    "checkpoint": "authoring/geometry-triangle-feasible.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-polygons.json",
+    "lesson": "math-lower-secondary-geometry-polygons-lesson.json",
+    "guide": "math-lower-secondary-geometry-polygons-guide.md",
+    "checkpoint": "authoring/geometry-polygons-diagonals.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -19500,7 +19588,7 @@
       "localeViews": 90,
       "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "triangleChecks": 8001,
+      "convexChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19509,7 +19597,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Replaced the equation-style question with a distinct whole-degree extremum. Exhaustion verifies 59, 60 and 61 is the unique optimal sorted triple. Rechecked two parallel-line proofs and infeasible angle data.",
+    "review": "Verified diagonal counts and angle sums for 8,001 side counts. Tested the forbidden 180-degree boundary, preserved original adjacency when skipping two vertices and checked the angle table. Five geometry guides passed 60 local layout trials with no page overflow or external requests.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

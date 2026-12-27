@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2523,
+  "stagedNew": 2533,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3523,
-  "remainingDistinctQuestions": 496477,
-  "distinctTargetPercent": 0.7046,
+  "cumulativeOriginalCandidates": 3533,
+  "remainingDistinctQuestions": 496467,
+  "distinctTargetPercent": 0.7066,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2629,
-  "combinedAllThreeStructural": 2630,
+  "stagedAllThreeInternal": 2639,
+  "combinedAllThreeStructural": 2640,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2523,
+      "newWrittenAndInternallyChecked": 2533,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2637,
-      "combinedStructurallyComplete": 2635,
-      "combinedInternallyChecked": 2630
+      "combinedWritten": 2647,
+      "combinedStructurallyComplete": 2645,
+      "combinedInternallyChecked": 2640
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2523,
+      "newWrittenAndInternallyChecked": 2533,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2636,
-      "combinedStructurallyComplete": 2631,
-      "combinedInternallyChecked": 2630
+      "combinedWritten": 2646,
+      "combinedStructurallyComplete": 2641,
+      "combinedInternallyChecked": 2640
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2523,
+      "newWrittenAndInternallyChecked": 2533,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3517,
-      "combinedStructurallyComplete": 3517,
-      "combinedInternallyChecked": 2630
+      "combinedWritten": 3527,
+      "combinedStructurallyComplete": 3527,
+      "combinedInternallyChecked": 2640
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2438,
-      "cumulative": 2475
+      "stagedNew": 2448,
+      "cumulative": 2485
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1087,
-      "cumulative": 1234
+      "stagedNew": 1097,
+      "cumulative": 1244
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 769,
-      "cumulative": 1355
+      "stagedNew": 771,
+      "cumulative": 1357
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 375,
-      "cumulative": 468
+      "stagedNew": 377,
+      "cumulative": 470
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 626,
-      "cumulative": 770
+      "stagedNew": 629,
+      "cumulative": 773
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 749,
-      "cumulative": 889
+      "stagedNew": 752,
+      "cumulative": 892
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 75341824,
-    "activePayloadBytes": 64839368,
-    "newPayloadBytes": 63625225,
+    "bytes": 75620352,
+    "activePayloadBytes": 65094556,
+    "newPayloadBytes": 63880413,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3987,6 +3987,11 @@
         "bytes": 11245
       },
       {
+        "file": "foundation-lower-secondary-geometry-polygons.json",
+        "sha256": "bae5d61da400e42af7e3dd61ecd6dcf26f7e91d3bcd279f24001cf539eea52e0",
+        "bytes": 10666
+      },
+      {
         "file": "foundation-lower-secondary-geometry-triangle.json",
         "sha256": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
         "bytes": 10990
@@ -5090,6 +5095,11 @@
         "file": "geometry-parallels-uses.txt",
         "sha256": "032e7c3f5cc69173fca79f839d06708bbb88937fc14ee5c6b36cee8cde82013a",
         "bytes": 8099
+      },
+      {
+        "file": "geometry-polygons-diagonals.txt",
+        "sha256": "5c586acc5137c3b65b71f89c48feecb441244cd94a8b8d0b1b0bcd56da65b9be",
+        "bytes": 28413
       },
       {
         "file": "geometry-polygons-logic.txt",
@@ -6235,6 +6245,16 @@
         "file": "math-lower-secondary-geometry-parallels-lesson.json",
         "sha256": "9ff45aa811b2598570bef537c10d8f3c9fae9c507ea4a4532e6f91e07100825d",
         "bytes": 4497
+      },
+      {
+        "file": "math-lower-secondary-geometry-polygons-guide.md",
+        "sha256": "48d06daa3391ae0f65dccda795b72f3e3e95b80d57cd2d27c9dcdbd40ae37282",
+        "bytes": 3375
+      },
+      {
+        "file": "math-lower-secondary-geometry-polygons-lesson.json",
+        "sha256": "0efad9ab829debef57d654e5e783571900490821010e95ab69747edbeacb0bef",
+        "bytes": 4329
       },
       {
         "file": "math-lower-secondary-geometry-triangle-guide.md",
@@ -10453,30 +10473,29 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2629,
-      "questionAndGradingProjection": 2621,
+      "boundedRegistryAndPublicationRejection": 2639,
+      "questionAndGradingProjection": 2631,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 71410.9105,
-      "verifiedRssBytes": 796524544
+      "verifiedMs": 76222.5337,
+      "verifiedRssBytes": 943747072
     },
-    "checkpoint": "authoring/geometry-triangle-feasible.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/geometry-polygons-diagonals.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-geometry-triangle@1",
+        "unit": "unit:foundation-lower-secondary-geometry-polygons@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-geometry-parallels@1",
-          "concept:foundation-primary-triangle-angles@1"
+          "concept:foundation-lower-secondary-geometry-triangle@1"
         ],
-        "disciplineCount": 2475,
-        "levelCount": 1234,
+        "disciplineCount": 2485,
+        "levelCount": 1244,
         "unitCount": 10
       }
     ],
@@ -10487,7 +10506,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-geometry-triangle-lesson.json check. Use math-lower-secondary-geometry-triangle-guide.md. Last geometry-triangle-feasible. Next diagonals and angle sums of convex polygons.",
+    "resume": "math-lower-secondary-geometry-polygons-lesson.json check. Use math-lower-secondary-geometry-polygons-guide.md. Last geometry-polygons-diagonals. Next straightedge and compass constructions.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10516,13 +10535,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 323774,
-      "bytes": 17577249608,
+      "files": 324370,
+      "bytes": 17555088232,
       "linksSkipped": 3215,
-      "eFree": 2471384580096
+      "eFree": 2471403003904
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during function-comparison. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during geometry-polygons. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -10537,11 +10556,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2495,
+    "privateSamples": 2505,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 22455,
-    "privateFeedbackLanguageRenderChecks": 22455,
-    "privateGradingResponseChecks": 31827,
+    "privateQuestionLanguageRenderChecks": 22545,
+    "privateFeedbackLanguageRenderChecks": 22545,
+    "privateGradingResponseChecks": 31968,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10615,26 +10634,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-27T09:15:30.445Z",
+  "checkedAt": "2026-12-27T09:17:52.941Z",
   "gitCheckpoint": {
-    "commit": "22e404704847b4789f2d819dfa33f6d3f35e6709",
-    "stagedNew": 2513,
+    "commit": "0d5c3a53f1ba51c15d334dc4b26a1854b0739984",
+    "stagedNew": 2523,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2434,
+    "newOriginals": 2444,
     "existingCompletions": 20,
-    "distinctQuestions": 2454,
-    "lessonTranslations": 2728,
+    "distinctQuestions": 2464,
+    "lessonTranslations": 2740,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 360,
-    "distinctTranslatedRecordIds": 23790,
+    "acceptedReceipts": 361,
+    "distinctTranslatedRecordIds": 23888,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2630
+  "combinedAllThreeInternal": 2640
 }

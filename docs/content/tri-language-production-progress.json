@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2583,
+  "stagedNew": 2633,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3583,
-  "remainingDistinctQuestions": 496417,
-  "distinctTargetPercent": 0.7166,
+  "cumulativeOriginalCandidates": 3633,
+  "remainingDistinctQuestions": 496367,
+  "distinctTargetPercent": 0.7266,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2689,
-  "combinedAllThreeStructural": 2690,
+  "stagedAllThreeInternal": 2739,
+  "combinedAllThreeStructural": 2740,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2583,
+      "newWrittenAndInternallyChecked": 2633,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2697,
-      "combinedStructurallyComplete": 2695,
-      "combinedInternallyChecked": 2690
+      "combinedWritten": 2747,
+      "combinedStructurallyComplete": 2745,
+      "combinedInternallyChecked": 2740
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2583,
+      "newWrittenAndInternallyChecked": 2633,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2696,
-      "combinedStructurallyComplete": 2691,
-      "combinedInternallyChecked": 2690
+      "combinedWritten": 2746,
+      "combinedStructurallyComplete": 2741,
+      "combinedInternallyChecked": 2740
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2583,
+      "newWrittenAndInternallyChecked": 2633,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3577,
-      "combinedStructurallyComplete": 3577,
-      "combinedInternallyChecked": 2690
+      "combinedWritten": 3627,
+      "combinedStructurallyComplete": 3627,
+      "combinedInternallyChecked": 2740
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2498,
-      "cumulative": 2535
+      "stagedNew": 2548,
+      "cumulative": 2585
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1147,
-      "cumulative": 1294
+      "stagedNew": 1197,
+      "cumulative": 1344
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 785,
-      "cumulative": 1371
+      "stagedNew": 797,
+      "cumulative": 1383
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 387,
-      "cumulative": 480
+      "stagedNew": 394,
+      "cumulative": 487
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 642,
-      "cumulative": 786
+      "stagedNew": 658,
+      "cumulative": 802
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 765,
-      "cumulative": 905
+      "stagedNew": 780,
+      "cumulative": 920
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 77041664,
-    "activePayloadBytes": 66368662,
-    "newPayloadBytes": 65154519,
+    "bytes": 78503936,
+    "activePayloadBytes": 67638524,
+    "newPayloadBytes": 66424381,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4042,6 +4042,11 @@
         "bytes": 10666
       },
       {
+        "file": "foundation-lower-secondary-geometry-quadrilaterals.json",
+        "sha256": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56",
+        "bytes": 11403
+      },
+      {
         "file": "foundation-lower-secondary-geometry-triangle.json",
         "sha256": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
         "bytes": 10990
@@ -4145,6 +4150,11 @@
         "file": "foundation-lower-secondary-line-systems.json",
         "sha256": "f0ecefda57aaa9048ab91f12436019f9a987af80d61477d732ed16d77adace4f",
         "bytes": 10006
+      },
+      {
+        "file": "foundation-lower-secondary-parallelogram-properties.json",
+        "sha256": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634",
+        "bytes": 10920
       },
       {
         "file": "foundation-lower-secondary-products-identities.json",
@@ -4395,6 +4405,21 @@
         "file": "foundation-lower-secondary-systems-synthesis.json",
         "sha256": "14650f94e7ce176f211bbf6dc088051fdb7b9edb5cb0e03bdb37e2f42cb09ab4",
         "bytes": 10540
+      },
+      {
+        "file": "foundation-lower-secondary-triangle-centroid.json",
+        "sha256": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3",
+        "bytes": 12116
+      },
+      {
+        "file": "foundation-lower-secondary-triangle-circumcenter.json",
+        "sha256": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e",
+        "bytes": 12722
+      },
+      {
+        "file": "foundation-lower-secondary-triangle-incenter.json",
+        "sha256": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0",
+        "bytes": 13291
       },
       {
         "file": "foundation-order-ten.json",
@@ -5210,6 +5235,26 @@
         "file": "geometry-polygons-uses.txt",
         "sha256": "f66bd4ce7d16c53abe5a542443ec319e10f5e2d7722a21b733e8b86c4d03e6ab",
         "bytes": 8017
+      },
+      {
+        "file": "geometry-quadrilaterals-diagonal-tests.txt",
+        "sha256": "4ad7e17dc0c647ce5e7bd1165af44fc765919da20d9f5dea168a8f9dcde91ea8",
+        "bytes": 23935
+      },
+      {
+        "file": "geometry-quadrilaterals-logic.txt",
+        "sha256": "cf36c4664e8f11935e82c2088cc5cbda58d6e59128db8844ddf8d6fa8495ed4e",
+        "bytes": 9338
+      },
+      {
+        "file": "geometry-quadrilaterals-models.txt",
+        "sha256": "3061e5933abbc7425bc136d3302f364451bdf07b1a83f7e6d20ee4c9f28bf469",
+        "bytes": 8206
+      },
+      {
+        "file": "geometry-quadrilaterals-uses.txt",
+        "sha256": "892bd2b3ad1728f027a3aa6e39a3f07106f42d54d94020264a92332832651adf",
+        "bytes": 6393
       },
       {
         "file": "geometry-triangle-feasible.txt",
@@ -6402,6 +6447,16 @@
         "bytes": 4329
       },
       {
+        "file": "math-lower-secondary-geometry-quadrilaterals-guide.md",
+        "sha256": "73468b4dd7aa1d3d6ac3f04a992e6f4b367c444cbc07816b05136cb56614c238",
+        "bytes": 2560
+      },
+      {
+        "file": "math-lower-secondary-geometry-quadrilaterals-lesson.json",
+        "sha256": "3c05620aae55f9d586779f1fca99febc401a3da00fa74bbb1db3dc4cb72bfb54",
+        "bytes": 3648
+      },
+      {
         "file": "math-lower-secondary-geometry-triangle-guide.md",
         "sha256": "2c4a72cbe58aea0609a58c0df0aaba5c7e66f6da1d9eba8c6e94f9a0be117683",
         "bytes": 3137
@@ -6610,6 +6665,16 @@
         "file": "math-lower-secondary-line-systems-lesson.json",
         "sha256": "3d56a539d5b5eec205abb6e5326eb59f34e0971a2c5798826cb851d4a476ad05",
         "bytes": 3780
+      },
+      {
+        "file": "math-lower-secondary-parallelogram-properties-guide.md",
+        "sha256": "04ccf610022669334b8d0d94c79fd7cdb2fe6a6e19676043d30e7b8a828140ab",
+        "bytes": 1847
+      },
+      {
+        "file": "math-lower-secondary-parallelogram-properties-lesson.json",
+        "sha256": "b01f896659098ff00de0bea6bdcf4b821b4463876b648634d062fead7a63290a",
+        "bytes": 3918
       },
       {
         "file": "math-lower-secondary-products-identities-guide.md",
@@ -7110,6 +7175,36 @@
         "file": "math-lower-secondary-systems-synthesis-lesson.json",
         "sha256": "b00fb7b0432bf702c79beadfa22d9204b37d197c88495fe7b4a66f02d8772214",
         "bytes": 4124
+      },
+      {
+        "file": "math-lower-secondary-triangle-centroid-guide.md",
+        "sha256": "efae6b67ce9f9891f961377d5a24c61eafc2ce0d6da54b0d3ca84e1dda4efb87",
+        "bytes": 3591
+      },
+      {
+        "file": "math-lower-secondary-triangle-centroid-lesson.json",
+        "sha256": "fe71508b780831d39fbe80b8fba4555a2a85606c8d614052d2be230b305f9b07",
+        "bytes": 4079
+      },
+      {
+        "file": "math-lower-secondary-triangle-circumcenter-guide.md",
+        "sha256": "6de748e7ae546c9086b6b9d730f040d76f1799a8e590a034d312fdc707b9e9f7",
+        "bytes": 3873
+      },
+      {
+        "file": "math-lower-secondary-triangle-circumcenter-lesson.json",
+        "sha256": "a5891a73db6407026d3545071be9e9bf3dd212813e78f15f4f09b08c66088ab9",
+        "bytes": 3987
+      },
+      {
+        "file": "math-lower-secondary-triangle-incenter-guide.md",
+        "sha256": "818d88a02288700ce5133a2f4dfdbe8e8fa519e2c0b1a061a6a34c987f8995c0",
+        "bytes": 3708
+      },
+      {
+        "file": "math-lower-secondary-triangle-incenter-lesson.json",
+        "sha256": "925550e773f97c080e7a4fdcb3fa9aabf8d9f084dd0c447fe7c897a7ebf4ac80",
+        "bytes": 4153
       },
       {
         "file": "math-order-ten-guide-r2.md",
@@ -8490,6 +8585,26 @@
         "file": "parallelogram-area-uses.txt",
         "sha256": "ee0f7d3cbaa86848dc5ac2452cc48659bee727a77798cf8f0172cf83c737b4f8",
         "bytes": 9866
+      },
+      {
+        "file": "parallelogram-properties-frame-tests.txt",
+        "sha256": "6761f01cbc91b2c893bb25853e4a3f05268987b72c0943feb0b61906b87a8235",
+        "bytes": 18792
+      },
+      {
+        "file": "parallelogram-properties-logic.txt",
+        "sha256": "356d996c280e356a69a5da2863f942e5e31210950d756ae60cd3a3cb3b869c8f",
+        "bytes": 7439
+      },
+      {
+        "file": "parallelogram-properties-models.txt",
+        "sha256": "02878ccea84037c5536c133943045777a830f2db47daaf01f501aa15c68c0a32",
+        "bytes": 5306
+      },
+      {
+        "file": "parallelogram-properties-uses.txt",
+        "sha256": "0cebc4c3b518396d660a682b8e1885cca98f5245d9491eb1182265535290bbb1",
+        "bytes": 6049
       },
       {
         "file": "percent-change-logic.txt",
@@ -10522,6 +10637,76 @@
         "bytes": 9048
       },
       {
+        "file": "triangle-centroid-balance.txt",
+        "sha256": "72096c75ef90f2c940e64f524e4f2785c71ed620f8d039b4f5dd621b7cc7d9ee",
+        "bytes": 23877
+      },
+      {
+        "file": "triangle-centroid-logic.txt",
+        "sha256": "d9f6b2763762f98251aae5dad0ccc23fa5c1a95cda37e25625b9682e1d302667",
+        "bytes": 10614
+      },
+      {
+        "file": "triangle-centroid-models.txt",
+        "sha256": "3d2f138459f379359b3127332a7ffd85c6ba42da6b603773713a171e428497f5",
+        "bytes": 6504
+      },
+      {
+        "file": "triangle-centroid-uses.txt",
+        "sha256": "95c9f80d268d3e83f7038aad4844500e3df37bc33b61b3c7fbf320568c3a423b",
+        "bytes": 6761
+      },
+      {
+        "file": "triangle-circumcenter-logic.txt",
+        "sha256": "8c205a932cdf15e8e8e807c11be6dca47752998185ea73050288a7d22d8c08f4",
+        "bytes": 10301
+      },
+      {
+        "file": "triangle-circumcenter-models.txt",
+        "sha256": "8210e908a6691dc85612ca738de63f201f9987a95618a1a20df63c2127948ed1",
+        "bytes": 7042
+      },
+      {
+        "file": "triangle-circumcenter-three-marks.txt",
+        "sha256": "f6802186c4680e4fab81be48a1a1f338edc51d748e8ed05e53d224eaefc9641a",
+        "bytes": 25091
+      },
+      {
+        "file": "triangle-circumcenter-uses.txt",
+        "sha256": "ff167174862125a5204793fc6aa6abdb9ab9f13da0fdd2ba2f04ecc99e691a7f",
+        "bytes": 7750
+      },
+      {
+        "file": "triangle-incenter-clearance-v2.txt",
+        "sha256": "13fdad1bda527a19fa18498eb1515d79dcf2334f65e4cd170dc003b885f8beb5",
+        "bytes": 26149
+      },
+      {
+        "file": "triangle-incenter-clearance-v3.txt",
+        "sha256": "e4be253964a3eaeb8d5fe989220b9462af7fad5aab478a9d3932658f3c64a438",
+        "bytes": 26149
+      },
+      {
+        "file": "triangle-incenter-clearance.txt",
+        "sha256": "ba5e04195cf9ecfea92efe89ffcd27497b2a3c8efb008433ddbff400ec1fd1b5",
+        "bytes": 26149
+      },
+      {
+        "file": "triangle-incenter-logic.txt",
+        "sha256": "ff7fe5270c5c530650d2e3619aaf7b826ce30886b26f71f128dc3cdb1b6dd0fc",
+        "bytes": 11338
+      },
+      {
+        "file": "triangle-incenter-models.txt",
+        "sha256": "6eab4fe87b6fc914f52d38446a4ee085717a9eb76e5abede0bcfbf0e05449bd5",
+        "bytes": 7844
+      },
+      {
+        "file": "triangle-incenter-uses.txt",
+        "sha256": "0e020639ca12b9784093ecf801f290f1b3f2547cae26d77432ec864ed3144d88",
+        "bytes": 6969
+      },
+      {
         "file": "triangle-sides-labels.txt",
         "sha256": "e1b40e96914187456fece34eba997a49478f6942ac2e5af0447b7190636f078e",
         "bytes": 9781
@@ -10618,33 +10803,30 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2689,
-      "questionAndGradingProjection": 2681,
+      "boundedRegistryAndPublicationRejection": 2739,
+      "questionAndGradingProjection": 2731,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 85013.6033,
-      "verifiedRssBytes": 479326208
+      "verifiedMs": 87620.1033,
+      "verifiedRssBytes": 860680192
     },
-    "checkpoint": "authoring/geometry-loci-constraints.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/parallelogram-properties-frame-tests.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-geometry-loci@1",
+        "unit": "unit:foundation-lower-secondary-parallelogram-properties@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-geometry-construction@1",
-          "concept:foundation-lower-secondary-geometry-isosceles@1",
-          "concept:foundation-lower-secondary-coordinate-plane@1",
-          "concept:foundation-primary-circle-parts@1",
-          "concept:foundation-lower-secondary-square-roots@1"
+          "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+          "concept:foundation-lower-secondary-congruence-proof@1"
         ],
-        "disciplineCount": 2535,
-        "levelCount": 1294,
+        "disciplineCount": 2585,
+        "levelCount": 1344,
         "unitCount": 10
       }
     ],
@@ -10655,7 +10837,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-geometry-loci-lesson.json check. Use math-lower-secondary-geometry-loci-guide.md. Last geometry-loci-constraints. Next circumcenters and inscribed circles.",
+    "resume": "math-lower-secondary-parallelogram-properties-lesson.json check. Use math-lower-secondary-parallelogram-properties-guide.md. Last parallelogram-properties-frame-tests. Next special parallelograms.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10684,13 +10866,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 324900,
-      "bytes": 17568368228,
+      "files": 325566,
+      "bytes": 17584020486,
       "linksSkipped": 3215,
-      "eFree": 2459350720512
+      "eFree": 2459332485120
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during geometry-loci. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during parallelogram-properties. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -10705,11 +10887,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2555,
+    "privateSamples": 2605,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 22995,
-    "privateFeedbackLanguageRenderChecks": 22995,
-    "privateGradingResponseChecks": 32703,
+    "privateQuestionLanguageRenderChecks": 23445,
+    "privateFeedbackLanguageRenderChecks": 23445,
+    "privateGradingResponseChecks": 33303,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10774,7 +10956,7 @@
       "review": "Matched the distributive identity over all real inputs and ruled out the three distractors. Reused the existing exact question, answer and explanation translations. No rewriting or new registration."
     }
   },
-  "archivedDraftCorrections": 59,
+  "archivedDraftCorrections": 61,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -10783,26 +10965,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T15:09:41.117Z",
+  "checkedAt": "2026-12-30T15:57:53.824Z",
   "gitCheckpoint": {
-    "commit": "b28b43d39737f435e6dd8ddc2c7675545fd5fc64",
-    "stagedNew": 2573,
+    "commit": "cf547b14f5aa92779de4f30aca6cdf61d72fd329",
+    "stagedNew": 2623,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2494,
+    "newOriginals": 2544,
     "existingCompletions": 20,
-    "distinctQuestions": 2514,
-    "lessonTranslations": 2800,
+    "distinctQuestions": 2564,
+    "lessonTranslations": 2860,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 366,
-    "distinctTranslatedRecordIds": 24374,
+    "acceptedReceipts": 371,
+    "distinctTranslatedRecordIds": 24864,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2690
+  "combinedAllThreeInternal": 2740
 }

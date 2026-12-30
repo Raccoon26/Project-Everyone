@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-parallelogram-properties@1",
+  "activeUnit": "unit:foundation-lower-secondary-parallelogram-special@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Decide when side or angle data guarantee a parallelogram.",
+  "nextObjective": "Classify rectangles, rhombuses and squares by proving tests on diagonals.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -20185,9 +20185,100 @@
         "recovery"
       ],
       "scopeNote": "Avoid circular use of diagonal properties. Inspect equality on each diagonal separately."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-parallelogram-properties@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-congruence-proof@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-congruence-proof@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-parallelogram-properties@1",
+      "concept": "concept:foundation-lower-secondary-parallelogram-properties@1",
+      "course": "course:foundation-lower-secondary-parallelogram-properties@1",
+      "draftReceipts": [
+        "25457d5c85d974fbb7f244f6834adfcaf7f515eb661976958a8448ca7e3e69ad"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-parallelogram-properties.json",
+      "lesson": "math-lower-secondary-parallelogram-properties-lesson.json",
+      "guide": "math-lower-secondary-parallelogram-properties-guide.md",
+      "checkpoint": "authoring/parallelogram-properties-frame-tests.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "oppositePairs": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared marked-pair criteria with symmetric trapezoids and kites. Checked strict diagonal bounds, angle partition and 8,001 oblique frames including matched cutbacks.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared same-pair tests with separate equal and parallel pairs. Verified 8,001 oblique frames, side cutbacks and two independent transversals.",
+        "Tested 4 and 14 as excluded bounds. Matched an angle partition of 37 and 74 degrees with the neighboring 69 degrees."
+      ],
+      "practiceChecks": [
+        "Identify the alternate angles that bring new information.",
+        "Refute a test mixing two different pairs of opposite sides."
+      ],
+      "coverage": "Side and angle conditions, congruence through a diagonal, strict bounds and examples.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Do not rely on numerical coincidences from a single drawing. Require convex cyclic order."
     }
   ],
-  "activeReason": "Use a shared diagonal to turn matched side lengths into parallel lines and expose insufficient conditions.",
+  "activeReason": "Separate bisection from equality and perpendicularity, using counterexamples outside the parallelogram family.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20431,9 +20522,10 @@
     "unit:foundation-lower-secondary-triangle-incenter@1": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0",
     "unit:foundation-lower-secondary-triangle-centroid@1": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3",
     "unit:foundation-lower-secondary-geometry-quadrilaterals@1": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56",
-    "unit:foundation-lower-secondary-parallelogram-properties@1": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634"
+    "unit:foundation-lower-secondary-parallelogram-properties@1": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634",
+    "unit:foundation-lower-secondary-parallelogram-special@1": "d48015101c215386bf58eb7d7698fdad771b9f45991c7b0621451089d5f3bf95"
   },
-  "pendingAfter": "special parallelograms",
+  "pendingAfter": "trapezoids and symmetry",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20488,61 +20580,63 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-parallelogram-properties@1",
+    "unit": "unit:foundation-lower-secondary-parallelogram-special@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+    "prerequisite": "concept:foundation-lower-secondary-parallelogram-properties@1",
     "prerequisites": [
+      "concept:foundation-lower-secondary-parallelogram-properties@1",
       "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-      "concept:foundation-lower-secondary-congruence-proof@1"
+      "concept:foundation-lower-secondary-geometry-isosceles@1"
     ],
     "coursePrerequisites": [
+      "concept:foundation-lower-secondary-parallelogram-properties@1",
       "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-      "concept:foundation-lower-secondary-congruence-proof@1"
+      "concept:foundation-lower-secondary-geometry-isosceles@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-parallelogram-properties@1",
-    "concept": "concept:foundation-lower-secondary-parallelogram-properties@1",
-    "course": "course:foundation-lower-secondary-parallelogram-properties@1",
+    "objective": "learning-objective:foundation-lower-secondary-parallelogram-special@1",
+    "concept": "concept:foundation-lower-secondary-parallelogram-special@1",
+    "course": "course:foundation-lower-secondary-parallelogram-special@1",
     "draftReceipts": [
-      "25457d5c85d974fbb7f244f6834adfcaf7f515eb661976958a8448ca7e3e69ad"
+      "7fabfb8d58a88b99301525e34aeab6ba26c2dc0f9402f75bbf6f0f6b15aa9b40"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 6
+        "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 1,
         "multiple": 2,
         "numeric": 3,
-        "proof": 3
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-parallelogram-properties.json",
-    "lesson": "math-lower-secondary-parallelogram-properties-lesson.json",
-    "guide": "math-lower-secondary-parallelogram-properties-guide.md",
-    "checkpoint": "authoring/parallelogram-properties-frame-tests.txt",
+    "sourcePacket": "foundation-lower-secondary-parallelogram-special.json",
+    "lesson": "math-lower-secondary-parallelogram-special-lesson.json",
+    "guide": "math-lower-secondary-parallelogram-special-guide.md",
+    "checkpoint": "authoring/parallelogram-special-diagonal-marks.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 132,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "oppositePairs": 8001,
+      "diagonalMarks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20551,7 +20645,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared marked-pair criteria with symmetric trapezoids and kites. Checked strict diagonal bounds, angle partition and 8,001 oblique frames including matched cutbacks.",
+    "review": "Checked 8,001 centered frames by squared distances, diagonal intersection, a kite counterexample and angle complements. Kept the parallelogram hypothesis visible.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

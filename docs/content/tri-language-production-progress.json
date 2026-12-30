@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2643,
+  "stagedNew": 2653,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3643,
-  "remainingDistinctQuestions": 496357,
-  "distinctTargetPercent": 0.7286,
+  "cumulativeOriginalCandidates": 3653,
+  "remainingDistinctQuestions": 496347,
+  "distinctTargetPercent": 0.7306,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2749,
-  "combinedAllThreeStructural": 2750,
+  "stagedAllThreeInternal": 2759,
+  "combinedAllThreeStructural": 2760,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2643,
+      "newWrittenAndInternallyChecked": 2653,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2757,
-      "combinedStructurallyComplete": 2755,
-      "combinedInternallyChecked": 2750
+      "combinedWritten": 2767,
+      "combinedStructurallyComplete": 2765,
+      "combinedInternallyChecked": 2760
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2643,
+      "newWrittenAndInternallyChecked": 2653,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2756,
-      "combinedStructurallyComplete": 2751,
-      "combinedInternallyChecked": 2750
+      "combinedWritten": 2766,
+      "combinedStructurallyComplete": 2761,
+      "combinedInternallyChecked": 2760
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2643,
+      "newWrittenAndInternallyChecked": 2653,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3637,
-      "combinedStructurallyComplete": 3637,
-      "combinedInternallyChecked": 2750
+      "combinedWritten": 3647,
+      "combinedStructurallyComplete": 3647,
+      "combinedInternallyChecked": 2760
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2558,
-      "cumulative": 2595
+      "stagedNew": 2568,
+      "cumulative": 2605
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1207,
-      "cumulative": 1354
+      "stagedNew": 1217,
+      "cumulative": 1364
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 798,
-      "cumulative": 1384
+      "stagedNew": 801,
+      "cumulative": 1387
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 396,
-      "cumulative": 489
+      "stagedNew": 397,
+      "cumulative": 490
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 661,
-      "cumulative": 805
+      "stagedNew": 664,
+      "cumulative": 808
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 784,
-      "cumulative": 924
+      "stagedNew": 787,
+      "cumulative": 927
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 78798848,
-    "activePayloadBytes": 67889411,
-    "newPayloadBytes": 66675268,
+    "bytes": 79052800,
+    "activePayloadBytes": 68129374,
+    "newPayloadBytes": 66915231,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4047,6 +4047,11 @@
         "bytes": 11403
       },
       {
+        "file": "foundation-lower-secondary-geometry-trapezoids.json",
+        "sha256": "f71c6d54b027d2fea899d19acd0791b820c1d29a401e31533c0347faca2426c0",
+        "bytes": 10691
+      },
+      {
         "file": "foundation-lower-secondary-geometry-triangle.json",
         "sha256": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
         "bytes": 10990
@@ -5262,6 +5267,26 @@
         "bytes": 6393
       },
       {
+        "file": "geometry-trapezoids-fold-line.txt",
+        "sha256": "86fca8bbfcecaf2cf92509b24db2324d241ca0906817073762a8c048c3952849",
+        "bytes": 19200
+      },
+      {
+        "file": "geometry-trapezoids-logic.txt",
+        "sha256": "6fe0b4478ad72254d6e222c693e7fccd09fecb76023fc25d2e70447aa2c2c897",
+        "bytes": 8478
+      },
+      {
+        "file": "geometry-trapezoids-models.txt",
+        "sha256": "bb96f0fa4fdd21c833aa82e58a129aef245b5c9bd3286bd6289398570f8941de",
+        "bytes": 4992
+      },
+      {
+        "file": "geometry-trapezoids-uses.txt",
+        "sha256": "2913aa17a4c5e60304a0398d8528d0969040228b22241fde3b02803e602b3071",
+        "bytes": 5732
+      },
+      {
         "file": "geometry-triangle-feasible.txt",
         "sha256": "ca353ad6ab3754c0560f9240257a412d8ba774997029e991cf5ffc1537a9cfdb",
         "bytes": 26584
@@ -6460,6 +6485,16 @@
         "file": "math-lower-secondary-geometry-quadrilaterals-lesson.json",
         "sha256": "3c05620aae55f9d586779f1fca99febc401a3da00fa74bbb1db3dc4cb72bfb54",
         "bytes": 3648
+      },
+      {
+        "file": "math-lower-secondary-geometry-trapezoids-guide.md",
+        "sha256": "acb025e16282c457a4a972598c70804523973e631192e34721d5d7448ed6f37a",
+        "bytes": 1938
+      },
+      {
+        "file": "math-lower-secondary-geometry-trapezoids-lesson.json",
+        "sha256": "d06de4647f5abac2d87ff78fcd6aa50dc64e6cd4d4b6fe0b9893be95e364404b",
+        "bytes": 3597
       },
       {
         "file": "math-lower-secondary-geometry-triangle-guide.md",
@@ -10838,19 +10873,19 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2749,
-      "questionAndGradingProjection": 2741,
+      "boundedRegistryAndPublicationRejection": 2759,
+      "questionAndGradingProjection": 2751,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 86143.85949999999,
-      "verifiedRssBytes": 429359104
+      "verifiedMs": 87676.64570000001,
+      "verifiedRssBytes": 950697984
     },
-    "checkpoint": "authoring/parallelogram-special-diagonal-marks.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/geometry-trapezoids-fold-line.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-parallelogram-special@1",
+        "unit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
@@ -10858,11 +10893,10 @@
         },
         "prerequisites": [
           "concept:foundation-lower-secondary-parallelogram-properties@1",
-          "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-          "concept:foundation-lower-secondary-geometry-isosceles@1"
+          "concept:foundation-lower-secondary-geometry-parallels@1"
         ],
-        "disciplineCount": 2595,
-        "levelCount": 1354,
+        "disciplineCount": 2605,
+        "levelCount": 1364,
         "unitCount": 10
       }
     ],
@@ -10873,7 +10907,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-parallelogram-special-lesson.json check. Use math-lower-secondary-parallelogram-special-guide.md. Last parallelogram-special-diagonal-marks. Next trapezoids and symmetry.",
+    "resume": "math-lower-secondary-geometry-trapezoids-lesson.json check. Use math-lower-secondary-geometry-trapezoids-guide.md. Last geometry-trapezoids-fold-line. Next quadrilateral area comparisons.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10923,11 +10957,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2615,
+    "privateSamples": 2625,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 23535,
-    "privateFeedbackLanguageRenderChecks": 23535,
-    "privateGradingResponseChecks": 33435,
+    "privateQuestionLanguageRenderChecks": 23625,
+    "privateFeedbackLanguageRenderChecks": 23625,
+    "privateGradingResponseChecks": 33543,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -11001,26 +11035,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T16:05:33.320Z",
+  "checkedAt": "2026-12-30T16:11:00.309Z",
   "gitCheckpoint": {
-    "commit": "2c9c9dca3a774b4645aa8f719c54a79397f93ee3",
-    "stagedNew": 2633,
+    "commit": "9064d5a282213072b69377b6174984cc43099b81",
+    "stagedNew": 2643,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2554,
+    "newOriginals": 2564,
     "existingCompletions": 20,
-    "distinctQuestions": 2574,
-    "lessonTranslations": 2872,
+    "distinctQuestions": 2584,
+    "lessonTranslations": 2884,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 372,
-    "distinctTranslatedRecordIds": 24964,
+    "acceptedReceipts": 373,
+    "distinctTranslatedRecordIds": 25062,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2750
+  "combinedAllThreeInternal": 2760
 }

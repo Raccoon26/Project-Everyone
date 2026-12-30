@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-parallelogram-special@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Classify rectangles, rhombuses and squares by proving tests on diagonals.",
+  "nextObjective": "Explain symmetry of isosceles trapezoids with unequal bases.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -20276,9 +20276,102 @@
         "recovery"
       ],
       "scopeNote": "Do not rely on numerical coincidences from a single drawing. Require convex cyclic order."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-parallelogram-special@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-parallelogram-properties@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-parallelogram-special@1",
+      "concept": "concept:foundation-lower-secondary-parallelogram-special@1",
+      "course": "course:foundation-lower-secondary-parallelogram-special@1",
+      "draftReceipts": [
+        "7fabfb8d58a88b99301525e34aeab6ba26c2dc0f9402f75bbf6f0f6b15aa9b40"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 1,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-parallelogram-special.json",
+      "lesson": "math-lower-secondary-parallelogram-special-lesson.json",
+      "guide": "math-lower-secondary-parallelogram-special-guide.md",
+      "checkpoint": "authoring/parallelogram-special-diagonal-marks.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 132,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diagonalMarks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 8,001 centered frames by squared distances, diagonal intersection, a kite counterexample and angle complements. Kept the parallelogram hypothesis visible.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified 8,001 centered frames, tested a perpendicular kite with two equal diagonals and unequal arms, and distinguished distance to a vertex from distance to a side.",
+        "Checked the 26 degree complement, recovered a 58 degree half angle and located the circle through all rectangle corners."
+      ],
+      "practiceChecks": [
+        "Classify an orthogonal frame with unequal half lengths.",
+        "Remove the right angle while equalizing all four arms."
+      ],
+      "coverage": "Equal diagonals, perpendicular crossing and their converses with explicit hypotheses.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Require mutual bisection before applying tests for a parallelogram."
     }
   ],
-  "activeReason": "Separate bisection from equality and perpendicularity, using counterexamples outside the parallelogram family.",
+  "activeReason": "Use two perpendiculars to establish congruence before folding the frame.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20523,9 +20616,10 @@
     "unit:foundation-lower-secondary-triangle-centroid@1": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3",
     "unit:foundation-lower-secondary-geometry-quadrilaterals@1": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56",
     "unit:foundation-lower-secondary-parallelogram-properties@1": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634",
-    "unit:foundation-lower-secondary-parallelogram-special@1": "d48015101c215386bf58eb7d7698fdad771b9f45991c7b0621451089d5f3bf95"
+    "unit:foundation-lower-secondary-parallelogram-special@1": "d48015101c215386bf58eb7d7698fdad771b9f45991c7b0621451089d5f3bf95",
+    "unit:foundation-lower-secondary-geometry-trapezoids@1": "f71c6d54b027d2fea899d19acd0791b820c1d29a401e31533c0347faca2426c0"
   },
-  "pendingAfter": "trapezoids and symmetry",
+  "pendingAfter": "areas of quadrilaterals",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20580,7 +20674,7 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-parallelogram-special@1",
+    "unit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
@@ -20588,55 +20682,53 @@
     "prerequisite": "concept:foundation-lower-secondary-parallelogram-properties@1",
     "prerequisites": [
       "concept:foundation-lower-secondary-parallelogram-properties@1",
-      "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1"
+      "concept:foundation-lower-secondary-geometry-parallels@1"
     ],
     "coursePrerequisites": [
       "concept:foundation-lower-secondary-parallelogram-properties@1",
-      "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1"
+      "concept:foundation-lower-secondary-geometry-parallels@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-parallelogram-special@1",
-    "concept": "concept:foundation-lower-secondary-parallelogram-special@1",
-    "course": "course:foundation-lower-secondary-parallelogram-special@1",
+    "objective": "learning-objective:foundation-lower-secondary-geometry-trapezoids@1",
+    "concept": "concept:foundation-lower-secondary-geometry-trapezoids@1",
+    "course": "course:foundation-lower-secondary-geometry-trapezoids@1",
     "draftReceipts": [
-      "7fabfb8d58a88b99301525e34aeab6ba26c2dc0f9402f75bbf6f0f6b15aa9b40"
+      "0e8af93435c4666e06d0069fc737c2873f9234aca74e21ce94e360a00a824bad"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 3,
         "introductory": 1,
-        "standard": 5
+        "standard": 6
       },
       "type": {
-        "choice": 1,
-        "multiple": 2,
+        "choice": 3,
+        "multiple": 1,
         "numeric": 3,
-        "proof": 4
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-parallelogram-special.json",
-    "lesson": "math-lower-secondary-parallelogram-special-lesson.json",
-    "guide": "math-lower-secondary-parallelogram-special-guide.md",
-    "checkpoint": "authoring/parallelogram-special-diagonal-marks.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-trapezoids.json",
+    "lesson": "math-lower-secondary-geometry-trapezoids-lesson.json",
+    "guide": "math-lower-secondary-geometry-trapezoids-guide.md",
+    "checkpoint": "authoring/geometry-trapezoids-fold-line.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 132,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "diagonalMarks": 8001,
+      "foldLine": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20645,7 +20737,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked 8,001 centered frames by squared distances, diagonal intersection, a kite counterexample and angle complements. Kept the parallelogram hypothesis visible.",
+    "review": "Reconstructed equal margins and oblique legs at 8,001 placements. Tested both base definitions, reflected paths, a shifted crossbar and an impossible positive height.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

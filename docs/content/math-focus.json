@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-loci@1",
+  "activeUnit": "unit:foundation-lower-secondary-triangle-circumcenter@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Locate all points satisfying a distance condition, including boundary and tangent cases.",
+  "nextObjective": "Construct a circle through three noncollinear vertices and justify its uniqueness.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19704,9 +19704,106 @@
         "recovery"
       ],
       "scopeNote": "Use SAS, ASA and SSS with separate input and output conditions. Check what fails when the point or base changes."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-loci@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-construction@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-construction@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1",
+        "concept:foundation-lower-secondary-coordinate-plane@1",
+        "concept:foundation-primary-circle-parts@1",
+        "concept:foundation-lower-secondary-square-roots@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-construction@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1",
+        "concept:foundation-lower-secondary-coordinate-plane@1",
+        "concept:foundation-primary-circle-parts@1",
+        "concept:foundation-lower-secondary-square-roots@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-loci@1",
+      "concept": "concept:foundation-lower-secondary-geometry-loci@1",
+      "course": "course:foundation-lower-secondary-geometry-loci@1",
+      "draftReceipts": [
+        "522c1b77990d0e3f4328ad7175a6332cbea03152ba7a4ab62257bab3d1af2176"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-loci.json",
+      "lesson": "math-lower-secondary-geometry-loci-lesson.json",
+      "guide": "math-lower-secondary-geometry-loci-guide.md",
+      "checkpoint": "authoring/geometry-loci-constraints.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 150,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "locusChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested 8,001 positions, strict boundaries, endpoint exclusions, tangencies and empty intersections. Corrected guide checks to use A and B as negative controls (distances 0 and 12) and M, P and Q as candidates. Five local geometry guides passed 60 layout trials without page overflow or external requests.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Tested 8,001 positions, open endpoints, tangent cases and exclusions on the far side. Sites A and B with distances zero and twelve were negative controls in the guide.",
+        "The equality test included the base midpoint. Five private geometry fixtures passed 60 offline trials with no document overflowing."
+      ],
+      "practiceChecks": [
+        "Locate two gates' equal-distance positions by intersecting parallel lines with their segment's perpendicular bisector.",
+        "Explain why a zero distance to the line through the gates leaves only the midpoint."
+      ],
+      "coverage": "Perpendicular bisector as a two-way locus. Boundaries for a circle, a segment and a pair of lines.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Account for both sides, all valid endpoints and the point on the baseline."
     }
   ],
-  "activeReason": "Justify both directions before intersecting the candidate sets. Separate distances to a line, its segment and its endpoints.",
+  "activeReason": "Use equal distances to vertices and the converse of the base angle theorem. Identify an exterior center from lengths and check special positions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19945,9 +20042,10 @@
     "unit:foundation-lower-secondary-congruence-conditions@1": "c3e74023763f6a2b26291cd719fa02611312e34ba9b7fcc6f5cc7a83c602303f",
     "unit:foundation-lower-secondary-congruence-proof@1": "72550bfe9535ff53459c6b1f6eaa6aa06807a8e776e7e3e5e87417d71ccc4f8f",
     "unit:foundation-lower-secondary-geometry-isosceles@1": "d0f456cb366d80d4a60f8614d5b8ab860e607de5bb1de6c6a47735fb8840b85c",
-    "unit:foundation-lower-secondary-geometry-loci@1": "e5e448d35b0c8d0daee2de850d11bf653f9dffa89b5d0113400f82092ff58ecf"
+    "unit:foundation-lower-secondary-geometry-loci@1": "e5e448d35b0c8d0daee2de850d11bf653f9dffa89b5d0113400f82092ff58ecf",
+    "unit:foundation-lower-secondary-triangle-circumcenter@1": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e"
   },
-  "pendingAfter": "circumcenters and inscribed circles",
+  "pendingAfter": "incenters and point-to-side distances",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20002,33 +20100,33 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-loci@1",
+    "unit": "unit:foundation-lower-secondary-triangle-circumcenter@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-construction@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-loci@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-construction@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1",
-      "concept:foundation-lower-secondary-coordinate-plane@1",
+      "concept:foundation-lower-secondary-geometry-loci@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
       "concept:foundation-primary-circle-parts@1",
-      "concept:foundation-lower-secondary-square-roots@1"
+      "concept:foundation-lower-secondary-geometry-isosceles@1",
+      "concept:foundation-lower-secondary-coordinate-plane@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-construction@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1",
-      "concept:foundation-lower-secondary-coordinate-plane@1",
+      "concept:foundation-lower-secondary-geometry-loci@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
       "concept:foundation-primary-circle-parts@1",
-      "concept:foundation-lower-secondary-square-roots@1"
+      "concept:foundation-lower-secondary-geometry-isosceles@1",
+      "concept:foundation-lower-secondary-coordinate-plane@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-loci@1",
-    "concept": "concept:foundation-lower-secondary-geometry-loci@1",
-    "course": "course:foundation-lower-secondary-geometry-loci@1",
+    "objective": "learning-objective:foundation-lower-secondary-triangle-circumcenter@1",
+    "concept": "concept:foundation-lower-secondary-triangle-circumcenter@1",
+    "course": "course:foundation-lower-secondary-triangle-circumcenter@1",
     "draftReceipts": [
-      "522c1b77990d0e3f4328ad7175a6332cbea03152ba7a4ab62257bab3d1af2176"
+      "cf1fdb51d7e277b3daa0d5363cbfb565753173734fe2e3f076ac24d5cc302a1f"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 161,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -20039,30 +20137,30 @@
         "standard": 4
       },
       "type": {
-        "choice": 3,
-        "multiple": 2,
+        "choice": 2,
+        "multiple": 1,
         "numeric": 3,
-        "proof": 2
+        "proof": 4
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-loci.json",
-    "lesson": "math-lower-secondary-geometry-loci-lesson.json",
-    "guide": "math-lower-secondary-geometry-loci-guide.md",
-    "checkpoint": "authoring/geometry-loci-constraints.txt",
+    "sourcePacket": "foundation-lower-secondary-triangle-circumcenter.json",
+    "lesson": "math-lower-secondary-triangle-circumcenter-lesson.json",
+    "guide": "math-lower-secondary-triangle-circumcenter-guide.md",
+    "checkpoint": "authoring/triangle-circumcenter-three-marks.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 4,
+      "objectiveItems": 6,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 150,
+      "responseChecks": 99,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "locusChecks": 8001,
+      "circumcenterChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20071,7 +20169,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested 8,001 positions, strict boundaries, endpoint exclusions, tangencies and empty intersections. Corrected guide checks to use A and B as negative controls (distances 0 and 12) and M, P and Q as candidates. Five local geometry guides passed 60 layout trials without page overflow or external requests.",
+    "review": "Tested 8,001 noncollinear placements, uniqueness and reflection. Read all five values from the coordinate table and checked distances independently. The schematic stretches the upper half, so table values control measurements. Rechecked the right-angle construction and its converse.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

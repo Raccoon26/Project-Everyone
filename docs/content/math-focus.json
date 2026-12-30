@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-parallelogram-properties@1",
+  "activeUnit": "unit:foundation-lower-secondary-triangle-similarity@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Decide when side or angle data guarantee a parallelogram.",
+  "nextObjective": "Justify triangle similarity using angle and side criteria after scaling a shared pair.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -20185,9 +20185,470 @@
         "recovery"
       ],
       "scopeNote": "Avoid circular use of diagonal properties. Inspect equality on each diagonal separately."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-parallelogram-properties@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-congruence-proof@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-congruence-proof@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-parallelogram-properties@1",
+      "concept": "concept:foundation-lower-secondary-parallelogram-properties@1",
+      "course": "course:foundation-lower-secondary-parallelogram-properties@1",
+      "draftReceipts": [
+        "25457d5c85d974fbb7f244f6834adfcaf7f515eb661976958a8448ca7e3e69ad"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-parallelogram-properties.json",
+      "lesson": "math-lower-secondary-parallelogram-properties-lesson.json",
+      "guide": "math-lower-secondary-parallelogram-properties-guide.md",
+      "checkpoint": "authoring/parallelogram-properties-frame-tests.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "oppositePairs": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared marked-pair criteria with symmetric trapezoids and kites. Checked strict diagonal bounds, angle partition and 8,001 oblique frames including matched cutbacks.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared same-pair tests with separate equal and parallel pairs. Verified 8,001 oblique frames, side cutbacks and two independent transversals.",
+        "Tested 4 and 14 as excluded bounds. Matched an angle partition of 37 and 74 degrees with the neighboring 69 degrees."
+      ],
+      "practiceChecks": [
+        "Identify the alternate angles that bring new information.",
+        "Refute a test mixing two different pairs of opposite sides."
+      ],
+      "coverage": "Side and angle conditions, congruence through a diagonal, strict bounds and examples.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Do not rely on numerical coincidences from a single drawing. Require convex cyclic order."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-parallelogram-special@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-parallelogram-properties@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-parallelogram-special@1",
+      "concept": "concept:foundation-lower-secondary-parallelogram-special@1",
+      "course": "course:foundation-lower-secondary-parallelogram-special@1",
+      "draftReceipts": [
+        "7fabfb8d58a88b99301525e34aeab6ba26c2dc0f9402f75bbf6f0f6b15aa9b40"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 1,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-parallelogram-special.json",
+      "lesson": "math-lower-secondary-parallelogram-special-lesson.json",
+      "guide": "math-lower-secondary-parallelogram-special-guide.md",
+      "checkpoint": "authoring/parallelogram-special-diagonal-marks.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 132,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diagonalMarks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked 8,001 centered frames by squared distances, diagonal intersection, a kite counterexample and angle complements. Kept the parallelogram hypothesis visible.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Verified 8,001 centered frames, tested a perpendicular kite with two equal diagonals and unequal arms, and distinguished distance to a vertex from distance to a side.",
+        "Checked the 26 degree complement, recovered a 58 degree half angle and located the circle through all rectangle corners."
+      ],
+      "practiceChecks": [
+        "Classify an orthogonal frame with unequal half lengths.",
+        "Remove the right angle while equalizing all four arms."
+      ],
+      "coverage": "Equal diagonals, perpendicular crossing and their converses with explicit hypotheses.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Require mutual bisection before applying tests for a parallelogram."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-parallelogram-properties@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-trapezoids@1",
+      "concept": "concept:foundation-lower-secondary-geometry-trapezoids@1",
+      "course": "course:foundation-lower-secondary-geometry-trapezoids@1",
+      "draftReceipts": [
+        "0e8af93435c4666e06d0069fc737c2873f9234aca74e21ce94e360a00a824bad"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-trapezoids.json",
+      "lesson": "math-lower-secondary-geometry-trapezoids-lesson.json",
+      "guide": "math-lower-secondary-geometry-trapezoids-guide.md",
+      "checkpoint": "authoring/geometry-trapezoids-fold-line.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "foldLine": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed equal margins and oblique legs at 8,001 placements. Tested both base definitions, reflected paths, a shifted crossbar and an impossible positive height.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed the symmetry from perpendicular projections in 8,001 placements. Tracked the diagonal crossing and the direction along a leg.",
+        "Checked 4 cm end margins and the 117 degree upper corner. Rejected a short sloping strip and separated side length from horizontal projection."
+      ],
+      "practiceChecks": [
+        "Separate two end margins from the length between the feet.",
+        "Infer an upper angle from an opposite lower angle."
+      ],
+      "coverage": "Equal-leg trapezoids with unequal bases, corresponding projections and a converse.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Check which pair is parallel before comparing legs. Require distinct feet inside the longer base for the end-triangle proof."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-quadrilateral-area@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-trapezoids@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-trapezoids@1",
+        "concept:foundation-primary-triangle-area@1",
+        "concept:foundation-primary-parallelogram-area@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-trapezoids@1",
+        "concept:foundation-primary-triangle-area@1",
+        "concept:foundation-primary-parallelogram-area@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-quadrilateral-area@1",
+      "concept": "concept:foundation-lower-secondary-quadrilateral-area@1",
+      "course": "course:foundation-lower-secondary-quadrilateral-area@1",
+      "draftReceipts": [
+        "7ce4f0e5afd308ae73bfbf0cbd6500a520e2ba69af6e54b82adead473d0dda96"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-quadrilateral-area.json",
+      "lesson": "math-lower-secondary-quadrilateral-area-lesson.json",
+      "guide": "math-lower-secondary-quadrilateral-area-guide.md",
+      "checkpoint": "authoring/quadrilateral-area-paired-heights.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "pairedHeights": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Compared shoelace sums with two altitude products across 8,001 convex placements. Verified the sliding vertex, diagonal counterexample, projection outside the base, trapezoid differences, triangular replacement and unit conversion.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Recomputed areas independently by coordinate sums and two altitudes on 8,001 convex configurations. Compared translated corners, shared regions and two unequal legs.",
+        "Verified the fixed-base area of 48 square centimeters and horizontal motion on the oblique grid."
+      ],
+      "practiceChecks": [
+        "Add distances to one diagonal without using the other diagonal.",
+        "Slide only one corner of a convex frame."
+      ],
+      "coverage": "Area-preserving transformations of convex quadrilaterals and tests for the perpendicular diagonal shortcut.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Measure to the supporting line, including feet outside the base."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-similarity@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-congruence-proof@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1",
+        "concept:foundation-primary-proportion@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1",
+        "concept:foundation-primary-proportion@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-similarity@1",
+      "concept": "concept:foundation-lower-secondary-geometry-similarity@1",
+      "course": "course:foundation-lower-secondary-geometry-similarity@1",
+      "draftReceipts": [
+        "0353c4c06049648e7931f3e02c075c8231df8d45146695b096990256cf1999bb"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-similarity.json",
+      "lesson": "math-lower-secondary-geometry-similarity-lesson.json",
+      "guide": "math-lower-secondary-geometry-similarity-guide.md",
+      "checkpoint": "authoring/geometry-similarity-matching-order.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "matchingOrder": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified 8,001 scale and half-turn cases; checked the reflected 3 by 4 to 6 by 8 triangle, rounding uncertainty, competing print bounds and inverse transformations.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 8,001 half-turns and uniform scalings, checked the order under reflection, reverse copying, rounding limits and paper boundaries.",
+        "Verified the 12 cm reduced side; read labels from the table rather than slopes on the character grid."
+      ],
+      "practiceChecks": [
+        "Shrink using a noninteger scale factor.",
+        "Trace a corresponding corner across a reflection."
+      ],
+      "coverage": "Correspondence under reflection, inverse and composed scale factors, ambiguity in vertex labelling.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Preserve order within all ratios. Separate exact data from rounded evidence."
     }
   ],
-  "activeReason": "Use a shared diagonal to turn matched side lengths into parallel lines and expose insufficient conditions.",
+  "activeReason": "Use the included angle, distinguish two viable ray intersections, and infer a scale factor from a crossing.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20431,9 +20892,14 @@
     "unit:foundation-lower-secondary-triangle-incenter@1": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0",
     "unit:foundation-lower-secondary-triangle-centroid@1": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3",
     "unit:foundation-lower-secondary-geometry-quadrilaterals@1": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56",
-    "unit:foundation-lower-secondary-parallelogram-properties@1": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634"
+    "unit:foundation-lower-secondary-parallelogram-properties@1": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634",
+    "unit:foundation-lower-secondary-parallelogram-special@1": "d48015101c215386bf58eb7d7698fdad771b9f45991c7b0621451089d5f3bf95",
+    "unit:foundation-lower-secondary-geometry-trapezoids@1": "f71c6d54b027d2fea899d19acd0791b820c1d29a401e31533c0347faca2426c0",
+    "unit:foundation-lower-secondary-quadrilateral-area@1": "c44a6f2f87f1902ebce37d65d5d0fae94f10b19ce5e8889f4cab90d76ea6191a",
+    "unit:foundation-lower-secondary-geometry-similarity@1": "740cf835d5fbe4a54616c72a7822cbe4cfac8401e266787a0740e392900e656d",
+    "unit:foundation-lower-secondary-triangle-similarity@1": "5b7074ce5e5a12ce5d634d1fee8a57a5351f72488caeb7f5c6ac3a36f85aa3c0"
   },
-  "pendingAfter": "special parallelograms",
+  "pendingAfter": "parallel lines in triangles",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20488,25 +20954,27 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-parallelogram-properties@1",
+    "unit": "unit:foundation-lower-secondary-triangle-similarity@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-similarity@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-      "concept:foundation-lower-secondary-congruence-proof@1"
+      "concept:foundation-lower-secondary-geometry-similarity@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
+      "concept:foundation-lower-secondary-congruence-conditions@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-      "concept:foundation-lower-secondary-congruence-proof@1"
+      "concept:foundation-lower-secondary-geometry-similarity@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
+      "concept:foundation-lower-secondary-congruence-conditions@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-parallelogram-properties@1",
-    "concept": "concept:foundation-lower-secondary-parallelogram-properties@1",
-    "course": "course:foundation-lower-secondary-parallelogram-properties@1",
+    "objective": "learning-objective:foundation-lower-secondary-triangle-similarity@1",
+    "concept": "concept:foundation-lower-secondary-triangle-similarity@1",
+    "course": "course:foundation-lower-secondary-triangle-similarity@1",
     "draftReceipts": [
-      "25457d5c85d974fbb7f244f6834adfcaf7f515eb661976958a8448ca7e3e69ad"
+      "460b35606c3804d71f790ea9ebb782fbe9037d98a3cd12c42e7dd7a818789727"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -20514,13 +20982,13 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 6
+        "standard": 5
       },
       "type": {
-        "choice": 2,
-        "multiple": 2,
+        "choice": 3,
+        "multiple": 1,
         "numeric": 3,
         "proof": 3
       }
@@ -20529,10 +20997,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-parallelogram-properties.json",
-    "lesson": "math-lower-secondary-parallelogram-properties-lesson.json",
-    "guide": "math-lower-secondary-parallelogram-properties-guide.md",
-    "checkpoint": "authoring/parallelogram-properties-frame-tests.txt",
+    "sourcePacket": "foundation-lower-secondary-triangle-similarity.json",
+    "lesson": "math-lower-secondary-triangle-similarity-lesson.json",
+    "guide": "math-lower-secondary-triangle-similarity-guide.md",
+    "checkpoint": "authoring/triangle-similarity-test-marks.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -20540,9 +21008,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "oppositePairs": 8001,
+      "triangleTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20551,7 +21019,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Compared marked-pair criteria with symmetric trapezoids and kites. Checked strict diagonal bounds, angle partition and 8,001 oblique frames including matched cutbacks.",
+    "review": "Reconstructed 8,001 right triangle altitude splits and perpendicular-bisector counterexamples. Checked ordered angle sums, the strict triangle inequalities in all four frames, the unit conversion and a perimeter impossibility.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-congruence-conditions@1",
+  "activeUnit": "unit:foundation-lower-secondary-congruence-proof@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Judge when triangles must be congruent, identifying the vertex correspondence.",
+  "nextObjective": "Choose triangles to prove distances, angle equalities and parallelism.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19429,9 +19429,102 @@
         "recovery"
       ],
       "scopeNote": "Use symmetry and explicit distance constraints to prove a construction."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-congruence-conditions@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-construction@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-construction@1",
+        "concept:foundation-lower-secondary-geometry-triangle@1",
+        "concept:foundation-primary-triangle-sides@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-construction@1",
+        "concept:foundation-lower-secondary-geometry-triangle@1",
+        "concept:foundation-primary-triangle-sides@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-congruence-conditions@1",
+      "concept": "concept:foundation-lower-secondary-congruence-conditions@1",
+      "course": "course:foundation-lower-secondary-congruence-conditions@1",
+      "draftReceipts": [
+        "2ef160995ce3f1bd97795177f5fccdcef7e74802f2a6025151e6bc87ba48e274"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 5,
+          "introductory": 2,
+          "standard": 3
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 2,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-congruence-conditions.json",
+      "lesson": "math-lower-secondary-congruence-conditions-lesson.json",
+      "guide": "math-lower-secondary-congruence-conditions-guide.md",
+      "checkpoint": "authoring/congruence-conditions-correspondence.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 147,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "congruenceChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested reflections, existence versus uniqueness and a marked side opposite the wrong angle. Verified scale and side order, reversed names and 8,001 distinct placements with a nonincluded angle. Replaced an example-like angle subtraction with a proof about two placements.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reviewed the shared base and SAS data for the matching vertices. Replaced a repeated calculation with a uniqueness argument that allows reflection.",
+        "Checked the strict triangle inequality, unequal corresponding sides and a counterexample with an angle outside the given pair of sides. Tested 8,001 placements."
+      ],
+      "practiceChecks": [
+        "Align the included right angles in two reflected triangles.",
+        "Use the side opposite each angle to check the vertex order."
+      ],
+      "coverage": "SSS, SAS, ASA, AAS, correspondence and insufficient data.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Read the vertex order from the data and test the validity of each proposed criterion."
     }
   ],
-  "activeReason": "Separate the position of the included angle and the length of a corresponding side from the count of measurements.",
+  "activeReason": "Build the proof from given information and common parts before using the conclusion. Check both directions of the parallel criterion.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19667,9 +19760,10 @@
     "unit:foundation-lower-secondary-geometry-triangle@1": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
     "unit:foundation-lower-secondary-geometry-polygons@1": "bae5d61da400e42af7e3dd61ecd6dcf26f7e91d3bcd279f24001cf539eea52e0",
     "unit:foundation-lower-secondary-geometry-construction@1": "ef90aef50e7711aaa3038a6001e623b8157f383bd90dd2add39e04c7ba30d1a9",
-    "unit:foundation-lower-secondary-congruence-conditions@1": "c3e74023763f6a2b26291cd719fa02611312e34ba9b7fcc6f5cc7a83c602303f"
+    "unit:foundation-lower-secondary-congruence-conditions@1": "c3e74023763f6a2b26291cd719fa02611312e34ba9b7fcc6f5cc7a83c602303f",
+    "unit:foundation-lower-secondary-congruence-proof@1": "72550bfe9535ff53459c6b1f6eaa6aa06807a8e776e7e3e5e87417d71ccc4f8f"
   },
-  "pendingAfter": "building a congruence proof and detecting circular arguments",
+  "pendingAfter": "isosceles triangles and their converses",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19724,63 +19818,61 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-congruence-conditions@1",
+    "unit": "unit:foundation-lower-secondary-congruence-proof@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-construction@1",
+    "prerequisite": "concept:foundation-lower-secondary-congruence-conditions@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-construction@1",
-      "concept:foundation-lower-secondary-geometry-triangle@1",
-      "concept:foundation-primary-triangle-sides@1"
+      "concept:foundation-lower-secondary-congruence-conditions@1",
+      "concept:foundation-lower-secondary-geometry-parallels@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-construction@1",
-      "concept:foundation-lower-secondary-geometry-triangle@1",
-      "concept:foundation-primary-triangle-sides@1"
+      "concept:foundation-lower-secondary-congruence-conditions@1",
+      "concept:foundation-lower-secondary-geometry-parallels@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-congruence-conditions@1",
-    "concept": "concept:foundation-lower-secondary-congruence-conditions@1",
-    "course": "course:foundation-lower-secondary-congruence-conditions@1",
+    "objective": "learning-objective:foundation-lower-secondary-congruence-proof@1",
+    "concept": "concept:foundation-lower-secondary-congruence-proof@1",
+    "course": "course:foundation-lower-secondary-congruence-proof@1",
     "draftReceipts": [
-      "2ef160995ce3f1bd97795177f5fccdcef7e74802f2a6025151e6bc87ba48e274"
+      "8e5dda54aff79943d9bfeda04d885f76c845b6ac257c7f5ac553ec11d8a2171b"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 5,
-        "introductory": 2,
-        "standard": 3
+        "introductory": 1,
+        "standard": 4
       },
       "type": {
         "choice": 3,
         "multiple": 2,
-        "numeric": 2,
-        "proof": 3
+        "numeric": 3,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-congruence-conditions.json",
-    "lesson": "math-lower-secondary-congruence-conditions-lesson.json",
-    "guide": "math-lower-secondary-congruence-conditions-guide.md",
-    "checkpoint": "authoring/congruence-conditions-correspondence.txt",
+    "sourcePacket": "foundation-lower-secondary-congruence-proof.json",
+    "lesson": "math-lower-secondary-congruence-proof-lesson.json",
+    "guide": "math-lower-secondary-congruence-proof-guide.md",
+    "checkpoint": "authoring/congruence-proof-reasons.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 147,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "congruenceChecks": 8001,
+      "proofChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19789,7 +19881,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested reflections, existence versus uniqueness and a marked side opposite the wrong angle. Verified scale and side order, reversed names and 8,001 distinct placements with a nonincluded angle. Replaced an example-like angle subtraction with a proof about two placements.",
+    "review": "Checked triangle correspondences, crossed lines and rotations on 8,001 placements. Corrected the second parallel pair in the coordinate test and kept the intersecting diagonals as a counterexample. Rechecked the 20, 24 and 26 metre sides and exterior angle argument.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

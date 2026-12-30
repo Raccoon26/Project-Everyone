@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2553,
+  "stagedNew": 2563,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3553,
-  "remainingDistinctQuestions": 496447,
-  "distinctTargetPercent": 0.7106,
+  "cumulativeOriginalCandidates": 3563,
+  "remainingDistinctQuestions": 496437,
+  "distinctTargetPercent": 0.7126,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2659,
-  "combinedAllThreeStructural": 2660,
+  "stagedAllThreeInternal": 2669,
+  "combinedAllThreeStructural": 2670,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2553,
+      "newWrittenAndInternallyChecked": 2563,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2667,
-      "combinedStructurallyComplete": 2665,
-      "combinedInternallyChecked": 2660
+      "combinedWritten": 2677,
+      "combinedStructurallyComplete": 2675,
+      "combinedInternallyChecked": 2670
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2553,
+      "newWrittenAndInternallyChecked": 2563,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2666,
-      "combinedStructurallyComplete": 2661,
-      "combinedInternallyChecked": 2660
+      "combinedWritten": 2676,
+      "combinedStructurallyComplete": 2671,
+      "combinedInternallyChecked": 2670
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2553,
+      "newWrittenAndInternallyChecked": 2563,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3547,
-      "combinedStructurallyComplete": 3547,
-      "combinedInternallyChecked": 2660
+      "combinedWritten": 3557,
+      "combinedStructurallyComplete": 3557,
+      "combinedInternallyChecked": 2670
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2468,
-      "cumulative": 2505
+      "stagedNew": 2478,
+      "cumulative": 2515
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1117,
-      "cumulative": 1264
+      "stagedNew": 1127,
+      "cumulative": 1274
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 777,
-      "cumulative": 1363
+      "stagedNew": 780,
+      "cumulative": 1366
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 381,
-      "cumulative": 474
+      "stagedNew": 383,
+      "cumulative": 476
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 633,
-      "cumulative": 777
+      "stagedNew": 636,
+      "cumulative": 780
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 758,
-      "cumulative": 898
+      "stagedNew": 760,
+      "cumulative": 900
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 76210176,
-    "activePayloadBytes": 65624419,
-    "newPayloadBytes": 64410276,
+    "bytes": 76492800,
+    "activePayloadBytes": 65873004,
+    "newPayloadBytes": 64658861,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3127,6 +3127,21 @@
         "bytes": 12188
       },
       {
+        "file": "congruence-proof-models.txt",
+        "sha256": "ce1df202848f4a08875688559719ba8af98eed37b44ea03d034d9df1fd26efad",
+        "bytes": 7174
+      },
+      {
+        "file": "congruence-proof-reasons.txt",
+        "sha256": "c18e713518197ba5d4eb5f89c11dfe1fe07bf405750cdaaadf354809d8890365",
+        "bytes": 27034
+      },
+      {
+        "file": "congruence-proof-uses.txt",
+        "sha256": "caf666ba4890a690d8fa8687b5622dece68b57ce3f79b65dc98d97cf03ac8e38",
+        "bytes": 7673
+      },
+      {
         "file": "coordinate-plane-axes.txt",
         "sha256": "68d7b384247654f6a7bffe4237e40390ea4f1eba118ee09a4a557efd36153886",
         "bytes": 22525
@@ -3880,6 +3895,11 @@
         "file": "foundation-lower-secondary-congruence-conditions.json",
         "sha256": "c3e74023763f6a2b26291cd719fa02611312e34ba9b7fcc6f5cc7a83c602303f",
         "bytes": 11850
+      },
+      {
+        "file": "foundation-lower-secondary-congruence-proof.json",
+        "sha256": "72550bfe9535ff53459c6b1f6eaa6aa06807a8e776e7e3e5e87417d71ccc4f8f",
+        "bytes": 10905
       },
       {
         "file": "foundation-lower-secondary-coordinate-plane.json",
@@ -6040,6 +6060,16 @@
         "file": "math-lower-secondary-congruence-conditions-lesson.json",
         "sha256": "79175857a5e69c0639191db52546050542db1f21d251ba944c27c98de12880db",
         "bytes": 4450
+      },
+      {
+        "file": "math-lower-secondary-congruence-proof-guide.md",
+        "sha256": "0e298a1942026c3d4eb1109aee5fb14f770a149a8f8e6a03a9572ecea285320c",
+        "bytes": 2900
+      },
+      {
+        "file": "math-lower-secondary-congruence-proof-lesson.json",
+        "sha256": "615cdc0c33c4f10737dbc9bf5509bbe807ff79709de6d2d28b015cf170818d34",
+        "bytes": 3775
       },
       {
         "file": "math-lower-secondary-coordinate-plane-guide.md",
@@ -10518,31 +10548,30 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2659,
-      "questionAndGradingProjection": 2651,
+      "boundedRegistryAndPublicationRejection": 2669,
+      "questionAndGradingProjection": 2661,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 85432.99220000001,
-      "verifiedRssBytes": 1046863872
+      "verifiedMs": 87576.1448,
+      "verifiedRssBytes": 441987072
     },
-    "checkpoint": "authoring/congruence-conditions-correspondence.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/congruence-proof-reasons.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-congruence-conditions@1",
+        "unit": "unit:foundation-lower-secondary-congruence-proof@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-geometry-construction@1",
-          "concept:foundation-lower-secondary-geometry-triangle@1",
-          "concept:foundation-primary-triangle-sides@1"
+          "concept:foundation-lower-secondary-congruence-conditions@1",
+          "concept:foundation-lower-secondary-geometry-parallels@1"
         ],
-        "disciplineCount": 2505,
-        "levelCount": 1264,
+        "disciplineCount": 2515,
+        "levelCount": 1274,
         "unitCount": 10
       }
     ],
@@ -10553,7 +10582,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-congruence-conditions-lesson.json check. Use math-lower-secondary-congruence-conditions-guide.md. Last congruence-conditions-correspondence. Next proofs with corresponding parts.",
+    "resume": "math-lower-secondary-congruence-proof-lesson.json check. Use math-lower-secondary-congruence-proof-guide.md. Last congruence-proof-reasons. Next isosceles triangles and converses.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10603,11 +10632,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2525,
+    "privateSamples": 2535,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 22725,
-    "privateFeedbackLanguageRenderChecks": 22725,
-    "privateGradingResponseChecks": 32262,
+    "privateQuestionLanguageRenderChecks": 22815,
+    "privateFeedbackLanguageRenderChecks": 22815,
+    "privateGradingResponseChecks": 32412,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10681,26 +10710,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-27T09:26:15.405Z",
+  "checkedAt": "2026-12-30T14:50:02.420Z",
   "gitCheckpoint": {
-    "commit": "27799d0ef5c564f0d7d5c3ffeb229e506574c3e5",
-    "stagedNew": 2543,
+    "commit": "fd0a7a9d2f8adbbef352964a917ae228f521e8af",
+    "stagedNew": 2553,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2464,
+    "newOriginals": 2474,
     "existingCompletions": 20,
-    "distinctQuestions": 2484,
-    "lessonTranslations": 2764,
+    "distinctQuestions": 2494,
+    "lessonTranslations": 2776,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 363,
-    "distinctTranslatedRecordIds": 24084,
+    "acceptedReceipts": 364,
+    "distinctTranslatedRecordIds": 24180,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2660
+  "combinedAllThreeInternal": 2670
 }

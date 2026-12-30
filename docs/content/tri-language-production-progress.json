@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2623,
+  "stagedNew": 2633,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3623,
-  "remainingDistinctQuestions": 496377,
-  "distinctTargetPercent": 0.7246,
+  "cumulativeOriginalCandidates": 3633,
+  "remainingDistinctQuestions": 496367,
+  "distinctTargetPercent": 0.7266,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2729,
-  "combinedAllThreeStructural": 2730,
+  "stagedAllThreeInternal": 2739,
+  "combinedAllThreeStructural": 2740,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2623,
+      "newWrittenAndInternallyChecked": 2633,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2737,
-      "combinedStructurallyComplete": 2735,
-      "combinedInternallyChecked": 2730
+      "combinedWritten": 2747,
+      "combinedStructurallyComplete": 2745,
+      "combinedInternallyChecked": 2740
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2623,
+      "newWrittenAndInternallyChecked": 2633,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2736,
-      "combinedStructurallyComplete": 2731,
-      "combinedInternallyChecked": 2730
+      "combinedWritten": 2746,
+      "combinedStructurallyComplete": 2741,
+      "combinedInternallyChecked": 2740
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2623,
+      "newWrittenAndInternallyChecked": 2633,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3617,
-      "combinedStructurallyComplete": 3617,
-      "combinedInternallyChecked": 2730
+      "combinedWritten": 3627,
+      "combinedStructurallyComplete": 3627,
+      "combinedInternallyChecked": 2740
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2538,
-      "cumulative": 2575
+      "stagedNew": 2548,
+      "cumulative": 2585
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1187,
-      "cumulative": 1334
+      "stagedNew": 1197,
+      "cumulative": 1344
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 795,
-      "cumulative": 1381
+      "stagedNew": 797,
+      "cumulative": 1383
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 392,
-      "cumulative": 485
+      "stagedNew": 394,
+      "cumulative": 487
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 655,
-      "cumulative": 799
+      "stagedNew": 658,
+      "cumulative": 802
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 777,
-      "cumulative": 917
+      "stagedNew": 780,
+      "cumulative": 920
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 78229504,
-    "activePayloadBytes": 67391572,
-    "newPayloadBytes": 66177429,
+    "bytes": 78503936,
+    "activePayloadBytes": 67638524,
+    "newPayloadBytes": 66424381,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4152,6 +4152,11 @@
         "bytes": 10006
       },
       {
+        "file": "foundation-lower-secondary-parallelogram-properties.json",
+        "sha256": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634",
+        "bytes": 10920
+      },
+      {
         "file": "foundation-lower-secondary-products-identities.json",
         "sha256": "dfb90ac7363a26ed6df8a3e9c5f59d5fb3b1caa579db4c5d94661b8c6b171f3e",
         "bytes": 10534
@@ -6662,6 +6667,16 @@
         "bytes": 3780
       },
       {
+        "file": "math-lower-secondary-parallelogram-properties-guide.md",
+        "sha256": "04ccf610022669334b8d0d94c79fd7cdb2fe6a6e19676043d30e7b8a828140ab",
+        "bytes": 1847
+      },
+      {
+        "file": "math-lower-secondary-parallelogram-properties-lesson.json",
+        "sha256": "b01f896659098ff00de0bea6bdcf4b821b4463876b648634d062fead7a63290a",
+        "bytes": 3918
+      },
+      {
         "file": "math-lower-secondary-products-identities-guide.md",
         "sha256": "a5fd24cee36e09c636fda219c693cb65c5d1cc2091b0976bee242bc19d2f3b79",
         "bytes": 3020
@@ -8570,6 +8585,26 @@
         "file": "parallelogram-area-uses.txt",
         "sha256": "ee0f7d3cbaa86848dc5ac2452cc48659bee727a77798cf8f0172cf83c737b4f8",
         "bytes": 9866
+      },
+      {
+        "file": "parallelogram-properties-frame-tests.txt",
+        "sha256": "6761f01cbc91b2c893bb25853e4a3f05268987b72c0943feb0b61906b87a8235",
+        "bytes": 18792
+      },
+      {
+        "file": "parallelogram-properties-logic.txt",
+        "sha256": "356d996c280e356a69a5da2863f942e5e31210950d756ae60cd3a3cb3b869c8f",
+        "bytes": 7439
+      },
+      {
+        "file": "parallelogram-properties-models.txt",
+        "sha256": "02878ccea84037c5536c133943045777a830f2db47daaf01f501aa15c68c0a32",
+        "bytes": 5306
+      },
+      {
+        "file": "parallelogram-properties-uses.txt",
+        "sha256": "0cebc4c3b518396d660a682b8e1885cca98f5245d9491eb1182265535290bbb1",
+        "bytes": 6049
       },
       {
         "file": "percent-change-logic.txt",
@@ -10768,31 +10803,30 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2729,
-      "questionAndGradingProjection": 2721,
+      "boundedRegistryAndPublicationRejection": 2739,
+      "questionAndGradingProjection": 2731,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 82861.1302,
-      "verifiedRssBytes": 860565504
+      "verifiedMs": 87620.1033,
+      "verifiedRssBytes": 860680192
     },
-    "checkpoint": "authoring/geometry-quadrilaterals-diagonal-tests.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/parallelogram-properties-frame-tests.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-geometry-quadrilaterals@1",
+        "unit": "unit:foundation-lower-secondary-parallelogram-properties@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-geometry-polygons@1",
-          "concept:foundation-lower-secondary-geometry-isosceles@1",
-          "concept:foundation-lower-secondary-geometry-parallels@1"
+          "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+          "concept:foundation-lower-secondary-congruence-proof@1"
         ],
-        "disciplineCount": 2575,
-        "levelCount": 1334,
+        "disciplineCount": 2585,
+        "levelCount": 1344,
         "unitCount": 10
       }
     ],
@@ -10803,7 +10837,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-geometry-quadrilaterals-lesson.json check. Use math-lower-secondary-geometry-quadrilaterals-guide.md. Last geometry-quadrilaterals-diagonal-tests. Next parallelogram conditions.",
+    "resume": "math-lower-secondary-parallelogram-properties-lesson.json check. Use math-lower-secondary-parallelogram-properties-guide.md. Last parallelogram-properties-frame-tests. Next special parallelograms.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10832,13 +10866,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 324900,
-      "bytes": 17568368228,
+      "files": 325566,
+      "bytes": 17584020486,
       "linksSkipped": 3215,
-      "eFree": 2459350720512
+      "eFree": 2459332485120
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during geometry-loci. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during parallelogram-properties. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -10853,11 +10887,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2595,
+    "privateSamples": 2605,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 23355,
-    "privateFeedbackLanguageRenderChecks": 23355,
-    "privateGradingResponseChecks": 33162,
+    "privateQuestionLanguageRenderChecks": 23445,
+    "privateFeedbackLanguageRenderChecks": 23445,
+    "privateGradingResponseChecks": 33303,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10931,26 +10965,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T15:51:11.295Z",
+  "checkedAt": "2026-12-30T15:57:53.824Z",
   "gitCheckpoint": {
-    "commit": "367db60fa1b29580eafbc567be8ddbd2c9d4e76b",
-    "stagedNew": 2613,
+    "commit": "cf547b14f5aa92779de4f30aca6cdf61d72fd329",
+    "stagedNew": 2623,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2534,
+    "newOriginals": 2544,
     "existingCompletions": 20,
-    "distinctQuestions": 2554,
-    "lessonTranslations": 2848,
+    "distinctQuestions": 2564,
+    "lessonTranslations": 2860,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 370,
-    "distinctTranslatedRecordIds": 24766,
+    "acceptedReceipts": 371,
+    "distinctTranslatedRecordIds": 24864,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2730
+  "combinedAllThreeInternal": 2740
 }

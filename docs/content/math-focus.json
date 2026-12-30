@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-quadrilaterals@1",
+  "activeUnit": "unit:foundation-lower-secondary-parallelogram-properties@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Prove both directions of the midpoint criterion for a parallelogram.",
+  "nextObjective": "Decide when side or angle data guarantee a parallelogram.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -20092,9 +20092,102 @@
         "recovery"
       ],
       "scopeNote": "Read the endpoint order before using the ratio. Require a condition specifying a half-plane."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-polygons@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-polygons@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-polygons@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "concept": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "course": "course:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "draftReceipts": [
+        "576350df69986c6660c794f5e8b64e711aa27e247840a8a6259072b868d1c9ad"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 4,
+          "multiple": 1,
+          "numeric": 2,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-quadrilaterals.json",
+      "lesson": "math-lower-secondary-geometry-quadrilaterals-lesson.json",
+      "guide": "math-lower-secondary-geometry-quadrilaterals-guide.md",
+      "checkpoint": "authoring/geometry-quadrilaterals-diagonal-tests.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 114,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "diagonalTests": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Normalized signed zero in the half-turn oracle. Checked reciprocal bisection, the degenerate hinge limit, coordinate reconstruction and the bisected crossbar in 8,001 placements.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Proved both directions of the midpoint criterion. Compared equal diagonals with equal halves, reconstructed a missing coordinate and tested 8,001 placements including a bisected crossbar.",
+        "Verified strict triangle bounds, distinct panel areas and angle splits at an oblique crossing."
+      ],
+      "practiceChecks": [
+        "Reconstruct an unmarked midpoint from parallel sides.",
+        "Move one endpoint of a diagonal and test which midpoint condition survives."
+      ],
+      "coverage": "Reciprocal bisection, endpoint order, parallelograms and counterexamples.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Avoid circular use of diagonal properties. Inspect equality on each diagonal separately."
     }
   ],
-  "activeReason": "Use a transversal and SAS to classify quadrilaterals and distinguish one-sided bisection.",
+  "activeReason": "Use a shared diagonal to turn matched side lengths into parallel lines and expose insufficient conditions.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20337,9 +20430,10 @@
     "unit:foundation-lower-secondary-triangle-circumcenter@1": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e",
     "unit:foundation-lower-secondary-triangle-incenter@1": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0",
     "unit:foundation-lower-secondary-triangle-centroid@1": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3",
-    "unit:foundation-lower-secondary-geometry-quadrilaterals@1": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56"
+    "unit:foundation-lower-secondary-geometry-quadrilaterals@1": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56",
+    "unit:foundation-lower-secondary-parallelogram-properties@1": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634"
   },
-  "pendingAfter": "criteria for parallelograms",
+  "pendingAfter": "special parallelograms",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20394,27 +20488,25 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-quadrilaterals@1",
+    "unit": "unit:foundation-lower-secondary-parallelogram-properties@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-polygons@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-polygons@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1",
-      "concept:foundation-lower-secondary-geometry-parallels@1"
+      "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "concept:foundation-lower-secondary-congruence-proof@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-polygons@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1",
-      "concept:foundation-lower-secondary-geometry-parallels@1"
+      "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+      "concept:foundation-lower-secondary-congruence-proof@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-quadrilaterals@1",
-    "concept": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
-    "course": "course:foundation-lower-secondary-geometry-quadrilaterals@1",
+    "objective": "learning-objective:foundation-lower-secondary-parallelogram-properties@1",
+    "concept": "concept:foundation-lower-secondary-parallelogram-properties@1",
+    "course": "course:foundation-lower-secondary-parallelogram-properties@1",
     "draftReceipts": [
-      "576350df69986c6660c794f5e8b64e711aa27e247840a8a6259072b868d1c9ad"
+      "25457d5c85d974fbb7f244f6834adfcaf7f515eb661976958a8448ca7e3e69ad"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -20422,14 +20514,14 @@
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 4,
+        "advanced": 3,
         "introductory": 1,
-        "standard": 5
+        "standard": 6
       },
       "type": {
-        "choice": 4,
-        "multiple": 1,
-        "numeric": 2,
+        "choice": 2,
+        "multiple": 2,
+        "numeric": 3,
         "proof": 3
       }
     },
@@ -20437,10 +20529,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-quadrilaterals.json",
-    "lesson": "math-lower-secondary-geometry-quadrilaterals-lesson.json",
-    "guide": "math-lower-secondary-geometry-quadrilaterals-guide.md",
-    "checkpoint": "authoring/geometry-quadrilaterals-diagonal-tests.txt",
+    "sourcePacket": "foundation-lower-secondary-parallelogram-properties.json",
+    "lesson": "math-lower-secondary-parallelogram-properties-lesson.json",
+    "guide": "math-lower-secondary-parallelogram-properties-guide.md",
+    "checkpoint": "authoring/parallelogram-properties-frame-tests.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -20448,9 +20540,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 114,
+      "responseChecks": 141,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "diagonalTests": 8001,
+      "oppositePairs": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20459,7 +20551,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Normalized signed zero in the half-turn oracle. Checked reciprocal bisection, the degenerate hinge limit, coordinate reconstruction and the bisected crossbar in 8,001 placements.",
+    "review": "Compared marked-pair criteria with symmetric trapezoids and kites. Checked strict diagonal bounds, angle partition and 8,001 oblique frames including matched cutbacks.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

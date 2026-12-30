@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2613,
+  "stagedNew": 2623,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3613,
-  "remainingDistinctQuestions": 496387,
-  "distinctTargetPercent": 0.7226,
+  "cumulativeOriginalCandidates": 3623,
+  "remainingDistinctQuestions": 496377,
+  "distinctTargetPercent": 0.7246,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2719,
-  "combinedAllThreeStructural": 2720,
+  "stagedAllThreeInternal": 2729,
+  "combinedAllThreeStructural": 2730,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2613,
+      "newWrittenAndInternallyChecked": 2623,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2727,
-      "combinedStructurallyComplete": 2725,
-      "combinedInternallyChecked": 2720
+      "combinedWritten": 2737,
+      "combinedStructurallyComplete": 2735,
+      "combinedInternallyChecked": 2730
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2613,
+      "newWrittenAndInternallyChecked": 2623,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2726,
-      "combinedStructurallyComplete": 2721,
-      "combinedInternallyChecked": 2720
+      "combinedWritten": 2736,
+      "combinedStructurallyComplete": 2731,
+      "combinedInternallyChecked": 2730
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2613,
+      "newWrittenAndInternallyChecked": 2623,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3607,
-      "combinedStructurallyComplete": 3607,
-      "combinedInternallyChecked": 2720
+      "combinedWritten": 3617,
+      "combinedStructurallyComplete": 3617,
+      "combinedInternallyChecked": 2730
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2528,
-      "cumulative": 2565
+      "stagedNew": 2538,
+      "cumulative": 2575
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1177,
-      "cumulative": 1324
+      "stagedNew": 1187,
+      "cumulative": 1334
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 791,
-      "cumulative": 1377
+      "stagedNew": 795,
+      "cumulative": 1381
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 391,
-      "cumulative": 484
+      "stagedNew": 392,
+      "cumulative": 485
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 653,
-      "cumulative": 797
+      "stagedNew": 655,
+      "cumulative": 799
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 774,
-      "cumulative": 914
+      "stagedNew": 777,
+      "cumulative": 917
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 77946880,
-    "activePayloadBytes": 67134195,
-    "newPayloadBytes": 65920052,
+    "bytes": 78229504,
+    "activePayloadBytes": 67391572,
+    "newPayloadBytes": 66177429,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4042,6 +4042,11 @@
         "bytes": 10666
       },
       {
+        "file": "foundation-lower-secondary-geometry-quadrilaterals.json",
+        "sha256": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56",
+        "bytes": 11403
+      },
+      {
         "file": "foundation-lower-secondary-geometry-triangle.json",
         "sha256": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
         "bytes": 10990
@@ -5225,6 +5230,26 @@
         "file": "geometry-polygons-uses.txt",
         "sha256": "f66bd4ce7d16c53abe5a542443ec319e10f5e2d7722a21b733e8b86c4d03e6ab",
         "bytes": 8017
+      },
+      {
+        "file": "geometry-quadrilaterals-diagonal-tests.txt",
+        "sha256": "4ad7e17dc0c647ce5e7bd1165af44fc765919da20d9f5dea168a8f9dcde91ea8",
+        "bytes": 23935
+      },
+      {
+        "file": "geometry-quadrilaterals-logic.txt",
+        "sha256": "cf36c4664e8f11935e82c2088cc5cbda58d6e59128db8844ddf8d6fa8495ed4e",
+        "bytes": 9338
+      },
+      {
+        "file": "geometry-quadrilaterals-models.txt",
+        "sha256": "3061e5933abbc7425bc136d3302f364451bdf07b1a83f7e6d20ee4c9f28bf469",
+        "bytes": 8206
+      },
+      {
+        "file": "geometry-quadrilaterals-uses.txt",
+        "sha256": "892bd2b3ad1728f027a3aa6e39a3f07106f42d54d94020264a92332832651adf",
+        "bytes": 6393
       },
       {
         "file": "geometry-triangle-feasible.txt",
@@ -6415,6 +6440,16 @@
         "file": "math-lower-secondary-geometry-polygons-lesson.json",
         "sha256": "0efad9ab829debef57d654e5e783571900490821010e95ab69747edbeacb0bef",
         "bytes": 4329
+      },
+      {
+        "file": "math-lower-secondary-geometry-quadrilaterals-guide.md",
+        "sha256": "73468b4dd7aa1d3d6ac3f04a992e6f4b367c444cbc07816b05136cb56614c238",
+        "bytes": 2560
+      },
+      {
+        "file": "math-lower-secondary-geometry-quadrilaterals-lesson.json",
+        "sha256": "3c05620aae55f9d586779f1fca99febc401a3da00fa74bbb1db3dc4cb72bfb54",
+        "bytes": 3648
       },
       {
         "file": "math-lower-secondary-geometry-triangle-guide.md",
@@ -10733,32 +10768,31 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2719,
-      "questionAndGradingProjection": 2711,
+      "boundedRegistryAndPublicationRejection": 2729,
+      "questionAndGradingProjection": 2721,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 80486.9109,
-      "verifiedRssBytes": 917377024
+      "verifiedMs": 82861.1302,
+      "verifiedRssBytes": 860565504
     },
-    "checkpoint": "authoring/triangle-centroid-balance.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/geometry-quadrilaterals-diagonal-tests.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-triangle-centroid@1",
+        "unit": "unit:foundation-lower-secondary-geometry-quadrilaterals@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-geometry-triangle@1",
-          "concept:foundation-lower-secondary-coordinate-plane@1",
-          "concept:foundation-primary-triangle-area@1",
-          "concept:foundation-lower-secondary-geometry-loci@1"
+          "concept:foundation-lower-secondary-geometry-polygons@1",
+          "concept:foundation-lower-secondary-geometry-isosceles@1",
+          "concept:foundation-lower-secondary-geometry-parallels@1"
         ],
-        "disciplineCount": 2565,
-        "levelCount": 1324,
+        "disciplineCount": 2575,
+        "levelCount": 1334,
         "unitCount": 10
       }
     ],
@@ -10769,7 +10803,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-triangle-centroid-lesson.json check. Use math-lower-secondary-triangle-centroid-guide.md. Last triangle-centroid-balance. Next quadrilateral classification and diagonal tests.",
+    "resume": "math-lower-secondary-geometry-quadrilaterals-lesson.json check. Use math-lower-secondary-geometry-quadrilaterals-guide.md. Last geometry-quadrilaterals-diagonal-tests. Next parallelogram conditions.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10819,11 +10853,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2585,
+    "privateSamples": 2595,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 23265,
-    "privateFeedbackLanguageRenderChecks": 23265,
-    "privateGradingResponseChecks": 33048,
+    "privateQuestionLanguageRenderChecks": 23355,
+    "privateFeedbackLanguageRenderChecks": 23355,
+    "privateGradingResponseChecks": 33162,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10897,26 +10931,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T15:41:48.636Z",
+  "checkedAt": "2026-12-30T15:51:11.295Z",
   "gitCheckpoint": {
-    "commit": "d3c4e56fa6bb98bc0c7c88d988ca88082840e805",
-    "stagedNew": 2603,
+    "commit": "367db60fa1b29580eafbc567be8ddbd2c9d4e76b",
+    "stagedNew": 2613,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2524,
+    "newOriginals": 2534,
     "existingCompletions": 20,
-    "distinctQuestions": 2544,
-    "lessonTranslations": 2836,
+    "distinctQuestions": 2554,
+    "lessonTranslations": 2848,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 369,
-    "distinctTranslatedRecordIds": 24668,
+    "acceptedReceipts": 370,
+    "distinctTranslatedRecordIds": 24766,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2720
+  "combinedAllThreeInternal": 2730
 }

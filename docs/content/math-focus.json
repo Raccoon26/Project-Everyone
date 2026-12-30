@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-triangle-centroid@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-quadrilaterals@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Explain the centroid through equal areas and apply the division ratio from either end of a median.",
+  "nextObjective": "Prove both directions of the midpoint criterion for a parallelogram.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19997,9 +19997,104 @@
         "recovery"
       ],
       "scopeNote": "Distinguish the foot from a vertex, check realizability and compare three positive heights with the inradius."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-triangle-centroid@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-triangle@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-triangle@1",
+        "concept:foundation-lower-secondary-coordinate-plane@1",
+        "concept:foundation-primary-triangle-area@1",
+        "concept:foundation-lower-secondary-geometry-loci@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-triangle@1",
+        "concept:foundation-lower-secondary-coordinate-plane@1",
+        "concept:foundation-primary-triangle-area@1",
+        "concept:foundation-lower-secondary-geometry-loci@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-triangle-centroid@1",
+      "concept": "concept:foundation-lower-secondary-triangle-centroid@1",
+      "course": "course:foundation-lower-secondary-triangle-centroid@1",
+      "draftReceipts": [
+        "f602f012e13654715de62e23e3fb6c13769b510b114b5e691478a41190e38c6e"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-triangle-centroid.json",
+      "lesson": "math-lower-secondary-triangle-centroid-lesson.json",
+      "guide": "math-lower-secondary-triangle-centroid-guide.md",
+      "checkpoint": "authoring/triangle-centroid-balance.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 102,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "centroidChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Rebuilt the six sector areas, intersection, rotation counterexample and iterative centroid by determinants in 8,001 asymmetric placements. Included the reverse correspondence of a lost median and the 3:1 diagram area ratio. Checked offline guides for circumcenter and incenter in 24 layout trials, with no document overflow or external requests.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Derived the centroid ratio from two area comparisons. Checked 8,001 asymmetric placements, a half-turn counterexample, area of a region trapped between two midpoints and the effect of a single moving vertex.",
+        "Verified [GMN]=7 for total 84, tracked the long and short median pieces separately and tested an iterated centroid."
+      ],
+      "practiceChecks": [
+        "Compare the areas of triangles sharing a vertex at the centroid.",
+        "Test whether splitting a single median in half makes the centroid."
+      ],
+      "coverage": "Concurrent medians, common altitudes, areas and positional constraints.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Read the endpoint order before using the ratio. Require a condition specifying a half-plane."
     }
   ],
-  "activeReason": "Track one median while a vertex moves. Derive the ratio, compare areas and identify which facts are insufficient to locate a vertex.",
+  "activeReason": "Use a transversal and SAS to classify quadrilaterals and distinguish one-sided bisection.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20241,9 +20336,10 @@
     "unit:foundation-lower-secondary-geometry-loci@1": "e5e448d35b0c8d0daee2de850d11bf653f9dffa89b5d0113400f82092ff58ecf",
     "unit:foundation-lower-secondary-triangle-circumcenter@1": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e",
     "unit:foundation-lower-secondary-triangle-incenter@1": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0",
-    "unit:foundation-lower-secondary-triangle-centroid@1": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3"
+    "unit:foundation-lower-secondary-triangle-centroid@1": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3",
+    "unit:foundation-lower-secondary-geometry-quadrilaterals@1": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56"
   },
-  "pendingAfter": "quadrilateral classification and diagonal tests",
+  "pendingAfter": "criteria for parallelograms",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20298,29 +20394,27 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-triangle-centroid@1",
+    "unit": "unit:foundation-lower-secondary-geometry-quadrilaterals@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-triangle@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-polygons@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-triangle@1",
-      "concept:foundation-lower-secondary-coordinate-plane@1",
-      "concept:foundation-primary-triangle-area@1",
-      "concept:foundation-lower-secondary-geometry-loci@1"
+      "concept:foundation-lower-secondary-geometry-polygons@1",
+      "concept:foundation-lower-secondary-geometry-isosceles@1",
+      "concept:foundation-lower-secondary-geometry-parallels@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-triangle@1",
-      "concept:foundation-lower-secondary-coordinate-plane@1",
-      "concept:foundation-primary-triangle-area@1",
-      "concept:foundation-lower-secondary-geometry-loci@1"
+      "concept:foundation-lower-secondary-geometry-polygons@1",
+      "concept:foundation-lower-secondary-geometry-isosceles@1",
+      "concept:foundation-lower-secondary-geometry-parallels@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-triangle-centroid@1",
-    "concept": "concept:foundation-lower-secondary-triangle-centroid@1",
-    "course": "course:foundation-lower-secondary-triangle-centroid@1",
+    "objective": "learning-objective:foundation-lower-secondary-geometry-quadrilaterals@1",
+    "concept": "concept:foundation-lower-secondary-geometry-quadrilaterals@1",
+    "course": "course:foundation-lower-secondary-geometry-quadrilaterals@1",
     "draftReceipts": [
-      "f602f012e13654715de62e23e3fb6c13769b510b114b5e691478a41190e38c6e"
+      "576350df69986c6660c794f5e8b64e711aa27e247840a8a6259072b868d1c9ad"
     ],
     "recordsAdded": 158,
     "newDrafts": 10,
@@ -20333,9 +20427,9 @@
         "standard": 5
       },
       "type": {
-        "choice": 2,
+        "choice": 4,
         "multiple": 1,
-        "numeric": 4,
+        "numeric": 2,
         "proof": 3
       }
     },
@@ -20343,10 +20437,10 @@
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-triangle-centroid.json",
-    "lesson": "math-lower-secondary-triangle-centroid-lesson.json",
-    "guide": "math-lower-secondary-triangle-centroid-guide.md",
-    "checkpoint": "authoring/triangle-centroid-balance.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-quadrilaterals.json",
+    "lesson": "math-lower-secondary-geometry-quadrilaterals-lesson.json",
+    "guide": "math-lower-secondary-geometry-quadrilaterals-guide.md",
+    "checkpoint": "authoring/geometry-quadrilaterals-diagonal-tests.txt",
     "evidence": {
       "independentRecount": 10,
       "manualItems": 3,
@@ -20354,9 +20448,9 @@
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 102,
+      "responseChecks": 114,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "centroidChecks": 8001,
+      "diagonalTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20365,7 +20459,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Rebuilt the six sector areas, intersection, rotation counterexample and iterative centroid by determinants in 8,001 asymmetric placements. Included the reverse correspondence of a lost median and the 3:1 diagram area ratio. Checked offline guides for circumcenter and incenter in 24 layout trials, with no document overflow or external requests.",
+    "review": "Normalized signed zero in the half-turn oracle. Checked reciprocal bisection, the degenerate hinge limit, coordinate reconstruction and the bisected crossbar in 8,001 placements.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2593,
+  "stagedNew": 2603,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3593,
-  "remainingDistinctQuestions": 496407,
-  "distinctTargetPercent": 0.7186,
+  "cumulativeOriginalCandidates": 3603,
+  "remainingDistinctQuestions": 496397,
+  "distinctTargetPercent": 0.7206,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2699,
-  "combinedAllThreeStructural": 2700,
+  "stagedAllThreeInternal": 2709,
+  "combinedAllThreeStructural": 2710,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2593,
+      "newWrittenAndInternallyChecked": 2603,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2707,
-      "combinedStructurallyComplete": 2705,
-      "combinedInternallyChecked": 2700
+      "combinedWritten": 2717,
+      "combinedStructurallyComplete": 2715,
+      "combinedInternallyChecked": 2710
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2593,
+      "newWrittenAndInternallyChecked": 2603,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2706,
-      "combinedStructurallyComplete": 2701,
-      "combinedInternallyChecked": 2700
+      "combinedWritten": 2716,
+      "combinedStructurallyComplete": 2711,
+      "combinedInternallyChecked": 2710
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2593,
+      "newWrittenAndInternallyChecked": 2603,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3587,
-      "combinedStructurallyComplete": 3587,
-      "combinedInternallyChecked": 2700
+      "combinedWritten": 3597,
+      "combinedStructurallyComplete": 3597,
+      "combinedInternallyChecked": 2710
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2508,
-      "cumulative": 2545
+      "stagedNew": 2518,
+      "cumulative": 2555
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1157,
-      "cumulative": 1304
+      "stagedNew": 1167,
+      "cumulative": 1314
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 787,
-      "cumulative": 1373
+      "stagedNew": 789,
+      "cumulative": 1375
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 388,
-      "cumulative": 481
+      "stagedNew": 390,
+      "cumulative": 483
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 645,
-      "cumulative": 789
+      "stagedNew": 649,
+      "cumulative": 793
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 769,
-      "cumulative": 909
+      "stagedNew": 771,
+      "cumulative": 911
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 77348864,
-    "activePayloadBytes": 66633276,
-    "newPayloadBytes": 65419133,
+    "bytes": 77672448,
+    "activePayloadBytes": 66883832,
+    "newPayloadBytes": 65669689,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4402,6 +4402,11 @@
         "bytes": 12722
       },
       {
+        "file": "foundation-lower-secondary-triangle-incenter.json",
+        "sha256": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0",
+        "bytes": 13291
+      },
+      {
         "file": "foundation-order-ten.json",
         "sha256": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7",
         "bytes": 9787
@@ -7125,6 +7130,16 @@
         "file": "math-lower-secondary-triangle-circumcenter-lesson.json",
         "sha256": "a5891a73db6407026d3545071be9e9bf3dd212813e78f15f4f09b08c66088ab9",
         "bytes": 3987
+      },
+      {
+        "file": "math-lower-secondary-triangle-incenter-guide.md",
+        "sha256": "818d88a02288700ce5133a2f4dfdbe8e8fa519e2c0b1a061a6a34c987f8995c0",
+        "bytes": 3708
+      },
+      {
+        "file": "math-lower-secondary-triangle-incenter-lesson.json",
+        "sha256": "925550e773f97c080e7a4fdcb3fa9aabf8d9f084dd0c447fe7c897a7ebf4ac80",
+        "bytes": 4153
       },
       {
         "file": "math-order-ten-guide-r2.md",
@@ -10557,6 +10572,36 @@
         "bytes": 7750
       },
       {
+        "file": "triangle-incenter-clearance-v2.txt",
+        "sha256": "13fdad1bda527a19fa18498eb1515d79dcf2334f65e4cd170dc003b885f8beb5",
+        "bytes": 26149
+      },
+      {
+        "file": "triangle-incenter-clearance-v3.txt",
+        "sha256": "e4be253964a3eaeb8d5fe989220b9462af7fad5aab478a9d3932658f3c64a438",
+        "bytes": 26149
+      },
+      {
+        "file": "triangle-incenter-clearance.txt",
+        "sha256": "ba5e04195cf9ecfea92efe89ffcd27497b2a3c8efb008433ddbff400ec1fd1b5",
+        "bytes": 26149
+      },
+      {
+        "file": "triangle-incenter-logic.txt",
+        "sha256": "ff7fe5270c5c530650d2e3619aaf7b826ce30886b26f71f128dc3cdb1b6dd0fc",
+        "bytes": 11338
+      },
+      {
+        "file": "triangle-incenter-models.txt",
+        "sha256": "6eab4fe87b6fc914f52d38446a4ee085717a9eb76e5abede0bcfbf0e05449bd5",
+        "bytes": 7844
+      },
+      {
+        "file": "triangle-incenter-uses.txt",
+        "sha256": "0e020639ca12b9784093ecf801f290f1b3f2547cae26d77432ec864ed3144d88",
+        "bytes": 6969
+      },
+      {
         "file": "triangle-sides-labels.txt",
         "sha256": "e1b40e96914187456fece34eba997a49478f6942ac2e5af0447b7190636f078e",
         "bytes": 9781
@@ -10653,19 +10698,19 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2699,
-      "questionAndGradingProjection": 2691,
+      "boundedRegistryAndPublicationRejection": 2709,
+      "questionAndGradingProjection": 2701,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 79988.7547,
-      "verifiedRssBytes": 442970112
+      "verifiedMs": 79204.5413,
+      "verifiedRssBytes": 497426432
     },
-    "checkpoint": "authoring/triangle-circumcenter-three-marks.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/triangle-incenter-clearance-v3.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-triangle-circumcenter@1",
+        "unit": "unit:foundation-lower-secondary-triangle-incenter@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
@@ -10673,13 +10718,14 @@
         },
         "prerequisites": [
           "concept:foundation-lower-secondary-geometry-loci@1",
-          "concept:foundation-lower-secondary-geometry-triangle@1",
-          "concept:foundation-primary-circle-parts@1",
-          "concept:foundation-lower-secondary-geometry-isosceles@1",
-          "concept:foundation-lower-secondary-coordinate-plane@1"
+          "concept:foundation-lower-secondary-congruence-proof@1",
+          "concept:foundation-lower-secondary-geometry-angles@1",
+          "concept:foundation-primary-triangle-area@1",
+          "concept:foundation-lower-secondary-square-roots@1",
+          "concept:foundation-lower-secondary-triangle-circumcenter@1"
         ],
-        "disciplineCount": 2545,
-        "levelCount": 1304,
+        "disciplineCount": 2555,
+        "levelCount": 1314,
         "unitCount": 10
       }
     ],
@@ -10690,7 +10736,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-triangle-circumcenter-lesson.json check. Use math-lower-secondary-triangle-circumcenter-guide.md. Last triangle-circumcenter-three-marks. Next incenters and point-to-side distances.",
+    "resume": "math-lower-secondary-triangle-incenter-lesson.json check. Use math-lower-secondary-triangle-incenter-guide.md. Last triangle-incenter-clearance-v3. Next medians and the centroid of a triangle.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10740,11 +10786,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2565,
+    "privateSamples": 2575,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 23085,
-    "privateFeedbackLanguageRenderChecks": 23085,
-    "privateGradingResponseChecks": 32802,
+    "privateQuestionLanguageRenderChecks": 23175,
+    "privateFeedbackLanguageRenderChecks": 23175,
+    "privateGradingResponseChecks": 32946,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10809,7 +10855,7 @@
       "review": "Matched the distributive identity over all real inputs and ruled out the three distractors. Reused the existing exact question, answer and explanation translations. No rewriting or new registration."
     }
   },
-  "archivedDraftCorrections": 59,
+  "archivedDraftCorrections": 61,
   "priorGitCheckpoint": {
     "pr": 54,
     "head": "2c9cc54c75bf38a29e358f5b7a500443081f17a7",
@@ -10818,26 +10864,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T15:18:05.649Z",
+  "checkedAt": "2026-12-30T15:33:59.177Z",
   "gitCheckpoint": {
-    "commit": "8b9209b83bd40949779f1b34d393567688cb5651",
-    "stagedNew": 2583,
+    "commit": "39da456e1ff294c5c965702ba54f580b2e499f1a",
+    "stagedNew": 2593,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2504,
+    "newOriginals": 2514,
     "existingCompletions": 20,
-    "distinctQuestions": 2524,
-    "lessonTranslations": 2812,
+    "distinctQuestions": 2534,
+    "lessonTranslations": 2824,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 367,
-    "distinctTranslatedRecordIds": 24474,
+    "acceptedReceipts": 368,
+    "distinctTranslatedRecordIds": 24570,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2700
+  "combinedAllThreeInternal": 2710
 }

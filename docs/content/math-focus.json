@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-triangle-circumcenter@1",
+  "activeUnit": "unit:foundation-lower-secondary-triangle-incenter@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Construct a circle through three noncollinear vertices and justify its uniqueness.",
+  "nextObjective": "Identify the incenter from perpendicular distances and use area to justify the largest inscribed disk.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19801,9 +19801,106 @@
         "recovery"
       ],
       "scopeNote": "Account for both sides, all valid endpoints and the point on the baseline."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-triangle-circumcenter@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-loci@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-loci@1",
+        "concept:foundation-lower-secondary-geometry-triangle@1",
+        "concept:foundation-primary-circle-parts@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1",
+        "concept:foundation-lower-secondary-coordinate-plane@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-loci@1",
+        "concept:foundation-lower-secondary-geometry-triangle@1",
+        "concept:foundation-primary-circle-parts@1",
+        "concept:foundation-lower-secondary-geometry-isosceles@1",
+        "concept:foundation-lower-secondary-coordinate-plane@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-triangle-circumcenter@1",
+      "concept": "concept:foundation-lower-secondary-triangle-circumcenter@1",
+      "course": "course:foundation-lower-secondary-triangle-circumcenter@1",
+      "draftReceipts": [
+        "cf1fdb51d7e277b3daa0d5363cbfb565753173734fe2e3f076ac24d5cc302a1f"
+      ],
+      "recordsAdded": 161,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 4
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-triangle-circumcenter.json",
+      "lesson": "math-lower-secondary-triangle-circumcenter-lesson.json",
+      "guide": "math-lower-secondary-triangle-circumcenter-guide.md",
+      "checkpoint": "authoring/triangle-circumcenter-three-marks.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 4,
+        "objectiveItems": 6,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 99,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "circumcenterChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Tested 8,001 noncollinear placements, uniqueness and reflection. Read all five values from the coordinate table and checked distances independently. The schematic stretches the upper half, so table values control measurements. Rechecked the right-angle construction and its converse.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked 8,001 distinct noncollinear placements. Used equal radii to construct the right triangle's midpoint and proved the reverse direction from angle sums.",
+        "Compared the table with the diagram by landmark, then computed three squared distances directly from the table. Confirmed that the sloping chord and broken rim problems require different conclusions."
+      ],
+      "practiceChecks": [
+        "Locate the center on an extension of an altitude in an obtuse triangle.",
+        "Test the center using the squared distances to three vertices."
+      ],
+      "coverage": "Uniqueness, construction and the position of the circumcenter.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Recover the center by two perpendicular bisectors, justify the third and compare a moving vertex with a missing vertex."
     }
   ],
-  "activeReason": "Use equal distances to vertices and the converse of the base angle theorem. Identify an exterior center from lengths and check special positions.",
+  "activeReason": "Require interior membership. Use different bases with a common height and prove that equality in the area bound forces the unique center.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20043,9 +20140,10 @@
     "unit:foundation-lower-secondary-congruence-proof@1": "72550bfe9535ff53459c6b1f6eaa6aa06807a8e776e7e3e5e87417d71ccc4f8f",
     "unit:foundation-lower-secondary-geometry-isosceles@1": "d0f456cb366d80d4a60f8614d5b8ab860e607de5bb1de6c6a47735fb8840b85c",
     "unit:foundation-lower-secondary-geometry-loci@1": "e5e448d35b0c8d0daee2de850d11bf653f9dffa89b5d0113400f82092ff58ecf",
-    "unit:foundation-lower-secondary-triangle-circumcenter@1": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e"
+    "unit:foundation-lower-secondary-triangle-circumcenter@1": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e",
+    "unit:foundation-lower-secondary-triangle-incenter@1": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0"
   },
-  "pendingAfter": "incenters and point-to-side distances",
+  "pendingAfter": "medians and the centroid of a triangle",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20100,7 +20198,7 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-triangle-circumcenter@1",
+    "unit": "unit:foundation-lower-secondary-triangle-incenter@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
@@ -20108,59 +20206,61 @@
     "prerequisite": "concept:foundation-lower-secondary-geometry-loci@1",
     "prerequisites": [
       "concept:foundation-lower-secondary-geometry-loci@1",
-      "concept:foundation-lower-secondary-geometry-triangle@1",
-      "concept:foundation-primary-circle-parts@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1",
-      "concept:foundation-lower-secondary-coordinate-plane@1"
+      "concept:foundation-lower-secondary-congruence-proof@1",
+      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-primary-triangle-area@1",
+      "concept:foundation-lower-secondary-square-roots@1",
+      "concept:foundation-lower-secondary-triangle-circumcenter@1"
     ],
     "coursePrerequisites": [
       "concept:foundation-lower-secondary-geometry-loci@1",
-      "concept:foundation-lower-secondary-geometry-triangle@1",
-      "concept:foundation-primary-circle-parts@1",
-      "concept:foundation-lower-secondary-geometry-isosceles@1",
-      "concept:foundation-lower-secondary-coordinate-plane@1"
+      "concept:foundation-lower-secondary-congruence-proof@1",
+      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-primary-triangle-area@1",
+      "concept:foundation-lower-secondary-square-roots@1",
+      "concept:foundation-lower-secondary-triangle-circumcenter@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-triangle-circumcenter@1",
-    "concept": "concept:foundation-lower-secondary-triangle-circumcenter@1",
-    "course": "course:foundation-lower-secondary-triangle-circumcenter@1",
+    "objective": "learning-objective:foundation-lower-secondary-triangle-incenter@1",
+    "concept": "concept:foundation-lower-secondary-triangle-incenter@1",
+    "course": "course:foundation-lower-secondary-triangle-incenter@1",
     "draftReceipts": [
-      "cf1fdb51d7e277b3daa0d5363cbfb565753173734fe2e3f076ac24d5cc302a1f"
+      "7c47b2410ce851f16d3309b0b54ba09453e0d5d298583bb31481b592bb9519f2"
     ],
-    "recordsAdded": 161,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
         "advanced": 4,
-        "introductory": 2,
-        "standard": 4
+        "introductory": 1,
+        "standard": 5
       },
       "type": {
         "choice": 2,
-        "multiple": 1,
-        "numeric": 3,
-        "proof": 4
+        "multiple": 2,
+        "numeric": 4,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-triangle-circumcenter.json",
-    "lesson": "math-lower-secondary-triangle-circumcenter-lesson.json",
-    "guide": "math-lower-secondary-triangle-circumcenter-guide.md",
-    "checkpoint": "authoring/triangle-circumcenter-three-marks.txt",
+    "sourcePacket": "foundation-lower-secondary-triangle-incenter.json",
+    "lesson": "math-lower-secondary-triangle-incenter-lesson.json",
+    "guide": "math-lower-secondary-triangle-incenter-guide.md",
+    "checkpoint": "authoring/triangle-incenter-clearance-v3.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 4,
-      "objectiveItems": 6,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 99,
+      "responseChecks": 144,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "circumcenterChecks": 8001,
+      "incenterChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20169,7 +20269,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Tested 8,001 noncollinear placements, uniqueness and reflection. Read all five values from the coordinate table and checked distances independently. The schematic stretches the upper half, so table values control measurements. Rechecked the right-angle construction and its converse.",
+    "review": "Archived two uncounted draft snapshots plus validation receipts with hashes in corrections. Corrected a stale perimeter key to 42 cm and an impossible board to perimeter 48 cm, area 96 square cm, realized by sides 12, 16 and 20. Verified 27 extra localized scores, exact weighted sums and 8,001 placements. No repeated count for corrections.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

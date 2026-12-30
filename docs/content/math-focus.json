@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-isosceles@1",
+  "activeUnit": "unit:foundation-lower-secondary-geometry-loci@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Prove both directions of the isosceles triangle theorem and examine the line from the apex to the base.",
+  "nextObjective": "Locate all points satisfying a distance condition, including boundary and tangent cases.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19613,9 +19613,100 @@
         "recovery"
       ],
       "scopeNote": "State why each matching pair follows before using a congruence criterion. Explain the position of the angles."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-isosceles@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-congruence-proof@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-primary-triangle-sides@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-primary-triangle-sides@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-isosceles@1",
+      "concept": "concept:foundation-lower-secondary-geometry-isosceles@1",
+      "course": "course:foundation-lower-secondary-geometry-isosceles@1",
+      "draftReceipts": [
+        "124d62d46774554c6e8a870e79220fae770d6eeaed5c694e2c41ff76122aa0ca"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 2,
+          "standard": 4
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-isosceles.json",
+      "lesson": "math-lower-secondary-geometry-isosceles-lesson.json",
+      "guide": "math-lower-secondary-geometry-isosceles-guide.md",
+      "checkpoint": "authoring/geometry-isosceles-reflections.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 141,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "isoscelesChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Checked the base-angle theorem in both directions, the wrong midpoint and the strict interior requirement. Verified the feasibility of the cut-out by lengths, the equilateral panel by its coordinates and 8,001 placements. Excluded the previous unrestricted two-angle computation.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Checked the angles in both the forward and reverse statements and located the median before applying the right-angle result. Tested all four listed midpoint extra conditions against a single nonequilateral example.",
+        "Sampled 8,001 reflected points. Reconstructed a half-triangle from its cut edge, and distinguished a contradiction about an interior point from a numerical missing-angle task."
+      ],
+      "practiceChecks": [
+        "Prove that the median from the vertex angle also bisects that angle.",
+        "Distinguish an angle bisector given in the question from a midpoint inferred by SAS."
+      ],
+      "coverage": "Base angles, their converse, bisectors and equilateral triangles.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Use SAS, ASA and SSS with separate input and output conditions. Check what fails when the point or base changes."
     }
   ],
-  "activeReason": "Separate a given midpoint from an inferred angle bisector. Use a counterexample when a claimed construction starts on a different side.",
+  "activeReason": "Justify both directions before intersecting the candidate sets. Separate distances to a line, its segment and its endpoints.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -19853,9 +19944,10 @@
     "unit:foundation-lower-secondary-geometry-construction@1": "ef90aef50e7711aaa3038a6001e623b8157f383bd90dd2add39e04c7ba30d1a9",
     "unit:foundation-lower-secondary-congruence-conditions@1": "c3e74023763f6a2b26291cd719fa02611312e34ba9b7fcc6f5cc7a83c602303f",
     "unit:foundation-lower-secondary-congruence-proof@1": "72550bfe9535ff53459c6b1f6eaa6aa06807a8e776e7e3e5e87417d71ccc4f8f",
-    "unit:foundation-lower-secondary-geometry-isosceles@1": "d0f456cb366d80d4a60f8614d5b8ab860e607de5bb1de6c6a47735fb8840b85c"
+    "unit:foundation-lower-secondary-geometry-isosceles@1": "d0f456cb366d80d4a60f8614d5b8ab860e607de5bb1de6c6a47735fb8840b85c",
+    "unit:foundation-lower-secondary-geometry-loci@1": "e5e448d35b0c8d0daee2de850d11bf653f9dffa89b5d0113400f82092ff58ecf"
   },
-  "pendingAfter": "loci and distance constraints",
+  "pendingAfter": "circumcenters and inscribed circles",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -19910,27 +20002,33 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-isosceles@1",
+    "unit": "unit:foundation-lower-secondary-geometry-loci@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-congruence-proof@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-construction@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-congruence-proof@1",
-      "concept:foundation-primary-triangle-sides@1"
+      "concept:foundation-lower-secondary-geometry-construction@1",
+      "concept:foundation-lower-secondary-geometry-isosceles@1",
+      "concept:foundation-lower-secondary-coordinate-plane@1",
+      "concept:foundation-primary-circle-parts@1",
+      "concept:foundation-lower-secondary-square-roots@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-congruence-proof@1",
-      "concept:foundation-primary-triangle-sides@1"
+      "concept:foundation-lower-secondary-geometry-construction@1",
+      "concept:foundation-lower-secondary-geometry-isosceles@1",
+      "concept:foundation-lower-secondary-coordinate-plane@1",
+      "concept:foundation-primary-circle-parts@1",
+      "concept:foundation-lower-secondary-square-roots@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-isosceles@1",
-    "concept": "concept:foundation-lower-secondary-geometry-isosceles@1",
-    "course": "course:foundation-lower-secondary-geometry-isosceles@1",
+    "objective": "learning-objective:foundation-lower-secondary-geometry-loci@1",
+    "concept": "concept:foundation-lower-secondary-geometry-loci@1",
+    "course": "course:foundation-lower-secondary-geometry-loci@1",
     "draftReceipts": [
-      "124d62d46774554c6e8a870e79220fae770d6eeaed5c694e2c41ff76122aa0ca"
+      "522c1b77990d0e3f4328ad7175a6332cbea03152ba7a4ab62257bab3d1af2176"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -19941,30 +20039,30 @@
         "standard": 4
       },
       "type": {
-        "choice": 2,
+        "choice": 3,
         "multiple": 2,
         "numeric": 3,
-        "proof": 3
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-isosceles.json",
-    "lesson": "math-lower-secondary-geometry-isosceles-lesson.json",
-    "guide": "math-lower-secondary-geometry-isosceles-guide.md",
-    "checkpoint": "authoring/geometry-isosceles-reflections.txt",
+    "sourcePacket": "foundation-lower-secondary-geometry-loci.json",
+    "lesson": "math-lower-secondary-geometry-loci-lesson.json",
+    "guide": "math-lower-secondary-geometry-loci-guide.md",
+    "checkpoint": "authoring/geometry-loci-constraints.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 141,
+      "responseChecks": 150,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "isoscelesChecks": 8001,
+      "locusChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -19973,7 +20071,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Checked the base-angle theorem in both directions, the wrong midpoint and the strict interior requirement. Verified the feasibility of the cut-out by lengths, the equilateral panel by its coordinates and 8,001 placements. Excluded the previous unrestricted two-angle computation.",
+    "review": "Tested 8,001 positions, strict boundaries, endpoint exclusions, tangencies and empty intersections. Corrected guide checks to use A and B as negative controls (distances 0 and 12) and M, P and Q as candidates. Five local geometry guides passed 60 layout trials without page overflow or external requests.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

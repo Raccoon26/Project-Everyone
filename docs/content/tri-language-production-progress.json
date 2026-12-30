@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2483,
+  "stagedNew": 2583,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3483,
-  "remainingDistinctQuestions": 496517,
-  "distinctTargetPercent": 0.6966,
+  "cumulativeOriginalCandidates": 3583,
+  "remainingDistinctQuestions": 496417,
+  "distinctTargetPercent": 0.7166,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2589,
-  "combinedAllThreeStructural": 2590,
+  "stagedAllThreeInternal": 2689,
+  "combinedAllThreeStructural": 2690,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2483,
+      "newWrittenAndInternallyChecked": 2583,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2597,
-      "combinedStructurallyComplete": 2595,
-      "combinedInternallyChecked": 2590
+      "combinedWritten": 2697,
+      "combinedStructurallyComplete": 2695,
+      "combinedInternallyChecked": 2690
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2483,
+      "newWrittenAndInternallyChecked": 2583,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2596,
-      "combinedStructurallyComplete": 2591,
-      "combinedInternallyChecked": 2590
+      "combinedWritten": 2696,
+      "combinedStructurallyComplete": 2691,
+      "combinedInternallyChecked": 2690
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2483,
+      "newWrittenAndInternallyChecked": 2583,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3477,
-      "combinedStructurallyComplete": 3477,
-      "combinedInternallyChecked": 2590
+      "combinedWritten": 3577,
+      "combinedStructurallyComplete": 3577,
+      "combinedInternallyChecked": 2690
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2398,
-      "cumulative": 2435
+      "stagedNew": 2498,
+      "cumulative": 2535
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1047,
-      "cumulative": 1194
+      "stagedNew": 1147,
+      "cumulative": 1294
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 760,
-      "cumulative": 1346
+      "stagedNew": 785,
+      "cumulative": 1371
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 367,
-      "cumulative": 460
+      "stagedNew": 387,
+      "cumulative": 480
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 615,
-      "cumulative": 759
+      "stagedNew": 642,
+      "cumulative": 786
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 737,
-      "cumulative": 877
+      "stagedNew": 765,
+      "cumulative": 905
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 74227712,
-    "activePayloadBytes": 63808564,
-    "newPayloadBytes": 62594421,
+    "bytes": 77041664,
+    "activePayloadBytes": 66368662,
+    "newPayloadBytes": 65154519,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -3102,6 +3102,46 @@
         "bytes": 9750
       },
       {
+        "file": "congruence-conditions-correspondence.txt",
+        "sha256": "51ea5fc48594f2252ba9c98f9183ff405ee84b47e4001335aee7a6274a96790c",
+        "bytes": 28766
+      },
+      {
+        "file": "congruence-conditions-logic.txt",
+        "sha256": "2d4987ef0b2d175596aaca8752960a0dee06110f3d191955e56fd87696d79c8f",
+        "bytes": 13297
+      },
+      {
+        "file": "congruence-conditions-models.txt",
+        "sha256": "8d1fd5cb44e0a9d808c75480148c50e8f9d9c3405c50fc284a7ccd9093acab85",
+        "bytes": 6848
+      },
+      {
+        "file": "congruence-conditions-uses.txt",
+        "sha256": "c0840f4057f41c75ba86c25769ecd5238117075ecd33a64472ee4cbc39d945af",
+        "bytes": 8131
+      },
+      {
+        "file": "congruence-proof-logic.txt",
+        "sha256": "59fb53ff0a0d2a5324af2f57f24368419a7bb776e47a4d3290f65163433ba2ea",
+        "bytes": 12188
+      },
+      {
+        "file": "congruence-proof-models.txt",
+        "sha256": "ce1df202848f4a08875688559719ba8af98eed37b44ea03d034d9df1fd26efad",
+        "bytes": 7174
+      },
+      {
+        "file": "congruence-proof-reasons.txt",
+        "sha256": "c18e713518197ba5d4eb5f89c11dfe1fe07bf405750cdaaadf354809d8890365",
+        "bytes": 27034
+      },
+      {
+        "file": "congruence-proof-uses.txt",
+        "sha256": "caf666ba4890a690d8fa8687b5622dece68b57ce3f79b65dc98d97cf03ac8e38",
+        "bytes": 7673
+      },
+      {
         "file": "coordinate-plane-axes.txt",
         "sha256": "68d7b384247654f6a7bffe4237e40390ea4f1eba118ee09a4a557efd36153886",
         "bytes": 22525
@@ -3852,6 +3892,16 @@
         "bytes": 10038
       },
       {
+        "file": "foundation-lower-secondary-congruence-conditions.json",
+        "sha256": "c3e74023763f6a2b26291cd719fa02611312e34ba9b7fcc6f5cc7a83c602303f",
+        "bytes": 11850
+      },
+      {
+        "file": "foundation-lower-secondary-congruence-proof.json",
+        "sha256": "72550bfe9535ff53459c6b1f6eaa6aa06807a8e776e7e3e5e87417d71ccc4f8f",
+        "bytes": 10905
+      },
+      {
         "file": "foundation-lower-secondary-coordinate-plane.json",
         "sha256": "3ee340e5d586a6e920e5905dc4fb9931f0d6d1ae7f66bfdbf634ee1d4c34ae55",
         "bytes": 10215
@@ -3955,6 +4005,46 @@
         "file": "foundation-lower-secondary-function-values.json",
         "sha256": "66572a91c01f28712851b3cf2fd50a869883b6a780a12cb1f8c386e9f69bef35",
         "bytes": 9855
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-angles.json",
+        "sha256": "b99d79a60e2308bd5568b66bf7625f1e1f1b634a572f44a653ee639e621d1d2b",
+        "bytes": 11487
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-construction.json",
+        "sha256": "ef90aef50e7711aaa3038a6001e623b8157f383bd90dd2add39e04c7ba30d1a9",
+        "bytes": 12745
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-incidence.json",
+        "sha256": "af394d043a0509eef0a2d43cd2be52e20500ddfad8ce7aed6ba801a85454ad5a",
+        "bytes": 10872
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-isosceles.json",
+        "sha256": "d0f456cb366d80d4a60f8614d5b8ab860e607de5bb1de6c6a47735fb8840b85c",
+        "bytes": 10798
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-loci.json",
+        "sha256": "e5e448d35b0c8d0daee2de850d11bf653f9dffa89b5d0113400f82092ff58ecf",
+        "bytes": 12796
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-parallels.json",
+        "sha256": "d406f126d65e9dc4db1e70129b13d952c221cce36c617167231b8f185f62a637",
+        "bytes": 11245
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-polygons.json",
+        "sha256": "bae5d61da400e42af7e3dd61ecd6dcf26f7e91d3bcd279f24001cf539eea52e0",
+        "bytes": 10666
+      },
+      {
+        "file": "foundation-lower-secondary-geometry-triangle.json",
+        "sha256": "cde4c3f70f5f8fc85b8415a7f57df67ec9e4fc530e29a5c0cdc8f445edc29489",
+        "bytes": 10990
       },
       {
         "file": "foundation-lower-secondary-inequality-compound.json",
@@ -4967,6 +5057,16 @@
         "bytes": 10984
       },
       {
+        "file": "geometry-angles-interior-proof.txt",
+        "sha256": "5d14f3be2809e8793738d8e127716c0ce64894f1578357dc8b2037276f3e36a9",
+        "bytes": 27162
+      },
+      {
+        "file": "geometry-angles-interior.txt",
+        "sha256": "271666a6657af9c631db4677a27ba38bb6d53e3a3795ac4a18fd08f9dcc87dc8",
+        "bytes": 27252
+      },
+      {
         "file": "geometry-angles-logic.txt",
         "sha256": "cdaee71f2bc11cf5d3b5ab158c56961561e6b489bfd445f0611ad8ba02ec0d3c",
         "bytes": 12369
@@ -4977,9 +5077,39 @@
         "bytes": 6807
       },
       {
+        "file": "geometry-angles-repair.txt",
+        "sha256": "76a217bb6c6a585c58acab2b998398b0e19e17fb8679a6b28c0de2115d873012",
+        "bytes": 3050
+      },
+      {
         "file": "geometry-angles-uses.txt",
         "sha256": "27dc49d80e5c649812f5aa4ea8a091d40cb77d7b90a8a32a77d2b7b03e7a655d",
         "bytes": 7364
+      },
+      {
+        "file": "geometry-construction-compass.txt",
+        "sha256": "e9cc8ceb33dd85205ceab766f3ca7677cd776a2b01ee2966508d5dfa537f90fd",
+        "bytes": 30808
+      },
+      {
+        "file": "geometry-construction-logic.txt",
+        "sha256": "ed52c3a3054ae70442c1eac05a6e365d8a33e0f8c5d017c974eb779335bc6b82",
+        "bytes": 13796
+      },
+      {
+        "file": "geometry-construction-models.txt",
+        "sha256": "e7d984ae9fea5e0135480167149c0be1dc195c7721dd9608e1a1af213395fc3c",
+        "bytes": 8092
+      },
+      {
+        "file": "geometry-construction-uses.txt",
+        "sha256": "dfbd5a1073e757aaf4b08f452576c83bb939a723e8fb568bfcd2f192fb52de8a",
+        "bytes": 9054
+      },
+      {
+        "file": "geometry-incidence-coplanar.txt",
+        "sha256": "89b12b7c97273df66089461519ebb9b78c1be10b2aabd3b8b88bb7f8893a0651",
+        "bytes": 30080
       },
       {
         "file": "geometry-incidence-logic.txt",
@@ -4992,9 +5122,54 @@
         "bytes": 7372
       },
       {
+        "file": "geometry-incidence-repair.txt",
+        "sha256": "c8243dc9bcb3359739904c993a2033a55b399ffed7e3434ce58120a246fd6a1d",
+        "bytes": 3418
+      },
+      {
         "file": "geometry-incidence-uses.txt",
         "sha256": "f957280d933082ae730bd64633d96916b221606f0f576ef608b54ab2d541ffa1",
         "bytes": 8003
+      },
+      {
+        "file": "geometry-isosceles-logic.txt",
+        "sha256": "4bdf3c093d76d97f4a56c0aef20a4ee55f0d858f289c6765f72ae79b1b01430c",
+        "bytes": 9451
+      },
+      {
+        "file": "geometry-isosceles-models.txt",
+        "sha256": "07c30112e91fa5c6b9931cc8fd62f194baf2029213e045e532ae81ef494ca373",
+        "bytes": 7472
+      },
+      {
+        "file": "geometry-isosceles-reflections.txt",
+        "sha256": "a8b2d7f91caf5ea8369fd11ec63aa20e941318556debf1b29274f4994e423d98",
+        "bytes": 24595
+      },
+      {
+        "file": "geometry-isosceles-uses.txt",
+        "sha256": "3cb2f968020ae7d53057d7160d937d4043489ef1f4213b8e3cef8fdfaa069e55",
+        "bytes": 7674
+      },
+      {
+        "file": "geometry-loci-constraints.txt",
+        "sha256": "0e79c5abadc36c910fb9bdd5f00ae2d753c9e9789bb9118d82348aae0167bcca",
+        "bytes": 24922
+      },
+      {
+        "file": "geometry-loci-logic.txt",
+        "sha256": "42d9d9bbf4d06269cd4a959e0bedb1ad54749ec4bf9b8a30b1c3a38222c60c51",
+        "bytes": 10336
+      },
+      {
+        "file": "geometry-loci-models.txt",
+        "sha256": "2723e000188ee6f2f39a2bb03a8676b175e890a9cc8277b5422429b26756e6d8",
+        "bytes": 6920
+      },
+      {
+        "file": "geometry-loci-uses.txt",
+        "sha256": "9b25b7e5cde44c90bb33b96b9259c81a5e53879c0379e83652e1bd9213f61af7",
+        "bytes": 7370
       },
       {
         "file": "geometry-parallels-logic.txt",
@@ -5007,9 +5182,54 @@
         "bytes": 7628
       },
       {
+        "file": "geometry-parallels-transversal.txt",
+        "sha256": "43049e4ea52a3cb44e5452da021dc2ff14af387d3565263f7f821cdce09d0e49",
+        "bytes": 29870
+      },
+      {
+        "file": "geometry-parallels-uses.txt",
+        "sha256": "032e7c3f5cc69173fca79f839d06708bbb88937fc14ee5c6b36cee8cde82013a",
+        "bytes": 8099
+      },
+      {
+        "file": "geometry-polygons-diagonals.txt",
+        "sha256": "5c586acc5137c3b65b71f89c48feecb441244cd94a8b8d0b1b0bcd56da65b9be",
+        "bytes": 28413
+      },
+      {
+        "file": "geometry-polygons-logic.txt",
+        "sha256": "4cb094b05f4cad822ce318d6835ff8170ed9dc24beb5954daff22e29f1189767",
+        "bytes": 13277
+      },
+      {
+        "file": "geometry-polygons-models.txt",
+        "sha256": "13b5f737ad61be533f5ce0503f7b99b44600d3ff3f1e015d86b291880bdab802",
+        "bytes": 7075
+      },
+      {
+        "file": "geometry-polygons-uses.txt",
+        "sha256": "f66bd4ce7d16c53abe5a542443ec319e10f5e2d7722a21b733e8b86c4d03e6ab",
+        "bytes": 8017
+      },
+      {
+        "file": "geometry-triangle-feasible.txt",
+        "sha256": "ca353ad6ab3754c0560f9240257a412d8ba774997029e991cf5ffc1537a9cfdb",
+        "bytes": 26584
+      },
+      {
         "file": "geometry-triangle-logic.txt",
         "sha256": "9796b092af425b57a19dc5781564206bedac968d2192872da943dae4caa45f7a",
         "bytes": 12185
+      },
+      {
+        "file": "geometry-triangle-models.txt",
+        "sha256": "c5c41283cbc8acec09e541552f49253017e85c10e99e4cf59df95b3ed9e9689b",
+        "bytes": 6819
+      },
+      {
+        "file": "geometry-triangle-uses.txt",
+        "sha256": "1055ee18ebeb21b61bca1274518eb3a60d3fa8cd5d39cac5073fb919823cbfca",
+        "bytes": 6740
       },
       {
         "file": "graph-reading-companion.html",
@@ -5882,6 +6102,26 @@
         "bytes": 3891
       },
       {
+        "file": "math-lower-secondary-congruence-conditions-guide.md",
+        "sha256": "ffda83f5a5e6a4e828abb337e531c20dd15cd3852325188f4caeb5c91aa0b866",
+        "bytes": 2986
+      },
+      {
+        "file": "math-lower-secondary-congruence-conditions-lesson.json",
+        "sha256": "79175857a5e69c0639191db52546050542db1f21d251ba944c27c98de12880db",
+        "bytes": 4450
+      },
+      {
+        "file": "math-lower-secondary-congruence-proof-guide.md",
+        "sha256": "0e298a1942026c3d4eb1109aee5fb14f770a149a8f8e6a03a9572ecea285320c",
+        "bytes": 2900
+      },
+      {
+        "file": "math-lower-secondary-congruence-proof-lesson.json",
+        "sha256": "615cdc0c33c4f10737dbc9bf5509bbe807ff79709de6d2d28b015cf170818d34",
+        "bytes": 3775
+      },
+      {
         "file": "math-lower-secondary-coordinate-plane-guide.md",
         "sha256": "277d54439b95613be2340ff82cd30d40cfd003b3e25e0000d98fc91dfb3eb587",
         "bytes": 3024
@@ -6090,6 +6330,86 @@
         "file": "math-lower-secondary-function-values-lesson.json",
         "sha256": "a1336fb229e8f48b18698cc3c9025d9b451371554772468aa7760df180cd9bd7",
         "bytes": 3193
+      },
+      {
+        "file": "math-lower-secondary-geometry-angles-guide.md",
+        "sha256": "5fb2b074d635badbf2a8b9affcfd47b53cbfafbd1485b55c5f910fb1f9c94703",
+        "bytes": 2945
+      },
+      {
+        "file": "math-lower-secondary-geometry-angles-lesson.json",
+        "sha256": "204d27476d010830846a4e4b3c4c775126438707fae92f8064bd6032098f449c",
+        "bytes": 3964
+      },
+      {
+        "file": "math-lower-secondary-geometry-construction-guide.md",
+        "sha256": "f832eff772c06397ba3835335f4bc8fc15aae212ac7e01e1405ad99c43c72f65",
+        "bytes": 3253
+      },
+      {
+        "file": "math-lower-secondary-geometry-construction-lesson.json",
+        "sha256": "0d05fa03cb0a40c52cbfcf2371cce6b9383e8598f67b69403be55119c1efc499",
+        "bytes": 5337
+      },
+      {
+        "file": "math-lower-secondary-geometry-incidence-guide.md",
+        "sha256": "829262100b2a287c1541b854fd6807db40d556e81072b4300bcc341fe3351b16",
+        "bytes": 3306
+      },
+      {
+        "file": "math-lower-secondary-geometry-incidence-lesson.json",
+        "sha256": "a31a103a6758dcd75fffe045cc7fc7c03e1ed200c1dd4c8580ff76ec77430b0c",
+        "bytes": 4144
+      },
+      {
+        "file": "math-lower-secondary-geometry-isosceles-guide.md",
+        "sha256": "5157dc6198d0b4d3d62ec82670a8f88bbb81c0ca052c20d9ce05af7ceed96ece",
+        "bytes": 3233
+      },
+      {
+        "file": "math-lower-secondary-geometry-isosceles-lesson.json",
+        "sha256": "845caa77e40f773f74d54f634d517dc13fb585e232ad7bf1e4a2f3d7c1c6ad50",
+        "bytes": 3647
+      },
+      {
+        "file": "math-lower-secondary-geometry-loci-guide.md",
+        "sha256": "aff80e2dce23d7df4f1117803421639a239245a28188cc8445245c5189b22846",
+        "bytes": 3411
+      },
+      {
+        "file": "math-lower-secondary-geometry-loci-lesson.json",
+        "sha256": "a6de7d3ef1eef64b41934d232b00dec6b52dd21c75fb6533cf1121344cc95a81",
+        "bytes": 4228
+      },
+      {
+        "file": "math-lower-secondary-geometry-parallels-guide.md",
+        "sha256": "0b7585e3f0542814ef76b156cbdfad8ba1690e366ae86003ca9033f40d8bed75",
+        "bytes": 3291
+      },
+      {
+        "file": "math-lower-secondary-geometry-parallels-lesson.json",
+        "sha256": "9ff45aa811b2598570bef537c10d8f3c9fae9c507ea4a4532e6f91e07100825d",
+        "bytes": 4497
+      },
+      {
+        "file": "math-lower-secondary-geometry-polygons-guide.md",
+        "sha256": "48d06daa3391ae0f65dccda795b72f3e3e95b80d57cd2d27c9dcdbd40ae37282",
+        "bytes": 3375
+      },
+      {
+        "file": "math-lower-secondary-geometry-polygons-lesson.json",
+        "sha256": "0efad9ab829debef57d654e5e783571900490821010e95ab69747edbeacb0bef",
+        "bytes": 4329
+      },
+      {
+        "file": "math-lower-secondary-geometry-triangle-guide.md",
+        "sha256": "2c4a72cbe58aea0609a58c0df0aaba5c7e66f6da1d9eba8c6e94f9a0be117683",
+        "bytes": 3137
+      },
+      {
+        "file": "math-lower-secondary-geometry-triangle-lesson.json",
+        "sha256": "89bf18ec92b80284a94192ede2f1933ba7ca637ab8961b713490dd2b681e9d9a",
+        "bytes": 4170
       },
       {
         "file": "math-lower-secondary-inequality-compound-guide.md",
@@ -10298,29 +10618,33 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2589,
-      "questionAndGradingProjection": 2581,
+      "boundedRegistryAndPublicationRejection": 2689,
+      "questionAndGradingProjection": 2681,
       "highRiskGated": 8,
-      "largestDependencyClosure": 221,
-      "verifiedMs": 79490.49769999999,
-      "verifiedRssBytes": 912764928
+      "largestDependencyClosure": 222,
+      "verifiedMs": 85013.6033,
+      "verifiedRssBytes": 479326208
     },
-    "checkpoint": "authoring/function-comparison-observations.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/geometry-loci-constraints.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-function-comparison@1",
+        "unit": "unit:foundation-lower-secondary-geometry-loci@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-quadratic-real@1"
+          "concept:foundation-lower-secondary-geometry-construction@1",
+          "concept:foundation-lower-secondary-geometry-isosceles@1",
+          "concept:foundation-lower-secondary-coordinate-plane@1",
+          "concept:foundation-primary-circle-parts@1",
+          "concept:foundation-lower-secondary-square-roots@1"
         ],
-        "disciplineCount": 2435,
-        "levelCount": 1194,
+        "disciplineCount": 2535,
+        "levelCount": 1294,
         "unitCount": 10
       }
     ],
@@ -10331,7 +10655,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-function-comparison-lesson.json check. Use math-lower-secondary-function-comparison-guide.md. Last function-comparison-observations. Next incidence and geometry.",
+    "resume": "math-lower-secondary-geometry-loci-lesson.json check. Use math-lower-secondary-geometry-loci-guide.md. Last geometry-loci-constraints. Next circumcenters and inscribed circles.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10360,13 +10684,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 323774,
-      "bytes": 17577249608,
+      "files": 324900,
+      "bytes": 17568368228,
       "linksSkipped": 3215,
-      "eFree": 2471384580096
+      "eFree": 2459350720512
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during function-comparison. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during geometry-loci. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -10381,11 +10705,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2455,
+    "privateSamples": 2555,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 22095,
-    "privateFeedbackLanguageRenderChecks": 22095,
-    "privateGradingResponseChecks": 31257,
+    "privateQuestionLanguageRenderChecks": 22995,
+    "privateFeedbackLanguageRenderChecks": 22995,
+    "privateGradingResponseChecks": 32703,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10459,26 +10783,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-26T12:54:16.900Z",
+  "checkedAt": "2026-12-30T15:09:41.117Z",
   "gitCheckpoint": {
-    "commit": "97fd513a72afc1f0d4ba2072e99737a3f00234dc",
-    "stagedNew": 2473,
+    "commit": "b28b43d39737f435e6dd8ddc2c7675545fd5fc64",
+    "stagedNew": 2573,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2394,
+    "newOriginals": 2494,
     "existingCompletions": 20,
-    "distinctQuestions": 2414,
-    "lessonTranslations": 2680,
+    "distinctQuestions": 2514,
+    "lessonTranslations": 2800,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 356,
-    "distinctTranslatedRecordIds": 23398,
+    "acceptedReceipts": 366,
+    "distinctTranslatedRecordIds": 24374,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2590
+  "combinedAllThreeInternal": 2690
 }

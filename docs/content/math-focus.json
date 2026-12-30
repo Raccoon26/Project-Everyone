@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
+  "activeUnit": "unit:foundation-lower-secondary-quadrilateral-area@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Explain symmetry of isosceles trapezoids with unequal bases.",
+  "nextObjective": "Express a convex quadrilateral area by a fixed diagonal and two perpendicular heights.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -20369,9 +20369,100 @@
         "recovery"
       ],
       "scopeNote": "Require mutual bisection before applying tests for a parallelogram."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-parallelogram-properties@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-parallelogram-properties@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-trapezoids@1",
+      "concept": "concept:foundation-lower-secondary-geometry-trapezoids@1",
+      "course": "course:foundation-lower-secondary-geometry-trapezoids@1",
+      "draftReceipts": [
+        "0e8af93435c4666e06d0069fc737c2873f9234aca74e21ce94e360a00a824bad"
+      ],
+      "recordsAdded": 158,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 3,
+          "proof": 3
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-trapezoids.json",
+      "lesson": "math-lower-secondary-geometry-trapezoids-lesson.json",
+      "guide": "math-lower-secondary-geometry-trapezoids-guide.md",
+      "checkpoint": "authoring/geometry-trapezoids-fold-line.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 3,
+        "objectiveItems": 7,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 108,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "foldLine": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Reconstructed equal margins and oblique legs at 8,001 placements. Tested both base definitions, reflected paths, a shifted crossbar and an impossible positive height.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Reconstructed the symmetry from perpendicular projections in 8,001 placements. Tracked the diagonal crossing and the direction along a leg.",
+        "Checked 4 cm end margins and the 117 degree upper corner. Rejected a short sloping strip and separated side length from horizontal projection."
+      ],
+      "practiceChecks": [
+        "Separate two end margins from the length between the feet.",
+        "Infer an upper angle from an opposite lower angle."
+      ],
+      "coverage": "Equal-leg trapezoids with unequal bases, corresponding projections and a converse.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Check which pair is parallel before comparing legs. Require distinct feet inside the longer base for the end-triangle proof."
     }
   ],
-  "activeReason": "Use two perpendiculars to establish congruence before folding the frame.",
+  "activeReason": "Use a shared base to compare opposite areas, translate vertices and test when diagonal products work.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20617,9 +20708,10 @@
     "unit:foundation-lower-secondary-geometry-quadrilaterals@1": "db574793f3595534a0b1a5af00809afcdc27188e14a19f9de064b8b3d2ef6d56",
     "unit:foundation-lower-secondary-parallelogram-properties@1": "7d3ecdf68a38afd2edc68f48adecc89a4658822eeb73f7538a609887ee5ec634",
     "unit:foundation-lower-secondary-parallelogram-special@1": "d48015101c215386bf58eb7d7698fdad771b9f45991c7b0621451089d5f3bf95",
-    "unit:foundation-lower-secondary-geometry-trapezoids@1": "f71c6d54b027d2fea899d19acd0791b820c1d29a401e31533c0347faca2426c0"
+    "unit:foundation-lower-secondary-geometry-trapezoids@1": "f71c6d54b027d2fea899d19acd0791b820c1d29a401e31533c0347faca2426c0",
+    "unit:foundation-lower-secondary-quadrilateral-area@1": "c44a6f2f87f1902ebce37d65d5d0fae94f10b19ce5e8889f4cab90d76ea6191a"
   },
-  "pendingAfter": "areas of quadrilaterals",
+  "pendingAfter": "similarity and correspondence",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20674,61 +20766,63 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
+    "unit": "unit:foundation-lower-secondary-quadrilateral-area@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-parallelogram-properties@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-trapezoids@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-parallelogram-properties@1",
-      "concept:foundation-lower-secondary-geometry-parallels@1"
+      "concept:foundation-lower-secondary-geometry-trapezoids@1",
+      "concept:foundation-primary-triangle-area@1",
+      "concept:foundation-primary-parallelogram-area@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-parallelogram-properties@1",
-      "concept:foundation-lower-secondary-geometry-parallels@1"
+      "concept:foundation-lower-secondary-geometry-trapezoids@1",
+      "concept:foundation-primary-triangle-area@1",
+      "concept:foundation-primary-parallelogram-area@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-trapezoids@1",
-    "concept": "concept:foundation-lower-secondary-geometry-trapezoids@1",
-    "course": "course:foundation-lower-secondary-geometry-trapezoids@1",
+    "objective": "learning-objective:foundation-lower-secondary-quadrilateral-area@1",
+    "concept": "concept:foundation-lower-secondary-quadrilateral-area@1",
+    "course": "course:foundation-lower-secondary-quadrilateral-area@1",
     "draftReceipts": [
-      "0e8af93435c4666e06d0069fc737c2873f9234aca74e21ce94e360a00a824bad"
+      "7ce4f0e5afd308ae73bfbf0cbd6500a520e2ba69af6e54b82adead473d0dda96"
     ],
-    "recordsAdded": 158,
+    "recordsAdded": 155,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 6
+        "standard": 5
       },
       "type": {
         "choice": 3,
         "multiple": 1,
-        "numeric": 3,
-        "proof": 3
+        "numeric": 4,
+        "proof": 2
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-trapezoids.json",
-    "lesson": "math-lower-secondary-geometry-trapezoids-lesson.json",
-    "guide": "math-lower-secondary-geometry-trapezoids-guide.md",
-    "checkpoint": "authoring/geometry-trapezoids-fold-line.txt",
+    "sourcePacket": "foundation-lower-secondary-quadrilateral-area.json",
+    "lesson": "math-lower-secondary-quadrilateral-area-lesson.json",
+    "guide": "math-lower-secondary-quadrilateral-area-guide.md",
+    "checkpoint": "authoring/quadrilateral-area-paired-heights.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 3,
-      "objectiveItems": 7,
+      "manualItems": 2,
+      "objectiveItems": 8,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 108,
+      "responseChecks": 111,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "foldLine": 8001,
+      "pairedHeights": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20737,7 +20831,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Reconstructed equal margins and oblique legs at 8,001 placements. Tested both base definitions, reflected paths, a shifted crossbar and an impossible positive height.",
+    "review": "Compared shoelace sums with two altitude products across 8,001 convex placements. Verified the sliding vertex, diagonal counterexample, projection outside the base, trapezoid differences, triangular replacement and unit conversion.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

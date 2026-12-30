@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2653,
+  "stagedNew": 2663,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3653,
-  "remainingDistinctQuestions": 496347,
-  "distinctTargetPercent": 0.7306,
+  "cumulativeOriginalCandidates": 3663,
+  "remainingDistinctQuestions": 496337,
+  "distinctTargetPercent": 0.7326,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2759,
-  "combinedAllThreeStructural": 2760,
+  "stagedAllThreeInternal": 2769,
+  "combinedAllThreeStructural": 2770,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2653,
+      "newWrittenAndInternallyChecked": 2663,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2767,
-      "combinedStructurallyComplete": 2765,
-      "combinedInternallyChecked": 2760
+      "combinedWritten": 2777,
+      "combinedStructurallyComplete": 2775,
+      "combinedInternallyChecked": 2770
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2653,
+      "newWrittenAndInternallyChecked": 2663,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2766,
-      "combinedStructurallyComplete": 2761,
-      "combinedInternallyChecked": 2760
+      "combinedWritten": 2776,
+      "combinedStructurallyComplete": 2771,
+      "combinedInternallyChecked": 2770
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2653,
+      "newWrittenAndInternallyChecked": 2663,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3647,
-      "combinedStructurallyComplete": 3647,
-      "combinedInternallyChecked": 2760
+      "combinedWritten": 3657,
+      "combinedStructurallyComplete": 3657,
+      "combinedInternallyChecked": 2770
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2568,
-      "cumulative": 2605
+      "stagedNew": 2578,
+      "cumulative": 2615
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1217,
-      "cumulative": 1364
+      "stagedNew": 1227,
+      "cumulative": 1374
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 801,
-      "cumulative": 1387
+      "stagedNew": 804,
+      "cumulative": 1390
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 397,
-      "cumulative": 490
+      "stagedNew": 398,
+      "cumulative": 491
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 664,
-      "cumulative": 808
+      "stagedNew": 668,
+      "cumulative": 812
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 787,
-      "cumulative": 927
+      "stagedNew": 789,
+      "cumulative": 929
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 79052800,
-    "activePayloadBytes": 68129374,
-    "newPayloadBytes": 66915231,
+    "bytes": 79314944,
+    "activePayloadBytes": 68366167,
+    "newPayloadBytes": 67152024,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4247,6 +4247,11 @@
         "bytes": 10033
       },
       {
+        "file": "foundation-lower-secondary-quadrilateral-area.json",
+        "sha256": "c44a6f2f87f1902ebce37d65d5d0fae94f10b19ce5e8889f4cab90d76ea6191a",
+        "bytes": 11318
+      },
+      {
         "file": "foundation-lower-secondary-radical-context.json",
         "sha256": "271cffe6ebcf723b4a60d4f9ad2f2683e1833bf5bcb165500639cef53fe07619",
         "bytes": 10124
@@ -6887,6 +6892,16 @@
         "bytes": 3454
       },
       {
+        "file": "math-lower-secondary-quadrilateral-area-guide.md",
+        "sha256": "d4ed9c3a8c1c35ce304677ae17c8c43a96b30e542597032201663121ea524cd8",
+        "bytes": 1952
+      },
+      {
+        "file": "math-lower-secondary-quadrilateral-area-lesson.json",
+        "sha256": "be8e74eba0782930c710712e94eab5fe6a374887f5551d1cd345be2ef05f7c3a",
+        "bytes": 3736
+      },
+      {
         "file": "math-lower-secondary-radical-context-guide.md",
         "sha256": "c6af6a9c2d950b462dc3d1c28e05d7ca3c23ca2c8154a7abb68f466c5b1043bb",
         "bytes": 3837
@@ -9327,6 +9342,26 @@
         "bytes": 7082
       },
       {
+        "file": "quadrilateral-area-logic.txt",
+        "sha256": "265208c0b79d2cfb78870cde246529d45776578c87806638c39f84c2dd6fae42",
+        "bytes": 8974
+      },
+      {
+        "file": "quadrilateral-area-models.txt",
+        "sha256": "4696d585224c0d37e6b9c70bff3154a09267ae7a91801461873b95199d7923e5",
+        "bytes": 5294
+      },
+      {
+        "file": "quadrilateral-area-paired-heights.txt",
+        "sha256": "920b1d925353831bf4984c28f2db365449e7fb11f4fe0366437540b2b3ace0d9",
+        "bytes": 19219
+      },
+      {
+        "file": "quadrilateral-area-uses.txt",
+        "sha256": "8b20c5e313e592a0d49ca41be270742dc5cb278321e5dfe8567f3c8a9d8713de",
+        "bytes": 4953
+      },
+      {
         "file": "quadrilaterals-logic.txt",
         "sha256": "91c60884cf4134ec116bb0e335303cbd05526d7bee26144e085e2c6824d09442",
         "bytes": 9958
@@ -10873,30 +10908,31 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2759,
-      "questionAndGradingProjection": 2751,
+      "boundedRegistryAndPublicationRejection": 2769,
+      "questionAndGradingProjection": 2761,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 87676.64570000001,
-      "verifiedRssBytes": 950697984
+      "verifiedMs": 85516.2853,
+      "verifiedRssBytes": 897073152
     },
-    "checkpoint": "authoring/geometry-trapezoids-fold-line.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/quadrilateral-area-paired-heights.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-geometry-trapezoids@1",
+        "unit": "unit:foundation-lower-secondary-quadrilateral-area@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-parallelogram-properties@1",
-          "concept:foundation-lower-secondary-geometry-parallels@1"
+          "concept:foundation-lower-secondary-geometry-trapezoids@1",
+          "concept:foundation-primary-triangle-area@1",
+          "concept:foundation-primary-parallelogram-area@1"
         ],
-        "disciplineCount": 2605,
-        "levelCount": 1364,
+        "disciplineCount": 2615,
+        "levelCount": 1374,
         "unitCount": 10
       }
     ],
@@ -10907,7 +10943,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-geometry-trapezoids-lesson.json check. Use math-lower-secondary-geometry-trapezoids-guide.md. Last geometry-trapezoids-fold-line. Next quadrilateral area comparisons.",
+    "resume": "math-lower-secondary-quadrilateral-area-lesson.json check. Use math-lower-secondary-quadrilateral-area-guide.md. Last quadrilateral-area-paired-heights. Next similarity and correspondence.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10957,11 +10993,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2625,
+    "privateSamples": 2635,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 23625,
-    "privateFeedbackLanguageRenderChecks": 23625,
-    "privateGradingResponseChecks": 33543,
+    "privateQuestionLanguageRenderChecks": 23715,
+    "privateFeedbackLanguageRenderChecks": 23715,
+    "privateGradingResponseChecks": 33654,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -11035,26 +11071,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T16:11:00.309Z",
+  "checkedAt": "2026-12-30T16:16:03.962Z",
   "gitCheckpoint": {
-    "commit": "9064d5a282213072b69377b6174984cc43099b81",
-    "stagedNew": 2643,
+    "commit": "5e0d499b8a86188dc0a7a87eb830154315e9e4b5",
+    "stagedNew": 2653,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2564,
+    "newOriginals": 2574,
     "existingCompletions": 20,
-    "distinctQuestions": 2584,
-    "lessonTranslations": 2884,
+    "distinctQuestions": 2594,
+    "lessonTranslations": 2896,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 373,
-    "distinctTranslatedRecordIds": 25062,
+    "acceptedReceipts": 374,
+    "distinctTranslatedRecordIds": 25158,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2760
+  "combinedAllThreeInternal": 2770
 }

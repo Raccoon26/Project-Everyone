@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-geometry-similarity@1",
+  "activeUnit": "unit:foundation-lower-secondary-triangle-similarity@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Match vertices of similar figures and state a directed scale factor.",
+  "nextObjective": "Justify triangle similarity using angle and side criteria after scaling a shared pair.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -20553,9 +20553,102 @@
         "recovery"
       ],
       "scopeNote": "Measure to the supporting line, including feet outside the base."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-geometry-similarity@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-congruence-proof@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1",
+        "concept:foundation-primary-proportion@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-lower-secondary-geometry-parallels@1",
+        "concept:foundation-primary-proportion@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-geometry-similarity@1",
+      "concept": "concept:foundation-lower-secondary-geometry-similarity@1",
+      "course": "course:foundation-lower-secondary-geometry-similarity@1",
+      "draftReceipts": [
+        "0353c4c06049648e7931f3e02c075c8231df8d45146695b096990256cf1999bb"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 3,
+          "introductory": 1,
+          "standard": 6
+        },
+        "type": {
+          "choice": 3,
+          "multiple": 1,
+          "numeric": 4,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-geometry-similarity.json",
+      "lesson": "math-lower-secondary-geometry-similarity-lesson.json",
+      "guide": "math-lower-secondary-geometry-similarity-guide.md",
+      "checkpoint": "authoring/geometry-similarity-matching-order.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 111,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "matchingOrder": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Verified 8,001 scale and half-turn cases; checked the reflected 3 by 4 to 6 by 8 triangle, rounding uncertainty, competing print bounds and inverse transformations.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "Compared 8,001 half-turns and uniform scalings, checked the order under reflection, reverse copying, rounding limits and paper boundaries.",
+        "Verified the 12 cm reduced side; read labels from the table rather than slopes on the character grid."
+      ],
+      "practiceChecks": [
+        "Shrink using a noninteger scale factor.",
+        "Trace a corresponding corner across a reflection."
+      ],
+      "coverage": "Correspondence under reflection, inverse and composed scale factors, ambiguity in vertex labelling.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Preserve order within all ratios. Separate exact data from rounded evidence."
     }
   ],
-  "activeReason": "Separate angles from side ratios before studying triangle-specific criteria.",
+  "activeReason": "Use the included angle, distinguish two viable ray intersections, and infer a scale factor from a crossing.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20803,9 +20896,10 @@
     "unit:foundation-lower-secondary-parallelogram-special@1": "d48015101c215386bf58eb7d7698fdad771b9f45991c7b0621451089d5f3bf95",
     "unit:foundation-lower-secondary-geometry-trapezoids@1": "f71c6d54b027d2fea899d19acd0791b820c1d29a401e31533c0347faca2426c0",
     "unit:foundation-lower-secondary-quadrilateral-area@1": "c44a6f2f87f1902ebce37d65d5d0fae94f10b19ce5e8889f4cab90d76ea6191a",
-    "unit:foundation-lower-secondary-geometry-similarity@1": "740cf835d5fbe4a54616c72a7822cbe4cfac8401e266787a0740e392900e656d"
+    "unit:foundation-lower-secondary-geometry-similarity@1": "740cf835d5fbe4a54616c72a7822cbe4cfac8401e266787a0740e392900e656d",
+    "unit:foundation-lower-secondary-triangle-similarity@1": "5b7074ce5e5a12ce5d634d1fee8a57a5351f72488caeb7f5c6ac3a36f85aa3c0"
   },
-  "pendingAfter": "triangle similarity criteria",
+  "pendingAfter": "parallel lines in triangles",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20860,63 +20954,63 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-geometry-similarity@1",
+    "unit": "unit:foundation-lower-secondary-triangle-similarity@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-congruence-proof@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-similarity@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-congruence-proof@1",
-      "concept:foundation-lower-secondary-geometry-parallels@1",
-      "concept:foundation-primary-proportion@1"
+      "concept:foundation-lower-secondary-geometry-similarity@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
+      "concept:foundation-lower-secondary-congruence-conditions@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-congruence-proof@1",
-      "concept:foundation-lower-secondary-geometry-parallels@1",
-      "concept:foundation-primary-proportion@1"
+      "concept:foundation-lower-secondary-geometry-similarity@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
+      "concept:foundation-lower-secondary-congruence-conditions@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-geometry-similarity@1",
-    "concept": "concept:foundation-lower-secondary-geometry-similarity@1",
-    "course": "course:foundation-lower-secondary-geometry-similarity@1",
+    "objective": "learning-objective:foundation-lower-secondary-triangle-similarity@1",
+    "concept": "concept:foundation-lower-secondary-triangle-similarity@1",
+    "course": "course:foundation-lower-secondary-triangle-similarity@1",
     "draftReceipts": [
-      "0353c4c06049648e7931f3e02c075c8231df8d45146695b096990256cf1999bb"
+      "460b35606c3804d71f790ea9ebb782fbe9037d98a3cd12c42e7dd7a818789727"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
     "distribution": {
       "difficulty": {
-        "advanced": 3,
+        "advanced": 4,
         "introductory": 1,
-        "standard": 6
+        "standard": 5
       },
       "type": {
         "choice": 3,
         "multiple": 1,
-        "numeric": 4,
-        "proof": 2
+        "numeric": 3,
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-geometry-similarity.json",
-    "lesson": "math-lower-secondary-geometry-similarity-lesson.json",
-    "guide": "math-lower-secondary-geometry-similarity-guide.md",
-    "checkpoint": "authoring/geometry-similarity-matching-order.txt",
+    "sourcePacket": "foundation-lower-secondary-triangle-similarity.json",
+    "lesson": "math-lower-secondary-triangle-similarity-lesson.json",
+    "guide": "math-lower-secondary-triangle-similarity-guide.md",
+    "checkpoint": "authoring/triangle-similarity-test-marks.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 111,
+      "responseChecks": 108,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "matchingOrder": 8001,
+      "triangleTests": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20925,7 +21019,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Verified 8,001 scale and half-turn cases; checked the reflected 3 by 4 to 6 by 8 triangle, rounding uncertainty, competing print bounds and inverse transformations.",
+    "review": "Reconstructed 8,001 right triangle altitude splits and perpendicular-bisector counterexamples. Checked ordered angle sums, the strict triangle inequalities in all four frames, the unit conversion and a perimeter impossibility.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

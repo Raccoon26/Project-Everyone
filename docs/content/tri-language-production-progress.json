@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2673,
+  "stagedNew": 2683,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3673,
-  "remainingDistinctQuestions": 496327,
-  "distinctTargetPercent": 0.7346,
+  "cumulativeOriginalCandidates": 3683,
+  "remainingDistinctQuestions": 496317,
+  "distinctTargetPercent": 0.7366,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2779,
-  "combinedAllThreeStructural": 2780,
+  "stagedAllThreeInternal": 2789,
+  "combinedAllThreeStructural": 2790,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2673,
+      "newWrittenAndInternallyChecked": 2683,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2787,
-      "combinedStructurallyComplete": 2785,
-      "combinedInternallyChecked": 2780
+      "combinedWritten": 2797,
+      "combinedStructurallyComplete": 2795,
+      "combinedInternallyChecked": 2790
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2673,
+      "newWrittenAndInternallyChecked": 2683,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2786,
-      "combinedStructurallyComplete": 2781,
-      "combinedInternallyChecked": 2780
+      "combinedWritten": 2796,
+      "combinedStructurallyComplete": 2791,
+      "combinedInternallyChecked": 2790
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2673,
+      "newWrittenAndInternallyChecked": 2683,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3667,
-      "combinedStructurallyComplete": 3667,
-      "combinedInternallyChecked": 2780
+      "combinedWritten": 3677,
+      "combinedStructurallyComplete": 3677,
+      "combinedInternallyChecked": 2790
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2588,
-      "cumulative": 2625
+      "stagedNew": 2598,
+      "cumulative": 2635
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1237,
-      "cumulative": 1384
+      "stagedNew": 1247,
+      "cumulative": 1394
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 807,
-      "cumulative": 1393
+      "stagedNew": 810,
+      "cumulative": 1396
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 399,
-      "cumulative": 492
+      "stagedNew": 400,
+      "cumulative": 493
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 672,
-      "cumulative": 816
+      "stagedNew": 675,
+      "cumulative": 819
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 791,
-      "cumulative": 931
+      "stagedNew": 794,
+      "cumulative": 934
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 79577088,
-    "activePayloadBytes": 68601701,
-    "newPayloadBytes": 67387558,
+    "bytes": 79847424,
+    "activePayloadBytes": 68846744,
+    "newPayloadBytes": 67632601,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4442,6 +4442,11 @@
         "bytes": 13291
       },
       {
+        "file": "foundation-lower-secondary-triangle-similarity.json",
+        "sha256": "5b7074ce5e5a12ce5d634d1fee8a57a5351f72488caeb7f5c6ac3a36f85aa3c0",
+        "bytes": 11209
+      },
+      {
         "file": "foundation-order-ten.json",
         "sha256": "3034931a0ddeee0c6878c1fb0c93932794c7e43867c0487b48ed91ff27f8faa7",
         "bytes": 9787
@@ -7305,6 +7310,16 @@
         "file": "math-lower-secondary-triangle-incenter-lesson.json",
         "sha256": "925550e773f97c080e7a4fdcb3fa9aabf8d9f084dd0c447fe7c897a7ebf4ac80",
         "bytes": 4153
+      },
+      {
+        "file": "math-lower-secondary-triangle-similarity-guide.md",
+        "sha256": "5194fee38315c4ee16b2f96b24acb4b3ac2b163a32169cb2951d43e6464618fb",
+        "bytes": 1423
+      },
+      {
+        "file": "math-lower-secondary-triangle-similarity-lesson.json",
+        "sha256": "af6d2f855fa7ac60715513a933f602ccc3d03f2102f7fd8018d18b14df9d36b4",
+        "bytes": 3641
       },
       {
         "file": "math-order-ten-guide-r2.md",
@@ -10872,6 +10887,26 @@
         "bytes": 8904
       },
       {
+        "file": "triangle-similarity-logic.txt",
+        "sha256": "664c9a2bedc3b04200721ef42ea7712f428edb5d2728c12c3a2862b7ebc8b3a6",
+        "bytes": 7145
+      },
+      {
+        "file": "triangle-similarity-models.txt",
+        "sha256": "ac54bd25c16a40c32005e030898699953ae7f8325c3b29f1f725e59d0b98bf64",
+        "bytes": 4786
+      },
+      {
+        "file": "triangle-similarity-test-marks.txt",
+        "sha256": "e5ecbbe3980b3958bed9fb6f78966a90b767e84daf1d625b6bbb6e85c9021794",
+        "bytes": 19324
+      },
+      {
+        "file": "triangle-similarity-uses.txt",
+        "sha256": "fe59514ccba62b911a3341e562cb09e05f43eb82bd97156d762e88048837032c",
+        "bytes": 5090
+      },
+      {
         "file": "two-way-cells.txt",
         "sha256": "ae0bf7299fce3390d36f03aefbb682dcd65a5cc16a4d0e0d0f4719876c3d2528",
         "bytes": 20775
@@ -10943,31 +10978,31 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2779,
-      "questionAndGradingProjection": 2771,
+      "boundedRegistryAndPublicationRejection": 2789,
+      "questionAndGradingProjection": 2781,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 87816.564,
-      "verifiedRssBytes": 594022400
+      "verifiedMs": 89417.0429,
+      "verifiedRssBytes": 430358528
     },
-    "checkpoint": "authoring/geometry-similarity-matching-order.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/triangle-similarity-test-marks.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-geometry-similarity@1",
+        "unit": "unit:foundation-lower-secondary-triangle-similarity@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-congruence-proof@1",
-          "concept:foundation-lower-secondary-geometry-parallels@1",
-          "concept:foundation-primary-proportion@1"
+          "concept:foundation-lower-secondary-geometry-similarity@1",
+          "concept:foundation-lower-secondary-geometry-triangle@1",
+          "concept:foundation-lower-secondary-congruence-conditions@1"
         ],
-        "disciplineCount": 2625,
-        "levelCount": 1384,
+        "disciplineCount": 2635,
+        "levelCount": 1394,
         "unitCount": 10
       }
     ],
@@ -10978,7 +11013,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-geometry-similarity-lesson.json check. Use math-lower-secondary-geometry-similarity-guide.md. Last geometry-similarity-matching-order. Next triangle similarity criteria.",
+    "resume": "math-lower-secondary-triangle-similarity-lesson.json check. Use math-lower-secondary-triangle-similarity-guide.md. Last triangle-similarity-test-marks. Next parallel cuts in triangles.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -11007,13 +11042,13 @@
     "intermediateProjectFiles": 288313,
     "intermediateFreeBytes": 2472391237632,
     "lastMeasured": {
-      "files": 325566,
-      "bytes": 17584020486,
+      "files": 326140,
+      "bytes": 17596963961,
       "linksSkipped": 3215,
-      "eFree": 2459332485120
+      "eFree": 2459317628928
     },
     "emptyFailedRenderDirectoryRetained": "Automatic deletion policy rejected removal; no bypass or deletion of user files",
-    "note": "Recursive project measurement during parallelogram-properties. Linked folders skipped to avoid duplicates. No system-wide monitor."
+    "note": "Recursive project measurement during triangle-similarity. Linked folders skipped to avoid duplicates. No system-wide monitor."
   },
   "editorialPreservation": {
     "records": 6874,
@@ -11028,11 +11063,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2645,
+    "privateSamples": 2655,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 23805,
-    "privateFeedbackLanguageRenderChecks": 23805,
-    "privateGradingResponseChecks": 33765,
+    "privateQuestionLanguageRenderChecks": 23895,
+    "privateFeedbackLanguageRenderChecks": 23895,
+    "privateGradingResponseChecks": 33873,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -11106,26 +11141,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T16:21:26.311Z",
+  "checkedAt": "2026-12-30T16:27:03.088Z",
   "gitCheckpoint": {
-    "commit": "b6989c2172ce37261000364943814927b65942b8",
-    "stagedNew": 2663,
+    "commit": "d6752ae5a71cad0271eab3f8dc525a0776d114b9",
+    "stagedNew": 2673,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2584,
+    "newOriginals": 2594,
     "existingCompletions": 20,
-    "distinctQuestions": 2604,
-    "lessonTranslations": 2908,
+    "distinctQuestions": 2614,
+    "lessonTranslations": 2920,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 375,
-    "distinctTranslatedRecordIds": 25254,
+    "acceptedReceipts": 376,
+    "distinctTranslatedRecordIds": 25352,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2780
+  "combinedAllThreeInternal": 2790
 }

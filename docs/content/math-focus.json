@@ -3,9 +3,9 @@
   "state": "IN_PROGRESS",
   "release": "RELEASE_BLOCKED",
   "discipline": "discipline:01",
-  "activeUnit": "unit:foundation-lower-secondary-triangle-incenter@1",
+  "activeUnit": "unit:foundation-lower-secondary-triangle-centroid@1",
   "activePhase": "lower-secondary",
-  "nextObjective": "Identify the incenter from perpendicular distances and use area to justify the largest inscribed disk.",
+  "nextObjective": "Explain the centroid through equal areas and apply the division ratio from either end of a median.",
   "scope": "international",
   "curriculumYearEquivalent": false,
   "stages": [
@@ -19898,9 +19898,108 @@
         "recovery"
       ],
       "scopeNote": "Recover the center by two perpendicular bisectors, justify the third and compare a moving vertex with a missing vertex."
+    },
+    {
+      "unit": "unit:foundation-lower-secondary-triangle-incenter@1",
+      "state": "UNIT_COMPLETE",
+      "level": 3,
+      "discipline": "discipline:01",
+      "scope": "international",
+      "prerequisite": "concept:foundation-lower-secondary-geometry-loci@1",
+      "prerequisites": [
+        "concept:foundation-lower-secondary-geometry-loci@1",
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-lower-secondary-geometry-angles@1",
+        "concept:foundation-primary-triangle-area@1",
+        "concept:foundation-lower-secondary-square-roots@1",
+        "concept:foundation-lower-secondary-triangle-circumcenter@1"
+      ],
+      "coursePrerequisites": [
+        "concept:foundation-lower-secondary-geometry-loci@1",
+        "concept:foundation-lower-secondary-congruence-proof@1",
+        "concept:foundation-lower-secondary-geometry-angles@1",
+        "concept:foundation-primary-triangle-area@1",
+        "concept:foundation-lower-secondary-square-roots@1",
+        "concept:foundation-lower-secondary-triangle-circumcenter@1"
+      ],
+      "objective": "learning-objective:foundation-lower-secondary-triangle-incenter@1",
+      "concept": "concept:foundation-lower-secondary-triangle-incenter@1",
+      "course": "course:foundation-lower-secondary-triangle-incenter@1",
+      "draftReceipts": [
+        "7c47b2410ce851f16d3309b0b54ba09453e0d5d298583bb31481b592bb9519f2"
+      ],
+      "recordsAdded": 155,
+      "newDrafts": 10,
+      "existingCompletions": 0,
+      "locales": ["ko", "ja", "en"],
+      "distribution": {
+        "difficulty": {
+          "advanced": 4,
+          "introductory": 1,
+          "standard": 5
+        },
+        "type": {
+          "choice": 2,
+          "multiple": 2,
+          "numeric": 4,
+          "proof": 2
+        }
+      },
+      "lessonKoreanOriginals": 7,
+      "lessonTranslations": 12,
+      "workedExamples": 1,
+      "supplementaryWorkedExamples": 2,
+      "sourcePacket": "foundation-lower-secondary-triangle-incenter.json",
+      "lesson": "math-lower-secondary-triangle-incenter-lesson.json",
+      "guide": "math-lower-secondary-triangle-incenter-guide.md",
+      "checkpoint": "authoring/triangle-incenter-clearance-v3.txt",
+      "evidence": {
+        "independentRecount": 10,
+        "manualItems": 2,
+        "objectiveItems": 8,
+        "engines": ["Chromium", "Firefox", "WebKit"],
+        "distinctRendered": 10,
+        "localeViews": 90,
+        "responseChecks": 144,
+        "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
+        "incenterChecks": 8001,
+        "automatedProofCredit": false,
+        "unitCatalogAdmitted": false,
+        "rightsCleared": false,
+        "independentSubjectReview": false,
+        "independentLanguageReview": false,
+        "publicRecords": 0,
+        "recheckAdded": 0
+      },
+      "review": "Archived two uncounted draft snapshots plus validation receipts with hashes in corrections. Corrected a stale perimeter key to 42 cm and an impossible board to perimeter 48 cm, area 96 square cm, realized by sides 12, 16 and 20. Verified 27 extra localized scores, exact weighted sums and 8,001 placements. No repeated count for corrections.",
+      "pending": "Independent reviews of language, subject and rights and publication decision pending.",
+      "verificationNotes": [
+        "An independent perimeter calculation caught an obsolete key. The 42 cm solution was checked against three grading engines and two retained snapshots. Only the final packet counted.",
+        "Rejected a triangle exceeding the fixed-perimeter area bound and verified the corrected 12, 16, 20 sides, 27 localized response tests and 8,001 sets of placements."
+      ],
+      "practiceChecks": [
+        "Contrast the center-to-contact distance with the distance to a vertex.",
+        "Show that a point equidistant from two supporting lines is on the internal bisector when it is inside the angle."
+      ],
+      "coverage": "Internal angle bisectors, distances to lines, area and maximum clearance.",
+      "completed": [
+        "exactSource",
+        "prerequisites",
+        "objectives",
+        "conceptAndConditions",
+        "examplesAndSteps",
+        "difficultyAndTransfer",
+        "assessmentAndMisconceptions",
+        "answerRecalculation",
+        "threeLanguageReview",
+        "deduplication",
+        "gradingAndRendering",
+        "recovery"
+      ],
+      "scopeNote": "Distinguish the foot from a vertex, check realizability and compare three positive heights with the inradius."
     }
   ],
-  "activeReason": "Require interior membership. Use different bases with a common height and prove that equality in the area bound forces the unique center.",
+  "activeReason": "Track one median while a vertex moves. Derive the ratio, compare areas and identify which facts are insufficient to locate a vertex.",
   "gaps": [
     "Both foundation figures have exact labels and descriptions. Check interaction of language selection and lesson media before finalizing the reader gate.",
     "Central math registry has four authored units. Keep supplementary private lessons distinct from admitted production records."
@@ -20141,9 +20240,10 @@
     "unit:foundation-lower-secondary-geometry-isosceles@1": "d0f456cb366d80d4a60f8614d5b8ab860e607de5bb1de6c6a47735fb8840b85c",
     "unit:foundation-lower-secondary-geometry-loci@1": "e5e448d35b0c8d0daee2de850d11bf653f9dffa89b5d0113400f82092ff58ecf",
     "unit:foundation-lower-secondary-triangle-circumcenter@1": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e",
-    "unit:foundation-lower-secondary-triangle-incenter@1": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0"
+    "unit:foundation-lower-secondary-triangle-incenter@1": "19ebd1dafb97e9f19b6c08f306ee3ef3a37d27b8ec7c7580ff2d1482bb8733c0",
+    "unit:foundation-lower-secondary-triangle-centroid@1": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3"
   },
-  "pendingAfter": "medians and the centroid of a triangle",
+  "pendingAfter": "quadrilateral classification and diagonal tests",
   "readingRevisions": [
     {
       "state": "PRIVATE_CORRECTIONS_REGISTERED",
@@ -20198,35 +20298,31 @@
     }
   ],
   "activeDraft": {
-    "unit": "unit:foundation-lower-secondary-triangle-incenter@1",
+    "unit": "unit:foundation-lower-secondary-triangle-centroid@1",
     "state": "IN_PROGRESS",
     "level": 3,
     "discipline": "discipline:01",
     "scope": "international",
-    "prerequisite": "concept:foundation-lower-secondary-geometry-loci@1",
+    "prerequisite": "concept:foundation-lower-secondary-geometry-triangle@1",
     "prerequisites": [
-      "concept:foundation-lower-secondary-geometry-loci@1",
-      "concept:foundation-lower-secondary-congruence-proof@1",
-      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
+      "concept:foundation-lower-secondary-coordinate-plane@1",
       "concept:foundation-primary-triangle-area@1",
-      "concept:foundation-lower-secondary-square-roots@1",
-      "concept:foundation-lower-secondary-triangle-circumcenter@1"
+      "concept:foundation-lower-secondary-geometry-loci@1"
     ],
     "coursePrerequisites": [
-      "concept:foundation-lower-secondary-geometry-loci@1",
-      "concept:foundation-lower-secondary-congruence-proof@1",
-      "concept:foundation-lower-secondary-geometry-angles@1",
+      "concept:foundation-lower-secondary-geometry-triangle@1",
+      "concept:foundation-lower-secondary-coordinate-plane@1",
       "concept:foundation-primary-triangle-area@1",
-      "concept:foundation-lower-secondary-square-roots@1",
-      "concept:foundation-lower-secondary-triangle-circumcenter@1"
+      "concept:foundation-lower-secondary-geometry-loci@1"
     ],
-    "objective": "learning-objective:foundation-lower-secondary-triangle-incenter@1",
-    "concept": "concept:foundation-lower-secondary-triangle-incenter@1",
-    "course": "course:foundation-lower-secondary-triangle-incenter@1",
+    "objective": "learning-objective:foundation-lower-secondary-triangle-centroid@1",
+    "concept": "concept:foundation-lower-secondary-triangle-centroid@1",
+    "course": "course:foundation-lower-secondary-triangle-centroid@1",
     "draftReceipts": [
-      "7c47b2410ce851f16d3309b0b54ba09453e0d5d298583bb31481b592bb9519f2"
+      "f602f012e13654715de62e23e3fb6c13769b510b114b5e691478a41190e38c6e"
     ],
-    "recordsAdded": 155,
+    "recordsAdded": 158,
     "newDrafts": 10,
     "existingCompletions": 0,
     "locales": ["ko", "ja", "en"],
@@ -20238,29 +20334,29 @@
       },
       "type": {
         "choice": 2,
-        "multiple": 2,
+        "multiple": 1,
         "numeric": 4,
-        "proof": 2
+        "proof": 3
       }
     },
     "lessonKoreanOriginals": 7,
     "lessonTranslations": 12,
     "workedExamples": 1,
     "supplementaryWorkedExamples": 2,
-    "sourcePacket": "foundation-lower-secondary-triangle-incenter.json",
-    "lesson": "math-lower-secondary-triangle-incenter-lesson.json",
-    "guide": "math-lower-secondary-triangle-incenter-guide.md",
-    "checkpoint": "authoring/triangle-incenter-clearance-v3.txt",
+    "sourcePacket": "foundation-lower-secondary-triangle-centroid.json",
+    "lesson": "math-lower-secondary-triangle-centroid-lesson.json",
+    "guide": "math-lower-secondary-triangle-centroid-guide.md",
+    "checkpoint": "authoring/triangle-centroid-balance.txt",
     "evidence": {
       "independentRecount": 10,
-      "manualItems": 2,
-      "objectiveItems": 8,
+      "manualItems": 3,
+      "objectiveItems": 7,
       "engines": ["Chromium", "Firefox", "WebKit"],
       "distinctRendered": 10,
       "localeViews": 90,
-      "responseChecks": 144,
+      "responseChecks": 102,
       "gradeCoverage": "Checked localized responses, distractors and manual policies for supported formats",
-      "incenterChecks": 8001,
+      "centroidChecks": 8001,
       "automatedProofCredit": false,
       "unitCatalogAdmitted": false,
       "rightsCleared": false,
@@ -20269,7 +20365,7 @@
       "publicRecords": 0,
       "recheckAdded": 0
     },
-    "review": "Archived two uncounted draft snapshots plus validation receipts with hashes in corrections. Corrected a stale perimeter key to 42 cm and an impossible board to perimeter 48 cm, area 96 square cm, realized by sides 12, 16 and 20. Verified 27 extra localized scores, exact weighted sums and 8,001 placements. No repeated count for corrections.",
+    "review": "Rebuilt the six sector areas, intersection, rotation counterexample and iterative centroid by determinants in 8,001 asymmetric placements. Included the reverse correspondence of a lost median and the 3:1 diagram area ratio. Checked offline guides for circumcenter and incenter in 24 layout trials, with no document overflow or external requests.",
     "pending": "External subject, language, rights and publication decisions."
   }
 }

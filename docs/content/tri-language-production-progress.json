@@ -11,47 +11,47 @@
   },
   "registeredExisting": 1000,
   "registeredNew": 0,
-  "stagedNew": 2603,
+  "stagedNew": 2613,
   "stagedExistingCompleted": 106,
-  "cumulativeOriginalCandidates": 3603,
-  "remainingDistinctQuestions": 496397,
-  "distinctTargetPercent": 0.7206,
+  "cumulativeOriginalCandidates": 3613,
+  "remainingDistinctQuestions": 496387,
+  "distinctTargetPercent": 0.7226,
   "baselineAllThreeStructural": 1,
-  "stagedAllThreeInternal": 2709,
-  "combinedAllThreeStructural": 2710,
+  "stagedAllThreeInternal": 2719,
+  "combinedAllThreeStructural": 2720,
   "language": [
     {
       "locale": "en",
       "baselineWritten": 11,
       "baselineStructurallyComplete": 9,
-      "newWrittenAndInternallyChecked": 2603,
+      "newWrittenAndInternallyChecked": 2613,
       "existingNewLanguageWritten": 103,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2717,
-      "combinedStructurallyComplete": 2715,
-      "combinedInternallyChecked": 2710
+      "combinedWritten": 2727,
+      "combinedStructurallyComplete": 2725,
+      "combinedInternallyChecked": 2720
     },
     {
       "locale": "ja",
       "baselineWritten": 23,
       "baselineStructurallyComplete": 3,
-      "newWrittenAndInternallyChecked": 2603,
+      "newWrittenAndInternallyChecked": 2613,
       "existingNewLanguageWritten": 90,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 2716,
-      "combinedStructurallyComplete": 2711,
-      "combinedInternallyChecked": 2710
+      "combinedWritten": 2726,
+      "combinedStructurallyComplete": 2721,
+      "combinedInternallyChecked": 2720
     },
     {
       "locale": "ko",
       "baselineWritten": 990,
       "baselineStructurallyComplete": 990,
-      "newWrittenAndInternallyChecked": 2603,
+      "newWrittenAndInternallyChecked": 2613,
       "existingNewLanguageWritten": 4,
       "existingCompletedThreeLanguageBundles": 106,
-      "combinedWritten": 3597,
-      "combinedStructurallyComplete": 3597,
-      "combinedInternallyChecked": 2710
+      "combinedWritten": 3607,
+      "combinedStructurallyComplete": 3607,
+      "combinedInternallyChecked": 2720
     }
   ],
   "independentReviews": 0,
@@ -60,8 +60,8 @@
   "byDiscipline": {
     "discipline:01": {
       "registered": 37,
-      "stagedNew": 2518,
-      "cumulative": 2555
+      "stagedNew": 2528,
+      "cumulative": 2565
     },
     "discipline:02": {
       "registered": 61,
@@ -187,8 +187,8 @@
     },
     "3": {
       "registered": 147,
-      "stagedNew": 1167,
-      "cumulative": 1314
+      "stagedNew": 1177,
+      "cumulative": 1324
     },
     "4": {
       "registered": 198,
@@ -229,18 +229,18 @@
     },
     "choice": {
       "registered": 586,
-      "stagedNew": 789,
-      "cumulative": 1375
+      "stagedNew": 791,
+      "cumulative": 1377
     },
     "multiple": {
       "registered": 93,
-      "stagedNew": 390,
-      "cumulative": 483
+      "stagedNew": 391,
+      "cumulative": 484
     },
     "numeric": {
       "registered": 144,
-      "stagedNew": 649,
-      "cumulative": 793
+      "stagedNew": 653,
+      "cumulative": 797
     },
     "order": {
       "registered": 37,
@@ -249,8 +249,8 @@
     },
     "proof": {
       "registered": 140,
-      "stagedNew": 771,
-      "cumulative": 911
+      "stagedNew": 774,
+      "cumulative": 914
     },
     "symbolic": {
       "registered": 0,
@@ -322,9 +322,9 @@
   ],
   "stage": {
     "path": ".content-store/tri-language/questions.sqlite",
-    "bytes": 77672448,
-    "activePayloadBytes": 66883832,
-    "newPayloadBytes": 65669689,
+    "bytes": 77946880,
+    "activePayloadBytes": 67134195,
+    "newPayloadBytes": 65920052,
     "privateAuthoring": [
       {
         "file": "001.txt",
@@ -4397,6 +4397,11 @@
         "bytes": 10540
       },
       {
+        "file": "foundation-lower-secondary-triangle-centroid.json",
+        "sha256": "ad4d433b5dd8b7d5c7a170007386308481cf236962c389060de7337754c1f7a3",
+        "bytes": 12116
+      },
+      {
         "file": "foundation-lower-secondary-triangle-circumcenter.json",
         "sha256": "455d51e703b845704348b6c6862222011e7ee547f963eb85188379d0f00dd24e",
         "bytes": 12722
@@ -7120,6 +7125,16 @@
         "file": "math-lower-secondary-systems-synthesis-lesson.json",
         "sha256": "b00fb7b0432bf702c79beadfa22d9204b37d197c88495fe7b4a66f02d8772214",
         "bytes": 4124
+      },
+      {
+        "file": "math-lower-secondary-triangle-centroid-guide.md",
+        "sha256": "efae6b67ce9f9891f961377d5a24c61eafc2ce0d6da54b0d3ca84e1dda4efb87",
+        "bytes": 3591
+      },
+      {
+        "file": "math-lower-secondary-triangle-centroid-lesson.json",
+        "sha256": "fe71508b780831d39fbe80b8fba4555a2a85606c8d614052d2be230b305f9b07",
+        "bytes": 4079
       },
       {
         "file": "math-lower-secondary-triangle-circumcenter-guide.md",
@@ -10552,6 +10567,26 @@
         "bytes": 9048
       },
       {
+        "file": "triangle-centroid-balance.txt",
+        "sha256": "72096c75ef90f2c940e64f524e4f2785c71ed620f8d039b4f5dd621b7cc7d9ee",
+        "bytes": 23877
+      },
+      {
+        "file": "triangle-centroid-logic.txt",
+        "sha256": "d9f6b2763762f98251aae5dad0ccc23fa5c1a95cda37e25625b9682e1d302667",
+        "bytes": 10614
+      },
+      {
+        "file": "triangle-centroid-models.txt",
+        "sha256": "3d2f138459f379359b3127332a7ffd85c6ba42da6b603773713a171e428497f5",
+        "bytes": 6504
+      },
+      {
+        "file": "triangle-centroid-uses.txt",
+        "sha256": "95c9f80d268d3e83f7038aad4844500e3df37bc33b61b3c7fbf320568c3a423b",
+        "bytes": 6761
+      },
+      {
         "file": "triangle-circumcenter-logic.txt",
         "sha256": "8c205a932cdf15e8e8e807c11be6dca47752998185ea73050288a7d22d8c08f4",
         "bytes": 10301
@@ -10698,34 +10733,32 @@
       }
     ],
     "checks": {
-      "boundedRegistryAndPublicationRejection": 2709,
-      "questionAndGradingProjection": 2701,
+      "boundedRegistryAndPublicationRejection": 2719,
+      "questionAndGradingProjection": 2711,
       "highRiskGated": 8,
       "largestDependencyClosure": 222,
-      "verifiedMs": 79204.5413,
-      "verifiedRssBytes": 497426432
+      "verifiedMs": 80486.9109,
+      "verifiedRssBytes": 917377024
     },
-    "checkpoint": "authoring/triangle-incenter-clearance-v3.txt + authoring/completions-022.txt"
+    "checkpoint": "authoring/triangle-centroid-balance.txt + authoring/completions-022.txt"
   },
   "next": {
     "new": [
       {
-        "unit": "unit:foundation-lower-secondary-triangle-incenter@1",
+        "unit": "unit:foundation-lower-secondary-triangle-centroid@1",
         "discipline": "discipline:01",
         "level": 3,
         "scope": {
           "kind": "international"
         },
         "prerequisites": [
-          "concept:foundation-lower-secondary-geometry-loci@1",
-          "concept:foundation-lower-secondary-congruence-proof@1",
-          "concept:foundation-lower-secondary-geometry-angles@1",
+          "concept:foundation-lower-secondary-geometry-triangle@1",
+          "concept:foundation-lower-secondary-coordinate-plane@1",
           "concept:foundation-primary-triangle-area@1",
-          "concept:foundation-lower-secondary-square-roots@1",
-          "concept:foundation-lower-secondary-triangle-circumcenter@1"
+          "concept:foundation-lower-secondary-geometry-loci@1"
         ],
-        "disciplineCount": 2555,
-        "levelCount": 1314,
+        "disciplineCount": 2565,
+        "levelCount": 1324,
         "unitCount": 10
       }
     ],
@@ -10736,7 +10769,7 @@
       "question:percentage-base-compare@1: reading does not imply finishing. Private correction proposed, not admitted or counted.",
       "question:linear-equation-balance-equivalent-operation@2: linked diagram already displays the operation. Keep for guided practice review, excluded from completion intake."
     ],
-    "resume": "math-lower-secondary-triangle-incenter-lesson.json check. Use math-lower-secondary-triangle-incenter-guide.md. Last triangle-incenter-clearance-v3. Next medians and the centroid of a triangle.",
+    "resume": "math-lower-secondary-triangle-centroid-lesson.json check. Use math-lower-secondary-triangle-centroid-guide.md. Last triangle-centroid-balance. Next quadrilateral classification and diagonal tests.",
     "patternErrata": {
       "source": "foundation-lower-secondary-algebra-pattern@1",
       "draft": "corrections/foundation-lower-secondary-algebra-pattern-r2/registration.json",
@@ -10786,11 +10819,11 @@
     "browserExistingPassed": 514,
     "browserExistingSkipped": 14,
     "browserNewPassed": 3,
-    "privateSamples": 2575,
+    "privateSamples": 2585,
     "engines": ["chromium", "firefox", "webkit"],
-    "privateQuestionLanguageRenderChecks": 23175,
-    "privateFeedbackLanguageRenderChecks": 23175,
-    "privateGradingResponseChecks": 32946,
+    "privateQuestionLanguageRenderChecks": 23265,
+    "privateFeedbackLanguageRenderChecks": 23265,
+    "privateGradingResponseChecks": 33048,
     "designFiles": 153,
     "designChecksums": 152,
     "uiCandidateReviewSlots": 44583,
@@ -10864,26 +10897,26 @@
     "stagedNew": 53,
     "stagedExistingCompleted": 23
   },
-  "checkedAt": "2026-12-30T15:33:59.177Z",
+  "checkedAt": "2026-12-30T15:41:48.636Z",
   "gitCheckpoint": {
-    "commit": "39da456e1ff294c5c965702ba54f580b2e499f1a",
-    "stagedNew": 2593,
+    "commit": "d3c4e56fa6bb98bc0c7c88d988ca88082840e805",
+    "stagedNew": 2603,
     "stagedExistingCompleted": 106
   },
   "privateUnitEditorial": {
     "subsetOfStage": true,
     "retainedPracticeVariants": 4,
     "retainedPracticeTranslationIds": 32,
-    "newOriginals": 2514,
+    "newOriginals": 2524,
     "existingCompletions": 20,
-    "distinctQuestions": 2534,
-    "lessonTranslations": 2824,
+    "distinctQuestions": 2544,
+    "lessonTranslations": 2836,
     "drawingTranslations": 4,
     "wordingRevisions": 3,
-    "acceptedReceipts": 368,
-    "distinctTranslatedRecordIds": 24570,
+    "acceptedReceipts": 369,
+    "distinctTranslatedRecordIds": 24668,
     "unitLedger": "docs/content/math-focus.json",
     "publicApproved": 0
   },
-  "combinedAllThreeInternal": 2710
+  "combinedAllThreeInternal": 2720
 }
